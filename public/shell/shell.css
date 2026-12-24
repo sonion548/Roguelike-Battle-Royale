@@ -1,0 +1,35 @@
+/* The page around the Unity canvas: loading cover and friendly errors. Colours match Core/Palette.cs. */
+@font-face { font-family: 'Chakra Petch'; font-weight: 600; src: url('fonts/chakra-petch-600.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Barlow'; font-weight: 500; src: url('fonts/barlow-500.woff2') format('woff2'); font-display: swap; }
+
+:root { --ink: #0f1a20; --slate: #1a2a32; --line: #2b414b; --bone: #f1e7d2; --mist: #9db3b5; --ember: #ff7a3d; --storm: #8e4fd6; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--bone); font: 500 17px/1.5 Barlow, system-ui, sans-serif; }
+
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: var(--ink); }
+
+#cover { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 6vw, 96px); overflow: hidden; transition: opacity .5s; background: linear-gradient(170deg, #22424d 0%, var(--ink) 62%); }
+#cover.done { opacity: 0; pointer-events: none; }
+
+.storm i { position: absolute; left: 34%; top: -40%; width: 90vmax; height: 90vmax; border-radius: 50%; border: 3px solid var(--storm); opacity: .35; animation: breathe 7s ease-in-out infinite; }
+.storm i:nth-child(2) { margin: 7vmax; opacity: .22; animation-delay: -2s; }
+.storm i:nth-child(3) { margin: 15vmax; opacity: .14; border-color: var(--ember); animation-delay: -4s; }
+@keyframes breathe { 50% { transform: scale(1.04); } }
+
+.card { position: relative; max-width: 560px; }
+h1 { margin: 0 0 4px; font: 600 clamp(44px, 8vw, 92px)/1 'Chakra Petch', system-ui, sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
+#status { margin: 0 0 18px; color: var(--mist); font-size: 19px; }
+#bar { height: 10px; background: var(--line); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+#bar span { display: block; height: 100%; width: 100%; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+#detail { min-height: 26px; margin: 10px 0 0; color: var(--mist); }
+.failed #bar { display: none; }
+.failed #status { color: var(--bone); }
+
+button { margin-top: 14px; padding: 12px 26px; border: 0; color: var(--ink); background: var(--ember); font: 600 18px 'Chakra Petch', system-ui, sans-serif; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); cursor: pointer; }
+button:hover { background: #ff9a68; }
+button:focus-visible { outline: 3px solid var(--bone); outline-offset: -6px; }
+
+.keys { position: relative; display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 34px 0 0; padding: 0; list-style: none; color: var(--mist); }
+kbd { padding: 2px 9px; margin-right: 6px; background: var(--line); color: var(--bone); font: 600 15px 'Chakra Petch', monospace; }
+
+@media (prefers-reduced-motion: reduce) { .storm i { animation: none; } #cover { transition: none; } }

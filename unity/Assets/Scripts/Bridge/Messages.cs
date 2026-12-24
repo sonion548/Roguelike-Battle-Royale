@@ -35,6 +35,7 @@ namespace Game
         public int team;
         public int tick;
         public RosterEntry[] roster;
+        public bool fresh; // set by the bridge: forget every entity
     }
 
     [Serializable]

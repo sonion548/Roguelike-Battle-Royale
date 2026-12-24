@@ -7,28 +7,16 @@ import numpy as np
 from mathutils import Matrix, Vector as V
 
 import kit
-import palette
 import rig
+from palette import C
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_paths = None
-
-
-def reset():
-    global _paths
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    s = bpy.context.scene
-    s.render.fps = rig.FPS
-    s.unit_settings.system = "METRIC"
-    s.unit_settings.scale_length = 1.0
-    if _paths is None:
-        _paths = palette.write(HERE)
-    return kit.material(_paths)
 
 
 def assemble(name, module):
     """Build mesh, skeleton and clips of one model. Returns (mesh, rig, actions, builder, skeleton)."""
-    mat = reset()
+    C.reset()
+    mat = C.material()
     b, skel, clips = module.build()
     b.name = name.capitalize()
     ob = b.mesh(mat, **getattr(module, "SHADING", {}))
@@ -44,51 +32,22 @@ def assemble(name, module):
 
 # ------------------------------------------------------------------ export
 
-def export(name, group, ob, arm, acts, root):
-    glb = os.path.join(root, "public", "assets", "models", group, name + ".glb")
-    fbx = os.path.join(root, "unity", "Assets", "Models", group, name + ".fbx")
-    for p in (glb, fbx):
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-    bpy.ops.object.select_all(action="DESELECT")
-    ob.select_set(True)
-    arm.select_set(True)
-    bpy.context.view_layer.objects.active = arm
-    first = acts[next(iter(acts))]
-    rig.play(arm, first, 0)
-    bpy.ops.export_scene.gltf(
-        filepath=glb, export_format="GLB", use_selection=True, export_yup=True, export_apply=False,
-        export_animations=True, export_animation_mode="ACTIONS", export_force_sampling=True, export_frame_step=1,
-        export_optimize_animation_size=True, export_optimize_animation_keep_anim_armature=True,
-        export_influence_nb=4, export_all_influences=False, export_skins=True, export_def_bones=False,
-        export_morph=False, export_tangents=False, export_normals=True, export_texcoords=True,
-        export_draco_mesh_compression_enable=False, export_image_format="AUTO", export_extras=False,
-        export_reset_pose_bones=True, export_rest_position_armature=True, export_anim_slide_to_zero=True,
-        export_anim_single_armature=True, export_materials="EXPORT")
-    # FBX: every action becomes a take called exactly like the clip (see patch below)
-    with_takes(lambda: bpy.ops.export_scene.fbx(
-        filepath=fbx, use_selection=True, object_types={"MESH", "ARMATURE"}, use_mesh_modifiers=False,
-        mesh_smooth_type="OFF", add_leaf_bones=False, use_armature_deform_only=False, armature_nodetype="NULL",
-        use_tspace=False, use_custom_props=False, bake_anim=True, bake_anim_use_all_bones=True,
-        bake_anim_use_nla_strips=False, bake_anim_use_all_actions=True, bake_anim_force_startend_keying=True,
-        bake_anim_step=1.0, bake_anim_simplify_factor=0.0, apply_scale_options="FBX_SCALE_ALL",
-        bake_space_transform=False, axis_forward="-Z", axis_up="Y", path_mode="COPY", embed_textures=True,
-        use_metadata=False))
-    return glb, fbx
-
-
-def with_takes(fn):
-    """The FBX exporter names takes 'Object|Action'. Clip names must match the game, so strip the prefix."""
+def export(name, group, ob, arm, acts):
+    """GLB for the web and FBX for Unity. The FBX step turns the rig to Y-up, so it must come last."""
+    glb = os.path.join(C.WEB, group, name + ".glb")
+    fbx = os.path.join(C.UNITY, group, name + ".fbx")
+    rig.play(arm, acts[next(iter(acts))], 0)
+    C.export_glb([arm], glb, anim=True)
     import io_scene_fbx.export_fbx_bin as ex
-    old = ex.fbx_animations_do
-
-    def patched(scene_data, ref_id, f_start, f_end, start_zero, objects=None, force_keep=False):
-        r = old(scene_data, ref_id, f_start, f_end, start_zero, objects, force_keep)
-        return r
-    ex.fbx_animations_do = patched
+    old = ex.get_blenderID_name
+    # the exporter calls takes "Object|Action"; the game needs the bare clip name
+    ex.get_blenderID_name = lambda bid: bid[1].name if isinstance(bid, tuple) and len(bid) == 2 and \
+        isinstance(bid[1], bpy.types.Action) else old(bid)
     try:
-        fn()
+        C.export_fbx([arm], fbx, anim=True)
     finally:
-        ex.fbx_animations_do = old
+        ex.get_blenderID_name = old
+    return glb, fbx
 
 
 # ------------------------------------------------------------------ rendering
@@ -165,7 +124,7 @@ def snapshot(ob, loc, rotz=0.0, scale=1.0):
     return o
 
 
-def sheet(ob, arm, acts, shots, out, cols=5, cell=(1.7, 2.3), px=300, rotx=8, samples=16, floor=True):
+def sheet(ob, arm, acts, shots, out, cols=5, cell=(1.7, 2.3), px=300, rotx=8, samples=16, floor=True, focus=None):
     """shots: [(clip or None, time, rotation)] laid out on a grid seen by one orthographic camera."""
     rows = math.ceil(len(shots) / cols)
     snaps = []
@@ -192,6 +151,8 @@ def sheet(ob, arm, acts, shots, out, cols=5, cell=(1.7, 2.3), px=300, rotx=8, sa
     lights()
     H = rows * cell[1]
     cz = H / 2 - 0.12
+    if focus is not None:
+        cz = focus
     d = 20
     a = math.radians(rotx)
     camera((0, -d * math.cos(a), cz + d * math.sin(a)), (0, 0, cz), ortho=max(cols * cell[0], H))

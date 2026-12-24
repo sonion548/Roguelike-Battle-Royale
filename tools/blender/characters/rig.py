@@ -273,11 +273,19 @@ def simulate(skel, solved_frames, clip, substeps=4):
                     if loc.y < lim:
                         loc.y = lim
                         d = (q @ loc).normalized()
+                top = c.get("top", 0.0) + max(0.0, clip.wind.z) * 0.04 + b * 0.08
+                if d.z > top:  # heavy cloth never flips over the shoulders
+                    d.z = top
+                    d.normalize()
                 np_ = pts[b] + d * lens[b]
+                if np_.z < 0.03:  # the ground
+                    np_.z = 0.03
+                    np_ = pts[b] + (np_ - pts[b]).normalized() * lens[b]
                 vel[b + 1] = (np_ - pts[b + 1]) / dt
+                if vel[b + 1].length > 4.5:
+                    vel[b + 1] = vel[b + 1].normalized() * 4.5
                 pts[b + 1] = np_
-                prev = prev @ (prev @ dirs[b]).rotation_difference(d).to_matrix() if False else \
-                    ((prev @ dirs[b]).rotation_difference(d).to_matrix() @ prev)
+                prev = (prev @ dirs[b]).rotation_difference(d).to_matrix() @ prev
     if clip.loop:  # close any residual drift
         tail = 6
         end = [q - e for q, e in zip(result[0], result[n - 1])]

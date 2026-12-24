@@ -38,7 +38,7 @@ namespace Game
     }
 
     [Serializable] public class ItemInfo { public string id; public string name; public string desc; public string rarity; public string icon; }
-    [Serializable] public class MonsterInfo { public string id; public string name; public bool boss; }
+    [Serializable] public class MonsterInfo { public string id; public string name; public bool boss; public float height; }
     [Serializable] public class AchievementInfo { public string id; public string name; public string desc; public string charId; public string unlocks; public float goal; public bool lifetime; }
     [Serializable] public class RarityInfo { public string id; public string name; public string color; }
     [Serializable] public class ChestInfo { public int id; public string name; public int cost; }

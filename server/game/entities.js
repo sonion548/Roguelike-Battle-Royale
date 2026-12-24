@@ -1,0 +1,453 @@
+// Projectiles, ground zones and deployables: everything on the map that is not a player or a monster.
+import { LIFE } from '../../shared/constants.js';
+import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS } from '../../shared/data/ids.js';
+import { areaTick, burst, raySphereCapsule, runEffects, subCtx } from './abilities.js';
+import { hit, isHostile } from './combat.js';
+
+const DT_HOME = 0.15;
+const IMPACT_FX = {
+  firebolt: 'fire_burst', fireball: 'fire_burst', ember: 'fire_burst', meteor: 'fire_burst', wisp_flame: 'fire_burst',
+  waterbolt: 'water_burst', bubble: 'water_burst', wave: 'water_burst', shadow_bolt: 'shadow_burst', dagger: 'shadow_burst',
+  spark: 'shock_burst', frost_shard: 'frost_burst', spit: 'poison_burst', hammer: 'slam', shockwave: 'slam', rock: 'slam',
+};
+const ZONE_FX = {
+  fire: 'fire_burst', firestorm: 'fire_burst', quake: 'slam', poison: 'poison_burst', frost: 'frost_burst', storm: 'shock_burst',
+  whirlpool: 'water_burst', tide: 'water_burst', gravity: 'shadow_burst', shadow: 'shadow_burst',
+};
+
+// P only needs the fields it wants to change; anything missing means "off".
+export function spawnProjectile(m, c, P, x, y, z, dx, dy, dz, dmg, target = null) {
+  const l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+  const v = P.speed || 40;
+  const pr = m.projPool.pop() || { hits: [] };
+  pr.id = m.newId();
+  pr.def = Math.max(0, PROJECTILE_IDS.indexOf(P.projectile));
+  pr.x = x;
+  pr.y = y;
+  pr.z = z;
+  pr.vx = (dx / l) * v;
+  pr.vy = (dy / l) * v;
+  pr.vz = (dz / l) * v;
+  pr.speed = v;
+  pr.c = c;
+  pr.P = P;
+  pr.team = c.p.team;
+  pr.dmg = dmg;
+  pr.r = P.r && P.projectile ? Math.min(P.r, 3) : 0.3;
+  pr.left = P.range || 50;
+  pr.gravity = P.gravity || 0;
+  pr.pierce = P.pierce || 0;
+  pr.ricochet = P.ricochet || 0;
+  pr.bounce = P.bounce || 0;
+  pr.homing = P.homing || 0;
+  pr.returns = !!P.returns;
+  pr.back = false;
+  pr.trail = P.trail ? 1.5 : -1;
+  pr.target = target;
+  pr.seekT = 0;
+  pr.hits.length = 0;
+  pr.dead = false;
+  m.projectiles.push(pr);
+  return pr;
+}
+
+function endProjectile(m, pr, x, y, z, unit) {
+  pr.dead = true;
+  const P = pr.P;
+  const c = pr.c;
+  if (P.splash > 0) {
+    m.fx(P.splashFx || IMPACT_FX[P.projectile] || 'explode', c.p.id, x, y, z, x, y, z, P.splash);
+    burst(m, c, x, y - 0.4, z, P.splash, P.splashDmg || pr.dmg, unit);
+  }
+  if (P.split > 0) {
+    const a0 = m.rng.next() * 6.283;
+    const sc = subCtx(c, c.P, x, y, z);
+    for (let i = 0; i < P.split; i++) {
+      const a = a0 + (i / P.split) * 6.283;
+      const s = spawnProjectile(m, sc, { projectile: P.projectile, speed: P.speed * 0.6, range: 9, r: P.r * 0.8 }, x, y + 0.2, z, Math.sin(a), 0.12, Math.cos(a), P.splitDmg);
+      if (unit) s.hits.push(unit.id);
+    }
+  }
+  if (P.onEnd && P.onEnd.length) runEffects(m, P.onEnd, c, unit, x, y, z, null);
+}
+
+export function updateProjectiles(m, dt) {
+  const list = m.projectiles;
+  const n = list.length; // projectiles spawned during the loop start moving next tick
+  for (let i = 0; i < n; i++) if (!list[i].dead) stepProjectile(m, list[i], dt);
+  let k = 0;
+  for (let i = 0; i < list.length; i++) {
+    const pr = list[i];
+    if (pr.dead) {
+      pr.c = null;
+      pr.P = null;
+      pr.target = null;
+      if (m.projPool.length < 400) m.projPool.push(pr);
+    } else list[k++] = pr;
+  }
+  list.length = k;
+}
+
+function stepProjectile(m, pr, dt) {
+  const owner = pr.c.p;
+  if (pr.back) {
+    // flying home ignores walls and catches enemies again on the way
+    const ex = owner.x - pr.x;
+    const ey = owner.y + 1.2 - pr.y;
+    const ez = owner.z - pr.z;
+    const d = Math.sqrt(ex * ex + ey * ey + ez * ez);
+    if (d < pr.speed * dt + 0.8 || owner.life !== LIFE.ALIVE || d > 150) {
+      pr.dead = true;
+      const P = pr.P;
+      if (P.onCatch && P.onCatch.length && owner.life === LIFE.ALIVE) runEffects(m, P.onCatch, pr.c, null, owner.x, owner.y, owner.z, null);
+      return;
+    }
+    pr.vx = (ex / d) * pr.speed;
+    pr.vy = (ey / d) * pr.speed;
+    pr.vz = (ez / d) * pr.speed;
+  } else if (pr.homing) {
+    pr.seekT -= dt;
+    const t = pr.target;
+    if (pr.seekT <= 0 && (!t || t.dead || t.life === LIFE.DEAD || t.life === LIFE.DOWNED || pr.hits.includes(t.id) || m.hiddenFrom(t, pr.c.p))) {
+      pr.seekT = DT_HOME;
+      pr.target = m.nearestHostile(owner, pr.x + pr.vx * 0.15, pr.y, pr.z + pr.vz * 0.15, 18, pr.hits, true);
+    }
+    if (pr.target) {
+      const u = pr.target;
+      let ex = u.x - pr.x;
+      let ey = u.y + u.height * 0.5 - pr.y;
+      let ez = u.z - pr.z;
+      const d = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1;
+      const k = Math.min(1, pr.homing * dt);
+      ex = pr.vx + ((ex / d) * pr.speed - pr.vx) * k;
+      ey = pr.vy + ((ey / d) * pr.speed - pr.vy) * k;
+      ez = pr.vz + ((ez / d) * pr.speed - pr.vz) * k;
+      const l = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1;
+      pr.vx = (ex / l) * pr.speed;
+      pr.vy = (ey / l) * pr.speed;
+      pr.vz = (ez / l) * pr.speed;
+    }
+  }
+  if (pr.gravity) pr.vy -= pr.gravity * dt;
+
+  const v = Math.sqrt(pr.vx * pr.vx + pr.vy * pr.vy + pr.vz * pr.vz) || 1;
+  const dx = pr.vx / v;
+  const dy = pr.vy / v;
+  const dz = pr.vz / v;
+  let len = Math.min(v * dt, Math.max(0.05, pr.left));
+  let wall = -1;
+  if (!pr.back) {
+    wall = m.world.raycast(pr.x, pr.y, pr.z, dx, dy, dz, len);
+    if (wall >= 0) len = wall;
+  }
+
+  const buf = m.grab();
+  m.query(pr.x + dx * len * 0.5, pr.z + dz * len * 0.5, len * 0.5 + pr.r + 1.6, buf);
+  const extra = owner.human ? 0.15 : 0;
+  // Hit candidates nearest first; usually there are none or one.
+  for (let guard = 0; guard < 6 && buf.length; guard++) {
+    let best = null;
+    let bt = 1e9;
+    for (let i = 0; i < buf.length; i++) {
+      const u = buf[i];
+      if (!isHostile(m, owner, u) || pr.hits.includes(u.id)) continue;
+      const t = raySphereCapsule(u, pr.x, pr.y, pr.z, dx, dy, dz, len, pr.r + extra);
+      if (t >= 0 && t < bt) {
+        bt = t;
+        best = u;
+      }
+    }
+    if (!best) break;
+    pr.hits.push(best.id);
+    const hx = pr.x + dx * bt;
+    const hy = pr.y + dy * bt;
+    const hz = pr.z + dz * bt;
+    const c = pr.c;
+    hit(m, c, best, pr.dmg, hx, hy, hz, 1, hx - dx * 3, hz - dz * 3);
+    if (pr.back) continue;
+    if (pr.pierce > 0) {
+      pr.pierce--;
+      continue;
+    }
+    if (pr.ricochet > 0) {
+      const nx = m.nearestHostile(owner, hx, hy, hz, pr.P.ricochetR || 12, pr.hits, true);
+      if (nx) {
+        pr.ricochet--;
+        const ex = nx.x - hx;
+        const ey = nx.y + nx.height * 0.5 - hy;
+        const ez = nx.z - hz;
+        const d = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1;
+        pr.x = hx;
+        pr.y = hy;
+        pr.z = hz;
+        pr.vx = (ex / d) * pr.speed;
+        pr.vy = (ey / d) * pr.speed;
+        pr.vz = (ez / d) * pr.speed;
+        pr.left = Math.max(pr.left, d + 4);
+        m.free(buf);
+        return;
+      }
+    }
+    m.free(buf);
+    if (pr.returns) {
+      turnBack(m, pr, hx, hy, hz, best);
+      return;
+    }
+    endProjectile(m, pr, hx, hy, hz, best);
+    return;
+  }
+  m.free(buf);
+
+  pr.x += dx * len;
+  pr.y += dy * len;
+  pr.z += dz * len;
+  if (pr.back) return;
+  pr.left -= len;
+  if (pr.trail >= 0) {
+    pr.trail -= len;
+    if (pr.trail < 0) {
+      pr.trail = 3;
+      const T = pr.P.trail;
+      spawnZone(m, subCtx(pr.c, T.P, pr.x, pr.y, pr.z), T, pr.x, m.world.groundAt(pr.x, pr.z, pr.y), pr.z);
+    }
+  }
+  if (wall >= 0) {
+    if (pr.bounce > 0) {
+      pr.bounce--;
+      bounceOff(m, pr);
+      pr.hits.length = 0;
+      return;
+    }
+    if (pr.returns) turnBack(m, pr, pr.x, pr.y, pr.z, null);
+    else endProjectile(m, pr, pr.x - dx * 0.15, pr.y - dy * 0.15, pr.z - dz * 0.15, null);
+  } else if (pr.left <= 0.06) {
+    if (pr.returns) turnBack(m, pr, pr.x, pr.y, pr.z, null);
+    else endProjectile(m, pr, pr.x, pr.y, pr.z, null);
+  }
+}
+
+function turnBack(m, pr, x, y, z, unit) {
+  if (pr.P.onEnd && pr.P.onEnd.length) runEffects(m, pr.P.onEnd, pr.c, unit, x, y, z, null);
+  pr.back = true;
+  pr.dmg *= pr.P.returnMul ?? 1;
+  pr.x = x;
+  pr.y = y;
+  pr.z = z;
+  pr.hits.length = 0;
+}
+
+function bounceOff(m, pr) {
+  const g = m.world.heightAt(pr.x, pr.z);
+  if (pr.y < g + 0.6) {
+    // reflect about the terrain normal
+    let nx = m.world.heightAt(pr.x - 0.5, pr.z) - m.world.heightAt(pr.x + 0.5, pr.z);
+    let nz = m.world.heightAt(pr.x, pr.z - 0.5) - m.world.heightAt(pr.x, pr.z + 0.5);
+    let ny = 1;
+    const l = Math.sqrt(nx * nx + nz * nz + 1);
+    nx /= l;
+    ny /= l;
+    nz /= l;
+    const d = pr.vx * nx + pr.vy * ny + pr.vz * nz;
+    if (d < 0) {
+      pr.vx -= 1.85 * d * nx;
+      pr.vy -= 1.85 * d * ny;
+      pr.vz -= 1.85 * d * nz;
+    }
+    pr.y = g + 0.15;
+  } else {
+    pr.vx = -pr.vx * 0.8;
+    pr.vz = -pr.vz * 0.8;
+    pr.x += pr.vx * 0.01;
+    pr.z += pr.vz * 0.01;
+  }
+}
+
+// ---- zones -----------------------------------------------------------------------------------
+
+const MAX_ZONES_PER_OWNER = 24;
+
+export function spawnZone(m, c, P, x, y, z) {
+  let n = 0;
+  let oldest = null;
+  for (const q of m.zones) {
+    if (q.c.p !== c.p || q.dead) continue;
+    n++;
+    if (!oldest) oldest = q;
+  }
+  if (n >= MAX_ZONES_PER_OWNER) oldest.dead = true;
+  const zone = {
+    id: m.newId(), def: Math.max(0, ZONE_IDS.indexOf(P.zone)), x, y, z, r: P.r, delay: P.delay || 0, left: P.dur || 0, dur: Math.max(0.01, (P.dur || 0) + (P.delay || 0)),
+    tk: 0, c, P, team: c.p.team, active: false, dead: false,
+  };
+  m.zones.push(zone);
+  if (zone.delay <= 0) land(m, zone);
+  return zone;
+}
+
+function land(m, q) {
+  q.active = true;
+  const P = q.P;
+  if (P.dmg > 0 || (P.onHit && P.onHit.length)) {
+    m.fx(P.fx && P.fx !== 'none' ? P.fx : ZONE_FX[P.zone] || 'explode', q.c.p.id, q.x, q.y, q.z, q.x, q.y, q.z, q.r);
+    burst(m, q.c, q.x, q.y, q.z, q.r, P.dmg);
+  }
+}
+
+export function updateZones(m, dt) {
+  const list = m.zones;
+  const n = list.length;
+  for (let i = 0; i < n; i++) {
+    const q = list[i];
+    if (q.dead) continue;
+    const P = q.P;
+    if (P.follow) {
+      q.x = q.c.p.x;
+      q.y = q.c.p.y;
+      q.z = q.c.p.z;
+      if (q.c.p.life === LIFE.DEAD) q.dead = true;
+    }
+    if (!q.active) {
+      q.delay -= dt;
+      if (q.delay > 1e-6) continue;
+      land(m, q);
+    }
+    if (q.left > 1e-6) {
+      q.tk -= dt;
+      if (q.tk <= 1e-6) {
+        q.tk += P.tick || 0.5;
+        areaTick(m, q.c, q.x, q.y, q.z, q.r, P.tick || 0.5, P.dps || 0, P.heal || 0, P.pull || 0, P.onTick, P.onAlly);
+      }
+      q.left -= dt;
+    }
+    if (q.left <= 1e-6) {
+      q.dead = true;
+      if (P.onEnd && P.onEnd.length) runEffects(m, P.onEnd, q.c, null, q.x, q.y, q.z, null);
+    }
+  }
+  let k = 0;
+  for (let i = 0; i < list.length; i++) if (!list[i].dead) list[k++] = list[i];
+  list.length = k;
+}
+
+// ---- deployables -----------------------------------------------------------------------------
+
+export function spawnDeploy(m, c, P, x, y, z) {
+  const owner = c.p;
+  let n = 0;
+  let oldest = null;
+  for (const d of m.deploys) {
+    if (d.dead || d.P !== P || d.owner !== owner) continue;
+    n++;
+    if (!oldest) oldest = d;
+  }
+  if (n >= Math.max(P.max, P.count || 1)) oldest.dead = true;
+  const hp = Math.max(1, P.hp * 10 * owner.dmg);
+  const d = {
+    id: m.newId(), isDeploy: true, def: Math.max(0, DEPLOY_IDS.indexOf(P.deploy)), x, y, z, yaw: owner.yaw, radius: P.radius, height: P.height,
+    team: owner.team, owner, hp, maxHp: hp, barrier: 0, armor: 0, sm: 0, left: P.dur, c: { ...c, deploy: true }, P, atkT: 0.4, auraT: 0.2,
+    armT: P.trap ? P.arm : 0, trap: P.trap, taunt: P.taunt, speed: P.speed, dead: false, stamp: 0, life: LIFE.ALIVE, animSeq: 0, orbit: m.rng.next() * 6.28,
+  };
+  m.deploys.push(d);
+  return d;
+}
+
+export function expireDeploy(m, d) {
+  if (d.dead) return;
+  d.dead = true;
+  if (d.P.onEnd && d.P.onEnd.length) runEffects(m, d.P.onEnd, d.c, null, d.x, d.y, d.z, null);
+}
+
+export function updateDeploys(m, dt) {
+  const list = m.deploys;
+  const n = list.length;
+  for (let i = 0; i < n; i++) {
+    const d = list[i];
+    if (d.dead) continue;
+    const P = d.P;
+    d.left -= dt;
+    if (d.left <= 0 || d.owner.life === LIFE.DEAD) {
+      expireDeploy(m, d);
+      continue;
+    }
+    if (d.trap) {
+      d.armT -= dt;
+      if (d.armT > 0) continue;
+      const u = m.nearestHostile(d.owner, d.x, d.y + 0.8, d.z, P.triggerR, [], false, true);
+      if (u) {
+        m.fx('trap', d.owner.id, d.x, d.y, d.z, d.x, d.y, d.z, P.r);
+        burst(m, d.c, d.x, d.y, d.z, P.r, P.dmg);
+        expireDeploy(m, d);
+      }
+      continue;
+    }
+    let tgt = null;
+    if (P.attack) {
+      const A = P.attack;
+      d.atkT -= dt;
+      if (d.atkT <= 0) {
+        tgt = m.nearestHostile(d.owner, d.x, d.y + 1, d.z, A.range, [], true);
+        d.atkT = tgt ? A.every : 0.25;
+        if (tgt) {
+          const ex = tgt.x - d.x;
+          const ez = tgt.z - d.z;
+          const flat = Math.sqrt(ex * ex + ez * ez) || 1;
+          const lead = flat / A.speed;
+          d.yaw = Math.atan2(ex, ez);
+          d.animSeq++;
+          const tx = tgt.x + (tgt.vx || 0) * lead * 0.6 - d.x;
+          const tz = tgt.z + (tgt.vz || 0) * lead * 0.6 - d.z;
+          const ty = tgt.y + tgt.height * 0.55 - (d.y + 1);
+          const c = subCtx(d.c, A.P, d.x, d.y + 1, d.z);
+          c.depth = d.c.depth;
+          for (let k = 0; k < A.count; k++) {
+            const a = A.count > 1 ? ((k / (A.count - 1) - 0.5) * A.spread * Math.PI) / 180 : 0;
+            const ca = Math.cos(a);
+            const sa = Math.sin(a);
+            spawnProjectile(m, c, A, d.x, d.y + 1, d.z, tx * ca - tz * sa, ty, tx * sa + tz * ca, A.dmg);
+          }
+          d.prey = tgt;
+        }
+      }
+    }
+    if (P.aura) {
+      d.auraT -= dt;
+      if (d.auraT <= 0) {
+        const A = P.aura;
+        d.auraT += A.every;
+        const c = subCtx(d.c, A.P, d.x, d.y, d.z);
+        areaTick(m, c, d.x, d.y, d.z, A.r, A.every, A.dps, A.heal, A.pull, A.onTick, A.onAlly);
+      }
+    }
+    if (d.speed > 0) followOwner(m, d, dt);
+  }
+  let k = 0;
+  for (let i = 0; i < list.length; i++) if (!list[i].dead) list[k++] = list[i];
+  list.length = k;
+}
+
+function followOwner(m, d, dt) {
+  const o = d.owner;
+  let tx = o.x + Math.sin(d.orbit) * 2.2;
+  let tz = o.z + Math.cos(d.orbit) * 2.2;
+  const u = d.prey;
+  if (u && !u.dead && u.life !== LIFE.DEAD && Math.hypot(u.x - o.x, u.z - o.z) < 24) {
+    tx = u.x + Math.sin(d.orbit) * 5;
+    tz = u.z + Math.cos(d.orbit) * 5;
+  } else d.prey = null;
+  d.orbit += dt * 0.7;
+  const ex = tx - d.x;
+  const ez = tz - d.z;
+  const l = Math.sqrt(ex * ex + ez * ez);
+  if (l > 60) {
+    d.x = tx;
+    d.z = tz;
+  } else if (l > 0.3) {
+    const s = Math.min(l, d.speed * (l > 12 ? 2 : 1) * dt) / l;
+    d.x += ex * s;
+    d.z += ez * s;
+    if (!d.prey) d.yaw = Math.atan2(ex, ez);
+  }
+  const gy = m.world.groundAt(d.x, d.z, Math.max(d.y, o.y) + 1) + 1.1;
+  d.y += (gy - d.y) * Math.min(1, dt * 8);
+}
+

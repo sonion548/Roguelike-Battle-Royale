@@ -18,7 +18,7 @@ namespace Game
     {
         public const int Hp = 0, MaxHp = 1, Barrier = 2, Gold = 3, Level = 4, Xp = 5, XpNext = 6, Alive = 7,
             Kills = 8, Cd = 9, CdMax = 13, Charges = 17, Speed = 21, JumpMul = 22, ExtraJumps = 23, CanMove = 24,
-            Size = 28;
+            View = 25, Revive = 26, Left = 27, Teams = 28, Size = 32;
     }
 
     public static class EventField
@@ -31,22 +31,22 @@ namespace Game
         Unknown, Hit, Kill, Down, Revive, Heal, Fx, Chest, Gold, Xp, Level, Item, Feed, Announce
     }
 
-    public static class WorldInfoField
+    public static class WorldInfo
     {
         public const int N = 0, SizeM = 1, Cell = 2, Half = 3, StormR = 4, Props = 5, Chests = 6, Camps = 7, Water = 8, Size = 12;
     }
 
-    public static class PropField
+    public static class PropRow
     {
         public const int Type = 0, X = 1, Y = 2, Z = 3, Rot = 4, Scale = 5, Stride = 6;
     }
 
-    public static class ChestField
+    public static class ChestRow
     {
         public const int Id = 0, X = 1, Y = 2, Z = 3, Rot = 4, Type = 5, Stride = 6;
     }
 
-    public static class CampField
+    public static class CampRow
     {
         public const int Id = 0, X = 1, Z = 2, R = 3, Tier = 4, Stride = 5;
     }

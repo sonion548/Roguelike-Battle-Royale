@@ -1,8 +1,12 @@
 // WebSocket with automatic reconnection. Reports its state as `_net` messages.
-import { PROTOCOL_VERSION } from '../../shared/protocol.js';
+import { CLOSE, CLOSE_FINAL, PROTOCOL_VERSION } from '../../shared/protocol.js';
 
 const PING_MS = 5000;
 const MAX_DELAY = 8000;
+// Closes after which only the player may dial again (Bridge.connect), and the `_net` state the UI gets.
+// Two tabs with one account would otherwise kick each other forever.
+const REASONS = { [CLOSE.REPLACED]: 'replaced', [CLOSE.AUTH]: 'auth', [CLOSE.VERSION]: 'version', [CLOSE.ABUSE]: 'kicked' };
+const isFinal = (code) => CLOSE_FINAL.includes(code) || code === CLOSE.ABUSE;
 
 export class Connection {
   // onMessage(msg) gets every decoded server message plus {t:'_net', state, attempt, delay, ping}.
@@ -90,9 +94,14 @@ export class Connection {
     this.socket = null;
     clearInterval(this.pinger);
     if (!this.wanted) return;
+    const code = event ? event.code : 0;
+    if (isFinal(code)) {
+      this.wanted = false;
+      this._state(REASONS[code] || 'kicked');
+      return;
+    }
     this.attempt++;
     const delay = Math.min(MAX_DELAY, 500 * 2 ** (this.attempt - 1));
-    this.lastClose = event && event.code;
     this._state('lost', delay);
     this.timer = setTimeout(() => this._dial(), delay);
   }

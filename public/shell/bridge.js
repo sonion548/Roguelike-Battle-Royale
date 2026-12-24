@@ -17,6 +17,8 @@ export class Bridge {
     this.snaps = new SnapshotQueue(this.strings);
     this.messages = [];
     this.view = null;
+    this.matchId = '';
+    this.newSocket = true;
     this.catalog = '';
     this.connection = new Connection({ url: wsUrl, onMessage: (m) => this.receive(m), WebSocketImpl });
     this.motor = new Motor((m) => this.connection.send(m));
@@ -30,6 +32,9 @@ export class Bridge {
 
   receive(msg) {
     switch (msg.t) {
+      case 'welcome':
+        this.newSocket = true;
+        break;
       case 'snap':
         this._snapshot(msg);
         return;
@@ -44,10 +49,15 @@ export class Bridge {
     this.messages.push(JSON.stringify(msg));
   }
 
-  // Also sent again after a reconnect. The world is kept then, only the player is placed anew.
+  // Sent when a match starts, again when a late player takes over a bot (only the roster is new then), and
+  // again after a reconnect: the server then starts its snapshot deltas from nothing, so the client has to
+  // forget the entities it knows. `fresh` tells C# to do that.
   _match(msg) {
     const again = this.matchId === msg.matchId && this.view;
+    msg.fresh = !again || this.newSocket;
     this.matchId = msg.matchId;
+    this.newSocket = false;
+    if (!msg.fresh) return;
     this.snaps.clear();
     this.motor.reset();
     if (again) this.motor.begin(this.view.world, msg.you);

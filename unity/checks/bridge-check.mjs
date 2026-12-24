@@ -216,17 +216,22 @@ await check('snapshots flatten, strings are interned, builds are sent on change 
 
 await check('a hidden tab keeps the newest snapshots and never loses a removal', () => {
   const b = makeBridge();
-  for (let t = 1; t <= 200; t++) b.receive(snap(t, { gone: t === 5 ? [55] : [] }));
+  for (let t = 1; t <= 200; t++) {
+    const ents = t === 3 ? [...row(7, 0, 0, 0), ...row(66, 1, 1, 1)] : row(7, 0, 0, 0);
+    b.receive(snap(t, { ents, gone: t === 5 ? [55] : [] }));
+  }
   const o = buffers();
   const gone = new Set();
+  const seen = new Set();
   let n = 0;
   let last = 0;
   while (take(b, o)) {
     n++;
+    for (let i = 0; i < o.header[L.HEADER.ENTS]; i++) seen.add(o.ents[i * P.SNAP_STRIDE]);
     last = o.header[L.HEADER.TICK];
     for (let i = 0; i < o.header[L.HEADER.GONE]; i++) gone.add(o.gone[i]);
   }
-  assert.ok(n <= 30 && last === 200 && gone.has(55));
+  assert.ok(n <= 30 && last === 200 && gone.has(55) && seen.has(66));
 });
 
 await check('the connection says hello, retries and stops when told to', async () => {
@@ -240,7 +245,23 @@ await check('the connection says hello, retries and stops when told to', async (
   first.drop();
   assert.equal(drain(b).filter((m) => m.t === '_net').at(-1).state, 'lost');
   await new Promise((r) => setTimeout(r, 650));
-  assert.notEqual(FakeSocket.last, first, 'dialled again');
+  const second = FakeSocket.last;
+  assert.notEqual(second, first, 'dialled again');
+  second.open();
+  second.readyState = 3;
+  second.onclose({ code: 4001 });
+  assert.equal(drain(b).filter((m) => m.t === '_net').at(-1).state, 'replaced');
+  await new Promise((r) => setTimeout(r, 650));
+  assert.equal(FakeSocket.last, second, 'no fight between two tabs');
+  for (const code of P.CLOSE_FINAL) {
+    b.connect(); // what the "Play here" button does
+    const s = FakeSocket.last;
+    s.open();
+    s.readyState = 3;
+    s.onclose({ code });
+    await new Promise((r) => setTimeout(r, 600));
+    assert.equal(FakeSocket.last, s, `no redial after ${code}`);
+  }
   b.disconnect();
   await b.request(4, 'GET', '/x', '');
   const http = drain(b).find((m) => m.t === '_http');
@@ -262,7 +283,13 @@ await check('a reconnect into the same match keeps the world and the input numbe
   b.receive(snap(1, { ents: row(7, -40, 5, 0) }));
   for (let i = 0; i < 10; i++) b.motor.step(0.05, c, out);
   const before = FakeSocket.last.of('input').length;
-  b.receive(match);
+  b.receive({ ...match }); // a late player joined: nothing about the world changes
+  assert.equal(drain(b).at(-1).fresh, false);
+  b.motor.step(0.05, c, out);
+  assert.ok(out[L.MOTOR.READY] === 1 && Math.abs(out[L.MOTOR.X] + 40) < 0.5, 'the player stays where they are');
+  b.receive({ t: 'welcome' });
+  b.receive({ ...match });
+  assert.equal(drain(b).at(-1).fresh, true);
   b.receive(snap(2, { ents: row(7, 30, 5, 0) }));
   for (let i = 0; i < 3; i++) b.motor.step(0.05, c, out);
   assert.ok(Math.abs(out[L.MOTOR.X] - 30) < 0.5);
@@ -334,10 +361,10 @@ if (existsSync(layoutsCs)) {
     same('SnapHeader', L.HEADER);
     same('MeField', L.ME);
     same('EventField', L.EVENT);
-    same('WorldInfoField', L.WORLD_INFO);
-    same('PropField', L.PROP);
-    same('ChestField', L.CHEST);
-    same('CampField', L.CAMP);
+    same('WorldInfo', L.WORLD_INFO);
+    same('PropRow', L.PROP);
+    same('ChestRow', L.CHEST);
+    same('CampRow', L.CAMP);
     same('ControlField', L.CONTROL);
     same('MotorField', L.MOTOR);
     same('SnapField', { ...P.SNAP, STRIDE: P.SNAP_STRIDE });

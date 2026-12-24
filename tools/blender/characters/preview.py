@@ -16,6 +16,7 @@ def main():
     ob, arm, acts, b, skel = stage.assemble(name, mod)
     print("tris", len(ob.data.polygons), dict(sorted(b.report().items(), key=lambda t: -t[1])), "bones", len(arm.data.bones))
     print("dims", [round(x, 2) for x in ob.dimensions], "build s", round(time.time() - t0, 1))
+    focus = None
     shots, cols, cell, px = [], None, getattr(mod, "CELL", (1.7, 2.35)), 300
     for s in specs:
         if s.startswith("cols="):
@@ -24,6 +25,8 @@ def main():
             px = int(s[3:])
         elif s.startswith("cell="):
             cell = tuple(float(x) for x in s[5:].split(","))
+        elif s.startswith("focus="):
+            focus = float(s[6:])
         elif s == "turn":
             shots += [(None, 0, r) for r in (0, 40, 90, 180, 220)]
         else:
@@ -32,7 +35,7 @@ def main():
             clip = None if c == "rest" else c
             for t in (ts or "0").split(","):
                 shots.append((clip, float(t), float(rot or 30)))
-    stage.sheet(ob, arm, acts, shots, out, cols or min(5, len(shots)), cell, px)
+    stage.sheet(ob, arm, acts, shots, out, cols or min(5, len(shots)), cell, px, focus=focus)
     print("done", round(time.time() - t0, 1))
 
 

@@ -126,7 +126,9 @@ def stitch(rings, closed=True, cap0=True, cap1=True, dome=0.0):
             continue
         c = sum((V(p) for p in rings[r]), V()) / n
         other = rings[1 if r == 0 else r - 1]
-        c += (c - sum((V(p) for p in other), V()) / n) * dome
+        ax = c - sum((V(p) for p in other), V()) / n
+        rad = sum((V(p) - c).length for p in rings[r]) / n
+        c += ax * min(dome, rad * 0.9 / max(ax.length, 1e-6)) if dome else V()
         v.append(c)
         ci = len(v) - 1
         for j in range(n):
@@ -374,9 +376,20 @@ def prism(poly, depth, bevel=0.008, front_only=False):
     return g.outward()
 
 
-def patch(fn, nu, nv, thick=0.012, border=0, wrap=False):
-    """Thick curved plate from fn(u, v). Tags: '' field, 'trim' border cells, 'back', 'side'."""
-    P = [[V(fn(i / nu, j / nv)) for i in range(nu + 1)] for j in range(nv + 1)]
+def _cells(n, bw):
+    """Grid lines 0..1 whose first and last cells are only `bw` wide (thin trims on big plates)."""
+    if not bw or n < 3:
+        return [i / n for i in range(n + 1)]
+    return [0.0] + [lerp(bw, 1 - bw, i / (n - 2)) for i in range(n - 1)] + [1.0]
+
+
+def patch(fn, nu, nv, thick=0.012, border=0, bw=0.0, bv=None, out=None, away=None, back=True):
+    """Thick curved plate from fn(u, v). Tags: '' field, 'trim' border cells, 'back', 'side'.
+    bw/bv: relative width of the border cells. out = direction, away = point the field must face away from.
+    back=False leaves the hidden side open (plates that sit flush on a body).
+    border: 1 for a trim all round or any of "l r t b" (t = v 0, b = v 1)."""
+    us, vs = _cells(nu, bw), _cells(nv, bw if bv is None else bv)
+    P = [[V(fn(u, v)) for u in us] for v in vs]
     N = []
     for j in range(nv + 1):
         row = []
@@ -390,6 +403,14 @@ def patch(fn, nu, nv, thick=0.012, border=0, wrap=False):
         for i in range(nu + 1):
             if N[j][i].length == 0:
                 N[j][i] = (N[max(0, j - 1)][i] + N[min(nv, j + 1)][i]).normalized()
+    vote = 0.0
+    if out is not None or away is not None:
+        for j in range(nv + 1):
+            for i in range(nu + 1):
+                vote += N[j][i].dot(V(out) if out is not None else (P[j][i] - V(away)).normalized())
+    flip = vote < 0
+    if flip:
+        N = [[-n for n in row] for row in N]
     w = nu + 1
     v = [P[j][i] for j in range(nv + 1) for i in range(w)]
     v += [P[j][i] - N[j][i] * thick for j in range(nv + 1) for i in range(w)]
@@ -398,17 +419,23 @@ def patch(fn, nu, nv, thick=0.012, border=0, wrap=False):
     for j in range(nv):
         for i in range(nu):
             a, b, c, d = j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i
-            edge = border and (i < border or j < border or i >= nu - border or j >= nv - border)
-            f += [(a, b, c, d), (o + d, o + c, o + b, o + a)]
-            tag += ["trim" if edge else "", "back"]
+            sides = "lrtb" if border == 1 else (border or "")
+            edge = (i == 0 and "l" in sides) or (i == nu - 1 and "r" in sides) or (j == 0 and "t" in sides) or \
+                   (j == nv - 1 and "b" in sides)
+            f.append((a, b, c, d))
+            tag.append("trim" if edge else "")
+            if back:
+                f.append((o + d, o + c, o + b, o + a))
+                tag.append("back")
     loop = [i for i in range(w)] + [j * w + nu for j in range(1, nv + 1)] + \
            [nv * w + i for i in range(nu - 1, -1, -1)] + [j * w for j in range(nv - 1, 0, -1)]
     for i, a in enumerate(loop):
         b = loop[(i + 1) % len(loop)]
         f.append((b, a, o + a, o + b))
         tag.append("side")
-    g = Geo(v, f, tag)
-    return weld(g)
+    if flip:
+        f = [tuple(reversed(q)) for q in f]
+    return weld(Geo(v, f, tag))
 
 
 def weld(g, d=1e-5):
@@ -432,7 +459,9 @@ def weld(g, d=1e-5):
             seen.add(s)
             f.append(tuple(r))
             tag.append(t)
-    return Geo(v, f, tag)
+    used = sorted({i for q in f for i in q})
+    at = {i: k for k, i in enumerate(used)}
+    return Geo([v[i] for i in used], [tuple(at[i] for i in q) for q in f], tag)
 
 
 # ---------------------------------------------------------------- builder
@@ -595,7 +624,7 @@ class Builder:
         uvl = bm.loops.layers.uv.new("UVMap")
         for f in bm.faces:
             i = f.index
-            glow = self.col[i].startswith("e_")
+            glow = palette.is_glow(self.col[i])
             bonus = 0.0 if glow else f.normal.z * up
             f.smooth = self.ang[i] > 0
             for lp in f.loops:
@@ -630,23 +659,3 @@ class Builder:
         for name, a, b in self.parts:
             t[name] = t.get(name, 0) + sum(len(self.f[i]) - 2 for i in range(a, b))
         return t
-
-
-def material(paths):
-    """The single material used by every model: base colour + emission from the palette."""
-    m = bpy.data.materials.new("CharPalette")
-    if not m.node_tree:
-        m.use_nodes = True
-    nt = m.node_tree
-    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
-    for path, sock in zip(paths, ("Base Color", "Emission Color")):
-        img = bpy.data.images.load(path)
-        img.pack()
-        t = nt.nodes.new("ShaderNodeTexImage")
-        t.image = img
-        nt.links.new(t.outputs["Color"], bsdf.inputs[sock])
-    bsdf.inputs["Emission Strength"].default_value = 1.0
-    bsdf.inputs["Roughness"].default_value = 0.7
-    bsdf.inputs["Metallic"].default_value = 0.0
-    m.use_backface_culling = True
-    return m

@@ -15,7 +15,7 @@ def roots(k, n, r, length, h, color='bark', z=0.0, phase=0.4):
         s = Vector((-d.y, d.x, 0)) * r * 0.42
         base = d * r * 0.35
         p = [base - s + Vector((0, 0, z)), base + s + Vector((0, 0, z)), d * (r + ln) + Vector((0, 0, z - 0.02)), d * r * 0.55 + Vector((0, 0, z + h * k.r.uniform(0.8, 1.2)))]
-        k.add(C.Part(p, [(1, 2, 3), (2, 0, 3), (0, 1, 3), (0, 2, 1)], color).jshade(k.r, 0.08))
+        k.add(C.Part(p, [(1, 3, 2), (2, 3, 0), (0, 3, 1), (0, 1, 2)], color).jshade(k.r, 0.08))
 
 
 def skirt(r, R, h, n, z, color, droop=0.28):
@@ -67,9 +67,9 @@ def tree_pine(k, lod):
     tiers = 4 if lod else 7
     for i in range(tiers):
         t = i / (tiers - 1)
-        z = C.lerp(1.55, 6.75, t ** 0.92)
-        R = C.lerp(2.05, 0.62, t ** 0.85) * r.uniform(0.93, 1.07)
-        h = C.lerp(2.0 if lod else 1.75, 1.35, t)
+        z = C.lerp(1.55, 6.2 if lod else 6.75, t ** 0.92)
+        R = C.lerp(2.2, 0.9, t ** 0.85) if lod else C.lerp(2.05, 0.62, t ** 0.85) * r.uniform(0.93, 1.07)
+        h = C.lerp(2.7, 1.9, t) if lod else C.lerp(1.75, 1.35, t)
         c = spine(z / H)
         n = 5 if lod else (9 if i < 3 else 8 if i < 5 else 6)
         p = skirt(r, R, h, n, 0, 'pine' if i % 2 else 'pine_dark')
@@ -101,7 +101,7 @@ def tree_oak(k, lod):
     if lod:
         puffs = [((-0.2, 0.1, 5.7), (3.9, 3.7, 2.7), 'leaf'), ((1.5, -0.5, 4.5), (3.0, 3.0, 2.1), 'leaf'), ((-1.55, 0.2, 4.35), (3.2, 3.6, 2.1), 'leaf_dark'), ((0.45, 1.5, 4.6), (2.9, 2.6, 2.0), 'leaf_dark')]
     for i, (c, s, col) in enumerate(puffs):
-        m = (5 if i < 1 else 4) if lod else (9 if i == 0 else 8 if i < 5 else 6)
+        m = (6 if i < 1 else 5) if lod else (9 if i == 0 else 8 if i < 5 else 6)
         k.add(C.clump(r, s, m, col, 0.15).light(0.09).rot(r.uniform(-8, 8), r.uniform(-8, 8), 0).move(*c))
     return dict(ao=0.55, ao_dist=1.5)
 
@@ -116,8 +116,8 @@ def frond(r, length, width, rise, droop, seg, color='palm'):
         if i == seg:
             v.append((x, 0, z))
             break
-        w = width * (0.28 + 1.0 * math.sin(math.pi * min(1, t * 0.86 + 0.1))) * (1.0 if i % 2 else 0.62)
-        v += [(x - (0 if i % 2 else 0.05), -w, z - w * 0.55), (x, 0, z + 0.05), (x - (0 if i % 2 else 0.05), w, z - w * 0.55)]
+        w = width * (0.28 + 1.0 * math.sin(math.pi * min(1, t * 0.86 + 0.1))) * (1.08 if i % 2 else 0.45)
+        v += [(x + (0.12 if i % 2 else -0.05), -w, z - w * 0.55), (x, 0, z + 0.05), (x + (0.12 if i % 2 else -0.05), w, z - w * 0.55)]
     for i in range(seg - 1):
         a, b = 3 * i, 3 * i + 3
         f += [(a, b, b + 1, a + 1), (a + 1, b + 1, b + 2, a + 2), (a, a + 2, b + 2, b)]
@@ -140,7 +140,7 @@ def tree_palm(k, lod):
     seg = 3 if lod else 8
     pts = C.bez(ctrl, seg)
     if lod:
-        k.add(C.tube(pts, [0.34, 0.26, 0.2, 0.17], 4, 'bark_pale'))
+        k.add(C.tube(pts, [0.34, 0.26, 0.2, 0.17], 5, 'bark_pale'))
     else:
         for i in range(seg):                                     # overlapping flared rings
             t = i / seg
@@ -153,15 +153,15 @@ def tree_palm(k, lod):
             a = i * 1.257
             k.add(C.rock(r, (0.34, 0.3, 0.26), 9, 'sand', 1).move(math.cos(a) * 0.36, math.sin(a) * 0.36, -0.04))
     top = pts[-1]
-    n = 6 if lod else 9
+    n = 7 if lod else 9
     for i in range(n):
         a = i * 360 / n + r.uniform(-9, 9)
         low = i % 3 == 0
-        fr = frond(r, r.uniform(2.5, 2.9), 0.36 if not lod else 0.42, 0.45 if low else 0.95, 1.9 if low else 1.3, 3 if lod else 6, 'palm' if i % 2 else 'leaf_lime')
+        fr = frond(r, r.uniform(2.5, 2.9), 0.36 if not lod else 0.42, 0.45 if low else 0.95, 1.9 if low else 1.3, 3 if lod else 8, 'palm' if i % 2 else 'leaf_lime')
         k.add(fr.rot(0, 0, a).move(top.x, top.y, top.z - 0.02))
     if not lod:
         for a in (0.4, 2.3, 4.6):
-            k.add(C.ico(0.17, 0, 'wood_dark', 0.55).jshade(r, 0.08).move(top.x + 0.24 * math.cos(a), top.y + 0.24 * math.sin(a), top.z - 0.17))
+            k.add(C.ico(0.25, 0, 'wood_dark', 0.62).jshade(r, 0.08).move(top.x + 0.3 * math.cos(a), top.y + 0.3 * math.sin(a), top.z - 0.26))
         k.add(C.cyl(0.2, 0.05, 0.45, 6, 'palm', shade=0.35).move(top.x, top.y, top.z - 0.1))
     return dict(ao=0.4, ao_dist=1.0)
 
@@ -182,15 +182,18 @@ def tree_dead(k, lod):
     ]
     for i, (p, q) in enumerate(limbs):
         if lod:
-            if i in (4, 7, 8):
+            if i in (4, 8):
                 continue
             p, q = ([p[0], p[2], p[-1]], [q[0], q[2], q[-1]]) if i == 0 else ([p[0], p[-2], p[-1]], [q[0], q[-2], q[-1]])
-        k.add(C.tube(p, q, (4 if i == 0 else 3) if lod else (8 if i == 0 else 5), 'bark_pale' if i else 'wood_grey').jshade(r, 0.08).grad(0, 4.5, -0.1, 0.14))
+        k.add(C.tube(p, q, (5 if i == 0 else 4) if lod else (8 if i == 0 else 5), 'bark_pale' if i else 'wood_grey').jshade(r, 0.08).grad(0, 4.5, -0.1, 0.14))
     if not lod:
         roots(k, 5, 0.33, 0.42, 0.55, 'wood_grey')
         k.add(C.lathe([(0.15, 0), (0.1, 0.05), (0, 0.01)], 6, 'bark_dark', cap0=False, shade=0.3).scale(0.75, 1.3, 1).rot(90, 0, 8).move(0.19, -0.2, 1.15))
+        for (x, y, z), w, h in (((1.0, -0.2, 2.88), 0.34, 0.85), ((-0.72, 0.3, 2.85), 0.36, 0.95), ((-1.22, 0.36, 3.62), 0.24, 0.6), ((-0.15, 0.02, 3.6), 0.3, 0.7), ((0.12, 0.4, 3.85), 0.22, 0.5)):
+            k.add(C.extrude([(-w / 2, 0.04), (-w * 0.42, -h * 0.55), (-w * 0.2, -h * 0.35), (0.02, -h), (w * 0.2, -h * 0.4), (w * 0.4, -h * 0.7), (w / 2, 0.04)], 0.05, 'moss', shade=0.5)
+                  .grad(-h, 0.04, 0.22, -0.05).rot(0, 0, r.uniform(-30, 30)).move(x, y, z))                            # hanging lichen
         for a, z in ((2.6, 0.95), (3.1, 1.15), (2.2, 1.3)):          # shelf mushrooms
-            k.add(C.cyl(0.13, 0.05, 0.07, 6, 'cloth_orange').move(0.1 + 0.22 * math.cos(a), 0.22 * math.sin(a), z))
+            k.add(C.cyl(0.19, 0.07, 0.09, 6, 'cloth_orange').move(0.1 + 0.22 * math.cos(a), 0.22 * math.sin(a), z))
     return dict(ao=0.4, ao_dist=0.8)
 
 
@@ -214,20 +217,20 @@ def ribbed(r, pts, radii, ribs, color='cactus'):
 @model('props', 'cactus', 800, lod=True)
 def cactus(k, lod):
     r = k.r
-    ribs = 3 if lod else 7
+    ribs = 5 if lod else 7
     body = [(0, 0, 0), (0.02, 0, 0.5), (0.03, 0, 1.4), (0.0, 0, 2.3), (0.0, 0, 2.75), (0, 0, 2.98)]
     rad = [0.30, 0.40, 0.42, 0.37, 0.24, 0]
     if lod:
-        body, rad = [body[0], body[2], body[4], body[5]], [0.38, 0.44, 0.32, 0]
+        body, rad = [body[0], body[2], body[4], body[5]], [0.36, 0.44, 0.30, 0]
     k.add(ribbed(r, body, rad, ribs).grad(0, 3, -0.12, 0.08))
     arms = [([(0.3, 0, 1.15), (0.68, 0.02, 1.2), (0.84, 0.03, 1.5), (0.84, 0.03, 2.05), (0.83, 0.03, 2.3)], [0.16, 0.2, 0.21, 0.19, 0]),
             ([(-0.3, 0, 1.5), (-0.6, -0.06, 1.55), (-0.74, -0.08, 1.8), (-0.75, -0.08, 2.4), (-0.75, -0.08, 2.62)], [0.14, 0.17, 0.18, 0.16, 0])]
     for p, q in arms:
         if lod:
-            p, q = [p[0], p[2], p[4]], [q[0], q[2], 0]
-        k.add(ribbed(r, p, q, 2 if lod else 5))
+            p, q = [p[0], p[2], p[3], p[4]], [q[0], q[2], q[3], 0]
+        k.add(ribbed(r, p, q, 3 if lod else 5))
     if not lod:
-        for c, s in (((0.02, 0, 2.95), 1.0), ((0.83, 0.03, 2.27), 0.75), ((-0.75, -0.08, 2.58), 0.7)):   # blossoms
+        for c, s in (((0.02, 0, 2.93), 1.5), ((0.83, 0.03, 2.26), 1.05), ((-0.75, -0.08, 2.57), 1.0)):   # blossoms
             for i in range(5):
                 a = i * 72
                 k.add(C.Part([(0, -0.05, 0), (0.2, 0, 0.12), (0, 0.05, 0), (0.05, 0, 0.09)], [(0, 1, 3), (1, 2, 3), (0, 2, 1)], 'petal_pink', 0.55).scale(s).rot(0, 0, a).move(*c))
@@ -242,15 +245,35 @@ def cactus(k, lod):
     return dict(ao=0.35, ao_dist=0.6)
 
 
+def shard(r, w, d, h):
+    """Ten-triangle stand-in for a crag in LOD meshes."""
+    return C.lathe([(0.5, 0), (0.38, 1)], 4, 'rock', cap0=False, phase=r.uniform(0.3, 0.6)).scale(w * 1.25, d * 1.25, h).light(0.14).grad(0, h, -0.1, 0.12)
+
+
+def strata(k):
+    """Cool foot and warm sunlit crown, so boulders read as layered stone in every biome."""
+    for n, p in enumerate(k.parts):
+        for i, f in enumerate(p.f):
+            up = p.normal(i).z
+            if up > 0.8:
+                p.c[i], p.s[i] = 'stone_warm', [0.66] * len(f)
+            elif up > 0.35:
+                p.c[i], p.s[i] = 'stone_pale', [min(1, q + 0.05) for q in p.s[i]]
+            elif n == 1:
+                p.c[i] = 'slate'
+
+
 @model('props', 'rock_a', 200, lod=True)
 def rock_a(k, lod):
     r = k.r
     if lod:
-        k.add(C.crag(r, 1.95, 1.7, 1.33, 5, 0.1, edge=0.2))
+        k.add(C.crag(r, 1.75, 1.55, 1.33, 5, 0.1, edge=0.2).move(0.1, 0.1, 0), shard(r, 1.0, 0.85, 0.84).rot(0, -5, 20).move(-0.6, -0.36, -0.03))
+        strata(k)
         return dict(ao=0.45, ao_dist=0.8)
     k.add(C.crag(r, 1.75, 1.5, 1.33, 8, 0.12).rot(0, 0, 15).move(0.1, 0.1, 0))
     k.add(C.crag(r, 1.05, 0.9, 0.86, 6, 0.3).rot(5, -7, 40).move(-0.55, -0.32, -0.04))
     k.add(C.crag(r, 0.66, 0.58, 0.42, 5, 0.2).rot(-4, 6, 0).move(0.62, -0.62, -0.03))
+    strata(k)
     return dict(ao=0.5, ao_dist=0.8)
 
 
@@ -258,12 +281,14 @@ def rock_a(k, lod):
 def rock_b(k, lod):
     r = k.r
     if lod:
-        k.add(C.crag(r, 2.9, 2.6, 2.65, 6, 0.14, edge=0.14))
+        k.add(C.crag(r, 2.35, 2.2, 2.65, 6, 0.14, edge=0.14).move(0.2, 0.3, 0), shard(r, 1.6, 1.4, 1.72).rot(0, -5, 20).move(-0.7, -0.5, -0.05))
+        strata(k)
         return dict(ao=0.45, ao_dist=1.2)
     k.add(C.crag(r, 2.3, 2.1, 2.65, 7, 0.14, edge=0.12).move(0.2, 0.3, 0))
     k.add(C.crag(r, 1.7, 1.4, 1.75, 6, 0.25, edge=0.14).rot(5, -5, 30).move(-0.65, -0.45, -0.06))
     k.add(C.crag(r, 1.25, 1.1, 0.95, 5, 0.25).rot(5, 7, 0).move(0.85, -0.85, -0.05))
     k.add(C.crag(r, 0.6, 0.55, 0.4, 5, 0.2).move(-0.25, -1.3, -0.03))
+    strata(k)
     return dict(ao=0.5, ao_dist=1.2)
 
 

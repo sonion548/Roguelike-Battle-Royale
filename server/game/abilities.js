@@ -4,7 +4,7 @@
 // HOW TO AUTHOR A CHARACTER  (shared/data/characters/<id>.js)
 // ============================================================================================
 // export default {
-//   id, name, title, desc, hp, speed, damage,        base stats at level 1 (hp 95-150, speed 6.6-7.6, damage 11-14)
+//   id, name, title, desc, hp, speed, damage,        base stats at level 1 (hp 140-215, speed 6.8-7.7, damage 11-14)
 //   abilities: [[default, alternate...], x4],        slot 0 primary, 1 secondary, 2 utility, 3 special
 //   mastery: { id, name, desc, stats:{}, on:{} },    passive earned with 10 wins, see MASTERY below
 //   todo: [...]                                      optional marker: parts not authored yet
@@ -26,7 +26,8 @@
 //   other: { slot, cdMul?, dmgMul? }                          also change another slot
 // }
 // Paths: 'cd', 'charges' and 'kind' are the ability's own fields, everything else lives in params; dots go
-// deeper ('attack.dmg', 'aura.r', 'bonus.burn'). Changing 'kind' is allowed: the defaults of the new kind fill in.
+// deeper ('attack.dmg', 'aura.r', 'bonus.burn'). Changing 'kind' is allowed: shared parameters stay, those the new
+// kind does not know are dropped, and its defaults fill in the rest.
 //
 // ---- COMMON PARAMS (every kind) --------------------------------------------------------------
 // dmg 0            damage coefficient of each hit
@@ -44,7 +45,7 @@
 // bonusSelfLow 0   +fraction scaled by YOUR missing health (full value at 0 hp)
 // bonusFar 0       +fraction reached at 40 m;  bonusClose 0  +fraction within 5 m
 // bonus {}         +fraction per status on the target: { burn: 0.3, chill: 0.2 }
-// ramp 0           +fraction for each consecutive hit on the same target (max rampMax 5, lost after 3s)
+// ramp 0           +fraction for each earlier hit on the same target (max rampMax 5, lost after 3s without a hit)
 // refund 0         chance that a cast does not use a charge
 // invuln 0         seconds of invulnerability from the cast
 // echo 0           cast again automatically this many times (echoDelay 0.25, echoMul 0.6 damage)
@@ -59,8 +60,8 @@
 //             ricochet 0 (jumps to other enemies; ricochetR 12), bounce 0 (bounces off ground and walls),
 //             homing 0 (turn rate rad/s, 2 soft, 8 hard), splash 0 (explosion radius at impact, splashDmg = coefficient,
 //             0 = same as dmg), split 0 (shards released at impact, splitDmg 0.35), returns false (flies back and hits
-//             again; onCatch effects when it reaches you), trail null (ZONE object left every 3 m)
-// hitscan     range 60, count 1, scatter 0, pierce 0, r 0.25, burst 1, burstGap 0.08
+//             again at returnMul 1 of the damage; onEnd runs where it turns, onCatch when it reaches you), trail null (ZONE object left every 3 m)
+// hitscan     range 60, count 1, spread 8 (fan), scatter 0, pierce 0, r 0.25, burst 1, burstGap 0.08
 // melee       range 3.2, arc 120, hits 1, hitGap 0.14, lunge 0 (forward impulse m/s)
 // cone        range 9, arc 45, hits 1, hitGap 0.12  (like melee but aimed in 3D: breath, spray, shotgun)
 // pull        range 14, arc 30, strength 14: yanks enemies in the cone to you; dmg
@@ -92,7 +93,8 @@
 // ZONE object (trail and effect 'zone'): { zone, r 3, delay 0, dur 3, tick 0.5, dps 0, dmg 0, heal 0, pull 0, onTick, onAlly }
 //
 // ---- EFFECTS (objects in the effect lists) -----------------------------------------------------
-// Fields on all: do; chance 1; icd 0 (min seconds between triggers); every 0 (only each Nth trigger);
+// Fields on all: do; chance 1; icd 0 (min seconds between triggers; all: true lets every target of the same moment
+//   through); every 0 (only each Nth trigger, counted over all targets);
 //   if: '<status>' (target has it) | 'low' (target < 35%) | 'full' (> 90%) | 'selfLow' (you < 40%) | 'barrier' (you have
 //       barrier) | 'player' | 'monster' | 'crit' | 'air' (you are airborne) | 'downed'
 //   at: 'self' to place area effects on the caster instead of the point where it happened
@@ -104,14 +106,14 @@
 //   detonate {id, dmg 0.3, r 0} consume a damage status: dmg x (seconds left x stacks), in radius r if > 0
 // At the point:
 //   explode {r 3, dmg, knock 0, fx, onHit []}           zone {ZONE object fields, follow false}
-//   shards {projectile, count 3, dmg, speed 28, range 16, homing 0, splash 0, aim 'around'|'forward'|'nearest', onHit []}
+//   shards {projectile, count 3, dmg, speed 28, range 16, r 0.3, homing 0, splash 0, pierce 0, aim 'around'|'forward'|'nearest', onHit []}
 //   chain {dmg, jumps 3, r 9, onHit []}                 deploy {deploy params, plus kind 'deploy'|'trap'|'summon'}
 // On yourself:
 //   buff {id, dur 3, power, r 0}      friendly status, r > 0 also for allies nearby
-//   heal {heal 0, pct 0, r 0}         barrier {pct 0, amount 0 (coefficient), r 0}      cleanse {}
+//   heal {heal 0, pct 0, r 0}         barrier {pct 0, amount 0 (coefficient), r 0}      cleanse {r 0}
 //   cd {slot, sec 1 | frac}           slot 0-3 | 'self' | 'others' | 'all': shorten the running cooldown
 //   charge {slot 'self', n 1}         give charges back (up to the maximum)
-//   empower {slot 0-3 | 'any', mul 1.5, n 1, dur 6}     next n casts deal mul x damage
+//   empower {slot 0-3 | 'self' | 'any', mul 1.5, n 1, dur 6}     next n casts deal mul x damage
 //   recast {mul 0.5, delay 0.2, slot 'self'}            fire the ability again for free
 //   gold {n}                          hop {v 9} small jump
 //
@@ -130,7 +132,7 @@
 import { ANIM } from '../../shared/protocol.js';
 import { MUZZLE_HEIGHT, EYE_HEIGHT, BTN, LIFE, clamp } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS, FX_IDS } from '../../shared/data/ids.js';
-import { STATUS_IDS, applyStatus, hit, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hasStatus, stacksLeft, clearStatus, cleanse } from './combat.js';
+import { STATUS_IDS, applyStatus, hit, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
 import { spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
 import { runHooks } from './items.js';
 
@@ -156,9 +158,9 @@ const DEPLOY = {
 export const KINDS = {
   projectile: {
     anim: 'Attack1', fx: 'shoot', cast: castProjectile,
-    def: { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, returns: false, trail: null },
+    def: { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, returns: false, returnMul: 1, trail: null },
   },
-  hitscan: { anim: 'Attack1', fx: 'shoot', cast: castHitscan, def: { range: 60, count: 1, scatter: 0, pierce: 0, r: 0.25, burst: 1, burstGap: 0.08 } },
+  hitscan: { anim: 'Attack1', fx: 'shoot', cast: castHitscan, def: { range: 60, count: 1, spread: 8, scatter: 0, pierce: 0, r: 0.25, burst: 1, burstGap: 0.08 } },
   melee: { anim: 'Attack1', fx: 'swing', cast: castMelee, def: { range: 3.2, arc: 120, hits: 1, hitGap: 0.14, lunge: 0 } },
   cone: { anim: 'Cast', fx: 'cone', cast: castMelee, def: { range: 9, arc: 45, hits: 1, hitGap: 0.12, lunge: 0 } },
   pull: { anim: 'Cast', fx: 'pull', cast: castPull, def: { range: 14, arc: 30, strength: 14 } },
@@ -178,7 +180,7 @@ export const KINDS = {
 };
 
 // Fields of every effect, with defaults. Also used to validate data.
-const EFFECT_COMMON = { do: '', chance: 1, icd: 0, every: 0, if: '', at: '', ofSlot: -1 };
+const EFFECT_COMMON = { do: '', chance: 1, icd: 0, all: false, every: 0, if: '', at: '', ofSlot: -1 };
 export const EFFECTS = {
   status: { id: 'burn', dur: 3, power: -1 },
   dmg: { dmg: 0.3 },
@@ -189,13 +191,13 @@ export const EFFECTS = {
   detonate: { id: 'burn', dmg: 0.3, r: 0 },
   explode: { r: 3, dmg: 0.5, knock: 0, knockUp: 0, fx: 'explode', onHit: [] },
   zone: { ...ZONE_DEF },
-  shards: { projectile: 'spark', count: 3, dmg: 0.3, speed: 28, range: 16, homing: 0, splash: 0, pierce: 0, aim: 'around', onHit: [] },
+  shards: { projectile: 'spark', count: 3, dmg: 0.3, speed: 28, range: 16, r: 0.3, homing: 0, splash: 0, pierce: 0, aim: 'around', onHit: [] },
   chain: { dmg: 0.4, jumps: 3, r: 9, onHit: [] },
   deploy: { kind: 'deploy', dmg: 0, onHit: [], onEnd: [], onKill: [], ...DEPLOY, trap: false },
   buff: { id: 'haste', dur: 3, power: -1, r: 0 },
   heal: { heal: 0, pct: 0, r: 0 },
   barrier: { pct: 0, amount: 0, r: 0 },
-  cleanse: {},
+  cleanse: { r: 0 },
   cd: { slot: 'self', sec: 1, frac: 0 },
   charge: { slot: 'self', n: 1 },
   empower: { slot: 0, mul: 1.5, n: 1, dur: 6 },
@@ -203,7 +205,8 @@ export const EFFECTS = {
   gold: { n: 5 },
   hop: { v: 9 },
 };
-const CONDS = new Set(['', 'low', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', ...STATUS_IDS]);
+let condSet = null; // built on first use: combat.js and this file import each other
+const conds = () => (condSet ??= new Set(['', 'low', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', ...STATUS_IDS]));
 
 // ---- building a spec from an ability and its upgrades ----------------------------------------
 
@@ -238,7 +241,7 @@ function setPath(root, path, v) {
 // Turns raw effects into ready-to-run ones: defaults, own counters, and a parameter block for the damage they deal.
 export function compileEffects(list) {
   return list.map((e) => {
-    const c = { ...EFFECT_COMMON, ...clone(EFFECTS[e.do]), ...clone(e), last: -1e9, n: 0 };
+    const c = { ...EFFECT_COMMON, ...clone(EFFECTS[e.do]), ...clone(e), last: -1e9, seen: 0 };
     for (const k of LISTS) if (Array.isArray(c[k])) c[k] = compileEffects(c[k]);
     if (c.attack) c.attack = compileAttack(c.attack);
     if (c.aura) c.aura = compileAura(c.aura);
@@ -283,7 +286,10 @@ export function buildSpec(ability, upgrades = []) {
   let kind = ability.kind;
   for (const u of upgrades) if (u.mods.set && u.mods.set.kind) kind = u.mods.set.kind;
   const K = KINDS[kind];
-  const root = { cd: ability.cd, charges: ability.charges || 1, params: { ...clone(COMMON), ...clone(K.def), ...clone(ability.params) } };
+  const own = clone(ability.params);
+  // An upgrade that turns the ability into another kind keeps only the parameters that kind understands.
+  if (kind !== ability.kind) for (const k in own) if (!(k in COMMON) && !(k in K.def)) delete own[k];
+  const root = { cd: ability.cd, charges: ability.charges || 1, params: { ...clone(COMMON), ...clone(K.def), ...own } };
   const where = (path) => (path === 'cd' || path === 'charges' ? root : root.params);
   for (const u of upgrades) for (const p in u.mods.set || {}) if (p !== 'kind') setPath(where(p), p, clone(u.mods.set[p]));
   for (const u of upgrades) for (const p in u.mods.add || {}) setPath(where(p), p, (getPath(where(p), p) || 0) + u.mods.add[p]);
@@ -297,7 +303,7 @@ export function buildSpec(ability, upgrades = []) {
   if (P.attack) P.attack = compileAttack(P.attack);
   if (P.aura) P.aura = compileAura(P.aura);
   if (P.trail) P.trail = compileZone(P.trail);
-  P.count = Math.round(P.count || 1);
+  if (P.count !== undefined) P.count = Math.max(1, Math.round(P.count));
   return { id: ability.id, slot: ability.slot, kind, cd: Math.max(0.1, root.cd), charges: Math.max(1, Math.round(root.charges)), P, K };
 }
 
@@ -332,7 +338,7 @@ export function rebuildSpecs(p) {
 
 export function effectiveCd(p, slot) {
   const spec = p.specs[slot];
-  if (slot === 0) return spec.cd / (p.stats.haste * (p.sm ? 1 + p.statusPower('swift') : 1));
+  if (slot === 0) return spec.cd / (p.stats.haste * (1 + statusPower(p, 'swift')));
   return spec.cd * (1 - p.stats.cdr);
 }
 export function maxCharges(p, slot) {
@@ -342,6 +348,7 @@ export function maxCharges(p, slot) {
 export function tickCooldowns(p, dt) {
   for (let s = 0; s < 4; s++) {
     const max = maxCharges(p, s);
+    p.over[s] = 0;
     if (p.charges[s] >= max) {
       p.charges[s] = max;
       p.cds[s] = 0;
@@ -350,6 +357,7 @@ export function tickCooldowns(p, dt) {
     p.cds[s] -= dt;
     if (p.cds[s] <= 0) {
       p.charges[s]++;
+      p.over[s] = Math.max(-dt, p.cds[s]); // time wasted by the tick grid: taken off the next cooldown if cast now
       p.cds[s] = p.charges[s] < max ? Math.max(0, p.cds[s] + effectiveCd(p, s)) : 0;
     }
   }
@@ -360,7 +368,7 @@ const BTNS = [BTN.PRIMARY, BTN.SECONDARY, BTN.UTILITY, BTN.SPECIAL];
 
 export function handleCasting(m, p, btn) {
   if (p.channel && !(btn & BTNS[p.channel.c.slot])) p.channel.left = 0;
-  if (!(btn & 15) || p.life !== LIFE.ALIVE || p.dropping || p.sm & m.CC_STUN) return;
+  if (!(btn & 15) || p.life !== LIFE.ALIVE || p.dropping || p.sm & M_STUN) return;
   for (let k = 0; k < 4; k++) {
     const s = ORDER[k];
     if (btn & BTNS[s]) tryCast(m, p, s);
@@ -370,13 +378,13 @@ export function handleCasting(m, p, btn) {
 export function tryCast(m, p, slot) {
   if (p.charges[slot] < 1) return false;
   if (slot === 2) {
-    if (p.sm & m.CC_ROOT || p.dash) return false;
+    if (p.sm & M_ROOT || p.dash) return false;
     if (p.channel) p.channel.left = 0;
   } else if (p.lock > 0 || p.channel) return false;
   const spec = p.specs[slot];
   const P = spec.P;
   if (!(P.refund > 0 && m.rng.chance(P.refund))) {
-    if (p.charges[slot] >= maxCharges(p, slot)) p.cds[slot] = effectiveCd(p, slot);
+    if (p.charges[slot] >= maxCharges(p, slot)) p.cds[slot] = effectiveCd(p, slot) + p.over[slot];
     p.charges[slot]--;
   }
   // Fast primaries must not be throttled by their own animation lock.
@@ -398,7 +406,7 @@ export function tryCast(m, p, slot) {
   m.stats(p, 'casts', 1);
   if (P.windup > 0) {
     m.after(P.windup, () => {
-      if (p.life === LIFE.ALIVE && !(p.sm & m.CC_STUN)) execCast(m, p, spec, mul, 0);
+      if (p.life === LIFE.ALIVE && !(p.sm & M_STUN)) execCast(m, p, spec, mul, 0);
     });
   } else execCast(m, p, spec, mul, 0);
   for (let i = 1; i <= P.echo; i++) repeatCast(m, p, slot, mul * P.echoMul, P.windup + P.echoDelay * i);
@@ -409,7 +417,7 @@ export function tryCast(m, p, slot) {
 // Free copy of an ability (echo, items). Movement abilities are not repeated: that would drag the player around.
 export function repeatCast(m, p, slot, mul, delay) {
   m.after(delay, () => {
-    if (p.life !== LIFE.ALIVE || p.sm & m.CC_STUN) return;
+    if (p.life !== LIFE.ALIVE || p.sm & M_STUN) return;
     const spec = p.specs[slot];
     if (spec.kind === 'beam' && p.channel) return;
     execCast(m, p, spec, mul, 1);
@@ -418,7 +426,7 @@ export function repeatCast(m, p, slot, mul, delay) {
 
 function execCast(m, p, spec, mul, depth) {
   const c = makeCtx(m, p, spec, mul, depth);
-  if (spec.kind !== 'stealth' && p.sm & m.F_STEALTH && spec.slot !== 2) m.breakStealth(p, c);
+  if (spec.kind !== 'stealth' && p.sm & M_STEALTH && spec.slot !== 2) m.breakStealth(p, c);
   const fx = c.P.fx || spec.K.fx;
   if (fx !== 'none') m.fx(fx, p.id, c.ox, c.oy, c.oz, c.ox + c.dx * 3, c.oy + c.dy * 3, c.oz + c.dz * 3, c.P.r || c.P.range || 1);
   if (c.P.onCast.length) runEffects(m, c.P.onCast, c, null, p.x, p.y, p.z, null);
@@ -534,8 +542,8 @@ function shots(m, c) {
   const P = c.P;
   for (let i = 0; i < P.count; i++) {
     let { dx, dy, dz } = c;
-    if (P.scatter) {
-      const a = (m.rng.next() - 0.5) * P.scatter * DEG;
+    if (P.scatter || P.count > 1) {
+      const a = (P.count > 1 ? (i / (P.count - 1) - 0.5) * P.spread : 0) * DEG + (m.rng.next() - 0.5) * P.scatter * DEG;
       const ca = Math.cos(a);
       const sa = Math.sin(a);
       const nx = dx * ca - dz * sa;
@@ -554,7 +562,6 @@ function shots(m, c) {
 }
 
 // Damages enemies along a ray, nearest first. Returns how far it went.
-const lineHits = [];
 export function lineHit(m, c, ox, oy, oz, dx, dy, dz, range, r, pierce, dmg, proc) {
   const w = m.world.raycast(ox, oy, oz, dx, dy, dz, range);
   let len = w >= 0 ? w : range;
@@ -575,7 +582,6 @@ export function lineHit(m, c, ox, oy, oz, dx, dy, dz, range, r, pierce, dmg, pro
     hit(m, c, u, dmg, ox + dx * t, oy + dy * t, oz + dz * t, proc);
     if (i === pierce) len = t;
   }
-  lineHits.length = 0;
   return len;
 }
 
@@ -713,7 +719,7 @@ export function updateChannel(m, p, dt) {
     m.fx(P.fx || 'beam', p.id, c.ox, c.oy, c.oz, ch.ex, ch.ey, ch.ez, P.r);
     m.playAnim(p, P.anim || 'Cast', 0.3, true);
   }
-  if (ch.left <= 0 || p.life !== LIFE.ALIVE || p.sm & m.CC_STUN) {
+  if (ch.left <= 0 || p.life !== LIFE.ALIVE || p.sm & M_STUN) {
     p.channel = null;
     if (P.onEnd.length && ch.ex !== undefined) runEffects(m, P.onEnd, ch.c, null, ch.ex, ch.ey, ch.ez, null);
   }
@@ -880,7 +886,7 @@ export function updateDash(m, p, dt) {
     D.trail -= len;
     if (D.trail <= 0) {
       D.trail = 2.5;
-      spawnZone(m, subCtx(c, P.trail.P, p.x, p.y, p.z), P.trail, p.x, p.y, p.z);
+      spawnZone(m, subCtx(c, P.trail.P, p.x, p.y, p.z), P.trail, p.x, m.world.groundAt(p.x, p.z, p.y), p.z);
     }
   }
   D.lx = p.x;
@@ -1035,7 +1041,7 @@ function condOk(m, e, c, tgt, info) {
     case 'downed': return !!tgt && !!tgt.isPlayer && tgt.life !== LIFE.ALIVE;
     case 'crit': return !!info && !!info.crit;
     case 'air': return !p.grounded;
-    default: return !!tgt && hasStatus(tgt, e.if);
+    default: return !!tgt && hadStatus(tgt, e.if);
   }
 }
 
@@ -1047,8 +1053,8 @@ export function runEffects(m, list, c, tgt, x, y, z, info) {
   for (let i = 0; i < list.length; i++) {
     const e = list[i];
     if (!condOk(m, e, c, tgt, info)) continue;
-    if (e.every && ++e.n % e.every !== 0) continue;
-    if (e.icd && m.time - e.last < e.icd) continue;
+    if (e.every && ++e.seen % e.every !== 0) continue;
+    if (e.icd && m.time - e.last < e.icd && !(e.all && m.time === e.last)) continue;
     if (e.chance < 1 && !m.rng.chance(e.chance)) continue;
     e.last = m.time;
     if (e.at === 'self') runEffect(m, e, c, tgt, c.p.x, c.p.y, c.p.z);
@@ -1083,13 +1089,14 @@ function runEffect(m, e, c, tgt, x, y, z) {
       if (tgt) cullUnit(m, src, tgt, e.below, c.slot, c.depth);
       break;
     case 'spread':
-      if (tgt && hasStatus(tgt, e.id)) {
+      if (tgt && hadStatus(tgt, e.id)) {
         const s = tgt.st[STATUS_IDS.indexOf(e.id)];
+        const alive = s.n > 0; // a dead player's statuses are already cleared: fall back to the defaults
         const buf = m.grab();
         m.query(x, z, e.r, buf);
         for (let i = 0; i < buf.length; i++) {
           const u = buf[i];
-          if (u !== tgt && isHostile(m, p, u) && Math.hypot(u.x - x, u.z - z) <= e.r) applyStatus(m, u, e.id, Math.max(1.5, s.t), s.raw, src, c.slot, 1);
+          if (u !== tgt && isHostile(m, p, u) && Math.hypot(u.x - x, u.z - z) <= e.r) applyStatus(m, u, e.id, alive ? Math.max(1.5, s.t) : 3, alive ? s.raw : -1, src, c.slot, 1);
         }
         m.free(buf);
       }
@@ -1120,7 +1127,9 @@ function runEffect(m, e, c, tgt, x, y, z) {
       const fan = e.aim === 'around' ? 6.283 : 0.5;
       for (let i = 0; i < e.count; i++) {
         const a = base + (e.count > 1 ? (i / (e.aim === 'around' ? e.count : e.count - 1) - (e.aim === 'around' ? 0 : 0.5)) * fan : 0);
-        const pr = spawnProjectile(m, sc, e, x, y + 1, z, Math.sin(a), 0.04, Math.cos(a), e.dmg);
+        // forward shots follow the aim up and down as well
+        const up = e.aim === 'forward' ? c.dy / Math.max(0.2, Math.hypot(c.dx, c.dz)) : 0.04;
+        const pr = spawnProjectile(m, sc, e, x, y + 1, z, Math.sin(a), up, Math.cos(a), e.dmg);
         if (tgt) pr.hits.push(tgt.id);
       }
       break;
@@ -1132,9 +1141,10 @@ function runEffect(m, e, c, tgt, x, y, z) {
     }
     case 'deploy':
       for (let i = 0; i < e.count; i++) {
-        const a = m.rng.next() * 6.283;
-        const o = e.count > 1 || !e.trap ? 1.5 : 0;
-        spawnDeploy(m, subCtx(c, e.P, x, y, z), e, x + Math.cos(a) * o, m.world.groundAt(x + Math.cos(a) * o, z + Math.sin(a) * o, y + 1), z + Math.sin(a) * o);
+        // one object goes in front of the caster, several spread around the point
+        const a = e.count === 1 ? Math.atan2(c.dx, c.dz) : (i / e.count) * 6.283;
+        const o = e.count === 1 && Math.hypot(x - p.x, z - p.z) > 1 ? 0 : e.count > 1 ? 1.5 : 2.5;
+        spawnDeploy(m, subCtx(c, e.P, x, y, z), e, x + Math.sin(a) * o, m.world.groundAt(x + Math.sin(a) * o, z + Math.cos(a) * o, y + 1), z + Math.cos(a) * o);
       }
       break;
     case 'buff':
@@ -1147,7 +1157,7 @@ function runEffect(m, e, c, tgt, x, y, z) {
       allies(m, p, e.r, (u) => addBarrier(m, u, e.pct * u.maxHp + e.amount * src.dmg, src));
       break;
     case 'cleanse':
-      cleanse(p);
+      allies(m, p, e.r, cleanse);
       break;
     case 'cd':
       if (!p.isPlayer) break;
@@ -1208,7 +1218,7 @@ export function validateEffects(errs, where, list) {
     if (!def) return void errs.push(`${w}: unknown effect '${e.do}'`);
     checkKeys(errs, `${w} ${e.do}`, e, { ...EFFECT_COMMON, ...def });
     checkIds(errs, w, e);
-    if (e.if && !CONDS.has(e.if)) errs.push(`${w}: unknown condition '${e.if}'`);
+    if (e.if && !conds().has(e.if)) errs.push(`${w}: unknown condition '${e.if}'`);
     if (['status', 'buff', 'spread', 'detonate'].includes(e.do) && e.id && !STATUS_IDS.includes(e.id)) errs.push(`${w}: unknown status '${e.id}'`);
     for (const k of LISTS) if (e[k]) validateEffects(errs, `${w}.${k}`, e[k]);
   });

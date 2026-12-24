@@ -1,10 +1,12 @@
 {
-  "name": "Game.Runtime",
-  "rootNamespace": "Game",
-  "references": [
-    "Unity.InputSystem",
-    "Unity.RenderPipelines.Core.Runtime",
-    "Unity.RenderPipelines.Universal.Runtime"
-  ],
-  "autoReferenced": true
+    "name": "Game.Runtime",
+    "rootNamespace": "Game",
+    "references": [
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "UniTask",
+        "LitMotion"
+    ],
+    "autoReferenced": true
 }

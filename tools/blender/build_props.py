@@ -2,9 +2,12 @@
 
     tools/blender/.venv/bin/python tools/blender/build_props.py [name ...]
     tools/blender/.venv/bin/python tools/blender/build_props.py --list
+    tools/blender/.venv/bin/python tools/blender/build_props.py --render NAME [out.png]
+        contact sheet of one model (front, side, back, LOD, true gameplay sizes); exports nothing
 """
 import os
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
@@ -14,6 +17,16 @@ from props import MODELS, build  # noqa: E402
 def main(names):
     if names == ['--list']:
         print('\n'.join(MODELS))
+        return 0
+    if names[:1] == ['--render']:
+        from props.preview import sheet
+        name = names[1]
+        if name not in MODELS:
+            print('unknown model:', name, file=sys.stderr)
+            return 2
+        out = os.path.abspath(names[2]) if len(names) > 2 else os.path.join(tempfile.gettempdir(), name + '.png')
+        sheet(name, out)
+        print('RENDER', out)
         return 0
     unknown = [n for n in names if n not in MODELS]
     if unknown:

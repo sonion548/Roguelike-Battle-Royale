@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galebreak</title>
+  <meta name="description" content="A browser roguelike battle royale. Raid camps, crack chests, build your kit, outlast the storm.">
+  <meta name="theme-color" content="#0f1a20">
+  <link rel="icon" href="/shell/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/shell/fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shell/shell.css">
+  <script type="module" src="/shell/boot.js"></script>
+</head>
+<body>
+  <canvas id="game" tabindex="-1" aria-label="Galebreak game view"></canvas>
+  <main id="cover">
+    <div class="storm" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="card">
+      <h1>Galebreak</h1>
+      <p id="status" role="status">Starting up</p>
+      <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      <p id="detail"></p>
+      <button id="retry" type="button" hidden>Try again</button>
+    </div>
+    <ul class="keys" aria-label="Controls">
+      <li><kbd>W A S D</kbd> move</li>
+      <li><kbd>Mouse</kbd> aim and attack</li>
+      <li><kbd>Shift</kbd> utility</li>
+      <li><kbd>R</kbd> special</li>
+      <li><kbd>E</kbd> chests and revives</li>
+      <li><kbd>1 2 3</kbd> pick an upgrade</li>
+    </ul>
+    <noscript><p class="card">Galebreak needs JavaScript to run.</p></noscript>
+  </main>
+</body>
+</html>

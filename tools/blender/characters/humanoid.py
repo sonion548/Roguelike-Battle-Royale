@@ -269,7 +269,7 @@ def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan"
     if iris:
         ix = ex - 0.004
         b.decal(P, clip_in(disc(ix, ez + 0.001, iris_r, 12)), iris, eps=0.0048, shade=0.5, **kw)
-        b.decal(P, clip_in(disc(ix, ez + 0.001, iris_r * 0.55)), pupil, eps=0.0058, shade=0.3, **kw)
+        b.decal(P, clip_in(disc(ix, ez + 0.001, iris_r * 0.58)), pupil, eps=0.0058, shade=0.3, **kw)
         b.decal(P, clip_in(disc(ix + 0.006, ez + 0.0075, 0.0042, 6)), "white", eps=0.0068, shade=1.0,
                 spread=(1.0,), origin=org)
         b.decal(P, clip_in(disc(-ix + 0.006, ez + 0.0075, 0.0042, 6)) if False else
@@ -337,11 +337,11 @@ def add_hand(b, body, side="both", palm="skin_tan", finger=None, curl=1.0, sprea
             z = lerp(c[k][1], a[k][1], curl)
             x = 0.08 + (x - 0.08) * ln
             pts.append((x, y * (1 + spread * k * 0.35), z))
-        parts.append((sweep(pts, [r * 0.95, r * 1.08, r * 1.05, r, r * 0.72], n=6, up=(0, 0, 1), dome=0.8), finger))
+        parts.append((sweep(pts, [r * 0.95, r * 1.08, r * 1.05, r, r * 0.80], n=5, up=(0, 0, 1), dome=0.8), finger))
     th = [(0.022, -0.030, -0.004), (0.050, -0.058, -0.018), (0.082, -0.060, -0.044), (0.106, -0.040, -0.068)]
     to = [(0.022, -0.030, -0.004), (0.048, -0.062, -0.012), (0.080, -0.082, -0.020), (0.110, -0.092, -0.028)]
     pts = [tuple(lerp(q, p, curl) for p, q in zip(a, c)) for a, c in zip(th, to)]
-    parts.append((sweep(pts, [0.017, 0.0185, 0.0165, 0.011], n=6, up=(0, 0, 1), dome=0.8), finger))
+    parts.append((sweep(pts, [0.017, 0.0185, 0.0165, 0.011], n=5, up=(0, 0, 1), dome=0.8), finger))
     for i, (g, c) in enumerate(parts):
         g = g.scale(s).move(o.x, o.y, o.z)
         if side == "right":
@@ -350,7 +350,8 @@ def add_hand(b, body, side="both", palm="skin_tan", finger=None, curl=1.0, sprea
             b.add(g, c, "LeftHand", shade=shade, mirror=side == "both", name="hand", angle=50)
 
 
-def add_boot(b, body, color="leather", sole="darkleather", shade=0.5, h=0.0, w=1.0, toe_up=0.0, point=0.0, length=1.0):
+def add_boot(b, body, color="leather", sole="darkleather", shade=0.5, h=0.0, w=1.0, toe_up=0.0, point=0.0, length=1.0,
+             toe=None):
     """Foot from heel to toe with a separate, slightly larger sole."""
     o = body["LeftFoot"]
     k = body.foot_s
@@ -368,7 +369,11 @@ def add_boot(b, body, color="leather", sole="darkleather", shade=0.5, h=0.0, w=1
         sw = hw * w * k + 0.008
         ys = yy + (0.008 if y > 0.08 else (-0.010 if y < -0.18 else 0))
         sole_r.append([V((o.x + a * sw, ys, c + lift)) for a, c in [(-0.94, 0.0), (-1, 0.026), (1, 0.026), (0.94, 0.0)]])
-    b.add(stitch(rings), color, body.w_foot, shade=shade, mirror=True, name="boot", angle=55)
+    g = stitch(rings)
+    if toe:
+        g.tag = ["toe" if all(g.v[i].y < -0.09 * k for i in q) else t for q, t in zip(g.f, g.tag)]
+        color = {"": color, "toe": toe}
+    b.add(g, color, body.w_foot, shade=shade, mirror=True, name="boot", angle=55)
     b.add(stitch(sole_r), sole, body.w_foot, shade=0.45, mirror=True, name="boot", angle=30)
 
 
@@ -405,23 +410,22 @@ def add_arms(b, body, color, r0=0.062, r1=0.050, r2=0.046, r3=0.034, n=10, shade
     b.add(g, color, body.w_arm, shade=shade, mirror=True, name="arms", angle=60)
 
 
-def ring_plate(cx, cy, z0, z1, rx, ry, a0, a1, n=8, m=3, thick=0.012, flare=0.0, bulge=0.0, border=1, p=2.2):
-    """Curved plate wrapped round a vertical ellipse from angle a0 to a1 (degrees, 0 = front, + = left)."""
+def ring_plate(cx, cy, z0, z1, rx, ry, a0, a1, n=6, m=3, thick=0.012, flare=0.0, bulge=0.0, border=1, p=2.2, bw=0.10,
+               bv=0.12, back=False, edge=None):
+    """Curved plate wrapped round a vertical ellipse from angle a0 to a1 (degrees, 0 = front, + = left).
+    edge(u) moves the lower rim, for points and scallops."""
+    e = 2 / p
+
     def fn(u, v):
         a = math.radians(lerp(a0, a1, u))
         k = 1 + flare * v + bulge * math.sin(math.pi * v)
-        e = 2 / p
-        return (cx + rx * k * kit.spow(math.sin(a), e), cy - ry * k * kit.spow(math.cos(a), e), lerp(z1, z0, v))
-    g = patch(lambda u, v: fn(1 - u, v), n, m, thick, border)
-    return orient(g, V((cx, cy, (z0 + z1) / 2)))
+        z = lerp(z1, z0 + (edge(u) if edge else 0), v)
+        return (cx + rx * k * kit.spow(math.sin(a), e), cy - ry * k * kit.spow(math.cos(a), e), z)
+    return patch(fn, n, m, thick, border, bw=bw, bv=bv, away=(cx, cy, (z0 + z1) / 2), back=back)
 
 
-def orient(g, centre):
-    """Make sure a thick plate's field faces away from `centre` (rebuild order is symmetric)."""
-    return g
-
-
-def dome_plate(c, r, el0, el1, az0, az1, nu=8, nv=4, thick=0.014, border=1, axis=(1, 0, 0), up=(0, 0, 1), fn=None):
+def dome_plate(c, r, el0, el1, az0, az1, nu=8, nv=4, thick=0.014, border=1, axis=(1, 0, 0), up=(0, 0, 1), bw=0.0,
+               bv=0.14, back=False, fn=None):
     """Patch of an ellipsoid around `axis`: el = angle from the axis, az = angle round it (0 = up)."""
     m = kit.frame((0, 0, 0), axis, up).to_3x3()
     c = V(c)
@@ -429,18 +433,35 @@ def dome_plate(c, r, el0, el1, az0, az1, nu=8, nv=4, thick=0.014, border=1, axis
     def f(u, v):
         el, az = math.radians(lerp(el0, el1, v)), math.radians(lerp(az0, az1, u))
         p = V((math.sin(el) * math.cos(az) * r[0], math.sin(el) * math.sin(az) * r[1], math.cos(el) * r[2]))
-        if fn:
-            p = fn(p, u, v)
-        return c + m @ p
-    # field must face outwards: test the winding once
-    g = patch(f, nu, nv, thick, border)
-    i = next(k for k, t in enumerate(g.tag) if t in ("", "trim"))
-    q = g.f[i]
-    nrm = (g.v[q[1]] - g.v[q[0]]).cross(g.v[q[2]] - g.v[q[0]])
-    mid = sum((g.v[k] for k in q), V()) / len(q)
-    if nrm.dot(mid - c) < 0:
-        g = patch(lambda u, v: f(1 - u, v), nu, nv, thick, border)
-    return g
+        return c + m @ (fn(p, u, v) if fn else p)
+    return patch(f, nu, nv, thick, border, bw=bw, bv=bv, away=c, back=back)
+
+
+def feather(length=0.12, width=0.045, ridge=0.010, bend=0.0, blunt=0.0):
+    """Leaf-like plume along +Z with a raised spine on -Y. 12 triangles. Tags: '', 'tip', 'back'."""
+    L, w = length, width / 2
+    y = lambda t: bend * t * t
+    v = [(0, 0, 0), (-w, y(.35), .35 * L), (w, y(.35), .35 * L), (-w * .82, y(.74), .74 * L), (w * .82, y(.74), .74 * L),
+         (w * blunt, y(1), L), (0, y(.35) - ridge, .35 * L), (0, y(.74) - ridge * .9, .74 * L)]
+    f = [(0, 6, 1), (0, 2, 6), (1, 6, 7, 3), (6, 2, 4, 7), (3, 7, 5), (7, 4, 5), (0, 1, 3, 5, 4, 2)]
+    return Geo(v, f, ["", "", "", "", "tip", "tip", "back"]).outward()
+
+
+def along(p, d, n, g):
+    """Place geometry built along +Z (front -Y) at p pointing to d with its front facing n."""
+    x = V(d).cross(V(n))
+    return g.xf(kit.frame(p, d, x if x.length > 1e-6 else None))
+
+
+def lock(pts, r, n=6, flat=0.6, sub=1, up=(0, -1, 0), sec=None):
+    """Tapered curl of hair. r = widths per point."""
+    return sweep(pts, [(q, q * flat) for q in r], n=n, sec=sec, up=up, sub=sub, dome=0.6)
+
+
+def add_neck(b, body, color, r=(0.062, 0.054, 0.056), shade=0.42):
+    n, h = body["Neck"].z, body["Head"].z
+    b.add(sweep([(0, 0.004, n - 0.05), (0, -0.002, (n + h) / 2 - 0.01), (0, -0.008, h + 0.04)], r, n=10, up=(0, 1, 0)), color,
+          body.w_neck, name="head", shade=shade)
 
 
 # ------------------------------------------------------------------ pose solver
@@ -451,14 +472,14 @@ class Human(Skeleton):
     Wp Wu Wf Ww (free weapon) with Ron/Lon (hand on haft 0..1) at offsets Rd/Ld | shL shR | Apos Arot.
     Hand and weapon positions are written for the 1.8 m base body and scale with chest height."""
 
-    def __init__(self, body, cloth=None, weapon_driven=False, aux=None):
+    def __init__(self, body, cloth=None, weapon_driven=False, hooks=None):
         iks = {}
         for s, x in (("Left", 1), ("Right", -1)):
             iks[s + "Hand"] = (s + "UpperArm", s + "LowerArm", (0, 1, 0))
             iks[s + "Foot"] = (s + "UpperLeg", s + "LowerLeg", (0, -1, 0))
         super().__init__(body.b, iks, dict(chain=CLOTH, anchor="Chest", **(cloth or {})) if "anchor" not in (cloth or {})
                          else dict(chain=CLOTH, **cloth))
-        self.body, self.driven, self.aux = body, weapon_driven, aux
+        self.body, self.driven, self.hooks = body, weapon_driven, hooks or {}
 
     def solve(self, p, over=None):
         B = self.body
@@ -504,10 +525,12 @@ class Human(Skeleton):
                 pos = place(p[c + "p"], ww)
                 rot = weapon_frame(turn(p[c + "u"], ww), turn(p[c + "f"], ww))
             if W and on > 0:
-                hp = W[0] + W[1].col[2] * p.get(c + "d", (0.0,))[0] * k
+                ox, oy = p.get(c + "o", (0.0, 0.0))  # grip offset beside the haft (gun fore-ends)
+                hp = W[0] + W[1] @ V((ox, oy, p.get(c + "d", (0.0,))[0])) * k
                 u = W[1].col[2]
                 f = hp - shw
-                f = (f - u * f.dot(u)) * 1.6 - W[1].col[1] * 0.12
+                free = p.get(c + "free", (1.0,))[0]  # 1: the wrist turns freely round the haft, 0: locked to it
+                f = (f - u * f.dot(u)) * 1.6 * free - W[1].col[1] * lerp(1.0, 0.12, free)
                 m = weapon_frame(u, f)
                 if pos is None or on >= 0.999:
                     pos, rot = hp, m
@@ -550,6 +573,6 @@ class Human(Skeleton):
         if W:
             rest = weapon_frame((0, -1, 0), (-1, 0, 0))
             over["WeaponRight"] = lambda out, pose: (W[1] @ rest.transposed(), W[0], V((1, 1, 1)))
-        if self.aux:
-            over["Aux"] = lambda out, pose: self.aux(self, out, p)
+        for bone, fn in self.hooks.items():
+            over[bone] = lambda out, pose, fn=fn: fn(self, out, p)
         return super().solve(q, over)

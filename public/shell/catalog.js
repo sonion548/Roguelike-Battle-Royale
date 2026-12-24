@@ -18,7 +18,7 @@ function upgrades(ability) {
 
 function ability(a, slot, index) {
   return {
-    id: str(a.id), name: str(a.name), desc: str(a.desc), slot, cd: num(a.cd), charges: num(a.charges, 1),
+    id: str(a.id), name: str(a.name), desc: str(a.desc), slot, cd: num(a.cd), kind: str(a.kind), charges: num(a.charges, 1),
     unlock: str(a.unlock), isDefault: index === 0 || !a.unlock, upgrades: upgrades(a),
   };
 }
@@ -67,7 +67,7 @@ export function buildCatalog(data) {
     items: values(pick(data, 'ITEMS', 'items')).map((i) => ({
       id: str(i.id), name: str(i.name), desc: str(i.desc), rarity: str(i.rarity), icon: str(i.icon),
     })),
-    monsters: values(pick(data, 'MONSTERS', 'monsters')).map((m) => ({ id: str(m.id), name: str(m.name), boss: !!m.boss })),
+    monsters: values(pick(data, 'MONSTERS', 'monsters')).map((m) => ({ id: str(m.id), name: str(m.name), boss: !!m.boss, height: num(m.height, 1.5) })),
     achievements: values(pick(data, 'ACHIEVEMENTS', 'achievements')).map((a) => ({
       id: str(a.id), name: str(a.name), desc: str(a.desc), charId: str(a.char), unlocks: str(a.unlocks),
       goal: num(a.test?.min, 1), lifetime: a.test?.scope === 'char',

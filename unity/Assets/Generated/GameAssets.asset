@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e29743a61ff9fdd49e3be4328454c16, type: 3}
+  m_Name: GameAssets
+  m_EditorClassIdentifier: Game.Runtime::Game.GameAssets
+  models: []
+  terrain: {fileID: 2100000, guid: d53775a9c1aad9d0886a198de3ad98a0, type: 2}
+  water: {fileID: 2100000, guid: 5813e6e4f377ed6f798d73e369da2e57, type: 2}
+  storm: {fileID: 2100000, guid: e750453c3943e8f4791a657619b6c37d, type: 2}
+  sky: {fileID: 2100000, guid: efe67579083deeabc9a5117f27c215d3, type: 2}
+  fxAdditive: {fileID: 2100000, guid: c96e914cbe9fdc600b084eb7851c3f45, type: 2}
+  fxBlend: {fileID: 2100000, guid: 94fa8122461b4cfa79dcab1bdfffce19, type: 2}
+  zone: {fileID: 2100000, guid: 152a622cf10ac7ca88dd77f613aa471e, type: 2}
+  debris: {fileID: 2100000, guid: 2281d296b2883c945916105c8a3341b9, type: 2}
+  placeholder: {fileID: 2100000, guid: f03a3f8e259fbc56aa6e86db7c6474af, type: 2}
+  panel: {fileID: 11400000, guid: 26add33fe6a4a75c19af4b9bd62b4152, type: 2}
+  styles:
+  - {fileID: 7433441132597879392, guid: 5fe40535ebc54875d962145195164a98, type: 3}
+  - {fileID: 7433441132597879392, guid: afe56c20345b25c89a2f54da16866302, type: 3}
+  - {fileID: 7433441132597879392, guid: 5c04eca4011729d108066329119f63a3, type: 3}

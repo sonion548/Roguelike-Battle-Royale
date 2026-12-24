@@ -240,6 +240,7 @@ class Part:
         self.f = [tuple(f) for f in faces]
         self.c = [color] * len(self.f)
         self.s = [[shade] * len(f) for f in self.f]
+        self.ao = 1.0                    # how strongly finish() darkens this part
 
     # transforms
     def move(self, x=0, y=0, z=0):
@@ -299,6 +300,11 @@ class Part:
         self.s = [[s] * len(f) for f in self.f]
         return self
 
+    def occlude(self, k):
+        """Multiplier for the baked occlusion of this part (0 = none)."""
+        self.ao = k
+        return self
+
     def jshade(self, r, amt):
         """Random shade offset per face."""
         for s in self.s:
@@ -323,6 +329,21 @@ class Part:
                 s[j] += k
         return self
 
+    def drop(self, *sides):
+        """Deletes hidden faces: sides like '-z', '+y' (call before rotating the part)."""
+        for side in sides:
+            d = Vector([(1 if side[0] == '+' else -1) if a == side[1] else 0 for a in 'xyz'])
+            keep = [i for i in range(len(self.f)) if self.normal(i).dot(d) < 0.95]
+            self.f, self.c, self.s = [self.f[i] for i in keep], [self.c[i] for i in keep], [self.s[i] for i in keep]
+        return self
+
+    def lining(self, color, shade=0.3):
+        """Adds the reverse side of an open shell (hoods, capes) in another colour."""
+        q = self.copy()
+        q.f = [tuple(reversed(f)) for f in q.f]
+        q.c, q.s = [color] * len(q.f), [[shade] * len(f) for f in q.f]
+        return self.join(q)
+
     # queries
     def centre(self, i):
         f = self.f[i]
@@ -339,6 +360,7 @@ class Part:
         q = Part([], [])
         q.v = [p.copy() for p in self.v]
         q.f, q.c, q.s = list(self.f), list(self.c), [list(s) for s in self.s]
+        q.ao = self.ao
         return q
 
     def join(self, *others):
@@ -397,6 +419,44 @@ def box(size, color='wood', bevel=0.0, shade=0.5, bevel_shade=0.18):
     p = Part(v, faces + bev, color, shade)
     for i in range(6, len(p.f)):
         p.s[i] = [shade + bevel_shade] * len(p.f[i])
+    return p
+
+
+def brick(w, d, h, color='stone', bevel=0.05, both=False):
+    """Masonry block facing -Y with a chamfered front, centred. 18 triangles (28 with both=True,
+    which also finishes the +Y face)."""
+    x, z, y = w / 2, h / 2, d / 2
+    b = min(bevel, x * 0.9, z * 0.9)
+    q = lambda k, yy: [(-x + k, yy, -z + k), (x - k, yy, -z + k), (x - k, yy, z - k), (-x + k, yy, z - k)]
+    rings = [q(b, -y), q(0, -y + b)] + ([q(0, y - b), q(b, y)] if both else [q(0, y)])
+    v = [p for ring in rings for p in ring]
+    f, sh = [(0, 1, 2, 3)], [0.5]
+    for r in range(len(rings) - 1):
+        for i in range(4):
+            j = (i + 1) % 4
+            f.append((4 * r + i, 4 * r + 4 + i, 4 * r + 4 + j, 4 * r + j))
+            sh.append((0.5 if r == 1 else 0.6) + (0.12 if i == 2 and r != 1 else 0))
+    if both:
+        n = 4 * (len(rings) - 1)
+        f.append((n + 3, n + 2, n + 1, n))
+        sh.append(0.5)
+    p = Part(v, f, color)
+    p.s = [[k] * 4 for k in sh]
+    return p
+
+
+def beam(w, d, length, color='wood', bevel=0.03, caps=False):
+    """Upright timber standing on z = 0 with four chamfered edges. 16 triangles, 28 with caps."""
+    x, y = w / 2, d / 2
+    b = min(bevel, x * 0.9, y * 0.9)
+    ring = [(x - b, -y), (x, -y + b), (x, y - b), (x - b, y), (-x + b, y), (-x, y - b), (-x, -y + b), (-x + b, -y)]
+    v = [(a, c, z) for z in (0, length) for a, c in ring]
+    f = [(i, (i + 1) % 8, 8 + (i + 1) % 8, 8 + i) for i in range(8)]
+    if caps:
+        f += [tuple(reversed(range(8))), tuple(range(8, 16))]
+    p = Part(v, f, color)
+    for i in range(0, 8, 2):
+        p.s[i] = [0.66] * 4
     return p
 
 
@@ -711,7 +771,7 @@ class Kit:
         built in. ao darkens the ramps by ray-traced occlusion; extra = other Kits that also
         occlude. smooth = angle in degrees for smooth shading with sharp creases, None = facets."""
         o = Vector(origin)
-        V, F, Cc, S = [], [], [], []
+        V, F, Cc, S, K = [], [], [], [], []
         for p in self.parts:
             n = len(V)
             V += p.v
@@ -719,33 +779,34 @@ class Kit:
                 F.append([i + n for i in f])
                 Cc.append(c)
                 S.append(s)
+                K.append(p.ao)
         me = bpy.data.meshes.new(name)
         bm = bmesh.new()
         bv = [bm.verts.new(p) for p in V]
         lay = bm.loops.layers.uv.new('UVMap')
         cl = bm.faces.layers.int.new('_c')
         sl = bm.loops.layers.float.new('_s')
-        for f, c, s in zip(F, Cc, S):
+        kl = bm.faces.layers.float.new('_k')
+        for f, c, s, a in zip(F, Cc, S, K):
             face = bm.faces.new([bv[i] for i in f])
             face[cl] = COLORS.index(c)
+            face[kl] = a
             for l, q in zip(face.loops, s):
                 l[sl] = q
+        bm.normal_update()
+        if ao:
+            for l, q in zip((l for f in bm.faces for l in f.loops), self._ao(bm, ao, ao_dist, ground, extra)):
+                if COLORS[l.face[cl]] not in EMISSIVE:
+                    l[sl] -= q * l.face[kl]
         bmesh.ops.triangulate(bm, faces=bm.faces, quad_method='BEAUTY', ngon_method='BEAUTY')
         dead = [f for f in bm.faces if f.calc_area() < 1e-8]
         bmesh.ops.delete(bm, geom=dead, context='FACES_ONLY')
         bm.normal_update()
-        occ = self._ao(bm, ao, ao_dist, ground, extra) if ao else None
-        k = 0
         for f in bm.faces:
-            name_c = COLORS[f[cl]]
-            glow = name_c in EMISSIVE
             for l in f.loops:
-                s = l[sl]
-                if occ and not glow:
-                    s -= occ[k]
-                k += 1
-                l[lay].uv = uv(name_c, s)
+                l[lay].uv = uv(COLORS[f[cl]], l[sl])
         bm.faces.layers.int.remove(cl)
+        bm.faces.layers.float.remove(bm.faces.layers.float['_k'])
         bm.loops.layers.float.remove(bm.loops.layers.float['_s'])
         loose = [v for v in bm.verts if not v.link_faces]
         bmesh.ops.delete(bm, geom=loose, context='VERTS')
@@ -784,6 +845,7 @@ class Kit:
         for f in bm.faces:
             q = f.normal.to_track_quat('Z', 'Y')
             cen = f.calc_center_median()
+            corner = []
             for l in f.loops:
                 o = l.vert.co.lerp(cen, 0.12) + f.normal * 0.004
                 h = 0.0
@@ -794,7 +856,9 @@ class Kit:
                         h += w * (1 - 0.6 * hit[3] / dist)
                     elif ground and w2.z < -0.05 and o.z / -w2.z < dist:
                         h += w * 0.55 * (1 - o.z / -w2.z / dist)
-                out.append(amount * h / tot)
+                corner.append(amount * h / tot)
+            mean = sum(corner) / len(corner)
+            out += [lerp(c, mean, 0.25) for c in corner]
         if src is not bm:
             src.free()
         return out
@@ -949,7 +1013,7 @@ def render(path, cam, target, res=(1200, 800), samples=24, lens=50, ortho=None, 
     sc.cycles.device = 'CPU'
     sc.cycles.samples = samples
     sc.cycles.use_denoising = True
-    sc.cycles.max_bounces = 4
+    sc.cycles.max_bounces = 3
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.view_settings.view_transform = 'Standard'
     w = sc.world or bpy.data.worlds.new('w')

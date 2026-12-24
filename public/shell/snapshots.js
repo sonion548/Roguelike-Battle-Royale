@@ -45,15 +45,22 @@ export class SnapshotQueue {
     if (this.queue.length > MAX_QUEUED) this._dropOldest();
   }
 
-  // Entity rows and one-off effects in old snapshots are worthless, but removals must survive.
+  // One-off effects in old snapshots are worthless, but the last state of an entity and its removal
+  // must survive: the server may leave out what did not change.
   _dropOldest() {
     const old = this.queue.shift();
     this.skipped++;
     const next = this.queue[0];
-    if (!old.gone || old.gone.length === 0) return;
-    const alive = new Set();
-    for (let i = 0; i < next.ents.length; i += SNAP_STRIDE) alive.add(next.ents[i + SNAP.ID]);
-    next.gone = [...new Set([...(next.gone || []), ...old.gone.filter((id) => !alive.has(id))])];
+    const known = new Set(next.gone || []);
+    const present = rowIds(next.ents);
+    const removed = (old.gone || []).filter((id) => !present.has(id));
+    for (const id of present) known.add(id);
+    const kept = [];
+    for (let i = 0; i < old.ents.length; i += SNAP_STRIDE) {
+      if (!known.has(old.ents[i + SNAP.ID])) kept.push(...old.ents.slice(i, i + SNAP_STRIDE));
+    }
+    if (kept.length) next.ents = next.ents.concat(kept);
+    if (removed.length) next.gone = [...new Set([...(next.gone || []), ...removed])];
   }
 
   // Item and upgrade lists change rarely, so they travel as a JSON message only when they differ.
@@ -107,6 +114,12 @@ export class SnapshotQueue {
   }
 }
 
+function rowIds(ents) {
+  const ids = new Set();
+  for (let i = 0; i < ents.length; i += SNAP_STRIDE) ids.add(ents[i + SNAP.ID]);
+  return ids;
+}
+
 function writeMe(me, out) {
   out[ME.HP] = me.hp;
   out[ME.MAX_HP] = me.maxHp;
@@ -126,4 +139,8 @@ function writeMe(me, out) {
   out[ME.JUMP_MUL] = me.jumpMul || 1;
   out[ME.EXTRA_JUMPS] = me.extraJumps || 0;
   out[ME.CAN_MOVE] = me.canMove ? 1 : 0;
+  out[ME.VIEW] = me.view || 0;
+  out[ME.REVIVE] = me.revive || 0;
+  out[ME.LEFT] = me.left || 0;
+  out[ME.TEAMS] = me.teams || 0;
 }
