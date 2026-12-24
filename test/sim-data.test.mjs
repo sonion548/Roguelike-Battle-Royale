@@ -7,7 +7,7 @@ import { validateCharacter } from '../server/game/abilities.js';
 import { ITEM_HOOKS } from '../server/game/items.js';
 import { charOf, compare, runAll, runMonster } from '../server/game/lab.js';
 
-const only = process.argv[2] || '';
+const only = process.argv.slice(2).find((a) => !a.startsWith('-')) || '';
 const COMPLETE = CHAR_IDS.filter((c) => !(CHARACTERS[c].todo || []).length);
 
 // ---- shape -----------------------------------------------------------------------------------
@@ -118,4 +118,5 @@ if (!only) {
     assert.ok(still.worstHit < 25, `${id} worst hit ${still.worstHit}`);
   }
 }
+assert.ok(abilities > 0, `no ability id starts with '${only}'`);
 console.log(`sim-data: ${abilities} abilities, ${upgrades} upgrades${only ? '' : `, ${ITEM_IDS.length} items, ${MONSTER_IDS.length} monsters`} ok`);
