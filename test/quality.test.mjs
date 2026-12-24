@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { overall, latest, BAR } from '../tools/quality/gate.mjs';
+const it = (criteria, extra) => ({ id: 'x', criteria, evidence: ['e'], ...extra });
+assert.equal(overall(it({ a: 9, b: 9 })), 9);
+assert.equal(overall(it({ a: 10, b: 10, c: 10, d: 5 })), 6.5, 'one serious flaw caps the score');
+assert.equal(overall(it({ a: 9 }, { evidence: [] })), null, 'no evidence, no score');
+assert.equal(overall(it({ a: 11 })), null);
+assert.equal(overall(it({}, { score: 'ungraded' })), null);
+assert.ok(overall(it({ a: 8.4, b: 8.5 })) < BAR, 'no rounding up to the bar');
+const l = latest([{ round: 2, items: [it({ a: 9 })] }, { round: 1, items: [it({ a: 4 })] }]);
+assert.equal(l.length, 1); assert.equal(l[0].overall, 9);
+console.log('quality gate ok');

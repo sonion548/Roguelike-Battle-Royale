@@ -111,3 +111,18 @@ See the status table: work top to bottom.
 vercel-labs/skills (find-skills), gamedev-skills/awesome-gamedev-agent-skills, EL4CTEO/blender-skills,
 arjun988/blender-skills. `.claude/settings.json` also registers the full wshobson/agents marketplace
 (93 plugins) and enables the 10 relevant ones. The agents' `model:` line was changed to `inherit`.
+
+## Quality gate (user requirement)
+
+Every finished item is graded separately by an independent critic (`.claude/agents/game-critic.md`,
+`docs/quality/RUBRIC.md`). Under 8.5 means that item is redone. `node tools/quality/gate.mjs` shows the state.
+
+## Third-party game libraries
+
+Measured on the 1024 m island with `node tools/bench/libs.mjs`:
+- `recast-navigation` (MIT): navmesh in about 0.9 s, camp-to-camp path about 0.15 ms. Use for bot and monster routes.
+- `yuka` (MIT): steering and separation, 120 agents about 1 ms per tick. Optional for bots; remove if unused.
+- `@dimforge/rapier3d-compat` (Apache-2.0, dev only): reference to check our collision against. Our own raycast is
+  faster and agrees on all but about 0.1% of shots. 200 dynamic crates cost 13 ms of a 50 ms tick, so no server rigid bodies.
+- Unity, embedded in `unity/Packages` (all MIT): UniTask (async without garbage), LitMotion (tweens; needs
+  com.unity.burst, collections, mathematics), NovaShader (URP particle shaders). Client physics is Unity's built-in PhysX.
