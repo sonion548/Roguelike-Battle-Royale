@@ -31,7 +31,7 @@ everything here was built from scratch on branch `claude/kind-albattani-gqqiuk`.
 - XP -> level up -> choose 1 of 3 upgrades for abilities in your kit. Upgrades have **tiers**
   (rarities); an ability holds at most **one upgrade per tier**; several different upgrades per tier.
 - Alternate abilities per character, unlocked through **achievements**.
-- A **mastery passive** per character, unlocked by **winning 10 games** with that character.
+- A **mastery passive** per character, unlocked by **winning 10 battle royale games** (solo, duo, trio or squad) with that character. 1v1 wins do not count (decided by the user).
 - Match ends when one player/team is left. Mostly bots, but queued humans must land in the same match.
 - Solo, duo, trio, squad. Plus **1v1**: much smaller map, no camps/chests, multiple rounds, and each
   round both players pick 1 of 3 powerups **and** 1 of 3 items.
