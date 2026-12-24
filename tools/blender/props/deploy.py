@@ -38,8 +38,8 @@ def turret(k, lod):
     h.add(p.light(0.08))
     h.add(C.box((0.47, 0.09, 0.46), 'iron', bevel=0.02).move(0, 0.02, 0.27).map(lambda q: Vector((q.x, q.y + (q.z - .2) * 0.15, q.z))))
     h.add(C.extrude([(-0.13, -0.05), (0.13, -0.05), (0.10, 0.12), (-0.10, 0.12)], 0.1, 'iron', bevel=0.1).move(0, -0.33, 0.27))
-    h.add(C.lathe([(0.085, 0), (0.085, 0.03), (0.0, 0.07)], 8, 'e_cyan', cap0=False).rot(90, 0, 0).move(0, -0.38, 0.30))
-    h.add(C.lathe([(0.115, 0), (0.105, 0.045)], 8, 'brass', cap0=False, shade=0.6).rot(90, 0, 0).move(0, -0.36, 0.30))
+    h.add(C.lathe([(0.085, 0), (0.085, 0.03), (0.0, 0.07)], 8, 'e_cyan').rot(90, 0, 0).move(0, -0.38, 0.30))
+    h.add(C.lathe([(0.115, 0), (0.105, 0.045)], 8, 'brass', shade=0.6).rot(90, 0, 0).move(0, -0.36, 0.30))
     for s in (-1, 1):                                            # twin barrels
         x = s * 0.27
         h.add(C.lathe([(0.075, 0), (0.075, 0.28), (0.05, 0.30)], 8, 'iron', shade=0.55).rot(90, 0, 0).move(x, 0.02, 0.19))
@@ -129,7 +129,10 @@ def totem(k, lod):
                 p.scale(-1, 1, 1)
             k.add(p.rot(0, -a * s, 0).move(s * 0.2, 0.04, z))
     k.add(C.lathe([(0.12, 1.32), (0.2, 1.38), (0.31, 1.54), (0.27, 1.54), (0.1, 1.44)], 8, 'iron', cap0=False, shade=0.6))
-    k.add(C.lathe([(0.26, 0), (0, 0.05)], 7, 'e_ember', cap0=False).jshade(r, 0.2).move(0, 0, 1.49))
+    k.add(C.lathe([(0.225, 0), (0, 0.05)], 8, 'e_ember', cap0=False, phase=math.pi / 8).jshade(r, 0.2).move(0, 0, 1.505))
+    for a in (90, 180, 270):                                     # painted war marks on the plain sides
+        for z, w, c in ((1.10, 0.25, 'cloth_cream'), (0.42, 0.285, 'cloth_teal')):
+            k.add(C.extrude([(-0.075, 0), (0, -0.13), (0.075, 0), (0, 0.13)], 0.04, c, shade=0.58).drop('+y').move(0, -w, z).rot(0, 0, a))
     for x, y, h, w in ((0, 0, 0.62, 0.14), (0.12, -0.05, 0.42, 0.09), (-0.12, -0.03, 0.46, 0.09), (0.0, 0.12, 0.4, 0.09)):
         k.add(flame(r, h, w).move(x, y, 1.5))
     return dict(ao=0.5, ao_dist=0.35)
@@ -182,8 +185,12 @@ def decoy(k, lod):
     k.add(C.lathe([(0.19, 0), (0.21, 0.05), (0.16, 0.10)], 8, 'cloth_pink', cap0=False).move(0, 0.0, 1.36))
     k.add(C.extrude([(-0.07, -0.22), (0.0, -0.17), (0.07, -0.22), (0.05, 0.0), (-0.05, 0.0)], 0.04, 'cloth_pink').move(0.1, -0.2, 1.38))
     k.add(C.lathe([(0.30, -0.02), (0.36, 0.0), (0.36, 0.07), (0.30, 0.09)], 9, 'leather', shade=0.55).scale(1, 0.84, 1).move(0, 0, 0.9), C.box((0.1, 0.04, 0.1), 'gold', shade=0.6).drop('+y').move(0, -0.31, 0.935))
-    for x, y, z, a, c in ((0.17, -0.335, 0.62, 12, 'cloth_pink'), (-0.2, -0.27, 1.1, -10, 'cloth_blue')):      # patches
-        k.add(C.box((0.13, 0.05, 0.14), c, shade=0.55).rot(-10, a, 0).rot(0, 0, 60 * x).move(x, y, z))
+    for x, y, z, a, c in ((0.16, -1, 0.66, 14, 'cloth_pink'), (-0.2, 1, 0.72, -12, 'cloth_blue'), (0.12, 1, 0.55, 20, 'cloth_pink')):      # patches sewn on the cloak
+        hit = C.surface([p], (x, y, z + 0.1), (x, 0, z))
+        if hit:
+            q = C.box((0.13, 0.03, 0.14), c, shade=0.55).rot(0, a, 0)
+            k.add(q.rot(math.degrees(math.asin(hit[1].z)) * -1, 0, 0).rot(0, 0, math.degrees(math.atan2(hit[1].x, -hit[1].y)))
+                  .move(*(hit[0] + hit[1] * 0.004)))
     k.add(C.lathe([(0.33, 1.13), (0.20, 1.37)], 9, 'cloth_purple', cap0=False, cap1=False, shade=0.24).lining('cloth_black').scale(1.05, 0.85, 1))
     return dict(ao=0.5, ao_dist=0.4)
 
@@ -247,8 +254,8 @@ def drone(k, lod):
     """Hovering helper bot. Origin at the body centre, not on the ground."""
     r = k.r
     k.add(C.lathe([(0.0, -0.24), (0.13, -0.2), (0.25, -0.06), (0.25, 0.06), (0.15, 0.19), (0, 0.24)], 10, 'cloth_orange', shade=0.52).light(0.08))
-    k.add(C.lathe([(0.262, -0.05), (0.262, 0.05)], 10, 'brass', cap0=False, cap1=False, shade=0.55), C.lathe([(0.13, 0.19), (0.08, 0.25)], 8, 'iron', cap0=False))
-    k.add(C.lathe([(0.15, 0), (0.13, 0.08)], 9, 'iron', cap0=False, shade=0.6).rot(90, 0, 0).move(0, -0.2, 0.0), C.lathe([(0.1, 0), (0.085, 0.03), (0, 0.05)], 9, 'e_cyan', cap0=False).rot(90, 0, 0).move(0, -0.28, 0))
+    k.add(C.lathe([(0.24, -0.06), (0.264, -0.045), (0.264, 0.045), (0.24, 0.06)], 10, 'brass', cap0=False, cap1=False, shade=0.55), C.lathe([(0.13, 0.19), (0.08, 0.25)], 8, 'iron', cap0=False))
+    k.add(C.lathe([(0.15, 0), (0.13, 0.08)], 9, 'iron', shade=0.6).rot(90, 0, 0).move(0, -0.2, 0.0), C.lathe([(0.1, 0), (0.085, 0.03), (0, 0.05)], 9, 'e_cyan', cap0=False).rot(90, 0, 0).move(0, -0.28, 0))
     for s in (-1, 1):
         for y in (-1, 1):
             c = Vector((s * 0.42, y * 0.3, 0.12))

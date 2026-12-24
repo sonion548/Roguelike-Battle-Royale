@@ -95,7 +95,7 @@ def tent(k, lod):
         k.add(p)
         mid = (ang(i) + ang(i + 1)) / 2
         for s in (-1, 1):
-            k.add(C.Part([(-0.13, 0, 0.30), (0.13, 0, 0.30), (0, 0, 0), (0, 0.05, 0.25)], [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)], 'bone', 0.62).rot(-32, 0, 0).move(s * 0.24, -1.19, 0.56).rot(0, 0, math.degrees(mid) + 90))
+            k.add(C.Part([(-0.13, 0, 0.30), (0.13, 0, 0.30), (0, 0, 0), (0, 0.05, 0.25)], [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)], 'bone', 0.62).scale(1.15).rot(-33, 0, 0).move(s * 0.21, -1.335, 0.50).rot(0, 0, math.degrees(mid) + 90))
     for s, a in ((1, ang(0)), (-1, ang(n - 1))):                # folded-back door flaps
         b = Vector((math.cos(a), math.sin(a), 0))
         pts = [b * 1.66, b * 1.2 + Vector((0, 0, .72)), b * 0.5 + Vector((0, 0, 1.62))]
@@ -115,7 +115,7 @@ def tent(k, lod):
         k.add(C.cyl(0.05, 0.035, 0.22, 4, 'bone').rot(0, 14, math.degrees(ang(i))).move(1.66 * math.cos(ang(i)), 1.66 * math.sin(ang(i)), 0))
     sk = [C.lathe([(0.05, -0.16), (0.1, -0.13), (0.15, 0.02), (0.11, 0.13), (0, 0.17)], 6, 'bone', phase=0.52, shade=0.6).scale(1, 0.85, 1)]   # skull over the door
     for s in (-1, 1):
-        sk += [C.box((0.07, 0.06, 0.07), 'coal', shade=0.2).drop('+y').move(s * 0.06, -0.12, 0.02), C.tube([(s * 0.1, 0, 0.08), (s * 0.28, -0.02, 0.16), (s * 0.32, -0.04, 0.34)], [0.05, 0.035, 0], 4, 'horn')]
+        sk += [C.box((0.07, 0.06, 0.07), 'coal', shade=0.2).drop('+y').move(s * 0.06, -0.095, 0.02), C.tube([(s * 0.1, 0, 0.08), (s * 0.28, -0.02, 0.16), (s * 0.32, -0.04, 0.34)], [0.05, 0.035, 0], 4, 'horn')]
     k.add(*[p.scale(1.5).move(0, -0.66, 1.72) for p in sk])
     return dict(ao=0.5, ao_dist=0.8)
 

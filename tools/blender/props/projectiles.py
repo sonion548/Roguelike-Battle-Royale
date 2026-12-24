@@ -14,12 +14,12 @@ def spin(p, x=0):
 
 @model('projectiles', 'arrow', 300)
 def arrow(k, lod):
-    k.add(spin(C.cyl(0.018, 0.018, 0.78, 5, 'wood_light')).move(0, 0.42, 0))
-    k.add(C.extrude([(0.0, 0.17), (-0.075, -0.05), (0, -0.01), (0.075, -0.05)], 0.05, 'steel', bevel=0.35, shade=0.65).rot(90, 0, 0).move(0, -0.42, 0))
+    k.add(spin(C.cyl(0.024, 0.024, 0.78, 5, 'wood_light')).move(0, 0.42, 0))
+    k.add(C.extrude([(0.0, 0.17), (-0.095, -0.06), (0, -0.01), (0.095, -0.06)], 0.06, 'steel', bevel=0.35, shade=0.65).rot(90, 0, 0).move(0, -0.42, 0))
     k.add(spin(C.lathe([(0.032, 0), (0.03, 0.07)], 6, 'gold')).move(0, -0.3, 0))
     for i in range(3):
-        f = C.extrude([(0.015, 0.0), (0.10, 0.09), (0.10, 0.19), (0.015, 0.22)], 0.012, 'cloth_red' if i else 'cloth_yellow', shade=0.6)
-        k.add(f.rot(90, 0, 0).move(0, 0.2, 0).rot(0, 90 + i * 120, 0))
+        f = C.extrude([(0.015, 0.0), (0.12, -0.05), (0.12, 0.07), (0.015, 0.23)], 0.016, 'cloth_red' if i else 'cloth_yellow', shade=0.6)
+        k.add(f.rot(90, 0, 0).move(0, 0.40, 0).rot(0, 90 + i * 120, 0))
     k.add(spin(C.lathe([(0.026, 0), (0.022, 0.06)], 5, 'cloth_red')).move(0, 0.45, 0))
     return dict(ao=0.25, ao_dist=0.1, ground=False)
 
@@ -78,12 +78,14 @@ def dagger(k, lod):
 
 @model('projectiles', 'rock_shard', 200)
 def rock_shard(k, lod):
+    """Splintered boulder: five stone fangs around a molten core, long points forward."""
     r = k.r
-    k.add(C.crag(r, 0.34, 0.30, 0.62, 6, 0.2, 'rock', edge=0.35, shrink=0.35).move(0, 0, -0.31).rot(90, 0, 0))
-    for a, s, y in ((40, 0.6, 0.12), (190, 0.45, 0.06), (300, 0.5, 0.18)):
-        k.add(C.crag(r, 0.24 * s * 1.6, 0.2 * s * 1.6, 0.5 * s, 5, 0.2, 'rock', edge=0.35, shrink=0.35).rot(90 + 16, 0, 0).move(0, y + 0.1, 0.12).rot(0, a, 0))
-    k.add(C.extrude([(-0.02, -0.18), (0.03, -0.05), (-0.03, 0.05), (0.02, 0.2), (0.05, 0.05), (0.07, -0.05)][::-1], 0.03, 'e_ember', shade=0.6).rot(90, 0, 0).move(0, 0.0, 0.155))
-    return dict(ao=0.35, ao_dist=0.2, ground=False)
+    k.add(spin(C.lathe([(0, -0.20), (0.115, -0.04), (0.09, 0.14), (0, 0.24)], 6, 'e_ember', shade=0.6)).grad(-0.24, 0.2, 0.3, -0.35, 1))
+    for i, (ln, w) in enumerate(((0.62, 0.115), (0.44, 0.10), (0.54, 0.105), (0.40, 0.095), (0.50, 0.10))):
+        p = C.lathe([(w * 0.35, -0.22), (w, -0.08), (w * 0.82, ln * 0.45), (0, ln * 0.9)], 4, 'rock', phase=r.uniform(0, 1.5))
+        p.jitter(r, 0.014).jshade(r, 0.1).light(0.16).grad(-0.2, ln, -0.14, 0.2)
+        k.add(p.rot(90 - 9, 0, 0).move(0, 0.06, 0.128).rot(0, i * 72 + 8, 0))
+    return dict(ao=0.35, ao_dist=0.12, ground=False)
 
 
 @model('projectiles', 'spit_glob', 300)
@@ -103,7 +105,7 @@ def spit_glob(k, lod):
 def rocket(k, lod):
     k.add(spin(C.lathe([(0.08, 0), (0.115, 0.07), (0.115, 0.42), (0.10, 0.46)], 8, 'cloth_cream', shade=0.55)).move(0, 0.3, 0))
     k.add(spin(C.lathe([(0.12, 0), (0.125, 0.03), (0.10, 0.16), (0.045, 0.26), (0, 0.29)], 8, 'cloth_red', shade=0.55)).move(0, -0.13, 0))
-    k.add(spin(C.lathe([(0.122, 0), (0.122, 0.05)], 8, 'iron', cap0=False, cap1=False, shade=0.6)).move(0, 0.12, 0))
+    k.add(spin(C.lathe([(0.10, -0.005), (0.126, 0), (0.126, 0.05), (0.10, 0.055)], 8, 'iron', cap0=False, cap1=False, shade=0.6)).move(0, 0.12, 0))
     for i in range(4):
         f = C.extrude([(0.08, -0.02), (0.25, -0.16), (0.25, -0.05), (0.09, 0.2)], 0.035, 'cloth_orange', shade=0.55)
         k.add(f.rot(90, 0, 0).scale(1, 1, 1).move(0, 0.24, 0).rot(0, 45 + i * 90, 0))
@@ -172,7 +174,8 @@ def revive_marker(k, lod):
     k.add(C.extrude(heart, 0.2, 'gold', bevel=0.1, shade=0.55).move(*c))
     for s in (0, 180):
         k.add(C.extrude([(x * 0.76, z * 0.76 + 0.005) for x, z in heart], 0.06, 'e_red', bevel=0.35, shade=0.45).light(0.2, (-0.4, -0.5, 0.8)).move(0, -0.115, 0).rot(0, 0, s).move(*c))
-        k.add(*[p.move(0, -0.155, 0.01).rot(0, 0, s).move(*c) for p in (C.box((0.07, 0.04, 0.22), 'e_white').drop('+y'), C.box((0.22, 0.04, 0.07), 'e_white').drop('+y'))])
+        for z in (-0.13, 0.0):                                   # two rising chevrons: get up
+            k.add(C.extrude([(-0.13, z), (0, z + 0.10), (0.13, z), (0.13, z + 0.07), (0, z + 0.17), (-0.13, z + 0.07)], 0.04, 'e_white').drop('+y').move(0, -0.155, 0).rot(0, 0, s).move(*c))
     for s in (-1, 1):                                            # feathered wings
         for j, (ln, w, a, z) in enumerate(((0.62, 0.13, 38, 0.10), (0.52, 0.12, 18, 0.03), (0.38, 0.10, -2, -0.05))):
             f = C.extrude([(0, -w / 2), (ln * 0.7, -w * 0.62), (ln, 0.0), (ln * 0.66, w * 0.5), (0, w / 2)], 0.07, 'cloth_white', bevel=0.12, shade=0.58 - 0.06 * j)

@@ -29,7 +29,7 @@ def ivy(r, width, drop, n=4, color='moss', depth=0.05):
     return p.grad(-drop, 0, 0.2, -0.05)
 
 
-def shingles(r, b_half, t_half, b, t, rows, n, color, bev=0.0, thick=0.07, lod=0):
+def shingles(r, b_half, t_half, b, t, rows, n, color, thick=0.07, lod=0, closed=True):
     """One roof side facing -Y: rows of slabs on the trapezoid from (b_half, b=(y, z)) at the eave
     up to (t_half, t=(y, z)) at the top."""
     out = []
@@ -46,7 +46,9 @@ def shingles(r, b_half, t_half, b, t, rows, n, color, bev=0.0, thick=0.07, lod=0
             w = 2 * half / m
             x = -half + w * (i + 0.5)
             le = ln * 1.28 + (0 if lod else r.uniform(-0.05, 0.05))
-            p = C.box((w * (1.0 if lod else r.uniform(0.90, 0.97)), le, thick), color).drop(*(('+y', '-z') if j else ('+y',)))
+            p = C.box((w * (1.0 if lod else r.uniform(0.90, 0.97)), le, thick), color)
+            edge = closed and (lod or j == rows - 1 or t_half < b_half or (t_half == b_half and i in (0, m - 1)))
+            p.drop(*(() if edge and not (lod and j) else ('+y', '-z') if j and i not in (0, m - 1) else ('+y',)))
             if t_half < b_half and i in (0, m - 1):       # follow the hip
                 s = 1 if i else -1
                 cut = (C.lerp(b_half, t_half, u0) - C.lerp(b_half, t_half, u1)) * 1.1
@@ -128,6 +130,9 @@ def ruin_wall(k, lod):
         face.append(C.extrude(disc, 0.05, 'verdigris', shade=0.5).drop('+y').move(ax, -0.31, 1.36))
         face.append(C.extrude([(q * math.cos(math.pi * i / 6 + math.pi / 2), q * math.sin(math.pi * i / 6 + math.pi / 2)) for i in range(12) for q in ((0.29, 0.13)[i % 2],)], 0.06, 'gold', shade=0.6).drop('+y').move(ax, -0.33, 1.36))
         face.append(C.brick(1.02, 0.14, 0.16, 'stone_warm', 0.04).move(ax, -0.36, 0.72))
+    else:                                                        # keep the emblem readable at a distance
+        for q, n, y, c in ((0.33, 6, -0.31, 'verdigris'), (0.21, 4, -0.33, 'gold')):
+            face.append(C.extrude([(q * math.cos(2 * math.pi * i / n + math.pi / 2), q * math.sin(2 * math.pi * i / n + math.pi / 2)) for i in range(n)], 0.05, c, shade=0.55).drop('+y').move(ax, y, 1.36))
     for a in (0, 180):
         q = [p.copy() for p in face]
         if a:
@@ -158,7 +163,7 @@ def ruin_pillar(k, lod):
     for i, h in enumerate((1.05, 1.0, 0.9, 0.55)):           # fluted drums, slightly out of line
         q = C.lerp(0.55, 0.46, i / 3)
         m = 2 * n
-        p = C.lathe([(q, 0), (q * 1.0, h)] if lod else [(q, 0), (q * 0.99, h - 0.07), (q * 0.88, h)], 7 if lod else m, 'stone_warm' if i == 1 else 'stone_pale', cap0=False, phase=r.uniform(0, 1))
+        p = C.lathe([(q, 0), (q * 1.0, h)] if lod else [(q, 0), (q * 0.99, h - 0.07), (q * 0.88, h)], 8 if lod else m, 'stone_warm' if i == 1 else 'stone_pale', cap0=False, phase=r.uniform(0, 1))
         if not lod:
             for j in range(len(p.v)):
                 if j % 2:
@@ -171,13 +176,13 @@ def ruin_pillar(k, lod):
     k.add(C.lathe([(0.47, 0), (0.62, 0.24)], 6 if lod else 10, 'stone_pale', cap0=False, shade=0.58).move(0, 0, z - 0.02))
     k.add(C.box((1.24, 1.24, 0.32), 'stone_pale', bevel=bev).jitter(r, 0.015).rot(0, 0, 3).move(0, 0, 4.44))
     if lod:
-        k.add(C.lathe([(0.55, 0), (0.55, 0.05)], 5, 'verdigris', cap0=False).move(0, 0, 3.98), moss(r, 1.1, 0.9, 0.09, 5).move(0.05, -0.12, 4.57))
+        k.add(C.box((0.7, 0.05, 0.55), 'moss', shade=0.52).move(-0.1, -0.64, 4.3), C.lathe([(0.55, 0), (0.55, 0.06)], 6, 'verdigris', cap0=False).move(0, 0, 3.98), moss(r, 1.1, 0.9, 0.09, 5).move(0.05, -0.12, 4.57))
         return dict(ao=0.5, ao_dist=0.6)
     for zz, q in ((0.56, 0.60), (3.94, 0.53)):                    # bronze collars
         k.add(C.lathe([(q - 0.08, 0), (q, 0.02), (q, 0.09), (q - 0.08, 0.12)], 10, 'verdigris', cap0=False, cap1=False, shade=0.6).move(0, 0, zz))
     k.add(moss(r, 1.1, 0.9, 0.09, 8).move(0.05, -0.12, 4.57), ivy(r, 0.7, 1.0, 4).move(-0.1, -0.66, 4.55))
     vine = [Vector((0.6 * math.cos(t * 1.15 - 2.4), 0.6 * math.sin(t * 1.15 - 2.4), 0.3 + 0.42 * t)) for t in range(8)]        # creeper winding up
-    k.add(C.tube(vine, [0.04] * 7 + [0], 3, 'moss', caps=False).shade(0.3))
+    k.add(C.tube(vine, [0.05] * 7 + [0], 3, 'leaf_dark', caps=False).shade(0.45))
     for i in range(1, 8):
         o = vine[i] * 1.0
         d = Vector((o.x, o.y, 0)).normalized()
@@ -185,7 +190,7 @@ def ruin_pillar(k, lod):
         for s_ in (-1, 1):
             base = o + t * s_ * 0.02
             k.add(C.Part([base, base + t * s_ * 0.11 + Vector((0, 0, 0.09)) + d * 0.05, base + t * s_ * 0.24 + Vector((0, 0, -0.03)) + d * 0.03, base + t * s_ * 0.1 + Vector((0, 0, -0.1)) + d * 0.05],
-                         [(0, 1, 2, 3)[::-s_]], 'moss' if s_ > 0 else 'leaf_dark', 0.55).jshade(r, 0.1))
+                         [(0, 1, 2, 3)[::-s_]], 'moss' if s_ > 0 else 'leaf_dark', 0.55).jshade(r, 0.1).lining('leaf_dark', 0.3))
     k.add(C.crag(r, 0.4, 0.34, 0.26, 5, 0.2, 'stone_pale').move(0.6, -0.55, -0.02), C.crag(r, 0.26, 0.24, 0.16, 5, 0.2, 'stone_pale').move(-0.62, -0.5, -0.02))
     return dict(ao=0.5, ao_dist=0.7)
 
@@ -266,9 +271,9 @@ def hut(k, lod):
     # roof skirt
     k.add(C.Part(C.box((1, 1, 1)).v, C.box((1, 1, 1)).f, 'wood_dark', 0.3).map(lambda p: Vector((p.x * (6.0 if p.z < 0 else 5.1), p.y * (6.0 if p.z < 0 else 5.1), 2.44 if p.z < 0 else 2.9))))
     if lod:
-        four(k, shingles(r, 3.12, 2.62, (-3.12, 2.4), (-2.6, 2.86), 2, 5, 'terracotta', lod=1))
+        four(k, shingles(r, 3.12, 2.62, (-3.12, 2.4), (-2.6, 2.86), 2, 5, 'terracotta', lod=1, closed=False))
     else:
-        four(k, shingles(r, 3.14, 2.62, (-3.16, 2.36), (-2.6, 2.84), 2, 9, 'terracotta'))
+        four(k, shingles(r, 3.14, 2.62, (-3.16, 2.36), (-2.6, 2.84), 2, 9, 'terracotta', closed=False))
         for sx in (-1, 1):
             for sy in (-1, 1):
                 k.add(post((sx * 3.2, sy * 3.2, 2.42), (sx * 2.6, sy * 2.6, 2.96), 0.17, 'wood_dark', 0.0))
@@ -319,7 +324,7 @@ def watchtower(k, lod):
         for i, w in enumerate(ws):
             w = w / tot * (2 * half - 0.31)
             col = ('stone', 'stone_warm', 'stone')[(i + c) % 3]
-            side.append(C.brick(w - 0.03, 0.36, h - 0.03, col, 0.06).jitter(r, 0.012).move(x + w / 2, -half + 0.18, z + h / 2))
+            side.append(C.brick(w - 0.03, 0.42, h - 0.03, col, 0.06).jitter(r, 0.012).move(x + w / 2, -half + 0.21, z + h / 2))
             x += w
         four(k, side)
         z += h
@@ -336,7 +341,7 @@ def watchtower(k, lod):
         side += [C.box((2.1, 0.05, 3.7), 'wood_dark', shade=0.5).move(0, -1.2, 4.1)]
     else:
         for i in range(6):
-            side.append(C.box((0.35, 0.08, 3.75 + r.uniform(-0.12, 0.1)), 'wood_grey').drop('+y', '+z', '-z').rot(0, r.uniform(-1.4, 1.4), 0).shade(r.uniform(0.36, 0.56)).rot(-1.5, 0, 0).move((i - 2.5) * 0.385, -1.2, 4.1))
+            side.append(C.box((0.35, 0.08, 3.75 + r.uniform(-0.12, 0.1)), 'wood_grey').drop('+y', '+z', '-z').rot(0, r.uniform(-1.4, 1.4), 0).shade(r.uniform(0.36, 0.56)).rot(-1.5, 0, 0).move((i - 2.5) * 0.385, -1.165, 4.1))
         side += [post((-1.25, -1.36, 2.35), (1.2, -1.27, 4.05), 0.17, 'wood', 0), post((1.25, -1.38, 2.35), (-1.2, -1.29, 4.05), 0.17, 'wood', 0),
                  post((-1.2, -1.31, 4.3), (1.15, -1.24, 5.9), 0.15, 'wood', 0), post((1.2, -1.33, 4.3), (-1.15, -1.26, 5.9), 0.15, 'wood', 0),
                  C.box((2.9, 0.2, 0.22), 'wood', shade=0.56).move(0, -1.32, 4.17)]
@@ -345,16 +350,16 @@ def watchtower(k, lod):
     # platform
     k.add(C.box((4.0, 4.0, 0.2), 'wood', bevel=bev).move(0, 0, PL + 0.18))
     if not lod:
-        for x in (-1.5, -0.5, 0.5, 1.5):
+        for x in (-1.4, -0.75, 0.75, 1.4):
             k.add(C.box((0.2, 4.3, 0.2), 'wood_dark').move(x, 0, PL))
         four(k, [post((-1.25, -1.25, 5.2), (-1.25, -1.9, 6.05), 0.15, 'wood', 0), post((1.25, -1.25, 5.2), (1.25, -1.9, 6.05), 0.15, 'wood', 0)])
     rail = [C.box((4.0, 0.14, 0.16), 'wood', shade=0.6).move(0, -1.92, 7.2)]
     if lod:
         rail.append(C.box((3.7, 0.08, 0.7), 'wood', shade=0.42).move(0, -1.9, 6.72))
     else:
-        for i in range(7):
+        for i in range(6):
             h = 0.78 + r.uniform(-0.05, 0.12)
-            rail.append(C.box((0.5, 0.09, h), 'wood').drop('-z').shade(r.uniform(0.4, 0.62)).rot(0, r.uniform(-2, 2), 0).move((i - 3) * 0.55, -1.9, 6.38 + h / 2))
+            rail.append(C.box((0.59, 0.09, h), 'wood').drop('-z', '+z').shade(r.uniform(0.4, 0.62)).rot(0, r.uniform(-2, 2), 0).move((i - 2.5) * 0.645, -1.9, 6.38 + h / 2))
     four(k, rail)
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -370,7 +375,7 @@ def watchtower(k, lod):
         for sx in (-1, 1):
             for sy in (-1, 1):
                 k.add(post((sx * 2.46, sy * 2.46, 7.76), (sx * 0.1, sy * 0.1, 9.28), 0.16, 'wood_dark', 0))
-        k.add(C.lathe([(0.2, 0), (0.24, 0.1), (0.08, 0.2), (0.12, 0.3), (0, 0.62)], 6, 'gold').move(0, 0, 9.2))
+        k.add(C.lathe([(0.2, 0), (0.24, 0.1), (0.08, 0.2), (0.12, 0.3), (0, 0.62)], 5, 'gold').move(0, 0, 9.2))
         k.add(C.tube([(0, 0, 7.8), (0, 0, 7.45)], 0.025, 4, 'iron'), C.lathe([(0.1, 0), (0.2, 0.08), (0.2, 0.1)], 6, 'iron').move(0, 0, 7.0),
               C.cyl(0.16, 0.16, 0.26, 6, 'e_window', shade=0.6).move(0, 0, 7.1), C.lathe([(0.22, 0), (0, 0.16)], 6, 'iron').move(0, 0, 7.36))
     # war banner on the front and a ladder on the right side
@@ -380,8 +385,8 @@ def watchtower(k, lod):
         k.add(C.extrude([(-0.24, 0), (0, -0.3), (0.24, 0), (0, 0.3)], 0.05, 'cloth_yellow').move(0, -2.08, 6.0))
         for s in (-0.27, 0.27):
             k.add(post((1.9, s, 0.0), (1.62, s, 6.9), 0.1, 'wood_light', 0))
-        for i in range(9):
-            z = 0.45 + i * 0.7
+        for i in range(6):
+            z = 0.6 + i * 1.02
             k.add(C.box((0.07, 0.6, 0.08), 'wood_light', shade=0.62).drop('+y', '-y').move(C.lerp(1.9, 1.62, z / 6.9), 0, z))
         k.add(moss(r, 0.8, 0.4).move(-0.9, -1.5, 2.17), ivy(r, 0.8, 0.9, 4).move(-0.8, -1.72, 2.15))
     return dict(ao=0.6, ao_dist=1.0)
@@ -398,9 +403,10 @@ def standing_stone(k, lod):
     k.add(C.lathe([(0, -0.36), (0.17, 0.0), (0, 0.42)], 5, 'e_cyan', shade=0.55).jshade(r, 0.22).move(0.02, 0, 4.18))     # star shard between the horns
     for x, z, w, h, s in ((0.62, 0.0, 0.5, 1.5, 1), (-0.66, 0.0, 0.42, 0.95, -1)):         # split-off flakes
         k.add(C.crag(r, w, 0.75, h, 5, 0.1, 'slate').rot(0, s * 5, 0).move(x, 0.08 * s, z - 0.02))
-    runes = [[((-.5, .9), (0, 1.5)), ((0, 1.5), (.5, .9)), ((0, 1.5), (0, 0)), ((-.4, .2), (.4, .2))],
-             [((-.45, 0), (-.45, 1.2)), ((-.45, 1.2), (.4, .7)), ((.4, .7), (-.45, .3))],
-             [((0, 0), (-.5, .55)), ((-.5, .55), (0, 1.1)), ((0, 1.1), (.5, .55)), ((.5, .55), (0, 0))]]
+    # invented signs: ripples, a rising sun and a watching eye
+    runes = [[((-.55, z + .3), (0, z)) for z in (0.1, .6)] + [((0, z), (.55, z + .3)) for z in (0.1, .6)],
+             [((-.5, .1), (.5, .1)), ((-.32, .1), (0, .62)), ((0, .62), (.32, .1)), ((-.55, .62), (-.38, .88)), ((.55, .62), (.38, .88)), ((0, .92), (0, 1.2))],
+             [((-.6, .55), (0, .05)), ((0, .05), (.6, .55)), ((.6, .55), (0, 1.05)), ((0, 1.05), (-.6, .55)), ((0, .42), (0, .68))]]
     for y in (-1, 1):
         q = C.Kit()
         for i, (g, z) in enumerate(zip(runes, (0.75, 1.72, 2.62))):
@@ -430,7 +436,7 @@ def altar(k, lod):
     k.add(C.box((2.36, 1.42, 0.2), 'stone', bevel=0.06).jitter(r, 0.012).move(0, 0, 0.9))
     for x, a in ((-0.52, 1), (0.52, 1), (-0.52, -1), (0.52, -1)):           # rune panels
         q = C.Kit()
-        glyph(q, [((-.5, 0), (0, .5)), ((0, .5), (.5, 0)), ((0, .5), (0, -.5)), ((-.3, -.35), (.3, -.35))], x, -0.5, 0.57, 0.3, 'e_violet', 0.05, 0.04)
+        glyph(q, [((-.6, .15), (0, -.25)), ((0, -.25), (.6, .15)), ((.6, .15), (0, .55)), ((0, .55), (-.6, .15)), ((-.3, -.5), (.3, -.5))], x, -0.5, 0.57, 0.34, 'e_violet', 0.05, 0.04)
         k.add(*[t.rot(0, 0, 0 if a > 0 else 180) for t in q.parts])
     for a in (90, -90):                                            # gilt lozenges on the short ends
         k.add(C.extrude([(-0.16, 0), (0, -0.17), (0.16, 0), (0, 0.17)], 0.06, 'gold', bevel=0.35, shade=0.55).drop('+y').move(0, -0.93, 0.57).rot(0, 0, a))

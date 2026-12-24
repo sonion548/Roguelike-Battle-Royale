@@ -96,7 +96,7 @@ def chest_small(k, lod):
             k.add(C.brick(wid - 0.03, 0.04, 0.205, 'wood', 0.02).shade(0.5 + r.uniform(-.09, .09)).move(0, -dep / 2 - 0.008, z0 + 0.125 + i * 0.22).rot(0, 0, a))
     for sx in (-1, 1):
         for sy in (-1, 1):
-            k.add(C.beam(0.14, 0.14, H + 0.05, 'wood_dark', 0.03, True).move(sx * (W / 2 - 0.03), sy * (D / 2 - 0.03), 0))
+            k.add(C.beam(0.14, 0.14, H + 0.057, 'wood_dark', 0.03, True).move(sx * (W / 2 - 0.03), sy * (D / 2 - 0.03), 0))
         k.add(C.brick(0.1, 0.05, H + 0.01, 'iron', 0.015).move(sx * 0.26, -D / 2 - 0.035, z0 + H / 2))
         for z in (0.12, 0.4):
             k.add(C.lathe([(0.035, 0), (0, 0.025)], 5, 'steel', cap0=False, shade=0.7).rot(90, 0, 0).move(sx * 0.26, -D / 2 - 0.058, z))

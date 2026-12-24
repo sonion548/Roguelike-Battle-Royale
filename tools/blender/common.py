@@ -337,9 +337,14 @@ class Part:
             self.f, self.c, self.s = [self.f[i] for i in keep], [self.c[i] for i in keep], [self.s[i] for i in keep]
         return self
 
-    def lining(self, color, shade=0.3):
-        """Adds the reverse side of an open shell (hoods, capes) in another colour."""
+    def lining(self, color, shade=0.3, gap=0.002):
+        """Adds the reverse side of an open shell (hoods, capes) in another colour, `gap` inside."""
         q = self.copy()
+        off = [Vector() for _ in q.v]
+        for i, f in enumerate(q.f):
+            for j in f:
+                off[j] += self.normal(i)
+        q.v = [v - o.normalized() * gap for v, o in zip(q.v, off)]
         q.f = [tuple(reversed(f)) for f in q.f]
         q.c, q.s = [color] * len(q.f), [[shade] * len(f) for f in q.f]
         return self.join(q)
@@ -626,7 +631,7 @@ def rock(r, size, n=26, color='stone', chisel=6, flat_top=None, boxy=0.5):
     return hull(pts, color, planar=7)
 
 
-def crag(r, w, d, h, n=7, lean=0.12, color='rock', edge=0.16, shrink=0.72):
+def crag(r, w, d, h, n=7, lean=0.12, color='rock', edge=0.16, shrink=0.72, rough=0.04):
     """Angular stone block standing on z = 0: near-vertical chiselled sides, a light chipped rim and
     a flat top at exactly h. About 7n triangles."""
     ph = r.uniform(0, 6.28)
@@ -636,7 +641,7 @@ def crag(r, w, d, h, n=7, lean=0.12, color='rock', edge=0.16, shrink=0.72):
     v, sh = [], []
     for q, z, j in ((1.04, 0.0, 0.02), (1.0, 0.42, 0.10), (shrink + 0.17, 1.0 - edge * 1.15, 0.05), (shrink, 1.0, 0.0)):
         for a, k in zip(ang, rad):
-            u = q * k * r.uniform(0.96, 1.04)
+            u = q * k * r.uniform(1 - rough, 1 + rough)
             zz = z + r.uniform(-j, j)
             v.append(((u * math.cos(a) + lx * zz) * w / 2, (u * math.sin(a) + ly * zz) * d / 2, zz * h))
     f = []
