@@ -109,4 +109,5 @@ See the status table: work top to bottom.
 `.claude/agents` and `.claude/skills` hold a vetted subset of these MIT / Apache-2.0 repositories
 (licences in `.claude/licenses`): VoltAgent/awesome-claude-code-subagents, wshobson/agents,
 vercel-labs/skills (find-skills), gamedev-skills/awesome-gamedev-agent-skills, EL4CTEO/blender-skills,
-arjun988/blender-skills. The agents' `model:` line was changed to `inherit`.
+arjun988/blender-skills. `.claude/settings.json` also registers the full wshobson/agents marketplace
+(93 plugins) and enables the 10 relevant ones. The agents' `model:` line was changed to `inherit`.
