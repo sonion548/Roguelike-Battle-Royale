@@ -127,6 +127,14 @@ export class FileStore {
     });
   }
 
+  changePassword(userId, passHash, session) {
+    return this.change((db) => {
+      if (db.users[userId]) db.users[userId].passHash = passHash;
+      for (const [k, s] of Object.entries(db.sessions)) if (s.userId === userId) delete db.sessions[k];
+      this._addSession(db, userId, session);
+    });
+  }
+
   createSession(userId, s) {
     return this.change((db) => {
       if (db.users[userId]) db.users[userId].lastSeen = Date.now();
@@ -184,13 +192,20 @@ export class FileStore {
     });
   }
 
-  async leaderboard(by, limit) {
+  _board(by) {
     if (!['wins', 'kills', 'xp'].includes(by)) throw new Error(`unknown leaderboard ${by}`);
     const second = by === 'wins' ? 'kills' : 'wins';
     return Object.values(this.db.users)
       .filter((u) => !u.isGuest && u.matches > 0)
-      .sort((a, b) => b[by] - a[by] || b[second] - a[second] || (a.id < b.id ? -1 : 1))
-      .slice(0, limit)
+      .sort((a, b) => b[by] - a[by] || b[second] - a[second] || (a.id < b.id ? -1 : 1));
+  }
+
+  async rank(by, userId) {
+    return this._board(by).findIndex((u) => u.id === userId) + 1;
+  }
+
+  async leaderboard(by, limit) {
+    return this._board(by).slice(0, limit)
       .map(({ name, wins, matches, kills, xp, bestPlace }) => ({ name, wins, matches, kills, xp, bestPlace }));
   }
 

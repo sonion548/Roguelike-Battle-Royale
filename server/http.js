@@ -164,6 +164,7 @@ export function createApp({ config, log, store, auth, catalog, runtime }) {
     runtime.renamed(who.userId, s.user.name);
     res.json(s);
   }));
+  api.post('/auth/password', h(async (req, res) => res.json(await session(await auth.changePassword(await need(req), req.body, req.clientIp)))));
   api.post('/auth/logout', h(async (req, res) => {
     await auth.logout(await need(req));
     res.json({ ok: true });
@@ -188,7 +189,10 @@ export function createApp({ config, log, store, auth, catalog, runtime }) {
       b.rows.catch(() => boards.delete(by));
     }
     const rows = (await b.rows).slice(0, limit);
-    res.json({ by, rows: rows.map((r, i) => ({ rank: i + 1, ...r, bestPlace: r.bestPlace || -1 })) });
+    // With a token the answer also says where the player stands: rank -1 = guest or no match yet.
+    const who = req.headers.authorization ? await auth.authenticate(bearer(req), req.clientIp) : null;
+    const you = who && !who.isGuest ? await store.rank(by, who.userId) : 0;
+    res.json({ by, you: you || -1, rows: rows.map((r, i) => ({ rank: i + 1, ...r, bestPlace: r.bestPlace || -1 })) });
   }));
 
   api.get('/status', (req, res) => res.json(runtime.status()));

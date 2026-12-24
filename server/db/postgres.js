@@ -261,6 +261,14 @@ export class PostgresStore {
     await this.query('UPDATE users SET pass_hash = $2 WHERE id = $1 AND NOT is_guest', [userId, passHash]);
   }
 
+  async changePassword(userId, passHash, session) {
+    await this.tx(async (c) => {
+      await c.query('UPDATE users SET pass_hash = $2, last_seen_at = now() WHERE id = $1 AND NOT is_guest', [userId, passHash]);
+      await c.query('DELETE FROM sessions WHERE user_id = $1', [userId]);
+      await this._addSession(c, userId, session);
+    });
+  }
+
   async createSession(userId, s) {
     await this.tx(async (c) => {
       // Locks the row, so two logins at once cannot both skip the session limit.
@@ -380,6 +388,19 @@ export class PostgresStore {
     return r.rows.map((x) => ({
       name: x.name, wins: x.wins, matches: x.matches, kills: x.kills, xp: Number(x.xp), bestPlace: x.best_place,
     }));
+  }
+
+  async rank(by, userId) {
+    const cols = { wins: 'wins, kills', kills: 'kills, wins', xp: 'xp, wins' }[by];
+    if (!cols) throw new Error(`unknown leaderboard ${by}`);
+    const [a, b] = cols.split(', ');
+    const r = await this.query(
+      `SELECT (SELECT count(*) FROM users u WHERE NOT u.is_guest AND u.matches > 0
+         AND ((u.${a}, u.${b}) > (me.${a}, me.${b}) OR ((u.${a}, u.${b}) = (me.${a}, me.${b}) AND u.id < me.id)))::int + 1 AS rank
+       FROM users me WHERE me.id = $1 AND NOT me.is_guest AND me.matches > 0`,
+      [userId],
+    );
+    return r.rowCount ? r.rows[0].rank : 0;
   }
 
   // Free databases are small: drop what nobody can use again.

@@ -111,6 +111,13 @@ export class MatchHost {
       this._addHuman(rec, pid, h);
       this._sendMatch(rec, pid);
       this._resync(rec, pid);
+      // Everyone else keeps their world and only learns who took over the bot.
+      const { roster } = rec.humans.get(pid).replay.match;
+      for (const o of rec.humans.values()) {
+        if (o.pid === pid || o.left) continue;
+        o.replay.match = { ...o.replay.match, roster };
+        if (o.connected) this.sendToUser(o.userId, { t: 'roster', roster });
+      }
       this.log.info('late join', { matchId: rec.id, mode });
       return true;
     }
@@ -138,7 +145,7 @@ export class MatchHost {
     const you = rec.players.find((p) => p.id === pid);
     h.replay.match = {
       t: 'match', matchId: rec.id, mode: rec.mode, map: MODES[rec.mode].map, seed: rec.seed, you: pid, team: you ? you.team : 0,
-      tick: Number.isInteger(rec.match?.tick) ? rec.match.tick : 0,
+      tick: rec.match?.tickNo ?? 0,
       roster: rec.players.map(({ id, name, charId, team, human }) => ({ id, name, charId, team, human })),
     };
     if (h.connected) this.sendToUser(h.userId, h.replay.match);
@@ -250,8 +257,7 @@ export class MatchHost {
     const { rec, human } = e;
     clearTimeout(human.grace);
     human.connected = true;
-    const tick = Number.isInteger(rec.match.tick) ? rec.match.tick : human.replay.match.tick;
-    this.sendToUser(userId, { ...human.replay.match, tick });
+    this.sendToUser(userId, { ...human.replay.match, tick: rec.match.tickNo ?? human.replay.match.tick });
     this._resync(rec, human.pid);
     return true;
   }

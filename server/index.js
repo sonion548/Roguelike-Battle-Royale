@@ -43,7 +43,8 @@ export async function startServer(config = loadConfig(), deps = {}) {
   const host = new MatchHost({ Match, catalog, saver, config, log, sendToUser });
   const matchmaker = new Matchmaker({ host, store, catalog, config, log, sendToUser, isOnline: (id) => net.isOnline(id) });
   net.attach(host, matchmaker);
-  auth.onSessionEnd = (tokenHash) => net.endSession(tokenHash);
+  auth.onSessionEnd = (tokenHash) => net.endSessions((u) => u.tokenHash === tokenHash);
+  auth.onPasswordChange = (userId) => net.endSessions((u) => u.userId === userId);
 
   await new Promise((ok, fail) => {
     server.once('error', fail);

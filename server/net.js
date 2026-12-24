@@ -272,10 +272,10 @@ export class Net {
     this.host.resume(user.userId);
   }
 
-  // The session was signed out: close what is still using it.
-  endSession(tokenHash) {
+  // Signed out, or the password was changed: close the sockets that used the ended sessions.
+  endSessions(match) {
     for (const c of this.conns) {
-      if (c.user?.tokenHash !== tokenHash) continue;
+      if (!c.user || !match(c.user)) continue;
       c.send({ t: 'error', code: 'auth', msg: 'You signed out.' });
       c.close(CLOSE.AUTH, 'signed out');
     }

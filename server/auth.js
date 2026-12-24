@@ -64,6 +64,7 @@ export class Auth {
     this.busy = 0;
     this.waiting = [];
     this.onSessionEnd = () => {}; // (tokenHash) -> closes sockets that used the session
+    this.onPasswordChange = () => {}; // (userId) -> closes every socket of the account
   }
 
   async init() {
@@ -212,6 +213,24 @@ export class Auth {
     const session = this._newSession(false);
     await this.store.createSession(cred.id, session);
     return { token: session.token, expiresAt: session.expiresAt, userId: cred.id };
+  }
+
+  // Ends every session of the account and starts a new one: the way to throw out someone else.
+  async changePassword(who, body, ip) {
+    if (who.isGuest) throw new ApiError(409, 'guest', 'Guests have no password. Choose a username first.');
+    const { password } = body;
+    const next = checkPassword(body.newPassword, who.name);
+    if (typeof password !== 'string' || password.length > 128) throw new ApiError(400, 'bad_request', 'The current password is required.');
+    const nameKey = who.name.toLowerCase();
+    const pair = `${ipKey(ip)}|${nameKey}`;
+    this._limit('loginPair', pair); // same budget as guessing at the login
+    const cred = await this.store.getCredentials(nameKey);
+    if (!cred || !(await this.verifyPassword(password, cred.passHash))) throw new ApiError(403, 'bad_login', 'The current password is wrong.');
+    this.lim.loginPair.undo(pair);
+    const session = this._newSession(false);
+    await this.store.changePassword(who.userId, await this.hashPassword(next), session);
+    this.onPasswordChange(who.userId);
+    return { token: session.token, expiresAt: session.expiresAt, userId: who.userId };
   }
 
   async logout(who) {
