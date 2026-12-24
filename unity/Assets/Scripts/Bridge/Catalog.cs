@@ -1,0 +1,163 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Game
+{
+    // Static game data. Comes from shared/data through public/shell/catalog.js; C# holds no copy of it.
+
+    [Serializable] public class UpgradeInfo { public string id; public string name; public string desc; public int tier; public int option; }
+
+    [Serializable]
+    public class AbilityInfo
+    {
+        public string id;
+        public string name;
+        public string desc;
+        public int slot;
+        public float cd;
+        public int charges;
+        public string unlock;
+        public bool isDefault;
+        public UpgradeInfo[] upgrades;
+    }
+
+    [Serializable]
+    public class CharacterInfo
+    {
+        public string id;
+        public string name;
+        public string title;
+        public string desc;
+        public float hp;
+        public float speed;
+        public float damage;
+        public AbilityInfo[] abilities;
+        public string masteryName;
+        public string masteryDesc;
+    }
+
+    [Serializable] public class ItemInfo { public string id; public string name; public string desc; public string rarity; public string icon; }
+    [Serializable] public class MonsterInfo { public string id; public string name; public bool boss; }
+    [Serializable] public class AchievementInfo { public string id; public string name; public string desc; public string charId; public string unlocks; public float goal; public bool lifetime; }
+    [Serializable] public class RarityInfo { public string id; public string name; public string color; }
+    [Serializable] public class ChestInfo { public int id; public string name; public int cost; }
+
+    [Serializable]
+    public class ModeInfo
+    {
+        public string id;
+        public string name;
+        public string blurb;
+        public int teamSize;
+        public int players;
+        public string map;
+        public bool br;
+        public int roundsToWin;
+    }
+
+    [Serializable]
+    public class Catalog
+    {
+        public float tickRate = 20f;
+        public int masteryWins = 10;
+        public int maxLevel = 20;
+        public float waterLevel;
+        public float eyeHeight = 1.55f;
+        public float muzzleHeight = 1.3f;
+        public string[] slotNames = Array.Empty<string>();
+        public string[] slotKeys = Array.Empty<string>();
+        public string[] tierNumerals = Array.Empty<string>();
+        public string[] tierLabels = Array.Empty<string>();
+        public string[] tierColors = Array.Empty<string>();
+        public RarityInfo[] rarities = Array.Empty<RarityInfo>();
+        public ModeInfo[] modes = Array.Empty<ModeInfo>();
+        public ChestInfo[] chests = Array.Empty<ChestInfo>();
+        public string[] charIds = Array.Empty<string>();
+        public string[] monsterIds = Array.Empty<string>();
+        public string[] projectileIds = Array.Empty<string>();
+        public string[] zoneIds = Array.Empty<string>();
+        public string[] deployIds = Array.Empty<string>();
+        public CharacterInfo[] characters = Array.Empty<CharacterInfo>();
+        public ItemInfo[] items = Array.Empty<ItemInfo>();
+        public MonsterInfo[] monsters = Array.Empty<MonsterInfo>();
+        public AchievementInfo[] achievements = Array.Empty<AchievementInfo>();
+
+        [NonSerialized] Dictionary<string, CharacterInfo> _characters;
+        [NonSerialized] Dictionary<string, AbilityInfo> _abilities;
+        [NonSerialized] Dictionary<string, ItemInfo> _items;
+        [NonSerialized] Dictionary<string, AchievementInfo> _achievements;
+
+        public static Catalog Parse(string json)
+        {
+            var catalog = JsonUtility.FromJson<Catalog>(string.IsNullOrEmpty(json) ? "{}" : json);
+            catalog.Index();
+            return catalog;
+        }
+
+        void Index()
+        {
+            _characters = new Dictionary<string, CharacterInfo>();
+            _abilities = new Dictionary<string, AbilityInfo>();
+            _items = new Dictionary<string, ItemInfo>();
+            _achievements = new Dictionary<string, AchievementInfo>();
+            foreach (var c in characters)
+            {
+                _characters[c.id] = c;
+                foreach (var a in c.abilities) _abilities[a.id] = a;
+            }
+            foreach (var i in items) _items[i.id] = i;
+            foreach (var a in achievements) _achievements[a.id] = a;
+        }
+
+        public CharacterInfo Character(string id) => Get(_characters, id);
+        public AbilityInfo Ability(string id) => Get(_abilities, id);
+        public ItemInfo Item(string id) => Get(_items, id);
+        public AchievementInfo Achievement(string id) => Get(_achievements, id);
+
+        static T Get<T>(Dictionary<string, T> map, string id) where T : class
+        {
+            return id != null && map.TryGetValue(id, out var v) ? v : null;
+        }
+
+        public ModeInfo Mode(string id)
+        {
+            foreach (var m in modes) if (m.id == id) return m;
+            return null;
+        }
+
+        // Id behind an entity's `def` number.
+        public string DefId(int kind, int def)
+        {
+            var list = kind switch
+            {
+                Kind.Player => charIds,
+                Kind.Monster => monsterIds,
+                Kind.Projectile => projectileIds,
+                Kind.Zone => zoneIds,
+                Kind.Deploy => deployIds,
+                _ => null,
+            };
+            return list != null && def >= 0 && def < list.Length ? list[def] : "";
+        }
+
+        public Color TierColor(int tier) => tier > 0 && tier < tierColors.Length ? Palette.Hex(tierColors[tier]) : Palette.Bone;
+
+        public Color RarityColor(string id)
+        {
+            foreach (var r in rarities) if (r.id == id) return Palette.Hex(r.color);
+            return Palette.Bone;
+        }
+
+        public string RarityName(string id)
+        {
+            foreach (var r in rarities) if (r.id == id) return r.name;
+            return "";
+        }
+
+        public string TierName(int tier)
+        {
+            return tier > 0 && tier < tierLabels.Length ? $"TIER {tierNumerals[tier]}  {tierLabels[tier].ToUpperInvariant()}" : "";
+        }
+    }
+}
