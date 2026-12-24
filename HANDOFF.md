@@ -8,7 +8,7 @@ everything here was built from scratch on branch `claude/kind-albattani-gqqiuk`.
 
 | # | Piece | State |
 |---|-------|-------|
-| 1 | Blender installed in repo (`tools/blender/.venv`, bpy 4.5 LTS) + install script | done |
+| 1 | Blender installed in repo (`tools/blender/.venv`, bpy 5.3) + install script | done |
 | 2 | Shared core: rng, noise, world generation, movement controller (`shared/`) | done, `node test/world.test.mjs -v` |
 | 3 | Game data: characters, abilities, upgrade tiers, items, monsters, achievements | not started |
 | 4 | Server simulation (match loop, combat, ability engine, items, monsters, storm) | not started |
@@ -16,7 +16,7 @@ everything here was built from scratch on branch `claude/kind-albattani-gqqiuk`.
 | 6 | Matchmaking, parties, solo/duo/trio/squad, 1v1 duel | not started |
 | 7 | Accounts + Postgres persistence + achievements/mastery | not started |
 | 8 | Blender models (characters, monsters, props) exported to `public/assets/models` | not started |
-| 9 | 3D client (three.js) | not started |
+| 9 | 3D client (Unity WebGL) | not started |
 | 10 | Client UI (menus, loadouts, HUD, drafts, results) | not started |
 | 11 | End-to-end tests (headless sim soak, Postgres, Playwright) | not started |
 | 12 | `render.yaml` + README deploy guide (Render + Neon) | not started |
@@ -39,22 +39,49 @@ everything here was built from scratch on branch `claude/kind-albattani-gqqiuk`.
 
 ## Architecture (decided)
 
-- **Node 20+, ES modules everywhere.** `express` (static + REST auth), `ws` (realtime), `pg` (Postgres).
-- **Client:** three.js, bundled by esbuild (`npm run build` -> `public/dist/game.js`). The server also
-  builds the bundle on boot if it is missing, so `npm install && npm start` is enough.
-- `shared/` is imported by **both** server and client (data tables, world generation, movement).
-- **World generation is deterministic from a seed** and runs on both sides. It only uses integer
-  hashing + polynomial smoothing (no `Math.sin/cos/pow` in any placement *decision*) so every JS
-  engine produces the same world. The server sends just the seed.
-- **Server authoritative** for everything except the local player's own kinematic movement: the
-  client moves itself with `shared/movement.js` and reports position; the server sanity-checks speed,
-  and drives dashes/blinks/knockback by sending "move commands". Bots and monsters are moved by the
-  server with the same controller.
-- Controls: WASD, mouse aim (pointer lock), LMB primary, RMB secondary, Shift utility, R special,
-  Space jump, E interact, 1/2/3 pick level-up card, Tab scoreboard/inventory. Sprint is automatic.
-- Snapshots at 20 Hz with interest management (only nearby entities), compact JSON arrays.
-- Persistence: `DATABASE_URL` -> Postgres (`users`, `sessions`, `progress` jsonb). With no
-  `DATABASE_URL` it falls back to a JSON file in `data/` for local dev.
+- **Node 20+, ES modules everywhere on the server.** `express` (static + REST auth), `ws`, `pg`.
+- **Client: Unity 6 exported to WebGL** (user's choice; Unreal has no official browser export). The
+  build is served by the Node server. Needs the Unity hosts allowed and the user's Unity sign-in.
+- `shared/` is imported by the server and also runs in the browser next to Unity (a `.jslib` bridge
+  hands terrain, props and movement results to C#), so world generation exists only once.
+- **World generation is deterministic from a seed.** The server sends just the seed.
+- **Server authoritative** except the local player's own kinematic movement: the client moves itself
+  with `shared/movement.js` and reports position; the server sanity-checks speed and drives dashes and
+  knockback with `move` messages. Bots and monsters use the same controller on the server.
+- Wire format: `shared/protocol.js` (single source of truth; must stay JsonUtility-friendly).
+- Controls: WASD, mouse aim, LMB primary, RMB secondary, Shift utility, R special, Space jump,
+  E interact, 1/2/3 pick card, Tab scoreboard.
+- Persistence: `DATABASE_URL` -> Postgres. Without it, a JSON file in `data/` for local dev.
+
+## Interfaces between the pieces
+
+Characters: `warden` (hammer tank), `kestrel` (bow, mobility), `cinder` (fire mage), `rivet`
+(turrets/gadgets), `nyx` (stealth daggers), `maren` (water, healing/control).
+Monsters: `gloop`, `stalker`, `spitter`, `wisp`, `golem`, `warlord` (boss).
+
+Data (`shared/data/`, re-exported by `index.js`):
+- `characters/<id>.js` exports `{id, name, title, desc, hp, speed, damage, abilities: [[slot0 abilities], ...4], mastery}`.
+  Each slot has a default ability plus at least one alternate with `unlock: achievementId`.
+- An ability is `{id, name, desc, slot, cd, charges, kind, params, upgrades: {1:[3],2:[3],3:[3],4:[3]}}`.
+  An upgrade is `{id, name, desc, mods}`; the ability engine interprets `kind`, `params` and `mods`.
+- `items.js`, `monsters.js`, `achievements.js`, and id lists `CHAR_IDS`, `MONSTER_IDS`,
+  `PROJECTILE_IDS`, `ZONE_IDS`, `DEPLOY_IDS`.
+
+Match (`server/game/match.js`), transport-agnostic, never touches sockets or the database:
+```
+new Match({ id, mode, seed, players, send, onPlayerDone, onEnd })
+  players: [{ id, name, human, charId, loadout:[4 ids], mastery:bool, team }]
+  send(playerId, msg)            called for humans only
+  onPlayerDone(playerId, result) once per human: {place,total,won,kills,damage,level,seconds,charId,mode,stats:{}}
+  onEnd(match)
+match.start() / tick() (one 50 ms step) / handle(playerId, msg) / leave(playerId) / over
+```
+Bots live in `server/game/bots.js`: `new BotBrain(match, player).think(dt)` fills `player.input`, the
+same structure human `input` messages fill.
+
+Models: Blender scripts write `public/assets/models/<group>/<name>.glb` and
+`unity/Assets/Models/<group>/<name>.fbx`; groups `characters`, `monsters`, `props`, `chests`, `deploy`,
+`items`. Metres, feet at origin, facing glTF +Z, shared palette texture so everything can batch.
 
 ## Conventions
 
@@ -68,12 +95,18 @@ everything here was built from scratch on branch `claude/kind-albattani-gqqiuk`.
 
 ## Blender
 
-- `bash tools/blender/install.sh` creates `tools/blender/.venv` (Python 3.11) and pip-installs the
-  official `bpy==4.5.16` wheel (Blender as a Python module). `download.blender.org` was blocked in
-  the build sandbox, PyPI was not, which is why it is installed this way.
+- `bash tools/blender/install.sh` creates `tools/blender/.venv` (Python 3.13) and pip-installs the
+  official `bpy==5.3.0` wheel (Blender as a Python module).
 - Models are generated by Python scripts (`tools/blender/*.py`) and exported as GLB. Rebuild with
   `npm run models`.
 
 ## Next steps
 
 See the status table: work top to bottom.
+
+## Agents and skills
+
+`.claude/agents` and `.claude/skills` hold a vetted subset of these MIT / Apache-2.0 repositories
+(licences in `.claude/licenses`): VoltAgent/awesome-claude-code-subagents, wshobson/agents,
+vercel-labs/skills (find-skills), gamedev-skills/awesome-gamedev-agent-skills, EL4CTEO/blender-skills,
+arjun988/blender-skills. The agents' `model:` line was changed to `inherit`.

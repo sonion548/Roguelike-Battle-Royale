@@ -8,3 +8,8 @@ data/
 .env
 .DS_Store
 *.blend1
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/obj/
+unity/UserSettings/
