@@ -1,4 +1,4 @@
-// One JSON object per line in production (searchable in Render's log view), readable text locally.
+// One JSON object per line in production (searchable in the host's log view), readable text locally.
 export function makeLogger({ production = false, quiet = false } = {}) {
   const write = (level, msg, extra) => {
     if (quiet && level !== 'error') return;

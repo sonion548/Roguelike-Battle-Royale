@@ -11,6 +11,8 @@
 //
 // Setup: flat arena. "me" (level 1, 60% health) holds the ability's button and aims at the nearest enemy. Scenes:
 //   crowd   four enemies, 2.4 to 7.9 m away             far     four enemies, 12.5 to 24 m away
+//   lone    a single enemy 4 m away, nobody else near (what an upgrade is worth in a 1v1)
+//   duel    the same single enemy hits back, me with all four abilities (walks up to it, like in `lone`)
 //   finish  enemies at 10-30% health, respawning          brawl   enemies hit back, me at 35% health
 //   team    a wounded ally 4 m away                       combo   all four abilities when ready, for 20 s
 //   roam    items only: run in circles, open a chest, gain a level, take a killing blow at 8 s
@@ -27,7 +29,7 @@ import { recompute } from './stats.js';
 
 const LAB_MODE = { ...MODES.solo, id: 'solo', map: 'arena', players: 6 };
 const BUTTON = [BTN.PRIMARY, BTN.SECONDARY, BTN.UTILITY, BTN.SPECIAL];
-export const SCENES = ['crowd', 'far', 'finish', 'brawl', 'team', 'combo'];
+export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel'];
 
 export function charOf(abilityId) {
   return CHAR_IDS.find((c) => CHARACTERS[c].abilities.some((l) => l.some((a) => a.id === abilityId)));
@@ -104,19 +106,23 @@ function place(m, p, x, z, frac) {
 export function runScene(lab, scene, slot, secs = 10) {
   const { m, me, ally, foes } = lab;
   const o = (lab.out = newOut());
+  const duel = scene === 'duel';
+  const lone = scene === 'lone' || duel;
   const foeX = scene === 'far' ? [12.5, 14.5, 18, 24] : [2.4, 2.9, 5, 7.8];
   const foeHp = scene === 'finish' ? [0.15, 0.2, 0.1, 0.3] : [1, 1, 1, 1];
   const roam = scene === 'roam';
-  if (scene === 'combo' || roam) slot = [0, 1, 2, 3];
+  if (scene === 'combo' || duel || roam) slot = [0, 1, 2, 3];
   const myHp = scene === 'brawl' ? 0.35 : 0.6;
   let turn = 0;
+  let due = false;
   const reset = () => {
     place(m, me, -12, 0, myHp);
     place(m, ally, scene === 'team' ? -12 : -40, scene === 'team' ? 4 : 0, 0.4);
     foes.forEach((f, i) => {
       const hp = foeHp[(i + turn) % 4];
       f.respawnAt = hp;
-      place(m, f, -12 + foeX[i], [0, 1.7, -1.5, 1.2][i], hp);
+      if (lone) place(m, f, i ? 40 : -8, i ? 30 + i * 3 : 0, hp);
+      else place(m, f, -12 + foeX[i], [0, 1.7, -1.5, 1.2][i], hp);
     });
     turn++;
   };
@@ -134,6 +140,10 @@ export function runScene(lab, scene, slot, secs = 10) {
     inp.yaw = Math.atan2(a.x - me.x, a.z - me.z);
     inp.mx = roam ? Math.cos(i * 0.05) : 0;
     inp.mz = roam ? Math.sin(i * 0.05) : 0;
+    if (lone && Math.hypot(a.x - me.x, a.z - me.z) > 3) {
+      inp.mx = Math.sin(inp.yaw);
+      inp.mz = Math.cos(inp.yaw);
+    }
     if (roam && i === 40) runHooks(m, me, 'chest', { tgt: null, cost: 50, slot: -1 });
     if (roam && i === 60) m.giveXp(me, 60);
     if (roam && i === 160) hurt(m, foes[0], me, 1e4, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
@@ -157,9 +167,13 @@ export function runScene(lab, scene, slot, secs = 10) {
       if (me.sm & (1 << b)) o.selfStatus[id] = (o.selfStatus[id] || 0) + DT;
     });
     if (scene === 'brawl' && i % 12 === 0) hurt(m, foes[(i / 12) % 4], me, 9, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
+    if (duel && i % 12 === 0) hurt(m, a, me, 7, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (o.damage > 0 && !o.firstHit) o.firstHit = i * DT;
-    if (roam ? i === 120 : i % 50 === 0) {
+    // (never in the middle of a dash or leap: it would not land)
+    if (roam ? i === 120 : i % 50 === 0) due = true;
+    if (due && (roam || !me.dash)) {
       reset();
+      due = false;
       me.dash = null;
     }
   }

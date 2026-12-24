@@ -1,57 +1,46 @@
 // Accounts: passwords, sessions and the limits around them. No email, no cookies: the client keeps a
 // bearer token, so other sites cannot make a browser act for a signed-in player.
 import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
-import { WindowLimiter } from './ratelimit.js';
+import { NAME, checkLogin, checkName, checkPassword, hashRecoveryCode, newRecoveryCode } from './credentials.js';
+import { ApiError, waitText } from './errors.js';
+import { Backoff, WindowLimiter } from './ratelimit.js';
 import { ipKey } from './clientip.js';
 
 const DAY = 86400000;
+const HOUR = 3600000;
 const MIN = 60000;
 
+// [how many, in what time]. An address can be a whole school, so limits per address are generous; what
+// protects one account is `guess` below.
 const LIMITS = {
-  loginIp: [40, 15 * MIN], // failed logins per address
-  loginPair: [8, 15 * MIN], // failed logins per account from one address
-  loginAccount: [60, 15 * MIN], // failed logins per account from everywhere
-  registerIp: [20, 60 * MIN],
-  guestIp: [60, 60 * MIN],
+  register: [60, HOUR], // new names per address
+  registerTry: [300, HOUR], // attempts, including names that turn out to be taken
+  guestIp: [150, HOUR],
+  loginOk: [10, 15 * MIN], // successful logins per account from one address
+  loginOkIp: [90, 15 * MIN], // and from one address in total
   tokenIp: [60, 5 * MIN], // unknown tokens per address
 };
-
-export class ApiError extends Error {
-  constructor(status, code, msg, retryAfter = 0) {
-    super(msg);
-    this.status = status;
-    this.code = code;
-    this.retryAfter = retryAfter;
-  }
-}
-
-const NAME = /^[A-Za-z0-9][A-Za-z0-9_-]{2,15}$/;
-const RESERVED = /^(guest|admin|administrator|moderator|mod|server|system|support|bot)([-_0-9]|$)/i;
-const COMMON = new Set([
-  'password', 'password1', 'passw0rd', '12345678', '123456789', '1234567890', 'qwertyui', 'qwerty123', '11111111',
-  '00000000', 'iloveyou', 'abcdefgh', 'abcd1234', 'football', 'baseball', 'sunshine', 'princess', 'minecraft', 'fortnite',
-]);
-
-export function checkName(name) {
-  if (typeof name !== 'string' || !NAME.test(name)) {
-    throw new ApiError(400, 'bad_username', 'Usernames are 3 to 16 letters, digits, _ or -, starting with a letter or digit.');
-  }
-  if (RESERVED.test(name)) throw new ApiError(400, 'bad_username', 'That username is reserved.');
-  return name;
-}
-
-export function checkPassword(password, name) {
-  if (typeof password !== 'string' || password.length < 8 || password.length > 128) {
-    throw new ApiError(400, 'bad_password', 'Passwords need 8 to 128 characters.');
-  }
-  const p = password.toLowerCase();
-  if (COMMON.has(p) || p === name.toLowerCase()) {
-    throw new ApiError(400, 'bad_password', 'That password is too easy to guess.');
-  }
-  return password;
-}
+// Wrong passwords (and recovery codes) before the next attempt has to wait 2, 4, 8 ... 60 seconds.
+const GUESSES = {
+  pair: 8, // for one account from one address
+  stranger: 2, // the same while the account is under attack and the address has never signed in to it
+  attack: 40, // failures from all addresses together that count as an attack
+  address: 60, // for any accounts from one address
+};
+const HASH_JOBS = 1; // password hashes at the same time: the same small CPU also runs the matches
+const HASH_QUEUE = 60;
+const HASH_QUEUE_PER_IP = 20;
+const HASH_WAIT = 12000; // ms: refuse at once rather than let somebody wait longer than this
 
 export const hashToken = (token) => createHash('sha256').update(token).digest('hex');
+// What a player can tell their sessions apart by. Nothing exact, and never the whole header.
+export function deviceLabel(ua = '') {
+  const browser = [['Edg/', 'Edge'], ['OPR/', 'Opera'], ['Firefox/', 'Firefox'], ['CrOS', 'Chrome'], ['Chrome/', 'Chrome'], ['Safari/', 'Safari']]
+    .find(([k]) => ua.includes(k))?.[1] || 'Unknown browser';
+  const os = [['CrOS', 'Chromebook'], ['Windows', 'Windows'], ['Android', 'Android'], ['iPhone', 'iPhone'], ['iPad', 'iPad'], ['Mac OS', 'Mac'], ['Linux', 'Linux']]
+    .find(([k]) => ua.includes(k))?.[1];
+  return os ? `${browser} on ${os}` : browser;
+}
 
 export class Auth {
   constructor(store, config, log) {
@@ -61,10 +50,18 @@ export class Auth {
     this.days = [config.sessionDays, config.guestSessionDays];
     this.lim = {};
     for (const [k, def] of Object.entries(LIMITS)) this.lim[k] = new WindowLimiter(...(config.limits[k] || def));
+    this.guesses = { ...GUESSES, ...config.limits.guesses };
+    this.pairs = new Backoff(this.guesses.pair);
+    this.addresses = new Backoff(this.guesses.address, { maxMs: 10000 });
+    this.accounts = new Backoff(this.guesses.attack);
+    this.homes = new Map(); // account -> addresses that signed in to it, newest last
     this.busy = 0;
-    this.waiting = [];
-    this.onSessionEnd = () => {}; // (tokenHash) -> closes sockets that used the session
-    this.onPasswordChange = () => {}; // (userId) -> closes every socket of the account
+    this.waiting = new Map(); // address -> [start], served in turn
+    this.waitingCount = 0;
+    this.hashMs = 0; // how long one hash takes on this machine, about
+    this.onSessionEnd = () => {}; // (tokenHash, message) -> closes sockets that used the session
+    this.onSessionsReplaced = () => {}; // (userId, oldHash, newHash, message) -> moves one socket, closes the others
+    this.onAccountDeleted = () => {}; // (userId, message)
   }
 
   async init() {
@@ -74,46 +71,108 @@ export class Auth {
 
   // ---- passwords ----
 
-  // Hashing is deliberately slow, so only two run at once and a flood is refused instead of queued:
-  // the same small CPU also runs the matches.
-  async _scrypt(password, salt, { N, r, p }) {
-    if (this.busy >= 2) {
-      if (this.waiting.length >= 20) throw new ApiError(503, 'busy', 'The server is busy, try again in a moment.', 5);
-      await new Promise((go) => this.waiting.push(go));
+  // Hashing is deliberately slow. Few run at once, addresses take turns so that one busy (or hostile)
+  // address does not hold up everybody else, and a flood is refused instead of queued.
+  async _scrypt(password, salt, { N, r, p }, ip = '') {
+    if (this.busy >= HASH_JOBS) {
+      const mine = this.waiting.get(ip) || [];
+      const full = mine.length >= (ip ? HASH_QUEUE_PER_IP : HASH_QUEUE) || this.waitingCount >= HASH_QUEUE;
+      if (full || (this.waitingCount + 1) * this.hashMs > HASH_WAIT) {
+        const wait = Math.max(3, Math.ceil((this.waitingCount * this.hashMs) / 1000));
+        throw new ApiError(503, 'busy', `Many players are signing in right now. Try again in ${waitText(wait)}.`, wait);
+      }
+      this.waiting.set(ip, mine);
+      this.waitingCount++;
+      await new Promise((go) => mine.push(go));
     } else {
       this.busy++;
     }
+    const t0 = performance.now();
     try {
       return await new Promise((ok, fail) => {
         scrypt(password.normalize('NFKC'), salt, 32, { N, r, p, maxmem: 256 * N * r }, (e, k) => (e ? fail(e) : ok(k)));
       });
     } finally {
-      const next = this.waiting.shift();
-      if (next) next(); // hands over its place
-      else this.busy--;
+      this.hashMs += (performance.now() - t0 - this.hashMs) * 0.3;
+      const next = this.waiting.entries().next().value;
+      if (next) {
+        const [key, list] = next;
+        const go = list.shift();
+        this.waitingCount--;
+        this.waiting.delete(key);
+        if (list.length) this.waiting.set(key, list); // to the end of the line
+        go(); // hands over its place
+      } else this.busy--;
     }
   }
 
-  async hashPassword(password) {
+  async hashPassword(password, ip) {
     const { N, r, p } = this.params;
     const salt = randomBytes(16);
-    const key = await this._scrypt(password, salt, this.params);
+    const key = await this._scrypt(password, salt, this.params, ip);
     return `scrypt$${N}$${r}$${p}$${salt.toString('base64')}$${key.toString('base64')}`;
   }
 
-  async verifyPassword(password, stored) {
+  async verifyPassword(password, stored, ip) {
     const [kind, N, r, p, salt, key] = String(stored).split('$');
     if (kind !== 'scrypt') return false;
     const want = Buffer.from(key, 'base64');
-    const got = await this._scrypt(password, Buffer.from(salt, 'base64'), { N: +N, r: +r, p: +p });
+    const got = await this._scrypt(password, Buffer.from(salt, 'base64'), { N: +N, r: +r, p: +p }, ip);
     return want.length === got.length && timingSafeEqual(want, got);
+  }
+
+  // ---- limits ----
+
+  _tooMany(seconds) {
+    return new ApiError(429, 'rate_limited', `Too many attempts. Try again in ${waitText(seconds)}.`, seconds);
+  }
+
+  _limit(name, key) {
+    const wait = this.lim[name].take(key);
+    if (wait) throw this._tooMany(wait);
+  }
+
+  // Runs `check`, which returns something falsy for a wrong secret. Somebody who guesses is slowed down at
+  // the address they guess from. The owner is never locked out by guesses made elsewhere: a known address
+  // is not affected at all, and any other still has a few attempts of its own.
+  async _guarded(account, ip, check) {
+    const ipk = ipKey(ip);
+    const pair = `${ipk}|${account}`;
+    const attacked = this.accounts.count(account) >= this.guesses.attack && !!ipk && !this.homes.get(account)?.includes(ipk);
+    let wait = Math.max(this.pairs.wait(pair, attacked ? this.guesses.stranger : this.guesses.pair), ipk ? this.addresses.wait(ipk) : 0);
+    // Without addresses the owner and whoever guesses look the same, so nobody waits long.
+    if (!ipk) wait = Math.min(wait, 5);
+    if (wait) throw this._tooMany(wait);
+    // Counted before the slow part, so that parallel guesses cannot slip past.
+    const counters = [[this.pairs, pair], [this.accounts, account], ...(ipk ? [[this.addresses, ipk]] : [])];
+    for (const [c, key] of counters) c.fail(key);
+    let r;
+    try {
+      r = await check();
+    } catch (err) {
+      for (const [c, key] of counters) c.undo(key); // our failure, not a wrong guess
+      throw err;
+    }
+    if (!r) return r;
+    this.pairs.clear(pair);
+    for (const [c, key] of counters.slice(1)) c.undo(key);
+    if (!ipk) return r;
+    const home = (this.homes.get(account) || []).filter((x) => x !== ipk);
+    this.homes.delete(account);
+    if (this.homes.size > 20000) this.homes.delete(this.homes.keys().next().value);
+    this.homes.set(account, [...home.slice(-9), ipk]);
+    return r;
   }
 
   // ---- sessions ----
 
-  _newSession(isGuest) {
+  _newSession(isGuest, label = '') {
     const token = randomBytes(32).toString('base64url');
-    return { token, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + this.days[isGuest ? 1 : 0] * DAY) };
+    return { token, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + this.days[isGuest ? 1 : 0] * DAY), label };
+  }
+
+  _answer(session, userId, extra = {}) {
+    return { token: session.token, expiresAt: session.expiresAt, userId, recoveryCode: '', ...extra };
   }
 
   // -> {userId, name, isGuest, tokenHash} | null
@@ -121,120 +180,196 @@ export class Auth {
     if (typeof token !== 'string' || !/^[\w-]{43}$/.test(token)) return null;
     const key = ipKey(ip);
     const wait = this.lim.tokenIp.blocked(key);
-    if (wait) throw new ApiError(429, 'rate_limited', 'Too many attempts, try again later.', wait);
+    if (wait) throw this._tooMany(wait);
     const tokenHash = hashToken(token);
     const s = await this.store.getSession(tokenHash);
     if (!s) {
       this.lim.tokenIp.hit(key);
       return null;
     }
-    const ttl = this.days[s.isGuest ? 1 : 0] * DAY;
-    if (s.expiresAt.getTime() - Date.now() < ttl - DAY) {
-      // Sliding expiry, written at most once a day.
-      this.store.extendSession(tokenHash, new Date(Date.now() + ttl))
+    if (Date.now() - s.lastUsedAt.getTime() > HOUR) {
+      // Sliding expiry and "last used", written at most once an hour.
+      this.store.touchSession(tokenHash, new Date(Date.now() + this.days[s.isGuest ? 1 : 0] * DAY))
         .catch((err) => this.log.warn('could not extend a session', { err }));
     }
     return { userId: s.userId, name: s.name, isGuest: s.isGuest, tokenHash };
   }
 
-  _limit(name, key) {
-    const wait = this.lim[name].take(key);
-    if (wait) throw new ApiError(429, 'rate_limited', 'Too many attempts, try again later.', wait);
-  }
-
-  async guest(ip) {
+  async guest(ip, label) {
     this._limit('guestIp', ipKey(ip));
-    const session = this._newSession(true);
+    const session = this._newSession(true, label);
     const user = { id: randomUUID(), name: `Guest-${randomInt(10000, 100000)}`, nameKey: null, isGuest: true, passHash: null };
     await this.store.createUser({ ...user, session });
-    return { token: session.token, expiresAt: session.expiresAt, userId: user.id };
+    return this._answer(session, user.id);
   }
 
-  async register(body, ip) {
+  // Shared by register and upgrade: everything a new named account needs, or an error.
+  async _newAccount(body, ip, label) {
     const name = checkName(body.username);
     const password = checkPassword(body.password, name);
-    this._limit('registerIp', ipKey(ip));
+    const ipk = ipKey(ip);
+    this._limit('registerTry', ipk);
+    const full = this.lim.register.blocked(ipk); // counted on success, so that a taken name costs nothing
+    if (full) throw this._tooMany(full);
     const nameKey = name.toLowerCase();
-    const taken = () => new ApiError(409, 'username_taken', 'That username is taken.');
-    if (await this.store.getCredentials(nameKey)) throw taken(); // cheaper than hashing first
-    const session = this._newSession(false);
-    const user = { id: randomUUID(), name, nameKey, isGuest: false, passHash: await this.hashPassword(password) };
-    if (!(await this.store.createUser({ ...user, session }))) throw taken();
-    return { token: session.token, expiresAt: session.expiresAt, userId: user.id };
+    if (await this.store.getCredentials(nameKey)) throw this._taken(); // cheaper than hashing first
+    const recovery = newRecoveryCode();
+    return {
+      name, nameKey, passHash: await this.hashPassword(password, ipk), recoveryHash: recovery.hash, recoveryCode: recovery.code,
+      session: this._newSession(false, label), created: () => this.lim.register.hit(ipk),
+    };
+  }
+
+  _taken() {
+    return new ApiError(409, 'username_taken', 'That username is taken.');
+  }
+
+  async register(body, ip, label) {
+    const a = await this._newAccount(body, ip, label);
+    const id = randomUUID();
+    if (!(await this.store.createUser({ id, isGuest: false, ...a }))) throw this._taken();
+    a.created();
+    return this._answer(a.session, id, { recoveryCode: a.recoveryCode });
   }
 
   // Turns the signed-in guest into a named account. The user id stays, and so does all progress.
-  async upgrade(who, body, ip) {
-    if (!who.isGuest) throw new ApiError(409, 'not_guest', 'This account already has a username.');
-    const name = checkName(body.username);
-    const password = checkPassword(body.password, name);
-    this._limit('registerIp', ipKey(ip));
-    const taken = () => new ApiError(409, 'username_taken', 'That username is taken.');
-    const nameKey = name.toLowerCase();
-    if (await this.store.getCredentials(nameKey)) throw taken();
-    const session = this._newSession(false);
-    const r = await this.store.upgradeGuest(who.userId, { name, nameKey, passHash: await this.hashPassword(password), session });
-    if (r === 'taken') throw taken();
-    if (r !== 'ok') throw new ApiError(409, 'not_guest', 'This account already has a username.');
-    return { token: session.token, expiresAt: session.expiresAt, userId: who.userId };
+  async upgrade(who, body, ip, label) {
+    const notGuest = () => new ApiError(409, 'not_guest', 'This account already has a username.');
+    if (!who.isGuest) throw notGuest();
+    const a = await this._newAccount(body, ip, label);
+    const r = await this.store.upgradeGuest(who.userId, a);
+    if (r === 'taken') throw this._taken();
+    if (r !== 'ok') throw notGuest();
+    a.created();
+    this.onSessionsReplaced(who.userId, who.tokenHash, a.session.tokenHash, 'This account now has a username. Sign in with it.');
+    return this._answer(a.session, who.userId, { recoveryCode: a.recoveryCode });
   }
 
-  async login(body, ip) {
+  async login(body, ip, label) {
     // Same answer and same work whether the name is unknown, malformed or the password is wrong.
-    const wrong = () => new ApiError(401, 'bad_login', 'Wrong username or password.');
     const { username, password } = body;
-    if (typeof username !== 'string' || typeof password !== 'string') throw new ApiError(400, 'bad_request', 'Username and password are required.');
+    checkLogin(username, password);
+    const wrong = () => new ApiError(401, 'bad_login', 'Wrong username or password.');
     if (username.length > 64 || password.length > 128) throw wrong();
     const nameKey = username.toLowerCase();
     const ipk = ipKey(ip);
-    const keys = [['loginIp', ipk], ['loginPair', `${ipk}|${nameKey}`], ['loginAccount', nameKey]];
-    for (const [k, key] of keys) {
-      const wait = this.lim[k].blocked(key);
-      if (wait) throw new ApiError(429, 'rate_limited', 'Too many attempts, try again later.', wait);
-    }
-    // Counted before the slow part, so parallel guesses cannot slip past; given back on success.
-    for (const [k, key] of keys) this.lim[k].hit(key);
-    const giveBack = () => keys.forEach(([k, key]) => this.lim[k].undo(key));
-    let cred;
-    let ok;
+    const okPair = `${ipk}|${nameKey}`;
+    const wait = Math.max(this.lim.loginOk.blocked(okPair), this.lim.loginOkIp.blocked(ipk));
+    if (wait) throw this._tooMany(wait);
+    // Only successful logins count here, but they are booked in advance, so that parallel ones do too.
+    const booked = [[this.lim.loginOk, okPair], [this.lim.loginOkIp, ipk]];
+    for (const [l, key] of booked) l.hit(key);
+    let cred = null;
     try {
-      cred = await this.store.getCredentials(nameKey);
-      ok = await this.verifyPassword(password, cred?.passHash || this.dummyHash);
-    } catch (err) {
-      giveBack(); // our failure, not a wrong guess
-      throw err;
+      cred = await this._guarded(nameKey, ip, async () => {
+        const c = NAME.test(username) ? await this.store.getCredentials(nameKey) : null;
+        return (await this.verifyPassword(password, c?.passHash || this.dummyHash, ipk)) && c;
+      });
+    } finally {
+      if (!cred) for (const [l, key] of booked) l.undo(key);
     }
-    if (!cred || !ok) throw wrong();
-    giveBack();
+    if (!cred) throw wrong();
+    const session = this._newSession(false, label);
+    // Only while the password is still the one that was just checked: it may have been changed meanwhile.
+    const { ok, evicted } = await this.store.createSession(cred.id, session, cred.passHash);
+    if (!ok) throw wrong();
+    for (const h of evicted) this.onSessionEnd(h, 'You signed in on too many devices, so this one was signed out.');
     const { N, r, p } = this.params;
     if (!cred.passHash.startsWith(`scrypt$${N}$${r}$${p}$`)) {
-      await this.store.setPassHash(cred.id, await this.hashPassword(password));
+      await this.store.replacePassHash(cred.id, cred.passHash, await this.hashPassword(password, ipk));
     }
-    const session = this._newSession(false);
-    await this.store.createSession(cred.id, session);
-    return { token: session.token, expiresAt: session.expiresAt, userId: cred.id };
+    return this._answer(session, cred.id);
   }
 
-  // Ends every session of the account and starts a new one: the way to throw out someone else.
-  async changePassword(who, body, ip) {
-    if (who.isGuest) throw new ApiError(409, 'guest', 'Guests have no password. Choose a username first.');
-    const { password } = body;
-    const next = checkPassword(body.newPassword, who.name);
+  // For things only the owner may do: asks for the password again.
+  async _confirm(who, password, ip) {
     if (typeof password !== 'string' || password.length > 128) throw new ApiError(400, 'bad_request', 'The current password is required.');
-    const nameKey = who.name.toLowerCase();
-    const pair = `${ipKey(ip)}|${nameKey}`;
-    this._limit('loginPair', pair); // same budget as guessing at the login
-    const cred = await this.store.getCredentials(nameKey);
-    if (!cred || !(await this.verifyPassword(password, cred.passHash))) throw new ApiError(403, 'bad_login', 'The current password is wrong.');
-    this.lim.loginPair.undo(pair);
-    const session = this._newSession(false);
-    await this.store.changePassword(who.userId, await this.hashPassword(next), session);
-    this.onPasswordChange(who.userId);
-    return { token: session.token, expiresAt: session.expiresAt, userId: who.userId };
+    const cred = await this._guarded(who.name.toLowerCase(), ip, async () => {
+      const c = await this.store.getCredentialsById(who.userId);
+      return c?.passHash && (await this.verifyPassword(password, c.passHash, ipKey(ip))) && c;
+    });
+    if (!cred) throw new ApiError(403, 'bad_login', 'The current password is wrong.');
+    return cred;
   }
+
+  // Ends every other session of the account: the way to throw out someone else.
+  async changePassword(who, body, ip, label) {
+    if (who.isGuest) throw new ApiError(409, 'guest', 'Guests have no password. Choose a username first.');
+    const next = checkPassword(body.newPassword, who.name);
+    const cred = await this._confirm(who, body.password, ip);
+    const session = this._newSession(false, label);
+    const passHash = await this.hashPassword(next, ipKey(ip));
+    if (!(await this.store.changePassword(who.userId, { passHash, oldHash: cred.passHash, session }))) {
+      throw new ApiError(409, 'changed', 'The password was changed somewhere else at the same moment. Sign in again.');
+    }
+    this.onSessionsReplaced(who.userId, who.tokenHash, session.tokenHash, 'The password of this account was changed. Sign in again.');
+    return this._answer(session, who.userId);
+  }
+
+  // ---- recovery ----
+
+  // The recovery code sets a new password. It works once: the answer contains the next one.
+  async recover(body, ip, label) {
+    const { username, code } = body;
+    checkLogin(username, code, 'recovery code');
+    const name = username.slice(0, 64);
+    const password = checkPassword(body.newPassword, name);
+    const nameKey = name.toLowerCase();
+    const next = newRecoveryCode();
+    const session = this._newSession(false, label);
+    const userId = await this._guarded(nameKey, ip, async () => {
+      const passHash = await this.hashPassword(password, ipKey(ip)); // always, so that the time says nothing
+      if (!NAME.test(username)) return null;
+      return this.store.recover(nameKey, hashRecoveryCode(code), { passHash, recoveryHash: next.hash, session });
+    });
+    if (!userId) throw new ApiError(401, 'bad_code', 'That username and recovery code do not belong together.');
+    this.onSessionsReplaced(userId, '', session.tokenHash, 'The password of this account was reset. Sign in again.');
+    return this._answer(session, userId, { recoveryCode: next.code });
+  }
+
+  // A new code for somebody who lost theirs, or whose account is older than recovery codes.
+  async newRecovery(who, body, ip) {
+    if (who.isGuest) throw new ApiError(409, 'guest', 'Choose a username first.');
+    await this._confirm(who, body.password, ip);
+    const next = newRecoveryCode();
+    await this.store.setRecovery(who.userId, next.hash);
+    return { recoveryCode: next.code };
+  }
+
+  // ---- signing out ----
 
   async logout(who) {
     await this.store.deleteSession(who.tokenHash);
-    this.onSessionEnd(who.tokenHash);
+    this.onSessionEnd(who.tokenHash, 'You signed out.');
+  }
+
+  // Everywhere else, or with `self` really everywhere. Returns how many sessions ended.
+  async logoutAll(who, self) {
+    const ended = await this.store.deleteOtherSessions(who.userId, self ? '' : who.tokenHash);
+    for (const h of ended) this.onSessionEnd(h, 'You signed out on all devices.');
+    return ended.length;
+  }
+
+  // The id is the start of the stored hash: enough to name a session, useless for signing in.
+  async sessions(who) {
+    return (await this.store.listSessions(who.userId)).map((s) => ({
+      id: s.tokenHash.slice(0, 16), current: s.tokenHash === who.tokenHash, device: s.label || 'Unknown device',
+      createdAt: s.createdAt.toISOString(), lastUsedAt: s.lastUsedAt.toISOString(),
+    }));
+  }
+
+  async endSession(who, id) {
+    const s = (await this.store.listSessions(who.userId)).find((x) => typeof id === 'string' && x.tokenHash.slice(0, 16) === id);
+    if (!s) throw new ApiError(404, 'not_found', 'That session has already ended.');
+    await this.store.deleteSession(s.tokenHash);
+    this.onSessionEnd(s.tokenHash, 'You signed out on this device.');
+  }
+
+  // Deletes the account and everything stored about it, at once and for good.
+  async deleteAccount(who, body, ip) {
+    if (!who.isGuest) await this._confirm(who, body.password, ip);
+    else if (body.confirm !== true) throw new ApiError(400, 'bad_request', 'Send confirm: true to delete a guest and its progress.');
+    await this.store.deleteUser(who.userId);
+    this.onAccountDeleted(who.userId, 'This account was deleted.');
   }
 }

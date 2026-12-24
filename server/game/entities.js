@@ -1,8 +1,9 @@
 // Projectiles, ground zones and deployables: everything on the map that is not a player or a monster.
 import { LIFE } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS } from '../../shared/data/ids.js';
-import { areaTick, burst, raySphereCapsule, runEffects, subCtx } from './abilities.js';
-import { hit, isHostile } from './combat.js';
+import { areaTick, burst, markSpot, raySphereCapsule, runEffects, subCtx } from './abilities.js';
+import { hit, isHostile, hasStatus } from './combat.js';
+import { collectShields, rimTug, shielded } from './mechanics.js';
 
 const DT_HOME = 0.15;
 const IMPACT_FX = {
@@ -47,17 +48,41 @@ export function spawnProjectile(m, c, P, x, y, z, dx, dy, dz, dmg, target = null
   pr.seekT = 0;
   pr.hits.length = 0;
   pr.dead = false;
+  pr.volley = null; // shards of one burst share it: { cap, by } limits hits per enemy
+  pr.arm = 0; // seconds before it can hit
+  pr.turn = 0; // rad/s, for turnT seconds
+  pr.turnT = 0;
+  pr.passed = 0;
+  pr.age = 0;
+  pr.frozen = -1; // hangs in the air until then (Broken Hourglass)
+  pr.rehit = P.rehit || 0;
+  pr.last = null;
+  pr.lastT = 0;
+  pr.orbit = 0;
+  pr.at = 0; // metres until the aim point, where a shot with endAim 'pass' goes off without stopping
+  pr.first = false; // onEnd has already happened, on the first enemy struck
+  pr.again = null; // struck once more right after turning back
   m.projectiles.push(pr);
   return pr;
 }
 
-function endProjectile(m, pr, x, y, z, unit) {
-  pr.dead = true;
+// Explosion, shards and onEnd. A projectile that passes through enemies does this at the first one it strikes.
+function arrive(m, pr, x, y, z, unit) {
   const P = pr.P;
   const c = pr.c;
+  if (P === c.P) markSpot(m, c, x, z);
   if (P.splash > 0) {
-    m.fx(P.splashFx || IMPACT_FX[P.projectile] || 'explode', c.p.id, x, y, z, x, y, z, P.splash);
-    burst(m, c, x, y - 0.4, z, P.splash, P.splashDmg || pr.dmg, unit);
+    let r = P.splash;
+    if (P.fuel) {
+      const buf = m.grab();
+      m.query(x, z, r + 1, buf);
+      let n = 0;
+      for (const u of buf) if (isHostile(m, c.p, u) && hasStatus(u, 'burn')) n++;
+      m.free(buf);
+      r += P.fuel * Math.min(3, n);
+    }
+    m.fx(P.splashFx || IMPACT_FX[P.projectile] || 'explode', c.p.id, x, y, z, x, y, z, r);
+    burst(m, c, x, y - 0.4, z, r, P.splashDmg || pr.dmg, unit, pr.hits);
   }
   if (P.split > 0) {
     const a0 = m.rng.next() * 6.283;
@@ -70,11 +95,18 @@ function endProjectile(m, pr, x, y, z, unit) {
   }
   if (P.onEnd && P.onEnd.length) runEffects(m, P.onEnd, c, unit, x, y, z, null);
 }
+function endProjectile(m, pr, x, y, z, unit) {
+  pr.dead = true;
+  if (!pr.first) arrive(m, pr, x, y, z, unit);
+}
+const landed = (pr) => pr.P.splash > 0 || pr.P.split > 0 || (pr.P.onEnd && pr.P.onEnd.length > 0);
 
+let anyShield = false;
 export function updateProjectiles(m, dt) {
   const list = m.projectiles;
+  anyShield = list.length > 0 && collectShields(m);
   const n = list.length; // projectiles spawned during the loop start moving next tick
-  for (let i = 0; i < n; i++) if (!list[i].dead) stepProjectile(m, list[i], dt);
+  for (let i = 0; i < n; i++) if (!list[i].dead && list[i].frozen <= m.time) stepProjectile(m, list[i], dt);
   let k = 0;
   for (let i = 0; i < list.length; i++) {
     const pr = list[i];
@@ -82,6 +114,9 @@ export function updateProjectiles(m, dt) {
       pr.c = null;
       pr.P = null;
       pr.target = null;
+      pr.last = null;
+      pr.again = null;
+      pr.volley = null;
       if (m.projPool.length < 400) m.projPool.push(pr);
     } else list[k++] = pr;
   }
@@ -90,22 +125,59 @@ export function updateProjectiles(m, dt) {
 
 function stepProjectile(m, pr, dt) {
   const owner = pr.c.p;
+  pr.age += dt;
+  if (pr.arm > 0) pr.arm -= dt;
+  if (pr.rehit > 0 && pr.last && m.time - pr.lastT > 0.19 && (!pr.target || pr.hits.includes(pr.target.id))) {
+    // nobody new to chase: turns round and strikes the same enemy again
+    const ex = pr.last.x - pr.x;
+    const ez = pr.last.z - pr.z;
+    const d = Math.hypot(ex, ez) || 1;
+    pr.vx = (ex / d) * pr.speed;
+    pr.vz = (ez / d) * pr.speed;
+    pr.left = Math.max(pr.left, d + 4);
+    pr.rehit--;
+    pr.dmg *= pr.P.rehitMul ?? 1;
+    pr.hits.splice(pr.hits.indexOf(pr.last.id), 1);
+    pr.target = pr.last;
+    pr.last = null;
+  }
+  if (pr.orbit > 0) return circle(m, pr, owner, dt);
+  if (pr.turnT > 0) {
+    const a = pr.turn * Math.min(dt, pr.turnT);
+    pr.turnT -= dt;
+    const { vx, vz } = pr;
+    pr.vx = vx * Math.cos(a) + vz * Math.sin(a);
+    pr.vz = vz * Math.cos(a) - vx * Math.sin(a);
+  }
   if (pr.back) {
     // flying home ignores walls and catches enemies again on the way
     const ex = owner.x - pr.x;
     const ey = owner.y + 1.2 - pr.y;
     const ez = owner.z - pr.z;
     const d = Math.sqrt(ex * ex + ey * ey + ez * ez);
+    if (pr.again) {
+      // whoever stopped it is always caught by the way back
+      const u = pr.again;
+      pr.again = null;
+      if (isHostile(m, owner, u) && strike(m, pr, u, pr.x, pr.y, pr.z, -ex / (d || 1), -ez / (d || 1))) pr.hits.push(u.id);
+    }
     if (d < pr.speed * dt + 0.8 || owner.life !== LIFE.ALIVE || d > 150) {
-      pr.dead = true;
       const P = pr.P;
-      if (P.onCatch && P.onCatch.length && owner.life === LIFE.ALIVE) runEffects(m, P.onCatch, pr.c, null, owner.x, owner.y, owner.z, null);
+      pr.dead = true;
+      if (owner.life !== LIFE.ALIVE || d > 150) return;
+      if (P.onCatch && P.onCatch.length) runEffects(m, P.onCatch, pr.c, null, owner.x, owner.y, owner.z, null);
+      if (P.orbit > 0) {
+        pr.dead = false;
+        pr.orbit = P.orbit;
+        pr.hits.length = 0;
+        pr.turn = Math.atan2(pr.x - owner.x, pr.z - owner.z);
+      }
       return;
     }
     pr.vx = (ex / d) * pr.speed;
     pr.vy = (ey / d) * pr.speed;
     pr.vz = (ez / d) * pr.speed;
-  } else if (pr.homing) {
+  } else if (pr.homing && pr.arm <= 0) {
     pr.seekT -= dt;
     const t = pr.target;
     if (pr.seekT <= 0 && (!t || t.dead || t.life === LIFE.DEAD || t.life === LIFE.DOWNED || pr.hits.includes(t.id) || m.hiddenFrom(t, pr.c.p))) {
@@ -118,7 +190,8 @@ function stepProjectile(m, pr, dt) {
       let ey = u.y + u.height * 0.5 - pr.y;
       let ez = u.z - pr.z;
       const d = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1;
-      const k = Math.min(1, pr.homing * dt);
+      // `seek`: turns hard towards enemies with that status, gently towards the rest
+      const k = Math.min(1, pr.homing * (pr.P.seek && !hasStatus(u, pr.P.seek) ? 0.3 : 1) * dt);
       ex = pr.vx + ((ex / d) * pr.speed - pr.vx) * k;
       ey = pr.vy + ((ey / d) * pr.speed - pr.vy) * k;
       ez = pr.vz + ((ez / d) * pr.speed - pr.vz) * k;
@@ -126,26 +199,45 @@ function stepProjectile(m, pr, dt) {
       pr.vx = (ex / l) * pr.speed;
       pr.vy = (ey / l) * pr.speed;
       pr.vz = (ez / l) * pr.speed;
+      // At close range a tick is a long way: never dive past the height of the target and into the ground.
+      const h = u.y + u.height * 0.5 - pr.y;
+      if (Math.abs(pr.vy) * dt > Math.abs(h) && pr.vy * h >= 0) pr.vy = h / dt;
     }
   }
   if (pr.gravity) pr.vy -= pr.gravity * dt;
 
   const v = Math.sqrt(pr.vx * pr.vx + pr.vy * pr.vy + pr.vz * pr.vz) || 1;
-  const dx = pr.vx / v;
-  const dy = pr.vy / v;
-  const dz = pr.vz / v;
-  let len = Math.min(v * dt, Math.max(0.05, pr.left));
+  let dx = pr.vx / v;
+  let dy = pr.vy / v;
+  let dz = pr.vz / v;
+  // The way home is never limited by the range that was used up on the way out.
+  let len = pr.back ? v * dt : Math.min(v * dt, Math.max(0.05, pr.left));
   let wall = -1;
-  if (!pr.back) {
+  if (pr.P.hug && !pr.back) {
+    // runs along the ground: over slopes and low steps, not through walls
+    const l = Math.hypot(dx, dz) || 1;
+    dx /= l;
+    dz /= l;
+    dy = 0;
+    const g = m.world.groundAt(pr.x + dx * len, pr.z + dz * len, pr.y + 0.3);
+    if (g > pr.y + 1.3 || m.world.raycast(pr.x, pr.y + 1, pr.z, dx, 0, dz, len, true) >= 0) wall = 0;
+    else pr.y = Math.max(g + 0.7, pr.y - 12 * dt);
+  } else if (!pr.back) {
     wall = m.world.raycast(pr.x, pr.y, pr.z, dx, dy, dz, len);
     if (wall >= 0) len = wall;
+  }
+  if (pr.P.widen) pr.r = Math.min(3, pr.P.r * (1 + pr.P.widen * Math.min(1, (pr.age * pr.speed) / pr.P.range)));
+  if (anyShield && shielded(m, pr, pr.x + dx * len, pr.y + dy * len, pr.z + dz * len)) {
+    if (pr.P.returns && !pr.back) turnBack(m, pr, pr.x, pr.y, pr.z, null);
+    else pr.dead = true;
+    return;
   }
 
   const buf = m.grab();
   m.query(pr.x + dx * len * 0.5, pr.z + dz * len * 0.5, len * 0.5 + pr.r + 1.6, buf);
   const extra = owner.human ? 0.15 : 0;
   // Hit candidates nearest first; usually there are none or one.
-  for (let guard = 0; guard < 6 && buf.length; guard++) {
+  for (let guard = 0; guard < 6 && buf.length && pr.arm <= 0; guard++) {
     let best = null;
     let bt = 1e9;
     for (let i = 0; i < buf.length; i++) {
@@ -162,16 +254,19 @@ function stepProjectile(m, pr, dt) {
     const hx = pr.x + dx * bt;
     const hy = pr.y + dy * bt;
     const hz = pr.z + dz * bt;
-    const c = pr.c;
-    hit(m, c, best, pr.dmg, hx, hy, hz, 1, hx - dx * 3, hz - dz * 3);
-    if (pr.back) continue;
-    if (pr.pierce > 0) {
+    if (!strike(m, pr, best, hx, hy, hz, dx, dz) || pr.back) continue;
+    // Bouncing comes before piercing when there is someone to bounce to.
+    const nx = pr.ricochet > 0 ? m.nearestHostile(owner, hx, hy, hz, pr.P.ricochetR || 12, pr.hits, true) : null;
+    if (pr.pierce > 0 && !nx) {
       pr.pierce--;
+      if (!pr.first && !pr.returns && !pr.P.endAim && landed(pr)) {
+        pr.first = true;
+        arrive(m, pr, hx, hy, hz, best);
+      }
       continue;
     }
-    if (pr.ricochet > 0) {
-      const nx = m.nearestHostile(owner, hx, hy, hz, pr.P.ricochetR || 12, pr.hits, true);
-      if (nx) {
+    if (nx) {
+      {
         pr.ricochet--;
         const ex = nx.x - hx;
         const ey = nx.y + nx.height * 0.5 - hy;
@@ -203,6 +298,10 @@ function stepProjectile(m, pr, dt) {
   pr.z += dz * len;
   if (pr.back) return;
   pr.left -= len;
+  if (pr.at > 0 && (pr.at -= len) <= 0 && !pr.first) {
+    pr.first = true;
+    arrive(m, pr, pr.x, pr.y, pr.z, null);
+  }
   if (pr.trail >= 0) {
     pr.trail -= len;
     if (pr.trail < 0) {
@@ -226,10 +325,52 @@ function stepProjectile(m, pr, dt) {
   }
 }
 
+// One hit of a projectile. False if its volley has already struck this enemy often enough.
+function strike(m, pr, u, x, y, z, dx, dz) {
+  if (pr.volley && pr.volley.cap) {
+    const n = pr.volley.by.get(u.id) || 0;
+    if (n >= pr.volley.cap) return false;
+    pr.volley.by.set(u.id, n + 1);
+  }
+  pr.c.back = pr.back;
+  hit(m, pr.c, u, pr.dmg * (1 + (pr.P.pierceRamp || 0) * pr.passed), x, y, z, 1, x - dx * 3, z - dz * 3);
+  pr.c.back = false;
+  pr.passed++;
+  if (pr.rehit > 0 && !u.isDeploy) {
+    pr.last = u;
+    pr.lastT = m.time;
+  }
+  return true;
+}
+
+const ORBIT_R = 3.2;
+// Caught, but not put away: it wheels around its owner and strikes each enemy every 0.6 s.
+function circle(m, pr, owner, dt) {
+  pr.orbit -= dt;
+  if (pr.orbit <= 0 || owner.life !== LIFE.ALIVE) {
+    pr.dead = true;
+    return;
+  }
+  pr.turn += dt * 7;
+  const x = owner.x + Math.sin(pr.turn) * ORBIT_R;
+  const z = owner.z + Math.cos(pr.turn) * ORBIT_R;
+  pr.vx = (x - pr.x) / dt;
+  pr.vz = (z - pr.z) / dt;
+  pr.vy = 0;
+  pr.x = x;
+  pr.y = owner.y + 1.1;
+  pr.z = z;
+  pr.seekT -= dt;
+  if (pr.seekT > 0) return;
+  pr.seekT = 0.6;
+  burst(m, subCtx(pr.c, pr.P.orbitP || pr.c.P, x, pr.y, z), owner.x, owner.y, owner.z, ORBIT_R + 0.8, pr.P.orbitDmg);
+}
+
 function turnBack(m, pr, x, y, z, unit) {
   if (pr.P.onEnd && pr.P.onEnd.length) runEffects(m, pr.P.onEnd, pr.c, unit, x, y, z, null);
   pr.back = true;
   pr.dmg *= pr.P.returnMul ?? 1;
+  pr.again = unit;
   pr.x = x;
   pr.y = y;
   pr.z = z;
@@ -277,7 +418,7 @@ export function spawnZone(m, c, P, x, y, z) {
   if (n >= MAX_ZONES_PER_OWNER) oldest.dead = true;
   const zone = {
     id: m.newId(), def: Math.max(0, ZONE_IDS.indexOf(P.zone)), x, y, z, r: P.r, delay: P.delay || 0, left: P.dur || 0, dur: Math.max(0.01, (P.dur || 0) + (P.delay || 0)),
-    tk: 0, c, P, team: c.p.team, active: false, dead: false,
+    tk: 0, t: 0, key: P, gx: 0, gz: 0, c, P, team: c.p.team, active: false, dead: false,
   };
   m.zones.push(zone);
   if (zone.delay <= 0) land(m, zone);
@@ -286,6 +427,7 @@ export function spawnZone(m, c, P, x, y, z) {
 
 function land(m, q) {
   q.active = true;
+  if (q.key === q.c) markSpot(m, q.c, q.x, q.z);
   const P = q.P;
   if (P.dmg > 0 || (P.onHit && P.onHit.length)) {
     m.fx(P.fx && P.fx !== 'none' ? P.fx : ZONE_FX[P.zone] || 'explode', q.c.p.id, q.x, q.y, q.z, q.x, q.y, q.z, q.r);
@@ -311,11 +453,26 @@ export function updateZones(m, dt) {
       if (q.delay > 1e-6) continue;
       land(m, q);
     }
+    q.t += dt;
+    if (P.grow) q.r = Math.max(1, Math.round((P.r + P.grow * Math.min(1, q.t / P.dur)) * 5) / 5);
+    if (P.drift && !P.follow && q.c.p.life === LIFE.ALIVE) {
+      // creeps towards where its owner is aiming; several from one cast keep their formation
+      const ex = q.c.p.input.ax + q.gx - q.x;
+      const ez = q.c.p.input.az + q.gz - q.z;
+      const d = Math.hypot(ex, ez);
+      if (d > 0.3) {
+        const s = Math.min(1, (P.drift * dt) / d);
+        q.x += ex * s;
+        q.z += ez * s;
+        q.y = m.world.heightAt(q.x, q.z);
+      }
+    }
     if (q.left > 1e-6) {
       q.tk -= dt;
       if (q.tk <= 1e-6) {
         q.tk += P.tick || 0.5;
-        areaTick(m, q.c, q.x, q.y, q.z, q.r, P.tick || 0.5, P.dps || 0, P.heal || 0, P.pull || 0, P.onTick, P.onAlly);
+        areaTick(m, q.c, q.x, q.y, q.z, q.r, P.tick || 0.5, P.dps || 0, P.heal || 0, P.pull || 0, P.onTick, P.onAlly, q.key, P.stack || 1);
+        if (P.rim) rimTug(m, q.c.p, q.x, q.z, q.r, P.rim);
       }
       q.left -= dt;
     }
@@ -336,17 +493,18 @@ export function spawnDeploy(m, c, P, x, y, z) {
   let n = 0;
   let oldest = null;
   for (const d of m.deploys) {
-    if (d.dead || d.P !== P || d.owner !== owner) continue;
+    if (d.dead || d.P !== P || d.owner !== owner || d.c.echo) continue;
     n++;
     if (!oldest) oldest = d;
   }
-  if (n >= Math.max(P.max, P.count || 1)) oldest.dead = true;
+  if (n >= Math.max(P.max, P.count || 1) && !c.echo) oldest.dead = true; // the copy an Echo Bell plants stands next to the original
   const hp = Math.max(1, P.hp * 10 * owner.dmg);
   const d = {
     id: m.newId(), isDeploy: true, def: Math.max(0, DEPLOY_IDS.indexOf(P.deploy)), x, y, z, yaw: owner.yaw, radius: P.radius, height: P.height,
-    team: owner.team, owner, hp, maxHp: hp, barrier: 0, armor: 0, sm: 0, left: P.dur, c: { ...c, deploy: true }, P, atkT: 0.4, auraT: 0.2,
-    armT: P.trap ? P.arm : 0, trap: P.trap, taunt: P.taunt, speed: P.speed, dead: false, stamp: 0, life: LIFE.ALIVE, animSeq: 0, orbit: m.rng.next() * 6.28,
+    team: owner.team, owner, hp, maxHp: hp, barrier: 0, armor: 0, sm: 0, left: P.dur, c: { ...c, deploy: true }, kills: 0, P, atkT: 0.4, auraT: 0.2,
+    armT: P.trap ? P.arm : 0, trap: P.trap, taunt: P.taunt, speed: P.speed, dead: false, stamp: 0, age: 0, linkT: 0, life: LIFE.ALIVE, animSeq: 0, orbit: m.rng.next() * 6.28,
   };
+  d.c.deploy = d; // damage remembers which one did it
   m.deploys.push(d);
   return d;
 }
@@ -354,7 +512,7 @@ export function spawnDeploy(m, c, P, x, y, z) {
 export function expireDeploy(m, d) {
   if (d.dead) return;
   d.dead = true;
-  if (d.P.onEnd && d.P.onEnd.length) runEffects(m, d.P.onEnd, d.c, null, d.x, d.y, d.z, null);
+  if (d.P.onEnd && d.P.onEnd.length) runEffects(m, d.P.onEnd, { ...d.c, held: Math.min(1, d.age / d.P.dur) }, null, d.x, d.y, d.z, null);
 }
 
 export function updateDeploys(m, dt) {
@@ -365,6 +523,7 @@ export function updateDeploys(m, dt) {
     if (d.dead) continue;
     const P = d.P;
     d.left -= dt;
+    d.age += dt;
     if (d.left <= 0 || d.owner.life === LIFE.DEAD) {
       expireDeploy(m, d);
       continue;
@@ -418,11 +577,35 @@ export function updateDeploys(m, dt) {
         areaTick(m, c, d.x, d.y, d.z, A.r, A.every, A.dps, A.heal, A.pull, A.onTick, A.onAlly);
       }
     }
+    if (P.link > 0 && (d.linkT -= dt) <= 0) {
+      d.linkT = 0.5;
+      const o = list.find((q) => q !== d && !q.dead && q.P === P && q.owner === d.owner && q.id > d.id);
+      if (o) linkHit(m, d, o, P.link * 0.5);
+    }
     if (d.speed > 0) followOwner(m, d, dt);
   }
   let k = 0;
   for (let i = 0; i < list.length; i++) if (!list[i].dead) list[k++] = list[i];
   list.length = k;
+}
+
+// Line of light between two deployables of the same kind.
+function linkHit(m, a, b, dmg) {
+  const dx = b.x - a.x;
+  const dz = b.z - a.z;
+  const l = Math.hypot(dx, dz);
+  if (l < 1 || l > 45) return;
+  m.fx('chain', a.owner.id, a.x, a.y + 1.6, a.z, b.x, b.y + 1.6, b.z, 0.4);
+  const c = subCtx(a.c, a.c.P, a.x, a.y + 1, a.z);
+  const buf = m.grab();
+  m.query((a.x + b.x) / 2, (a.z + b.z) / 2, l / 2 + 2, buf);
+  for (const u of buf) {
+    if (!isHostile(m, a.owner, u)) continue;
+    const t = ((u.x - a.x) * dx + (u.z - a.z) * dz) / (l * l);
+    if (t < 0 || t > 1 || Math.hypot(a.x + dx * t - u.x, a.z + dz * t - u.z) > 1.1 + u.radius) continue;
+    hit(m, c, u, dmg, u.x, u.y + 1, u.z, 0.25, undefined, undefined, true);
+  }
+  m.free(buf);
 }
 
 function followOwner(m, d, dt) {

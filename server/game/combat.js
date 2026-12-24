@@ -4,6 +4,8 @@ import { LIFE } from '../../shared/constants.js';
 import { addImpulse } from '../../shared/movement.js';
 import { runEffects } from './abilities.js';
 import { runHooks } from './items.js';
+import { disturb } from './interact.js';
+import { afterHit, auraHurt, auraSave, extraMul, shareOath } from './mechanics.js';
 
 // Order matters: the first HOSTILE_COUNT are negative, the rest friendly.
 export const STATUS_IDS = ['burn', 'poison', 'bleed', 'chill', 'stun', 'root', 'vuln', 'weak', 'haste', 'power', 'swift', 'armor', 'regen', 'stealth', 'invuln'];
@@ -12,7 +14,7 @@ const S = {};
 STATUS_IDS.forEach((id, i) => (S[id] = i));
 const DEFAULT_POWER = [0.4, 0.25, 0.25, 0.3, 0, 0, 0.2, 0.25, 0.3, 0.25, 0.3, 0.25, 0.5, 0, 0];
 const MAX_STACKS = [1, 5, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
-const FLAGS = [FLAG.BURN, FLAG.POISON, FLAG.BLEED, FLAG.CHILL, FLAG.STUN, FLAG.ROOT, FLAG.VULN, FLAG.WEAK, FLAG.HASTE, FLAG.POWER, 0, 0, 0, FLAG.STEALTH, FLAG.INVULN];
+const FLAGS = [FLAG.BURN, FLAG.POISON, FLAG.BLEED, FLAG.CHILL, FLAG.STUN, FLAG.ROOT, FLAG.VULN, FLAG.WEAK, FLAG.HASTE, FLAG.POWER, FLAG.SWIFT, 0, 0, FLAG.STEALTH, FLAG.INVULN];
 
 export const M_STUN = 1 << S.stun;
 export const M_ROOT = (1 << S.root) | (1 << S.stun);
@@ -23,7 +25,8 @@ const M_HOSTILE = (1 << HOSTILE_COUNT) - 1;
 export const DOT_TICK = 0.5;
 
 export function initStatuses(u) {
-  u.st = STATUS_IDS.map(() => ({ t: 0, p: 0, raw: 0, n: 0, tk: 0, src: null, slot: -1 }));
+  // t seconds left, p power, n stacks, tk time to the next damage tick, add: bonuses from boost(), see there
+  u.st = STATUS_IDS.map(() => ({ t: 0, p: 0, raw: 0, n: 0, tk: 0, src: null, slot: -1, add: null }));
   u.sm = 0;
 }
 export function clearStatuses(u) {
@@ -31,6 +34,7 @@ export function clearStatuses(u) {
     s.t = 0;
     s.n = 0;
     s.src = null;
+    s.add = null;
   }
   u.sm = 0;
 }
@@ -38,6 +42,7 @@ export function clearStatus(u, id) {
   const i = S[id];
   u.st[i].t = 0;
   u.st[i].n = 0;
+  u.st[i].add = null;
   u.sm &= ~(1 << i);
 }
 export function cleanse(u) {
@@ -52,7 +57,24 @@ export function hadStatus(u, id) {
 }
 export function statusPower(u, id) {
   const i = S[id];
-  return u.sm & (1 << i) ? u.st[i].p : 0;
+  if (!(u.sm & (1 << i))) return 0;
+  const s = u.st[i];
+  let p = s.n ? s.p : 0;
+  if (s.add) for (const k in s.add) p += s.add[k].p;
+  return p;
+}
+// A timed bonus to a friendly status (haste, power, swift) under its own key. Bonuses with different keys add up, with
+// each other and with the status itself; the same key again only starts its clock afresh.
+export function boost(m, u, id, key, dur, power) {
+  if (u.life !== LIFE.ALIVE || !(dur > 0)) return;
+  const s = u.st[S[id]];
+  if (!(u.sm & (1 << S[id]))) {
+    s.t = s.p = s.raw = s.n = 0;
+    s.add = null;
+    u.sm |= 1 << S[id];
+  }
+  if (!s.add) s.add = {};
+  s.add[key] = { t: dur, p: power };
 }
 export function stacksLeft(u, id) {
   const i = S[id];
@@ -90,15 +112,31 @@ export function applyStatus(m, u, id, dur, power, src, slot = -1, mul = 1) {
       dur = Math.min(dur, 2.5) * Math.pow(0.5, u.ccCount++);
       u.ccTime = m.time;
       if (dur < 0.1) return;
-      m.sendMove(u, 'root', 0, 0, 0, dur, false);
+      u.rootAt = m.time;
+      u.rootId = m.sendMove(u, 'root', 0, 0, 0, dur, false);
     }
     if (src.isPlayer) m.stats(src, 'stuns', 1);
-  } else if (id === 'chill' && src.isPlayer && !(u.sm & (1 << i))) m.stats(src, 'slows', 1);
+  } else if (id === 'chill' && src.isPlayer) {
+    if (!(u.sm & (1 << i))) m.stats(src, 'slows', 1);
+    if (slot === 2) {
+      // how many different enemies one use of the utility has slowed
+      if (src.slowed.at !== src.castAt[2]) src.slowed = { at: src.castAt[2], ids: new Set() };
+      src.slowed.ids.add(u.id);
+      m.statMax(src, 'utilitySlows', src.slowed.ids.size);
+    }
+  }
   if (power < 0) power = DEFAULT_POWER[i];
   const raw = power;
   if ((1 << i) & M_DOT || id === 'regen') power *= src.dmg * (hostile ? mul : 1);
   const s = u.st[i];
-  if (!(u.sm & (1 << i))) {
+  if (!(u.sm & (1 << i)) || !s.n) {
+    if (!(u.sm & (1 << i))) s.add = null;
+    if (i === S.burn && src.isPlayer) {
+      let n = 1;
+      for (const v of m.monsters) if (v !== u && !v.dead && v.sm & 1 && v.st[S.burn].src === src) n++;
+      for (const v of m.players) if (v !== u && v.sm & 1 && v.st[S.burn].src === src) n++;
+      m.statMax(src, 'burning', n);
+    }
     s.t = 0;
     s.p = 0;
     s.raw = 0;
@@ -106,6 +144,9 @@ export function applyStatus(m, u, id, dur, power, src, slot = -1, mul = 1) {
     s.tk = DOT_TICK;
   }
   u.sm |= 1 << i;
+  // A weaker dose on top of stronger ones counts as what it is, not as another strong one.
+  const mixed = s.n > 0 && s.n < MAX_STACKS[i] ? (s.p * s.n + power) / (s.n + 1) : 0;
+  if (mixed && power < s.p) s.p = mixed;
   if (power >= s.p) {
     s.p = power;
     s.raw = raw;
@@ -122,6 +163,15 @@ export function tickStatuses(m, u, dt) {
   for (let i = 0; i < u.st.length; i++) {
     if (!(u.sm & (1 << i))) continue;
     const s = u.st[i];
+    let extra = false;
+    if (s.add) {
+      for (const k in s.add) {
+        if ((s.add[k].t -= dt) <= 1e-6) delete s.add[k];
+        else extra = true;
+      }
+      if (!extra) s.add = null;
+      if (extra && !s.n) continue; // only bonuses, no status underneath
+    }
     s.t -= dt;
     if ((1 << i) & M_DOT || i === S.regen) {
       s.tk -= dt;
@@ -136,7 +186,7 @@ export function tickStatuses(m, u, dt) {
       }
     }
     if (s.t <= 1e-6) {
-      u.sm &= ~(1 << i);
+      if (!extra) u.sm &= ~(1 << i);
       s.n = 0;
       s.src = null;
       if (i === S.stealth && u.isPlayer) {
@@ -155,7 +205,7 @@ const dotOpts = { slot: -1, crit: false, dot: true, depth: 1, deploy: false, raw
 export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
   const P = c.P;
   const p = c.p;
-  if (u.dead || u.life === LIFE.DEAD || u.sm & M_INVULN || u.dropping || m.frozen) return 0;
+  if (u.dead || u.life === LIFE.DEAD || u.falling || u.sm & M_INVULN || u.dropping || m.frozen) return 0;
   let crit = false;
   let dealt = 0;
   if (coef > 0) {
@@ -165,9 +215,10 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
     if (P.bonusSelfLow) k *= 1 + P.bonusSelfLow * (1 - p.hp / p.maxHp);
     if (P.bonusFar || P.bonusClose) {
       const d = Math.hypot(u.x - p.x, u.z - p.z);
-      k *= 1 + P.bonusFar * Math.min(1, d / 40) + (d < 5 ? P.bonusClose : 0);
+      k *= 1 + P.bonusFar * Math.min(1, d / 40) + (d < (P.closeR || 5) ? P.bonusClose : 0);
     }
     if (u.sm & M_HOSTILE) for (const id in P.bonus) if (hasStatus(u, id)) k *= 1 + P.bonus[id];
+    if (p.isPlayer) k *= extraMul(m, c, u);
     if (P.ramp && p.isPlayer) {
       let r = p.ramp.get(u.id);
       if (!r) {
@@ -204,12 +255,17 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
       else knock(m, u, sx === undefined ? p.x : sx, sz === undefined ? p.z : sz, P.knock, P.knockUp);
     }
     if (P.onHit.length) runEffects(m, P.onHit, c, u, x, y, z, { crit });
+    if (p.isPlayer) afterHit(m, c, u, x, y, z, { crit, dealt });
     if (crit && P.onCrit.length) runEffects(m, P.onCrit, c, u, x, y, z, { crit });
   }
   if (coef > 0 && p.isPlayer) {
     if (crit) m.stats(p, 'crits', 1);
+    if (!tick && dealt > 0 && c.slot >= 0 && c.depth === 0) styleStats(m, p, u);
     const ls = p.stats.lifesteal + P.lifesteal;
-    if (ls > 0 && dealt > 0) healUnit(m, p, dealt * ls, p);
+    if (ls > 0 && dealt > 0) {
+      const got = healUnit(m, p, dealt * ls, p);
+      if (got < dealt * ls && p.hp >= p.maxHp - 0.01) runHooks(m, p, 'overheal', { tgt: null, dealt: dealt * ls - got, slot: -1 });
+    }
     if (c.depth === 0 && P.proc * proc > 0) {
       const e = { c, tgt: u, crit, dealt, x, y, z, proc: P.proc * proc, slot: c.slot };
       runHooks(m, p, 'hit', e);
@@ -220,6 +276,25 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
 }
 const opts = { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false };
 
+// Style statistics of a direct hit with an ability.
+function styleStats(m, p, u) {
+  if (m.time - p.castAt[2] <= 2 && p.dashCounted !== p.castAt[2]) {
+    p.dashCounted = p.castAt[2];
+    m.stats(p, 'dashHits', 1);
+  }
+  if (!u.isPlayer) return;
+  const ex = p.x - u.x;
+  const ez = p.z - u.z;
+  const d = Math.sqrt(ex * ex + ez * ez);
+  if (d > 0.3 && (Math.sin(u.yaw) * ex + Math.cos(u.yaw) * ez) / d < -0.35) m.stats(p, 'backHits', 1);
+}
+// n enemies were struck by one blow of an ability; items (slot -1) do not count.
+export function countMulti(m, c, n) {
+  if (!n || c.slot < 0) return;
+  m.statMax(c.p, 'multiHit', n);
+  if (c.slot === 3) m.statMax(c.p, 'multiSpecial', n);
+}
+
 function outgoing(p) {
   if (!p.sm) return 1;
   return (1 + statusPower(p, 'power')) * (1 - Math.min(0.8, statusPower(p, 'weak')));
@@ -227,13 +302,15 @@ function outgoing(p) {
 
 // Applies an amount of damage. src may be null (storm). Returns damage dealt, or -1 if it was blocked.
 export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
-  if (u.dead || u.life === LIFE.DEAD || m.frozen || !(amount > 0)) return 0;
+  if (u.dead || u.life === LIFE.DEAD || u.falling || m.frozen || !(amount > 0)) return 0;
   const { crit, dot, slot, raw, depth, deploy } = o; // `o` is reused by nested calls, so copy it first
   if (!raw) {
     if (u.sm & M_INVULN || u.dropping) return 0;
     amount *= 1 + statusPower(u, 'vuln');
     const armor = Math.min(0.7, (u.armor || 0) + statusPower(u, 'armor'));
     amount *= 1 - armor;
+    if (u.isMonster && src) amount *= u.guard(m, src);
+    if (u.oath && src && !dot) amount = shareOath(m, u, src, amount);
     if (u.isPlayer && u.life === LIFE.ALIVE && !dot) {
       const g = u.hooks.guard;
       for (let i = 0; i < g.length; i++) {
@@ -254,7 +331,10 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   u.lastHurt = m.time;
   if (u.isPlayer) {
     m.stats(u, 'damageTaken', dealt);
-    if (u.revive) u.revive = null;
+    if (src && !dot) {
+      if (Math.hypot(src.x - u.x, src.z - u.z) <= 8) m.stats(u, 'closeTaken', dealt);
+      disturb(m, u); // sets back a revive or a chest being opened
+    }
   }
   if (src && src.isPlayer && src !== u) {
     if (u.isPlayer) {
@@ -264,6 +344,13 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
       u.lastHitSlot = deploy ? 4 : slot;
       u.lastHitT = m.time;
     } else m.stats(src, 'monsterDamage', dealt);
+    if (u.dmgBy) {
+      // big monsters remember who did the work
+      let q = u.dmgBy.get(src.id);
+      if (!q) u.dmgBy.set(src.id, (q = { all: 0, blast: 0 }));
+      q.all += dealt;
+      if (!deploy && (slot === 1 || slot === 2)) q.blast += dealt;
+    }
     if (dot) m.stats(src, 'dotDamage', dealt);
     src.lastFight = m.time;
   }
@@ -273,13 +360,27 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   if (u.hp <= 0) {
     if (u.isMonster) m.killMonster(u, src, slot, depth, deploy);
     else if (u.isDeploy) m.destroyDeploy(u, src);
-    else m.fatal(u, src, slot, depth, deploy);
-  } else if (u.isPlayer && src) runHooks(m, u, 'hurt', { tgt: src, dealt, dot, slot });
+    else if (u.life === LIFE.ALIVE && auraSave(m, u)) return dealt; // a buff with `saves` ended instead
+    else if (m.settling) {
+      // Everyone who falls in the same tick falls together, after all of them have acted: see Match.settleFalls
+      u.falling = { src, slot, depth, deploy, over: u.hp / u.maxHp };
+      m.fallen.push(u);
+    } else m.fatal(u, src, slot, depth, deploy);
+  } else if (u.isPlayer && src) {
+    if (u.auras.length) auraHurt(m, u, src, dealt, dot);
+    runHooks(m, u, 'hurt', { tgt: src, dealt, dot, slot });
+    const half = u.maxHp * 0.5;
+    if (src.isPlayer && src !== u && u.life === LIFE.ALIVE && before > half && u.hp <= half && !u.falling && m.time - u.brokenAt > 10) {
+      u.brokenAt = m.time;
+      runHooks(m, src, 'break', { tgt: u, x: u.x, y: u.y, z: u.z, slot, depth });
+    }
+  }
   return dealt;
 }
 
-export function healUnit(m, u, amount, src) {
-  if (!(amount > 0) || u.dead || (u.isPlayer && u.life !== LIFE.ALIVE)) return 0;
+// slot: the ability that heals, -1 for items and life steal.
+export function healUnit(m, u, amount, src, slot = -1) {
+  if (!(amount > 0) || u.dead || u.falling || (u.isPlayer && u.life !== LIFE.ALIVE)) return 0;
   if (hasStatus(u, 'poison')) amount *= 0.5;
   if (u.isPlayer) amount *= u.stats.healGain;
   const h = Math.min(amount, u.maxHp - u.hp);
@@ -288,6 +389,7 @@ export function healUnit(m, u, amount, src) {
   if (src && src.isPlayer) {
     m.stats(src, 'healing', h);
     if (src !== u) m.stats(src, 'healingAllies', h);
+    if (slot >= 2) m.stats(src, 'springHealing', h);
     if (h >= 1) m.healEvent(src, u, h);
   }
   if (u.isPlayer && h >= 2) runHooks(m, u, 'heal', { tgt: null, dealt: h, slot: -1 });
@@ -303,11 +405,13 @@ export function addBarrier(m, u, amount, src) {
   if (u.barrier - before > u.maxHp * 0.05) m.fx('barrier', u.id, u.x, u.y, u.z, u.x, u.y, u.z, 1);
 }
 
+// Finishes an enemy below that share of its health; never the Warlord. True if it did.
 export function cullUnit(m, src, u, below, slot, depth) {
-  if (u.dead || u.boss || u.isDeploy || (u.isPlayer && u.life !== LIFE.ALIVE) || u.sm & M_INVULN || u.hp <= 0) return;
-  if (u.hp > u.maxHp * below) return;
+  if (u.dead || u.boss || u.isDeploy || (u.isPlayer && u.life !== LIFE.ALIVE) || u.falling || u.sm & M_INVULN || u.hp <= 0) return false;
+  if (u.hp > u.maxHp * below) return false;
   m.fx('cull', src.id, u.x, u.y, u.z, u.x, u.y, u.z, 1.5);
   hurt(m, src, u, u.hp + u.barrier + 1, { slot, crit: true, dot: false, depth: depth + 1, deploy: false, raw: true });
+  return true;
 }
 
 // Pushes a unit away from (x, z). Pushes always lift a little, otherwise ground friction eats them.

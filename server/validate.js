@@ -25,8 +25,8 @@ const CHECKS = {
       && { mode: m.mode, charId: m.charId, loadout: [...loadout], party: party.trim().toUpperCase() };
   },
   unqueue: () => ({}),
-  party: (m) => ['create', 'join', 'leave'].includes(m.op) && str(m.code ?? '', 12)
-    && { op: m.op, code: (m.code ?? '').trim().toUpperCase() },
+  party: (m) => ['create', 'join', 'leave', 'kick'].includes(m.op) && str(m.code ?? '', 12) && int(m.member ?? 0, 0, 1e9)
+    && (m.op !== 'kick' || m.member > 0) && { op: m.op, code: (m.code ?? '').trim().toUpperCase(), member: m.member ?? 0 },
   input: (m) => {
     if (!int(m.seq, 0, Number.MAX_SAFE_INTEGER) || !int(m.btn, 0, 31)) return null;
     const out = { seq: m.seq, btn: m.btn };

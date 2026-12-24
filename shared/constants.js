@@ -17,7 +17,7 @@ export const SPRINT_MUL = 1.38;
 export const SPRINT_DELAY = 0.7; // seconds after attacking before auto-sprint resumes
 
 export const MAX_LEVEL = 20;
-export const TIER_UNLOCK_LEVEL = [0, 2, 4, 7, 11]; // level needed before tier N upgrades are offered
+export const TIER_UNLOCK_LEVEL = [0, 2, 4, 7, 9]; // level needed before tier N upgrades are offered
 
 export const SLOT_NAMES = ['Primary', 'Secondary', 'Utility', 'Special'];
 export const SLOT_KEYS = ['LMB', 'RMB', 'SHIFT', 'R'];
@@ -70,10 +70,11 @@ export function xpForLevel(level) {
   return Math.round(40 + 26 * Math.pow(Math.max(0, level - 1), 1.3));
 }
 
+// `open` = seconds of holding E. A Large Chest shows two items and you keep one, so its odds count twice.
 export const CHEST_TYPES = [
-  { id: 0, name: 'Chest', cost: 25, odds: { common: 0.78, rare: 0.2, epic: 0.02, legendary: 0 } },
-  { id: 1, name: 'Large Chest', cost: 60, odds: { common: 0, rare: 0.74, epic: 0.23, legendary: 0.03 } },
-  { id: 2, name: 'Legendary Chest', cost: 140, odds: { common: 0, rare: 0, epic: 0.68, legendary: 0.32 } },
+  { id: 0, name: 'Chest', cost: 25, open: 0, odds: { common: 0.78, rare: 0.2, epic: 0.02, legendary: 0 } },
+  { id: 1, name: 'Large Chest', cost: 60, open: 0.8, odds: { common: 0, rare: 0.73, epic: 0.23, legendary: 0.04 } },
+  { id: 2, name: 'Legendary Chest', cost: 140, open: 2, odds: { common: 0, rare: 0, epic: 0.55, legendary: 0.45 } },
 ];
 
 export function clamp(v, a, b) {

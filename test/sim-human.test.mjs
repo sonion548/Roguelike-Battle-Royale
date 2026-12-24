@@ -327,6 +327,7 @@ for (const lag of [0, 0.1]) {
   const p = m.byPid.get(1);
   const c = clients.get(1);
   const hold = (k) => { k.c[CONTROL.BTN] = BTN.INTERACT; };
+  const tap = (k) => { k.c[CONTROL.BTN] = m.tickNo % 10 < 3 ? BTN.INTERACT : 0; };
   let tried = 0;
   for (const type of [0, 1, 2].filter((t) => m.world.chests.some((q) => q.type === t))) {
     const chest = m.world.chests.find((q) => q.type === type && !m.opened[q.id]);
@@ -342,12 +343,14 @@ for (const lag of [0, 0.1]) {
     }
     p.gold = cost + 3;
     p.stats.gold = 1;
-    run(1, hold);
+    run(CHEST_TYPES[type].open + 0.5, hold);
+    if (items() === n) run(1, tap); // better loot lies on the ground and wants a press of its own
     assert.equal(items(), n + 1, `chest type ${type} gives an item`);
     assert.ok(p.gold >= 3 && p.gold < 3 + Math.max(1, cost), `pays ${cost}, left with ${p.gold}`);
     assert.equal(m.opened[chest.id], 1);
     p.gold = 999;
-    run(1, hold);
+    run(2.5, hold);
+    run(1, tap);
     assert.equal(items(), n + 1, 'opens only once');
     tried++;
   }
@@ -396,8 +399,8 @@ for (const lag of [0, 0.1]) {
   const result = results.find((r) => r[0] === 1)[1];
   for (const k of MATCH_STATS) assert.ok(Number.isFinite(result.stats[k]), `result has ${k}`);
   assert.ok(result.stats.distance > 0 && result.place > 1 && !result.won && result.total === 50);
-  const life = mergeLifetime(newLifetime(), { ...result, stats: { ...result.stats, distance: 2600 } });
-  assert.ok(completedAchievements({ ...result, stats: { ...result.stats, distance: 2600 } }, life).includes('kestrel_ach3'));
+  const life = mergeLifetime(newLifetime(), { ...result, stats: { ...result.stats, dashHits: 40 } });
+  assert.ok(completedAchievements({ ...result, stats: { ...result.stats, dashHits: 40 } }, life).includes('kestrel_ach3'));
   const v = c.msgs.snap.me.view;
   if (!m.over) {
     assert.notEqual(v, 1, 'the dead watch someone else');

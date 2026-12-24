@@ -472,6 +472,7 @@ export function generateWorld(mapId, seed, useCache = false) {
   return w;
 }
 
+const MIN_CAMPS = 54; // shrines included
 function pickSites(rng, count, minDist, limitR, test, others) {
   const out = [];
   let tries = count * 90;
@@ -583,6 +584,9 @@ function genIsland(w) {
 
   // --- monster camps
   const camps = pickSites(rng, 54, 60, half * 0.74, landOk, sites);
+  // A hilly or lake-filled seed finds too few such places: fill up to MIN_CAMPS with somewhat closer ones.
+  const lack = MIN_CAMPS - w.camps.length - camps.length;
+  if (lack > 0) camps.push(...pickSites(rng, lack, 46, half * 0.8, landOk, sites.concat(camps.map((p) => ({ x: p.x, z: p.z, r: 19 })))));
   for (const p of camps) {
     w.flatten(p.x, p.z, 13);
     const dc = Math.sqrt(p.x * p.x + p.z * p.z) / half;
@@ -632,7 +636,8 @@ function genIsland(w) {
   for (const p of loose) w.addChest(p.x, p.z, rng.range(0, 6.28), rng.chance(0.12) ? 1 : 0);
 
   // --- spawn points
-  w.spawns = pickSites(rng, 64, 40, half * 0.72, (x, z) => landOk(x, z) && w.isClear(x, z, 16), null);
+  const nearCamp = (x, z) => w.camps.some((c) => (c.x - x) * (c.x - x) + (c.z - z) * (c.z - z) < 85 * 85);
+  w.spawns = pickSites(rng, 64, 40, half * 0.72, (x, z) => landOk(x, z) && w.isClear(x, z, 16) && nearCamp(x, z), null);
 
   // --- vegetation and rocks (stateless per-cell hashing)
   scatter(w, s);

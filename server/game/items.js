@@ -6,8 +6,11 @@
 //   hit(m, p, e, n)     an ability hit something: e = {c, tgt, crit, dealt, x, y, z, proc, slot}
 //   crit(m, p, e, n)    same, only for critical hits
 //   kill(m, p, e, n)    p killed (or downed) something: e = {tgt, x, y, z, slot, depth}
+//   break(m, p, e, n)   p brought an enemy player below half health, at most once per victim in 10 s: e as for kill.
+//                       This is what makes on-kill items work in a 1v1, where the only kill ends the round.
 //   hurt(m, p, e, n)    p took damage from e.tgt: e = {tgt, dealt, dot}
 //   heal(m, p, e, n)    p was healed for e.dealt
+//   overheal(m, p, e, n)  life steal at full health went to waste: e.dealt is the unused part
 //   death(m, p, e, n) -> bool        true = p survives
 //   cast(m, p, e, n)    p used an ability: e = {slot, spec}
 //   chest(m, p, e, n)   p opened a chest: e = {cost}
@@ -16,11 +19,11 @@
 // Mastery passives and hooks from data (`on: {hit: [EFFECT...]}`) are plugged into the same lists.
 import { LIFE } from '../../shared/constants.js';
 import { CHARACTERS } from '../../shared/data/index.js';
-import { COMMON, burst, chainFrom, compileZone, compileEffects, repeatCast, runEffects } from './abilities.js';
-import { addBarrier, applyStatus, cullUnit, healUnit, hit, isHostile } from './combat.js';
+import { COMMON, burst, chainFrom, compileZone, compileEffects, effectiveCd, repeatCast, runEffects } from './abilities.js';
+import { M_STEALTH, addBarrier, applyStatus, boost, cullUnit, hasStatus, healUnit, hit, isHostile } from './combat.js';
 import { spawnProjectile, spawnZone } from './entities.js';
 
-export const HOOK_NAMES = ['mod', 'guard', 'hit', 'crit', 'kill', 'hurt', 'heal', 'death', 'cast', 'chest', 'level', 'second'];
+export const HOOK_NAMES = ['mod', 'guard', 'hit', 'crit', 'kill', 'break', 'hurt', 'heal', 'overheal', 'death', 'cast', 'chest', 'level', 'second'];
 
 let itemParams = null;
 let well = null;
@@ -45,26 +48,98 @@ const each = (m, p, x, z, r, fn) => {
   m.free(buf);
 };
 
+// Cuts what is left of the running cooldown of one ability.
+const refund = (p, slot, sec) => {
+  if (p.cds[slot] > 0) p.cds[slot] = Math.max(0.01, p.cds[slot] - sec);
+};
+// The next uses of an ability deal more or less damage; the same item never piles up.
+const empower = (m, p, key, slot, mul, n, dur) => {
+  const old = p.empower.findIndex((q) => q.e === key);
+  if (old >= 0) p.empower.splice(old, 1);
+  p.empower.push({ e: key, slot, mul, n, until: m.time + dur });
+};
+const powder = (power) => (m, p, e, n) => {
+  if (e.depth > 2) return;
+  m.fx('fire_burst', p.id, e.x, e.y, e.z, e.x, e.y, e.z, 5);
+  burst(m, itemCtx(p, e.depth + 1), e.x, e.y, e.z, 5, power * n);
+};
+const pearl = (m, p, e, n) => {
+  if (!ready(m, p, 'pearl', 1.5)) return;
+  if (!well) well = compileZone({ zone: 'gravity', r: 7, dur: 2.5, tick: 0.5, dps: 0.4, pull: 9, onTick: [{ do: 'status', id: 'vuln', dur: 2, power: 0.2 }] });
+  const c = itemCtx(p);
+  c.mul = n;
+  spawnZone(m, c, well, e.x, e.y, e.z);
+};
+const overclock = (m, p, e, n) => {
+  for (let s = 0; s < 4; s++) refund(p, s, 2 * n);
+  boost(m, p, 'swift', 'overclock_core', 4, 0.3 * n);
+};
+const outOfStorm = (m, p) => Math.hypot(p.x - m.storm.x, p.z - m.storm.z) <= m.storm.r;
+
 export const ITEM_HOOKS = {
-  notched_whetstone: { crit: (m, p, e, n) => applyStatus(m, p, 'haste', 2, 0.12 * n, p) },
-  quick_band: { cast: (m, p, e, n) => e.slot !== 0 && applyStatus(m, p, 'swift', 3, 0.15 * n, p) },
-  stone_heart: { second: (m, p, e, n) => m.time - p.lastFight > 6 && p.hp < p.maxHp && healUnit(m, p, p.maxHp * 0.02 * n, p) },
+  notched_whetstone: {
+    crit: (m, p, e, n) => {
+      p.itemCd.whetstone = m.time + 2;
+      boost(m, p, 'haste', 'notched_whetstone', 2, 0.12 * n);
+    },
+    cast: (m, p, e, n) => {
+      if (e.slot === 2 && m.time <= p.itemCd.whetstone) refund(p, 2, effectiveCd(p, 2) * Math.min(0.5, 0.25 * n));
+    },
+  },
+  quick_band: { cast: (m, p, e, n) => e.slot !== 0 && boost(m, p, 'swift', 'quick_band', 3, 0.07 * n) },
+  stone_heart: {
+    guard: (m, p, src, amount, n) => {
+      if (m.time - p.lastFight <= 6) return amount;
+      m.fx('block', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 0.5);
+      return amount * Math.pow(0.5, n);
+    },
+  },
   scholars_quill: { level: (m, p, e, n) => healUnit(m, p, p.maxHp * 0.25 * n, p) },
-  ember_vial: { hit: (m, p, e, n) => m.rng.chance(0.12 * n * e.proc) && applyStatus(m, e.tgt, 'burn', 3, 0.35, p) },
-  trail_boots: { second: (m, p, e, n) => m.time - p.lastFight > 4 && applyStatus(m, p, 'haste', 1.2, 0.07 * n, p) },
+  ember_vial: {
+    hit: (m, p, e, n) => {
+      if (!m.rng.chance(0.1 * n * e.proc)) return;
+      const lit = hasStatus(e.tgt, 'burn');
+      applyStatus(m, e.tgt, 'burn', 3, 0.35, p);
+      if (!lit) return;
+      m.fx('flare', p.id, e.x, e.y, e.z, e.x, e.y, e.z, 1);
+      hit(m, itemCtx(p), e.tgt, 0.4, e.x, e.y, e.z, 0);
+    },
+  },
+  trail_boots: { second: (m, p, e, n) => (m.time - p.lastFight > 4 || !outOfStorm(m, p)) && boost(m, p, 'haste', 'trail_boots', 1.2, 0.14 * n) },
   field_ration: {
     hurt: (m, p, e, n) => {
       if (ready(m, p, 'field_ration', 4)) m.after(2, () => p.life === LIFE.ALIVE && healUnit(m, p, p.maxHp * 0.05 * n, p));
     },
   },
   gold_tooth: { kill: (m, p, e, n) => healUnit(m, p, p.maxHp * 0.02 * n, p) },
-  iron_scale: { guard: (m, p, src, amount, n) => Math.max(1, amount - 2 * n) },
-  rime_bead: { hit: (m, p, e, n) => m.rng.chance(0.15 * n * e.proc) && applyStatus(m, e.tgt, 'chill', 2, 0.3, p) },
+  iron_scale: {
+    guard: (m, p, src, amount, n) => {
+      p.itemCd.scales = (p.itemCd.scales || 0) + 1;
+      if (p.itemCd.scales < Math.max(2, 7 - n)) return amount;
+      p.itemCd.scales = 0;
+      m.fx('clank', p.id, p.x, p.y + 1, p.z, p.x, p.y + 1, p.z, 1);
+      return amount * 0.5;
+    },
+  },
+  rime_bead: {
+    hit: (m, p, e, n) => {
+      if (!m.rng.chance(0.2 * n * e.proc)) return;
+      applyStatus(m, e.tgt, 'chill', 2, 0.3, p);
+      const q = p.itemCd.rime || (p.itemCd.rime = new Map()); // chills so far, per enemy
+      const k = (q.get(e.tgt.id) || 0) + 1;
+      if (q.size > 40) q.clear();
+      q.set(e.tgt.id, k % 3);
+      if (k < 3) return;
+      m.fx('frost_burst', p.id, e.x, e.y, e.z, e.x, e.y, e.z, 1);
+      applyStatus(m, e.tgt, 'root', 0.5, 0, p);
+    },
+  },
   cracked_lens: { mod: (m, p, u, n) => (u.hp > u.maxHp * 0.9 ? 1 + 0.25 * n : 1) },
   thistle_charm: {
     hurt: (m, p, e, n) => {
-      if (e.dot || e.tgt.isDeploy || Math.hypot(e.tgt.x - p.x, e.tgt.z - p.z) > 12 || !ready(m, p, 'thistle', 0.2)) return;
-      hit(m, itemCtx(p), e.tgt, 0.35 * n, e.tgt.x, e.tgt.y + 1, e.tgt.z, 0);
+      if (e.dot || e.tgt.isDeploy || Math.hypot(e.tgt.x - p.x, e.tgt.z - p.z) > 12 || !ready(m, p, `thistle${e.tgt.id}`, 2.5)) return;
+      m.fx('tracer', p.id, p.x, p.y + 1.2, p.z, e.tgt.x, e.tgt.y + 1, e.tgt.z, 1);
+      hit(m, itemCtx(p), e.tgt, 0.5 * n, e.tgt.x, e.tgt.y + 1, e.tgt.z, 0);
     },
   },
   lucky_lockpick: {
@@ -81,11 +156,11 @@ export const ITEM_HOOKS = {
       chainFrom(m, itemCtx(p), first, e.x, e.y, e.z, 0.6, 1 + n, 10, 1);
     },
   },
-  funeral_powder: {
-    kill: (m, p, e, n) => {
-      if (e.depth > 2) return;
-      m.fx('fire_burst', p.id, e.x, e.y, e.z, e.x, e.y, e.z, 5);
-      burst(m, itemCtx(p, e.depth + 1), e.x, e.y, e.z, 5, 1.8 * n);
+  funeral_powder: { kill: powder(1.8), break: powder(1) },
+  leech_fang: {
+    overheal: (m, p, e, n) => {
+      const room = p.maxHp * 0.1 * n - p.barrier;
+      if (room > 0) addBarrier(m, p, Math.min(room, e.dealt), p);
     },
   },
   second_wind: {
@@ -97,19 +172,24 @@ export const ITEM_HOOKS = {
   },
   glass_compass: {
     cast: (m, p, e, n) => {
-      if (e.slot !== 2) return;
-      const old = p.empower.findIndex((q) => q.e === 'glass_compass');
-      if (old >= 0) p.empower.splice(old, 1);
-      p.empower.push({ e: 'glass_compass', slot: 0, mul: 1 + 0.45 * n, n: 2, until: m.time + 6 });
+      if (e.slot === 2) empower(m, p, 'glass_compass', 0, 1 + 0.45 * n, 2, 6);
     },
   },
   frost_lantern: {
     second: (m, p, e, n) => {
+      if (p.sm & M_STEALTH) return; // shuttered while its owner hides
       const c = itemCtx(p);
+      m.fx('frost_ring', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 8);
       each(m, p, p.x, p.z, 8, (u) => {
+        if (u.sm & M_STEALTH || !m.world.los(p.x, p.y + 1.3, p.z, u.x, u.y + u.height * 0.6, u.z)) return;
         applyStatus(m, u, 'chill', 1.2, 0.25, p);
         hit(m, c, u, 0.3 * n, u.x, u.y + 1, u.z, 0, undefined, undefined, true);
       });
+    },
+  },
+  spare_coil: {
+    cast: (m, p, e) => {
+      if (e.slot === 1 && p.charges[1] >= 1) empower(m, p, 'spare_coil', 1, 0.6, 1, 2.5);
     },
   },
   hunters_tally: {
@@ -122,17 +202,36 @@ export const ITEM_HOOKS = {
       }
     },
   },
-  red_ledger: { crit: (m, p, e, n) => applyStatus(m, e.tgt, 'bleed', 3, 0.25 * n, p) },
+  red_ledger: {
+    crit: (m, p, e, n) => {
+      applyStatus(m, e.tgt, 'bleed', 3, 0.25 * n, p);
+      const q = p.itemCd.ledger || (p.itemCd.ledger = new Map()); // where each bleeding enemy was last seen
+      if (!e.tgt.isDeploy) q.set(e.tgt, { x: e.tgt.x, y: e.tgt.y, z: e.tgt.z });
+    },
+    second: (m, p) => {
+      const q = p.itemCd.ledger;
+      if (!q) return;
+      for (const [u, at] of q) {
+        if (u.dead || (u.isPlayer && u.life !== LIFE.ALIVE) || !hasStatus(u, 'bleed')) q.delete(u);
+        else if (Math.hypot(u.x - at.x, u.z - at.z) > 1) {
+          m.fx('blood', p.id, at.x, at.y, at.z, u.x, u.y, u.z, 3);
+          at.x = u.x;
+          at.y = u.y;
+          at.z = u.z;
+        }
+      }
+    },
+  },
   bulwark_plate: { second: (m, p, e, n) => m.time - p.lastHurt > 5 && p.barrier < p.maxHp * 0.14 * n && addBarrier(m, p, p.maxHp * 0.14 * n - p.barrier, p) },
   mirror_mask: {
     guard: (m, p, src, amount, n) => {
-      if (!src || amount < 2 || !ready(m, p, 'mirror_mask', 9 / (1 + 0.4 * (n - 1)))) return amount;
+      if (!src || amount < p.maxHp * 0.04 || !ready(m, p, 'mirror_mask', 13 / (1 + 0.4 * (n - 1)))) return amount;
       m.fx('block', p.id, p.x, p.y, p.z, src.x, src.y, src.z, 1);
       if (!src.isDeploy && isHostile(m, p, src)) hit(m, itemCtx(p), src, 1, src.x, src.y + 1, src.z, 0);
       return 0;
     },
   },
-  echo_bell: { cast: (m, p, e, n) => e.slot === 3 && repeatCast(m, p, 3, 0.45 + 0.2 * (n - 1), 0.35 + e.spec.P.windup) },
+  echo_bell: { cast: (m, p, e, n) => e.slot === 3 && repeatCast(m, p, 3, 0.55 + 0.2 * (n - 1), 0.35 + e.spec.P.windup) },
   seeker_hive: {
     hit: (m, p, e, n) => {
       if (!m.rng.chance(0.14 * e.proc)) return;
@@ -141,21 +240,8 @@ export const ITEM_HOOKS = {
       spawnProjectile(m, c, { projectile: 'seeker', speed: 26, range: 60, r: 0.4, homing: 9 }, p.x, p.y + 1.9, p.z, Math.sin(a) * 0.6, 0.8, Math.cos(a) * 0.6, 1.6 * n, e.tgt);
     },
   },
-  gravity_pearl: {
-    kill: (m, p, e, n) => {
-      if (!ready(m, p, 'pearl', 1.5)) return;
-      if (!well) well = compileZone({ zone: 'gravity', r: 7, dur: 2.5, tick: 0.5, dps: 0.4, pull: 9, onTick: [{ do: 'status', id: 'vuln', dur: 2, power: 0.2 }] });
-      const c = itemCtx(p);
-      c.mul = n;
-      spawnZone(m, c, well, e.x, e.y, e.z);
-    },
-  },
-  overclock_core: {
-    kill: (m, p, e, n) => {
-      for (let s = 0; s < 4; s++) if (p.cds[s] > 0) p.cds[s] = Math.max(0.01, p.cds[s] - 2 * n);
-      applyStatus(m, p, 'swift', 4, 0.3 * n, p);
-    },
-  },
+  gravity_pearl: { kill: pearl, break: pearl },
+  overclock_core: { kill: overclock, break: overclock },
   gilded_idol: { mod: (m, p, u, n) => 1 + Math.min(0.3, (p.gold / 8) * 0.01) * n },
   static_mantle: {
     second: (m, p, e, n) => {
@@ -193,10 +279,19 @@ export const ITEM_HOOKS = {
       m.after(0, () => burst(m, itemCtx(p), p.x, p.y, p.z, 6, 2.2 * n));
     },
   },
-  void_crown: { hit: (m, p, e, n) => cullUnit(m, p, e.tgt, Math.min(0.25, 0.13 + 0.04 * (n - 1)), e.slot, e.c.depth) },
+  void_crown: {
+    hit: (m, p, e, n) => {
+      const u = e.tgt;
+      if (cullUnit(m, p, u, Math.min(0.32, 0.2 + 0.04 * (n - 1)), e.slot, e.c.depth)) healUnit(m, p, p.maxHp * 0.1, p);
+    },
+  },
   broken_hourglass: {
     cast: (m, p, e, n) => {
-      if (e.slot === 3) each(m, p, p.x, p.z, 14, (u) => applyStatus(m, u, 'chill', 4 * n, 0.5, p));
+      if (e.slot !== 3) return;
+      m.fx('freeze_shots', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 14);
+      each(m, p, p.x, p.z, 14, (u) => applyStatus(m, u, 'chill', 4 * n, 0.5, p));
+      for (const pr of m.projectiles) if (pr.team !== p.team && Math.hypot(pr.x - p.x, pr.z - p.z) <= 14) pr.frozen = m.time + 1;
+      for (const s of [1, 2]) refund(p, s, effectiveCd(p, s) * 0.4);
     },
   },
   oathbreaker_seal: {
@@ -248,6 +343,7 @@ export function buildHooks(p) {
 
 export function runHooks(m, p, name, e) {
   if (!p.isPlayer) return false;
+  if (name === 'cast') p.castAt[e.slot] = m.time;
   const list = p.hooks[name];
   if (!list.length || m.hookDepth > 6) return false;
   m.hookDepth++;

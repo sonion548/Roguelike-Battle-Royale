@@ -1,8 +1,12 @@
 // Small pieces of the server without sockets: limits, addresses, teams, database URLs, loop timing.
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { connect, createServer } from 'node:net';
+import { fileURLToPath } from 'node:url';
 import { ipKey } from '../server/clientip.js';
-import { TokenBucket, WindowLimiter } from '../server/ratelimit.js';
+import { KeyedBuckets, TokenBucket, WindowLimiter } from '../server/ratelimit.js';
 import { packTeams } from '../server/matchmaking.js';
 import { parseDatabaseUrl, isTransient, PostgresStore } from '../server/db/postgres.js';
 import { cleanResult, xpFor } from '../server/progress.js';
@@ -36,6 +40,37 @@ describe('limits', () => {
   });
 });
 
+// A .gitignore rule once hid shared/data: everything worked here and the deployed server did not start.
+test('every file the server needs is in git', (t) => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  if (git('rev-parse', '--is-inside-work-tree').status !== 0) {
+    t.skip('git is not available');
+    return;
+  }
+  const need = new Set();
+  const visit = (file) => {
+    if (need.has(file) || !existsSync(file)) return; // optional modules are looked for with existsSync
+    need.add(file);
+    if (!/\.m?js$/.test(file)) return;
+    const src = readFileSync(file, 'utf8');
+    for (const [, path] of src.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|new URL\(\s*)['"](\.[^'"]+)['"]/g)) {
+      const next = fileURLToPath(new URL(path, `file://${file}`));
+      if (/\.\w+$/.test(next)) visit(next);
+    }
+  };
+  visit(`${root}server/index.js`);
+  for (const f of readdirSync(`${root}shared`, { recursive: true })) if (f.endsWith('.js')) visit(`${root}shared/${f}`); // served to browsers
+  visit(`${root}package.json`);
+  visit(`${root}render.yaml`);
+  const files = [...need].map((f) => f.slice(root.length));
+  for (const f of ['server/db/migrations.js', 'server/common-passwords.txt', 'server/game/match.js', 'shared/data/index.js']) assert.ok(files.includes(f), `${f} was not found`);
+  const tracked = new Set(git('ls-files', '-z').stdout.split('\0'));
+  const ignored = git('check-ignore', '--no-index', ...files).stdout.split('\n').filter(Boolean);
+  assert.deepEqual(ignored, [], 'hidden by .gitignore');
+  assert.deepEqual(files.filter((f) => !tracked.has(f)), [], 'not added to git, so a deploy would miss them: git add them');
+});
+
 test('teams: groups stay together and everyone who fits is placed', () => {
   const g = (...names) => names;
   assert.deepEqual(packTeams([g('a'), g('b', 'c'), g('d')], 3, 16), [['b', 'c', 'a'], ['d']]);
@@ -54,7 +89,8 @@ test('results are cleaned and XP rewards placing, kills and winning', () => {
   const ctx = { mode: 'solo', charId: 'nyx', total: 50 };
   const r = cleanResult({ place: NaN, total: undefined, won: 1, kills: -3, damage: Infinity, stats: { a: NaN, b: 2 } }, ctx);
   assert.deepEqual([r.place, r.total, r.won, r.kills, r.damage, r.stats], [1, 50, false, 0, 0, { b: 2 }]);
-  const xp = (o) => xpFor(cleanResult({ place: 25, total: 50, won: false, kills: 0, level: 5, ...o }, ctx));
+  const xp = (o) => xpFor(cleanResult({ place: 25, total: 50, won: false, kills: 0, level: 5, seconds: 200, ...o }, ctx));
+  assert.deepEqual([xp({ seconds: 20 }), xp({ seconds: 20, kills: 1 }) > 0], [0, true], 'leaving at once gives nothing');
   assert.ok(xp({ place: 1, won: true }) > xp({ place: 2 }) && xp({ place: 2 }) > xp({}) && xp({ kills: 3 }) > xp({}));
 });
 
@@ -104,7 +140,7 @@ describe('DATABASE_URL', () => {
 });
 
 test('login takes as long for an unknown name as for a wrong password', async () => {
-  const cfg = loadConfig({}, { limits: { loginIp: [1e6, 1000], loginPair: [1e6, 1000], loginAccount: [1e6, 1000] } });
+  const cfg = loadConfig({}, { limits: { guesses: { pair: 1e6, address: 1e6 } } });
   const store = { getCredentials: async (n) => (n === 'real' ? { id: '1', name: 'real', passHash: hash } : null) };
   const auth = new Auth(store, cfg, quiet);
   const hash = await auth.hashPassword('the right one');
@@ -123,20 +159,77 @@ test('login takes as long for an unknown name as for a wrong password', async ()
 });
 
 test('a flood of logins is refused instead of queued without end', async () => {
-  const auth = new Auth({ getCredentials: async () => null }, loadConfig({}, { limits: { loginIp: [1e6, 1000], loginAccount: [1e6, 1000], loginPair: [1e6, 1000] } }), quiet);
+  const auth = new Auth({ getCredentials: async () => null }, loadConfig({}, { limits: { guesses: { address: 1e6 } } }), quiet);
   await auth.init();
-  const r = await Promise.allSettled(Array.from({ length: 60 }, (_, i) => auth.login({ username: `u${i}`, password: 'x' }, '1.1.1.1')));
-  const codes = r.map((x) => x.reason.code);
-  assert.equal(codes.filter((c) => c === 'busy').length, 38);
-  assert.equal(codes.filter((c) => c === 'bad_login').length, 22);
-  assert.equal(auth.busy, 0);
+  const done = [];
+  const login = (ip, i) => auth.login({ username: `u${i}`, password: 'x' }, ip).catch((e) => done.push([ip, e.code]));
+  const flood = Promise.all(Array.from({ length: 60 }, (_, i) => login('1.1.1.1', i)));
+  await sleep(5);
+  const other = login('2.2.2.2', 100); // somebody else, right behind the flood
+  await other;
+  assert.deepEqual(done.at(-1), ['2.2.2.2', 'bad_login'], 'not refused');
+  assert.ok(done.filter(([, c]) => c === 'bad_login').length < 8, 'and not kept waiting behind it');
+  await flood;
+  const of = (code) => done.filter(([ip, c]) => ip === '1.1.1.1' && c === code).length;
+  assert.deepEqual([of('busy'), of('bad_login')], [39, 21]);
+  assert.deepEqual([auth.busy, auth.waitingCount, auth.waiting.size], [0, 0, 0]);
+});
+
+test('a token bucket survives a clock that jumps', () => {
+  const b = new TokenBucket(60, 120, 1e6);
+  for (let i = 0; i < 100; i++) assert.ok(b.take(1e6));
+  assert.ok(b.take(1e6 - 10000), 'ten seconds back takes nothing away');
+  assert.ok(b.tokens > 18);
+  assert.ok(b.take(1e6 - 9900));
+  const k = new KeyedBuckets(1, 2, 10);
+  assert.deepEqual([k.take('a', 0), k.take('a', 0), k.take('a', 0), k.take('b', 0), k.take('a', 1000)], [true, true, false, true, true]);
+  for (let i = 0; i < 100; i++) k.take(`x${i}`, 1000);
+  assert.ok(k.map.size <= 10);
+});
+
+const busy = (ms) => {
+  const t = performance.now();
+  while (performance.now() - t < ms);
+};
+const fakeMatch = (host, id, mode, ms) => {
+  const m = { over: false, n: 0, tick() { this.n++; busy(ms); } };
+  host.matches.set(id, { id, mode, humans: new Map(), startedAt: 0, errors: 0, match: m, next: performance.now() + 50, last: 0 });
+  return m;
+};
+
+test('overdue ticks do not starve the network, and a duel keeps its speed', async () => {
+  const host = new MatchHost({ config: loadConfig({}), log: quiet, saver: null, catalog: null, sendToUser() {} });
+  const br = [fakeMatch(host, 'a', 'solo', 35), fakeMatch(host, 'b', 'squad', 35)];
+  const duel = fakeMatch(host, 'c', 'duel', 1);
+  const server = createServer((s) => s.pipe(s));
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const client = connect(server.address().port, '127.0.0.1');
+  await new Promise((r) => client.on('connect', r));
+  host._wake();
+  const rtt = [];
+  const end = performance.now() + 2000;
+  while (performance.now() < end) {
+    const t = performance.now();
+    client.write('x');
+    await new Promise((r) => client.once('data', r));
+    rtt.push(performance.now() - t);
+    await sleep(5);
+  }
+  host.matches.clear();
+  client.destroy();
+  server.close();
+  rtt.sort((x, y) => x - y);
+  assert.ok(rtt[Math.floor(rtt.length * 0.95)] < 160, `p95 ${rtt[Math.floor(rtt.length * 0.95)].toFixed(0)} ms with 70 ms of work per 50 ms`);
+  assert.ok(duel.n >= 36, `${duel.n} of 40 duel ticks`);
+  assert.ok(Math.abs(br[0].n - br[1].n) <= 2 && br[0].n >= 22, `the two others share the rest: ${br.map((m) => m.n)}`);
+  assert.ok(host.stats.tickMs === 0 || host.stats.tickMs > 60);
 });
 
 test('the loop keeps 20 Hz without drift and skips after a long stall', async () => {
   let ticks = 0;
   const host = new MatchHost({ config: loadConfig({}), log: quiet, saver: null, catalog: null, sendToUser() {} });
-  host.matches.set('m', { id: 'm', humans: new Map(), startedAt: Date.now(), errors: 0, match: { over: false, tick: () => ticks++ } });
-  host._startLoop();
+  host.matches.set('m', { id: 'm', humans: new Map(), startedAt: performance.now(), next: performance.now() + 50, last: 0, errors: 0, match: { over: false, tick: () => ticks++ } });
+  host._wake();
   const t0 = performance.now();
   await sleep(1500);
   const expect = Math.floor((performance.now() - t0) / 50);
@@ -148,5 +241,5 @@ test('the loop keeps 20 Hz without drift and skips after a long stall', async ()
   assert.ok(ticks - before <= 10, `${ticks - before} ticks after the stall: no burst of 20+`);
   assert.ok(host.stats.skipped >= 14);
   host.matches.clear();
-  clearTimeout(host.timer);
+  host.timer?.cancel();
 });

@@ -52,9 +52,11 @@ for (const id of CHAR_IDS) {
 }
 function shape(mods) {
   const out = [];
+  // An effect is what it does plus what the lists inside it do, wherever it was pushed to.
+  const effect = (e) => `${e.do}:${e.id || e.slot || e.deploy || e.zone || ''}(${Object.values(e).filter((v) => Array.isArray(v) && v[0] && v[0].do).flat().map(effect).join()})`;
   for (const k in mods) {
-    if (Array.isArray(mods[k])) for (const e of mods[k]) out.push(`${k}:${e.do}:${e.id || e.slot || e.deploy || e.zone || ''}`);
-    else for (const p in mods[k]) out.push(`${p}`);
+    if (Array.isArray(mods[k])) for (const e of mods[k]) out.push(`${k}:${effect(e)}`);
+    else for (const p in mods[k]) out.push(k === 'push' ? `${p}:${mods[k][p].map(effect).join()}` : p);
   }
   return out.sort().join('|');
 }

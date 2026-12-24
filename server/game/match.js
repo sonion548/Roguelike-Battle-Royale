@@ -10,6 +10,7 @@
 //   match.leave(playerId)            disconnect: the character is eliminated
 //   match.resync(playerId)           after a reconnect: resends storm, chests, round, offer, position, all entities
 //   match.replaceBot({name, human, charId, loadout, mastery}) -> player id or -1: a late human takes over a bot
+//   match.replaceBots([info, ...]) -> player ids in the same order, all in one team without humans, or []
 //
 // Ids: positive integer player ids are used as entity ids; anything else gets a number (see the 'match' roster).
 // Match sends 'match', 'snap', 'storm', 'chests', 'move', 'offer' and 'round'. The 'result' message needs
@@ -18,45 +19,38 @@
 // For bot brains (server/game/bots.js, which must not import this file): m.time, m.world, m.storm, m.players,
 // m.monsters, m.camps, m.opened[chestId], m.teams[team].members, m.query(x, z, r, buffer),
 // m.nearestHostile(p, x, y, z, r, skipIds, true), m.hiddenFrom(unit, viewer), m.rng, m.phase.
-import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { ANIM, makeEvent } from '../../shared/protocol.js';
-import { BTN, CHEST_TYPES, DT, LIFE, MAX_LEVEL, MODES, RARITIES, clamp, xpForLevel } from '../../shared/constants.js';
+import { DT, LIFE, MAX_LEVEL, MODES, clamp, xpForLevel } from '../../shared/constants.js';
 import { RNG, hashString } from '../../shared/rng.js';
 import { generateWorld } from '../../shared/worldgen.js';
 import { addImpulse, startDash } from '../../shared/movement.js';
-import { ITEMS, ITEM_IDS, ITEMS_BY_RARITY, MONSTER_SCALING } from '../../shared/data/index.js';
+import { DEPLOY_IDS, ITEMS, MONSTER_SCALING } from '../../shared/data/index.js';
 import { handleCasting, runEffects, tickCooldowns, updateAuras, updateChannel, updateDash } from './abilities.js';
+import { BotBrain } from './bots.js';
 import { clearStatus, clearStatuses, isHostile, tickStatuses, M_STEALTH } from './combat.js';
-import { endRound, sendRound, startRound, updateDuel } from './duel.js';
+import { endRound, sendRound, settleRound, startRound, updateDuel } from './duel.js';
 import { expireDeploy, updateDeploys, updateProjectiles, updateZones } from './entities.js';
-import { FallbackBrain } from './fallbackBot.js';
+import { bleed, dropItem, dropLoot, endRise, goDown, interact, updatePickups } from './interact.js';
 import { runHooks } from './items.js';
-import { createCamps, updateCamps, updateMonsters } from './monsters.js';
+import { createCamps, monsterDied, updateCamps, updateMonsters } from './monsters.js';
 import { clearOffers, pick, queueOffer, sendOffer, updateOffers } from './offers.js';
-import { createPlayer, moveBot, moveHuman, readInput } from './players.js';
-import { buildSnapshot } from './snapshot.js';
+import { allowMove, createPlayer, moveBot, moveHuman, readInput, trackPush } from './players.js';
+import { buildSnapshot, targetMsg } from './snapshot.js';
 import { SpatialHash } from './spatial.js';
 import { recompute } from './stats.js';
 import { initStorm, stormMsg, updateStorm } from './storm.js';
 
-let BotBrain = FallbackBrain;
-if (existsSync(fileURLToPath(new URL('./bots.js', import.meta.url)))) ({ BotBrain } = await import('./bots.js'));
-
 const ANIM_IDX = {};
 ANIM.forEach((n, i) => (ANIM_IDX[n] = i));
 
-const DROP_HEIGHT = 55;
+const DROP_HEIGHT = 150; // about 3.6 s in the air, enough to steer to a landing spot of your own up to 80 m away
 const SHARE_RANGE = 45;
-const BLEED_TIME = 35;
-const REVIVE_TIME = 4;
-const CHEST_REACH = 3;
-const PICKUP_LIFE = 90;
+const NEAR_CAMP = 90;
 const VICTORY_LAP = 6;
 const SLOT_KILLS = ['killsPrimary', 'killsSecondary', 'killsUtility', 'killsSpecial'];
 
 export class Match {
-  constructor({ id, mode, seed, players, send, onPlayerDone, onEnd }) {
+  constructor({ id, mode, seed, players, send, onPlayerDone, onEnd, world }) {
     this.id = id;
     this.mode = typeof mode === 'string' ? MODES[mode] : mode;
     if (!this.mode) throw new Error(`unknown mode ${mode}`);
@@ -65,11 +59,14 @@ export class Match {
     this.onPlayerDone = onPlayerDone || (() => {});
     this.onEnd = onEnd || (() => {});
     this.rng = new RNG(this.seed ^ 0x5bd1e995);
-    this.world = generateWorld(this.mode.map, this.seed, true);
+    this.world = world || generateWorld(this.mode.map, this.seed, true);
     this.hash = new SpatialHash(this.world.half);
     this.time = 0;
     this.tickNo = 0;
     this.over = false;
+    this.settling = false; // true while a tick runs: whoever falls is only collected in `fallen`
+    this.fallen = [];
+    this.losers = null;
     this.frozen = false; // true once the winner is decided: no more damage
     this.locked = false; // true while duellists are held at their spawns
     this.winner = -1;
@@ -154,17 +151,19 @@ export class Match {
     else if (this.teams.length < 2) this.finish(0);
   }
 
-  // Landing spots as far apart as possible, so nobody is shot while still finding their feet: the map's own
-  // spawn points plus other open ground, each next one the candidate furthest from all chosen so far.
+  // Landing spots as far apart as possible, so nobody is shot while still finding their feet, and never far from a camp:
+  // the map's own spawn points plus other open ground. First each spot is the candidate furthest from all chosen so
+  // far, then every spot gets a few chances to move somewhere lonelier.
   pickSpawns(n) {
     const w = this.world;
-    const pool = w.spawns.map((s) => ({ x: s.x, z: s.z, d: 1e9 }));
-    const lim = w.half * 0.74;
-    for (let k = 0; k < 900 && pool.length < 360; k++) {
+    const nearCamp = (x, z) => !w.camps.length || w.camps.some((c) => (c.x - x) ** 2 + (c.z - z) ** 2 < NEAR_CAMP * NEAR_CAMP);
+    const pool = w.spawns.filter((s) => nearCamp(s.x, s.z)).map((s) => ({ x: s.x, z: s.z, d: 1e9 }));
+    const lim = w.half * 0.76;
+    for (let k = 0; k < 2500 && pool.length < 480; k++) {
       const x = this.rng.range(-lim, lim);
       const z = this.rng.range(-lim, lim);
       const h = w.heightAt(x, z);
-      if (x * x + z * z < lim * lim && h > 3 && h < 44 && w.slopeAt(x, z) < 0.5 && w.isClear(x, z, 12)) pool.push({ x, z, d: 1e9 });
+      if (x * x + z * z < lim * lim && h > 3 && h < 44 && w.slopeAt(x, z) < 0.5 && w.isClear(x, z, 12) && nearCamp(x, z)) pool.push({ x, z, d: 1e9 });
     }
     const out = [];
     let next = pool[this.rng.int(0, pool.length - 1)];
@@ -176,6 +175,25 @@ export class Match {
         if (q.d > best.d) best = q;
       }
       next = best;
+    }
+    const room = (q, skip) => {
+      let d = 1e9;
+      for (let i = 0; i < out.length; i++) if (i !== skip) d = Math.min(d, (q.x - out[i].x) ** 2 + (q.z - out[i].z) ** 2);
+      return d;
+    };
+    for (let pass = 0; pass < 3 && n > 1; pass++) {
+      for (let i = 0; i < n; i++) {
+        let best = out[i];
+        let bd = room(best, i);
+        for (const q of pool) {
+          const d = room(q, i);
+          if (d > bd) {
+            bd = d;
+            best = q;
+          }
+        }
+        out[i] = best;
+      }
     }
     return this.rng.shuffle(out);
   }
@@ -203,13 +221,24 @@ export class Match {
     return true;
   }
 
+  replaceBot(info) {
+    const ids = this.replaceBots([info]);
+    return ids.length ? ids[0] : -1;
+  }
+
+  // A group takes over bots of ONE team that has no human in it, or nobody does: [] and nothing changed.
+  replaceBots(infos) {
+    if (!infos.length || !this.mode.br || this.winner >= 0) return [];
+    const living = (t) => t.members.filter((q) => q.life === LIFE.ALIVE);
+    const free = this.teams.filter((t) => !t.members.some((q) => q.human) && living(t).length >= infos.length);
+    if (!free.length) return [];
+    const bots = living(free[this.rng.int(0, free.length - 1)]);
+    return infos.map((info, i) => this.takeOver(bots[i], info));
+  }
+
   // The newcomer keeps the bot's place, health share, gold, level and items, but plays their own character.
   // Upgrades belong to the old character's abilities, so they come back as fresh offers.
-  replaceBot(info) {
-    if (!this.mode.br || this.winner >= 0) return -1;
-    const free = this.players.filter((p) => !p.human && p.life === LIFE.ALIVE && !this.teams[p.team].members.some((q) => q.human));
-    const bot = free.length ? free[this.rng.int(0, free.length - 1)] : null;
-    if (!bot) return -1;
+  takeOver(bot, info) {
     const p = createPlayer(this, bot.id, { ...info, id: bot.pid, human: true }, bot.team);
     const frac = bot.hp / bot.maxHp;
     for (const k of ['x', 'y', 'z', 'grounded', 'dropping', 'gold', 'level', 'xp', 'kills', 'damage', 'items', 'boosts', 'rec', 'travelled']) p[k] = bot[k];
@@ -239,6 +268,7 @@ export class Match {
     const t0 = performance.now();
     this.tickNo++;
     this.time = this.tickNo * DT;
+    this.settling = true;
     this.runTimers();
     this.rebuildHash();
     for (const p of this.players) this.updatePlayer(p, DT);
@@ -246,21 +276,62 @@ export class Match {
     updateProjectiles(this, DT);
     updateZones(this, DT);
     updateDeploys(this, DT);
-    if (this.pickups.length) this.updatePickups(DT);
+    if (this.pickups.length) updatePickups(this, DT);
     updateOffers(this);
     if (this.mode.br || this.phase === 'fight') updateStorm(this, DT);
+    this.settleFalls();
     if (!this.mode.br) updateDuel(this, DT);
     this.secT += DT;
     if (this.secT >= 1) {
       this.secT -= 1;
+      this.settling = true;
       this.everySecond();
+      this.settleFalls();
     }
     if (this.hadHumans) {
-      for (const p of this.players) if (p.human && !p.left) this.sendTo(p, buildSnapshot(this, p));
+      for (const p of this.players) {
+        if (!p.human || p.left) continue;
+        this.sendTo(p, buildSnapshot(this, p));
+        if (p.life === LIFE.DEAD && this.tickNo % 4 === 0) {
+          const t = targetMsg(this, p);
+          if (t) this.sendTo(p, t);
+        }
+      }
     }
     this.events.length = 0;
     if (this.winner >= 0 && this.time >= this.endT) this.close();
     this.tickMs = performance.now() - t0;
+  }
+
+  // Everybody who fell in this tick, at once: two players who kill each other with the same tick's blows both fall,
+  // whatever order they are listed in. Where only one can be left, the one who was hit less far below zero outlives the
+  // other; if that is equal too, chance decides. In a duel it is a draw (see settleRound).
+  settleFalls() {
+    this.settling = false;
+    const list = this.fallen;
+    if (!list.length) return;
+    this.fallen = [];
+    if (list.length > 1) {
+      for (const u of list) {
+        u.falling.over = Math.round(u.falling.over * 200);
+        u.falling.luck = this.rng.next();
+      }
+      list.sort((a, b) => a.falling.over - b.falling.over || a.falling.luck - b.falling.luck);
+    }
+    this.losers = [];
+    for (const u of list) {
+      const f = u.falling;
+      u.falling = null;
+      if (this.winner >= 0) {
+        u.hp = 1;
+        continue;
+      }
+      u.hp = 0;
+      this.fatal(u, f.src, f.slot, f.depth, f.deploy);
+    }
+    const losers = this.losers;
+    this.losers = null;
+    if (losers.length) settleRound(this, losers);
   }
 
   everySecond() {
@@ -293,7 +364,10 @@ export class Match {
     w.place = 1;
     for (const t of this.teams) if (t !== w && !t.place) t.place = 2;
     this.announce(w.members.length > 1 ? `${w.members.map((p) => p.name).join(', ')} win!` : `${w.members[0].name} wins!`);
-    for (const p of w.members) p.animSeq++;
+    for (const p of w.members) {
+      p.animSeq++;
+      if (this.mode.br ? this.hasSpring(p) : p.springRound === this.round) this.stats(p, 'springWins', 1);
+    }
     this.endT = this.time + (this.players.some((p) => p.human && !p.left) ? VICTORY_LAP : 0);
     for (const p of this.players) {
       p.place = this.teams[p.team].place;
@@ -301,17 +375,25 @@ export class Match {
     }
   }
 
+  hasSpring(p) {
+    const spring = DEPLOY_IDS.indexOf('tide_spring');
+    return this.deploys.some((d) => d.owner === p && !d.dead && d.def === spring);
+  }
+
   report(p) {
     p.done = true;
     const place = this.teams[p.team].place || Math.max(1, this.teamsLeft);
     let held = 0;
     let legends = 0;
+    const kinds = new Set();
     for (const [id, n] of p.items) {
       held += n;
+      kinds.add(ITEMS[id].rarity);
       if (ITEMS[id].rarity === 'legendary') legends += n;
     }
     p.rec.items = held;
     p.rec.legendaries = legends;
+    p.rec.rarities = kinds.size;
     p.rec.distance = p.travelled;
     const stats = {};
     for (const k in p.rec) stats[k] = Math.round(p.rec[k] * 10) / 10;
@@ -414,6 +496,9 @@ export class Match {
       if (p.life === LIFE.ALIVE && !p.dropping && !this.locked && !this.frozen) {
         p.brain.think(dt);
         this.cleanBotInput(p);
+      } else if (p.dropping && p.life === LIFE.ALIVE && p.brain.drop) {
+        p.brain.drop();
+        this.cleanBotInput(p);
       } else {
         p.input.mx = p.input.mz = 0;
         p.input.btn = 0;
@@ -424,7 +509,7 @@ export class Match {
     if (p.dropping) {
       if (p.grounded || p.dropT > 12) {
         p.dropping = false;
-        p.topY = p.y + 6;
+        allowMove(p, 0, 4, 1);
         this.fx('drop_land', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 2);
       }
       p.btnLatch = 0;
@@ -436,10 +521,7 @@ export class Match {
       p.btnLatch = 0;
     }
     if (p.life === LIFE.DOWNED) {
-      p.bleedT -= dt;
-      p.reviveP = Math.max(0, p.reviveP - dt * 0.05);
-      p.hp = Math.min(p.hp, (p.bleedT / BLEED_TIME) * 100);
-      if (p.hp <= 0) this.die(p, p.downedBy || this.creditFor(p));
+      if (!p.falling && bleed(this, p, dt)) this.die(p, p.downedBy || this.creditFor(p));
       return;
     }
     if (p.sm) tickStatuses(this, p, dt);
@@ -450,13 +532,14 @@ export class Match {
     if (p.auras.length) updateAuras(this, p, dt);
     if (p.channel) updateChannel(this, p, dt);
     if (!this.locked && !this.frozen) handleCasting(this, p, btn);
-    if (p.life !== LIFE.ALIVE) return;
+    if (p.riseT > 0) endRise(this, p);
+    if (p.life !== LIFE.ALIVE || p.falling) return;
     // passive recovery
     let regen = p.stats.regen;
     if (this.time - p.lastHurt > 7 && this.time - p.lastFight > 4) regen += 0.018;
     if (p.hp < p.maxHp) p.hp = Math.min(p.maxHp, p.hp + p.maxHp * regen * dt);
     if (p.barrier > 0 && this.time - p.lastHurt > 1) p.barrier = Math.max(0, p.barrier - p.maxHp * 0.025 * dt);
-    this.interact(p, btn, dt);
+    if (!this.frozen) interact(this, p, btn, dt);
   }
 
   // A brain bug must not poison the simulation with NaN.
@@ -468,69 +551,6 @@ export class Match {
     i.ax = p.x;
     i.ay = p.y + 1;
     i.az = p.z + 5;
-  }
-
-  interact(p, btn, dt) {
-    p.interactT -= dt;
-    if (!(btn & BTN.INTERACT)) {
-      p.reviveP = 0;
-      return;
-    }
-    const mates = this.teams[p.team].members;
-    if (mates.length > 1) {
-      let best = null;
-      let bd = 3;
-      for (const q of mates) {
-        if (q.life !== LIFE.DOWNED) continue;
-        const d = Math.hypot(q.x - p.x, q.z - p.z);
-        if (d < bd && Math.abs(q.y - p.y) < 3) {
-          bd = d;
-          best = q;
-        }
-      }
-      if (best) {
-        if (this.time - p.lastAttack < 0.3) return; // attacking interrupts
-        best.reviveP += dt * (1 / REVIVE_TIME + 0.05);
-        p.reviveP = Math.min(1, best.reviveP);
-        if (best.reviveP >= 1) this.revive(best, p);
-        return;
-      }
-    }
-    p.reviveP = 0;
-    if (this.mode.br && p.interactT <= 0) {
-      p.interactT = 0.25;
-      this.tryChest(p);
-    }
-  }
-
-  tryChest(p) {
-    let best = null;
-    let bd = CHEST_REACH * CHEST_REACH;
-    for (const c of this.world.chests) {
-      if (this.opened[c.id]) continue;
-      const dx = c.x - p.x;
-      const dz = c.z - p.z;
-      const d = dx * dx + dz * dz;
-      if (d < bd && Math.abs(c.y - p.y) < 3) {
-        bd = d;
-        best = c;
-      }
-    }
-    if (!best) return false;
-    const type = CHEST_TYPES[best.type];
-    if (p.gold < type.cost) return false;
-    p.gold -= type.cost;
-    this.stats(p, 'goldSpent', type.cost);
-    this.stats(p, 'chests', 1);
-    this.opened[best.id] = 1;
-    this.chestsDirty = true;
-    const rarity = this.rng.weighted(RARITIES.map((r) => [r, type.odds[r]]).filter((e) => e[1] > 0));
-    const item = this.rng.pick(ITEMS_BY_RARITY[rarity]);
-    this.push(makeEvent('chest', p.id, best.id, best.x, best.y, best.z, best.x, best.y, best.z, best.type, item), 0);
-    this.giveItem(p, item);
-    this.giveXp(p, 12);
-    runHooks(this, p, 'chest', { tgt: null, cost: type.cost, slot: -1 });
-    return true;
   }
 
   // ---- economy -------------------------------------------------------------------------------
@@ -580,24 +600,8 @@ export class Match {
     }
   }
 
-  updatePickups(dt) {
-    for (let i = this.pickups.length - 1; i >= 0; i--) {
-      const k = this.pickups[i];
-      k.left -= dt;
-      let taken = k.left <= 0;
-      if (!taken && k.left < PICKUP_LIFE - 0.6) {
-        for (const p of this.players) {
-          if (p.life !== LIFE.ALIVE || p.dropping || Math.abs(p.x - k.x) > 1.6 || Math.abs(p.z - k.z) > 1.6 || Math.abs(p.y - k.y) > 2.5) continue;
-          this.giveItem(p, k.item);
-          taken = true;
-          break;
-        }
-      }
-      if (taken) this.pickups.splice(i, 1);
-    }
-  }
   dropItem(id, x, z, y) {
-    this.pickups.push({ id: this.newId(), item: id, def: ITEM_IDS.indexOf(id), x, y: this.world.groundAt(x, z, y + 1), z, left: PICKUP_LIFE });
+    return dropItem(this, id, x, z, y);
   }
 
   // ---- death ---------------------------------------------------------------------------------
@@ -618,17 +622,21 @@ export class Match {
     u.hp = 0;
     u.animSeq++;
     if (u.camp && --u.camp.alive <= 0) u.camp.respawnAt = this.time + MONSTER_SCALING.respawn * (u.camp.tier === 3 ? 2.5 : 1);
+    monsterDied(this, u, src);
     this.fx('monster_die', u.id, u.x, u.y, u.z, u.x, u.y, u.z, u.radius);
     if (!src || !src.isPlayer) return;
     this.stats(src, 'monsterKills', 1);
-    if (u.boss) this.stats(src, 'bossKills', 1);
-    if (u.def.id === 'golem') this.stats(src, 'golemKills', 1);
     this.stats(src, slot >= 0 ? SLOT_KILLS[slot] : 'killsItems', 1);
-    if (deploy) this.stats(src, 'killsDeploy', 1);
+    if (deploy) this.deployKill(src, deploy);
     const k = u.summoned ? 0.3 : 1;
     this.share(src, u.def.gold * k, u.def.xp * k);
     if (u.boss) this.announce(`${src.name} toppled the ${u.def.name}`);
     this.creditKill(src, u, slot, depth);
+  }
+
+  deployKill(p, d) {
+    this.stats(p, 'killsDeploy', 1);
+    if (d.isDeploy) this.statMax(p, 'bestDeploy', ++d.kills);
   }
 
   destroyDeploy(d) {
@@ -656,16 +664,13 @@ export class Match {
     if (killer) {
       if (src === killer) {
         this.stats(killer, slot >= 0 ? SLOT_KILLS[slot] : 'killsItems', 1);
-        if (deploy) this.stats(killer, 'killsDeploy', 1);
+        if (deploy) this.deployKill(killer, deploy);
       }
       this.killStats(killer, u);
     }
     if (this.mode.br && this.teams[u.team].members.some((q) => q !== u && q.life === LIFE.ALIVE)) {
       this.resetAction(u);
-      u.life = LIFE.DOWNED;
-      u.hp = 100;
-      u.bleedT = BLEED_TIME;
-      u.reviveP = 0;
+      goDown(this, u);
       u.downedBy = killer;
       this.push(makeEvent('down', killer ? killer.id : 0, u.id, u.x, u.y, u.z), 0);
       if (killer) this.stats(killer, 'downs', 1);
@@ -721,7 +726,7 @@ export class Match {
     u.diedAt = this.time;
     this.aliveCount--;
     if (killer && killer.life !== LIFE.DEAD) this.share(killer, 30 + u.gold * 0.5, 55 + 18 * u.level);
-    this.dropLoot(u);
+    dropLoot(this, u);
     const team = this.teams[u.team];
     if (team.out || team.members.some((q) => q.life === LIFE.ALIVE)) return;
     // Last one standing fell: anyone still crawling goes with them.
@@ -735,30 +740,6 @@ export class Match {
     }
     if (this.teamsLeft <= 1) this.finish(this.teams.findIndex((t) => !t.out));
     else if (this.teamsLeft === 10) this.announce(this.mode.teamSize === 1 ? '10 players left' : '10 teams left');
-  }
-
-  dropLoot(u) {
-    const list = [];
-    for (const [id, n] of u.items) for (let i = 0; i < n; i++) list.push(id);
-    list.sort((a, b) => RARITIES.indexOf(ITEMS[b].rarity) - RARITIES.indexOf(ITEMS[a].rarity));
-    const n = Math.min(4, Math.ceil(list.length * 0.5));
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * 6.283;
-      this.dropItem(list[i], u.x + Math.cos(a) * 1.8, u.z + Math.sin(a) * 1.8, u.y);
-    }
-  }
-
-  revive(u, by) {
-    u.life = LIFE.ALIVE;
-    u.hp = u.maxHp * 0.35;
-    u.reviveP = 0;
-    by.reviveP = 0;
-    u.downedBy = null;
-    u.lastHurt = this.time;
-    u.lastHitBy = null;
-    this.stats(by, 'revives', 1);
-    this.push(makeEvent('revive', by.id, u.id, u.x, u.y, u.z), 0);
-    this.fx('revive', by.id, u.x, u.y, u.z, u.x, u.y, u.z, 2);
   }
 
   // Duel: wipe everything between rounds.
@@ -867,18 +848,13 @@ export class Match {
     this.sendTo(p, { t: 'move', id, kind, x: r(x), y: r(y), z: r(z), dur: r(dur), fly: !!fly });
     return id;
   }
-  allow(p, dist, height, secs) {
-    p.extra = Math.min(80, p.extra + dist);
-    p.extraT = Math.max(p.extraT, secs);
-    p.topY = Math.max(p.topY, p.y + height + 1.5);
-    p.airT = 0;
-  }
   forceDash(p, vx, vy, vz, dur, fly) {
     if (!p.human) {
       startDash(p, vx, vy, vz, dur, fly);
       return 0;
     }
-    this.allow(p, Math.hypot(vx, vz) * dur * 1.15 + 2, fly ? vy * dur : (vy * vy) / 56, dur + 1.2);
+    allowMove(p, Math.hypot(vx, vz) * dur * 1.15 + 2, fly ? vy * dur : (vy * vy) / 56, dur + 1.2);
+    p.push = null;
     return this.sendMove(p, 'dash', vx, vy, vz, dur, fly);
   }
   impulse(p, x, y, z) {
@@ -886,8 +862,8 @@ export class Match {
       addImpulse(p, x, y, z);
       return;
     }
-    this.allow(p, Math.hypot(x, z) * 0.6 + 0.5, (y * y) / 56 + y * 0.2, 1.3);
-    this.sendMove(p, 'impulse', x, y, z, 0, false);
+    allowMove(p, Math.hypot(x, z) * 0.6 + 0.5, (y * y) / 56 + y * 0.2, 1.3);
+    trackPush(this, p, this.sendMove(p, 'impulse', x, y, z, 0, false), x, y, z);
   }
   teleport(p, x, y, z) {
     const lim = this.world.half - 3;
@@ -896,8 +872,8 @@ export class Match {
     p.y = y;
     p.vx = p.vy = p.vz = 0;
     p.grounded = true;
-    p.airT = 0;
-    p.topY = y + 4;
+    allowMove(p, 0, 2, 1);
+    p.push = null;
     this.sendMove(p, 'teleport', p.x, p.y, p.z, 0, false);
   }
 

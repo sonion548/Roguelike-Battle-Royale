@@ -21,7 +21,7 @@ export function clearOffers(p) {
 function nextOffer(m, p) {
   if (p.offer || !p.offerQueue.length) return;
   const q = p.offerQueue.shift();
-  const cards = q.kind === 'item' ? rollItems(m) : rollUpgrades(m, p);
+  const cards = q.kind === 'item' ? rollItems(m, p) : rollUpgrades(m, p);
   p.offer = { id: m.newId(), kind: q.kind, cards, deadline: q.deadline, bornAt: m.time, botAt: m.time + 0.6 + m.rng.next() * 2 };
   sendOffer(m, p);
 }
@@ -70,9 +70,11 @@ function rollUpgrades(m, p) {
   }
   if (cards.length < 3) {
     const pool = m.rng.shuffle(BOOSTS.slice());
+    // With every ability finished only boosts are left (levels 18 to 20): those count double.
+    const twice = !cards.length && p.upgrades.every((u) => u[1] >= 0 && u[2] >= 0 && u[3] >= 0 && u[4] >= 0);
     while (cards.length < 3) {
       const b = pool.pop();
-      cards.push({ id: b.id, name: b.name, desc: b.desc, tier: 1, rarity: '', slot: -1, icon: b.id, boost: b.id });
+      cards.push({ id: b.id, name: twice ? `Grand ${b.name}` : b.name, desc: twice ? `${b.desc} Counts twice.` : b.desc, tier: twice ? 4 : 1, rarity: '', slot: -1, icon: b.id, boost: b.id, times: twice ? 2 : 1 });
     }
   }
   return m.rng.shuffle(cards);
@@ -87,9 +89,9 @@ function upgradeCard(m, p, o, used) {
   return { id: `${ab.id}:${o.tier}:${q}`, name: u.name, desc: u.desc, tier: o.tier, rarity: '', slot: o.slot, icon: ab.id, option: q };
 }
 
-function rollItems(m) {
-  // Later rounds of a duel draft better items.
-  const n = m.round;
+function rollItems(m, p) {
+  // Later rounds of a duel draft better items, and whoever is behind drafts as if it were that many rounds later.
+  const n = m.round + Math.max(0, ...m.score.map((s) => s - m.score[p.team]));
   const w = [['common', Math.max(0.1, 0.62 - n * 0.09)], ['rare', 0.32], ['epic', 0.05 + n * 0.05], ['legendary', n * 0.025]];
   const cards = [];
   const used = new Set();
@@ -111,7 +113,7 @@ export function pick(m, p, offerId, index) {
   const card = o.cards[index];
   if (card.item) m.giveItem(p, card.item);
   else if (card.boost) {
-    p.boosts.set(card.boost, (p.boosts.get(card.boost) || 0) + 1);
+    p.boosts.set(card.boost, (p.boosts.get(card.boost) || 0) + (card.times || 1));
     recompute(p);
   } else takeUpgrade(m, p, card.slot, card.tier, card.option);
   nextOffer(m, p);
@@ -135,11 +137,11 @@ function autoIndex(m, o) {
   return m.rng.chance(0.7) ? m.rng.pick(good) : m.rng.int(0, o.cards.length - 1);
 }
 
-// Bots choose after a short think (a brain may pick earlier through match.handle); expired offers are auto-picked.
+// Bots choose after a short think; a human's expired offer (duels only) is picked for them.
 export function updateOffers(m) {
   for (const p of m.players) {
     const o = p.offer;
     if (!o) continue;
-    if ((o.deadline && m.time >= o.deadline) || (!p.human && m.time >= o.botAt)) pick(m, p, o.id, autoIndex(m, o));
+    if ((o.deadline && m.time >= o.deadline) || (!p.human && m.time >= o.botAt)) pick(m, p, o.id, p.brain && p.brain.choose ? p.brain.choose(o) : autoIndex(m, o));
   }
 }

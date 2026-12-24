@@ -1,10 +1,15 @@
-// Finds the real client address behind Render's proxies.
+// Finds the real client address behind the host's proxies.
 //
 // X-Forwarded-For is only ever *appended* to, so its left part can be forged. Express therefore walks
 // it from the right and stops at the first address that is not one of our proxies. On Render those
 // are private addresses (Render's own load balancer) and Cloudflare, which fronts every service.
 // Cloudflare also overwrites CF-Connecting-IP itself, so on Render that header is used first.
-import { isIPv6 } from 'node:net';
+// On other container hosts, Northflank for example, the proxies normally have private addresses.
+//
+// When no real address can be found, all players would seem to share one and limits per address would
+// lock out honest people. In production a private address therefore counts as "unknown" (''), and
+// AddressCheck says so once in the log and permanently in GET /api/status.
+import { BlockList, isIP, isIPv6 } from 'node:net';
 
 // https://www.cloudflare.com/ips/
 const CLOUDFLARE = [
@@ -23,27 +28,103 @@ export function trustProxySetting(value) {
   return value.split(',').map((s) => s.trim()).filter(Boolean);
 }
 
-// Works for Express requests and for the raw request of a WebSocket upgrade.
-export function makeClientIp(app, { trustProxy }) {
+const PRIVATE = new BlockList();
+for (const range of ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.0/8', '169.254.0.0/16', '100.64.0.0/10']) {
+  PRIVATE.addSubnet(range.split('/')[0], Number(range.split('/')[1]), 'ipv4');
+}
+for (const range of ['::1/128', 'fc00::/7', 'fe80::/10']) PRIVATE.addSubnet(range.split('/')[0], Number(range.split('/')[1]), 'ipv6');
+// Also true for anything that is not an address at all.
+export function isPrivate(ip) {
+  const bare = ip.split('%')[0];
+  return !isIP(bare) || PRIVATE.check(bare, isIPv6(bare) ? 'ipv6' : 'ipv4');
+}
+
+// Notices when the addresses cannot be right. `state` is safe to publish:
+//   'none'     nobody has connected yet
+//   'ok'       players have public addresses
+//   'unknown'  only private addresses arrive: limits per address are off
+//   'shared'   public, but it seems to be a proxy's: limits per address hit everybody together
+export class AddressCheck {
+  constructor(log) {
+    this.log = log;
+    this.state = 'none';
+    this.said = new Set();
+    this.good = 0;
+    this.bad = 0;
+    this.behind = new Map(); // address -> what the header names behind it
+  }
+
+  // header: X-Forwarded-For was there; peerTrusted: TRUST_PROXY covers whoever is connected to us;
+  // behind: the next entry of the header, which was not used because `ip` is not a trusted proxy.
+  see(ip, { header, peerTrusted, behind }) {
+    if (isPrivate(ip)) {
+      this.bad++;
+      if (this.bad > this.good) {
+        this._say('unknown', !header
+          ? 'The proxy in front of this server sends no X-Forwarded-For header. Look up in the documentation of your host how to get the client address, or ask its support.'
+          : !peerTrusted ? 'X-Forwarded-For is ignored, because TRUST_PROXY does not cover the proxy. Set TRUST_PROXY=loopback,linklocal,uniquelocal'
+            : 'X-Forwarded-For holds nothing but private addresses. Look up in the documentation of your host how to get the client address.');
+      }
+      return;
+    }
+    this.good++;
+    if (behind) {
+      // Everybody can write something into the header, so this only leads to a warning.
+      const set = this.behind.get(ip) || new Set();
+      this.behind.delete(ip);
+      this.behind.set(ip, set);
+      if (this.behind.size > 50) this.behind.delete(this.behind.keys().next().value);
+      if (set.size < 10) set.add(behind);
+      if (set.size >= 5 && set.size > this.behind.size) {
+        this._say('shared', 'Many players seem to come from one public address, which is probably a proxy of your host. '
+          + 'Add its address range to TRUST_PROXY, for example TRUST_PROXY=loopback,linklocal,uniquelocal,203.0.113.0/24');
+        return;
+      }
+    }
+    if (this.good >= this.bad && this.state !== 'shared') this._say('ok');
+  }
+
+  _say(state, advice) {
+    this.state = state;
+    if (this.said.has(state)) return;
+    this.said.add(state);
+    if (state === 'ok') this.log.info('client addresses: ok, players have public addresses');
+    else if (state === 'unknown') this.log.warn(`client addresses: UNKNOWN, limits per address are off. ${advice}`);
+    else this.log.warn(`client addresses: SHARED, limits per address may lock out honest players. ${advice}`);
+  }
+}
+
+// Works for Express requests and for the raw request of a WebSocket upgrade. '' = unknown.
+export function makeClientIp(app, { trustProxy, production }, check) {
   const trust = app.get('trust proxy fn');
-  return (req) => {
+  const find = (req) => {
     let ip = req.socket.remoteAddress || '';
-    if (trust(ip, 0)) {
+    const chain = String(req.headers['x-forwarded-for'] || '').split(',')
+      .map((s) => s.trim().replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, '$1')).filter(Boolean); // some proxies add the port
+    const info = { header: chain.length > 0, peerTrusted: trust(ip, 0), behind: '' };
+    if (info.peerTrusted) {
       const cf = trustProxy === 'render' ? req.headers['cf-connecting-ip'] : undefined;
       if (typeof cf === 'string' && cf) ip = cf.trim();
       else {
-        const chain = String(req.headers['x-forwarded-for'] || '').split(',').map((s) => s.trim()).filter(Boolean);
         for (let i = 1; chain.length; i++) {
           ip = chain.pop();
           if (!trust(ip, i)) break;
         }
+        info.behind = chain.at(-1) || '';
       }
-    }
-    return ip.replace(/^::ffff:/, '').slice(0, 45);
+    } else info.behind = chain.at(-1) || '';
+    return [ip.replace(/^::ffff:/i, '').slice(0, 45), info];
+  };
+  return (req) => {
+    const [ip, info] = find(req);
+    if (!production) return ip;
+    check.see(ip, info);
+    return isPrivate(ip) ? '' : ip;
   };
 }
 
 // One IPv6 customer usually owns a whole /64, so limits count per /64.
+// An unknown address ('') stays ''; see WindowLimiter for what that means.
 export function ipKey(ip) {
   if (!isIPv6(ip)) return ip;
   const [head, tail] = ip.split('%')[0].split('::');

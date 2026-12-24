@@ -2,10 +2,13 @@
 import { statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import express from 'express';
-import { ApiError } from './auth.js';
+import { deviceLabel } from './auth.js';
+import { ApiError } from './errors.js';
+import { isTransient, isUnavailable } from './db/postgres.js';
+import { Leaderboard } from './leaderboard.js';
 import { WindowLimiter } from './ratelimit.js';
-import { ipKey, makeClientIp, trustProxySetting } from './clientip.js';
-import { publicProfile } from './progress.js';
+import { AddressCheck, ipKey, makeClientIp, trustProxySetting } from './clientip.js';
+import { RULES, mergeReducer, publicProfile, publicResult } from './progress.js';
 
 // Unity's loader compiles WebAssembly and starts workers from blob: URLs. Page scripts must be files.
 const CSP = [
@@ -86,7 +89,8 @@ export function createApp({ config, log, store, auth, catalog, runtime }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', trustProxySetting(config.trustProxy));
-  const clientIp = makeClientIp(app, config);
+  const addresses = new AddressCheck(log);
+  const clientIp = makeClientIp(app, config, addresses);
 
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -98,7 +102,7 @@ export function createApp({ config, log, store, auth, catalog, runtime }) {
   });
 
   // 200 while this process can serve. A database outage is reported in the body but does not fail the
-  // check: Render restarts instances that fail it, which would end running matches and fix nothing.
+  // check: hosts restart instances that fail it, which would end running matches and fix nothing.
   // The database is only asked when it was used recently or was failing, so that health checks do not
   // keep a Neon database awake around the clock (it sleeps after 5 idle minutes).
   let probing = null;
@@ -118,7 +122,7 @@ export function createApp({ config, log, store, auth, catalog, runtime }) {
       });
       let t;
       await Promise.race([probing, new Promise((r) => {
-        t = setTimeout(r, 2500); // Render allows five seconds
+        t = setTimeout(r, 2500); // Render allows five seconds, others can be set
       })]);
       clearTimeout(t);
     }
@@ -150,23 +154,71 @@ export function createApp({ config, log, store, auth, catalog, runtime }) {
     if (!who) throw new ApiError(401, 'auth', 'Sign in first.');
     return who;
   };
-  const session = async (s) => {
+  const device = (req) => deviceLabel(req.headers['user-agent']);
+  // `guest`: progress of the guest that was signed in on this device, which does not come along by itself.
+  const NO_GUEST = { found: false, name: '', wins: 0, matches: 0, kills: 0, xp: 0 };
+  const session = async (s, guest = NO_GUEST) => {
     const p = await store.getProfile(s.userId);
-    return { token: s.token, expiresAt: s.expiresAt.toISOString(), user: publicProfile(p, catalog) };
+    if (!p) throw new ApiError(401, 'auth', 'Sign in first.'); // deleted a moment ago
+    return { token: s.token, expiresAt: s.expiresAt.toISOString(), recoveryCode: s.recoveryCode, guest, user: publicProfile(p, catalog) };
   };
 
-  api.post('/auth/register', h(async (req, res) => res.status(201).json(await session(await auth.register(req.body, req.clientIp)))));
-  api.post('/auth/login', h(async (req, res) => res.json(await session(await auth.login(req.body, req.clientIp)))));
-  api.post('/auth/guest', h(async (req, res) => res.status(201).json(await session(await auth.guest(req.clientIp)))));
+  api.post('/auth/register', h(async (req, res) => {
+    res.status(201).json(await session(await auth.register(req.body, req.clientIp, device(req))));
+  }));
+  api.post('/auth/login', h(async (req, res) => {
+    const s = await auth.login(req.body, req.clientIp, device(req));
+    // Sent along with a guest's token: say what that guest has, so that the client can offer to merge it.
+    let guest;
+    const token = bearer(req);
+    if (token) {
+      const who = await auth.authenticate(token, req.clientIp).catch(() => null);
+      const p = who?.isGuest && who.userId !== s.userId ? await store.getProfile(who.userId) : null;
+      if (p?.matches) guest = { found: true, name: p.name, wins: p.wins, matches: p.matches, kills: p.kills, xp: p.xp };
+    }
+    res.json(await session(s, guest));
+  }));
+  api.post('/auth/guest', h(async (req, res) => res.status(201).json(await session(await auth.guest(req.clientIp, device(req))))));
   api.post('/auth/upgrade', h(async (req, res) => {
     const who = await need(req);
-    const s = await session(await auth.upgrade(who, req.body, req.clientIp));
+    const s = await session(await auth.upgrade(who, req.body, req.clientIp, device(req)));
     runtime.renamed(who.userId, s.user.name);
     res.json(s);
   }));
-  api.post('/auth/password', h(async (req, res) => res.json(await session(await auth.changePassword(await need(req), req.body, req.clientIp)))));
+  // Adds everything a guest has to the signed-in account and deletes the guest.
+  api.post('/auth/merge', h(async (req, res) => {
+    const who = await need(req);
+    if (who.isGuest) throw new ApiError(409, 'guest', 'Sign in to an account first.');
+    const guest = await auth.authenticate(req.body.guestToken, req.clientIp);
+    if (!guest?.isGuest) throw new ApiError(409, 'not_guest', 'There is no guest progress to add.');
+    if (runtime.isBusy(guest.userId) || runtime.isBusy(who.userId)) {
+      throw new ApiError(409, 'in_match', 'A match is still running or being saved. Try again when it is over.', 30);
+    }
+    const r = await store.mergeGuest(guest.userId, who.userId, mergeReducer(catalog));
+    if (r.error === 'too_soon') throw new ApiError(409, 'too_soon', `Guest progress can be added once every ${RULES.mergeEveryDays} days.`);
+    if (r.error) throw new ApiError(409, 'not_guest', 'There is no guest progress to add.');
+    runtime.deleted(guest.userId, 'The progress of this guest was added to an account.');
+    res.json({ added: r.outcome, user: publicProfile(await store.getProfile(who.userId), catalog) });
+  }));
+  api.post('/auth/password', h(async (req, res) => {
+    res.json(await session(await auth.changePassword(await need(req), req.body, req.clientIp, device(req))));
+  }));
+  api.post('/auth/recover', h(async (req, res) => res.json(await session(await auth.recover(req.body, req.clientIp, device(req))))));
+  api.post('/auth/recovery-code', h(async (req, res) => res.json(await auth.newRecovery(await need(req), req.body, req.clientIp))));
   api.post('/auth/logout', h(async (req, res) => {
     await auth.logout(await need(req));
+    res.json({ ok: true });
+  }));
+  api.post('/auth/logout-all', h(async (req, res) => {
+    res.json({ ok: true, ended: await auth.logoutAll(await need(req), req.body.here === true) });
+  }));
+  api.get('/auth/sessions', h(async (req, res) => res.json({ sessions: await auth.sessions(await need(req)) })));
+  api.post('/auth/sessions/end', h(async (req, res) => {
+    await auth.endSession(await need(req), req.body.id);
+    res.json({ ok: true });
+  }));
+  api.post('/auth/delete', h(async (req, res) => {
+    await auth.deleteAccount(await need(req), req.body, req.clientIp);
     res.json({ ok: true });
   }));
   api.get('/me', h(async (req, res) => {
@@ -175,27 +227,20 @@ export function createApp({ config, log, store, auth, catalog, runtime }) {
     if (!p) throw new ApiError(401, 'auth', 'Sign in first.');
     res.json({ user: publicProfile(p, catalog), inMatch: runtime.isPlaying(who.userId) });
   }));
-
-  const boards = new Map(); // short cache: the table changes slowly and everyone looks at it
-  api.get('/leaderboard', h(async (req, res) => {
-    const by = req.query.by ?? 'wins';
-    if (!['wins', 'kills', 'xp'].includes(by)) throw new ApiError(400, 'bad_request', 'by must be wins, kills or xp.');
-    const limit = Number(req.query.limit ?? 50);
-    if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new ApiError(400, 'bad_request', 'limit must be 1 to 100.');
-    let b = boards.get(by);
-    if (!b || b.until < Date.now()) {
-      b = { until: Date.now() + (config.leaderboardCacheMs ?? 15000), rows: store.leaderboard(by, 100) };
-      boards.set(by, b);
-      b.rows.catch(() => boards.delete(by));
-    }
-    const rows = (await b.rows).slice(0, limit);
-    // With a token the answer also says where the player stands: rank -1 = guest or no match yet.
-    const who = req.headers.authorization ? await auth.authenticate(bearer(req), req.clientIp) : null;
-    const you = who && !who.isGuest ? await store.rank(by, who.userId) : 0;
-    res.json({ by, you: you || -1, rows: rows.map((r, i) => ({ rank: i + 1, ...r, bestPlace: r.bestPlace || -1 })) });
+  api.get('/me/matches', h(async (req, res) => {
+    const who = await need(req);
+    const rows = await store.recentResults(who.userId, 20);
+    res.json({ matches: rows.map((r) => publicResult(r, { at: r.at.toISOString() })) });
   }));
 
-  api.get('/status', (req, res) => res.json(runtime.status()));
+  const board = new Leaderboard(store, config.leaderboardCacheMs ?? 15000);
+  api.get('/leaderboard', h(async (req, res) => {
+    // The table is public. With a token the answer also says where the player stands.
+    const who = req.headers.authorization ? await auth.authenticate(bearer(req), req.clientIp) : null;
+    res.json(await board.get(req.query, who, who ? runtime.lastSaved(who.userId) : 0));
+  }));
+
+  api.get('/status', (req, res) => res.json({ ...runtime.status(), clientAddresses: addresses.state }));
   api.use((req, res, next) => next(new ApiError(404, 'not_found', 'No such endpoint.')));
   app.use('/api', api);
 
@@ -219,7 +264,10 @@ export function createApp({ config, log, store, auth, catalog, runtime }) {
     if (!(e instanceof ApiError)) {
       if (e.type === 'entity.too.large') e = new ApiError(413, 'too_large', 'The request is too large.');
       else if (e.status >= 400 && e.status < 500) e = new ApiError(e.status, 'bad_request', 'The request could not be read.');
-      else {
+      else if (isTransient(e) || isUnavailable(e)) {
+        log.warn('request failed: no database', { method: req.method, path: req.path, reason: e.message });
+        e = new ApiError(503, 'unavailable', 'The account service is not available right now. Try again in a moment.', 5);
+      } else {
         log.error('request failed', { method: req.method, path: req.path, err });
         e = new ApiError(500, 'server_error', 'Something went wrong, try again.');
       }

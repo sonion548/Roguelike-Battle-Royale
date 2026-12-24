@@ -8,6 +8,7 @@ import { loadCatalog } from './catalog.js';
 import { Auth } from './auth.js';
 import { ResultSaver } from './progress.js';
 import { MatchHost } from './matches.js';
+import { warmUp } from './prepare.js';
 import { Matchmaker } from './matchmaking.js';
 import { Net } from './net.js';
 import { createApp } from './http.js';
@@ -31,6 +32,14 @@ export async function startServer(config = loadConfig(), deps = {}) {
     online: () => net.byUser.size,
     isPlaying: (userId) => host.isPlaying(userId),
     renamed: (userId, name) => net.rename(userId, name),
+    isBusy: (userId) => host.isPlaying(userId) || saver.busy(userId),
+    deleted: (userId, msg) => {
+      matchmaker.forget(userId);
+      host.leave(userId);
+      host.forgetResult(userId);
+      net.endSessions((u) => u.userId === userId, msg);
+    },
+    lastSaved: (userId) => saver.savedAt.get(userId) || 0,
     status: () => ({
       online: net.byUser.size, queuing: matchmaker.waiting(), matches: host.matches.size, maxMatches: config.maxMatches,
       tickMs: Math.round(host.stats.tickMs * 100) / 100, worstTickMs: Math.round(host.stats.worstMs * 100) / 100, skippedTicks: host.stats.skipped,
@@ -40,11 +49,18 @@ export async function startServer(config = loadConfig(), deps = {}) {
   const server = createServer({ requestTimeout: 30000, headersTimeout: 15000 }, app);
   const net = new Net({ server, auth, config, log, clientIp });
   const sendToUser = (userId, msg) => net.sendToUser(userId, msg);
-  const host = new MatchHost({ Match, catalog, saver, config, log, sendToUser });
-  const matchmaker = new Matchmaker({ host, store, catalog, config, log, sendToUser, isOnline: (id) => net.isOnline(id) });
+  const isOnline = (userId) => net.isOnline(userId);
+  const host = new MatchHost({ Match, catalog, saver, config, log, sendToUser, isOnline, addressOf: (userId) => net.addressOf(userId) });
+  const matchmaker = new Matchmaker({ host, store, catalog, config, log, sendToUser, isOnline });
   net.attach(host, matchmaker);
-  auth.onSessionEnd = (tokenHash) => net.endSessions((u) => u.tokenHash === tokenHash);
-  auth.onPasswordChange = (userId) => net.endSessions((u) => u.userId === userId);
+  auth.onSessionEnd = (tokenHash, msg) => net.endSessions((u) => u.tokenHash === tokenHash, msg);
+  auth.onSessionsReplaced = (userId, oldHash, newHash, msg) => net.replaceSessions(userId, oldHash, newHash, msg);
+  auth.onAccountDeleted = runtime.deleted;
+
+  // Before the port opens: until then the host's health check fails and no player is sent here.
+  await warmUp({ Match, catalog, log, ms: config.warmUpMs });
+  if (config.readyMaps) host.worlds.make();
+  host.prepare();
 
   await new Promise((ok, fail) => {
     server.once('error', fail);
@@ -98,7 +114,7 @@ async function main() {
     if (quitting) return;
     quitting = true;
     log.info('shutting down', { signal });
-    // Render sends SIGKILL 30 seconds after SIGTERM.
+    // Hosts send SIGKILL some time after SIGTERM: Render after 30 seconds, others can be set.
     setTimeout(() => process.exit(1), 25000).unref();
     const lost = app ? await app.stop() : 0;
     process.exit(lost ? 1 : 0);

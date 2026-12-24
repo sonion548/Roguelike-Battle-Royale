@@ -30,4 +30,5 @@ export const FX_IDS = [
   'shadow_burst', 'shock_burst', 'poison_burst', 'chain', 'beam', 'beam_fire', 'tracer', 'dash', 'blink',
   'leap', 'land', 'buff', 'barrier', 'heal', 'stealth', 'deploy', 'trap', 'pull', 'revive', 'block',
   'levelup', 'cull', 'telegraph', 'monster_slam', 'monster_die', 'drop_land', 'execute',
+  'telegraph_line', 'telegraph_cone', 'warn', 'interrupt', 'chest_open', 'frost_ring', 'blood', 'flare', 'clank', 'freeze_shots',
 ];

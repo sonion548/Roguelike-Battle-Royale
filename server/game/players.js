@@ -1,6 +1,6 @@
 // Player state, validation of what clients claim about their own movement, and per-tick movement.
 import { GRAVITY, JUMP_SPEED, LIFE, PLAYER_HEIGHT, PLAYER_RADIUS, SPRINT_DELAY, SPRINT_MUL, SWIM_DEPTH, WATER_LEVEL, clamp } from '../../shared/constants.js';
-import { makeMoveState, stepMove } from '../../shared/movement.js';
+import { addImpulse, makeMoveState, stepMove } from '../../shared/movement.js';
 import { ABILITIES, CHAR_IDS, MATCH_STATS, sanitizeLoadout } from '../../shared/data/index.js';
 import { rebuildSpecs } from './abilities.js';
 import { initStatuses, speedMul, M_ROOT } from './combat.js';
@@ -19,13 +19,15 @@ export function createPlayer(m, id, info, team) {
     itemCd: {}, empower: [], auras: [], ramp: new Map(), over: [0, 0, 0, 0], ambush: 0, ambushUntil: 0, stealthEnd: -99,
     cds: [0, 0, 0, 0], charges: [1, 1, 1, 1], lock: 0, lockMul: 1, lockMulT: 0, channel: null, dash: null,
     gold: 0, level: 1, xp: 0, kills: 0, damage: 0, rec: {}, travelled: 0, streak: [], killerId: 0, diedAt: 0, place: 0, done: false,
-    lastHurt: -99, lastFight: -99, lastAttack: -99, hitters: new Map(), lastHitBy: null, lastHitSlot: -1, lastHitT: -99, ccTime: -99, ccCount: 0, downedBy: null, bleedT: 0, revive: null, reviveP: 0, interactT: 0,
+    lastHurt: -99, lastFight: -99, lastAttack: -99, hitters: new Map(), lastHitBy: null, lastHitSlot: -1, lastHitT: -99, ccTime: -99, ccCount: 0, downedBy: null, bleedT: 0, bleedMax: 35, timesDown: 0, reviveP: 0, helpedAt: -99, helping: null, helpAt: -99, stopT: 0, riseT: 0, opening: null, eHeld: false, interactT: 0,
+    falling: null, brokenAt: -99, castAt: [-99, -99, -99, -99], dashCounted: -1, slowed: { at: -1, ids: null }, springRound: -1,
     yaw: 0, pitch: 0, anim: 0, animT: 0, animSeq: 0, deadT: 0,
     // `input` is what drives the character. Humans: written from their messages. Bots: written by their brain.
     //   mx, mz desired direction (bots), jump (bots), btn BTN bitmask, ax/ay/az aim point, yaw, pitch
     input: { seq: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, btn: 0, ax: 0, ay: 0, az: 10, mx: 0, mz: 0, jump: false },
     btnLatch: 0, fresh: false, ack: 0,
-    moveSeq: 0, ackedMove: 0, tpId: 0, budget: 0, extra: 0, extraT: 0, rate: 0, topY: 1e9, airT: 0, rejects: 0,
+    moveSeq: 0, ackedMove: 0, tpId: 0, budget: 0, extra: 0, extraT: 0, rate: 0, rateT: 0, stillT: -1, still: false, coast: false, rootId: 0, rootAt: -99, inputT: 0,
+    baseY: 1e9, baseV: 0, airT: 0, airJumped: 0, liftY: -1e9, liftT: 0, noAirT: 0, push: null, rejects: 0,
     offer: null, offerQueue: [], viewId: 0, known: new Map(), wasJump: false, stamp: 0,
   });
   for (const k of MATCH_STATS) p.rec[k] = 0;
@@ -71,10 +73,12 @@ export function readInput(m, p, msg) {
   return true;
 }
 
+const DROP_SPEED = 26; // steering while falling in
+
 // Ground speed the character may use right now. Sent to the owner as me.speed (sprint already included).
 export function currentSpeed(m, p) {
   if (p.life === LIFE.DOWNED) return 1.8;
-  if (p.dropping) return 16;
+  if (p.dropping) return DROP_SPEED;
   let v = p.stats.speed * speedMul(p);
   if (p.lockMulT > 0) v *= p.lockMul;
   if (p.channel) v *= p.channel.c.P.moveMul === 1 ? 0.6 : p.channel.c.P.moveMul;
@@ -86,25 +90,77 @@ export function canMove(m, p) {
   return p.life !== LIFE.DEAD && !m.locked && !(p.sm & M_ROOT);
 }
 
-function jumpHeight(p, mul) {
-  const v = JUMP_SPEED * mul;
-  return (v * v) / (2 * GRAVITY);
+// ---- checking what a human's client reports ----------------------------------------------------
+// The client moves itself; the server accepts a position only if the rules the client plays by could have led there.
+//   Speed    a budget fills at the speed currently allowed (sprint, slows, firing, stuns), dashes and pushes top it up.
+//   Air      height is held under the arc of the highest legal jump since the feet last touched ground.
+//   Pushes   0.4 s after a hard push the player must be about where someone steering against it would be.
+// Everything the client learns late (a slow, a root, a push) gets GRACE seconds, or until it is acknowledged.
+const GRACE = 0.35;
+const MARGIN = 1.1;
+const AIR_GRACE = 0.3;
+const PUSH_TIME = 0.4;
+const STEP_SLACK = 1; // metres of height for steps, slopes and rounding
+
+// Room for a forced move: `dist` metres along the ground and `height` metres up, for about `secs` seconds.
+export function allowMove(p, dist, height, secs) {
+  p.extra = Math.min(80, p.extra + dist);
+  p.extraT = Math.max(p.extraT, secs);
+  p.liftY = Math.max(p.liftT > 0 ? p.liftY : -1e9, p.y + height + 1.5);
+  p.liftT = Math.max(p.liftT, secs - 0.6);
+  p.noAirT = 0;
 }
 
-const tmp = { x: 0, z: 0 };
+// Highest the feet can be by now: up to the top of the jump, then falling.
+function ceiling(p) {
+  const t = p.airT - AIR_GRACE;
+  const top = p.baseV / GRAVITY;
+  const jump = p.baseY + (t <= top ? (p.baseV * top) / 2 : p.baseV * t - (GRAVITY / 2) * t * t);
+  const lift = p.liftT > 0 ? p.liftY : p.liftY - (GRAVITY / 2) * p.liftT * p.liftT;
+  return Math.max(jump, lift);
+}
 
-// Accepts or rejects the position a human reported. The client may be late or bursty, so distance is checked
-// against a budget that fills at the maximum speed and is topped up by dashes and knockback.
-export function moveHuman(m, p, dt) {
-  const mobile = canMove(m, p);
-  const rate = mobile ? (p.life === LIFE.DOWNED ? 1.8 : p.dropping ? 16 : p.stats.speed * speedMul(p) * SPRINT_MUL) * 1.12 : 0;
-  p.rate = Math.max(rate, p.rate * 0.88 - 0.05); // slows and roots reach the client a little later
-  p.budget = Math.min(p.budget + p.rate * dt, p.rate * 0.4 + 0.3);
+// Fills the distance budget for this tick.
+function allowance(m, p, dt) {
+  const v = canMove(m, p) ? currentSpeed(m, p) * MARGIN : 0;
+  if (v > 0) {
+    p.stillT = -1;
+    p.still = p.coast = false;
+    if (v >= p.rate || m.time - p.rateT > GRACE) {
+      p.rate = v;
+      p.rateT = m.time;
+    }
+  } else {
+    if (p.stillT < 0) p.stillT = m.time;
+    const told = p.rootAt >= p.stillT - 0.11 && p.rootId > 0 && p.ackedMove >= p.rootId;
+    if (!p.still && (told || m.time - p.stillT > 0.45)) {
+      // From here on the client knows. Feet on the ground stop within a metre, a jump carries on to its landing.
+      p.still = true;
+      p.coast = !p.grounded;
+      p.extra += 0.8;
+      p.extraT = Math.max(p.extraT, 0.4);
+    }
+    if (p.still && !(p.coast && !p.grounded)) p.rate = 0;
+  }
+  const gap = m.time - p.inputT; // after a hole in the connection: what they could have walked in it, up to a second
+  p.budget = Math.min(p.budget + p.rate * dt, p.rate * clamp(gap + 0.1, 0.4, 1) + 0.3);
   if (p.extraT > 0) {
     p.extraT -= dt;
     if (p.extraT <= 0) p.extra = 0;
   }
+}
+
+const tmp = { x: 0, z: 0 };
+
+// Accepts or rejects the position a human reported.
+export function moveHuman(m, p, dt) {
+  allowance(m, p, dt);
+  p.liftT -= dt;
   if (p.dropping) p.dropT += dt;
+  if (p.push && !p.push.from && (p.ackedMove >= p.push.id || m.time - p.push.at > 1)) {
+    p.push.from = { x: p.x, y: p.y, z: p.z, vx: p.vx, vz: p.vz, grounded: p.grounded };
+    p.push.end = m.time + PUSH_TIME;
+  }
   if (!p.fresh) {
     p.vx = 0;
     p.vz = 0;
@@ -115,6 +171,8 @@ export function moveHuman(m, p, dt) {
   p.yaw = i.yaw;
   p.pitch = i.pitch;
   if (p.ackedMove < p.tpId) return; // positions from before a teleport the client has not applied yet
+  const gap = Math.max(dt, m.time - p.inputT);
+  p.inputT = m.time;
   const dx = i.x - p.x;
   const dz = i.z - p.z;
   const d = Math.sqrt(dx * dx + dz * dz);
@@ -124,11 +182,7 @@ export function moveHuman(m, p, dt) {
   if (d > 1e-4) {
     m.world.collideCircle(tmp, p.radius * 0.6, i.y + 0.05, p.height);
     if (Math.abs(tmp.x - i.x) + Math.abs(tmp.z - i.z) > 0.25) return reject(m, p);
-    if (d > 0.8) {
-      const dy = i.y - p.y;
-      const l = Math.sqrt(d * d + dy * dy);
-      if (m.world.raycast(p.x, p.y + 1, p.z, dx / l, dy / l, dz / l, l, true) >= 0) return reject(m, p);
-    }
+    if (d > 0.8 && !wayThrough(m, p, i, d, gap)) return reject(m, p);
   }
   const ground = m.world.groundAt(i.x, i.z, i.y + 0.4);
   let y = i.y;
@@ -138,36 +192,121 @@ export function moveHuman(m, p, dt) {
   }
   const grounded = y <= ground + 0.15;
   if (grounded) {
-    p.topY = y + jumpHeight(p, p.stats.jump) * (1 + p.stats.jumps) + 1.2;
+    p.baseY = y + STEP_SLACK;
+    p.baseV = JUMP_SPEED * p.stats.jump;
     p.airT = 0;
+    p.airJumped = 0;
+    if (p.liftT <= 0) p.liftY = -1e9;
   } else if (!p.dropping) {
-    p.airT += dt;
-    if (y > p.topY) return reject(m, p);
-    // Gravity makes hovering impossible: after the longest possible jump the height must be dropping.
-    if (p.airT > 1.6 + p.stats.jumps && y > p.y - 0.1) return reject(m, p);
+    p.airT += Math.min(gap, 0.25); // a browser that hangs simulates at most this much of it
+    if (m.time < p.noAirT && y > ground + 0.6) return reject(m, p, true);
+    if (y > ceiling(p)) {
+      if (p.airJumped >= p.stats.jumps) return reject(m, p, true);
+      p.airJumped++;
+      p.baseY = p.y + STEP_SLACK;
+      p.baseV = JUMP_SPEED * p.stats.jump;
+      p.airT = 0;
+      if (y > ceiling(p)) return reject(m, p, true);
+    }
   }
   p.budget -= d;
   if (p.budget < 0) {
     p.extra = Math.max(0, p.extra + p.budget);
     p.budget = 0;
   }
-  p.vx = dx / dt;
-  p.vz = dz / dt;
-  p.vy = (y - p.y) / dt;
+  p.vx = dx / gap;
+  p.vz = dz / gap;
+  p.vy = (y - p.y) / gap;
   p.travelled += d;
   p.x = i.x;
   p.z = i.z;
   p.y = y;
   p.grounded = grounded;
   p.swim = y <= WATER_LEVEL - SWIM_DEPTH + 0.3 && m.world.isSwimming(p.x, p.z);
+  if (p.push && p.push.from && m.time >= p.push.end) checkPush(m, p);
 }
 
-function reject(m, p) {
+// Nobody walks through walls. After a hole in the connection the straight line may be blocked by something the player
+// walked around, so a small detour is fine too.
+function clearLine(m, ax, ay, az, bx, by, bz) {
+  const x = bx - ax;
+  const y = by - ay;
+  const z = bz - az;
+  const l = Math.sqrt(x * x + y * y + z * z);
+  return l < 1e-3 || m.world.raycast(ax, ay + 1, az, x / l, y / l, z / l, l, true) < 0;
+}
+function wayThrough(m, p, i, d, gap) {
+  if (clearLine(m, p.x, p.y, p.z, i.x, i.y, i.z)) return true;
+  if (gap < 0.25) return false;
+  for (const k of [2, -2, 4, -4]) {
+    const x = (p.x + i.x) / 2 + ((i.z - p.z) / d) * k;
+    const z = (p.z + i.z) / 2 - ((i.x - p.x) / d) * k;
+    const y = m.world.groundAt(x, z, Math.max(p.y, i.y) + 1);
+    if (clearLine(m, p.x, p.y, p.z, x, y, z) && clearLine(m, x, y, z, i.x, i.y, i.z)) return true;
+  }
+  return false;
+}
+
+// `air`: they were higher than any jump allows. They go back to the ground, and stay on it for a moment.
+function reject(m, p, air = false) {
   p.rejects++;
-  p.airT = 0;
-  // Put them back on solid ground at the last accepted spot.
+  p.push = null;
   const g = m.world.groundAt(p.x, p.z, p.y + 0.5);
-  if (p.y > p.topY - 0.5 || p.y < g) p.y = g;
+  if (air || p.y < g) {
+    p.y = g;
+    p.grounded = true;
+    p.airT = 0;
+  }
+  if (air) p.noAirT = m.time + 0.8;
+  m.sendMove(p, 'teleport', p.x, p.y, p.z, 0, false);
+}
+
+// Remembers a push that was sent to a client, to see whether it had any effect.
+export function trackPush(m, p, id, x, y, z) {
+  if (p.push) {
+    if (p.push.x * x + p.push.z * z <= 0) p.push = null; // pushed both ways: too complicated to judge
+    return;
+  }
+  if (Math.hypot(x, z) < 7 || p.dash) return;
+  p.push = { id, x, y, z, at: m.time, from: null, end: 0 };
+}
+
+const against = { mx: 0, mz: 0, speed: 0, canMove: true, jump: false, extraJumps: 0, jumpMul: 1 };
+
+// Plays the push for someone who runs straight against it, the least it can do, and compares.
+function checkPush(m, p) {
+  const q = p.push;
+  const f = q.from;
+  p.push = null;
+  if (p.dash) return;
+  const v = Math.hypot(q.x, q.z);
+  const nx = q.x / v;
+  const nz = q.z / v;
+  const top = p.stats.speed * speedMul(p) * SPRINT_MUL;
+  const s = makeMoveState(f.x, f.y, f.z);
+  const k = Math.min(1, top / (Math.hypot(f.vx, f.vz) || 1));
+  s.vx = f.vx * k;
+  s.vz = f.vz * k;
+  s.grounded = f.grounded;
+  addImpulse(s, q.x, q.y, q.z);
+  against.mx = -nx;
+  against.mz = -nz;
+  against.speed = top;
+  for (let t = 0; t < PUSH_TIME - 1e-6; t += 0.05) stepMove(s, against, 0.05, m.world);
+  const want = (s.x - f.x) * nx + (s.z - f.z) * nz;
+  const got = (p.x - f.x) * nx + (p.z - f.z) * nz;
+  if (want < 1.2 || got >= want * 0.5 - 0.3) return;
+  // Stopped by a wall or a steep slope on their own path?
+  tmp.x = p.x + nx * 0.6;
+  tmp.z = p.z + nz * 0.6;
+  const x = tmp.x;
+  const z = tmp.z;
+  if (m.world.collideCircle(tmp, p.radius, p.y + 0.1, p.height) || m.world.groundAt(x, z, p.y + 2) - p.y > 0.5) return;
+  p.rejects++;
+  p.x = s.x;
+  p.y = Math.max(s.y, m.world.groundAt(s.x, s.z, s.y + 0.5));
+  p.z = s.z;
+  p.vx = p.vz = 0;
   m.sendMove(p, 'teleport', p.x, p.y, p.z, 0, false);
 }
 

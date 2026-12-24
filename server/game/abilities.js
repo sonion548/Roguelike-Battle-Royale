@@ -6,7 +6,7 @@
 // export default {
 //   id, name, title, desc, hp, speed, damage,        base stats at level 1 (hp 140-215, speed 6.8-7.7, damage 11-14)
 //   abilities: [[default, alternate...], x4],        slot 0 primary, 1 secondary, 2 utility, 3 special
-//   mastery: { id, name, desc, stats:{}, on:{} },    passive earned with 10 wins, see MASTERY below
+//   mastery: { id, name, desc, stats:{}, on:{} },    passive earned with 10 battle royale wins, see MASTERY below
 //   todo: [...]                                      optional marker: parts not authored yet
 // }
 // Ability: { id, name, desc, slot, cd (s), charges, kind, params:{}, upgrades:{1:[3],2:[3],3:[3],4:[3]}, unlock? }
@@ -132,47 +132,52 @@
 import { ANIM } from '../../shared/protocol.js';
 import { MUZZLE_HEIGHT, EYE_HEIGHT, BTN, LIFE, clamp } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS, FX_IDS } from '../../shared/data/ids.js';
-import { STATUS_IDS, applyStatus, hit, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
+import { STATUS_IDS, applyStatus, countMulti, hit, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, hasStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
 import { spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
+import { addMarks, auraTick, burningNear, dragTo, endAura, marksOn, mayTick, shove, stripBarrier, takeMarks, updateAttached, wallNear } from './mechanics.js';
 import { runHooks } from './items.js';
 
-const LISTS = ['onCast', 'onHit', 'onCrit', 'onKill', 'onEnd', 'onTick', 'onAlly', 'onCatch'];
+const LISTS = ['onCast', 'onHit', 'onCrit', 'onKill', 'onEnd', 'onTick', 'onAlly', 'onCatch', 'onArrive', 'onMiss', 'onCross', 'onPulse', 'onHurt'];
+const NESTED = [...LISTS, 'full', 'then', 'onStep']; // lists that effects may carry
 const DEG = Math.PI / 180;
 
 export const COMMON = {
   dmg: 0, anim: '', fx: '', lock: 0.25, windup: 0, moveMul: 1, knock: 0, knockUp: 0, critAdd: 0, critMul: 0, lifesteal: 0,
   execute: 0, bonusFull: 0, bonusSelfLow: 0, bonusFar: 0, bonusClose: 0, bonus: {}, ramp: 0, rampMax: 5, refund: 0,
-  invuln: 0, echo: 0, echoDelay: 0.25, echoMul: 0.6, proc: 1,
-  onCast: [], onHit: [], onCrit: [], onKill: [], onEnd: [], onTick: [], onAlly: [], onCatch: [],
+  invuln: 0, echo: 0, echoDelay: 0.25, echoMul: 0.6, echoWith: null, proc: 1,
+  closeR: 5, tip: 0, bonusLow: 0, bonusFresh: 0, bonusLone: 0, bonusCross: 0, overheal: 0, finisher: null, follow: null,
+  onCast: [], onHit: [], onCrit: [], onKill: [], onEnd: [], onTick: [], onAlly: [], onCatch: [], onArrive: [], onMiss: [], onCross: [], onPulse: [], onHurt: [],
 };
 
-export const ZONE_DEF = { zone: 'fire', r: 3, delay: 0, dur: 3, tick: 0.5, dps: 0, dmg: 0, heal: 0, pull: 0, follow: false, onTick: [], onAlly: [], onHit: [], onEnd: [] };
+export const ZONE_DEF = { zone: 'fire', r: 3, delay: 0, dur: 3, tick: 0.5, dps: 0, dmg: 0, heal: 0, pull: 0, follow: false, grow: 0, blocks: false, rim: 0, knock: 0, knockUp: 0, onTick: [], onAlly: [], onHit: [], onEnd: [] };
 export const ATTACK_DEF = { dmg: 0.5, every: 0.6, range: 22, projectile: 'nail', speed: 45, splash: 0, count: 1, spread: 8, pierce: 0, homing: 0, ricochet: 0, onHit: [] };
 export const AURA_DEF = { r: 6, every: 0.5, dps: 0, heal: 0, pull: 0, onTick: [], onAlly: [] };
 
 const DEPLOY = {
   deploy: 'turret', range: 5, hp: 5, dur: 20, max: 1, count: 1, radius: 0.6, height: 1.2, speed: 0, taunt: false,
-  attack: null, aura: null, arm: 0, triggerR: 0, r: 0, trap: false,
+  attack: null, aura: null, arm: 0, triggerR: 0, r: 0, trap: false, calls: 0, link: 0,
 };
+
+const BUFF = { dur: 5, pulse: 0.5, r: 0, grow: 0, dps: 0, heal: 0, press: false, saves: false, endR: 5, endDmg: 0, endTop: 1, endBy: 'held', endKnock: 0, endFx: 'slam' };
 
 export const KINDS = {
   projectile: {
     anim: 'Attack1', fx: 'shoot', cast: castProjectile,
-    def: { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, returns: false, returnMul: 1, trail: null },
+    def: { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, returns: false, returnMul: 1, trail: null, endAim: false, pierceRamp: 0, widen: 0, hug: false, seek: '', rehit: 0, rehitMul: 1, orbit: 0, orbitDmg: 0.6, fuel: 0, cross: 0, wings: 0, wingSpread: 70, wingMul: 0.3 },
   },
-  hitscan: { anim: 'Attack1', fx: 'shoot', cast: castHitscan, def: { range: 60, count: 1, spread: 8, scatter: 0, pierce: 0, r: 0.25, burst: 1, burstGap: 0.08 } },
+  hitscan: { anim: 'Attack1', fx: 'shoot', cast: castHitscan, def: { range: 60, count: 1, spread: 8, scatter: 0, pierce: 0, pierceRamp: 0, focus: 0, r: 0.25, burst: 1, burstGap: 0.08 } },
   melee: { anim: 'Attack1', fx: 'swing', cast: castMelee, def: { range: 3.2, arc: 120, hits: 1, hitGap: 0.14, lunge: 0 } },
   cone: { anim: 'Cast', fx: 'cone', cast: castMelee, def: { range: 9, arc: 45, hits: 1, hitGap: 0.12, lunge: 0 } },
-  pull: { anim: 'Cast', fx: 'pull', cast: castPull, def: { range: 14, arc: 30, strength: 14 } },
-  zone: { anim: 'Cast', fx: 'none', cast: castZone, def: { zone: 'fire', range: 30, r: 4, delay: 0.5, dur: 0, tick: 0.5, dps: 0, heal: 0, pull: 0, follow: false, strikes: 1, strikeGap: 0.25, scatter: 0 } },
-  beam: { anim: 'Cast', fx: 'beam', cast: castBeam, def: { dur: 2, tick: 0.15, range: 22, r: 0.4, pierce: 9, rampUp: 0 } },
+  pull: { anim: 'Cast', fx: 'pull', cast: castPull, def: { range: 14, arc: 30, stop: 2, gather: 0 } },
+  zone: { anim: 'Cast', fx: 'none', cast: castZone, def: { zone: 'fire', range: 30, r: 4, delay: 0.5, dur: 0, tick: 0.5, dps: 0, heal: 0, pull: 0, follow: false, strikes: 1, strikeGap: 0.25, scatter: 0, ring: 0, stack: 1, drift: 0, grow: 0, blocks: false, rim: 0 } },
+  beam: { anim: 'Cast', fx: 'beam', cast: castBeam, def: { dur: 2, tick: 0.15, range: 22, r: 0.4, count: 1, spread: 8, focus: 0, pierce: 9, pierceRamp: 0, rampUp: 0 } },
   chain: { anim: 'Cast', fx: 'none', cast: castChain, def: { range: 26, jumps: 3, jumpR: 9, falloff: 0.85 } },
   nova: { anim: 'Attack2', fx: 'none', cast: castNova, def: { r: 6, delay: 0, pulses: 1, pulseGap: 0.5 } },
-  dash: { anim: 'Dash', fx: 'dash', cast: castDash, def: { dist: 8, dur: 0.2, dir: 'move', up: 0, hitR: 1.3, stopOnHit: false, r: 0, landDmg: 0, trail: null } },
-  leap: { anim: 'Dash', fx: 'leap', cast: castLeap, def: { dist: 13, dur: 0.65, toAim: true, r: 4, landDmg: 1, hitR: 0, trail: null, stopOnHit: false } },
-  blink: { anim: 'Dash', fx: 'blink', cast: castBlink, def: { range: 9, toAim: false, r: 0 } },
-  buff: { anim: 'Cast', fx: 'buff', cast: castBuff, def: { dur: 5, pulse: 0.5, r: 0, dps: 0, heal: 0 } },
-  stealth: { anim: 'Cast', fx: 'stealth', cast: castStealth, def: { dur: 4, pulse: 0.5, r: 0, dps: 0, heal: 0, haste: 0.25, ambush: 0.5 } },
+  dash: { anim: 'Dash', fx: 'dash', cast: castDash, def: { dist: 8, dur: 0.2, dir: 'move', up: 0, hitR: 1.3, stopOnHit: false, carry: 0, steer: 0, rehit: 0, r: 0, landDmg: 0, trail: null } },
+  leap: { anim: 'Dash', fx: 'leap', cast: castLeap, def: { dist: 13, dur: 0.65, toAim: true, r: 4, landDmg: 1, hitR: 0, grab: 0, trail: null, stopOnHit: false } },
+  blink: { anim: 'Dash', fx: 'blink', cast: castBlink, def: { range: 9, toAim: false, dir: 'aim', phase: false, back: false, r: 0 } },
+  buff: { anim: 'Cast', fx: 'buff', cast: castBuff, def: { ...BUFF } },
+  stealth: { anim: 'Cast', fx: 'stealth', cast: castStealth, def: { ...BUFF, dur: 4, haste: 0.25, ambush: 0.5 } },
   heal: { anim: 'Cast', fx: 'heal', cast: castHeal, def: { heal: 0, healPct: 0, range: 0, r: 0, dur: 0 } },
   deploy: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: DEPLOY },
   summon: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, speed: 8, deploy: 'drone', attack: {} } },
@@ -180,33 +185,52 @@ export const KINDS = {
 };
 
 // Fields of every effect, with defaults. Also used to validate data.
-const EFFECT_COMMON = { do: '', chance: 1, icd: 0, all: false, every: 0, if: '', at: '', ofSlot: -1 };
+const EFFECT_COMMON = { do: '', chance: 1, icd: 0, all: false, every: 0, per: '', tcd: 0, max: 0, one: false, use: '', if: '', at: '', ofSlot: -1, scale: '', top: 1 };
 export const EFFECTS = {
-  status: { id: 'burn', dur: 3, power: -1 },
+  status: { id: 'burn', dur: 3, power: -1, orDmg: 0 },
   dmg: { dmg: 0.3 },
-  knock: { v: 8, up: 3 },
+  knock: { v: 8, up: 3, wallDmg: 0 },
   pull: { v: 10 },
+  drag: { stop: 2.5, onArrive: [] },
+  halt: {},
+  ground: { dur: 2 },
+  strip: { frac: 0.5, keep: 0 },
+  mark: { id: '', n: 1, max: 5, dur: 6, full: [] },
+  later: { after: 1, then: [] },
+  attach: { dur: 4, tick: 0.5, len: 0, dps: 0, flee: 0, onTick: [] },
+  thorns: { share: 0.4 },
   cull: { below: 0.12 },
-  spread: { id: 'burn', r: 6 },
-  detonate: { id: 'burn', dmg: 0.3, r: 0 },
-  explode: { r: 3, dmg: 0.5, knock: 0, knockUp: 0, fx: 'explode', onHit: [] },
+  spread: { id: 'burn', r: 6, lone: 0, loneMax: 0.9 },
+  detonate: { id: 'burn', dmg: 0.3, r: 0, cap: 0 },
+  explode: { r: 3, dmg: 0.5, knock: 0, knockUp: 0, cap: 0, fx: 'explode', onHit: [] },
   zone: { ...ZONE_DEF },
-  shards: { projectile: 'spark', count: 3, dmg: 0.3, speed: 28, range: 16, r: 0.3, homing: 0, splash: 0, pierce: 0, aim: 'around', onHit: [] },
-  chain: { dmg: 0.4, jumps: 3, r: 9, onHit: [] },
+  shards: { projectile: 'spark', count: 3, dmg: 0.3, speed: 28, range: 16, r: 0.3, homing: 0, splash: 0, pierce: 0, ricochet: 0, aim: 'around', up: 0.04, arm: 0, cap: 2, hug: false, returns: false, returnMul: 1, trail: null, onHit: [], onEnd: [], onCatch: [] },
+  chain: { dmg: 0.4, jumps: 3, r: 9, self: false, onHit: [] },
   deploy: { kind: 'deploy', dmg: 0, onHit: [], onEnd: [], onKill: [], ...DEPLOY, trap: false },
-  buff: { id: 'haste', dur: 3, power: -1, r: 0 },
+  buff: { id: 'haste', dur: 3, power: -1, r: 0, ambush: 0 },
   heal: { heal: 0, pct: 0, r: 0 },
   barrier: { pct: 0, amount: 0, r: 0 },
-  cleanse: { r: 0 },
+  cleanse: { r: 0, pct: 0 },
   cd: { slot: 'self', sec: 1, frac: 0 },
   charge: { slot: 'self', n: 1 },
-  empower: { slot: 0, mul: 1.5, n: 1, dur: 6 },
+  empower: { slot: 0, mul: 1.5, n: 1, dur: 6, pile: 1, pierce: 0 },
+  imbue: { slot: 0, dur: 3, onHit: [] },
+  double: { slot: 0, dur: 5, mul: 0.6 },
+  extend: { id: 'power', sec: 0.5, max: 8 },
+  prolong: { sec: 0.2, max: 4 },
+  ward: { dur: 2, r: 2, n: 0, reflect: 0 },
+  oath: { dur: 4, r: 14, share: 0.35 },
+  stride: { dur: 5, every: 4, onStep: [] },
+  step: { dist: 5, dur: 0.15, dir: 'move' },
+  launch: { r: 4, v: 11, up: 10 },
+  lift: { r: 4, frac: 0.5 },
   recast: { mul: 0.5, delay: 0.2, slot: 'self' },
   gold: { n: 5 },
   hop: { v: 9 },
 };
 let condSet = null; // built on first use: combat.js and this file import each other
-const conds = () => (condSet ??= new Set(['', 'low', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', ...STATUS_IDS]));
+const conds = () => (condSet ??= new Set(['', 'low', 'half', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', 'back', 'finisher', 'close', 'far', 'still', 'direct', 'solo', 'company', 'spot', 'wall', 'open', 'carried', 'loose', ...STATUS_IDS]));
+const SCALES = ['', 'soak', 'held', 'barrier', 'missing', 'far', 'hits', 'burning'];
 
 // ---- building a spec from an ability and its upgrades ----------------------------------------
 
@@ -242,7 +266,8 @@ function setPath(root, path, v) {
 export function compileEffects(list) {
   return list.map((e) => {
     const c = { ...EFFECT_COMMON, ...clone(EFFECTS[e.do]), ...clone(e), last: -1e9, seen: 0 };
-    for (const k of LISTS) if (Array.isArray(c[k])) c[k] = compileEffects(c[k]);
+    for (const k of NESTED) if (Array.isArray(c[k])) c[k] = compileEffects(c[k]);
+    if (e.do === 'shards' && c.trail) c.trail = compileZone(c.trail);
     if (c.attack) c.attack = compileAttack(c.attack);
     if (c.aura) c.aura = compileAura(c.aura);
     if (e.do === 'deploy') Object.assign(c, { trap: c.kind === 'trap', ...(c.kind === 'trap' ? { arm: e.arm ?? 0.7, triggerR: e.triggerR ?? 2.4, r: e.r ?? 4 } : {}), ...(c.kind === 'summon' && !e.speed ? { speed: 8 } : {}) });
@@ -250,7 +275,7 @@ export function compileEffects(list) {
     return c;
   });
 }
-function subParams(o) {
+export function subParams(o) {
   const P = { ...COMMON, proc: 0, lock: 0 };
   P.onHit = o.onHit || [];
   P.onKill = o.onKill || [];
@@ -279,11 +304,34 @@ export function compileZone(z) {
   return o;
 }
 
+// A second version of a finished spec with a few parameters changed: every third swing, a follow-up, an echo.
+// Effect lists are shared with the original, so "every 4th" counts both.
+function variant(spec, mods) {
+  const P = { ...spec.P };
+  for (const k in mods.set) P[k] = k === 'trail' && mods.set[k] ? compileZone(mods.set[k]) : clone(mods.set[k]);
+  for (const k in mods.add) P[k] = (P[k] || 0) + mods.add[k];
+  for (const k in mods.mul) P[k] = (P[k] || 0) * mods.mul[k];
+  for (const k in mods.min) P[k] = Math.min(P[k], mods.min[k]);
+  for (const k of LISTS) if (mods[k]) P[k] = P[k].concat(compileEffects(mods[k]));
+  return { ...spec, P, fin: null, next: null, ech: null };
+}
+function dress(spec) {
+  const { finisher, follow, echoWith } = spec.P;
+  spec.fin = finisher ? variant(spec, finisher) : null;
+  spec.next = follow ? variant(spec, follow) : null;
+  spec.ech = echoWith ? variant(spec, echoWith) : null;
+  return spec;
+}
+
 const SHORT = new Set(LISTS);
 
 // upgrades: array of upgrade objects already chosen for this ability (at most one per tier).
 export function buildSpec(ability, upgrades = []) {
   let kind = ability.kind;
+  // `with`: extra changes for owning two particular upgrades of this ability together
+  const own2 = [];
+  for (const u of upgrades) for (const id in u.mods.with || {}) if (upgrades.some((o) => o.id === id)) own2.push({ id: '', mods: u.mods.with[id] });
+  if (own2.length) upgrades = upgrades.concat(own2);
   for (const u of upgrades) if (u.mods.set && u.mods.set.kind) kind = u.mods.set.kind;
   const K = KINDS[kind];
   const own = clone(ability.params);
@@ -304,7 +352,7 @@ export function buildSpec(ability, upgrades = []) {
   if (P.aura) P.aura = compileAura(P.aura);
   if (P.trail) P.trail = compileZone(P.trail);
   if (P.count !== undefined) P.count = Math.max(1, Math.round(P.count));
-  return { id: ability.id, slot: ability.slot, kind, cd: Math.max(0.1, root.cd), charges: Math.max(1, Math.round(root.charges)), P, K };
+  return dress({ id: ability.id, slot: ability.slot, kind, cd: Math.max(0.1, root.cd), charges: Math.max(1, Math.round(root.charges)), P, K });
 }
 
 export function upgradeById(ability, tier, option) {
@@ -330,6 +378,8 @@ export function rebuildSpecs(p) {
         for (const k of ['dmg', 'dps', 'landDmg', 'splashDmg']) if (spec.P[k]) spec.P[k] *= o.dmgMul;
         if (spec.P.attack) spec.P.attack.dmg *= o.dmgMul;
       }
+      for (const k of LISTS) if (o[k]) spec.P[k] = spec.P[k].concat(compileEffects(o[k]));
+      dress(spec);
     }
   }
 }
@@ -367,23 +417,37 @@ const ORDER = [2, 3, 1, 0];
 const BTNS = [BTN.PRIMARY, BTN.SECONDARY, BTN.UTILITY, BTN.SPECIAL];
 
 export function handleCasting(m, p, btn) {
+  const fresh = btn & ~(p.btnWas || 0); // pressed this tick, not merely held
+  p.btnWas = btn;
   if (p.channel && !(btn & BTNS[p.channel.c.slot])) p.channel.left = 0;
   if (!(btn & 15) || p.life !== LIFE.ALIVE || p.dropping || p.sm & M_STUN) return;
   for (let k = 0; k < 4; k++) {
     const s = ORDER[k];
-    if (btn & BTNS[s]) tryCast(m, p, s);
+    if (btn & BTNS[s]) tryCast(m, p, s, !!(fresh & BTNS[s]));
   }
 }
 
-export function tryCast(m, p, slot) {
-  if (p.charges[slot] < 1) return false;
+// The free second use of an ability with `follow`, while its window is open.
+export function followUp(p, slot, time) {
+  const f = p.follows && p.follows[slot];
+  return f && time <= f.until ? f : null;
+}
+
+export function tryCast(m, p, slot, fresh = true) {
+  // Holding the button must not waste the follow-up; computer players only press when they mean it.
+  let next = followUp(p, slot, m.time);
+  if (next && !fresh && (p.human || m.time < next.from)) next = null;
+  if (!next && p.charges[slot] < 1) return fresh && pressAgain(m, p, slot);
+  const MOVES = next ? next.spec.kind : p.specs[slot].kind;
   if (slot === 2) {
-    if (p.sm & M_ROOT || p.dash) return false;
+    if (p.sm & M_ROOT || (p.dash && !(next && next.spec.P.follow.air))) return false;
+    if (p.heavyT >= m.time && (MOVES === 'dash' || MOVES === 'leap' || MOVES === 'blink')) return false;
     if (p.channel) p.channel.left = 0;
   } else if (p.lock > 0 || p.channel) return false;
-  const spec = p.specs[slot];
+  let spec = next ? next.spec : p.specs[slot];
   const P = spec.P;
-  if (!(P.refund > 0 && m.rng.chance(P.refund))) {
+  if (next) p.follows[slot] = null;
+  else if (!(P.refund > 0 && m.rng.chance(P.refund))) {
     if (p.charges[slot] >= maxCharges(p, slot)) p.cds[slot] = effectiveCd(p, slot) + p.over[slot];
     p.charges[slot]--;
   }
@@ -392,40 +456,80 @@ export function tryCast(m, p, slot) {
   p.lockMul = P.moveMul;
   p.lockMulT = P.lock + P.windup;
   if (slot !== 2) p.lastAttack = m.time;
+  // every nth cast is the big one
+  let big = false;
+  if (spec.fin) {
+    const b = p.beats || (p.beats = [0, 0, 0, 0].map(() => ({ n: 0, t: 0 })));
+    if (m.time - b[slot].t > 3) b[slot].n = 0;
+    b[slot].t = m.time;
+    big = ++b[slot].n % P.finisher.every === 0;
+    if (big) spec = spec.fin;
+  }
+  if (spec.next && !next) (p.follows || (p.follows = [null, null, null, null]))[slot] = { spec: spec.next, from: m.time + 0.3, until: m.time + P.follow.window };
   let mul = 1;
+  let through = 0;
   for (let i = p.empower.length - 1; i >= 0; i--) {
     const e = p.empower[i];
     if (e.until < m.time) p.empower.splice(i, 1);
     else if ((e.slot === slot || (e.slot === 'any' && slot !== 2)) && P.dmg + P.dps + (P.landDmg || 0) !== 0) {
       mul *= e.mul;
+      through += e.pierce || 0;
       if (--e.n <= 0) p.empower.splice(i, 1);
     }
   }
+  if (through && 'pierce' in P) spec = variant(spec, { add: { pierce: through } });
   if (P.invuln) applyStatus(m, p, 'invuln', P.invuln, 0, p, slot);
   m.playAnim(p, P.anim || spec.K.anim, Math.max(0.25, P.lock + P.windup));
   m.stats(p, 'casts', 1);
   if (P.windup > 0) {
     m.after(P.windup, () => {
-      if (p.life === LIFE.ALIVE && !(p.sm & M_STUN)) execCast(m, p, spec, mul, 0);
+      if (p.life === LIFE.ALIVE && !(p.sm & M_STUN)) execCast(m, p, spec, mul, 0, big);
     });
-  } else execCast(m, p, spec, mul, 0);
-  for (let i = 1; i <= P.echo; i++) repeatCast(m, p, slot, mul * P.echoMul, P.windup + P.echoDelay * i);
+  } else execCast(m, p, spec, mul, 0, big);
+  for (let i = 1; i <= P.echo; i++) repeatCast(m, p, slot, mul * P.echoMul, P.windup + P.echoDelay * i, true);
+  if (p.twice && p.twice.slot === slot && p.twice.until >= m.time) repeatCast(m, p, slot, mul * p.twice.mul, P.windup + 0.12, true);
   runHooks(m, p, 'cast', { slot, spec });
   return true;
 }
 
 // Free copy of an ability (echo, items). Movement abilities are not repeated: that would drag the player around.
-export function repeatCast(m, p, slot, mul, delay) {
+// own: the ability repeats itself, so its `echoWith` changes apply.
+export function repeatCast(m, p, slot, mul, delay, own = false) {
   m.after(delay, () => {
     if (p.life !== LIFE.ALIVE || p.sm & M_STUN) return;
-    const spec = p.specs[slot];
+    const spec = (own && p.specs[slot].ech) || p.specs[slot];
     if (spec.kind === 'beam' && p.channel) return;
     execCast(m, p, spec, mul, 1);
   });
 }
 
-function execCast(m, p, spec, mul, depth) {
+// Pressing a spent ability again: ends a buff that waits for it (`press`), or calls the banner over (`calls`).
+function pressAgain(m, p, slot) {
+  const spec = p.specs[slot];
+  if (spec.P.press) {
+    const a = p.auras.find((q) => !q.e && q.c.slot === slot && q.t > 0.4);
+    if (a) a.left = 0;
+    return !!a;
+  }
+  if (!(spec.P.calls > 0)) return false;
+  let d = null;
+  for (const q of m.deploys) if (!q.dead && q.owner === p && q.c.slot === slot && q.P === spec.P && q.age > 0.4 && (q.called || 0) < spec.P.calls) d = q;
+  if (!d) return false;
+  d.called = (d.called || 0) + 1;
+  if (d.P.onEnd.length) runEffects(m, d.P.onEnd, { ...d.c, held: Math.min(1, d.age / d.P.dur) }, null, d.x, d.y, d.z, null);
+  m.fx('pull', p.id, d.x, d.y + 1, d.z, p.x, p.y + 1, p.z, 1);
+  d.x = p.x + Math.sin(p.yaw) * 1.5;
+  d.z = p.z + Math.cos(p.yaw) * 1.5;
+  d.y = m.world.groundAt(d.x, d.z, p.y + 1);
+  d.age = 0;
+  m.fx('deploy', p.id, d.x, d.y, d.z, d.x, d.y, d.z, 2);
+  return true;
+}
+
+function execCast(m, p, spec, mul, depth, big = false) {
   const c = makeCtx(m, p, spec, mul, depth);
+  c.big = big;
+  c.echo = depth > 0;
   if (spec.kind !== 'stealth' && p.sm & M_STEALTH && spec.slot !== 2) m.breakStealth(p, c);
   const fx = c.P.fx || spec.K.fx;
   if (fx !== 'none') m.fx(fx, p.id, c.ox, c.oy, c.oz, c.ox + c.dx * 3, c.oy + c.dy * 3, c.oz + c.dz * 3, c.P.r || c.P.range || 1);
@@ -456,13 +560,13 @@ export function makeCtx(m, p, spec, mul, depth) {
 }
 
 // Context for secondary damage: same owner and slot, other parameters.
-export function subCtx(c, P, x, y, z) {
-  return { p: c.p, spec: c.spec, P, slot: c.slot, mul: c.mul, depth: c.depth + 1, ox: x, oy: y, oz: z, dx: c.dx, dy: c.dy, dz: c.dz, ax: c.ax, ay: c.ay, az: c.az, deploy: c.deploy };
+export function subCtx(c, P, x = c.ox, y = c.oy, z = c.oz) {
+  return { p: c.p, spec: c.spec, P, slot: c.slot, mul: c.mul, depth: c.depth + 1, ox: x, oy: y, oz: z, dx: c.dx, dy: c.dy, dz: c.dz, ax: c.ax, ay: c.ay, az: c.az, deploy: c.deploy, held: c.held, soak: c.soak };
 }
 
 // Point on the ground the caster is aiming at, limited by range and by walls in between.
 const gt = { x: 0, y: 0, z: 0 };
-function groundTarget(m, c, range, full = false) {
+function groundTarget(m, c, range, full = false, dir = null, phase = false) {
   const p = c.p;
   let vx = c.ax - p.x;
   let vz = c.az - p.z;
@@ -476,6 +580,10 @@ function groundTarget(m, c, range, full = false) {
     vx /= d;
     vz /= d;
   }
+  if (dir) {
+    vx = dir.x;
+    vz = dir.z;
+  }
   let dist = full ? range : Math.min(d, range);
   const lim = m.world.half - 3;
   const ey = p.y + EYE_HEIGHT;
@@ -483,7 +591,7 @@ function groundTarget(m, c, range, full = false) {
     gt.x = clamp(p.x + vx * dist, -lim, lim);
     gt.z = clamp(p.z + vz * dist, -lim, lim);
     gt.y = m.world.groundAt(gt.x, gt.z, Math.max(p.y, c.ay) + 1);
-    if (k === 1 || dist < 0.5) break;
+    if (k === 1 || dist < 0.5 || phase) break;
     const rx = gt.x - p.x;
     const ry = gt.y + 1.2 - ey;
     const rz = gt.z - p.z;
@@ -512,6 +620,41 @@ function castProjectile(m, c) {
 function volley(m, c) {
   const P = c.P;
   const n = P.count;
+  const far = Math.sqrt((c.ax - c.ox) ** 2 + (c.ay - c.oy) ** 2 + (c.az - c.oz) ** 2);
+  const send = (x, z, dx, dy, dz, dmg) => {
+    const pr = spawnProjectile(m, c, P, x, c.oy, z, dx, dy, dz, dmg);
+    if (P.endAim === 'pass') pr.at = clamp(far, 3, P.range);
+    else if (P.endAim) pr.left = clamp(far + 0.3, 3, P.range);
+    return pr;
+  };
+  if (P.cross && n > 1) {
+    // side by side, meeting at a point ahead
+    const D = clamp(P.cross > 0 ? P.cross : far, 4, P.range);
+    const tx = c.ox + c.dx * D;
+    const ty = c.oy + c.dy * D;
+    const tz = c.oz + c.dz * D;
+    const l = Math.hypot(c.dx, c.dz) || 1;
+    for (let i = 0; i < n; i++) {
+      const o = (i / (n - 1) - 0.5) * 2 * Math.min(1.5, D * 0.2);
+      const x = c.ox + (c.dz / l) * o;
+      const z = c.oz - (c.dx / l) * o;
+      send(x, z, tx - x, ty - c.oy, tz - z, P.dmg);
+    }
+    if (P.onCross.length && m.world.los(c.ox, c.oy, c.oz, tx, ty, tz)) m.after(D / P.speed, () => runEffects(m, P.onCross, c, null, tx, ty - 1, tz, null));
+  }
+  if (P.wings) {
+    // outer shots swing out and close in on the aim point from both sides
+    const D = clamp(far, 5, P.range);
+    for (let i = 1; i <= P.wings; i++) {
+      for (const side of [-1, 1]) {
+        const a = (side * i * P.wingSpread * DEG) / (2 * P.wings);
+        const pr = send(c.ox, c.oz, c.dx * Math.cos(a) - c.dz * Math.sin(a), c.dy, c.dx * Math.sin(a) + c.dz * Math.cos(a), P.dmg * P.wingMul);
+        pr.turn = (2 * P.speed * Math.sin(a)) / D;
+        pr.turnT = (D * a) / (Math.sin(a) * P.speed);
+      }
+    }
+  }
+  if (P.cross && n > 1) return;
   for (let i = 0; i < n; i++) {
     let a = n > 1 ? (i / (n - 1) - 0.5) * P.spread * DEG : 0;
     let up = 0;
@@ -527,7 +670,7 @@ function volley(m, c) {
       const d = Math.min(P.range, Math.hypot(c.ax - c.ox, c.az - c.oz));
       loft += Math.min(0.6, (P.gravity * d) / (2 * P.speed * P.speed));
     }
-    spawnProjectile(m, c, P, c.ox, c.oy, c.oz, c.dx * ca - c.dz * sa, c.dy + loft, c.dx * sa + c.dz * ca, P.dmg);
+    send(c.ox, c.oz, c.dx * ca - c.dz * sa, c.dy + loft, c.dx * sa + c.dz * ca, P.dmg);
   }
 }
 
@@ -538,30 +681,62 @@ function castHitscan(m, c) {
     else m.after(b * P.burstGap, () => c.p.life === LIFE.ALIVE && shots(m, makeCtx(m, c.p, c.spec, c.mul, c.depth)));
   }
 }
-function shots(m, c) {
-  const P = c.P;
+// Rays of one shot or beam tick: a fan, or with `focus` several that start apart and meet at the aim point.
+function rays(m, c, P) {
+  const out = [];
+  const far = clamp(Math.sqrt((c.ax - c.ox) ** 2 + (c.ay - c.oy) ** 2 + (c.az - c.oz) ** 2), 4, P.range);
+  const l = Math.hypot(c.dx, c.dz) || 1;
   for (let i = 0; i < P.count; i++) {
     let { dx, dy, dz } = c;
-    if (P.scatter || P.count > 1) {
-      const a = (P.count > 1 ? (i / (P.count - 1) - 0.5) * P.spread : 0) * DEG + (m.rng.next() - 0.5) * P.scatter * DEG;
+    let x = c.ox;
+    let z = c.oz;
+    const k = P.count > 1 ? i / (P.count - 1) - 0.5 : 0;
+    if (P.focus && k) {
+      x += (c.dz / l) * k * 2 * P.focus;
+      z -= (c.dx / l) * k * 2 * P.focus;
+      dx = c.ox + c.dx * far - x;
+      dy = c.dy * far;
+      dz = c.oz + c.dz * far - z;
+    } else if (P.scatter || k) {
+      const a = k * P.spread * DEG + (m.rng.next() - 0.5) * (P.scatter || 0) * DEG;
       const ca = Math.cos(a);
       const sa = Math.sin(a);
       const nx = dx * ca - dz * sa;
       dz = dx * sa + dz * ca;
       dx = nx;
-      dy += (m.rng.next() - 0.5) * P.scatter * DEG * 0.6;
-      const l = Math.sqrt(dx * dx + dy * dy + dz * dz);
-      dx /= l;
-      dy /= l;
-      dz /= l;
+      if (P.scatter) dy += (m.rng.next() - 0.5) * P.scatter * DEG * 0.6;
     }
-    const end = lineHit(m, c, c.ox, c.oy, c.oz, dx, dy, dz, P.range, P.r, P.pierce, P.dmg, 1);
-    m.fx('tracer', c.p.id, c.ox, c.oy, c.oz, c.ox + dx * end, c.oy + dy * end, c.oz + dz * end, P.r);
-    if (P.onEnd.length) runEffects(m, P.onEnd, c, null, c.ox + dx * end, c.oy + dy * end, c.oz + dz * end, null);
+    const n = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    out.push({ x, z, dx: dx / n, dy: dy / n, dz: dz / n });
+  }
+  return out;
+}
+function shots(m, c) {
+  const P = c.P;
+  for (const q of rays(m, c, P)) {
+    const end = lineHit(m, c, q.x, c.oy, q.z, q.dx, q.dy, q.dz, P.range, P.r, P.pierce, P.dmg, 1);
+    m.fx('tracer', c.p.id, q.x, c.oy, q.z, q.x + q.dx * end, c.oy + q.dy * end, q.z + q.dz * end, P.r);
+    if (!P.onEnd.length) continue;
+    // on the first enemy struck, else where the ray stops
+    const t = struck ? struck.t : end;
+    const x = q.x + q.dx * t;
+    const y = c.oy + q.dy * t;
+    const z = q.z + q.dz * t;
+    markSpot(m, c, x, z);
+    runEffects(m, P.onEnd, c, null, x, y, z, null);
   }
 }
+// Remembers where an ability last landed; c.spot = the previous one was there too, moments ago.
+export function markSpot(m, c, x, z) {
+  if (c.slot < 0 || c.depth > 0) return;
+  const s = c.p.spots || (c.p.spots = []);
+  const q = s[c.slot];
+  c.spot = !!q && m.time - q.t < 3 && Math.hypot(q.x - x, q.z - z) < 4;
+  s[c.slot] = { x, z, t: m.time };
+}
 
-// Damages enemies along a ray, nearest first. Returns how far it went.
+// Damages enemies along a ray, nearest first. Returns how far it went; `struck` = the first enemy it hit.
+let struck = null;
 export function lineHit(m, c, ox, oy, oz, dx, dy, dz, range, r, pierce, dmg, proc) {
   const w = m.world.raycast(ox, oy, oz, dx, dy, dz, range);
   let len = w >= 0 ? w : range;
@@ -577,11 +752,13 @@ export function lineHit(m, c, ox, oy, oz, dx, dy, dz, range, r, pierce, dmg, pro
   }
   m.free(buf);
   found.sort((a, b) => a.t - b.t);
+  const first = found[0] || null;
   for (let i = 0; i < found.length && i <= pierce; i++) {
     const { u, t } = found[i];
-    hit(m, c, u, dmg, ox + dx * t, oy + dy * t, oz + dz * t, proc);
+    hit(m, c, u, dmg * (1 + (c.P.pierceRamp || 0) * i), ox + dx * t, oy + dy * t, oz + dz * t, proc);
     if (i === pierce) len = t;
   }
+  struck = first;
   return len;
 }
 
@@ -647,7 +824,7 @@ function strike(m, c, index) {
     n++;
   }
   m.free(buf);
-  if (n) m.statMax(p, 'multiHit', n);
+  countMulti(m, c, n);
   if (P.onEnd.length) runEffects(m, P.onEnd, c, null, p.x + fx * P.range * 0.7, p.y, p.z + fz * P.range * 0.7, null);
 }
 
@@ -656,6 +833,8 @@ function castPull(m, c) {
   const buf = m.grab();
   m.query(c.p.x, c.p.z, P.range + 2, buf);
   const cos = Math.cos((P.arc / 2) * DEG);
+  const l = Math.hypot(c.dx, c.dz) || 1;
+  let n = 0;
   for (let i = 0; i < buf.length; i++) {
     const u = buf[i];
     if (!isHostile(m, c.p, u)) continue;
@@ -665,11 +844,15 @@ function castPull(m, c) {
     const d = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1;
     if (d - u.radius > P.range || (ex * c.dx + ey * c.dy + ez * c.dz) / d < cos - (u.radius / d) * 0.8) continue;
     if (!m.world.los(c.ox, c.oy, c.oz, u.x, u.y + u.height * 0.6, u.z)) continue;
+    n++;
     m.fx('pull', c.p.id, c.ox, c.oy, c.oz, u.x, u.y + 1, u.z, 0.3);
     hit(m, c, u, P.dmg, u.x, u.y + 1, u.z, 1);
-    pullTo(m, u, c.p.x, c.p.z, P.strength);
+    const come = (v) => P.onArrive.length && runEffects(m, P.onArrive, c, v, v.x, v.y, v.z, null);
+    if (P.gather > 0) dragTo(m, u, c.p.x + (c.dx / l) * P.gather, c.p.z + (c.dz / l) * P.gather, 0.4, come);
+    else dragTo(m, u, c.p.x, c.p.z, P.stop, come);
   }
   m.free(buf);
+  if (!n && P.onMiss.length) runEffects(m, P.onMiss, c, null, c.p.x, c.p.y, c.p.z, null);
   if (P.onEnd.length) runEffects(m, P.onEnd, c, null, c.p.x, c.p.y, c.p.z, null);
 }
 
@@ -685,13 +868,21 @@ function castZone(m, c) {
         px = c.p.x;
         pz = c.p.z;
       }
-      if (P.scatter && i > 0) {
+      if (P.ring) {
+        // evenly around the spot, the first one nearest to the caster
+        const a = Math.atan2(c.p.x - x, c.p.z - z) + (i / P.strikes) * 6.283;
+        px += Math.sin(a) * P.ring;
+        pz += Math.cos(a) * P.ring;
+      } else if (P.scatter && i > 0) {
         const a = m.rng.next() * 6.283;
         const r = Math.sqrt(m.rng.next()) * P.scatter;
         px += Math.cos(a) * r;
         pz += Math.sin(a) * r;
       }
-      spawnZone(m, c, P, px, m.world.heightAt(px, pz), pz);
+      const q = spawnZone(m, c, P, px, m.world.heightAt(px, pz), pz);
+      q.key = c; // each cast burns on its own
+      q.gx = px - x;
+      q.gz = pz - z;
     };
     if (i === 0) put();
     else m.after(i * P.strikeGap, put);
@@ -699,7 +890,7 @@ function castZone(m, c) {
 }
 
 function castBeam(m, c) {
-  c.p.channel = { c, left: c.P.dur, tick: 0, n: 0 };
+  c.p.channel = { c, left: c.P.dur, tick: 0, n: 0, used: 0 };
 }
 export function updateChannel(m, p, dt) {
   const ch = p.channel;
@@ -708,19 +899,29 @@ export function updateChannel(m, p, dt) {
   ch.tick -= dt;
   p.lastAttack = m.time;
   if (ch.tick <= 0 && ch.left > -dt) {
-    ch.tick += P.tick;
+    // a primary beam cuts faster with attack speed, like any other primary
+    ch.tick += ch.c.slot === 0 ? P.tick / (p.stats.haste * (1 + statusPower(p, 'swift'))) : P.tick;
+    ch.used += P.tick;
     const c = makeCtx(m, p, ch.c.spec, ch.c.mul, ch.c.depth);
     const k = 1 + P.rampUp * Math.min(1, (ch.n * P.tick) / P.dur);
-    const end = lineHit(m, c, c.ox, c.oy, c.oz, c.dx, c.dy, c.dz, P.range, P.r, P.pierce, P.dmg * k, 1);
+    for (const q of rays(m, c, P)) {
+      const end = lineHit(m, c, q.x, c.oy, q.z, q.dx, q.dy, q.dz, P.range, P.r, P.pierce, P.dmg * k, 1);
+      const t = struck ? struck.t : end;
+      ch.ex = q.x + q.dx * t;
+      ch.ey = c.oy + q.dy * t;
+      ch.ez = q.z + q.dz * t;
+      m.fx(P.fx || 'beam', p.id, q.x, c.oy, q.z, q.x + q.dx * end, c.oy + q.dy * end, q.z + q.dz * end, P.r);
+    }
     ch.n++;
-    ch.ex = c.ox + c.dx * end;
-    ch.ey = c.oy + c.dy * end;
-    ch.ez = c.oz + c.dz * end;
-    m.fx(P.fx || 'beam', p.id, c.ox, c.oy, c.oz, ch.ex, ch.ey, ch.ez, P.r);
     m.playAnim(p, P.anim || 'Cast', 0.3, true);
   }
   if (ch.left <= 0 || p.life !== LIFE.ALIVE || p.sm & M_STUN) {
     p.channel = null;
+    // Letting go early gives back most of the cooldown that was not used.
+    const rest = 1 - Math.min(1, ch.used / P.dur);
+    const s = ch.c.slot;
+    if (s > 0 && rest > 0.1 && ch.c.depth === 0 && p.cds[s] > 0) p.cds[s] = Math.max(0.01, p.cds[s] - effectiveCd(p, s) * rest * 0.8);
+    if (ch.ex !== undefined) markSpot(m, ch.c, ch.ex, ch.ez);
     if (P.onEnd.length && ch.ex !== undefined) runEffects(m, P.onEnd, ch.c, null, ch.ex, ch.ey, ch.ez, null);
   }
 }
@@ -755,8 +956,8 @@ function castChain(m, c) {
 }
 
 // Lightning: hits `first`, then jumps to up to `jumps` further enemies. Returns the last enemy hit.
-export function chainFrom(m, c, first, x, y, z, dmg, jumps, r, falloff) {
-  const seen = [first];
+export function chainFrom(m, c, first, x, y, z, dmg, jumps, r, falloff, skip = null) {
+  const seen = skip ? [skip, first] : [first];
   let cur = first;
   let n = 0;
   while (cur) {
@@ -792,7 +993,8 @@ function castNova(m, c) {
 }
 
 // Damage everything hostile in a sphere that is not behind a wall. Returns the number of targets.
-export function burst(m, c, x, y, z, r, dmg, skip = null) {
+// skipIds: enemies the same projectile already struck. may: optional check per enemy (hit limits).
+export function burst(m, c, x, y, z, r, dmg, skip = null, skipIds = null, may = null) {
   const buf = m.grab();
   m.query(x, z, r + 1.5, buf);
   let n = 0;
@@ -804,12 +1006,14 @@ export function burst(m, c, x, y, z, r, dmg, skip = null) {
     const ey = Math.max(u.y - y, 0, y - (u.y + u.height));
     const rr = r + u.radius;
     if (ex * ex + ez * ez + ey * ey > rr * rr) continue;
+    if (skipIds && skipIds.includes(u.id)) continue;
     if (!m.world.los(x, y + 0.9, z, u.x, u.y + u.height * 0.6, u.z)) continue;
+    if (may && !may(u)) continue;
     hit(m, c, u, dmg, u.x, u.y + u.height * 0.5, u.z, 1, x, z);
     n++;
   }
   m.free(buf);
-  if (n) m.statMax(c.p, 'multiHit', n);
+  countMulti(m, c, n);
   return n;
 }
 
@@ -834,10 +1038,23 @@ function moveDir(c, dir) {
 function startMove(m, c, vx, vy, vz, dur, fly, leap) {
   const p = c.p;
   const mid = m.forceDash(p, vx, vy, vz, dur, fly);
-  p.dash = { c, t: 0, dur, mid, ackT: p.human ? -1 : 0, leap, hits: [], lx: p.x, ly: p.y, lz: p.z, trail: 0, air: 0 };
+  p.dash = { c, t: 0, dur, vx, vz, allies: [], load: [], hitT: 0, turnT: 0, mid, ackT: p.human ? -1 : 0, leap, hits: [], lx: p.x, ly: p.y, lz: p.z, trail: 0, air: 0 };
+}
+// The echo of a movement ability does not move anyone again: it repeats the landing where its owner comes down.
+function echoLanding(m, c) {
+  const p = c.p;
+  if (p.life !== LIFE.ALIVE) return;
+  if (p.dash) return m.after(0.15, () => echoLanding(m, c));
+  const P = c.P;
+  if (P.r > 0) {
+    m.fx('land', p.id, p.x, p.y, p.z, p.x, p.y, p.z, P.r);
+    burst(m, c, p.x, p.y, p.z, P.r, P.landDmg);
+  }
+  if (P.onEnd.length) runEffects(m, P.onEnd, c, null, p.x, p.y, p.z, null);
 }
 function castDash(m, c) {
   const P = c.P;
+  if (c.echo && c.p.dash) return echoLanding(m, c);
   const d = moveDir(c, P.dir);
   const v = P.dist / P.dur;
   startMove(m, c, d.x * v, P.up, d.z * v, P.dur, P.up > 0 ? true : false, false);
@@ -845,6 +1062,7 @@ function castDash(m, c) {
 function castLeap(m, c) {
   const P = c.P;
   const p = c.p;
+  if (c.echo) return echoLanding(m, c);
   const ax = c.ax - p.x;
   const az = c.az - p.z;
   const d = moveDir(c, 'aim');
@@ -852,6 +1070,14 @@ function castLeap(m, c) {
   if (P.toAim) dist = clamp(Math.sqrt(ax * ax + az * az), 2, P.dist);
   const v = dist / P.dur;
   startMove(m, c, d.x * v, 14 * P.dur, d.z * v, P.dur, false, true);
+  if (P.grab > 0) {
+    const u = m.nearestHostile(p, p.x, p.y + 1, p.z, P.grab, [], false, true);
+    if (u) {
+      m.fx('pull', p.id, u.x, u.y + 1, u.z, p.x, p.y + 1, p.z, 0.3);
+      dragTo(m, u, p.x + d.x * dist, p.z + d.z * dist, 1.2);
+      c.carried = u.id;
+    }
+  }
 }
 
 // Runs after movement each tick: contact hits, trails, landing.
@@ -877,10 +1103,22 @@ export function updateDash(m, p, dt) {
       if (raySphereCapsule(u, D.lx, D.ly + 0.9, D.lz, mx / len, 0, mz / len, len, P.hitR) < 0) continue;
       D.hits.push(u.id);
       hit(m, c, u, P.dmg, u.x, u.y + 1, u.z, 1);
-      m.statMax(p, 'multiHit', D.hits.length);
-      if (P.stopOnHit) stop = true;
+      if (P.carry > 0 && !u.isDeploy && !u.boss && D.hits.length <= P.carry) carry(m, c, u, D);
+      countMulti(m, c, D.hits.length);
+      if (P.stopOnHit && !P.carry) stop = true;
     }
     m.free(buf);
+  }
+  if (P.rehit > 0 && (D.hitT += dt) >= P.rehit) {
+    D.hitT = 0;
+    D.hits = D.load.map((u) => u.id);
+  }
+  if (P.onAlly.length) {
+    for (const u of m.teams[p.team].members) {
+      if (u === p || u.life !== LIFE.ALIVE || D.allies.includes(u.id) || Math.hypot(u.x - p.x, u.z - p.z) > 3) continue;
+      D.allies.push(u.id);
+      runEffects(m, P.onAlly, { ...c, p: u, owner: p }, null, u.x, u.y, u.z, null);
+    }
   }
   if (P.trail) {
     D.trail -= len;
@@ -898,6 +1136,10 @@ export function updateDash(m, p, dt) {
     else return;
   }
   const el = D.t - D.ackT;
+  if (P.steer > 0 && (D.turnT += dt) >= 0.15 && D.dur - el > 0.1) {
+    D.turnT = 0;
+    steer(m, p, D, P, el);
+  }
   const landed = D.leap ? el > D.dur * 0.5 && (p.grounded || el > D.dur + 1.2) : el >= D.dur;
   if (!landed && !stop) return;
   p.dash = null;
@@ -909,10 +1151,41 @@ export function updateDash(m, p, dt) {
   if (P.onEnd.length) runEffects(m, P.onEnd, c, null, p.x, p.y, p.z, null);
 }
 
+// Takes an enemy along to the end of the dash. onArrive runs there; c.wall says whether they were rammed into something.
+function carry(m, c, u, D) {
+  const el = D.ackT < 0 ? 0 : D.t - D.ackT;
+  const left = Math.max(0.05, D.dur - el);
+  const vx = D.vx;
+  const vz = D.vz;
+  shove(m, u, vx, vz, left);
+  D.load.push(u);
+  m.after(left, () => {
+    if (u.dead || (u.isPlayer && u.life !== LIFE.ALIVE)) return;
+    c.wall = wallNear(m, u, vx, vz, 1.2);
+    if (c.P.onArrive.length) runEffects(m, c.P.onArrive, c, u, u.x, u.y, u.z, null);
+  });
+}
+// Bends a running dash towards where its owner is aiming.
+function steer(m, p, D, P, el) {
+  const v = Math.hypot(D.vx, D.vz);
+  const want = Math.atan2(p.input.ax - p.x, p.input.az - p.z);
+  const now = Math.atan2(D.vx, D.vz);
+  let da = want - now;
+  da = Math.atan2(Math.sin(da), Math.cos(da));
+  const a = now + clamp(da, -P.steer * 0.15, P.steer * 0.15);
+  D.vx = Math.sin(a) * v;
+  D.vz = Math.cos(a) * v;
+  m.forceDash(p, D.vx, 0, D.vz, D.dur - el, false);
+  for (const u of D.load) if (!u.dead && (!u.isPlayer || u.life === LIFE.ALIVE)) shove(m, u, D.vx, D.vz, D.dur - el);
+}
+
 function castBlink(m, c) {
   const P = c.P;
   const p = c.p;
-  const g = groundTarget(m, c, P.range, !P.toAim);
+  // `back`: return to where the first step of a pair began
+  const home = P.back && p.stepFrom && m.time - p.stepFrom.t < 6 ? p.stepFrom : null;
+  p.stepFrom = { x: p.x, y: p.y, z: p.z, t: m.time };
+  const g = home || groundTarget(m, c, P.range, !P.toAim, P.dir === 'move' ? moveDir(c, 'move') : null, P.phase);
   const pos = { x: g.x, z: g.z };
   m.world.collideCircle(pos, 0.55, g.y + 0.1, 1.8);
   const fx = p.x;
@@ -926,29 +1199,35 @@ function castBlink(m, c) {
 
 function castBuff(m, c) {
   const p = c.p;
-  const P = c.P;
-  for (let i = 0; i < p.auras.length; i++) if (p.auras[i].c.spec.id === c.spec.id) p.auras.splice(i--, 1);
-  p.auras.push({ c, left: P.dur, tick: 0 });
+  // Casting it again replaces the running one; an echo (Echo Bell) burns next to it.
+  if (!c.echo) for (let i = 0; i < p.auras.length; i++) if (!p.auras[i].e && !p.auras[i].c.echo && p.auras[i].c.spec.id === c.spec.id) p.auras.splice(i--, 1);
+  p.auras.push({ c, left: c.P.dur, tick: 0, t: 0, soak: 0, e: null });
 }
 export function updateAuras(m, p, dt) {
   for (let i = 0; i < p.auras.length; i++) {
     const a = p.auras[i];
-    const P = a.c.P;
+    if (a.e) {
+      if (updateAttached(m, p, a, dt)) p.auras.splice(p.auras.indexOf(a), 1), i--;
+      continue;
+    }
     a.left -= dt;
     a.tick -= dt;
-    if (a.tick <= 0 && P.r > 0) {
-      a.tick += P.pulse;
-      areaTick(m, a.c, p.x, p.y, p.z, P.r, P.pulse, P.dps, P.heal, 0, P.onTick, P.onAlly);
+    a.t += dt;
+    if (a.tick <= 1e-6 && a.left > -dt) {
+      a.tick += a.c.P.pulse;
+      auraTick(m, p, a);
     }
-    if (a.left <= 0) {
-      p.auras.splice(i--, 1);
-      if (P.onEnd.length) runEffects(m, P.onEnd, a.c, null, p.x, p.y, p.z, null);
+    if (a.left <= 1e-6) {
+      const at = p.auras.indexOf(a);
+      if (at >= 0) p.auras.splice(at, 1), i = at - 1;
+      endAura(m, p, a);
     }
   }
 }
 
 // One pulse of a zone / aura: damage and effects for enemies, healing and effects for allies.
-export function areaTick(m, c, x, y, z, r, tick, dps, heal, pull, onTick, onAlly) {
+// key + stack: overlapping areas with the same key affect one unit at most `stack` times per tick.
+export function areaTick(m, c, x, y, z, r, tick, dps, heal, pull, onTick, onAlly, key = null, stack = 1, aura = null) {
   const buf = m.grab();
   m.query(x, z, r + 1.5, buf);
   for (let i = 0; i < buf.length; i++) {
@@ -957,12 +1236,13 @@ export function areaTick(m, c, x, y, z, r, tick, dps, heal, pull, onTick, onAlly
     const ez = u.z - z;
     const rr = r + u.radius * 0.6;
     if (ex * ex + ez * ez > rr * rr || u.y > y + 5 || u.y + u.height < y - 4) continue;
+    if (key && !mayTick(m, key, stack, c.p, u, tick)) continue;
     if (isHostile(m, c.p, u)) {
       if (dps > 0) hit(m, c, u, dps * tick, u.x, u.y + 1, u.z, 0.25, x, z, true);
       if (pull) pullTo(m, u, x, z, pull);
-      if (onTick.length) runEffects(m, onTick, c, u, u.x, u.y, u.z, null);
+      if (onTick.length) runEffects(m, onTick, aura ? { ...c, aura } : c, u, u.x, u.y, u.z, null);
     } else if (u.team === c.p.team && u.isPlayer && u.life === LIFE.ALIVE) {
-      if (heal > 0) healUnit(m, u, heal * tick * c.p.dmg * c.mul, c.p);
+      if (heal > 0) healUnit(m, u, heal * tick * c.p.dmg * c.mul, c.p, c.slot);
       if (onAlly.length) runEffects(m, onAlly, { ...c, p: u, owner: c.p }, null, u.x, u.y, u.z, null);
     }
   }
@@ -971,9 +1251,15 @@ export function areaTick(m, c, x, y, z, r, tick, dps, heal, pull, onTick, onAlly
 
 function castStealth(m, c) {
   const p = c.p;
-  applyStatus(m, p, 'stealth', c.P.dur, 0, p, c.slot);
-  if (c.P.haste) applyStatus(m, p, 'haste', c.P.dur, c.P.haste, p, c.slot);
-  p.ambush = c.P.ambush;
+  if (c.echo) {
+    // A copy waits until the first Vanish is over (and its ambush spent), then hides its owner again for a shorter time.
+    if (p.life !== LIFE.ALIVE) return;
+    if (p.sm & M_STEALTH || m.time - p.stealthEnd < 0.6) return m.after(0.1, () => castStealth(m, c));
+  }
+  const dur = c.P.dur * (c.echo ? Math.min(1, c.mul) : 1);
+  applyStatus(m, p, 'stealth', dur, 0, p, c.slot);
+  if (c.P.haste) applyStatus(m, p, 'haste', dur, c.P.haste, p, c.slot);
+  p.ambush = c.P.ambush * (c.echo ? Math.min(1, c.mul) : 1);
   castBuff(m, c);
 }
 
@@ -984,7 +1270,7 @@ function castHeal(m, c) {
     if (P.heal || P.healPct) {
       const amount = P.heal * p.dmg * c.mul + P.healPct * u.maxHp;
       if (P.dur > 0) applyStatus(m, u, 'regen', P.dur, amount / P.dur / p.dmg, p, c.slot);
-      else healUnit(m, u, amount, p);
+      else healUnit(m, u, amount, p, c.slot);
     }
     if (P.onAlly.length) runEffects(m, P.onAlly, { ...c, p: u, owner: p }, null, u.x, u.y, u.z, null);
     m.fx('heal', p.id, p.x, p.y + 1, p.z, u.x, u.y + 1, u.z, 1);
@@ -1019,7 +1305,7 @@ function castDeploy(m, c) {
   const { x, z } = g;
   for (let i = 0; i < P.count; i++) {
     const a = (i / P.count) * 6.283;
-    const off = i === 0 ? 0 : 1.8;
+    const off = i === 0 && !c.echo ? 0 : 1.8;
     const px = x + Math.cos(a) * off;
     const pz = z + Math.sin(a) * off;
     spawnDeploy(m, c, P, px, m.world.groundAt(px, pz, c.p.y + 1), pz);
@@ -1032,6 +1318,19 @@ function condOk(m, e, c, tgt, info) {
   const p = c.p;
   switch (e.if) {
     case '': return true;
+    case 'back': return !!c.back;
+    case 'finisher': return !!c.big;
+    case 'close': return !!tgt && Math.hypot(tgt.x - p.x, tgt.z - p.z) <= 5 + tgt.radius;
+    case 'far': return !!tgt && Math.hypot(tgt.x - p.x, tgt.z - p.z) >= 25;
+    case 'still': return p.vx * p.vx + p.vz * p.vz < 1;
+    case 'direct': return !!info && !info.dot;
+    case 'spot': return !!c.spot;
+    case 'wall': return !!c.wall;
+    case 'open': return !c.wall;
+    case 'carried': return !!tgt && c.carried === tgt.id;
+    case 'loose': return !tgt || c.carried !== tgt.id;
+    case 'solo': return !friendNear(m, p, 14);
+    case 'company': return friendNear(m, p, 9);
     case 'low': return !!tgt && tgt.hp < tgt.maxHp * 0.35;
     case 'full': return !!tgt && tgt.hp > tgt.maxHp * 0.9;
     case 'selfLow': return p.hp < p.maxHp * 0.4;
@@ -1041,7 +1340,56 @@ function condOk(m, e, c, tgt, info) {
     case 'downed': return !!tgt && !!tgt.isPlayer && tgt.life !== LIFE.ALIVE;
     case 'crit': return !!info && !!info.crit;
     case 'air': return !p.grounded;
-    default: return !!tgt && hadStatus(tgt, e.if);
+    case 'half': {
+      // the first time an enemy is met below half health; forgotten once it recovers
+      if (!tgt) return false;
+      const done = e.done || (e.done = new Set());
+      if (tgt.hp > tgt.maxHp * 0.5) return void done.delete(tgt.id);
+      return tgt.hp > 0 && !done.has(tgt.id) && !!done.add(tgt.id);
+    }
+    default:
+      if (e.if.startsWith('self:')) return hasStatus(p, e.if.slice(5));
+      if (e.if.startsWith('mark:')) return !!tgt && marksOn(m, c.owner || p, tgt, e.if.slice(5)) > 0;
+      return !!tgt && hadStatus(tgt, e.if);
+  }
+}
+function friendNear(m, p, r) {
+  return p.isPlayer && m.teams[p.team].members.some((u) => u !== p && u.life === LIFE.ALIVE && Math.hypot(u.x - p.x, u.z - p.z) <= r);
+}
+// Bookkeeping of `per`, `tcd` and `cap` for one target: { n: triggers, t: last trigger, k: hits, kt: since }.
+function entry(m, e, id) {
+  const by = e.by || (e.by = new Map());
+  let q = by.get(id);
+  if (!q) {
+    if (by.size > 80) by.clear();
+    by.set(id, (q = { n: 0, t: -1e9, k: 0, kt: -1e9 }));
+  }
+  return q;
+}
+// At most `cap` hits of this effect on one enemy within a second.
+function capped(m, e) {
+  if (!e.cap) return null;
+  return (u) => {
+    const q = entry(m, e, u.id);
+    if (m.time - q.kt >= 1) {
+      q.kt = m.time;
+      q.k = 0;
+    }
+    return ++q.k <= e.cap;
+  };
+}
+// How far a scaled effect has grown, 0 to 1.
+function grown(m, e, c, tgt) {
+  const p = c.p;
+  switch (e.scale) {
+    case 'soak': return c.soak || 0;
+    case 'held': return c.held === undefined ? 1 : c.held;
+    case 'barrier': return Math.min(1, p.barrier / (p.maxHp * 0.4));
+    case 'missing': return 1 - p.hp / p.maxHp;
+    case 'far': return tgt ? Math.min(1, Math.hypot(tgt.x - p.x, tgt.z - p.z) / 40) : 0;
+    case 'hits': return Math.min(1, (c.nHit || 0) / 3);
+    case 'burning': return clamp((burningNear(m, p, 40) - 1) / 3, 0, 1);
+    default: return 0;
   }
 }
 
@@ -1053,12 +1401,26 @@ export function runEffects(m, list, c, tgt, x, y, z, info) {
   for (let i = 0; i < list.length; i++) {
     const e = list[i];
     if (!condOk(m, e, c, tgt, info)) continue;
-    if (e.every && ++e.seen % e.every !== 0) continue;
-    if (e.icd && m.time - e.last < e.icd && !(e.all && m.time === e.last)) continue;
+    if (e.use && !(tgt && marksOn(m, c.owner || c.p, tgt, e.use) > 0)) continue;
+    const q = tgt && (e.per || e.tcd) ? entry(m, e, tgt.id) : null;
+    if (q && e.tcd && m.time - q.t < e.tcd - 1e-3) continue;
+    if (e.one && tgt) {
+      // stays with one enemy until it is gone for a second
+      if (e.who !== tgt.id && m.time - (e.whoT || -9) < 1) continue;
+      e.who = tgt.id;
+      e.whoT = m.time;
+    }
+    if (e.every && (q && e.per ? ++q.n : ++e.seen) % e.every !== 0) continue;
+    if (e.icd && m.time - e.last < e.icd - 1e-3 && !(e.all && m.time === e.last)) continue;
+    if (e.max && (e.maxT === m.time ? ++e.maxN : ((e.maxT = m.time), (e.maxN = 1))) > e.max) continue;
     if (e.chance < 1 && !m.rng.chance(e.chance)) continue;
     e.last = m.time;
-    if (e.at === 'self') runEffect(m, e, c, tgt, c.p.x, c.p.y, c.p.z);
-    else runEffect(m, e, c, tgt, x, y, z);
+    if (q) q.t = m.time;
+    if (e.use) takeMarks(m, c.owner || c.p, tgt, e.use, 1);
+    const k = e.scale ? 1 + (e.top - 1) * grown(m, e, c, tgt) : 1;
+    const c2 = k === 1 ? c : { ...c, mul: c.mul * k };
+    if (e.at === 'self') runEffect(m, e, c2, tgt, c.p.x, c.p.y, c.p.z, k, info);
+    else runEffect(m, e, c2, tgt, x, y, z, k, info);
   }
 }
 
@@ -1069,18 +1431,63 @@ function allies(m, p, r, fn) {
   }
 }
 
-function runEffect(m, e, c, tgt, x, y, z) {
+// How long an effect lasts: its own `dur`, or as long as the ability itself (dur 0).
+const lasting = (e, c) => e.dur || c.spec?.P.dur || c.P.dur || 1;
+
+// k = what `scale` made of it: more damage, healing or barrier; a stronger status, or a longer one if no power is given.
+function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
   const p = c.p;
   const src = c.owner || p; // aura effects run "as" the ally but are credited to the owner
   switch (e.do) {
     case 'status':
-      if (tgt) applyStatus(m, tgt, e.id, e.dur, e.power, src, c.slot, c.mul);
+      if (!tgt) break;
+      if (e.orDmg && tgt.isPlayer && m.time - tgt.ccTime <= 5 && e.dur * Math.pow(0.5, tgt.ccCount) < 0.2) {
+        hit(m, subCtx(c, e.P, x, y, z), tgt, e.orDmg, x, y, z, 0);
+        break;
+      }
+      applyStatus(m, tgt, e.id, e.power < 0 ? lasting(e, c) * k : lasting(e, c), e.power, src, c.slot, c.mul);
+      if (e.id === 'burn' && p.isPlayer && c.slot >= 0) addMarks(m, p, tgt, `lit${c.slot}`, 1, 1, lasting(e, c)); // which abilities lit it: see bonusCross
       break;
     case 'dmg':
       if (tgt) hit(m, subCtx(c, e.P, x, y, z), tgt, e.dmg, x, y, z, 0);
       break;
     case 'knock':
-      if (tgt) knock(m, tgt, p.x, p.z, e.v, e.up);
+      if (!tgt) break;
+      if (e.wallDmg && wallNear(m, tgt, tgt.x - p.x, tgt.z - p.z, e.v * 0.55)) hit(m, subCtx(c, e.P, x, y, z), tgt, e.wallDmg, x, y, z, 0);
+      knock(m, tgt, p.x, p.z, e.v, e.up);
+      break;
+    case 'drag':
+      if (tgt) dragTo(m, tgt, p.x, p.z, e.stop, (u) => e.onArrive.length && runEffects(m, e.onArrive, c, u, u.x, u.y, u.z, null));
+      break;
+    case 'halt':
+      if (tgt && !tgt.isDeploy && (tgt.dash || tgt.dashT > 0)) shove(m, tgt, 0, 0, 0.05);
+      break;
+    case 'ground':
+      if (tgt) tgt.heavyT = Math.max(tgt.heavyT || 0, m.time + e.dur);
+      break;
+    case 'strip':
+      if (tgt) stripBarrier(m, p, tgt, e.frac, e.keep);
+      break;
+    case 'mark':
+      if (tgt && addMarks(m, src, tgt, e.id, e.n, e.max, e.dur) >= e.max && e.full.length) {
+        takeMarks(m, src, tgt, e.id);
+        runEffects(m, e.full, c, tgt, tgt.x, tgt.y + 1, tgt.z, info);
+      }
+      break;
+    case 'later':
+      m.after(e.after, () => {
+        const gone = tgt && (tgt.dead || (tgt.isPlayer && tgt.life !== LIFE.ALIVE));
+        if (tgt) runEffects(m, e.then, c, gone ? null : tgt, tgt.x, tgt.y + 0.5, tgt.z, null);
+        else runEffects(m, e.then, c, null, x, y, z, null);
+      });
+      break;
+    case 'attach':
+      if (!tgt || tgt.isDeploy || !p.isPlayer) break;
+      for (let i = p.auras.length - 1; i >= 0; i--) if (p.auras[i].e === e && p.auras[i].on === tgt) p.auras.splice(i, 1);
+      p.auras.push({ c: subCtx(c, e.P, x, y, z), left: e.dur, tick: e.tick, e, on: tgt, d: Math.hypot(tgt.x - p.x, tgt.z - p.z), away: false, tugT: 0 });
+      break;
+    case 'thorns':
+      if (tgt && info && info.dealt > 1 && !tgt.isDeploy) hit(m, subCtx(c, e.P, x, y, z), tgt, (info.dealt * e.share) / p.dmg, tgt.x, tgt.y + 1, tgt.z, 0);
       break;
     case 'pull':
       if (tgt) pullTo(m, tgt, p.x, p.z, e.v);
@@ -1092,51 +1499,60 @@ function runEffect(m, e, c, tgt, x, y, z) {
       if (tgt && hadStatus(tgt, e.id)) {
         const s = tgt.st[STATUS_IDS.indexOf(e.id)];
         const alive = s.n > 0; // a dead player's statuses are already cleared: fall back to the defaults
+        let others = false;
         const buf = m.grab();
         m.query(x, z, e.r, buf);
         for (let i = 0; i < buf.length; i++) {
           const u = buf[i];
-          if (u !== tgt && isHostile(m, p, u) && Math.hypot(u.x - x, u.z - z) <= e.r) applyStatus(m, u, e.id, alive ? Math.max(1.5, s.t) : 3, alive ? s.raw : -1, src, c.slot, 1);
+          if (u !== tgt && isHostile(m, p, u) && Math.hypot(u.x - x, u.z - z) <= e.r) others = true, applyStatus(m, u, e.id, alive ? Math.max(1.5, s.t) : 3, alive ? s.raw : -1, src, c.slot, 1);
         }
         m.free(buf);
+        // nobody to jump to: the fire builds up on the one enemy there is
+        if (!others && e.lone && alive) applyStatus(m, tgt, e.id, 2, Math.min(e.loneMax, s.raw + e.lone), src, c.slot, 1);
       }
       break;
     case 'detonate': {
       if (!tgt) break;
-      const k = stacksLeft(tgt, e.id);
-      if (k <= 0) break;
+      const left = stacksLeft(tgt, e.id);
+      if (left <= 0) break;
       clearStatus(tgt, e.id);
       const sc = subCtx(c, e.P, x, y, z);
       if (e.r > 0) {
         m.fx('fire_burst', p.id, x, y, z, x, y, z, e.r);
-        burst(m, sc, x, y, z, e.r, e.dmg * k);
-      } else hit(m, sc, tgt, e.dmg * k, x, y, z, 0);
+        burst(m, sc, x, y, z, e.r, e.dmg * left, null, null, capped(m, e));
+      } else hit(m, sc, tgt, e.dmg * left, x, y, z, 0);
       break;
     }
     case 'explode':
       m.fx(e.fx, p.id, x, y, z, x, y, z, e.r);
-      burst(m, subCtx(c, e.P, x, y, z), x, y, z, e.r, e.dmg);
+      burst(m, subCtx(c, e.P, x, y, z), x, y, z, e.r, e.dmg, null, null, capped(m, e));
       break;
     case 'zone':
       spawnZone(m, subCtx(c, e.P, x, y, z), e, x, Math.min(y, m.world.groundAt(x, z, y + 0.5)), z);
       break;
     case 'shards': {
       const sc = subCtx(c, e.P, x, y, z);
-      const near = e.aim === 'nearest' ? m.nearestHostile(p, x, y + 1, z, e.range, tgt ? [tgt] : []) : null;
+      const near = e.aim === 'nearest' ? m.nearestHostile(p, x, y + 1, z, e.range, []) : null;
       const base = e.aim === 'forward' ? Math.atan2(c.dx, c.dz) : near ? Math.atan2(near.x - x, near.z - z) : m.rng.next() * 6.283;
       const fan = e.aim === 'around' ? 6.283 : 0.5;
+      const volley = { cap: e.cap, by: new Map() };
       for (let i = 0; i < e.count; i++) {
         const a = base + (e.count > 1 ? (i / (e.aim === 'around' ? e.count : e.count - 1) - (e.aim === 'around' ? 0 : 0.5)) * fan : 0);
         // forward shots follow the aim up and down as well
-        const up = e.aim === 'forward' ? c.dy / Math.max(0.2, Math.hypot(c.dx, c.dz)) : 0.04;
+        const up = e.aim === 'forward' && !e.hug ? c.dy / Math.max(0.2, Math.hypot(c.dx, c.dz)) : e.up;
         const pr = spawnProjectile(m, sc, e, x, y + 1, z, Math.sin(a), up, Math.cos(a), e.dmg);
-        if (tgt) pr.hits.push(tgt.id);
+        pr.volley = volley;
+        pr.arm = e.arm;
+        // Straight shards leave the enemy they came from alone; seeking ones may turn round to it.
+        if (tgt && !e.homing && e.at !== 'self') pr.hits.push(tgt.id);
       }
       break;
     }
     case 'chain': {
-      const first = m.nearestHostile(p, x, y + 1, z, e.r, tgt ? [tgt] : []);
-      if (first) chainFrom(m, subCtx(c, e.P, x, y, z), first, x, y + 1, z, e.dmg, e.jumps - 1, e.r, 0.9);
+      // to someone else if anybody is in reach, otherwise into the enemy itself
+      const next = e.self ? tgt : m.nearestHostile(p, x, y + 1, z, e.r, tgt ? [tgt] : []);
+      const first = next || tgt;
+      if (first) chainFrom(m, subCtx(c, e.P, x, y, z), first, x, y + 1, z, e.dmg, next ? e.jumps - 1 : 0, e.r, 0.9, e.self ? null : tgt);
       break;
     }
     case 'deploy':
@@ -1148,16 +1564,25 @@ function runEffect(m, e, c, tgt, x, y, z) {
       }
       break;
     case 'buff':
-      allies(m, p, e.r, (u) => applyStatus(m, u, e.id, e.dur, e.power, src, c.slot));
+      allies(m, p, e.r, (u) => applyStatus(m, u, e.id, lasting(e, c), e.power < 0 ? e.power : e.power * k, src, c.slot));
+      if (e.ambush && p.isPlayer) {
+        p.ambush = e.ambush;
+        p.ambushUntil = m.time + lasting(e, c) + 1;
+      }
       break;
     case 'heal':
-      allies(m, p, e.r, (u) => healUnit(m, u, e.heal * src.dmg + e.pct * u.maxHp, src));
+      allies(m, p, e.r, (u) => healUnit(m, u, (e.heal * src.dmg + e.pct * u.maxHp) * k, src));
       break;
     case 'barrier':
-      allies(m, p, e.r, (u) => addBarrier(m, u, e.pct * u.maxHp + e.amount * src.dmg, src));
+      allies(m, p, e.r, (u) => addBarrier(m, u, (e.pct * u.maxHp + e.amount * src.dmg) * k, src));
       break;
     case 'cleanse':
-      allies(m, p, e.r, cleanse);
+      allies(m, p, e.r, (u) => {
+        let n = 0;
+        if (e.pct) for (let i = 0; i < 8; i++) if (u.sm & (1 << i)) n++;
+        cleanse(u);
+        if (n) healUnit(m, u, e.pct * n * u.maxHp, src);
+      });
       break;
     case 'cd':
       if (!p.isPlayer) break;
@@ -1177,9 +1602,11 @@ function runEffect(m, e, c, tgt, x, y, z) {
       const slot = e.slot === 'self' ? c.slot : e.slot;
       const old = p.empower.find((q) => q.e === e);
       if (old) {
+        if (old.until < m.time) old.mul = 1;
         old.n = e.n;
+        old.mul = Math.min(1 + (e.mul - 1) * e.pile, e.pile > 1 ? old.mul + e.mul - 1 : e.mul);
         old.until = m.time + e.dur;
-      } else p.empower.push({ e, slot, mul: e.mul, n: e.n, until: m.time + e.dur });
+      } else p.empower.push({ e, slot, mul: e.mul, n: e.n, until: m.time + e.dur, pierce: e.pierce });
       break;
     }
     case 'recast': {
@@ -1192,6 +1619,54 @@ function runEffect(m, e, c, tgt, x, y, z) {
       break;
     case 'hop':
       m.impulse(p, 0, e.v, 0);
+      break;
+    case 'imbue': {
+      if (!p.isPlayer) break;
+      const list = p.imbues || (p.imbues = []);
+      const old = list.find((q) => q.e === e);
+      if (old) old.until = m.time + lasting(e, c);
+      else list.push({ e, until: m.time + lasting(e, c) });
+      break;
+    }
+    case 'double':
+      if (p.isPlayer) p.twice = { slot: e.slot, until: m.time + lasting(e, c), mul: e.mul };
+      break;
+    case 'extend': {
+      const s = p.st[STATUS_IDS.indexOf(e.id)];
+      if (hasStatus(p, e.id) && s.n && s.t < e.max) s.t = Math.min(e.max, s.t + e.sec);
+      break;
+    }
+    case 'prolong': {
+      const a = c.aura;
+      if (!a || !a.c || (a.more || 0) >= e.max) break;
+      a.more = (a.more || 0) + e.sec;
+      a.left += e.sec;
+      for (const id of ['swift', 'haste', 'power', 'regen']) if (hasStatus(p, id) && p.st[STATUS_IDS.indexOf(id)].slot === a.c.slot) p.st[STATUS_IDS.indexOf(id)].t += e.sec;
+      if (p.twice && p.twice.until > m.time) p.twice.until += e.sec;
+      break;
+    }
+    case 'ward':
+      if (p.isPlayer) p.ward = { until: m.time + lasting(e, c), r: e.r, n: e.n, reflect: e.reflect };
+      break;
+    case 'oath':
+      if (p.isPlayer) for (const u of m.teams[p.team].members) if (u !== p) u.oath = { by: p, until: m.time + lasting(e, c), r: e.r, share: e.share, slot: c.slot };
+      break;
+    case 'stride':
+      if (p.isPlayer) p.auras.push({ c: subCtx(c, e.P, x, y, z), left: lasting(e, c), tick: 0, e, on: null, from: p.travelled });
+      break;
+    case 'step': {
+      if (p.dash || p.sm & M_ROOT) break;
+      const d = moveDir(c, e.dir);
+      m.forceDash(p, (d.x * e.dist) / e.dur, 0, (d.z * e.dist) / e.dur, e.dur, false);
+      break;
+    }
+    case 'launch': {
+      const d = Math.hypot(p.x - x, p.z - z);
+      if (d <= e.r && Math.abs(p.y - y) < e.r) m.impulse(p, ((p.x - x) / Math.max(0.5, d)) * e.v, e.up, ((p.z - z) / Math.max(0.5, d)) * e.v);
+      break;
+    }
+    case 'lift':
+      if (p.isPlayer) for (const u of m.teams[p.team].members) if (u.life === LIFE.DOWNED && Math.hypot(u.x - p.x, u.z - p.z) <= e.r) u.reviveP = Math.max(u.reviveP, e.frac);
       break;
     default:
       throw new Error(`unknown effect ${e.do}`);
@@ -1218,9 +1693,12 @@ export function validateEffects(errs, where, list) {
     if (!def) return void errs.push(`${w}: unknown effect '${e.do}'`);
     checkKeys(errs, `${w} ${e.do}`, e, { ...EFFECT_COMMON, ...def });
     checkIds(errs, w, e);
-    if (e.if && !conds().has(e.if)) errs.push(`${w}: unknown condition '${e.if}'`);
+    if (e.if && !conds().has(e.if) && !/^mark:./.test(e.if) && !(e.if.startsWith('self:') && STATUS_IDS.includes(e.if.slice(5)))) errs.push(`${w}: unknown condition '${e.if}'`);
     if (['status', 'buff', 'spread', 'detonate'].includes(e.do) && e.id && !STATUS_IDS.includes(e.id)) errs.push(`${w}: unknown status '${e.id}'`);
-    for (const k of LISTS) if (e[k]) validateEffects(errs, `${w}.${k}`, e[k]);
+    if (!SCALES.includes(e.scale || '')) errs.push(`${w}: unknown scale '${e.scale}'`);
+    if (/onTick|onAlly|onPulse/.test(where) && e.icd && Math.abs(e.icd * 2 - Math.round(e.icd * 2)) > 0.01) errs.push(`${w}: icd ${e.icd} does not fit the 0.5 s tick, it would really be ${Math.ceil(e.icd * 2) / 2}`);
+    if (e.do === 'extend' && !STATUS_IDS.includes(e.id)) errs.push(`${w}: unknown status '${e.id}'`);
+    for (const k of NESTED) if (e[k]) validateEffects(errs, `${w}.${k}`, e[k]);
   });
 }
 function validateParams(errs, w, kind, P) {
@@ -1228,6 +1706,17 @@ function validateParams(errs, w, kind, P) {
   checkIds(errs, w, P);
   for (const k of LISTS) if (P[k]) validateEffects(errs, `${w}.${k}`, P[k]);
   for (const k in P.bonus || {}) if (!STATUS_IDS.includes(k)) errs.push(`${w}: bonus for unknown status '${k}'`);
+  const V = { ...COMMON, ...KINDS[kind].def, set: 0, add: 0, mul: 0, min: 0 };
+  for (const [key, extra] of [['finisher', { every: 3 }], ['follow', { window: 2, air: false }], ['echoWith', {}]]) {
+    const o = P[key];
+    if (!o) continue;
+    for (const k in o) {
+      if (k in extra) continue;
+      if (LISTS.includes(k)) validateEffects(errs, `${w}.${key}.${k}`, o[k]);
+      else if (['set', 'add', 'mul', 'min'].includes(k)) for (const q in o[k]) (q in V) || errs.push(`${w}.${key}: unknown parameter '${q}'`);
+      else errs.push(`${w}.${key}: unknown key '${k}'`);
+    }
+  }
   if (P.trail) {
     checkKeys(errs, `${w}.trail`, P.trail, ZONE_DEF);
     checkIds(errs, `${w}.trail`, P.trail);
@@ -1270,7 +1759,10 @@ export function validateCharacter(ch) {
           const base = { cd: a.cd, charges: 1, kind, ...COMMON, ...KINDS[kind].def, ...a.params };
           for (const k2 in u.mods) {
             if (SHORT.has(k2)) validateEffects(errs, `${uw}.${k2}`, u.mods[k2]);
-            else if (!['set', 'add', 'mul', 'push', 'other'].includes(k2)) errs.push(`${uw}: unknown mod '${k2}'`);
+            else if (k2 === 'with') {
+              const ids = Object.values(a.upgrades).flat().map((q) => q.id);
+              for (const id in u.mods.with) if (ids.filter((q) => q === id).length !== 1) errs.push(`${uw}: with '${id}' must name exactly one upgrade of this ability`);
+            } else if (!['set', 'add', 'mul', 'push', 'other'].includes(k2)) errs.push(`${uw}: unknown mod '${k2}'`);
           }
           for (const op of ['set', 'add', 'mul', 'push']) {
             for (const path in u.mods[op] || {}) {

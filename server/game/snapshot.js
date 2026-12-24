@@ -6,8 +6,9 @@
 // client has nothing to reveal.
 import { FLAG, SNAP_STRIDE } from '../../shared/protocol.js';
 import { KIND, LIFE, MAX_LEVEL, xpForLevel } from '../../shared/constants.js';
-import { effectiveCd, maxCharges } from './abilities.js';
+import { effectiveCd, followUp, maxCharges } from './abilities.js';
 import { statusFlags } from './combat.js';
+import { openProgress } from './interact.js';
 import { canMove, currentSpeed } from './players.js';
 
 const VIEW = { player: 190, monster: 130, projectile: 150, zone: 140, deploy: 130, pickup: 90 };
@@ -61,7 +62,7 @@ function packPlayer(m, p) {
 function packMonster(m, u) {
   const moving = u.vx * u.vx + u.vz * u.vz > 0.5;
   const anim = u.dead ? 10 : u.leapT > 0 ? 2 : u.animT > 0 ? u.anim : moving ? 1 : 0;
-  pack(u, m.tickNo, KIND.MONSTER, u.defIdx, u.x, u.y, u.z, u.yaw, 0, u.dead ? 0 : u.hp, u.maxHp, u.barrier, -1, statusFlags(u), anim, u.animSeq, 1);
+  pack(u, m.tickNo, KIND.MONSTER, u.defIdx, u.x, u.y, u.z, u.yaw, 0, u.dead ? 0 : u.hp, u.maxHp, u.barrier, -1, statusFlags(u) | (u.guarded ? FLAG.GUARD : 0), anim, u.animSeq, u.size);
 }
 
 export function buildSnapshot(m, p) {
@@ -145,7 +146,10 @@ export function buildSnapshot(m, p) {
   for (const u of m.pickups) {
     const d2 = near(u, VIEW.pickup);
     if (d2 < 0) continue;
-    if (u.pkT !== tick) pack(u, tick, KIND.PICKUP, u.def, u.x, u.y, u.z, 0, 0, 1, 1, 0, -1, 0, 0, 0, 1);
+    if (u.pkT !== tick) {
+      const age = m.time - u.born;
+      pack(u, tick, KIND.PICKUP, u.def, u.x, u.y, u.z, 0, 0, u.left, u.life, 0, m.time < u.free ? u.team : -1, 0, age < 5 ? 1 : 0, u.group ? 2 : u.hand ? 1 : 0, 1);
+    }
     add(u, d2);
   }
   for (const [id, k] of known) {
@@ -157,7 +161,8 @@ export function buildSnapshot(m, p) {
   return { t: 'snap', tick, ack: p.ack, ents, gone, me: buildMe(m, p, v), ev: pickEvents(m, p, v) };
 }
 
-function buildMe(m, p, v) {
+// Items, upgrades and cooldowns, for the player's own HUD and for whoever watches them.
+function kitOf(p, time) {
   const items = [];
   const itemCount = [];
   for (const [id, n] of p.items) {
@@ -172,13 +177,28 @@ function buildMe(m, p, v) {
   for (let s = 0; s < 4; s++) {
     cd.push(p.charges[s] >= maxCharges(p, s) ? 0 : r2(Math.max(0, p.cds[s])));
     cdMax.push(r2(effectiveCd(p, s)));
-    charges.push(p.charges[s]);
+    charges.push(p.charges[s] + (followUp(p, s, time) ? 1 : 0)); // a free second use counts as one
   }
+  return { cd, cdMax, charges, items, itemCount, upgrades };
+}
+
+function buildMe(m, p, v) {
   return {
     hp: Math.max(0, Math.ceil(p.hp)), maxHp: p.life === LIFE.DOWNED ? 100 : p.maxHp, barrier: Math.ceil(p.barrier), gold: Math.floor(p.gold), level: p.level, xp: Math.floor(p.xp),
-    xpNext: p.level >= MAX_LEVEL ? 0 : xpForLevel(p.level), alive: p.life !== LIFE.DEAD, kills: p.kills, cd, cdMax, charges,
-    speed: r2(currentSpeed(m, p)), jumpMul: r2(p.stats.jump), extraJumps: p.stats.jumps, canMove: canMove(m, p), items, itemCount, upgrades,
-    view: v.id, revive: r2(p.reviveP), left: m.aliveCount, teams: m.teamsLeft,
+    xpNext: p.level >= MAX_LEVEL ? 0 : xpForLevel(p.level), alive: p.life !== LIFE.DEAD, kills: p.kills,
+    speed: r2(currentSpeed(m, p)), jumpMul: r2(p.stats.jump), extraJumps: p.stats.jumps, canMove: canMove(m, p), ...kitOf(p, m.time),
+    view: v.id, revive: r2(p.reviveP), open: r2(openProgress(m, p)), left: m.aliveCount, teams: m.teamsLeft,
+  };
+}
+
+// What a dead player's HUD shows about the player they are watching, or null while they still look at themselves.
+export function targetMsg(m, p) {
+  const v = m.viewOf(p);
+  if (v === p) return null;
+  const list = m.viewable(p);
+  return {
+    t: 'target', id: v.id, name: v.name, charId: v.charId, scope: list.some((q) => q.team === p.team) ? 'team' : 'all', count: list.length, index: Math.max(0, list.indexOf(v)),
+    hp: Math.max(0, Math.ceil(v.hp)), maxHp: v.life === LIFE.DOWNED ? 100 : v.maxHp, barrier: Math.ceil(v.barrier), level: v.level, gold: Math.floor(v.gold), kills: v.kills, ...kitOf(v, m.time),
   };
 }
 
