@@ -109,7 +109,8 @@ See the status table: work top to bottom.
 `.claude/agents` and `.claude/skills` hold a vetted subset of these MIT / Apache-2.0 repositories
 (licences in `.claude/licenses`): VoltAgent/awesome-claude-code-subagents, wshobson/agents,
 vercel-labs/skills (find-skills), gamedev-skills/awesome-gamedev-agent-skills, EL4CTEO/blender-skills,
-arjun988/blender-skills. `.claude/settings.json` also registers the full wshobson/agents marketplace
+arjun988/blender-skills, Leonxlnx/earshot. All 83 gamedev-skills skills are installed at the user's request; the
+ones for other engines (Godot, Unreal, Roblox...) don't apply here. `.claude/settings.json` also registers the full wshobson/agents marketplace
 (93 plugins) and enables the 10 relevant ones. The agents' `model:` line was changed to `inherit`.
 
 ## Quality gate (user requirement)
@@ -126,3 +127,9 @@ Measured on the 1024 m island with `node tools/bench/libs.mjs`:
   faster and agrees on all but about 0.1% of shots. 200 dynamic crates cost 13 ms of a 50 ms tick, so no server rigid bodies.
 - Unity, embedded in `unity/Packages` (all MIT): UniTask (async without garbage), LitMotion (tweens; needs
   com.unity.burst, collections, mathematics), NovaShader (URP particle shaders). Client physics is Unity's built-in PhysX.
+
+## Sound
+
+`bash tools/audio/install.sh` installs earshot (MIT, pinned) into `tools/audio/.venv` (418 MB, not committed).
+Render sounds with `tools/audio/.venv/bin/earshot make "<words>" -o x.ogg --seed 1`; read `.claude/skills/earshot`.
+Rendered files belong in `unity/Assets/Audio`, with the exact commands kept in a script so any sound can be redone.
