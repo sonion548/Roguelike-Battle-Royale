@@ -32,6 +32,11 @@ everything here was built from scratch on branch `claude/kind-albattani-gqqiuk`.
   (rarities); an ability holds at most **one upgrade per tier**; several different upgrades per tier.
 - Alternate abilities per character, unlocked through **achievements**.
 - A **mastery passive** per character, unlocked by **winning 10 battle royale games** (solo, duo, trio or squad) with that character. 1v1 wins do not count (decided by the user).
+- Every character has a main attack ("shoot"), a secondary and two more abilities. Warden and Nyx keep **melee** main attacks
+  (the user left the choice to us, for balance): Warden already leads the bot matches in kills. Both must have a
+  ranged main attack as their alternate: Warden has Quakefist, Nyx still needs hers (thrown daggers, weaker per hit
+  than Twin Fang up close). Their default secondaries stay ranged.
+- **Blackjack**, a character built on luck and a growing deck of cards: `docs/design/blackjack.md`.
 - Match ends when one player/team is left. Mostly bots, but queued humans must land in the same match.
 - Solo, duo, trio, squad. Plus **1v1**: much smaller map, no camps/chests, multiple rounds, and each
   round both players pick 1 of 3 powerups **and** 1 of 3 items.
