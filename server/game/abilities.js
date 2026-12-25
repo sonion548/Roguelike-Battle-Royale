@@ -24,6 +24,7 @@
 //   push: { path: [EFFECT...] },                              append to any effect list, e.g. 'attack.onHit'
 //   onCast|onHit|onCrit|onKill|onEnd|onTick|onAlly|onCatch: [EFFECT...]     shorthand for push
 //   other: { slot, cdMul?, dmgMul?, onHit?: [EFFECT...] }     also change another slot; takes any effect list
+//   cards: { cardId: copies }                                 Blackjack: playing cards this upgrade adds to his deck
 //   with: { otherUpgradeId: { set, add, mul, onHit... } }     extra changes when that upgrade of this ability is owned too
 // }
 // Use `with` wherever two upgrades would fight over one parameter, or one of them changes `kind`; an empty object
@@ -123,6 +124,23 @@
 // trap        deploy, range 8, arm 0.7, triggerR 2.4, r 4, dmg, max 3, dur 45: hidden from enemies beyond 9 m,
 //             bursts when an enemy steps close (onHit for each)
 //
+// ---- BLACKJACK --------------------------------------------------------------------------------
+// His kinds roll dice, flip coins and deal cards; the code is in deck.js and luck.js. All of them know the parameters of
+// `projectile` too (dice, coin, deal, reels), of `blink` (sleight) or of `dash` (slide).
+// deal        hand 1 (cards per throw; 2+ = poker hands), reload 1.4 (s), finale 0 (Crowns), blackjack 0 (Twenty-One),
+//             poker: gap 0, colours false, deuces false (looser rules), pay 1 (x bonus of a hand), floor 0 (least bonus),
+//             pocket 0 (barrier from a pair up), kicker 0, bluff 0, raise 0, sweep 0 (heal), showdown 0 (blast)
+// dice        dice 2, dmg + pip 0.2 x total, splash + pipR 0.2 x total, again 0.6 (doubles), shaved, parity, ride, rides,
+//             hot 0 (s of cooldown per pip above six), pips 0 (s a mark of the total lasts), insure 0 (total rolled again),
+//             giant 0 (x damage, falls from the sky), rain 0, natural (7 and 11 win as well)
+// coin        heads {} / tails {} (changes to the shot, like `finisher`; upgrades reach them with 'heads.onHit'), edge 0
+//             (chance), coins 1, toss 1 (in a row), streak 0, stakes 0, pot 0
+// sleight     tricks 1, more false (doves, mirror), all false, swap 0 (m, trades places), swapDmg 2
+// slide       hotGold 0, hotHand 0, stakes 0, glitter 0: rules for the cards of the new magazine
+// reels       reels 3, pay 1 (x damage), held, star 0 (chance), chip 0, near 0, paint, rolling 0, loaded, bandit 0, twice 0
+// stand       r 6, limit 21, rimDmg 0, cushion 0, loud 0 (m), soft, down 0, shower 0, charlie 0, sore 0, natural, open 0 (m)
+// Effect: luck { what: 'reload'|'gild'|'top'|'copies'|'toss'|'twohands'|'dice'|'doubled'|'rain'|'drinks', n, v, r, dmg }
+//
 // ZONE object (trail and effect 'zone'): { zone, r 3, delay 0, dur 3, tick 0.5, dps 0, dmg 0, heal 0, pull 0, onTick, onAlly,
 //   follow, grow, blocks, rim, knock, knockUp }. Patches of one upgrade burn an enemy once per tick, however many overlap.
 //
@@ -201,6 +219,8 @@ import { STATUS_IDS, applyStatus, countMulti, hit, healUnit, addBarrier, knock, 
 import { spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
 import { addMarks, auraTick, burningNear, dragTo, endAura, marksOn, mayTick, shove, stripBarrier, takeMarks, updateAttached, wallNear } from './mechanics.js';
 import { runHooks } from './items.js';
+import { canDeal, castDeal, startReload } from './deck.js';
+import { castCoin, castDice, castReels, castSleight, castStand, hitMe, luckEffect } from './luck.js';
 
 const LISTS = ['onCast', 'onHit', 'onCrit', 'onKill', 'onEnd', 'onTick', 'onAlly', 'onCatch', 'onArrive', 'onMiss', 'onCross', 'onPulse', 'onHurt'];
 const NESTED = [...LISTS, 'full', 'then', 'onStep']; // lists that effects may carry
@@ -225,10 +245,14 @@ const DEPLOY = {
 
 const BUFF = { dur: 5, pulse: 0.5, r: 0, grow: 0, dps: 0, heal: 0, press: false, saves: false, endR: 5, endDmg: 0, endTop: 1, endBy: 'held', endKnock: 0, endFx: 'slam' };
 
+const SHOT = { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, returns: false, returnMul: 1, trail: null, endAim: false, pierceRamp: 0, widen: 0, hug: false, seek: '', rehit: 0, rehitMul: 1, orbit: 0, orbitDmg: 0.6, fuel: 0, cross: 0, wings: 0, wingSpread: 70, wingMul: 0.3 };
+const STEP = { dist: 8, dur: 0.2, dir: 'move', up: 0, hitR: 1.3, stopOnHit: false, carry: 0, steer: 0, rehit: 0, r: 0, landDmg: 0, trail: null };
+const BLINK = { range: 9, toAim: false, dir: 'aim', phase: false, back: false, r: 0 };
+
 export const KINDS = {
   projectile: {
     anim: 'Attack1', fx: 'shoot', cast: castProjectile,
-    def: { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, returns: false, returnMul: 1, trail: null, endAim: false, pierceRamp: 0, widen: 0, hug: false, seek: '', rehit: 0, rehitMul: 1, orbit: 0, orbitDmg: 0.6, fuel: 0, cross: 0, wings: 0, wingSpread: 70, wingMul: 0.3 },
+    def: { ...SHOT },
   },
   hitscan: { anim: 'Attack1', fx: 'shoot', cast: castHitscan, def: { range: 60, count: 1, spread: 8, scatter: 0, pierce: 0, pierceRamp: 0, focus: 0, r: 0.25, burst: 1, burstGap: 0.08 } },
   melee: { anim: 'Attack1', fx: 'swing', cast: castMelee, def: { range: 3.2, arc: 120, hits: 1, hitGap: 0.14, lunge: 0 } },
@@ -238,14 +262,22 @@ export const KINDS = {
   beam: { anim: 'Cast', fx: 'beam', cast: castBeam, def: { dur: 2, tick: 0.15, range: 22, r: 0.4, count: 1, spread: 8, focus: 0, pierce: 9, pierceRamp: 0, rampUp: 0 } },
   chain: { anim: 'Cast', fx: 'none', cast: castChain, def: { range: 26, jumps: 3, jumpR: 9, falloff: 0.85 } },
   nova: { anim: 'Attack2', fx: 'none', cast: castNova, def: { r: 6, delay: 0, pulses: 1, pulseGap: 0.5 } },
-  dash: { anim: 'Dash', fx: 'dash', cast: castDash, def: { dist: 8, dur: 0.2, dir: 'move', up: 0, hitR: 1.3, stopOnHit: false, carry: 0, steer: 0, rehit: 0, r: 0, landDmg: 0, trail: null } },
+  dash: { anim: 'Dash', fx: 'dash', cast: castDash, def: { ...STEP } },
   leap: { anim: 'Dash', fx: 'leap', cast: castLeap, def: { dist: 13, dur: 0.65, toAim: true, r: 4, landDmg: 1, hitR: 0, grab: 0, trail: null, stopOnHit: false } },
-  blink: { anim: 'Dash', fx: 'blink', cast: castBlink, def: { range: 9, toAim: false, dir: 'aim', phase: false, back: false, r: 0 } },
+  blink: { anim: 'Dash', fx: 'blink', cast: castBlink, def: { ...BLINK } },
   buff: { anim: 'Cast', fx: 'buff', cast: castBuff, def: { ...BUFF } },
   stealth: { anim: 'Cast', fx: 'stealth', cast: castStealth, def: { ...BUFF, dur: 4, haste: 0.25, ambush: 0.5 } },
   heal: { anim: 'Cast', fx: 'heal', cast: castHeal, def: { heal: 0, healPct: 0, range: 0, r: 0, dur: 0 } },
   deploy: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: DEPLOY },
   summon: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, speed: 8, deploy: 'drone', attack: {} } },
+  // Blackjack: see deck.js and luck.js
+  deal: { anim: 'Attack1', fx: 'none', cast: castDeal, def: { ...SHOT, projectile: 'card_spade', hand: 1, reload: 1.4, finale: 0, blackjack: 0, gap: 0, colours: false, pocket: 0, kicker: 0, bluff: 0, deuces: false, raise: 0, sweep: 0, showdown: 0, pay: 1, floor: 0 } },
+  dice: { anim: 'Attack2', fx: 'none', cast: castDice, def: { ...SHOT, projectile: 'dice', dice: 2, pip: 0.2, pipR: 0.2, again: 0.6, shaved: false, parity: false, ride: false, rides: false, hot: 0, pips: 0, insure: 0, giant: 0, rain: 0, natural: false } },
+  coin: { anim: 'Attack2', fx: 'none', cast: castCoin, def: { ...SHOT, projectile: 'coin', focus: 0, heads: {}, tails: {}, edge: 0, coins: 1, toss: 1, streak: 0, stakes: 0, pot: 0 } },
+  sleight: { anim: 'Dash', fx: 'none', cast: castSleight, def: { ...BLINK, tricks: 1, more: false, all: false, swap: 0, swapDmg: 2 } },
+  slide: { anim: 'Dash', fx: 'dash', cast: castDash, def: { ...STEP, hotGold: 0, hotHand: 0, stakes: 0, glitter: 0 } },
+  reels: { anim: 'Cast', fx: 'none', cast: castReels, def: { ...SHOT, range: 40, reels: 3, pay: 1, held: false, star: 0, chip: 0, near: 0, paint: false, rolling: 0, loaded: false, bandit: 0, twice: 0 } },
+  stand: { anim: 'Cast', fx: 'none', cast: castStand, def: { r: 6, range: 6, rimDmg: 0, limit: 21, cushion: 0, loud: 0, soft: false, down: 0, shower: 0, charlie: 0, sore: 0, natural: false, open: 0 } },
   trap: { anim: 'Cast', fx: 'trap', cast: castDeploy, def: { ...DEPLOY, trap: true, deploy: 'mine', range: 8, arm: 0.7, triggerR: 2.4, r: 4, max: 3, dur: 45 } },
 };
 
@@ -292,6 +324,7 @@ export const EFFECTS = {
   recast: { mul: 0.5, delay: 0.2, slot: 'self' },
   gold: { n: 5 },
   hop: { v: 9 },
+  luck: { what: '', n: 0, v: 0, r: 0, dmg: 0 },
 };
 let condSet = null; // built on first use: combat.js and this file import each other
 const conds = () => (condSet ??= new Set(['', 'low', 'half', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', 'back', 'finisher', 'close', 'far', 'still', 'direct', 'solo', 'company', 'spot', 'wall', 'open', 'carried', 'loose', ...STATUS_IDS]));
@@ -371,7 +404,7 @@ export function compileZone(z) {
 
 // A second version of a finished spec with a few parameters changed: every third swing, a follow-up, an echo.
 // Effect lists are shared with the original, so "every 4th" counts both.
-function variant(spec, mods) {
+export function variant(spec, mods) {
   const P = { ...spec.P };
   for (const k in mods.set) P[k] = k === 'trail' && mods.set[k] ? compileZone(mods.set[k]) : clone(mods.set[k]);
   for (const k in mods.add) P[k] = (P[k] || 0) + mods.add[k];
@@ -485,6 +518,7 @@ export function handleCasting(m, p, btn) {
   const fresh = btn & ~(p.btnWas || 0); // pressed this tick, not merely held
   p.btnWas = btn;
   if (p.channel && !(btn & BTNS[p.channel.c.slot])) p.channel.left = 0;
+  if (fresh & BTN.RELOAD && p.deck && p.life === LIFE.ALIVE && !p.dropping && !(p.sm & M_STUN)) startReload(m, p);
   if (!(btn & 15) || p.life !== LIFE.ALIVE || p.dropping || p.sm & M_STUN) return;
   for (let k = 0; k < 4; k++) {
     const s = ORDER[k];
@@ -499,14 +533,17 @@ export function followUp(p, slot, time) {
 }
 
 export function tryCast(m, p, slot, fresh = true) {
+  // A hand of Hit or Stand in progress: the button draws another card.
+  if (slot === 3 && p.luck && p.luck.stand) return fresh && hitMe(m, p);
   // Holding the button must not waste the follow-up; computer players only press when they mean it.
   let next = followUp(p, slot, m.time);
   if (next && !fresh && (p.human || m.time < next.from)) next = null;
   if (!next && p.charges[slot] < 1) return fresh && pressAgain(m, p, slot);
+  if (slot === 0 && p.deck && !(p.lock > 0 || p.channel) && !canDeal(m, p)) return false;
   const MOVES = next ? next.spec.kind : p.specs[slot].kind;
   if (slot === 2) {
     if (p.sm & M_ROOT || (p.dash && !(next && next.spec.P.follow.air))) return false;
-    if (p.heavyT >= m.time && (MOVES === 'dash' || MOVES === 'leap' || MOVES === 'blink')) return false;
+    if (p.heavyT >= m.time && (MOVES === 'dash' || MOVES === 'leap' || MOVES === 'blink' || MOVES === 'sleight' || MOVES === 'slide')) return false;
     if (p.channel) p.channel.left = 0;
   } else if (p.lock > 0 || p.channel) return false;
   let spec = next ? next.spec : p.specs[slot];
@@ -560,11 +597,12 @@ export function tryCast(m, p, slot, fresh = true) {
 // Free copy of an ability (echo, items). Movement abilities are not repeated: that would drag the player around.
 // own: the ability repeats itself, so its `echoWith` changes apply.
 export function repeatCast(m, p, slot, mul, delay, own = false) {
+  const again = slot === 0 && p.deck ? p.deck.thrown : null; // the very cards of this attack, not the next ones
   m.after(delay, () => {
     if (p.life !== LIFE.ALIVE || p.sm & M_STUN) return;
     const spec = (own && p.specs[slot].ech) || p.specs[slot];
     if (spec.kind === 'beam' && p.channel) return;
-    execCast(m, p, spec, mul, 1);
+    execCast(m, p, spec, mul, 1, false, again);
   });
 }
 
@@ -591,8 +629,9 @@ function pressAgain(m, p, slot) {
   return true;
 }
 
-function execCast(m, p, spec, mul, depth, big = false) {
+function execCast(m, p, spec, mul, depth, big = false, again = null) {
   const c = makeCtx(m, p, spec, mul, depth);
+  c.again = again;
   c.big = big;
   c.echo = depth > 0;
   if (spec.kind !== 'stealth' && p.sm & M_STEALTH && spec.slot !== 2) m.breakStealth(p, c);
@@ -626,12 +665,12 @@ export function makeCtx(m, p, spec, mul, depth) {
 
 // Context for secondary damage: same owner and slot, other parameters.
 export function subCtx(c, P, x = c.ox, y = c.oy, z = c.oz) {
-  return { p: c.p, spec: c.spec, P, slot: c.slot, mul: c.mul, depth: c.depth + 1, ox: x, oy: y, oz: z, dx: c.dx, dy: c.dy, dz: c.dz, ax: c.ax, ay: c.ay, az: c.az, deploy: c.deploy, held: c.held, soak: c.soak };
+  return { p: c.p, spec: c.spec, P, slot: c.slot, mul: c.mul, depth: c.depth + 1, ox: x, oy: y, oz: z, dx: c.dx, dy: c.dy, dz: c.dz, ax: c.ax, ay: c.ay, az: c.az, deploy: c.deploy, held: c.held, soak: c.soak, use: c.use };
 }
 
 // Point on the ground the caster is aiming at, limited by range and by walls in between.
 const gt = { x: 0, y: 0, z: 0 };
-function groundTarget(m, c, range, full = false, dir = null, phase = false) {
+export function groundTarget(m, c, range, full = false, dir = null, phase = false) {
   const p = c.p;
   let vx = c.ax - p.x;
   let vz = c.az - p.z;
@@ -670,7 +709,7 @@ function groundTarget(m, c, range, full = false, dir = null, phase = false) {
 
 // ---- kinds -----------------------------------------------------------------------------------
 
-function castProjectile(m, c) {
+export function castProjectile(m, c) {
   const P = c.P;
   for (let b = 0; b < P.burst; b++) {
     if (b === 0) volley(m, c);
@@ -739,7 +778,7 @@ function volley(m, c) {
   }
 }
 
-function castHitscan(m, c) {
+export function castHitscan(m, c) {
   const P = c.P;
   for (let b = 0; b < P.burst; b++) {
     if (b === 0) shots(m, c);
@@ -1246,7 +1285,7 @@ function steer(m, p, D, P, el) {
   for (const u of D.load) if (!u.dead && (!u.isPlayer || u.life === LIFE.ALIVE)) shove(m, u, D.vx, D.vz, D.dur - el);
 }
 
-function castBlink(m, c) {
+export function castBlink(m, c) {
   const P = c.P;
   const p = c.p;
   // `back`: return to where the first step of a pair began
@@ -1735,6 +1774,9 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
     case 'lift':
       if (p.isPlayer) for (const u of m.teams[p.team].members) if (u.life === LIFE.DOWNED && Math.hypot(u.x - p.x, u.z - p.z) <= e.r) u.reviveP = Math.max(u.reviveP, e.frac);
       break;
+    case 'luck':
+      if (p.isPlayer) luckEffect(m, e, c, x, y, z);
+      break;
     default:
       throw new Error(`unknown effect ${e.do}`);
   }
@@ -1774,7 +1816,7 @@ function validateParams(errs, w, kind, P) {
   for (const k of LISTS) if (P[k]) validateEffects(errs, `${w}.${k}`, P[k]);
   for (const k in P.bonus || {}) if (!STATUS_IDS.includes(k)) errs.push(`${w}: bonus for unknown status '${k}'`);
   const V = { ...COMMON, ...KINDS[kind].def, set: 0, add: 0, mul: 0, min: 0 };
-  for (const [key, extra] of [['finisher', { every: 3 }], ['follow', { window: 2, air: false }], ['echoWith', {}]]) {
+  for (const [key, extra] of [['finisher', { every: 3 }], ['follow', { window: 2, air: false }], ['echoWith', {}], ['heads', {}], ['tails', {}]]) {
     const o = P[key];
     if (!o) continue;
     for (const k in o) {
@@ -1829,6 +1871,8 @@ export function validateCharacter(ch) {
             else if (k2 === 'with') {
               const ids = Object.values(a.upgrades).flat().map((q) => q.id);
               for (const id in u.mods.with) if (ids.filter((q) => q === id).length !== 1) errs.push(`${uw}: with '${id}' must name exactly one upgrade of this ability`);
+            } else if (k2 === 'cards') {
+              for (const id in u.mods.cards) if (!(ch.cards && ch.cards[id]) || !(u.mods.cards[id] > 0)) errs.push(`${uw}: unknown card '${id}'`);
             } else if (!['set', 'add', 'mul', 'push', 'other'].includes(k2)) errs.push(`${uw}: unknown mod '${k2}'`);
           }
           for (const op of ['set', 'add', 'mul', 'push']) {
@@ -1851,6 +1895,12 @@ export function validateCharacter(ch) {
       }
     });
   });
+  for (const id in ch.cards || {}) {
+    const q = ch.cards[id];
+    if (!q.name || !q.desc || !(q.value > 0)) errs.push(`${ch.id} card ${id}: name, desc and value are required`);
+    validateParams(errs, `${ch.id} card ${id}`, 'deal', { finisher: q.mods });
+  }
+  for (const id in ch.deck || {}) if (!ch.cards[id]) errs.push(`${ch.id}: unknown starting card '${id}'`);
   if (ch.mastery) for (const k in ch.mastery.on || {}) validateEffects(errs, `${ch.id} mastery.${k}`, ch.mastery.on[k]);
   return errs;
 }

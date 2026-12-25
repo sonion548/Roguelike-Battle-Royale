@@ -33,6 +33,8 @@ import { MASTERY_WINS, MODES } from '../constants.js';
 //   utilitySlows            most enemies slowed by one use of your utility
 //   springHealing           health restored to anyone by your utility and special
 //   springWins              matches won while your Tidespring stood
+//   fullDecks               magazines of which every card hit     deckSize   most cards in the deck (both Blackjack)
+//   doublesHit              enemies struck by doubles of his dice        jackpots   three of a kind or better
 //   bigChests, legendChests Large or better, Legendary only      rarities   different item rarities held at the end
 export const MATCH_STATS = [
   'monsterKills', 'bossKills', 'golemKills', 'monsterDamage', 'chests', 'goldEarned', 'goldSpent',
@@ -42,6 +44,7 @@ export const MATCH_STATS = [
   'multiHit', 'distance', 'stormSeconds', 'items', 'legendaries', 'upgrades', 'roundsWon',
   'farMonsterKills', 'golemBlasts', 'campsCleared', 'campsBurned', 'closeTaken', 'multiSpecial', 'burning', 'dashHits',
   'backHits', 'bestDeploy', 'utilitySlows', 'springHealing', 'springWins', 'bigChests', 'legendChests', 'rarities',
+  'fullDecks', 'doublesHit', 'deckSize', 'jackpots',
 ];
 
 // Ids are `<char>_ach<slot>`; the alternate ability for that slot sets `unlock` to it. `unlocks` (the ability
@@ -78,6 +81,11 @@ export const ACHIEVEMENTS = [
   A('maren', 1, 'Wellspring', 'As Maren, restore 800 health with Riptide and Tidespring. Your own health counts too.', { scope: 'char', stat: 'springHealing', min: 800 }),
   A('maren', 2, 'Collector', 'As Maren, hold 8 items of at least 3 rarities when your match ends, however it ends.', { scope: 'match', stat: 'items', min: 8, also: [{ stat: 'rarities', min: 3 }] }),
   A('maren', 3, 'High Tide', 'As Maren, win a battle royale or a 1v1 with your Tidespring standing as the last enemy falls.', { scope: 'char', stat: 'springWins', min: 1 }),
+
+  A('blackjack', 0, 'Full Deck', 'As Blackjack, hit an enemy with every single card of one magazine.', { scope: 'match', stat: 'fullDecks', min: 1 }),
+  A('blackjack', 1, 'Seeing Double', 'As Blackjack, hit 15 enemies with doubles from your Loaded Dice.', { scope: 'char', stat: 'doublesHit', min: 15 }),
+  A('blackjack', 2, 'Card Collector', 'As Blackjack, grow your deck to 20 cards in one match.', { scope: 'match', stat: 'deckSize', min: 20 }),
+  A('blackjack', 3, 'Three of a Kind', 'As Blackjack, hit the jackpot of your slot machine twice.', { scope: 'char', stat: 'jackpots', min: 2 }),
 ];
 
 export const ACHIEVEMENT_BY_ID = {};
@@ -91,7 +99,7 @@ export function newLifetime() {
 }
 
 // Stats where a career total makes no sense keep their best value instead of a sum.
-const MAX_STATS = new Set(['longestKill', 'bestStreak', 'multiHit', 'items', 'legendaries', 'upgrades', 'multiSpecial', 'burning', 'bestDeploy', 'utilitySlows', 'rarities']);
+const MAX_STATS = new Set(['longestKill', 'bestStreak', 'multiHit', 'items', 'legendaries', 'upgrades', 'multiSpecial', 'burning', 'bestDeploy', 'utilitySlows', 'rarities', 'deckSize']);
 
 function addTotals(prev, r) {
   const p = prev || newTotals();

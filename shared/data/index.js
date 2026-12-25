@@ -7,6 +7,7 @@ import cinder from './characters/cinder.js';
 import rivet from './characters/rivet.js';
 import nyx from './characters/nyx.js';
 import maren from './characters/maren.js';
+import blackjack from './characters/blackjack.js';
 
 export * from './ids.js';
 export * from './items.js';
@@ -14,7 +15,7 @@ export * from './boosts.js';
 export * from './monsters.js';
 export * from './achievements.js';
 
-export const CHARACTERS = { warden, kestrel, cinder, rivet, nyx, maren };
+export const CHARACTERS = { warden, kestrel, cinder, rivet, nyx, maren, blackjack };
 
 export const ABILITIES = {};
 for (const cid of CHAR_IDS) {

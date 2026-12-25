@@ -11,7 +11,7 @@ const only = process.argv.slice(2).find((a) => !a.startsWith('-')) || '';
 const COMPLETE = CHAR_IDS.filter((c) => !(CHARACTERS[c].todo || []).length);
 
 // ---- shape -----------------------------------------------------------------------------------
-assert.equal(CHAR_IDS.length, 6);
+assert.equal(CHAR_IDS.length, 7);
 assert.ok(COMPLETE.includes('warden') && COMPLETE.includes('cinder'), 'two characters are complete');
 const achById = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
 const seen = new Set();

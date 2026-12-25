@@ -2,6 +2,7 @@
 // here, so new kits work as soon as they are authored. Also: how it judges level-up cards and items.
 import { ITEMS } from '../../shared/data/index.js';
 import { buildSpec, maxCharges, upgradeById } from './abilities.js';
+import { deckGain } from './deck.js';
 
 const GUARD_BUFFS = { armor: 0.6, invuln: 1.5, regen: 0.8 };
 const POWER_BUFFS = { power: 1, swift: 0.8 };
@@ -81,6 +82,34 @@ export function studyAbility(spec) {
       if (P.gravity) k.reach = Math.min(k.reach, Math.max(8, (P.speed * P.speed * 0.85) / P.gravity));
       if (P.splash) k.reach += P.splash * 0.3;
       break;
+    // Blackjack: averages of what his luck brings
+    case 'deal':
+      dmg = (spec.worth || 1) * P.hand * (P.hand > 1 ? 0.95 : 1);
+      k.speed = P.speed;
+      k.reach = P.hand > 1 ? 26 : 45;
+      break;
+    case 'dice':
+      dmg = (P.dmg + P.pip * 3.5 * P.dice) * 1.15 * (P.giant || 1) + P.rain * 3;
+      k.speed = P.giant ? 0 : P.speed;
+      k.delay += P.giant ? 0.7 : 0;
+      k.gravity = P.gravity;
+      k.splash = P.splash + P.pipR * 3.5 * P.dice;
+      k.reach = 38;
+      break;
+    case 'coin':
+      dmg = 2.1 * P.coins * (P.coins > 1 ? 0.65 : 1) * (1 + (P.toss - 1) * 0.3);
+      k.reach = P.range * 0.95;
+      break;
+    case 'reels':
+      dmg = 3.2 * P.pay * (P.reels / 3) * (1 + P.twice + P.bandit * 2);
+      k.delay += 0.9;
+      k.reach = 30;
+      break;
+    case 'stand':
+      dmg = 3 + P.shower * 20;
+      k.delay += 1.3;
+      k.reach = 32;
+      break;
     case 'hitscan':
       dmg = P.dmg * (1 + (P.count - 1) * 0.35) * P.burst;
       k.reach = Math.min(P.range, 75);
@@ -117,7 +146,7 @@ export function studyAbility(spec) {
       k.delay += P.delay;
       k.reach = P.r * 0.85;
       break;
-    case 'dash':
+    case 'dash': case 'slide':
       dmg = (P.hitR > 0 ? P.dmg : 0) + (P.r > 0 ? P.landDmg : 0);
       k.move = P.dist;
       k.moveAim = P.dir === 'aim';
@@ -130,7 +159,7 @@ export function studyAbility(spec) {
       k.delay += P.dur;
       k.reach = P.dist + P.r * 0.4;
       break;
-    case 'blink':
+    case 'blink': case 'sleight':
       dmg = P.r > 0 ? P.dmg : 0;
       k.move = P.range;
       k.ground = true;
@@ -273,6 +302,7 @@ export function cardValue(p, kit, card, duel) {
   const tags = tagsOf(u);
   for (const s of tags.needs) if (kit.gives.has(s)) v *= 1.15;
   for (const s of tags.gives) if (kit.needs.has(s)) v *= 1.15;
+  if (u.mods.cards) v *= 1 + Math.max(0, Math.min(0.6, deckGain(p, u.mods.cards) * 1.5)); // playing cards for his deck
   if (have.length) v *= 1 + 0.06 * have.length; // build on what is already strong
   return v;
 }

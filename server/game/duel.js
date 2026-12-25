@@ -6,6 +6,7 @@
 import { LIFE, MAX_LEVEL } from '../../shared/constants.js';
 import { clearStatuses } from './combat.js';
 import { maxCharges } from './abilities.js';
+import { resetDeck } from './deck.js';
 import { clearOffers, queueOffer } from './offers.js';
 import { recompute } from './stats.js';
 import { initStorm } from './storm.js';
@@ -48,6 +49,7 @@ export function startRound(m, again = false) {
     p.lastFight = -99;
     recompute(p);
     refresh(p);
+    resetDeck(m, p); // every card he owns, freshly shuffled
     m.teleport(p, s.x, m.world.groundAt(s.x, s.z, 1e3) + 0.05, s.z);
     p.yaw = Math.atan2(-s.x, -s.z);
     clearOffers(p);

@@ -4,6 +4,7 @@
 import { RARITIES, TIER_UNLOCK_LEVEL } from '../../shared/constants.js';
 import { BOOSTS, ITEMS, ITEMS_BY_RARITY } from '../../shared/data/index.js';
 import { maxCharges, rebuildSpecs, upgradeById } from './abilities.js';
+import { syncDeck } from './deck.js';
 import { recompute } from './stats.js';
 
 const TIER_WEIGHT = [0, 100, 55, 28, 12];
@@ -29,7 +30,7 @@ function nextOffer(m, p) {
 export function sendOffer(m, p) {
   const o = p.offer;
   if (!o) return;
-  const cards = o.cards.map((c) => ({ id: c.id, name: c.name, desc: c.desc, tier: c.tier, rarity: c.rarity, slot: c.slot, icon: c.icon }));
+  const cards = o.cards.map((c) => ({ id: c.id, name: c.name, desc: c.desc, tier: c.tier, rarity: c.rarity, slot: c.slot, icon: c.icon, add: c.add || [], addN: c.addN || [] }));
   m.sendTo(p, { t: 'offer', offerId: o.id, kind: o.kind, cards, left: o.deadline ? Math.max(0, Math.round((o.deadline - m.time) * 10) / 10) : -1 });
 }
 
@@ -86,7 +87,7 @@ function upgradeCard(m, p, o, used) {
   used.add(`${o.slot}:${o.tier}:${q}`);
   const ab = p.abilities[o.slot];
   const u = upgradeById(ab, o.tier, q);
-  return { id: `${ab.id}:${o.tier}:${q}`, name: u.name, desc: u.desc, tier: o.tier, rarity: '', slot: o.slot, icon: ab.id, option: q };
+  return { id: `${ab.id}:${o.tier}:${q}`, name: u.name, desc: u.desc, tier: o.tier, rarity: '', slot: o.slot, icon: ab.id, option: q, add: Object.keys(u.mods.cards || {}), addN: Object.values(u.mods.cards || {}) };
 }
 
 function rollItems(m, p) {
@@ -126,6 +127,7 @@ export function takeUpgrade(m, p, slot, tier, option) {
   const full = p.charges.map((c, s) => c >= maxCharges(p, s));
   p.upgrades[slot][tier] = option;
   rebuildSpecs(p);
+  if (p.deck) syncDeck(m, p); // the playing cards it brings, right away
   p.charges = p.charges.map((c, s) => (full[s] ? maxCharges(p, s) : Math.min(c, maxCharges(p, s))));
   m.stats(p, 'upgrades', 1);
   return true;

@@ -28,6 +28,7 @@ import { DEPLOY_IDS, ITEMS, MONSTER_SCALING } from '../../shared/data/index.js';
 import { handleCasting, runEffects, tickCooldowns, updateAuras, updateChannel, updateDash } from './abilities.js';
 import { BotBrain } from './bots.js';
 import { clearStatus, clearStatuses, isHostile, tickStatuses, M_STEALTH } from './combat.js';
+import { sendDeck, tickDeck } from './deck.js';
 import { endRound, sendRound, settleRound, startRound, updateDuel } from './duel.js';
 import { expireDeploy, updateDeploys, updateProjectiles, updateZones } from './entities.js';
 import { bleed, dropItem, dropLoot, endRise, goDown, interact, updatePickups } from './interact.js';
@@ -218,6 +219,7 @@ export class Match {
     this.sendIntro(p, false);
     if (!this.mode.br) sendRound(this, p);
     sendOffer(this, p);
+    if (p.deck) p.deck.sent = p.deck.sentDeck = ''; // both messages again
     return true;
   }
 
@@ -292,6 +294,7 @@ export class Match {
       for (const p of this.players) {
         if (!p.human || p.left) continue;
         this.sendTo(p, buildSnapshot(this, p));
+        if (p.deck) sendDeck(this, p);
         if (p.life === LIFE.DEAD && this.tickNo % 4 === 0) {
           const t = targetMsg(this, p);
           if (t) this.sendTo(p, t);
@@ -529,6 +532,7 @@ export class Match {
     if (p.dash) updateDash(this, p, dt);
     if (p.life !== LIFE.ALIVE) return;
     tickCooldowns(p, dt);
+    if (p.deck) tickDeck(this, p, dt);
     if (p.auras.length) updateAuras(this, p, dt);
     if (p.channel) updateChannel(this, p, dt);
     if (!this.locked && !this.frozen) handleCasting(this, p, btn);

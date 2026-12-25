@@ -246,6 +246,7 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
     opts.crit = crit;
     opts.depth = c.depth;
     opts.deploy = c.deploy;
+    opts.use = c.use || null;
     dealt = hurt(m, p, u, p.dmg * coef * k * outgoing(p), opts, x, y, z);
     if (dealt < 0) return 0; // blocked
   }
@@ -274,7 +275,12 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
   }
   return dealt;
 }
-const opts = { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false };
+const opts = { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false, use: null };
+
+// The house limit: whatever shares one `use` (a card with everything it sets off, one throw, spin or hand) takes at most
+// this share of a player's maximum health, barrier included. A context without `use` has no limit.
+export const HOUSE_LIMIT = 0.75;
+export const houseLimit = () => new Map(); // target id -> damage taken so far
 
 // Style statistics of a direct hit with an ability.
 function styleStats(m, p, u) {
@@ -303,7 +309,7 @@ function outgoing(p) {
 // Applies an amount of damage. src may be null (storm). Returns damage dealt, or -1 if it was blocked.
 export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   if (u.dead || u.life === LIFE.DEAD || u.falling || m.frozen || !(amount > 0)) return 0;
-  const { crit, dot, slot, raw, depth, deploy } = o; // `o` is reused by nested calls, so copy it first
+  const { crit, dot, slot, raw, depth, deploy, use } = o; // `o` is reused by nested calls, so copy it first
   if (!raw) {
     if (u.sm & M_INVULN || u.dropping) return 0;
     amount *= 1 + statusPower(u, 'vuln');
@@ -318,6 +324,12 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
         if (amount <= 0) return -1;
       }
     }
+  }
+  if (use && u.isPlayer) {
+    const had = use.get(u.id) || 0;
+    amount = Math.min(amount, u.maxHp * HOUSE_LIMIT - had);
+    if (amount <= 1e-6) return 0;
+    use.set(u.id, had + amount);
   }
   const before = u.hp;
   let left = amount;

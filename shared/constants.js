@@ -31,7 +31,7 @@ export const RARITY_COLORS = { common: '#d7dde3', rare: '#4aa3ff', epic: '#b65cf
 export const RARITY_LABELS = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
 
 // Input button bitmask sent by the client.
-export const BTN = { PRIMARY: 1, SECONDARY: 2, UTILITY: 4, SPECIAL: 8, INTERACT: 16 };
+export const BTN = { PRIMARY: 1, SECONDARY: 2, UTILITY: 4, SPECIAL: 8, INTERACT: 16, RELOAD: 32 }; // RELOAD: Blackjack shuffles his deck early
 
 // Entity kinds used in snapshots.
 export const KIND = { PLAYER: 0, MONSTER: 1, PROJECTILE: 2, ZONE: 3, DEPLOY: 4, PICKUP: 5 };

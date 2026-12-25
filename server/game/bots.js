@@ -1017,6 +1017,7 @@ export class BotBrain {
   // Healing, shields and cover for ourselves and friends outside of shooting range.
   selfCare(running = false) {
     const { m, p } = this;
+    if (p.deck && p.deck.reload <= 0 && p.deck.left.length < p.deck.all.length * 0.6) p.input.btn |= BTN.RELOAD;
     if (m.time < this.useT || p.lock > 0) return;
     this.useT = m.time + 0.35;
     const hp = p.hp / p.maxHp;
@@ -1078,6 +1079,8 @@ export class BotBrain {
     let ideal = this.ideal;
     for (const a of p.auras) if (a.c.P.r > 0 && a.c.P.dps > 0) ideal = Math.min(ideal, a.c.P.r * 0.6);
     if (u.isMonster && !kit.melee) ideal = Math.min(ideal, 14);
+    // Hit or Stand goes off around him: walk in while it is ready or running
+    if (p.luck && kit.slots[3].kind === 'stand' && u.isPlayer && (p.luck.stand || (d < 14 && p.charges[3] > 0 && p.hp > p.maxHp * 0.4))) ideal = Math.min(ideal, 4.5);
     const gap = d - (u.radius - 0.5);
     this.sideT -= dt;
     if (this.sideT <= 0) {
@@ -1200,6 +1203,17 @@ export class BotBrain {
     for (let q = 3; q >= 0; q--) {
       const k = kit.slots[q];
       if (k === main) continue;
+      if (q === 3 && p.luck && p.luck.stand) {
+        // one more card? Stops about five short of the limit, later if a bust is forgiven
+        const s = p.luck.stand;
+        if (s.total <= s.limit - (s.soft ? 3 : 6) + (s.aces ? 2 : 0) && !(p.btnWas & BTN.SPECIAL)) return this.press(k, this.aimX, this.aimY, this.aimZ);
+        continue;
+      }
+      // out of cards: slide, which shuffles at once
+      if (k.kind === 'slide' && real && p.deck && (p.deck.reload > 0.4 || p.deck.left.length < p.deck.all.length * 0.7) && this.ready(q)) {
+        this.leapAlong(nz * this.side, -nx * this.side);
+        return;
+      }
       if (!this.ready(q)) {
         if (this.again(q, gap)) return this.press(k, this.aimX, this.aimY, this.aimZ);
         continue;

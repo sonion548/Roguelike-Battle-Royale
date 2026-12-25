@@ -13,6 +13,7 @@ import { BTN, CHEST_TYPES, LIFE, RARITIES } from '../../shared/constants.js';
 import { ITEMS, ITEM_IDS, ITEMS_BY_RARITY } from '../../shared/data/index.js';
 import { makeEvent } from '../../shared/protocol.js';
 import { applyStatus, clearStatus } from './combat.js';
+import { resetDeck } from './deck.js';
 import { runHooks } from './items.js';
 
 export const REVIVE_TIME = 4;
@@ -78,6 +79,7 @@ function revive(m, u, by) {
   u.lastHitBy = null;
   u.riseT = m.time + 1;
   applyStatus(m, u, 'invuln', 1, 0, u);
+  resetDeck(m, u);
   m.stats(by, 'revives', 1);
   m.push(makeEvent('revive', by.id, u.id, u.x, u.y, u.z), 0);
   m.fx('revive', by.id, u.x, u.y, u.z, u.x, u.y, u.z, 2);

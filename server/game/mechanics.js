@@ -4,6 +4,7 @@ import { LIFE, clamp, DT } from '../../shared/constants.js';
 import { startDash } from '../../shared/movement.js';
 import { M_INVULN, addBarrier, hasStatus, hurt, isHostile, pullTo } from './combat.js';
 import { areaTick, burst, runEffects, subCtx, subParams } from './abilities.js';
+import { cardHit } from './deck.js';
 import { spawnProjectile } from './entities.js';
 
 const BURN = 0; // index of 'burn' in STATUS_IDS (combat.js and this file import each other, so it cannot be looked up here)
@@ -228,6 +229,7 @@ export function afterHit(m, c, u, x, y, z, info) {
   if (c.depth === 0) c.nHit = (c.nHit || 0) + 1;
   // healing beyond full health turns into barrier, up to a share of maximum health
   if (c.P.overheal && info.dealt > 0 && p.hp >= p.maxHp - 0.5 && p.barrier < p.maxHp * c.P.overheal) addBarrier(m, p, Math.min(info.dealt * c.P.lifesteal, p.maxHp * c.P.overheal - p.barrier), p);
+  if (p.deck) cardHit(m, c, u, x, y, z, info);
   if (!p.imbues || c.deploy || !c.spec || c.P !== c.spec.P) return;
   for (let i = p.imbues.length - 1; i >= 0; i--) {
     const q = p.imbues[i];

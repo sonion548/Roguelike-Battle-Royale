@@ -126,12 +126,17 @@ test('ability kinds nobody has yet are understood from their numbers', () => {
     buff: [3, 12, { dur: 4, onCast: [{ do: 'barrier', pct: 0.2 }] }], dash: [2, 5, { dist: 9, dir: 'aim', dmg: 1, hitR: 1.5 }], leap: [2, 6, {}], blink: [2, 6, { r: 4, dmg: 1.2, toAim: true }],
     zone: [1, 6, { r: 5, dps: 1, dur: 3 }], deploy: [3, 14, { attack: { dmg: 0.3 } }], melee: [0, 0.6, { dmg: 1 }], projectile: [0, 0.5, { dmg: 1 }],
   };
+  // these need a deck of cards, so only Blackjack can have them
+  const lucky = { deal: [0, 0.4, {}], dice: [1, 6, {}], coin: [1, 6, ABILITIES.blackjack_coin.params], sleight: [2, 6, {}], slide: [2, 6, ABILITIES.blackjack_shuffle.params], reels: [3, 14, {}], stand: [3, 14, { r: 7, dmg: 1.8 }] };
+  Object.assign(made, lucky);
   assert.deepEqual(Object.keys(made).sort(), Object.keys(KINDS).sort(), 'one example per kind');
   for (const kind in made) {
     const [slot, cd, params] = made[kind];
     // a melee kit for the short-range kinds, a bow for the rest
-    const char = ['nova', 'cone', 'melee', 'pull', 'blink', 'dash', 'leap'].includes(kind) ? 'warden' : 'kestrel';
+    const char = lucky[kind] ? 'blackjack' : ['nova', 'cone', 'melee', 'pull', 'blink', 'dash', 'leap'].includes(kind) ? 'warden' : 'kestrel';
+    const seen = seed;
     const r = tryAbility(char, slot, undefined, { ...base, slot, cd, kind, params });
+    if (lucky[kind]) seed = seen; // the scenes further down keep their seeds
     say(kind.padEnd(12), `used ${r.uses}, damage ${Math.round(r.dealt)}, healing ${Math.round(r.heal)}`);
     assert.ok(r.uses >= 1, `${kind} is used`);
     if (kind === 'heal') assert.ok(r.heal > 20, 'heals when hurt');
