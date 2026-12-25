@@ -77,7 +77,7 @@ deck. The offer has to say which card it adds and what that card does.
 - **Jackpot** (default): three reels spin for under a second and stop one after another. Four symbols, each with its own
   attack: Bomb, Heart, Bolt, Crown. Two of a kind is stronger, three of a kind is the jackpot (1 in 16) and is seen and heard
   far away.
-- **Twenty-One** needs no second name, so the alternate is **Hit or Stand**: each press draws a number card and adds to a total that
+- **Hit or Stand** (alternate): each press draws a number card and adds to a total that
   floats over his head; wait, and he stands. The closer to 21, the bigger the blast around him; exactly 21 is devastating. Over
   21 he is bust: a small blast and a barrier as a consolation. Enemies can see the total and run, or gamble that he busts.
 
