@@ -23,8 +23,11 @@
 //   mul: { path: number },  then all muls
 //   push: { path: [EFFECT...] },                              append to any effect list, e.g. 'attack.onHit'
 //   onCast|onHit|onCrit|onKill|onEnd|onTick|onAlly|onCatch: [EFFECT...]     shorthand for push
-//   other: { slot, cdMul?, dmgMul? }                          also change another slot
+//   other: { slot, cdMul?, dmgMul?, onHit?: [EFFECT...] }     also change another slot; takes any effect list
+//   with: { otherUpgradeId: { set, add, mul, onHit... } }     extra changes when that upgrade of this ability is owned too
 // }
+// Use `with` wherever two upgrades would fight over one parameter, or one of them changes `kind`; an empty object
+// says "looked at, the higher tier wins". test/sim-kits-combos.mjs checks all pairs and all 81 full sets for that.
 // Paths: 'cd', 'charges' and 'kind' are the ability's own fields, everything else lives in params; dots go
 // deeper ('attack.dmg', 'aura.r', 'bonus.burn'). Changing 'kind' is allowed: shared parameters stay, those the new
 // kind does not know are dropped, and its defaults fill in the rest.
@@ -43,16 +46,26 @@
 // execute 0        +fraction damage to targets below 35% health
 // bonusFull 0      +fraction to targets above 90% health
 // bonusSelfLow 0   +fraction scaled by YOUR missing health (full value at 0 hp)
-// bonusFar 0       +fraction reached at 40 m;  bonusClose 0  +fraction within 5 m
+// bonusFar 0       +fraction reached at 40 m;  bonusClose 0  +fraction within closeR 5 m;  tip 0  in the last third of the range
+// bonusLow 0       +fraction scaled by the TARGET's missing health;  bonusFresh 0  target not hurt by anyone for 3 s
+// bonusLone 0      +fraction if no other enemy is within 9 m of it;  bonusCross 0  if another ability of yours lit it
 // bonus {}         +fraction per status on the target: { burn: 0.3, chill: 0.2 }
 // ramp 0           +fraction for each earlier hit on the same target (max rampMax 5, lost after 3s without a hit)
 // refund 0         chance that a cast does not use a charge
 // invuln 0         seconds of invulnerability from the cast
-// echo 0           cast again automatically this many times (echoDelay 0.25, echoMul 0.6 damage)
+// overheal 0       lifesteal at full health becomes barrier, up to this share of maximum health
+// echo 0           cast again automatically this many times (echoDelay 0.25, echoMul 0.6 damage; echoWith {...} changes it)
+// finisher null    { every 3, ... }: every nth cast is different (forgotten after 3 s of rest)
+// follow null      { window 2, air false, ... }: a free second use within `window` s; needs a new press, shown as a charge
+//                  echoWith, finisher and follow hold { set, add, mul, min } of parameters and extra effect lists. Counters
+//                  (`every`) are shared with the normal cast. min = lower the parameter to this if it is higher.
 // proc 1           multiplier for item on-hit chances (use < 1 on rapid hits)
 // EFFECT lists     onCast (at the caster), onHit (each enemy damaged), onCrit, onKill (kills or downs, also by
 //                  this ability's burns, zones and deployables), onEnd (projectile stops, dash or leap ends, blink arrives,
-//                  zone / buff / deployable expires, beam ends)
+//                  zone / buff / deployable expires, beam ends), onArrive (somebody dragged or carried has arrived),
+//                  onMiss (a pull caught nobody), onCross (crossing projectiles meet), onPulse (buff: twice a second, on you),
+//                  onHurt (buff: an enemy hit you; it is the target). A shot that passes through enemies does its splash,
+//                  split and onEnd once, at the first enemy struck.
 //
 // ---- KINDS -----------------------------------------------------------------------------------
 // projectile  projectile (PROJECTILE_IDS), speed 45, range 60, r 0.3 (hit radius), count 1, spread 8 (fan, total
@@ -61,24 +74,42 @@
 //             homing 0 (turn rate rad/s, 2 soft, 8 hard), splash 0 (explosion radius at impact, splashDmg = coefficient,
 //             0 = same as dmg), split 0 (shards released at impact, splitDmg 0.35), returns false (flies back and hits
 //             again at returnMul 1 of the damage; onEnd runs where it turns, onCatch when it reaches you), trail null (ZONE object left every 3 m)
-// hitscan     range 60, count 1, spread 8 (fan), scatter 0, pierce 0, r 0.25, burst 1, burstGap 0.08
+//             endAim false (true: ends or turns at the aim point; 'pass': does its onEnd there and flies on),
+//             pierceRamp 0 (+damage per enemy passed), widen 0 (+fraction of r by the end), hug false (runs along the ground),
+//             seek '<status>' (homing prefers those), rehit 0 (homing: turns round this often to strike the same enemy
+//             again, x rehitMul), orbit 0 (s it circles you after the catch, orbitDmg 0.6 every 0.6 s),
+//             fuel 0 (+m of splash per burning enemy in it, up to 3), cross 0 (count 2+: paths meet at this distance, -1 = aim
+//             point), wings 0 (extra shots per side that close in on the aim point: wingSpread 70, wingMul 0.3)
+// hitscan     range 60, count 1, spread 8 (fan), scatter 0, pierce 0, r 0.25, burst 1, burstGap 0.08, pierceRamp 0,
+//             focus 0 (rays start this many metres apart and meet at the aim point)
 // melee       range 3.2, arc 120, hits 1, hitGap 0.14, lunge 0 (forward impulse m/s)
 // cone        range 9, arc 45, hits 1, hitGap 0.12  (like melee but aimed in 3D: breath, spray, shotgun)
-// pull        range 14, arc 30, strength 14: yanks enemies in the cone to you; dmg
+// pull        range 14, arc 30, stop 2: drags everyone in the cone until they stand `stop` metres from you, whatever they were
+//             doing; gather 0 (> 0: all to one spot this far ahead); dmg on the way, then onArrive
 // zone        zone (ZONE_IDS), range 30 (0 = own feet), r 4, delay 0.5 (telegraph), dmg (hit when it lands), dur 0,
 //             tick 0.5, dps 0 (coefficient per second), heal 0 (coefficient per second to allies), pull 0 (m/s to centre),
 //             follow false (moves with you), strikes 1, strikeGap 0.25, scatter 0 (random offset in metres),
 //             onTick (each enemy each tick), onAlly (each ally each tick). onHit runs on the landing hit.
+//             ring 0 (strikes stand on a circle), stack 1 (how many overlapping patches of one cast hurt an enemy per tick),
+//             drift 0 (m/s towards your aim), grow 0 (metres over its life), blocks false (stops enemy projectiles from
+//             outside), rim 0 (drags back whoever is in the outer third)
 // beam        hold to channel: dur 2, tick 0.15, range 22, r 0.4, dmg per tick, pierce 9, rampUp 0 (extra fraction
-//             reached at the end), moveMul 0.6
+//             reached at the end), moveMul 0.6, count, focus, pierceRamp as above. Letting go early refunds 80% of the unused
+//             cooldown. In slot 0 attack speed makes it tick faster, and onCast runs on every tick
 // chain       range 26, jumps 3, jumpR 9, falloff 0.85: instant arc to the enemy nearest your aim, then on
 // nova        r 6, delay 0, pulses 1, pulseGap 0.5: burst around you
 // dash        dist 8, dur 0.2, dir 'move' | 'aim', up 0, hitR 1.3 (contact radius for dmg), stopOnHit false,
-//             r 0 + landDmg 0 (burst where it ends), trail null (ZONE object left every 2.5 m)
+//             r 0 + landDmg 0 (burst where it ends), trail null (ZONE object left every 2.5 m), carry 0 (takes this many
+//             enemies along, then onArrive), steer 0 (rad/s towards the aim), rehit 0 (s until it can hit the same enemy again)
+//             onAlly: each ally passed within 3 m
 // leap        dist 13, dur 0.65, toAim true (land on the aim point if closer), r 4, landDmg 1 (burst on landing), hitR 0
+//             grab 0 (carries the nearest enemy within this many metres along)
 // blink       range 9, toAim false, r 0 + dmg (burst on arrival). onCast happens at the old place, onEnd at the new one
+//             dir 'aim' | 'move', phase false (through walls), back false (for `follow`: to where the first step began)
 // buff        dur 5, pulse 0.5, r 0. Put the buffs in onCast. While active, each pulse gives enemies within r `dps` and
-//             onTick, allies within r `heal` and onAlly. onEnd when it ends
+//             onTick, allies within r `heal` and onAlly. onEnd when it ends. grow 0 (metres of r over its life),
+//             press false (pressing again ends it), saves false (a killing blow ends it instead of you),
+//             endDmg 0 in endR 5 when it ends (endKnock, endFx), up to x endTop by endBy 'held' (time) | 'soak' (damage taken)
 // stealth     like buff plus: invisible for dur, haste 0.25, ambush 0.5 (next damaging ability +50%); attacking reveals
 // heal        heal 0 (coefficient), healPct 0 (of target max health), range 0, r 0, dur 0 (spread over time)
 //             range 0 = yourself and allies within r; range > 0 = ally nearest your aim, else yourself
@@ -86,34 +117,68 @@
 //             height 1.2, speed 0 (> 0: follows you and chases), taunt false (monsters prefer it),
 //             attack null | { dmg, every 0.6, range 22, projectile 'nail', speed 45, splash 0, count 1, spread 8, pierce 0,
 //             homing 0, ricochet 0, onHit [] }, aura null | { r 6, every 0.5, dps 0, heal 0, pull 0, onTick [], onAlly [] }
+//             calls 0 (pressing again calls it to you, this often; onEnd runs where it stood), link 0 (coefficient per second
+//             on the line between two of them)
 // summon      deploy with speed 8 and an attack
 // trap        deploy, range 8, arm 0.7, triggerR 2.4, r 4, dmg, max 3, dur 45: hidden from enemies beyond 9 m,
 //             bursts when an enemy steps close (onHit for each)
 //
-// ZONE object (trail and effect 'zone'): { zone, r 3, delay 0, dur 3, tick 0.5, dps 0, dmg 0, heal 0, pull 0, onTick, onAlly }
+// ZONE object (trail and effect 'zone'): { zone, r 3, delay 0, dur 3, tick 0.5, dps 0, dmg 0, heal 0, pull 0, onTick, onAlly,
+//   follow, grow, blocks, rim, knock, knockUp }. Patches of one upgrade burn an enemy once per tick, however many overlap.
 //
 // ---- EFFECTS (objects in the effect lists) -----------------------------------------------------
 // Fields on all: do; chance 1; icd 0 (min seconds between triggers; all: true lets every target of the same moment
-//   through); every 0 (only each Nth trigger, counted over all targets);
+//   through); every 0 (only each Nth trigger, counted over all targets, or for each one with per: 'target');
+//   tcd 0 (min seconds between triggers on one enemy); max 0 (triggers at the same moment); one false (stays with one enemy);
+//   use '<mark>' (needs and spends one mark of that name)
+//   scale: 'soak' | 'held' | 'barrier' (40% of max health = full) | 'missing' (your health) | 'far' (40 m) | 'hits' (3 enemies
+//   struck by this cast) | 'burning' (1 to 4 enemies) with top: the multiplier reached at full.
+//   Auras, zones and buffs tick every 0.5 s: an icd there must be a multiple of that (checked).
 //   if: '<status>' (target has it) | 'low' (target < 35%) | 'full' (> 90%) | 'selfLow' (you < 40%) | 'barrier' (you have
-//       barrier) | 'player' | 'monster' | 'crit' | 'air' (you are airborne) | 'downed'
+//       barrier) | 'player' | 'monster' | 'crit' | 'air' (you are airborne) | 'downed' | 'half' (just fell below half health)
+//       | 'back' (projectile on its way back) | 'finisher' | 'close' (5 m) | 'far' (25 m) | 'still' (you stand still) | 'direct'
+//       (not a burn, bleed or storm) | 'spot' (landed within 4 m of your previous one, 3 s ago at most) | 'solo' | 'company'
+//       (no ally / an ally near) | 'wall' | 'open' (a carried enemy hit a wall / did not) | 'carried' | 'loose' (grabbed by
+//       this leap / not) | 'mark:<name>' (target has your mark) | 'self:<status>' (you have it)
 //   at: 'self' to place area effects on the caster instead of the point where it happened
 // Targeting the enemy that was hit:
 //   status {id, dur 3, power}   see STATUS below        dmg {dmg}              extra damage
-//   knock {v 8, up 3}           push away               pull {v 10}            pull towards you
+//          orDmg 0: damage instead, if the target was stunned or rooted so recently that it would last under 0.2 s
+//   knock {v 8, up 3, wallDmg 0}  push away             pull {v 10}            a tug towards you
+//   drag {stop 2.5, onArrive}   really brings it to you   halt {}              stops its dash or leap
+//   ground {dur 2}              no dash, leap or blink    strip {frac 0.5, keep 0}  tears off barrier, keep = share for you
+//   mark {id, n 1, max 5, dur 6, full []}   your counter on this enemy; at max it is spent and `full` runs
+//   later {after 1, then []}    runs `then` on it (or at the place) after a while
+//   attach {dur 4, tick 0.5, len 0, dps 0, flee 0, onTick []}  a chain between you: len > 0 = leash in metres, flee = extra
+//                               dps while it moves away
+//   thorns {share}              in onHurt: that share of the damage goes back
 //   cull {below 0.12}           finish targets under that fraction of health (not bosses)
-//   spread {id, r 6}            copy a status of the target to enemies nearby
-//   detonate {id, dmg 0.3, r 0} consume a damage status: dmg x (seconds left x stacks), in radius r if > 0
+//   spread {id, r 6, lone 0, loneMax 0.9}  copy a status of the target to enemies nearby; lone: with nobody near it grows
+//   detonate {id, dmg 0.3, r 0, cap 0} consume a damage status: dmg x (seconds left x stacks), in radius r if > 0
 // At the point:
-//   explode {r 3, dmg, knock 0, fx, onHit []}           zone {ZONE object fields, follow false}
+//   explode {r 3, dmg, knock 0, knockUp 0, cap 0, fx, onHit []}   cap: hits per enemy per second
+//   zone {ZONE object fields}
 //   shards {projectile, count 3, dmg, speed 28, range 16, r 0.3, homing 0, splash 0, pierce 0, aim 'around'|'forward'|'nearest', onHit []}
-//   chain {dmg, jumps 3, r 9, onHit []}                 deploy {deploy params, plus kind 'deploy'|'trap'|'summon'}
+//          cap 2 (hits per enemy, 0 = any), arm 0 (s before it can hit), up 0.04, ricochet, hug, returns, returnMul, trail,
+//          onEnd, onCatch. Straight shards spare the enemy they came from, homing ones may turn round to it
+//   chain {dmg, jumps 3, r 9, self false, onHit []}  goes to somebody else if anyone is in reach (self: starts at the target)
+//                   deploy {deploy params, plus kind 'deploy'|'trap'|'summon'}
 // On yourself:
 //   buff {id, dur 3, power, r 0}      friendly status, r > 0 also for allies nearby
-//   heal {heal 0, pct 0, r 0}         barrier {pct 0, amount 0 (coefficient), r 0}      cleanse {r 0}
+//   (dur 0 = as long as the ability; ambush on stealth: next attack +fraction)
+//   heal {heal 0, pct 0, r 0}         barrier {pct 0, amount 0 (coefficient), r 0}      cleanse {r 0, pct 0 healed per effect}
 //   cd {slot, sec 1 | frac}           slot 0-3 | 'self' | 'others' | 'all': shorten the running cooldown
 //   charge {slot 'self', n 1}         give charges back (up to the maximum)
-//   empower {slot 0-3 | 'self' | 'any', mul 1.5, n 1, dur 6}     next n casts deal mul x damage
+//   empower {slot 0-3 | 'self' | 'any', mul 1.5, n 1, dur 6, pile 1, pierce 0}   next n casts deal mul x damage; pile = how
+//                                     often the bonus adds up
+//   imbue {slot, dur, onHit []}       hits of that slot also do this for a while
+//   double {slot, dur, mul 0.6}       that slot casts twice for a while
+//   extend {id, sec, max}             lengthens a friendly status you have     prolong {sec, max}  the running buff itself
+//   ward {dur, r 2, n 0, reflect 0}   stops n enemy projectiles (0 = all) near you; reflect: thrown back at that multiple
+//   oath {dur, r 14, share}           you take that share of your allies' damage
+//   stride {dur, every 4, onStep []}  runs onStep for every 4 m you move
+//   step {dist 5, dur, dir 'move'}    a short dash            launch {r, v, up}  throws YOU away from the point
+//   lift {r 4, frac 0.5}              downed allies nearby are that far revived
 //   recast {mul 0.5, delay 0.2, slot 'self'}            fire the ability again for free
 //   gold {n}                          hop {v 9} small jump
 //
@@ -903,6 +968,8 @@ export function updateChannel(m, p, dt) {
     ch.tick += ch.c.slot === 0 ? P.tick / (p.stats.haste * (1 + statusPower(p, 'swift'))) : P.tick;
     ch.used += P.tick;
     const c = makeCtx(m, p, ch.c.spec, ch.c.mul, ch.c.depth);
+    // held as a primary, it counts as attacking again and again
+    if (ch.c.slot === 0 && ch.n && P.onCast.length) runEffects(m, P.onCast, c, null, p.x, p.y, p.z, null);
     const k = 1 + P.rampUp * Math.min(1, (ch.n * P.tick) / P.dur);
     for (const q of rays(m, c, P)) {
       const end = lineHit(m, c, q.x, c.oy, q.z, q.dx, q.dy, q.dz, P.range, P.r, P.pierce, P.dmg * k, 1);

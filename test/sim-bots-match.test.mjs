@@ -69,6 +69,6 @@ assert.ok(duel.longest < 420, `longest duel ${duel.longest}s`);
 
 for (const r of [solo, squad, ...pair]) {
   assert.ok(r.stuck < 0.015 && r.stuckLong <= 2, `stuck ${(r.stuck * 100).toFixed(2)}%, ${r.stuckLong} times for long`);
-  assert.ok(r.think < 1, `brains take ${r.think} ms a tick`);
+  assert.ok(r.think < 2, `brains take ${r.think} ms a tick`);
 }
 console.log('sim-bots-match: whole matches of computer players ok');

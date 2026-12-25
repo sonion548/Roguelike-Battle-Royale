@@ -1,10 +1,11 @@
 // Accounts: passwords, sessions and the limits around them. No email, no cookies: the client keeps a
 // bearer token, so other sites cannot make a browser act for a signed-in player.
-import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { NAME, checkLogin, checkName, checkPassword, hashRecoveryCode, newRecoveryCode } from './credentials.js';
 import { ApiError, waitText } from './errors.js';
 import { Backoff, WindowLimiter } from './ratelimit.js';
 import { ipKey } from './clientip.js';
+import { Hasher } from './hasher.js';
 
 const DAY = 86400000;
 const HOUR = 3600000;
@@ -55,10 +56,10 @@ export class Auth {
     this.addresses = new Backoff(this.guesses.address, { maxMs: 10000 });
     this.accounts = new Backoff(this.guesses.attack);
     this.homes = new Map(); // account -> addresses that signed in to it, newest last
+    this.hasher = new Hasher({ cores: config.cpuCores, log });
     this.busy = 0;
     this.waiting = new Map(); // address -> [start], served in turn
     this.waitingCount = 0;
-    this.hashMs = 0; // how long one hash takes on this machine, about
     this.onSessionEnd = () => {}; // (tokenHash, message) -> closes sockets that used the session
     this.onSessionsReplaced = () => {}; // (userId, oldHash, newHash, message) -> moves one socket, closes the others
     this.onAccountDeleted = () => {}; // (userId, message)
@@ -73,12 +74,12 @@ export class Auth {
 
   // Hashing is deliberately slow. Few run at once, addresses take turns so that one busy (or hostile)
   // address does not hold up everybody else, and a flood is refused instead of queued.
-  async _scrypt(password, salt, { N, r, p }, ip = '') {
+  async _scrypt(password, salt, params, ip = '') {
     if (this.busy >= HASH_JOBS) {
       const mine = this.waiting.get(ip) || [];
       const full = mine.length >= (ip ? HASH_QUEUE_PER_IP : HASH_QUEUE) || this.waitingCount >= HASH_QUEUE;
-      if (full || (this.waitingCount + 1) * this.hashMs > HASH_WAIT) {
-        const wait = Math.max(3, Math.ceil((this.waitingCount * this.hashMs) / 1000));
+      if (full || (this.waitingCount + 1) * this.hasher.expected() > HASH_WAIT) {
+        const wait = Math.max(3, Math.ceil((this.waitingCount * this.hasher.expected()) / 1000));
         throw new ApiError(503, 'busy', `Many players are signing in right now. Try again in ${waitText(wait)}.`, wait);
       }
       this.waiting.set(ip, mine);
@@ -87,13 +88,9 @@ export class Auth {
     } else {
       this.busy++;
     }
-    const t0 = performance.now();
     try {
-      return await new Promise((ok, fail) => {
-        scrypt(password.normalize('NFKC'), salt, 32, { N, r, p, maxmem: 256 * N * r }, (e, k) => (e ? fail(e) : ok(k)));
-      });
+      return await this.hasher.hash(password.normalize('NFKC'), salt, 32, params);
     } finally {
-      this.hashMs += (performance.now() - t0 - this.hashMs) * 0.3;
       const next = this.waiting.entries().next().value;
       if (next) {
         const [key, list] = next;

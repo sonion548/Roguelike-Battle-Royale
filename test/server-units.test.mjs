@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { connect, createServer } from 'node:net';
+import { scryptSync } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { ipKey } from '../server/clientip.js';
 import { KeyedBuckets, TokenBucket, WindowLimiter } from '../server/ratelimit.js';
@@ -12,6 +13,8 @@ import { parseDatabaseUrl, isTransient, PostgresStore } from '../server/db/postg
 import { cleanResult, xpFor } from '../server/progress.js';
 import { Auth } from '../server/auth.js';
 import { MatchHost } from '../server/matches.js';
+import { cpuCores } from '../server/hasher.js';
+import { slicedScrypt } from '../server/slowscrypt.js';
 import { loadConfig } from '../server/config.js';
 import { pickBotNames } from '../server/botnames.js';
 
@@ -145,17 +148,44 @@ test('login takes as long for an unknown name as for a wrong password', async ()
   const auth = new Auth(store, cfg, quiet);
   const hash = await auth.hashPassword('the right one');
   await auth.init();
-  const time = async (username) => {
-    const t = [];
-    for (let i = 0; i < 9; i++) {
-      const t0 = performance.now();
-      await assert.rejects(auth.login({ username, password: 'wrong wrong' }, '1.1.1.1'));
-      t.push(performance.now() - t0);
+  // Processor time instead of the clock, and the two in turn, so that other work on the machine does not matter.
+  const cost = { real: [], ghost: [] };
+  for (let i = 0; i < 15; i++) {
+    for (const username of i % 2 ? ['real', 'ghost'] : ['ghost', 'real']) {
+      const c0 = process.cpuUsage();
+      await assert.rejects(auth.login({ username, password: 'wrong wrong' }, '1.1.1.1'), { code: 'bad_login' });
+      const c = process.cpuUsage(c0);
+      cost[username].push((c.user + c.system) / 1000);
     }
-    return t.sort((a, b) => a - b)[4];
-  };
-  const [known, unknown] = [await time('real'), await time('ghost')];
-  assert.ok(Math.abs(known - unknown) < known * 0.35, `known ${known.toFixed(1)} ms, unknown ${unknown.toFixed(1)} ms`);
+  }
+  const [known, unknown] = Object.values(cost).map((t) => t.sort((a, b) => a - b)[7]);
+  assert.ok(known > 20, 'both really hash');
+  assert.ok(Math.abs(known - unknown) < known * 0.25, `known ${known.toFixed(1)} ms, unknown ${unknown.toFixed(1)} ms`);
+});
+
+test('on a small CPU, hashes are made in slices while a match runs, with the same result', async () => {
+  const files = { '/sys/fs/cgroup/cpu.max': '20000 100000\n' };
+  assert.equal(cpuCores((f) => files[f] || assert.fail()), 0.2);
+  files['/sys/fs/cgroup/cpu.max'] = 'max 100000\n';
+  assert.ok(cpuCores((f) => files[f] || assert.fail()) >= 1);
+  const v1 = { '/sys/fs/cgroup/cpu/cpu.cfs_quota_us': '10000', '/sys/fs/cgroup/cpu/cpu.cfs_period_us': '100000' };
+  assert.equal(cpuCores((f) => v1[f] || assert.fail()), 0.1);
+
+  for (const [N, r, p] of [[16, 1, 1], [1024, 8, 2], [2048, 4, 3]]) {
+    const salt = Buffer.from(`salt ${N}`);
+    let pauses = 0;
+    const key = await slicedScrypt('Pässwörd', salt, 32, { N, r, p }, 0, async () => pauses++);
+    assert.deepEqual(key, scryptSync('Pässwörd', salt, 32, { N, r, p, maxmem: 1e8 }), `${N} ${r} ${p}`);
+    assert.ok(N < 100 || pauses >= (2 * N * p) / 32 - 2 * p);
+  }
+  const auth = new Auth({}, loadConfig({ CPU_CORES: '0.2' }, { scrypt: { N: 1024, r: 8, p: 1 } }), quiet);
+  let match = true;
+  auth.hasher.busy = () => match;
+  const stored = await auth.hashPassword('correct horse');
+  assert.ok(auth.hasher.worker, 'made on the worker thread');
+  match = false;
+  assert.deepEqual([await auth.verifyPassword('correct horse', stored), await auth.verifyPassword('wrong horse', stored)], [true, false]);
+  await auth.hasher.stop();
 });
 
 test('a flood of logins is refused instead of queued without end', async () => {

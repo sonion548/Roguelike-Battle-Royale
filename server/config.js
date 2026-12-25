@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cpuCores } from './hasher.js';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -79,6 +80,8 @@ export function loadConfig(env = process.env, overrides = {}) {
     guestSessionDays: 90,
     scrypt: { N: 16384, r: 8, p: 5 }, // OWASP password storage cheat sheet, 16 MB variant
     limits: {}, // overrides for LIMITS in auth.js
+
+    cpuCores: Number(env.CPU_CORES) || cpuCores(), // below 1, sign-ins are spread out while a match runs
 
     quiet: false,
     ...overrides,

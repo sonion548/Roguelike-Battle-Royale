@@ -53,6 +53,7 @@ export async function startServer(config = loadConfig(), deps = {}) {
   const host = new MatchHost({ Match, catalog, saver, config, log, sendToUser, isOnline, addressOf: (userId) => net.addressOf(userId) });
   const matchmaker = new Matchmaker({ host, store, catalog, config, log, sendToUser, isOnline });
   net.attach(host, matchmaker);
+  auth.hasher.busy = () => host.matches.size > 0;
   auth.onSessionEnd = (tokenHash, msg) => net.endSessions((u) => u.tokenHash === tokenHash, msg);
   auth.onSessionsReplaced = (userId, oldHash, newHash, msg) => net.replaceSessions(userId, oldHash, newHash, msg);
   auth.onAccountDeleted = runtime.deleted;
@@ -68,7 +69,7 @@ export async function startServer(config = loadConfig(), deps = {}) {
   });
   const { port } = server.address();
   runtime.ready = true;
-  log.info('listening', { host: config.host, port, storage: store.kind });
+  log.info('listening', { host: config.host, port, storage: store.kind, cpuCores: Math.round(config.cpuCores * 100) / 100 });
 
   const prune = () => store.prune()
     .then((n) => n.sessions + n.guests + n.results > 0 && log.info('removed old rows', n))
@@ -94,6 +95,7 @@ export async function startServer(config = loadConfig(), deps = {}) {
       const force = setTimeout(() => server.closeAllConnections(), 2000);
       await closed;
       clearTimeout(force);
+      await auth.hasher.stop();
       await store.close().catch((err) => log.warn('closing the store failed', { err }));
       log.info('stopped', { unsavedResults: lost });
       return lost;

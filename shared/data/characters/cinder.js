@@ -25,7 +25,7 @@ export default {
           2: [
             { id: 'seek', name: 'Hungry Embers', desc: 'Bolts smell smoke: they swerve hard after enemies that are already burning and drift gently towards others.', mods: { set: { homing: 9, seek: 'burn' } } },
             { id: 'flash', name: 'Flashpoint', desc: 'Every 4th hit explodes for 110% damage in 3.5m.', mods: { onHit: [{ do: 'explode', r: 3.5, dmg: 1.1, fx: 'fire_burst', every: 4 }] } },
-            { id: 'pierce', name: 'White-hot Core', desc: 'Bolts go through 2 enemies, dealing 25% more for each one passed, and their burn is twice as hot: 40% damage per second.', mods: { set: { pierce: 2, pierceRamp: 0.25 }, onHit: [{ do: 'status', id: 'burn', dur: 3, power: 0.4 }] } },
+            { id: 'pierce', name: 'White-hot Core', desc: 'Bolts go through 2 enemies, dealing 25% more for each one passed, and their burn is hotter: 50% damage per second.', mods: { set: { pierce: 2, pierceRamp: 0.25 }, onHit: [{ do: 'status', id: 'burn', dur: 3, power: 0.5 }] } },
           ],
           3: [
             { id: 'cash', name: 'Cash In', desc: 'Every 5th bolt that hits, and every hit of your secondary, burns up the fire on its target at once: up to 135% damage in 3m.', mods: { onHit: [{ do: 'detonate', id: 'burn', dmg: 0.45, r: 3, every: 5, cap: 2 }], other: { slot: 1, onHit: [{ do: 'detonate', id: 'burn', dmg: 0.45, r: 3, cap: 2 }] } } },
@@ -60,7 +60,7 @@ export default {
             { id: 'scorch', name: 'Creeping Fire', desc: 'Once a second a line of fire runs 10m along the ground ahead of you. It burns for 3s and deals 60% damage per second to anyone standing on it.', mods: { onCast: [{ do: 'shards', projectile: 'ember', count: 1, dmg: 0, speed: 12, range: 10, r: 0.5, pierce: 50, aim: 'forward', hug: true, icd: 1, trail: { zone: 'fire', r: 1.9, dur: 3, dps: 0.6, onTick: KINDLES } }] } },
           ],
           4: [
-            { id: 'blue', name: 'Blue Flame', desc: 'Your breath narrows to a cutting beam: 26m of reach, straight through everything in line, at 250% damage per second. Attack speed makes it cut faster.', mods: { set: { kind: 'beam', range: 26, r: 0.5, dur: 4, tick: 0.2, dmg: 0.5, pierce: 9, fx: 'beam_fire', moveMul: 0.8 }, with: { wide: { add: { r: 0.9 } }, tongue: { set: { tip: 0 }, mul: { dmg: 1.12 } } } } },
+            { id: 'blue', name: 'Blue Flame', desc: 'Your breath narrows to a cutting beam: 26m of reach, straight through everything in line, at 250% damage per second. Attack speed makes it cut faster.', mods: { set: { kind: 'beam', range: 26, r: 0.8, dur: 4, tick: 0.2, dmg: 0.5, pierce: 9, fx: 'beam_fire', moveMul: 0.8 }, with: { wide: { add: { r: 0.9 } }, tongue: { set: { tip: 0 }, mul: { dmg: 1.12 } } } } },
             { id: 'wild', name: 'Wildfire', desc: 'Your burn jumps to enemies within 6m of the target. With nobody to jump to it feeds on itself instead, up to 90% damage per second. Kills explode for 200% in 5m.', mods: { onHit: [{ do: 'spread', id: 'burn', r: 6, icd: 0.5, lone: 0.15, loneMax: 0.9 }], onKill: [{ do: 'explode', r: 5, dmg: 2, fx: 'fire_burst' }] } },
             { id: 'hiccup', name: "Dragon's Hiccup", desc: 'Every 8th breath also coughs up a fireball that explodes for 190% damage in 4m.', mods: { onCast: [{ do: 'shards', projectile: 'fireball', count: 1, dmg: 1.9, splash: 4, speed: 30, range: 28, aim: 'forward', every: 8 }] } },
           ],
@@ -75,13 +75,13 @@ export default {
         upgrades: {
           1: [
             { id: 'line', name: 'Line Drive', desc: 'Flies flat and twice as fast, with 30% more critical chance.', mods: { set: { gravity: 0 }, mul: { speed: 2 }, add: { critAdd: 0.3 } } },
-            { id: 'slag', name: 'Slag', desc: 'Leaves a pool of slag for 4s that deals 55% damage per second. Its grip is heavy: enemies in it cannot dash, leap or blink.', mods: { onEnd: [{ do: 'zone', zone: 'fire', r: 4, dur: 4, dps: 0.55, onTick: [...KINDLES, { do: 'ground', dur: 0.7 }] }] } },
+            { id: 'slag', name: 'Slag', desc: 'Leaves a pool of slag for 4s that deals 75% damage per second. Its grip is heavy: enemies in it cannot dash, leap or blink.', mods: { onEnd: [{ do: 'zone', zone: 'fire', r: 4, dur: 4, dps: 0.75, onTick: [...KINDLES, { do: 'ground', dur: 0.7 }] }] } },
             { id: 'concuss', name: 'Concussive Blast', desc: 'The explosion throws enemies about 5m away and high into the air. Stand in it yourself and it launches you the same way, unharmed.', mods: { set: { knock: 13, knockUp: 8 }, onEnd: [{ do: 'launch', r: 4, v: 12, up: 11 }], with: { implode: { set: { knockUp: 10 } }, barrage: { set: { knock: 4, knockUp: 3 } } } } },
           ],
           2: [
-            { id: 'cluster', name: 'Cluster Ember', desc: 'The explosion throws out 6 embers that hunt enemies within 9m for 60% damage each, two per enemy at most.', mods: { onEnd: [{ do: 'shards', projectile: 'ember', count: 6, dmg: 0.6, speed: 18, range: 14, homing: 9, arm: 0.2, up: 0.4, cap: 2 }] } },
-            { id: 'twice', name: 'Two in Hand', desc: 'Press again within 2.5s to throw a second fireball at 60% damage. If it lands within 4m of the first, the two flare up for 80% damage in 6m.', mods: { set: { follow: { window: 2.5, mul: { dmg: 0.6 }, onEnd: [{ do: 'explode', r: 6, dmg: 0.8, fx: 'fire_burst', if: 'spot' }] } } } },
-            { id: 'opener', name: 'Grand Opening', desc: 'Deals 80% more damage to enemies that nobody has hurt in the last 3s.', mods: { add: { bonusFresh: 0.8 } } },
+            { id: 'cluster', name: 'Cluster Ember', desc: 'The explosion throws out 6 embers that hunt enemies within 9m for 70% damage each, two per enemy at most.', mods: { onEnd: [{ do: 'shards', projectile: 'ember', count: 6, dmg: 0.7, speed: 18, range: 14, homing: 9, arm: 0.2, up: 0.4, cap: 2 }] } },
+            { id: 'twice', name: 'Two in Hand', desc: 'Press again within 2.5s to throw a second fireball at 75% damage. If it lands within 4m of the first, the two flare up for 80% damage in 6m.', mods: { set: { follow: { window: 2.5, mul: { dmg: 0.75 }, onEnd: [{ do: 'explode', r: 6, dmg: 0.8, fx: 'fire_burst', if: 'spot' }] } } } },
+            { id: 'opener', name: 'Grand Opening', desc: 'Deals 20% more damage, or 80% more to enemies that nobody has hurt in the last 3s.', mods: { mul: { dmg: 1.2 }, add: { bonusFresh: 0.5 } } },
           ],
           3: [
             { id: 'roll', name: 'Rolling Inferno', desc: 'The fireball rolls flat through up to 6 enemies and explodes at your aim point, hitting each only once. It leaves a trail of fire for 3s: 45% damage per second.', mods: { set: { pierce: 6, gravity: 0, endAim: true, trail: { zone: 'fire', r: 2.2, dur: 3, dps: 0.45, onTick: KINDLES } } } },
@@ -96,29 +96,29 @@ export default {
         },
       },
       {
-        id: 'cinder_sunlance', name: 'Sunlance', slot: 1, cd: 6.5, charges: 1, kind: 'hitscan', unlock: 'cinder_ach1',
-        desc: 'After 0.35s, fire an instant ray for 310% damage, and up to 40% more at long range.',
-        params: { dmg: 3.1, range: 85, windup: 0.35, r: 0.3, bonusFar: 0.4, moveMul: 0.55, lock: 0.2, anim: 'Cast' },
+        id: 'cinder_sunlance', name: 'Sunlance', slot: 1, cd: 7.5, charges: 1, kind: 'hitscan', unlock: 'cinder_ach1',
+        desc: 'After 0.45s, fire an instant ray for 270% damage, and up to 40% more at long range.',
+        params: { dmg: 2.7, range: 85, windup: 0.45, r: 0.3, bonusFar: 0.4, moveMul: 0.55, lock: 0.2, anim: 'Cast' },
         upgrades: {
           1: [
-            { id: 'steady', name: 'Steady Hands', desc: 'Charge up in 0.18s instead of 0.35s and keep your full walking speed while aiming.', mods: { set: { windup: 0.18, moveMul: 1 }, with: { dawn: { set: { windup: 0.05, moveMul: 0.99 }, mul: { dmg: 1.12 } } } } },
+            { id: 'steady', name: 'Steady Hands', desc: 'Charge up in 0.18s instead of 0.45s and keep your full walking speed while aiming.', mods: { set: { windup: 0.18, moveMul: 1 }, with: { dawn: { set: { windup: 0.05, moveMul: 0.99 }, mul: { dmg: 1.12 } } } } },
             { id: 'brand', name: 'Branding Light', desc: 'Brands whoever it hits for 6s. Your next 3 primary hits on them flare up for 40% extra damage each.', mods: { onHit: [{ do: 'mark', id: 'brand', n: 3, max: 3, dur: 6 }], other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.4, use: 'brand', tcd: 0.15 }] } } },
-            { id: 'after', name: 'Afterglow', desc: 'Sets the target burning for 4s. The further the light travelled the hotter it burns: 25% damage per second up close, up to 75% at 40m.', mods: { onHit: [{ do: 'status', id: 'burn', dur: 4, power: 0.25, scale: 'far', top: 3 }] } },
+            { id: 'after', name: 'Afterglow', desc: 'Sets the target burning for 4s. The further the light travelled the hotter it burns: 35% damage per second up close, up to 105% at 40m.', mods: { onHit: [{ do: 'status', id: 'burn', dur: 4, power: 0.35, scale: 'far', top: 3 }] } },
           ],
           2: [
             { id: 'prism', name: 'Prism', desc: 'Splits into three rays that start apart and meet exactly at your aim point, each at 45% damage.', mods: { set: { count: 3, focus: 1.6 }, mul: { dmg: 0.45 } } },
-            { id: 'through', name: 'Through and Through', desc: 'Passes through every enemy in line, hitting each one 20% harder than the last, and heals you for 35% of the damage.', mods: { set: { pierce: 20, pierceRamp: 0.2 }, add: { lifesteal: 0.35 } } },
+            { id: 'through', name: 'Through and Through', desc: 'Passes through every enemy in line, hitting each one 20% harder than the last, and heals you for 50% of the damage.', mods: { set: { pierce: 20, pierceRamp: 0.2 }, add: { lifesteal: 0.5 } } },
             { id: 'nail', name: 'Pin of Light', desc: 'Nails its target to the spot, even in the middle of a leap or dash: rooted for 0.5s up close, up to 1s at 40m.', mods: { onHit: [{ do: 'halt' }, { do: 'status', id: 'root', dur: 0.5, scale: 'far', top: 2 }] } },
           ],
           3: [
             { id: 'flare', name: 'Solar Flare', desc: 'The target bursts for 150% damage in 5m, blinding those nearby into dealing 30% less damage for 3s.', mods: { onHit: [{ do: 'explode', r: 5, dmg: 1.5, fx: 'fire_burst', tcd: 0.4, onHit: [{ do: 'status', id: 'weak', dur: 3, power: 0.3 }] }] } },
             { id: 'mercy', name: 'Mercy Stroke', desc: 'Deals 1.5% more damage for every 1% of health its target is missing. A kill takes 3s off all your other cooldowns.', mods: { add: { bonusLow: 1.5 }, onKill: [{ do: 'cd', slot: 'others', sec: 3 }] } },
-            { id: 'twin', name: 'Twin Suns', desc: 'Press again within 2.5s for a second, quick ray at 80% damage. If it strikes where the first one did, the light bursts for 120% damage in 4m.', mods: { set: { follow: { window: 2.5, mul: { dmg: 0.8 }, min: { windup: 0.2 }, onEnd: [{ do: 'explode', r: 4, dmg: 1.2, fx: 'fire_burst', if: 'spot' }] } }, with: { dawn: { set: { 'follow.window': 5 } } } } },
+            { id: 'twin', name: 'Twin Suns', desc: 'Press again within 2.5s for a second, quick ray at 80% damage. If it strikes where the first one did, the light bursts for 120% damage in 4m.', mods: { set: { follow: { window: 2.5, mul: { dmg: 0.8 }, min: { windup: 0.05, lock: 0.1 }, onEnd: [{ do: 'explode', r: 4, dmg: 1.2, fx: 'fire_burst', if: 'spot' }] } }, with: { dawn: { set: { 'follow.window': 5 } } } } },
           ],
           4: [
             { id: 'orbital', name: 'Eye of Noon', desc: 'A pillar of sun strikes the first enemy hit, or the spot where the ray ends: 340% damage in 5m after 0.5s, then 120% damage per second for 3s.', mods: { onEnd: [{ do: 'zone', zone: 'firestorm', r: 5, delay: 0.5, dur: 3, dps: 1.2, dmg: 3.4 }] } },
             { id: 'dawn', name: 'Dawnbreaker', desc: 'Hold to sweep a sunbeam through everything within 45m for up to 2.4s: 390% damage per second. Let go early and you get back most of the unused cooldown.', mods: { set: { kind: 'beam', dur: 2.4, tick: 0.165, dmg: 0.65, range: 45, r: 0.7, pierce: 20, windup: 0.2, bonusFar: 0, moveMul: 0.9, fx: 'beam_fire', proc: 0.5 } } },
-            { id: 'noon', name: "Assassin's Noon", desc: 'Kills ready Sunlance again and make the next one deal 60% more damage. Every hit gives back 2s of its cooldown, 4s from 25m or further.', mods: { onHit: [{ do: 'cd', slot: 'self', sec: 2, icd: 0.5 }, { do: 'cd', slot: 'self', sec: 2, if: 'far', icd: 0.5 }], onKill: [{ do: 'charge', slot: 'self' }, { do: 'empower', slot: 'self', mul: 1.6, n: 1, dur: 8 }] } },
+            { id: 'noon', name: "Assassin's Noon", desc: 'Deals 30% more damage. Kills ready Sunlance again and make the next one 60% stronger. Every hit gives back 3s of its cooldown, 4.5s from 25m or further.', mods: { mul: { dmg: 1.3 }, onHit: [{ do: 'cd', slot: 'self', sec: 3, icd: 0.5 }, { do: 'cd', slot: 'self', sec: 1.5, if: 'far', icd: 0.5 }], onKill: [{ do: 'charge', slot: 'self' }, { do: 'empower', slot: 'self', mul: 1.6, n: 1, dur: 8 }] } },
           ],
         },
       },
@@ -137,7 +137,7 @@ export default {
           2: [
             { id: 'two', name: 'Two Steps', desc: 'Press again within 3s to step back to where you started. The fire you left there erupts for 110% damage in 4.5m.', mods: { set: { follow: { window: 3, set: { back: true }, onEnd: [{ do: 'explode', r: 4.5, dmg: 1.1, knock: 6, fx: 'fire_burst' }] } } } },
             { id: 'smoke', name: 'Up in Smoke', desc: 'Reappear invisible for 2s, until you attack. An attack from the smoke deals 70% more damage.', mods: { onEnd: [{ do: 'buff', id: 'stealth', dur: 2, ambush: 0.7 }] } },
-            { id: 'land', name: 'Hot Landing', desc: 'Burst into flames where you leave and again where you arrive: 120% damage in 4.5m each, pushing enemies away.', mods: { onCast: [{ do: 'explode', r: 4.5, dmg: 1.2, knock: 9, knockUp: 3, fx: 'fire_burst' }], onEnd: [{ do: 'explode', r: 4.5, dmg: 1.2, knock: 9, knockUp: 3, fx: 'fire_burst' }] } },
+            { id: 'land', name: 'Hot Landing', desc: 'Burst into flames where you leave and again where you arrive: 120% damage in 5.5m each, pushing enemies away.', mods: { onCast: [{ do: 'explode', r: 5.5, dmg: 1.2, knock: 9, knockUp: 3, fx: 'fire_burst' }], onEnd: [{ do: 'explode', r: 5.5, dmg: 1.2, knock: 9, knockUp: 3, fx: 'fire_burst' }] } },
           ],
           3: [
             { id: 'effigy', name: 'Burning Effigy', desc: 'Leave a decoy for 4s that monsters attack. It explodes for 230% damage in 5m when it breaks or fades.', mods: { onCast: [{ do: 'deploy', deploy: 'decoy', hp: 5, dur: 4, height: 1.8, taunt: true, onEnd: [{ do: 'explode', r: 5, dmg: 2.3, fx: 'fire_burst' }] }] } },
@@ -159,11 +159,11 @@ export default {
           1: [
             { id: 'feathers', name: 'Warm Feathers', desc: 'Land in a drift of glowing feathers. For 4s, you and allies within 4m of it heal 150% of your base damage each second.', mods: { onEnd: [{ do: 'zone', zone: 'sanctuary', r: 4, dur: 4, heal: 1.5 }] } },
             { id: 'wings', name: 'Shedding Fire', desc: 'Rain fire below your flight path: patches that deal 70% damage per second for 3s.', mods: { set: { trail: { zone: 'fire', r: 2.2, dur: 3, dps: 0.7 } } } },
-            { id: 'brand', name: 'Branding Dive', desc: 'Enemies hit burn for 45% damage per second over 4s. Those already burning flare up at once for 80% damage.', mods: { onHit: [{ do: 'explode', r: 1.5, dmg: 0.8, cap: 1, fx: 'fire_burst', if: 'burn' }, { do: 'status', id: 'burn', dur: 4, power: 0.45 }] } },
+            { id: 'brand', name: 'Branding Dive', desc: 'Enemies hit burn for 60% damage per second over 4s. Those already burning flare up at once for 110% damage.', mods: { onHit: [{ do: 'explode', r: 1.5, dmg: 1.1, cap: 1, fx: 'fire_burst', if: 'burn' }, { do: 'status', id: 'burn', dur: 4, power: 0.6 }] } },
           ],
           2: [
             { id: 'again', name: 'Second Flight', desc: 'Press again within 3s, even in mid-air, to change direction and fly on. A dive from the second flight reaches 1.5m further.', mods: { set: { follow: { window: 3, air: true, add: { r: 1.5 } } } } },
-            { id: 'talons', name: 'Talons', desc: 'Grab the nearest enemy within 6m as you take off and carry it to where you land. The landing stuns it for 0.9s and others for 0.4s.', mods: { set: { grab: 6 }, onHit: [{ do: 'status', id: 'stun', dur: 0.9, if: 'carried' }, { do: 'status', id: 'stun', dur: 0.4, if: 'loose' }] } },
+            { id: 'talons', name: 'Talons', desc: 'Grab the nearest enemy within 6m as you take off and carry it to where you land. The landing stuns it for 1.1s and others for 0.4s.', mods: { set: { grab: 6 }, onHit: [{ do: 'status', id: 'stun', dur: 1.1, if: 'carried' }, { do: 'status', id: 'stun', dur: 0.4, if: 'loose' }] } },
             { id: 'thermal', name: 'Thermals', desc: 'Fly 7m further. Primary attacks come back 40% faster for 4s after landing.', mods: { add: { dist: 7, dur: 0.15 }, onEnd: [{ do: 'buff', id: 'swift', dur: 4, power: 0.4 }] } },
           ],
           3: [
@@ -196,7 +196,7 @@ export default {
             { id: 'furnace', name: 'Soul Furnace', desc: 'Every enemy in the storm feeds you: heal 45% of your base damage per second for each, counting up to 4.', mods: { onTick: [{ do: 'heal', heal: 0.225, max: 4 }] } },
           ],
           3: [
-            { id: 'eye', name: 'Eye of the Storm', desc: 'One storm forms around you, moves with you and burns 35% hotter. While you wear it you take 20% less damage.', mods: { set: { range: 0, follow: true, delay: 0.2 }, mul: { dps: 1.35 }, onCast: [{ do: 'buff', id: 'armor', dur: 6, power: 0.2 }] } },
+            { id: 'eye', name: 'Eye of the Storm', desc: 'One storm forms around you, moves with you and burns 50% hotter. While you wear it you take 25% less damage.', mods: { set: { range: 0, follow: true, delay: 0.2 }, mul: { dps: 1.5 }, onCast: [{ do: 'buff', id: 'armor', dur: 6, power: 0.25 }] } },
             { id: 'finale', name: 'Finale', desc: 'As it burns, the storm tightens from 7m to 4m and drags enemies in with it. It ends in an explosion for 340% damage in 8m.', mods: { add: { grow: -3, pull: 5 }, onEnd: [{ do: 'explode', r: 8, dmg: 3.4, knock: 8, fx: 'fire_burst' }] } },
             { id: 'crem', name: 'Crematorium', desc: 'While the storm burns anyone, your secondary recharges three times as fast and the storm twice as fast. A kill in the storm readies the secondary and saves another 5s on the storm.', mods: { onTick: [{ do: 'cd', slot: 1, sec: 1, icd: 0.5 }, { do: 'cd', slot: 'self', sec: 0.5, icd: 0.5 }], onKill: [{ do: 'charge', slot: 1 }, { do: 'cd', slot: 'self', sec: 5 }] } },
           ],
@@ -229,7 +229,7 @@ export default {
           ],
           4: [
             { id: 'avatar', name: 'Ash Avatar', desc: 'While ignited, every primary attack is thrown a second time at 45% power, and harmful effects on you are burnt away twice a second.', mods: { onCast: [{ do: 'double', slot: 0, dur: 0, mul: 0.45 }], onPulse: [{ do: 'cleanse' }] } },
-            { id: 'unburnt', name: 'The Unburnt', desc: 'When the fire dies, heal 10% of maximum health and take no damage for 0.8s. A blow that would kill you while ignited puts the fire out instead.', mods: { set: { saves: true }, onEnd: [{ do: 'heal', pct: 0.1 }, { do: 'buff', id: 'invuln', dur: 0.8 }] } },
+            { id: 'unburnt', name: 'The Unburnt', desc: 'When the fire dies, heal 8% of maximum health and take no damage for 0.5s. A blow that would kill you while ignited puts the fire out instead.', mods: { set: { saves: true }, onEnd: [{ do: 'heal', pct: 0.08 }, { do: 'buff', id: 'invuln', dur: 0.5 }] } },
             { id: 'pyre', name: 'Chain Pyre', desc: 'Every 2s each burning enemy near you flares up: its burn goes off for about 120% damage in 3m. One enemy is caught by two flares at most.', mods: { onTick: [{ do: 'detonate', id: 'burn', dmg: 0.65, r: 3, icd: 2, all: true, cap: 2 }] } },
           ],
         },
@@ -238,8 +238,8 @@ export default {
   ],
   mastery: {
     id: 'cinder_mastery', name: 'Funeral Pyre',
-    desc: 'You have 5% more critical chance, and critical hits ignite for 40% damage per second over 3s. Enemies that die burning explode for 100% damage in 5m and take 2s off your secondary.',
-    stats: { crit: 0.05 },
+    desc: 'You have 8% more critical chance, and critical hits ignite for 40% damage per second over 3s. Enemies that die burning explode for 100% damage in 5m and take 2s off your secondary.',
+    stats: { crit: 0.08 },
     on: {
       kill: [{ do: 'explode', r: 5, dmg: 1, fx: 'fire_burst', if: 'burn' }, { do: 'cd', slot: 1, sec: 2, if: 'burn' }],
       crit: [{ do: 'status', id: 'burn', dur: 3, power: 0.4 }],

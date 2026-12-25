@@ -47,13 +47,13 @@ export default {
         upgrades: {
           1: [
             { id: 'twin', name: 'Twin Tremors', desc: 'Send two waves that cross 8m ahead of you, each at 62% damage. Whoever stands on the crossing takes both.', mods: { add: { count: 1 }, set: { cross: 8 }, mul: { dmg: 0.62 } } },
-            { id: 'rumble', name: 'Deep Rumble', desc: 'Every 3rd wave on the same enemy trips it for 0.5s. If it tripped too recently for that, it takes 60% extra damage instead.', mods: { onHit: [{ do: 'status', id: 'stun', dur: 0.5, orDmg: 0.6, every: 3, per: 'target' }] } },
+            { id: 'rumble', name: 'Deep Rumble', desc: 'Every 3rd wave on the same enemy trips it for 0.5s. If it tripped too recently for that, it takes 100% extra damage instead.', mods: { onHit: [{ do: 'status', id: 'stun', dur: 0.5, orDmg: 1, every: 3, per: 'target' }] } },
             { id: 'knuckle', name: 'Bare Knuckle', desc: 'The punch itself hits everything within 3.5m of you for 70% damage.', mods: { onCast: [{ do: 'explode', at: 'self', r: 3.5, dmg: 0.7, fx: 'slam' }] } },
           ],
           2: [
             { id: 'fault', name: 'Fault Line', desc: 'The wave tears open a fault for 2.5s. Standing on it costs 30% damage per second and adds 2 cracks a second; the 5th crack shatters for 140% damage.', mods: { set: { trail: { zone: 'quake', r: 2, dur: 2.5, dps: 0.3, onTick: [crack(1)] } } } },
             { id: 'rebound', name: 'Rebound', desc: 'At the end of its run the wave rolls all the way back to you, hitting everything again for half damage and tugging it towards you.', mods: { set: { returns: true, returnMul: 0.5 }, onHit: [{ do: 'pull', v: 6, if: 'back' }] } },
-            { id: 'ram', name: 'Point Blank', desc: 'Enemies within 5m take 50% more damage and are shoved about 4m away, once every 3s. A wall behind them adds another 80%.', mods: { add: { bonusClose: 0.5 }, onHit: [{ do: 'knock', v: 8, up: 2, wallDmg: 0.8, tcd: 3, if: 'close' }] } },
+            { id: 'ram', name: 'Point Blank', desc: 'Enemies within 5m take 70% more damage and are shoved about 4m away, once every 3s. A wall behind them adds another 80%.', mods: { add: { bonusClose: 0.7 }, onHit: [{ do: 'knock', v: 8, up: 2, wallDmg: 0.8, tcd: 3, if: 'close' }] } },
           ],
           3: [
             { id: 'erupt', name: 'Eruption', desc: 'The wave erupts as it passes your aim point: 60% damage in 4.5m.', mods: { set: { endAim: 'pass' }, onEnd: [{ do: 'explode', r: 4.5, dmg: 0.6, knockUp: 4, icd: 0.4, fx: 'slam' }] } },
@@ -81,7 +81,7 @@ export default {
           ],
           2: [
             { id: 'skip', name: 'Skipping Iron', desc: 'The hammer bounces on to 2 more enemies before it returns. An enemy with nobody else within 9m is hit 30% harder instead.', mods: { set: { ricochet: 2, ricochetR: 13, bonusLone: 0.3 } } },
-            { id: 'tether', name: 'Tether', desc: 'On its way back the hammer drags everything it hits to your feet, where they crash together for 50% damage.', mods: { onHit: [{ do: 'drag', stop: 2.4, if: 'back', onArrive: [{ do: 'explode', r: 2.5, dmg: 0.5, cap: 1, fx: 'slam' }] }] } },
+            { id: 'tether', name: 'Tether', desc: 'On its way back the hammer drags everything it hits to your feet, where they crash together for 80% damage.', mods: { onHit: [{ do: 'drag', stop: 2.4, if: 'back', onArrive: [{ do: 'explode', r: 2.5, dmg: 0.8, cap: 1, fx: 'slam' }] }] } },
             { id: 'rivets', name: 'Red-hot Rivets', desc: 'Every hit drives a glowing rivet into the enemy. A second later it bursts for 60% damage within 3m.', mods: { onHit: [{ do: 'later', after: 1, then: [{ do: 'explode', r: 3, dmg: 0.6, fx: 'explode' }] }] } },
           ],
           3: [
@@ -131,14 +131,14 @@ export default {
         params: { dist: 11, dur: 0.38, dir: 'aim', hitR: 1.5, dmg: 1.4, knock: 9, knockUp: 3 },
         upgrades: {
           1: [
-            { id: 'guard', name: "Runner's Guard", desc: 'From the moment you charge take 30% less damage for 2.5s. The first projectile to reach you in that time is thrown back at its owner.', mods: { onCast: [{ do: 'buff', id: 'armor', dur: 2.5, power: 0.3 }, { do: 'ward', dur: 2.5, r: 2, n: 1, reflect: 1 }] } },
+            { id: 'guard', name: "Runner's Guard", desc: 'From the moment you charge take 20% less damage for 2s. The first projectile to reach you in that time is thrown back at its owner.', mods: { onCast: [{ do: 'buff', id: 'armor', dur: 2, power: 0.2 }, { do: 'ward', dur: 2, r: 2, n: 1, reflect: 1 }] } },
             { id: 'barge', name: 'Concussive Barge', desc: 'Carry up to 3 enemies you hit to the end of the charge. They are dazed for 0.3s, or stunned for 1.2s if you ram them into a wall.', mods: { set: { carry: 3 }, onArrive: [{ do: 'status', id: 'stun', dur: 1.2, if: 'wall' }, { do: 'status', id: 'stun', dur: 0.3, if: 'open' }] } },
-            { id: 'stride', name: 'Long Stride', desc: 'Keep running: 35% speed for 3s after the charge. Every primary hit in that time adds half a second.', mods: { onEnd: [{ do: 'buff', id: 'haste', dur: 3, power: 0.35 }], other: { slot: 0, onHit: [{ do: 'extend', id: 'haste', sec: 0.5, max: 3 }] } } },
+            { id: 'stride', name: 'Long Stride', desc: 'Keep running: 45% speed for 3s after the charge. Every primary hit in that time adds half a second.', mods: { onEnd: [{ do: 'buff', id: 'haste', dur: 3, power: 0.45 }], other: { slot: 0, onHit: [{ do: 'extend', id: 'haste', sec: 0.5, max: 3 }] } } },
           ],
           2: [
             { id: 'trample', name: 'Thrown-up Ridge', desc: 'The charge throws up a ridge of earth for 3s. It stops enemy projectiles and deals 80% damage per second to anyone standing on it.', mods: { set: { trail: { zone: 'quake', r: 1.9, dur: 3, dps: 0.8, blocks: true } } } },
             { id: 'again', name: 'Second Rush', desc: 'Press again within 2.5s to charge back or in any other direction at full damage, taking half damage on the way.', mods: { set: { follow: { window: 2.5, onCast: [{ do: 'buff', id: 'armor', dur: 0.5, power: 0.5 }] } } } },
-            { id: 'breach', name: 'Breach', desc: 'The charge stops at the first enemy it meets and ends in a slam: 190% damage in 4.5m.', mods: { set: { stopOnHit: true, r: 4.5, landDmg: 1.9 } } },
+            { id: 'breach', name: 'Breach', desc: 'The charge stops at the first enemy it meets and ends in a slam: 230% damage in 4.5m.', mods: { set: { stopOnHit: true, r: 4.5, landDmg: 2.3 } } },
           ],
           3: [
             { id: 'rally', name: 'Rallying Charge', desc: 'Gain a barrier worth 9% of maximum health, plus 4% for each of up to 3 enemies hit. Allies you run past within 3m gain 25%.', mods: { onCast: [{ do: 'barrier', pct: 0.09 }], onHit: [{ do: 'barrier', pct: 0.04 }], onAlly: [{ do: 'barrier', pct: 0.25 }] } },
@@ -153,11 +153,11 @@ export default {
         },
       },
       {
-        id: 'warden_bastion', name: 'Bastion', slot: 2, cd: 9, charges: 1, kind: 'buff', unlock: 'warden_ach2',
-        desc: 'Step 7m and brace for 4s with a 20% barrier, taking 30% less damage. Press again, or wait, to throw back what hit you: 80% to 240% damage in 5m.',
+        id: 'warden_bastion', name: 'Bastion', slot: 2, cd: 11, charges: 1, kind: 'buff', unlock: 'warden_ach2',
+        desc: 'Step 7m and brace for 4s with a 16% barrier, taking 25% less damage. Press again, or wait, to throw back what hit you: 60% to 180% damage in 5m.',
         params: {
-          dur: 4, fx: 'barrier', press: true, endR: 5, endDmg: 0.8, endTop: 3, endBy: 'soak', endKnock: 5,
-          onCast: [{ do: 'step', dist: 7, dur: 0.2 }, { do: 'barrier', pct: 0.2 }, { do: 'buff', id: 'armor', dur: 0, power: 0.3 }],
+          dur: 4, fx: 'barrier', press: true, endR: 5, endDmg: 0.6, endTop: 3, endBy: 'soak', endKnock: 5,
+          onCast: [{ do: 'step', dist: 7, dur: 0.2 }, { do: 'barrier', pct: 0.16 }, { do: 'buff', id: 'armor', dur: 0, power: 0.25 }],
         },
         upgrades: {
           1: [
@@ -171,7 +171,7 @@ export default {
             { id: 'plate', name: 'Shockplate', desc: 'Bracing slams enemies within 5.5m away for 130% damage.', mods: { onCast: [{ do: 'explode', at: 'self', r: 5.5, dmg: 1.3, knock: 13, knockUp: 4, fx: 'slam' }] } },
           ],
           3: [
-            { id: 'burst', name: 'Pressure Release', desc: 'What you throw back reaches 8m and deals 170% to 510% damage. A store worth 30% of your maximum health fills it.', mods: { add: { endR: 3, endDmg: 0.9 } } },
+            { id: 'burst', name: 'Pressure Release', desc: 'What you throw back reaches 8m and deals 150% to 450% damage. A store worth 30% of your maximum health fills it.', mods: { add: { endR: 3, endDmg: 0.9 } } },
             { id: 'stone', name: 'Living Stone', desc: 'Brace for 6s and heal 35% of your base damage each second, or 95% while you stand perfectly still.', mods: { set: { dur: 6 }, onPulse: [{ do: 'heal', heal: 0.175 }, { do: 'heal', heal: 0.3, if: 'still' }] } },
             { id: 'counter', name: 'Counterweight', desc: 'Each hit you take while braced adds 35% to your next primary attack, up to 140%. It keeps for 6s.', mods: { onHurt: [{ do: 'empower', slot: 0, mul: 1.35, pile: 4, n: 1, dur: 6, icd: 0.2 }] } },
           ],
@@ -190,9 +190,9 @@ export default {
         params: { dist: 18, dur: 0.8, r: 6, landDmg: 3.2, knockUp: 6, onHit: [{ do: 'status', id: 'stun', dur: 0.7 }] },
         upgrades: {
           1: [
-            { id: 'crater', name: 'Smouldering Crater', desc: 'The impact leaves a crater for 5s that deals 45% damage per second. Its steep rim drags back anyone trying to climb out.', mods: { onEnd: [{ do: 'zone', zone: 'quake', r: 6, dur: 5, dps: 0.45, rim: 6 }] } },
+            { id: 'crater', name: 'Smouldering Crater', desc: 'The impact leaves a crater for 5s that deals 70% damage per second. Its steep rim drags back anyone trying to climb out.', mods: { onEnd: [{ do: 'zone', zone: 'quake', r: 6, dur: 5, dps: 0.7, rim: 6 }] } },
             { id: 'absorb', name: 'Shock Absorber', desc: 'Landing grants a barrier worth 9% of maximum health, plus 6% for each enemy hit.', mods: { onEnd: [{ do: 'barrier', pct: 0.09 }], onHit: [{ do: 'barrier', pct: 0.06 }] } },
-            { id: 'descent', name: "Hunter's Descent", desc: 'Pick your spot: enemies within 2.5m of where you land take 70% more damage. A kill takes 6s off the cooldown.', mods: { add: { bonusClose: 0.7 }, set: { closeR: 2.5 }, onKill: [{ do: 'cd', slot: 'self', sec: 6 }] } },
+            { id: 'descent', name: "Hunter's Descent", desc: 'Pick your spot: enemies within 3.5m of where you land take 80% more damage. A kill takes 6s off the cooldown.', mods: { add: { bonusClose: 0.8 }, set: { closeR: 3.5 }, onKill: [{ do: 'cd', slot: 'self', sec: 6 }] } },
           ],
           2: [
             { id: 'rubble', name: 'Flying Rubble', desc: 'Eight boulders burst outward for 110% damage each; one enemy is hit by two at most. Where they land they stop enemy projectiles for 3s.', mods: { onEnd: [{ do: 'shards', projectile: 'rock', count: 8, dmg: 1.1, speed: 26, range: 9, r: 0.5, cap: 2, onEnd: [{ do: 'zone', zone: 'quake', r: 1.3, dur: 3, blocks: true }] }] } },
@@ -201,13 +201,13 @@ export default {
           ],
           3: [
             { id: 'second', name: 'Second Impact', desc: 'A wider shockwave follows 0.8s later: 220% damage in 9m.', mods: { onEnd: [{ do: 'zone', zone: 'quake', r: 9, delay: 0.8, dur: 0, dmg: 2.2 }] } },
-            { id: 'inward', name: 'Collapse', desc: 'The landing reaches 3m further, sucks everyone in to its centre and pins them there: rooted for 1s.', mods: { add: { r: 3 }, set: { knock: 0, knockUp: 0 }, onHit: [{ do: 'drag', stop: 1.6 }, { do: 'status', id: 'root', dur: 1 }] } },
+            { id: 'inward', name: 'Collapse', desc: 'The landing reaches 3m further, sucks everyone in to its centre and pins them there: rooted for 1.2s.', mods: { add: { r: 3 }, set: { knock: 0, knockUp: 0 }, onHit: [{ do: 'drag', stop: 1.6 }, { do: 'status', id: 'root', dur: 1.2 }] } },
             { id: 'arrival', name: "Champion's Arrival", desc: 'On landing, you and allies within 12m heal 20% of maximum health and lose harmful effects, and your utility returns 4s sooner. Downed allies within 4m are half revived.', mods: { onEnd: [{ do: 'heal', pct: 0.2, r: 12 }, { do: 'cleanse', r: 12 }, { do: 'cd', slot: 2, sec: 4 }, { do: 'lift', r: 4, frac: 0.5 }] } },
           ],
           4: [
             { id: 'cataclysm', name: 'Cataclysm', desc: 'Ten shockwaves race 18m outward and then roll back to you through everything in between. Each enemy is hit by two at most, for 130% damage each.', mods: { onEnd: [{ do: 'shards', projectile: 'shockwave', count: 10, dmg: 1.3, speed: 24, range: 18, r: 0.9, pierce: 50, hug: true, returns: true, cap: 2 }] } },
             { id: 'kings', name: 'Kingslayer', desc: 'Finish enemies below 25% health. A kill readies Titanfall again.', mods: { onHit: [{ do: 'cull', below: 0.25 }], onKill: [{ do: 'charge', slot: 'self' }] } },
-            { id: 'mountain', name: 'Living Mountain', desc: 'For 8s after landing take 25% less damage, and every 4m you walk shakes the ground for 70% damage in 5m.', mods: { onEnd: [{ do: 'buff', id: 'armor', dur: 8, power: 0.25 }, { do: 'stride', dur: 8, every: 4, onStep: [{ do: 'explode', r: 5, dmg: 0.7, knock: 2, fx: 'slam' }] }] } },
+            { id: 'mountain', name: 'Living Mountain', desc: 'For 8s after landing take 25% less damage, and every 4m you walk shakes the ground for 60% damage in 5m.', mods: { onEnd: [{ do: 'buff', id: 'armor', dur: 8, power: 0.25 }, { do: 'stride', dur: 8, every: 4, onStep: [{ do: 'explode', r: 5, dmg: 0.6, knock: 2, fx: 'slam' }] }] } },
           ],
         },
       },
@@ -217,14 +217,14 @@ export default {
         params: { deploy: 'banner', range: 4, hp: 3.6, dur: 10, height: 2.6, calls: 1, onCast: [{ do: 'buff', id: 'haste', dur: 3, power: 0.25 }], aura: { r: 9, every: 0.5, heal: 0.8, onAlly: [{ do: 'buff', id: 'power', dur: 1, power: 0.35 }] } },
         upgrades: {
           1: [
-            { id: 'drum', name: 'Drumbeat', desc: 'Every 2s the banner beats: for you and each ally near it, the next primary attack deals 55% more damage.', mods: { push: { 'aura.onAlly': [{ do: 'empower', slot: 0, mul: 1.55, n: 1, dur: 2, icd: 2, all: true }] } } },
-            { id: 'dread', name: 'Dread Colours', desc: 'The sight of the banner freezes each enemy for 0.5s the first time it comes near, and enemies deal 10% less damage while they stay.', mods: { push: { 'aura.onTick': [{ do: 'status', id: 'stun', dur: 0.5, tcd: 12 }, { do: 'status', id: 'weak', dur: 0.8, power: 0.1 }] } } },
-            { id: 'muster', name: 'Muster', desc: 'The banner covers 13m and grants 25% speed, which lasts until 3s after you leave it.', mods: { add: { 'aura.r': 4 }, push: { 'aura.onAlly': [{ do: 'buff', id: 'haste', dur: 3, power: 0.25 }] } } },
+            { id: 'drum', name: 'Drumbeat', desc: 'Every 2s the banner beats: for you and each ally near it, the next primary attack deals 40% more damage.', mods: { push: { 'aura.onAlly': [{ do: 'empower', slot: 0, mul: 1.4, n: 1, dur: 2, icd: 2, all: true }] } } },
+            { id: 'dread', name: 'Dread Colours', desc: 'The sight of the banner freezes each enemy for 0.5s the first time it comes near.', mods: { push: { 'aura.onTick': [{ do: 'status', id: 'stun', dur: 0.5, tcd: 12 }] } } },
+            { id: 'muster', name: 'Muster', desc: 'The banner covers 13m and grants 20% speed, which lasts until 3s after you leave it.', mods: { add: { 'aura.r': 4 }, push: { 'aura.onAlly': [{ do: 'buff', id: 'haste', dur: 3, power: 0.2 }] } } },
           ],
           2: [
             { id: 'plant', name: 'Driven Deep', desc: 'Planting the banner hits everything within 6m for 190% damage and stuns for 0.6s.', mods: { onCast: [{ do: 'explode', at: 'self', r: 6, dmg: 1.9, fx: 'slam', onHit: [{ do: 'status', id: 'stun', dur: 0.6 }] }] } },
             { id: 'burning', name: 'Burning Colours', desc: 'Near the banner your hammer and those of your allies burn: primary hits set enemies alight for 45% damage per second over 3s.', mods: { push: { 'aura.onAlly': [{ do: 'imbue', slot: 0, dur: 1, onHit: [{ do: 'status', id: 'burn', dur: 3, power: 0.45 }] }] } } },
-            { id: 'plated', name: 'Shield Wall', desc: 'Near the banner you and allies take 10% less damage, and every 3s it stops one enemy projectile for each of you.', mods: { push: { 'aura.onAlly': [{ do: 'buff', id: 'armor', dur: 1, power: 0.1 }, { do: 'ward', dur: 3, r: 1.8, n: 1, icd: 3, all: true }] } } },
+            { id: 'plated', name: 'Shield Wall', desc: 'Near the banner you and allies take 10% less damage, and every 4s it stops one enemy projectile for each of you.', mods: { push: { 'aura.onAlly': [{ do: 'buff', id: 'armor', dur: 1, power: 0.1 }, { do: 'ward', dur: 4, r: 1.8, n: 1, icd: 4, all: true }] } } },
           ],
           3: [
             { id: 'last', name: 'Last Word', desc: 'When the banner falls, fades or is called away it explodes in 9m: 200% damage at once, up to 400% the longer it stood.', mods: { onEnd: [{ do: 'explode', r: 9, dmg: 2, knock: 8, fx: 'slam', scale: 'held', top: 2 }] } },
@@ -232,7 +232,7 @@ export default {
             { id: 'renew', name: 'Renewed Vows', desc: 'Near the banner gain a barrier worth 3% of maximum health each second, or 5% while an ally stands within 9m of you.', mods: { push: { 'aura.onAlly': [{ do: 'barrier', pct: 0.015 }, { do: 'barrier', pct: 0.01, if: 'company' }] } } },
           ],
           4: [
-            { id: 'two', name: 'Two Oaths', desc: '+1 charge, and two banners can stand at once. A line of light joins them and deals 180% damage per second to enemies on it.', mods: { add: { charges: 1, max: 1 }, set: { link: 1.8 } } },
+            { id: 'two', name: 'Two Oaths', desc: '+1 charge, and two banners can stand at once. A line of light joins them and deals 140% damage per second to enemies on it.', mods: { add: { charges: 1, max: 1 }, set: { link: 1.4 } } },
             { id: 'rod', name: 'Stormcaller Standard', desc: 'The banner hurls lightning at enemies within 18m: 100% damage every 0.8s, bouncing to 2 more.', mods: { set: { attack: { dmg: 1, every: 0.8, range: 18, projectile: 'spark', speed: 40, ricochet: 2 } } } },
             { id: 'refuse', name: 'Refuse to Fall', desc: 'Every 3.5s, you and allies near the banner cannot be hurt for 1s.', mods: { push: { 'aura.onAlly': [{ do: 'buff', id: 'invuln', dur: 1, icd: 3.5, all: true }] } } },
           ],
