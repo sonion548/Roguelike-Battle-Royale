@@ -162,7 +162,7 @@ export function runScene(lab, scene, slot, secs = 10) {
     }
     if (roam && i === 40) runHooks(m, me, 'chest', { tgt: null, cost: 50, slot: -1 });
     if (roam && i === 60) m.giveXp(me, 60);
-    if (roam && i === 160) hurt(m, foes[0], me, 1e4, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
+    if (roam && i === 160) hurt(m, foes[0], me, 1e4, { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false });
     const step = Math.floor(i / 25);
     const strike = tease && slot >= 2 && i % 50 === 12;
     if (tease && !strike && (step % 2 || slot === 2)) {
@@ -199,9 +199,9 @@ export function runScene(lab, scene, slot, secs = 10) {
     if (duel && i % 40 === 0) payToll(m, a); // the enemy uses an ability
     if (siege) Object.assign(a.input, { ax: me.x, ay: me.y + 1, az: me.z, yaw: Math.atan2(me.x - a.x, me.z - a.z), btn: BTN.PRIMARY }); // and he is under fire
     if (siege && i % 25 === 0) applyStatus(m, me, 'chill', 1.2, 0.3, foes[0], 1);
-    if (siege && i % 10 === 0) for (const d of m.deploys) if (d.owner === me && !d.trap && !d.dead) hurt(m, foes[0], d, 270, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
-    if (scene === 'brawl' && i % 12 === 0) hurt(m, foes[(i / 12) % 4], me, 9, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
-    if (duel && i % 12 === 0) hurt(m, a, me, 7, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
+    if (siege && i % 10 === 0) for (const d of m.deploys) if (d.owner === me && !d.trap && !d.dead) hurt(m, foes[0], d, 270, { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false });
+    if (scene === 'brawl' && i % 12 === 0) hurt(m, foes[(i / 12) % 4], me, 9, { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false });
+    if (duel && i % 12 === 0) hurt(m, a, me, 7, { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false });
     if (o.damage > 0 && !o.firstHit) o.firstHit = i * DT;
     // (never in the middle of a dash or leap: it would not land)
     if (roam ? i === 120 : i % (skirmish ? 100 : 50) === 0) due = true;

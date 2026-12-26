@@ -162,6 +162,7 @@ namespace Game
         {
             if (m.open == null) return;
             foreach (int id in m.open) Chests.Open(id, _clock.Tick < 40f);
+            Chests.CloseAllBut(m.open);
         }
 
         public void OnOffer(OfferMsg m)

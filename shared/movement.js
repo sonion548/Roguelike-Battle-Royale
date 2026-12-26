@@ -7,6 +7,7 @@
 import { GRAVITY, JUMP_SPEED, PLAYER_RADIUS, PLAYER_HEIGHT, WATER_LEVEL, SWIM_DEPTH } from './constants.js';
 
 const tmp = { x: 0, z: 0 };
+const LOOK = 0.4; // metres
 
 export function makeMoveState(x, y, z) {
   return { x, y, z, vx: 0, vy: 0, vz: 0, grounded: false, airJumps: 0, swim: false, dashT: 0, dashVx: 0, dashVy: 0, dashVz: 0, dashFly: false };
@@ -97,16 +98,22 @@ export function stepMove(s, inp, dt, world) {
     nx = tmp.x;
     nz = tmp.z;
 
-    // Slopes: refuse to walk up anything steeper than ~56 degrees.
+    // Slopes: refuse to walk up anything steeper than ~56 degrees. The 0.12 m are for bumps: with short steps (a fast
+    // screen) they would add up to a much steeper hill, so the ground a little further on has to agree.
     let gh = world.groundAt(nx, nz, s.y);
     const mdx = nx - s.x;
     const mdz = nz - s.z;
     const md = Math.sqrt(mdx * mdx + mdz * mdz);
-    if (gh - s.y > 0.12 + md * 1.5 && md > 1e-5) {
+    let steep = gh - s.y > 0.12 + md * 1.5;
+    if (!steep && md > 1e-5 && md < LOOK && gh - s.y > md * 1.5) {
+      const f = LOOK / md;
+      steep = world.groundAt(s.x + mdx * f, s.z + mdz * f, s.y) - s.y > 0.12 + LOOK * 1.5;
+    }
+    if (steep && md > 1e-5) {
       const gx = world.groundAt(nx, s.z, s.y);
       const gz = world.groundAt(s.x, nz, s.y);
-      const okX = gx - s.y <= 0.12 + Math.abs(mdx) * 1.5;
-      const okZ = gz - s.y <= 0.12 + Math.abs(mdz) * 1.5;
+      const okX = gx - s.y <= Math.max(0.02, Math.abs(mdx) * 1.5);
+      const okZ = gz - s.y <= Math.max(0.02, Math.abs(mdz) * 1.5);
       if (okX && (!okZ || gx <= gz)) {
         nz = s.z;
         gh = gx;

@@ -416,8 +416,17 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
       m.fallen.push(u);
     } else m.fatal(u, src, slot, depth, deploy);
   } else if (u.isPlayer && src) {
-    if (u.auras.length) auraHurt(m, u, src, dealt, dot);
-    runHooks(m, u, 'hurt', { tgt: src, dealt, dot, slot });
+    // What strikes back is never struck back at: neither while a reaction runs, nor by damage an item dealt (it may come
+    // a tick later). Two players with such items would otherwise answer each other forever.
+    if (!m.reacting && (dot || slot >= 0 || !depth || !src.isPlayer)) {
+      m.reacting = true;
+      try {
+        if (u.auras.length) auraHurt(m, u, src, dealt, dot);
+        runHooks(m, u, 'hurt', { tgt: src, dealt, dot, slot });
+      } finally {
+        m.reacting = false;
+      }
+    }
     const half = u.maxHp * 0.5;
     if (src.isPlayer && src !== u && u.life === LIFE.ALIVE && before > half && u.hp <= half && !u.falling && m.time - u.brokenAt > 10) {
       u.brokenAt = m.time;

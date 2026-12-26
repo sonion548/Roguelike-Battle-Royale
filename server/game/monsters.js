@@ -2,7 +2,7 @@
 // Idle monsters cost one cheap neighbour query every half second; only awake ones move.
 // Attacks and camp rules are described in shared/data/monsters.js. Every attack picks its spot or direction when the
 // wind-up starts and sends it to the clients, so what is shown is what will be hit.
-import { LIFE } from '../../shared/constants.js';
+import { LIFE, clamp } from '../../shared/constants.js';
 import { makeMoveState, stepMove, startDash } from '../../shared/movement.js';
 import { CAMP_RULES, MONSTERS, MONSTER_IDS, MONSTER_SCALING } from '../../shared/data/index.js';
 import { COMMON, burst, compileEffects } from './abilities.js';
@@ -47,7 +47,7 @@ export function spawnMonster(m, type, x, z, camp, summoned = false, small = null
   const u = makeMoveState(x, m.world.groundAt(x, z, 1e3), z);
   Object.assign(u, {
     id: m.newId(), isMonster: true, def, defIdx: MONSTER_IDS.indexOf(type), team: -1, hp, maxHp: hp, barrier: 0, armor: def.armor || 0, mass: def.mass * size, cc: def.cc === undefined ? 1 : def.cc,
-    boss: !!def.boss, size, radius: def.radius * size, height: def.height * size, dmg: (small ? small.dmg : 1) * (1 + MONSTER_SCALING.dmgPerMin * min), yaw: m.rng.next() * 6.28, homeX: x, homeZ: z, camp, summoned, small: !!small,
+    boss: !!def.boss, crowd: 1, quakes: [], size, radius: def.radius * size, height: def.height * size, dmg: (small ? small.dmg : 1) * (1 + MONSTER_SCALING.dmgPerMin * min), yaw: m.rng.next() * 6.28, homeX: x, homeZ: z, camp, summoned, small: !!small,
     state: IDLE, target: null, thinkT: m.rng.next() * 0.5, wait: 0, atk: null, atkCds: def.attacks.map(() => 0.5), tx: 0, ty: 0, tz: 0, mx: 0, mz: 0, side: 1, sideT: 0, blindT: 0, lastD: 0, stuckT: 0,
     leapT: -1, lungeT: -1, bitten: [], wakeAt: 0, homeT: 0, angryT: 0, guarded: false, guardT: 0, blockT: 0, flank: false, flankT: 0, dmgBy: def.big ? new Map() : null,
     anim: 0, animSeq: 0, animT: 0, dead: false, deadT: 0, grounded: true, seen: -99, wanderT: 0, alert, guard, stamp: 0, lastHurt: -99,
@@ -469,12 +469,40 @@ function tryAttack(m, u, t, d) {
       u.flankT = m.time;
     }
     aim(m, u, t, a, d);
+    if (u.boss) markOthers(m, u, t);
     u.anim = i === 0 ? 4 : a.kind === 'slam' ? 5 : 6;
     u.animSeq++;
     u.animT = a.windup + 0.35;
     return true;
   }
   return false;
+}
+
+// A boss grows with the number of players around it: 60% more health for each one after the first, and every attack also
+// strikes the ground under one more of them. It shrinks back once it has gone home and healed.
+const CROWD = { range: 40, most: 4, hp: 0.6, r: 3.4, dmg: 11 };
+function crowdAround(m, u) {
+  let n = 0;
+  for (const p of m.players) if (p.life === LIFE.ALIVE && !p.dropping && Math.hypot(p.x - u.x, p.z - u.z) <= CROWD.range) n++;
+  n = clamp(n, 1, CROWD.most);
+  const calm = u.state === IDLE && u.hp >= u.maxHp;
+  if (calm ? n === u.crowd : n <= u.crowd) return;
+  const k = (1 + CROWD.hp * (n - 1)) / (1 + CROWD.hp * (u.crowd - 1));
+  u.crowd = n;
+  u.maxHp *= k;
+  u.hp *= k;
+  if (u.dmgBy) for (const q of u.dmgBy.values()) (q.all *= k), (q.blast *= k);
+}
+function markOthers(m, u, t) {
+  u.quakes.length = 0;
+  if (u.crowd < 2) return;
+  const near = m.players.filter((p) => p !== t && validTarget(m, u, p) && Math.hypot(p.x - u.x, p.z - u.z) <= CROWD.range);
+  near.sort((a, b) => Math.hypot(a.x - u.x, a.z - u.z) - Math.hypot(b.x - u.x, b.z - u.z));
+  for (const p of near.slice(0, u.crowd - 1)) {
+    const at = { x: p.x, y: m.world.groundAt(p.x, p.z, p.y + 0.5), z: p.z };
+    u.quakes.push(at);
+    m.fx('telegraph', u.id, at.x, at.y, at.z, at.x, at.y, at.z, CROWD.r);
+  }
 }
 
 // Fixes where an attack will go and shows it.
@@ -521,6 +549,11 @@ function release(m, u) {
   u.state = CHASE;
   u.wait = 0.25;
   const t = u.target;
+  for (const q of u.quakes) {
+    m.fx('monster_slam', u.id, q.x, q.y, q.z, q.x, q.y, q.z, CROWD.r);
+    burst(m, c, q.x, q.y, q.z, CROWD.r, CROWD.dmg);
+  }
+  u.quakes.length = 0;
   if (a.kind === 'melee') {
     m.fx('swing', u.id, u.x, u.y + 1, u.z, u.x + c.dx, u.y + 1, u.z + c.dz, a.range);
     const buf = m.grab();
@@ -599,6 +632,7 @@ const stormOpts = { slot: -1, crit: false, dot: true, depth: 9, deploy: false, r
 // Called once per second: respawns cleared camps and burns away those swallowed by the storm (two seconds, no reward
 // unless a player gets the last hit).
 export function updateCamps(m) {
+  for (const u of m.monsters) if (u.boss && !u.dead) crowdAround(m, u);
   for (const c of m.camps) {
     if (c.off) {
       if (c.alive <= 0) continue;

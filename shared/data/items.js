@@ -15,7 +15,7 @@ const list = [
   { id: 'thistle_charm', rarity: 'common', name: 'Thistle Charm', desc: 'An enemy within 12m that hits you is struck by a thorn for 50% damage, at most once every 2.5s per attacker. Turrets and damage over time do not trigger it.' },
   { id: 'scholars_quill', rarity: 'common', name: "Scholar's Quill", desc: '+15% experience. Levelling up heals 25% of maximum health.', stats: { xp: 0.15 }, br: true },
   { id: 'lucky_lockpick', rarity: 'common', name: 'Lucky Lockpick', desc: 'Opening a chest refunds 20% of its cost and grants 25% damage and speed for 8s.', br: true },
-  { id: 'stone_heart', rarity: 'common', name: 'Stone Heart', desc: '+5% maximum health. After 6s without fighting, the first hit you take is halved.', stats: { hp: 0.05 } },
+  { id: 'stone_heart', rarity: 'common', name: 'Stone Heart', desc: '+5% maximum health. After 6s without fighting, the first hit turns you to stone: all hits are halved for 1s.', stats: { hp: 0.05 } },
   { id: 'copper_thimble', rarity: 'common', name: 'Copper Thimble', desc: '+4% armour. Barriers you gain are 10% bigger.', stats: { armor: 0.04, barrierGain: 0.1 } },
   { id: 'tin_whistle', rarity: 'common', name: 'Tin Whistle', desc: 'Using your special makes you 20% faster for 3s.' },
   { id: 'brass_knuckle', rarity: 'common', name: 'Brass Knuckle', desc: 'Deal 15% more damage to enemies within 6m.' },

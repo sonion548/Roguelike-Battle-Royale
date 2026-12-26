@@ -55,7 +55,7 @@ export const MONSTERS = {
     ],
   },
   warlord: {
-    id: 'warlord', name: 'Warlord', desc: 'Keeper of the shrine. Bring friends, or patience. Do not try it from a hill far away.',
+    id: 'warlord', name: 'Warlord', desc: 'Keeper of the shrine. The more of you come, the stronger it gets. Bring patience. Do not try it from a hill far away.',
     hp: 900, speed: 5, radius: 1.3, height: 3.6, aggro: 22, leash: 34, gold: 130, xp: 300, mass: 8, armor: 0.15, cc: 0.25, boss: true, big: true,
     attacks: [
       { kind: 'melee', range: 4.4, arc: 140, windup: 0.6, cd: 1.9, dmg: 12, knock: 5, cone: true },

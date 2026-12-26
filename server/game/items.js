@@ -62,8 +62,11 @@ export const ITEM_HOOKS = {
   quick_band: { cast: (m, p, e, n) => e.slot !== 0 && boost(m, p, 'swift', 'quick_band', 3, 0.07 * n) },
   stone_heart: {
     guard: (m, p, src, amount, n) => {
-      if (m.time - p.lastFight <= 6) return amount;
-      m.fx('block', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 0.5);
+      if (m.time > (p.itemCd.stone_heart || 0)) {
+        if (m.time - p.lastFight <= 6) return amount;
+        p.itemCd.stone_heart = m.time + 1;
+        m.fx('block', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 1);
+      }
       return amount * Math.pow(0.5, n);
     },
   },

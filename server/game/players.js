@@ -28,7 +28,7 @@ export function createPlayer(m, id, info, team) {
     input: { seq: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, btn: 0, ax: 0, ay: 0, az: 10, mx: 0, mz: 0, jump: false },
     btnLatch: 0, fresh: false, ack: 0, deck: null, luck: null,
     moveSeq: 0, ackedMove: 0, tpId: 0, budget: 0, extra: 0, extraT: 0, rate: 0, rateT: 0, stillT: -1, still: false, coast: false, rootId: 0, rootAt: -99, inputT: 0,
-    baseY: 1e9, baseV: 0, airT: 0, airJumped: 0, liftY: -1e9, liftT: 0, noAirT: 0, push: null, rejects: 0,
+    baseY: 1e9, baseV: 0, climb: 0, airT: 0, airJumped: 0, liftY: -1e9, liftT: 0, noAirT: 0, push: null, rejects: 0,
     offer: null, offerQueue: [], viewId: 0, known: new Map(), wasJump: false, stamp: 0,
   });
   for (const k of MATCH_STATS) p.rec[k] = 0;
@@ -99,10 +99,20 @@ export function canMove(m, p) {
 //   Pushes   0.4 s after a hard push the player must be about where someone steering against it would be.
 // Everything the client learns late (a slow, a root, a push) gets GRACE seconds, or until it is acknowledged.
 const GRACE = 0.35;
-const MARGIN = 1.1;
+const MARGIN = 1.05;
 const AIR_GRACE = 0.3;
 const PUSH_TIME = 0.4;
 const STEP_SLACK = 1; // metres of height for steps, slopes and rounding
+const ROUNDING = 0.05; // metres a report may be over the budget; owed, not given
+const CLIMB = 1.85; // metres up per metre walked, a little over what stepMove() allows
+
+// The feet touch ground at height y: jumps are measured from here.
+export function standAt(p, y) {
+  p.baseY = y + STEP_SLACK;
+  p.baseV = JUMP_SPEED * p.stats.jump;
+  p.airT = 0;
+  p.airJumped = 0;
+}
 
 // Room for a forced move: `dist` metres along the ground and `height` metres up, for about `secs` seconds.
 export function allowMove(p, dist, height, secs) {
@@ -178,7 +188,7 @@ export function moveHuman(m, p, dt) {
   const dx = i.x - p.x;
   const dz = i.z - p.z;
   const d = Math.sqrt(dx * dx + dz * dz);
-  if (d > p.budget + p.extra + 0.05) return reject(m, p);
+  if (d > p.budget + p.extra + ROUNDING) return reject(m, p);
   tmp.x = i.x;
   tmp.z = i.z;
   if (d > 1e-4) {
@@ -193,13 +203,17 @@ export function moveHuman(m, p, dt) {
     y = ground;
   }
   const grounded = y <= ground + 0.15;
+  let climb = p.climb;
   if (grounded) {
-    p.baseY = y + STEP_SLACK;
-    p.baseV = JUMP_SPEED * p.stats.jump;
-    p.airT = 0;
-    p.airJumped = 0;
+    if (p.grounded && !p.dropping && p.extraT <= 0) {
+      climb = Math.max(0, climb + y - p.y - CLIMB * d);
+      if (climb > STEP_SLACK) return reject(m, p);
+    } else climb = 0;
+    standAt(p, y);
     if (p.liftT <= 0) p.liftY = -1e9;
-  } else if (!p.dropping) {
+  } else if (p.dropping) {
+    if (y > p.y + STEP_SLACK) return reject(m, p);
+  } else {
     p.airT += Math.min(gap, 0.25); // a browser that hangs simulates at most this much of it
     if (m.time < p.noAirT && y > ground + 0.6) return reject(m, p, true);
     if (y > ceiling(p)) {
@@ -211,10 +225,12 @@ export function moveHuman(m, p, dt) {
       if (y > ceiling(p)) return reject(m, p, true);
     }
   }
+  p.climb = climb;
   p.budget -= d;
   if (p.budget < 0) {
-    p.extra = Math.max(0, p.extra + p.budget);
-    p.budget = 0;
+    const over = p.budget + p.extra;
+    p.extra = Math.max(0, over);
+    p.budget = Math.min(0, over);
   }
   p.vx = dx / gap;
   p.vz = dz / gap;

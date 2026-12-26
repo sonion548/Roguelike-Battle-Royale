@@ -137,7 +137,9 @@ for (const id of ['funeral_powder', 'gravity_pearl', 'overclock_core']) {
 {
   const [m, me, foe] = duo({ stone_heart: 1 });
   assert.ok(near(lost(me, () => hurt(m, foe, me, 20, direct())), 10), 'first hit after a rest is halved');
-  assert.ok(near(lost(me, () => hurt(m, foe, me, 20, direct())), 20), 'the second is not');
+  assert.ok(near(lost(me, () => hurt(m, foe, me, 20, direct())), 10), 'so is everything in the next second');
+  run(m, 1.2);
+  assert.ok(near(lost(me, () => hurt(m, foe, me, 20, direct())), 20), 'then no more');
   run(m, 6.5);
   me.hp = me.maxHp;
   assert.ok(near(lost(me, () => hurt(m, foe, me, 20, direct())), 10), 'and again after 6 s');

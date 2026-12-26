@@ -35,7 +35,7 @@ import { bleed, dropItem, dropLoot, endRise, goDown, interact, updatePickups } f
 import { runHooks } from './items.js';
 import { createCamps, monsterDied, updateCamps, updateMonsters } from './monsters.js';
 import { clearOffers, pick, queueOffer, sendOffer, updateOffers } from './offers.js';
-import { allowMove, createPlayer, moveBot, moveHuman, readInput, trackPush } from './players.js';
+import { allowMove, createPlayer, moveBot, moveHuman, readInput, standAt, trackPush } from './players.js';
 import { buildSnapshot, targetMsg } from './snapshot.js';
 import { SpatialHash } from './spatial.js';
 import { recompute } from './stats.js';
@@ -44,6 +44,7 @@ import { initStorm, stormMsg, updateStorm } from './storm.js';
 const ANIM_IDX = {};
 ANIM.forEach((n, i) => (ANIM_IDX[n] = i));
 
+const MAX_TIMERS = 5000; // a full match has a few hundred
 const DROP_HEIGHT = 150; // about 3.6 s in the air, enough to steer to a landing spot of your own up to 80 m away
 const SHARE_RANGE = 45;
 const NEAR_CAMP = 90;
@@ -88,6 +89,8 @@ export class Match {
     this.opened = new Uint8Array(this.world.chests.length);
     this.chestsDirty = false;
     this.timers = [];
+    this.meanLevel = 1; // of the living
+    this.reacting = false; // an item or buff is answering a hit, see hurt()
     this.events = [];
     this.bufs = [];
     this.secT = 0;
@@ -206,6 +209,7 @@ export class Match {
         roster: this.players.map((q) => ({ id: q.id, name: q.name, charId: q.charId, team: q.team, human: q.human })),
       });
     }
+    if (first && !p.dropping) standAt(p, p.y);
     this.sendTo(p, stormMsg(this));
     if (this.mode.br) this.sendTo(p, this.chestsMsg());
     if (this.mode.br || !first) this.sendMove(p, 'teleport', p.x, p.y, p.z, 0, false);
@@ -338,7 +342,13 @@ export class Match {
   }
 
   everySecond() {
-    if (this.mode.br) updateCamps(this);
+    if (this.mode.br) {
+      updateCamps(this);
+      let n = 0;
+      let sum = 0;
+      for (const p of this.players) if (p.life === LIFE.ALIVE) (sum += p.level), n++;
+      this.meanLevel = n ? sum / n : 1;
+    }
     if (this.chestsDirty) {
       this.chestsDirty = false;
       this.broadcast(this.chestsMsg());
@@ -346,7 +356,7 @@ export class Match {
     for (const p of this.players) {
       if (p.life !== LIFE.ALIVE || this.locked || this.frozen) continue;
       runHooks(this, p, 'second', { tgt: null, dealt: 0, slot: -1 });
-      if (this.mode.br && !p.dropping) this.giveXp(p, 1); // surviving teaches a little
+      if (this.mode.br && !p.dropping) this.giveXp(p, 1 + this.time / 200); // surviving teaches a little, later on more
     }
   }
 
@@ -465,9 +475,12 @@ export class Match {
     if (p.life !== LIFE.DEAD || p.deadT < 2.5 || !this.mode.br) return p;
     let v = this.byId.get(p.viewId);
     if (!v || v.life === LIFE.DEAD) {
+      if (v && v !== p && this.time - v.diedAt < 1.5) return v; // see how it ended, then follow whoever won
       const list = this.viewable(p);
-      const killer = this.byId.get(p.killerId);
-      v = killer && list.includes(killer) ? killer : list[0];
+      const from = v || p;
+      const killer = this.byId.get(from.killerId);
+      const far = (q) => Math.hypot(q.x - from.x, q.z - from.z);
+      v = killer && list.includes(killer) ? killer : list.reduce((a, q) => (a && far(a) <= far(q) ? a : q), undefined);
       p.viewId = v ? v.id : 0;
     }
     return v || p;
@@ -512,7 +525,8 @@ export class Match {
     if (p.dropping) {
       if (p.grounded || p.dropT > 12) {
         p.dropping = false;
-        allowMove(p, 0, 4, 1);
+        if (p.grounded) allowMove(p, 0, 4, 1);
+        else this.teleport(p, p.x, this.world.groundAt(p.x, p.z, p.y) + 0.05, p.z); // nobody stays up there
         this.fx('drop_land', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 2);
       }
       p.btnLatch = 0;
@@ -580,7 +594,7 @@ export class Match {
   }
   giveXp(p, n) {
     if (p.life === LIFE.DEAD || p.level >= MAX_LEVEL || !this.mode.br) return;
-    n *= p.stats.xp;
+    n *= p.stats.xp * (1 + clamp((this.meanLevel - p.level) * 0.12, 0, 0.5)); // whoever lags behind catches up
     p.xp += n;
     if (n >= 5) this.push(makeEvent('xp', p.id, 0, p.x, p.y, p.z, 0, 0, 0, Math.round(n)), p.id);
     while (p.level < MAX_LEVEL && p.xp >= xpForLevel(p.level)) {
@@ -633,7 +647,7 @@ export class Match {
     this.stats(src, slot >= 0 ? SLOT_KILLS[slot] : 'killsItems', 1);
     if (deploy) this.deployKill(src, deploy);
     const k = u.summoned ? 0.3 : 1;
-    this.share(src, u.def.gold * k, u.def.xp * k);
+    this.share(src, u.def.gold * k, u.def.xp * k * (1 + (0.08 * this.time) / 60));
     if (u.boss) this.announce(`${src.name} toppled the ${u.def.name}`);
     this.creditKill(src, u, slot, depth);
   }
@@ -758,6 +772,7 @@ export class Match {
   // ---- services for the other modules --------------------------------------------------------
 
   after(delay, fn) {
+    if (this.timers.length >= MAX_TIMERS) return; // something feeds itself: lose effects rather than the server
     this.timers.push({ t: this.time + delay, fn });
   }
   runTimers() {
@@ -877,6 +892,7 @@ export class Match {
     p.y = y;
     p.vx = p.vy = p.vz = 0;
     p.grounded = true;
+    standAt(p, y);
     allowMove(p, 0, 2, 1);
     p.push = null;
     if (yaw !== undefined) {

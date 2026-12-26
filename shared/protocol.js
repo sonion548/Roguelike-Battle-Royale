@@ -38,7 +38,7 @@ export const PROTOCOL_VERSION = 1;
 // {t:'snap', tick, ack, ents:[flat numbers, SNAP_STRIDE per entity], gone:[ids], me:{...ME fields}, ev:[EVENT]}
 // {t:'storm', x,z,r, nx,nz,nr, phase, state:'wait'|'shrink', left}
 // 'snap' is a delta: an entity that is missing has not changed; it is removed only when its id appears in `gone`.
-// {t:'chests', open:[chest ids already opened]}
+// {t:'chests', open:[chest ids already opened]}   an id that is gone from the list has been filled again
 // {t:'move', id, kind:'dash'|'impulse'|'teleport'|'root', x,y,z, dur, fly, turn, yaw}
 //    dash: x,y,z = velocity held for dur (fly: no gravity). impulse: x,y,z = velocity added once.
 //    teleport: x,y,z = position; turn: look along yaw from now on (Nyx arrives behind somebody). root: no movement for dur.

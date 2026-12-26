@@ -67,6 +67,18 @@ namespace Game
             return c;
         }
 
+        // Late in a match the server fills chests again: whatever it no longer lists as opened gets its lid back.
+        public void CloseAllBut(ICollection<int> open)
+        {
+            foreach (var c in _all)
+            {
+                if (!c.Open || open.Contains(c.Id)) continue;
+                c.Open = false;
+                c.Swing = 0f;
+                if (c.Rig != null) PoseLid(c);
+            }
+        }
+
         public Chest NearestClosed(Vector3 p, float range)
         {
             Chest best = null;

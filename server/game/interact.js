@@ -215,12 +215,29 @@ function offerChoice(m, p, chest, a, b) {
   const group = m.newId();
   [a, b].forEach((id, i) => {
     const s = i ? 1.2 : -1.2;
-    const k = dropItem(m, id, chest.x + nx * 1.4 + nz * s, chest.z + nz * 1.4 - nx * s, chest.y);
+    const at = clearSpot(m, p.x, p.z, chest.x + nx * 1.4 + nz * s, chest.z + nz * 1.4 - nx * s, chest.y);
+    const k = dropItem(m, id, at.x, at.z, chest.y);
     Object.assign(k, { group, team: p.team, free: m.time + RESERVED, left: CHOICE_LIFE, life: CHOICE_LIFE });
   });
 }
 
 // ---- loot on the ground ----------------------------------------------------------------------
+
+// The furthest place from (ox, oz) towards (x, z) that is not inside a wall and not behind one.
+const spot = { x: 0, z: 0 };
+function clearSpot(m, ox, oz, x, z, y) {
+  const l = Math.hypot(x - ox, z - oz);
+  for (let k = 1; k > 0.05 && l > 0; k -= 0.2) {
+    spot.x = ox + (x - ox) * k;
+    spot.z = oz + (z - oz) * k;
+    const { x: ax, z: az } = spot;
+    m.world.collideCircle(spot, 0.45, y + 0.1, 1.2);
+    if (Math.hypot(spot.x - ax, spot.z - az) < 0.02 && m.world.raycast(ox, y + 0.6, oz, (x - ox) / l, 0, (z - oz) / l, l * k, true) < 0) return spot;
+  }
+  spot.x = ox;
+  spot.z = oz;
+  return spot;
+}
 
 export function dropItem(m, id, x, z, y) {
   const k = { id: m.newId(), item: id, def: ITEM_IDS.indexOf(id), x, y: m.world.groundAt(x, z, y + 1), z, left: PICKUP_LIFE, life: PICKUP_LIFE, born: m.time, group: 0, team: -1, free: 0, hand: rank(id) >= 2 };
@@ -239,7 +256,8 @@ export function dropLoot(m, u) {
   const out = [list.splice(best, 1)[0], ...list.slice(0, 2)];
   out.forEach((id, i) => {
     const a = (i / out.length) * 6.283;
-    dropItem(m, id, u.x + Math.cos(a) * 1.8, u.z + Math.sin(a) * 1.8, u.y);
+    const at = clearSpot(m, u.x, u.z, u.x + Math.cos(a) * 1.8, u.z + Math.sin(a) * 1.8, u.y);
+    dropItem(m, id, at.x, at.z, u.y);
   });
 }
 
@@ -255,8 +273,10 @@ function takeNearest(m, p) {
   let best = null;
   let bd = 2.4;
   for (const k of m.pickups) {
-    if (!(k.hand || k.group) || Math.abs(k.y - p.y) > 2.5 || !mayTake(m, p, k)) continue;
-    const d = Math.hypot(k.x - p.x, k.z - p.z);
+    if (Math.abs(k.y - p.y) > 2.5 || !mayTake(m, p, k)) continue;
+    const far = Math.hypot(k.x - p.x, k.z - p.z);
+    if (far >= 2.4) continue;
+    const d = k.hand || k.group ? far - 2.4 : far; // what waits for the key comes before what is picked up in passing
     if (d < bd) {
       bd = d;
       best = k;

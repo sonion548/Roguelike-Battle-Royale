@@ -5,6 +5,20 @@ import { hurt } from './combat.js';
 const ARENA_PHASES = [{ wait: 40, shrink: 45, frac: 0, pct: 0.06, flat: 4 }];
 const opts = { slot: -1, crit: false, dot: true, depth: 9, deploy: false, raw: true };
 
+// From the second circle on, each time the storm starts or stops moving, the chests where everybody is heading are filled
+// again: gold keeps its worth to the end. One chest for every player left, at least four, the best kinds first.
+const REFILL_FROM = 1;
+function refillChests(m, s) {
+  const far = (c) => Math.hypot(c.x - s.nx, c.z - s.nz);
+  const spent = m.world.chests.filter((c) => m.opened[c.id] && far(c) < Math.max(s.nr, 45));
+  spent.sort((a, b) => b.type - a.type || far(a) - far(b));
+  const n = Math.max(4, m.players.filter((p) => p.life !== LIFE.DEAD).length);
+  if (!spent.length) return;
+  for (const c of spent.slice(0, n)) m.opened[c.id] = 0;
+  m.chestsDirty = true;
+  m.announce('Chests in the next circle have been refilled');
+}
+
 export function initStorm(m) {
   const r = m.world.stormRadius;
   m.storm = { x: 0, z: 0, r, sx: 0, sz: 0, sr: r, nx: 0, nz: 0, nr: r, phase: 0, state: 'wait', t: 0, dmgT: 0, over: 0, sendT: 0, phases: m.mode.br ? STORM_PHASES : ARENA_PHASES };
@@ -59,6 +73,7 @@ export function updateStorm(m, dt) {
         s.t = ph.shrink;
         changed = true;
         if (m.mode.br) m.announce('The storm is closing in');
+        if (m.mode.br && s.phase >= REFILL_FROM) refillChests(m, s);
       }
     } else {
       const k = Math.min(1, 1 - s.t / ph.shrink);
@@ -71,6 +86,7 @@ export function updateStorm(m, dt) {
         if (s.phase + 1 < s.phases.length) {
           s.phase++;
           planNext(m);
+          if (m.mode.br && s.phase >= REFILL_FROM) refillChests(m, s);
         } else {
           s.phase = s.phases.length;
           s.t = 0;
