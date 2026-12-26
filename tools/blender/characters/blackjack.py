@@ -31,7 +31,7 @@ def slot(B, i, rise=0.0):
 
 
 def pinched(B):
-    """Rest-space frame of a card between the first two fingers of the right hand: flat when the thumb points up, back on top."""
+    """Rest-space frame of the card he throws, authored at the fingertips of the right hand, back on top."""
     s = B.hand_s
     return Matrix.Translation(B["RightHand"] + V((-0.222 * s, -0.0247 * s, -0.004 * s))) @ Matrix.Rotation(math.radians(90), 4, "Y") @ Matrix.Rotation(math.radians(180), 4, "Z")
 
@@ -86,21 +86,15 @@ def card_hook(i):
 
 
 def throw_hook(sk, out, p):
-    """The card he throws lies hidden inside the top packet, so that it can slide off the deck. lift: 0 on the deck, 1 between
-    the two fingers | fly: metres it has left the fingers by | card: size."""
+    """The card he throws lies hidden inside the top packet and shoots straight off the deck; the right hand only flicks it and
+    never holds it. fly: metres it has left the deck by | card: size."""
     s = max(0.01, p.get("card", (1,))[0])
-    B = sk.body
     q, pos = packet(sk, out, p, TOP)
-    up = p.get("lift", (0,))[0]
-    if up > 0.0:
-        q2, p2 = carried(sk, out, "RightHand", pinched(B))
-        pos = pos.lerp(p2, up) + V((0, 0, 0.035)) * math.sin(math.pi * up)
-        q = near(q, q2, up)
     fly = p.get("fly", (0,))[0]
     if fly > 0.0:
-        q = Quaternion((0, 0, 1), 9.0 * fly) @ q
-        pos = pos + V((0.10 * fly, -fly, 0.05 * fly))
-    return q.to_matrix() @ pinched(B).to_3x3().transposed(), pos, V((s, s, s))
+        q = Quaternion((0, 0, 1), 7.0 * fly) @ q
+        pos = pos + V((-0.12 * fly, -fly, 0.012 * min(1.0, fly / 0.05) + 0.10 * fly))
+    return q.to_matrix() @ pinched(sk.body).to_3x3().transposed(), pos, V((s, s, s))
 
 
 def coin_hook(sk, out, p):

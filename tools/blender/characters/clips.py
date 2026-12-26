@@ -796,8 +796,8 @@ def maren():
 # ------------------------------------------------------------------ blackjack
 
 def blackjack():
-    """Extra channels (see the hooks in blackjack.py): rise split drop gather bridge | card lift fly | coin walk knuckle toss flip | dice throw rattle."""
-    prop = dict(rise=0.0, split=0.0, drop=0.0, gather=0.0, bridge=0.0, card=1.0, lift=0.0, fly=0.0, coin=1.0, walk=0.0, knuckle=1.0, toss=0.0, flip=0.0, dice=0.0, throw=0.0, rattle=0.0, hato=(0, 0, 0), hatr=(0, 0, 0), hatw=0.0,
+    """Extra channels (see the hooks in blackjack.py): rise split drop gather bridge | card fly | coin walk knuckle toss flip | dice throw rattle."""
+    prop = dict(rise=0.0, split=0.0, drop=0.0, gather=0.0, bridge=0.0, card=1.0, fly=0.0, coin=1.0, walk=0.0, knuckle=1.0, toss=0.0, flip=0.0, dice=0.0, throw=0.0, rattle=0.0, hato=(0, 0, 0), hatr=(0, 0, 0), hatw=0.0,
                 hatp=(-0.20, 1.50, 0.035), hatt=(0, 0, 0))
     coin = dict(Rp=(-0.205, -0.350, 1.085), Ru=(-0.27, 0.30, 0.82), Rf=(0.87, -0.24, 0.30), Re=(-1.0, 0.25, -0.45))
     palm = dict(Lu=(0.86, -0.44, 0.24), Lf=(-0.36, -0.86, -0.34), Le=(0.80, 0.55, -0.60))  # palm up, the deck lies on it
@@ -812,21 +812,21 @@ def blackjack():
         add3(p, "Rp", (0, 0, 0.010 * S(4 * a)))
         add3(p, "toeL", (-9 * max(0.0, S(4 * a)) * max(0.0, S(a)), 0, 0))  # taps his foot
     carry = dict(palm, knuckle=0.0, Lp=(0.325, -0.285, 1.125), hips=(0, 0, 0))
-    # ---- card flick, 0.4 s so that it can repeat at his rate of fire: two fingers go to the deck, slide the top card off and snap it forward
-    deck = dict(palm, Lp=(0.215, -0.310, 1.080))
+    # ---- card flick, 0.4 s so that it can repeat at his rate of fire: two fingers land on the deck and snap forward, and the top card shoots off it
+    deck = dict(palm, Lf=(-0.36, -0.92, -0.06), Lp=(0.215, -0.310, 1.090))
     a1 = Clip("Attack1", 0.40, [
         (0.0, mix(I)),
         (0.03, dict(coin=0.0, knuckle=0.0)),
-        (0.07, dict(deck, hipsR=(0, 10, -2), spine=(2, 8, 2), chest=(5, 10, 2), head=(6, -20, -3), Rp=(0.005, -0.310, 1.150), Ru=(0.05, 0.10, 1.0), Rf=(0.90, -0.40, -0.10), Re=(-0.9, -0.45, 0.25),
-                    lift=0.0, hips=(-0.02, 0.01, -0.05))),
-        (0.11, dict(deck, Rp=(-0.060, -0.440, 1.190), Rf=(0.70, -0.72, 0.0), Ru=(0.05, 0.10, 1.0), lift=1.0, head=(3, 0, -3))),
-        (0.155, dict(Lp=(0.290, -0.270, 1.075), hipsR=(3, -14, -3), spine=(3, -8, 2), chest=(3, -15, 2), head=(0, 27, -3), Rp=(-0.190, -0.560, 1.230), Ru=(0.05, 0.10, 1.0), Rf=(-0.08, -1.0, 0.04),
-                     Re=(-0.9, 0.2, -0.2), lift=1.0, card=1.0, fly=0.0, hips=(-0.02, -0.05, -0.06), fL=(0.075, -0.16, 0))),
-        (0.20, dict(fly=0.55, card=1.0, Rp=(-0.250, -0.570, 1.240), Rf=(-0.40, -0.92, 0.10))),
-        (0.205, dict(card=0.0)),
-        (0.24, dict(Lp=(0.310, -0.265, 1.080), Rp=(-0.300, -0.530, 1.225), Ru=(0.0, 0.25, 0.95), Rf=(-0.55, -0.83, 0.10), chest=(2, -19, 2), head=(0, 31, -3), hipsR=(2, -16, -3), lift=1.0, fly=0.55, coin=0.0,
+        (0.075, dict(deck, hipsR=(0, 8, -2), spine=(2, 6, 2), chest=(5, 8, 2), head=(6, -16, -3), Rp=(0.010, -0.270, 1.165), Ru=(0.05, 0.10, 1.0), Rf=(0.92, -0.36, -0.10), Re=(-0.9, -0.45, 0.25),
+                     fly=0.0, card=1.0, hips=(-0.02, 0.01, -0.05))),
+        (0.10, dict(deck, Rp=(0.030, -0.350, 1.175), Rf=(0.62, -0.78, -0.02), fly=0.16)),
+        (0.135, dict(Lp=(0.225, -0.290, 1.080), hipsR=(3, -8, -3), spine=(3, -4, 2), chest=(5, -8, 2), head=(2, 14, -3), Rp=(0.020, -0.450, 1.205), Ru=(0.05, 0.10, 1.0), Rf=(0.10, -0.98, 0.12),
+                     Re=(-0.9, 0.0, 0.0), fly=0.62, hips=(-0.02, -0.05, -0.06), fL=(0.075, -0.16, 0))),
+        (0.175, dict(fly=1.20, card=1.0, Rp=(-0.030, -0.480, 1.235), Rf=(-0.12, -0.96, 0.26))),
+        (0.18, dict(card=0.0)),
+        (0.23, dict(Lp=(0.265, -0.285, 1.085), Rp=(-0.070, -0.470, 1.230), Ru=(0.0, 0.25, 0.95), Rf=(-0.15, -0.95, 0.22), chest=(2, -9, 2), head=(0, 16, -3), hipsR=(2, -9, -3), fly=1.20, card=0.0, coin=0.0,
                     knuckle=0.0)),
-        (0.25, dict(lift=0.0, fly=0.0, card=0.0)),
+        (0.24, dict(fly=0.0, card=0.0)),
         (0.33, dict(coin=1.0, knuckle=0.7, card=1.0)),
         (0.40, mix(I)),
     ], lag={"head": 0.01})
