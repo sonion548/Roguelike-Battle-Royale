@@ -78,7 +78,7 @@ Shader "Game/Water"
 
                 half alpha = saturate(0.55 + depth * 0.22 + foam);
                 color = GameStorm(color, i.positionWS);
-                return half4(MixFog(color, i.fog), alpha);
+                return half4(GameFog(color, i.positionWS, i.fog), alpha);
             }
             ENDHLSL
         }

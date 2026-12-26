@@ -55,6 +55,8 @@ Shader "Game/Sky"
                 half s = saturate(dot(d, normalize(_SunDir.xyz)));
                 color += _SunColor.rgb * (pow(s, 6.0) * 0.18 + smoothstep(0.9975, 0.9988, s));
 
+                color += GameSunRays(d);
+
                 float2 p = d.xz / max(0.08, d.y * 0.7 + 0.12) * 2.2 + _Time.y * 0.008; // the 0.7 keeps clouds overhead from swelling
                 half n = GameNoise(p) * 0.55 + GameNoise(p * 2.7 + 4.1) * 0.3 + GameNoise(p * 6.1) * 0.15;
                 // Two flat tones with crisp borders, like the facets of the ground.

@@ -12,6 +12,9 @@ half4 _AmbGround;
 float4 _StormCircle; // xy = centre (x, z), z = radius, w = strength 0..1
 half4 _StormTint;
 
+TEXTURE2D(_GroundShade); SAMPLER(sampler_GroundShade); // World/GroundShade.cs
+float _GroundShadeSize; // 0 = there is none
+
 float4 _ViewTarget;  // xyz = chest of the player on screen, w = 1 during a match
 
 // Dissolves what stands between the lens and the player on screen, and what touches the lens.
@@ -58,6 +61,23 @@ half3 GameToLinear(half3 c)
     return c * (c * (c * 0.305306011h + 0.682171111h) + 0.012522878h);
 }
 
+// How much daylight reaches the ground here: less at the foot of trees, rocks and tents.
+half GameGroundLight(float2 xz)
+{
+    half shade = SAMPLE_TEXTURE2D_LOD(_GroundShade, sampler_GroundShade, xz / max(_GroundShadeSize, 1.0) + 0.5, 0).r;
+    return _GroundShadeSize > 0.0 ? 1.0h - shade : 1.0h;
+}
+
+// Leaves and blades glow when the sun stands behind them.
+half3 GameThrough(half3 albedo, half3 n, float3 positionWS)
+{
+    Light sun = GetMainLight(TransformWorldToShadowCoord(positionWS));
+    half3 view = GetWorldSpaceNormalizeViewDir(positionWS);
+    half behind = saturate(dot(view, -normalize(sun.direction + n * 0.35h)));
+    half leaf = saturate((albedo.g - max(albedo.r * 0.8h, albedo.b)) * 12.0h); // not the trunk
+    return albedo * half3(1.1h, 1.25h, 0.55h) * sun.color * (behind * behind * leaf * lerp(0.35h, 1.0h, sun.shadowAttenuation) * 1.1h);
+}
+
 float GameHash(float2 p)
 {
     p = frac(p * float2(123.34, 456.21));
@@ -75,6 +95,33 @@ float GameNoise(float2 p)
     float c = GameHash(i + float2(0, 1));
     float d = GameHash(i + float2(1, 1));
     return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
+}
+
+// Warm haze around the sun, broken into slow shafts. Only the sky and the far haze show it, never a fight close by.
+half3 GameSunRays(float3 dir)
+{
+    float3 sun = _MainLightPosition.xyz;
+    half s = saturate(dot(dir, sun));
+    if (s < 0.4h) return 0;
+    float3 u = normalize(cross(sun, float3(0, 1, 0)));
+    float2 a = normalize(float2(dot(dir, u), dot(dir, cross(u, sun))) + 1e-5);
+    half shafts = GameNoise(a * 5.0 + _Time.y * 0.03 + 7.0) * 0.65h + GameNoise(a * 13.0 - _Time.y * 0.05 + 3.0) * 0.35h;
+    half fade = smoothstep(0.4h, 0.95h, s);
+    return _MainLightColor.rgb * fade * (0.05h + 0.26h * smoothstep(0.42h, 0.75h, shafts) * (1.0h - 0.5h * smoothstep(0.96h, 0.995h, s)));
+}
+
+// Distance haze, thicker over low ground, lit by the sun. Clear within 30 m so that nobody hides in it.
+half3 GameFog(half3 color, float3 positionWS, float fogCoord)
+{
+    float3 ray = positionWS - _WorldSpaceCameraPos;
+    float far = length(ray);
+    const float H = 6.0;
+    float a = max(_WorldSpaceCameraPos.y, 0.0) / H, b = max(positionWS.y, 0.0) / H;
+    float density = abs(b - a) > 0.02 ? (exp(-a) - exp(-b)) / (b - a) : exp(-a);
+    half mist = min(1.0 - exp(-density * max(far - 30.0, 0.0) * 0.011), 0.5);
+    half haze = 1.0h - ComputeFogIntensity(fogCoord);
+    half k = 1.0h - (1.0h - haze) * (1.0h - mist);
+    return lerp(color, unity_FogColor.rgb + GameSunRays(ray / far), k);
 }
 
 #endif

@@ -68,9 +68,9 @@ Shader "Game/Terrain"
                 half strokes = GameNoise(float2(along.x * 0.8, along.y * 2.1)) * 0.6 + GameNoise(along * 4.3) * 0.4 - 0.5;
                 half3 albedo = i.color.rgb * (1.0h + strokes * _Detail);
                 albedo *= lerp(half3(0.8h, 0.86h, 0.84h), half3(1.16h, 1.1h, 0.96h), smoothstep(0.25h, 0.75h, patches));
-                half3 color = GameLight(albedo, n, i.positionWS);
+                half3 color = GameLight(albedo * GameGroundLight(p), n, i.positionWS);
                 color = GameStorm(color, i.positionWS);
-                return half4(MixFog(color, i.fog), 1);
+                return half4(GameFog(color, i.positionWS, i.fog), 1);
             }
             ENDHLSL
         }

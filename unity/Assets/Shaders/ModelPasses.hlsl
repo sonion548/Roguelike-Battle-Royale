@@ -68,6 +68,7 @@ half4 ForwardFrag(Varyings i) : SV_Target
     half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv) * _BaseColor;
     half3 n = normalize(i.normalWS);
     half3 color = GameLight(tex.rgb, n, i.positionWS);
+    if (_Sway > 0.0h) color += GameThrough(tex.rgb, n, i.positionWS);
     half3 view = GetWorldSpaceNormalizeViewDir(i.positionWS);
     half rim = pow(1.0h - saturate(dot(n, view)), 3.0h);
     color += _Rim.rgb * rim * _Rim.a;
@@ -75,7 +76,7 @@ half4 ForwardFrag(Varyings i) : SV_Target
     color = lerp(color, _Edge.rgb, saturate(i.edge) * _Edge.a);
     color = GameStorm(color, i.positionWS);
     color = lerp(color, _Flash.rgb, _Flash.a);
-    return half4(MixFog(color, i.fog), tex.a);
+    return half4(GameFog(color, i.positionWS, i.fog), tex.a);
 }
 
 float3 _LightDirection;

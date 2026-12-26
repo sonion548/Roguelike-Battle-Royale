@@ -46,7 +46,7 @@ Shader "Game/Debris"
             half4 frag(Varyings i) : SV_Target
             {
                 half3 color = GameLight(i.color.rgb, normalize(i.normalWS), i.positionWS);
-                return half4(MixFog(GameStorm(color, i.positionWS), i.fog), 1);
+                return half4(GameFog(GameStorm(color, i.positionWS), i.positionWS, i.fog), 1);
             }
             ENDHLSL
         }

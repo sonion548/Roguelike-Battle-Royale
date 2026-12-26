@@ -11,6 +11,7 @@ namespace Game
         readonly TerrainMeshes _terrain;
         readonly WaterPlane _water;
         readonly PropRenderer _props;
+        readonly GroundShade _shade;
         readonly GrassField _grass;
         public readonly WorldData Data;
         public readonly Transform Root;
@@ -22,6 +23,7 @@ namespace Game
             _terrain = terrain;
             _water = new WaterPlane(data, assets.water, root);
             _props = new PropRenderer(data, models);
+            _shade = new GroundShade(data, models);
             _grass = new GrassField(data, terrain, assets.grass, root);
         }
 
@@ -71,6 +73,7 @@ namespace Game
         {
             _water.Dispose();
             _props.Dispose();
+            _shade.Dispose();
             _grass.Dispose();
             _terrain.Dispose();
             UnityEngine.Object.Destroy(Root.gameObject);
