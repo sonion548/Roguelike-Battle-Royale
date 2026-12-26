@@ -192,6 +192,12 @@ SOFT_HEAD = [(-0.041, 0.020, -0.108, -0.055), (-0.033, 0.046, -0.127, -0.025), (
 SOFT_HEAD = [r + (2.2,) for r in SOFT_HEAD]
 
 
+
+def soft_rows(w=1.0, jaw=1.0, long=1.0):
+    """SOFT_HEAD for another face. w: the whole head, jaw: from the cheeks down."""
+    return [(z * long, x * w * lerp(jaw, 1.0, smooth(-0.01, 0.12, z)), *r) for z, x, *r in SOFT_HEAD]
+
+
 def sculpted_head(rows=SOFT_HEAD, n=28, nose=1.0, chin=1.0, cheek=1.0, lips=1.0):
     """A finer head than skull(): the nose, the lips' cushion and the chin are part of one smooth surface. Columns crowd at the front, lines at the
     nose and mouth. Use it with add_face(nose=None)."""

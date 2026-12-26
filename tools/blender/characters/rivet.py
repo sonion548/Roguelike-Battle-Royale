@@ -169,14 +169,14 @@ def build():
     add_hand(b, B, "both", palm="leather", finger="leather", curl=1.0, shade=0.56)
     # ---- head ------------------------------------------------------------
     add_neck(b, B, "skin_light", r=(0.058, 0.052, 0.054), shade=0.40)
-    rows = head_rows(w=1.06, jaw=0.96, chin=-0.004, long=1.02)
-    hd = b.add(skull(rows, n=16).move(*H), "skin_light", "Head", name="head", angle=180, grad=("z", -0.04, 0.05))
+    rows = soft_rows(w=1.04, jaw=1.06, long=1.0)
+    hd = b.add(sculpted_head(rows, n=22, nose=0.80, chin=0.8, cheek=1.35).move(*H), "skin_light", "Head", name="head", angle=180, grad=("z", -0.04, 0.05))
     ho = (H.x, H.y - 1, H.z)
     for x, y in ((0.030, 0.066), (0.050, 0.074), (0.066, 0.062), (0.044, 0.056), (0.016, 0.076)):  # freckles
         for s in (1, -1):
             b.decal([hd], [(s * x + 0.0036 * math.cos(q), y + 0.0032 * math.sin(q)) for q in (0, 1.57, 3.14, 4.71)], "terracotta", origin=ho, spread=(1.0,), eps=0.0018, shade=0.55)
-    add_face(b, B, hd, iris="leaf_lime", brow="hair_red", skin="skin_light", ears=False, size=(0.0415, 0.0350), tilt=3, lid=0.10, lash=1.0, brow_tilt=2, brow_z=0.179, brow_h=0.0100,
-             mouth=0.037, smile=0.010, mouth_z=0.015, nose=(0.017, 0.019, 0.028), nose_z=0.054, lips="flesh")
+    add_face(b, B, hd, iris="leaf_lime", brow="hair_red", skin="skin_light", ears=False, size=(0.0365, 0.0320), tilt=4, lid=0.12, lash=1.05, eye=(0.0580, 0.108), brow_tilt=2, brow_z=0.158, brow_h=0.0085, brow_w=0.036,
+             mouth=0.032, smile=0.010, mouth_z=0.0190, nose=None, lips="flesh")
     # smudge on one cheek
     b.decal([hd], [(0.072, 0.050), (0.094, 0.056), (0.090, 0.040), (0.074, 0.034)], "cloth_black", origin=ho, eps=0.0015, shade=0.75, spread=(1.0,))
     hair(b, B, rows)

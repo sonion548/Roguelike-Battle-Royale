@@ -92,7 +92,7 @@ def build():
     for s in (1, -1):
         g = scallop(0.112, 5, 0.012, 0.42, 84).rot("X", 180).rot("X", -8).rot("Z", 16 * s).move(0.063 * s, -0.112, 1.236)
         b.add(g, {"": CORAL, "trim": "gold", "side": "gold", "back": CORAL}, "Chest", name="armour", angle=35, shade={"": 0.52}, grad=("z", -0.08, 0.10))
-    b.add(shell([(1.215, 0.150, -0.120, 0.108), (1.245, 0.148, -0.112, 0.107), (1.262, 0.140, -0.100, 0.103)], n=12, lip=0.010, depth=0.006), "gold", B.w_torso, name="armour", angle=35)
+    b.add(shell([(1.215, 0.150, -0.120, 0.108), (1.245, 0.148, -0.112, 0.107), (1.262, 0.140, -0.100, 0.103)], n=11, lip=0.010, depth=0.006), "gold", B.w_torso, name="armour", angle=35)
     b.add(ball(0.020, 0.014, 0.020, 8, 5).move(0, -0.142, 1.215), "white", "Chest", name="armour", shade=0.6)
     b.add(lathe([(0.019, 0), (0.027, 0.005), (0.020, 0.012)], 8).rot("X", 90).move(0, -0.128, 1.215), "gold", "Chest", name="armour", angle=30)
     # necklace collar
@@ -103,7 +103,7 @@ def build():
         b.add(sweep([(0.098 * math.sin(t), 0.002 - 0.088 * math.cos(t), 1.283), (0.108 * math.sin(t), -0.012 - 0.096 * math.cos(t), 1.250 - 0.012 * math.cos(3 * t))], [0.010, 0.002], n=4), CORAL,
               "Chest", name="armour", angle=40, shade=0.62)
     # ---- girdle ------------------------------------------------------------
-    b.add(shell([(0.900, 0.153, -0.110, 0.126), (0.940, 0.142, -0.104, 0.114), (0.985, 0.120, -0.094, 0.094)], n=12, lip=0.014, depth=0.01), "gold", B.w_torso, name="belt", angle=35, shade=0.45)
+    b.add(shell([(0.900, 0.153, -0.110, 0.126), (0.940, 0.142, -0.104, 0.114), (0.985, 0.120, -0.094, 0.094)], n=11, lip=0.014, depth=0.01), "gold", B.w_torso, name="belt", angle=35, shade=0.45)
     g = scallop(0.074, 5, 0.012, 0.40, 88).rot("X", 180).move(0, -0.098, 0.985)
     b.add(g, {"": "cloth_white", "trim": "gold", "back": "gold"}, {"Hips": .6, "Spine": .4}, name="belt", angle=35, shade={"": 0.5})
     b.add(ball(0.018, 0.013, 0.018, 8, 5).move(0, -0.132, 0.966), "e_cyan", {"Hips": .5, "Spine": .5}, name="belt", shade=0.5)
@@ -165,10 +165,10 @@ def build():
             branch(b, putc, (x * sg, y, z), (d[0] * sg, d[1], d[2]), L * (1 if sg > 0 else 0.72), 0.019, 11 + i + sg, col="cloth_orange")
     # ---- head ----------------------------------------------------------------
     add_neck(b, B, SKIN, shade=SK - 0.08, r=(0.056, 0.050, 0.052))
-    rows = head_rows(w=0.96, jaw=0.80, chin=0.0)
-    hd = b.add(skull(rows, n=16).move(*H), SKIN, "Head", name="head", angle=180, shade=SK, grad=("z", -0.04, 0.06))
-    add_face(b, B, hd, iris="gold", brow="navy", skin=SKIN, size=(0.0410, 0.0340), tilt=8, lid=0.18, lash=1.35, brow_tilt=6, brow_h=0.0075, brow_z=0.174, mouth=0.032, smile=0.007,
-             nose=(0.016, 0.018, 0.042), lips="flesh", ears=False)
+    rows = soft_rows(w=0.98, jaw=0.92, long=1.03)
+    hd = b.add(sculpted_head(rows, n=22, nose=0.95, cheek=1.1).move(*H), SKIN, "Head", name="head", angle=180, shade=SK, grad=("z", -0.04, 0.06))
+    add_face(b, B, hd, iris="gold", brow="navy", skin=SKIN, size=(0.0350, 0.0300), tilt=9, lid=0.22, lash=1.4, eye=(0.0565, 0.110), brow_tilt=7, brow_h=0.0060, brow_w=0.037, brow_z=0.154, mouth=0.027, mouth_z=0.0200, smile=0.007,
+             nose=None, lips="flesh", ears=False)
     ho = (H.x, H.y - 1, H.z)
     for s in (1, -1):  # tide marks on the cheeks and brow
         b.strip([hd], [(s * 0.052, 0.078), (s * 0.080, 0.070), (s * 0.104, 0.082)], [0.0015, 0.0040, 0.001], "e_cyan", origin=ho, eps=0.0025, shade=0.55)
@@ -182,7 +182,7 @@ def build():
     trident(b, B)
     # ---- sea orb ---------------------------------------------------------------
     A = V(B["Aux"])
-    core = kit.rock(21, 0.052, 0.052, 0.052, n=14, bevel=0.0, jitter=0.06)
+    core = kit.rock(21, 0.052, 0.052, 0.052, n=11, bevel=0.0, jitter=0.06)
     b.add(core.move(*A), "e_blue", "Aux", name="orb", angle=30, shade=0.55, grad=("z", -0.25, 0.35), ao=0)
     for k_, (r, tl) in enumerate(((0.078, 24), (0.088, -38))):
         ring = []

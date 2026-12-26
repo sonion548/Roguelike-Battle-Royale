@@ -132,7 +132,7 @@ All in shared code: `add_face()` and `skull()` in `tools/blender/characters/huma
 that reach under the lids, a lash line only above, modelled lips, nose bridge, brow ridge, cheeks and chin. Settings per character are in the
 `add_face(...)` call of each character file (`size`, `lid`, `lash`, `pop`, `brow_*`, `mouth`, `smile`). Keep `pop` small: at 1 the eyes bulge.
 **Nyx has a finer head** since 26 December: `sculpted_head()` (nose, lips and chin are one surface; `SOFT_HEAD` is its outline), used with `add_face(nose=None, seg=, lid_color={...})`.
-The other five human faces still use `skull()` with a separate nose; they would gain from the same step. A character may have 10,500 triangles (Nyx: 10,418).
+Kestrel, Maren and Rivet got the same head the same day (`soft_rows()` gives each its own outline). Warden and Blackjack keep `skull()`: beard, moustache and hat carry their faces. A character may have 10,500 triangles (Nyx: 10,418).
 **No critic has graded the new faces yet.** The models and portraits of all seven changed, so they need new grades.
 Not possible yet: blinking and expressions (no face bones).
 
