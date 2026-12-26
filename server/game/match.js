@@ -20,7 +20,7 @@
 // m.monsters, m.camps, m.opened[chestId], m.teams[team].members, m.query(x, z, r, buffer),
 // m.nearestHostile(p, x, y, z, r, skipIds, true), m.hiddenFrom(unit, viewer), m.rng, m.phase.
 import { ANIM, makeEvent } from '../../shared/protocol.js';
-import { DT, LIFE, MAX_LEVEL, MODES, clamp, xpForLevel } from '../../shared/constants.js';
+import { DT, GRAVITY, JUMP_SPEED, LIFE, MAX_LEVEL, MODES, clamp, xpForLevel } from '../../shared/constants.js';
 import { RNG, hashString } from '../../shared/rng.js';
 import { generateWorld } from '../../shared/worldgen.js';
 import { addImpulse, startDash } from '../../shared/movement.js';
@@ -685,7 +685,7 @@ export class Match {
         this.stats(killer, slot >= 0 ? SLOT_KILLS[slot] : 'killsItems', 1);
         if (deploy) this.deployKill(killer, deploy);
       }
-      this.killStats(killer, u);
+      this.killStats(killer, u, src === killer);
     }
     if (this.mode.br && this.teams[u.team].members.some((q) => q !== u && q.life === LIFE.ALIVE)) {
       this.resetAction(u);
@@ -710,9 +710,9 @@ export class Match {
   }
 
   // Style statistics, counted when the victim goes down.
-  killStats(k, u) {
+  killStats(k, u, own) {
     const d = Math.hypot(k.x - u.x, k.y - u.y, k.z - u.z);
-    this.statMax(k, 'longestKill', d);
+    if (own) this.statMax(k, 'longestKill', d); // not when the storm or a monster finished them
     if (d <= 6) this.stats(k, 'closeKills', 1);
     if (k.hp < k.maxHp * 0.3) this.stats(k, 'lowHealthKills', 1);
     if (!k.grounded) this.stats(k, 'airKills', 1);
@@ -882,7 +882,8 @@ export class Match {
       addImpulse(p, x, y, z);
       return;
     }
-    allowMove(p, Math.hypot(x, z) * 0.6 + 0.5, (y * y) / 56 + y * 0.2, 1.3);
+    const up = y + JUMP_SPEED * p.stats.jump; // it may come on top of a jump
+    allowMove(p, Math.hypot(x, z) * 0.6 + 0.5, y > 0 ? (up * up) / (2 * GRAVITY) : 0, 1.3);
     trackPush(this, p, this.sendMove(p, 'impulse', x, y, z, 0, false), x, y, z);
   }
   // yaw: turns the player as well (arriving behind somebody)

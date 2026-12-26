@@ -79,9 +79,7 @@ const lifetimeOf = (p, catalog) => (p.lifetime && p.lifetime.chars ? p.lifetime 
 const duelLog = (lifetime, now) => (lifetime.duels?.day === today(now) ? lifetime.duels : { day: today(now), foes: {}, nets: {} });
 
 // The best attempt at each achievement that has to be done within one match, so that the profile can say
-// "399 of 400". For "top N percent" less is better.
-const lessIsBetter = (a) => a.test?.stat === 'topPercent';
-const better = (a, x, y) => (x === undefined ? y : lessIsBetter(a) ? Math.min(x, y) : Math.max(x, y));
+// "399 of 400".
 function attemptsAfter(old, r, catalog, owned) {
   const out = {};
   for (const a of catalog.achievements) {
@@ -89,7 +87,7 @@ function attemptsAfter(old, r, catalog, owned) {
     let best = old?.[a.id];
     if (a.char === r.charId) {
       const { value } = catalog.achievementProgress(a, r, null);
-      if (value > 0 && !(lessIsBetter(a) && value > 100)) best = better(a, best, Math.round(value * 100) / 100);
+      if (value > 0) best = Math.max(best ?? 0, Math.round(value * 100) / 100);
     }
     if (best !== undefined) out[a.id] = best;
   }
@@ -195,7 +193,7 @@ export function mergeReducer(catalog, now = Date.now()) {
     lifetime.attempts = {};
     for (const a of catalog.achievements) {
       const v = [lp.attempts?.[a.id], lg.attempts?.[a.id]].filter((x) => x !== undefined);
-      if (v.length && !achievements.includes(a.id)) lifetime.attempts[a.id] = v.reduce((x, y) => better(a, x, y));
+      if (v.length && !achievements.includes(a.id)) lifetime.attempts[a.id] = Math.max(...v);
     }
     const profile = {
       ...p, ...sumTotals(p, g), chars, modes, lifetime, achievements, unlockedAt: { ...g.unlockedAt, ...p.unlockedAt },
@@ -233,9 +231,8 @@ export function publicProfile(p, catalog) {
       const done = p.achievements.includes(a.id);
       const g = catalog.achievementProgress(a, null, life);
       const best = a.test?.scope === 'match' ? life.attempts?.[a.id] || 0 : g.value;
-      // For "top N percent" the value is the best percentage so far, 0 = none yet.
-      const value = done ? g.min : lessIsBetter(a) ? Math.ceil(best) : Math.min(Math.floor(best), g.min);
-      return { id: a.id, done, value, min: g.min, lower: lessIsBetter(a), at: p.unlockedAt?.[a.id] || '' };
+      const value = done ? g.min : Math.max(0, Math.min(Math.floor(best), Math.ceil(g.min) - 1));
+      return { id: a.id, done, value, min: g.min, at: p.unlockedAt?.[a.id] || '' };
     }),
     stats: Object.entries(life.stats || {}).map(([key, value]) => ({ key, value: Math.round(value) })),
   };

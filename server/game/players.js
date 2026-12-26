@@ -218,7 +218,7 @@ export function moveHuman(m, p, dt) {
     // close to the ground, and now go up.
     if (p.vy < 0 && y > p.y && m.time >= p.noAirT) {
       const floor = Math.max(ground, m.world.groundAt(p.x, p.z, p.y + 0.4));
-      if (p.y - floor < 0.35 + p.baseV * Math.min(gap, 0.25)) standAt(p, floor);
+      if (p.y - floor < 0.35 + p.baseV * Math.min(gap, 0.12)) standAt(p, floor);
     }
     p.airT += Math.min(gap, 0.25); // a browser that hangs simulates at most this much of it
     if (m.time < p.noAirT && y > ground + 0.6) return reject(m, p, true);

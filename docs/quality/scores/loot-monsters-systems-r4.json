@@ -1,0 +1,435 @@
+{
+ "batch": "loot-monsters-systems",
+ "round": 4,
+ "items": [
+  {
+   "id": "achievement/kestrel_ach0",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.6,
+    "balance": 8.6,
+    "works": 8
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/far.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/src.mjs"
+   ],
+   "good": "One memorable shot; standing still at 60 m a target dies in 6 s. Bots 6 of 560 lives, so it has to be meant.",
+   "improve": [
+    "works: hit someone at 10 m, walk to 55 m, let the storm finish him: it counts. 3 of 22 kills at 45 m or more in 22 bot matches were ended by the storm or a monster. In fatal() call statMax longestKill only if src === killer."
+   ]
+  },
+  {
+   "id": "achievement/kestrel_ach1",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.9,
+    "clarity": 8.2,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/far.mjs"
+   ],
+   "good": "Never happens by accident (0.05 per bot life) but backing off at 30 m gives about 3 far kills per camp of 4 in 40 s: two to four matches when you mean it.",
+   "improve": [
+    "clarity: from 24 m on camp monsters show the shield sign and take less damage, and at 26 m they reach you before they die (0 far kills in 8 scenes standing still). Say \"They charge when shot: back away while you shoot.\"",
+    "fun: let each kill count from the distance of the last shot when it was loosed.",
+    "balance: 15 would fit one evening better."
+   ]
+  },
+  {
+   "id": "achievement/kestrel_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/src.mjs"
+   ],
+   "good": "Counts exactly what the text says, also with a human whose reports hop: on the ground 0, in the air 1. 0.13 per bot life, far more for people.",
+   "improve": [
+    "balance: 256 of 1108 bot kills were airborne; 5 instead of 3 would still be quick for Kestrel."
+   ]
+  },
+  {
+   "id": "achievement/kestrel_ach3",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "7 dashes with a hit gave 7, missing on purpose 0, no dash 0. About 11 bot matches, 5 duels.",
+   "improve": [
+    "fun: monsters and players count alike; let a hit on a player count double so that it teaches duelling.",
+    "distinct: ask for the hit to be Fan Volley or an arrow loosed after the dash.",
+    "balance: 30 would keep it under two evenings.",
+    "clarity: say that monsters count."
+   ]
+  },
+  {
+   "id": "achievement/rivet_ach0",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "A turret left alone defeated 4 of 4 gloops, stalkers and spitters; two turrets do not add up. 60 of 560 bot lives.",
+   "improve": [
+    "fun: show the running count over the turret while it stands.",
+    "balance: 4 would make the place matter; a single tier 1 camp is enough for 3."
+   ]
+  },
+  {
+   "id": "achievement/rivet_ach1",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.6,
+    "clarity": 8.3,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prog.mjs"
+   ],
+   "good": "Six chests are a real route decision; 53 of 560 bot lives did it.",
+   "improve": [
+    "clarity: eight small chests show \"6 / 6\" with a full bar and no unlock. In achievementProgress() hold value at min - 1 while an `also` is missing.",
+    "fun: name it by what it asks, the large one last, so that the sixth chest is a moment.",
+    "distinct: overlaps with Big Spender; ask for 2 large ones instead of 1."
+   ]
+  },
+  {
+   "id": "achievement/rivet_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 8.9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "A plan for a whole match: 140 gold and the Warlord beside it. 7 such chests per map, 39 of 560 bot lives.",
+   "improve": [
+    "balance: say the price of 140 gold in the text.",
+    "distinct: ask that the Warlord is still alive when it opens, for the thief in her.",
+    "works: show it at once in the match when it is done."
+   ]
+  },
+  {
+   "id": "achievement/rivet_ach3",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 9,
+    "clarity": 8.6,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "Counts the 15% exactly: grenades and booster only 1, nail gun only 0. 16 Golems on a map.",
+   "improve": [
+    "clarity: Jaw Trap and Steam Skates count as well (slots 1 and 2); say \"your secondary and utility\".",
+    "balance: 0.14 per bot life; with grenades alone one Golem takes 48 s. 2 instead of 3.",
+    "fun: a crack on the Golem when the 15% are reached."
+   ]
+  },
+  {
+   "id": "achievement/nyx_ach0",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.4,
+    "balance": 8.6,
+    "works": 8.6
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove2.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "Only from behind: back 18 in 5 s, side 0, facing 0. About 4 bot matches.",
+   "improve": [
+    "clarity: The Other Side says its cuts \"always count as from behind\", Round the Back that he \"cannot guard his back\", but styleStats() does its own sum: 62 hits with the first gave 0. Use isBehind(m, c, u) there.",
+    "balance: every cut counts, so one press gives 2; say \"with 30 cuts or knives\".",
+    "works: same cause.",
+    "fun: a small mark on the hit number when it came from behind."
+   ]
+  },
+  {
+   "id": "achievement/nyx_ach1",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 8.6
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove2.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "0.6 s after the strike it counts, 3.1 s after it does not, without stealth it does not.",
+   "improve": [
+    "works: in squads the same enemy, put down three times and helped up, counted three times with 0 eliminations. Count each victim once per match.",
+    "balance: 0.8 to 1.3 per bot life; 6 would last longer than three matches.",
+    "clarity: say that knocking down counts in squads."
+   ]
+  },
+  {
+   "id": "achievement/nyx_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.2,
+    "clarity": 6.5,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove2.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prog.mjs",
+    "unity/Assets/Scripts/UI/RecordTabs.cs lines 60 to 66",
+    "unity/Assets/Scripts/Core/Api.cs line 8"
+   ],
+   "good": "The rule itself is exact (12th of 50 yes, 13th no, needs 3 eliminations) and 89 of 560 bot lives reached it.",
+   "improve": [
+    "clarity: the progress line is upside down. The server sends value = best percent and lower = true, but AchievementRecord in Api.cs has no `lower` and Row() in RecordTabs.cs draws value / min: finishing 30th of 50 shows a full bar \"60 / 25\", winning without kills an almost empty \"2 / 25\". Smallest fix: in publicProfile() send for this goal the eliminations of the best attempt that ended in the top 25% (0 to 3, min 3), or add `lower` and write \"best: top 6%, needs top 25% and 3 eliminations\".",
+    "distinct: 75 of the 89 lives that reached it also reached Reaper (4 eliminations).",
+    "fun: 2 eliminations and the top 10% would separate it from Reaper.",
+    "balance: fine once separated."
+   ]
+  },
+  {
+   "id": "achievement/nyx_ach3",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.1,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove2.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "Plain and right for her; duels do not count. 103 of 560 bot lives.",
+   "improve": [
+    "distinct: nearly the same act as Knife Edge; \"4 players, no two of the same team or within 10 s\" or \"one with each ability\" would be her own.",
+    "fun: same.",
+    "balance: fine."
+   ]
+  },
+  {
+   "id": "achievement/maren_ach0",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove2.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "One surf through a camp of 4 slows 4 (3 of 4 when they stand 2.5 m apart); each cast starts from zero. Bots, who do not aim for it, 17 of 560.",
+   "improve": [
+    "fun: a sound that climbs with each enemy caught.",
+    "distinct: count only while they are within the same wave.",
+    "balance: 5 would need luring; 33 of 55 camps have 3 or 4 monsters."
+   ]
+  },
+  {
+   "id": "achievement/maren_ach1",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove2.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "Only health really restored counts: at full health 0, from 20% 107 per spring. 8 solo or 2 squad bot matches.",
+   "improve": [
+    "fun: a total that fills by itself; \"heal somebody below 30% back above 70%\" would be a story.",
+    "distinct: count what others receive double.",
+    "balance: solo takes four times as long as squad; the double count would not help there, so lower it to 600."
+   ]
+  },
+  {
+   "id": "achievement/maren_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.6,
+    "clarity": 8.5,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove2.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prog.mjs"
+   ],
+   "good": "Killed holding 5+2+1 items it is awarded; 65 of 560 bot lives.",
+   "improve": [
+    "clarity: 9 items of 2 rarities show \"8 / 8\" without unlock; same fix as Safecracker.",
+    "fun: carry it to the end only if you place in the top half, so that keeping it is the tension.",
+    "distinct: Collector suits anyone; ask for items that heal or slow.",
+    "balance: fine."
+   ]
+  },
+  {
+   "id": "achievement/maren_ach3",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.2,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "ability unlock challenges of leading roguelikes and hero games: one memorable act, exact wording, a progress line that tells the truth",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/prove2.mjs",
+    "critic4/match.mjs + agg.mjs: 60 solo and 20 squad matches of default-loadout bots (560 lives per character) and 150 duels (42 to 46 lives per character)",
+    "node --test test/sim-goals.test.mjs (passes)"
+   ],
+   "good": "The best of the set: a planned last moment. Standing 0.5 s after the cast it counts, 11.5 s after it does not. 6 of 43 duels.",
+   "improve": [
+    "balance: 4 of 560 royale lives, 1 in 7 duels; fine because duels count, say \"easiest in a 1v1\" in the text."
+   ]
+  },
+  {
+   "id": "system/movement-validation",
+   "type": "system",
+   "criteria": {
+    "works": 8.2,
+    "robust": 8,
+    "pacing": 8.8,
+    "fairness": 8.3
+   },
+   "benchmark": "movement checks of leading competitive shooters: an honest player never notices them",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/hop.txt",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/honest4.mjs (runs h_*.txt, g_*.txt, f3_*.txt; 56 to 112 minutes each)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/knock3.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/slope.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/drop.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/bob.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/evade.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/cheat3.txt",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/fix/ (patched copy that proves the fix)"
+   ],
+   "good": "Held jump on flat ground: 0 corrections in 18 combinations of lag and frame rate (26 hops each). Tapped and double jumps, dashes, ledges of 1 to 8 m, 30 to 144 fps, 0 to 150 ms there and back with jitter: 0 in 56 minutes; at 300 ms with stalls about one in ten minutes. Speed cheats gain 5%, walls 0 of 422 crossed, climbing 2.8 m, ignored stun 0.8 m.",
+   "improve": [
+    "works/robust: a push that reaches a player in the rising part of a jump is refused. Client: vy = 10.5 + push; server in Match.impulse() allows only the push alone (y*y/56 + 0.2 y + 1.5). Pushes of 12: 37 of 200 corrected while tapping jump, 30 of 200 (211 corrections in chains) while holding it, 5 of 200 without; the player drops from about 4 m to the ground. Fix: const v = y + JUMP_SPEED * p.stats.jump and allowMove(..., y > 0 ? v * v / 56 : 0, 1.3).",
+    "fairness: hovering. 4 reports a second that bob by 5 cm stay at 2.5 m for ever with 0 rejects; gloops and stalkers then deal 0.0 instead of 4.0 and 4.5 damage a second. Cause: 0.35 + baseV * min(gap, 0.25) in moveHuman(). Fix: 0.12 instead of 0.25; height then stops at 1.5 m and the immunity is gone.",
+    "Both lines together in a patched copy: 7 and 6 of 200 pushes corrected, held jump still 18 of 18 clean, server and redo tests 87 of 87.",
+    "pacing: one wrong refusal while jump is held becomes 4 in 0.6 s, because noAirT refuses every new jump for 0.8 s (14 episodes in 112 minutes of held jump on the island)."
+   ]
+  },
+  {
+   "id": "enemy/warlord",
+   "type": "enemy",
+   "criteria": {
+    "threat": 8.7,
+    "readability": 8.8,
+    "variety": 8.8,
+    "works": 8.9
+   },
+   "benchmark": "optional map bosses of leading battle royales and arena roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/crowd.txt",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/camp_*.txt",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/boss.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/boss2.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/snipe2.txt",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic4/st.mjs"
+   ],
+   "good": "Whole again after every fight: 42 of 42 when all left, 20 of 20 after they ran, 20 of 20 after they were killed; idle but still grown 0 of 2371 samples in 20 matches. A passer-by at 30 m changes nothing. Alone at level 4 it falls in 25 of 60 tries for 74% of the health, at level 8 43 of 60 for 49%; two or four players 38 to 35%. Sniping from 45 to 60 m kills it 0 of 12 times.",
+   "improve": [
+    "threat: four level 8 players finish it in 16 s, against 25 s alone, and lose less health each: raise CROWD.hp from 0.6 to 0.8.",
+    "readability: give the marks under the other players their own colour, so that everybody sees at once which one is his.",
+    "variety: a second phase at 40% health, for instance two slams in a row.",
+    "works: in the storm nobody gets credit (18 of 47 falls); let it go home underground instead of dying there."
+   ]
+  }
+ ]
+}

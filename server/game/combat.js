@@ -5,7 +5,7 @@ import { addImpulse } from '../../shared/movement.js';
 import { runEffects } from './abilities.js';
 import { runCalmHooks, runHooks } from './items.js';
 import { disturb } from './interact.js';
-import { afterHit, auraHurt, auraSave, extraMul, shareOath } from './mechanics.js';
+import { afterHit, auraHurt, auraSave, extraMul, isBehind, shareOath } from './mechanics.js';
 import { cheatDeath } from './deck.js';
 
 // Order matters: the first HOSTILE_COUNT are negative, the rest friendly.
@@ -281,7 +281,7 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
   }
   if (coef > 0 && p.isPlayer) {
     if (crit) m.stats(p, 'crits', 1);
-    if (!tick && dealt > 0 && c.slot >= 0 && c.depth === 0) styleStats(m, p, u);
+    if (!tick && dealt > 0 && c.slot >= 0 && c.depth === 0) styleStats(m, c, u);
     const ls = p.stats.lifesteal + P.lifesteal;
     if (ls > 0 && dealt > 0) {
       const got = healUnit(m, p, dealt * ls, p);
@@ -320,16 +320,13 @@ export const HOUSE_LIMIT = 0.75;
 export const houseLimit = () => new Map(); // target id -> damage taken so far
 
 // Style statistics of a direct hit with an ability.
-function styleStats(m, p, u) {
+function styleStats(m, c, u) {
+  const p = c.p;
   if (m.time - p.castAt[2] <= 2 && p.dashCounted !== p.castAt[2]) {
     p.dashCounted = p.castAt[2];
     m.stats(p, 'dashHits', 1);
   }
-  if (!u.isPlayer) return;
-  const ex = p.x - u.x;
-  const ez = p.z - u.z;
-  const d = Math.sqrt(ex * ex + ez * ez);
-  if (d > 0.3 && (Math.sin(u.yaw) * ex + Math.cos(u.yaw) * ez) / d < -0.35) m.stats(p, 'backHits', 1);
+  if (u.isPlayer && isBehind(m, c, u)) m.stats(p, 'backHits', 1);
 }
 // n enemies were struck by one blow of an ability; items (slot -1) do not count.
 export function countMulti(m, c, n) {

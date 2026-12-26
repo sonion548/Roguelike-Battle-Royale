@@ -736,7 +736,7 @@ for (const kind of ['file', 'postgres']) {
       const a = await account(app);
       const show = async (x) => (await call(app, 'GET', '/api/me', { token: a.token })).json.user.achievements.find((y) => y.id === x.id);
       const big = achievements.ACHIEVEMENTS.find((x) => x.test.scope === 'match' && x.test.min >= 100);
-      assert.deepEqual(await show(big), { id: big.id, done: false, value: 0, min: big.test.min, lower: false, at: '' });
+      assert.deepEqual(await show(big), { id: big.id, done: false, value: 0, min: big.test.min, at: '' });
       const almost = { [big.test.stat]: big.test.min - 1 };
       await app.saver.save(a.id, 'p1', played({ charId: big.char, stats: almost }));
       await app.saver.save(a.id, 'p2', played({ charId: big.char, stats: { [big.test.stat]: 3 } }));

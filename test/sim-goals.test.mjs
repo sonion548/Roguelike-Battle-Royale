@@ -1,7 +1,7 @@
 // Achievements (each new goal is reached in the simulation, and not by accident), mastery, level-ups and the map.
 import assert from 'node:assert/strict';
 import { ACHIEVEMENTS, CHARACTERS, MATCH_STATS, completedAchievements, mergeLifetime, newLifetime } from '../shared/data/index.js';
-import { countsForMastery, hasMastery, masteryWins } from '../shared/data/achievements.js';
+import { achievementProgress, countsForMastery, hasMastery, masteryWins } from '../shared/data/achievements.js';
 import { TIER_UNLOCK_LEVEL } from '../shared/constants.js';
 import { generateWorld } from '../shared/worldgen.js';
 import { applyStatus, hit, hurt } from '../server/game/combat.js';
@@ -21,7 +21,6 @@ const earns = (id, r, matches = 1) => {
 for (const a of ACHIEVEMENTS) {
   assert.match(a.id, /^[a-z]+_ach[0-3]$/);
   const t = a.test;
-  if (t.stat === 'topPercent') continue;
   const top = ['kills', 'damage', 'level'].includes(t.stat);
   const also = Object.fromEntries((t.also || []).map((q) => [q.stat, q.min]));
   const make = (v, char = a.char) => result(char, top ? also : { ...also, [t.stat]: v }, top ? { [t.stat]: v } : {});
@@ -235,3 +234,9 @@ for (const seed of [3, 5, 12, 18, 19, 31, 77]) {
   assert.ok(least > 60, `closest landing ${least.toFixed(0)} m apart`);
 }
 console.log('sim-goals: 24 achievements, mastery, levelling and landing spots ok');
+{
+  const show = (id, r) => achievementProgress(ACHIEVEMENTS.find((a) => a.id === id), r, null).value;
+  assert.equal(show('nyx_ach2', result('nyx', {}, { place: 30, kills: 5 })), 0, 'a poor place is no progress');
+  assert.equal(show('nyx_ach2', result('nyx', {}, { place: 3, kills: 2 })), 2);
+  assert.equal(show('rivet_ach1', result('rivet', { chests: 8 })), 5, 'eight small chests are not all of it');
+}

@@ -8,13 +8,13 @@
 //     chars: { <charId>: { matches, wins, kills, damage, stats:{<MATCH_STATS>: total} } } }
 //
 // Achievement: { id, name, desc, char, unlocks: abilityId, test }
-//   test: { scope: 'match' | 'char', stat, min, also?, br?, won? }
+//   test: { scope: 'match' | 'char', stat, min, also?, br?, top?, won? }
 //     scope 'match'  value reached inside one match played as `char`; 1v1 duels count unless `br` is set
 //     scope 'char'   value accumulated over all matches played as `char`, duels included
 //     also           [{stat, min}]: further things the SAME match must have reached (scope 'match' only)
 //     br             battle royale matches only
-//     stat           a MATCH_STATS key, or 'kills' | 'damage' | 'level' | 'wins' | 'matches' | 'topPercent'
-//                    ('topPercent': placed in the best `min` percent of the lobby, battle royale only)
+//     stat           a MATCH_STATS key, or 'kills' | 'damage' | 'level' | 'wins' | 'matches'
+//     top            the match only counts when they placed in the best `top` percent of the lobby
 //     won            the match must also have been won
 //
 // Mastery is separate: MASTERY_WINS battle royale wins as a character (any team size). 1v1 wins never count. The rule
@@ -74,7 +74,7 @@ export const ACHIEVEMENTS = [
 
   A('nyx', 0, 'Precision Work', 'As Nyx, hit players from behind 30 times.', { scope: 'char', stat: 'backHits', min: 30 }),
   A('nyx', 1, 'Unseen', 'As Nyx, defeat 4 players from stealth or within 3 seconds of leaving it.', { scope: 'char', stat: 'stealthKills', min: 4 }),
-  A('nyx', 2, 'Knife Edge', 'As Nyx, finish in the top 25% of a battle royale with at least 3 eliminations.', { scope: 'match', stat: 'topPercent', min: 25, br: true, also: [{ stat: 'kills', min: 3 }] }),
+  A('nyx', 2, 'Knife Edge', 'As Nyx, finish in the top 25% of a battle royale with at least 3 eliminations.', { scope: 'match', stat: 'kills', min: 3, br: true, top: 25 }),
   A('nyx', 3, 'Reaper', 'As Nyx, defeat 4 players in one battle royale.', { scope: 'match', stat: 'kills', min: 4, br: true }),
 
   A('maren', 0, 'Undertow', 'As Maren, slow 4 enemies with one Riptide.', { scope: 'match', stat: 'utilitySlows', min: 4 }),
@@ -139,12 +139,10 @@ export function achievementProgress(a, result, lifetime) {
   if (t.scope === 'match') {
     const no = { value: 0, min: t.min, done: false };
     if (!result || result.charId !== a.char || (t.won && !result.won) || (t.br && !isBr(result))) return no;
+    if (t.top && !(result.total > 0 && (result.place / result.total) * 100 <= t.top)) return no;
     const rest = (t.also || []).every((q) => inMatch(result, q.stat) >= q.min);
-    if (t.stat === 'topPercent') {
-      const pct = isBr(result) && result.total > 0 ? (result.place / result.total) * 100 : 101;
-      return { value: pct, min: t.min, done: rest && pct <= t.min };
-    }
     value = inMatch(result, t.stat);
+    if (!rest) value = Math.min(value, t.min - 1); // never shown as complete while something else is missing
     return { value, min: t.min, done: rest && value >= t.min };
   }
   const c = lifetime && lifetime.chars && lifetime.chars[a.char];
