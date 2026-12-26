@@ -35,5 +35,5 @@ export const FX_IDS = [
   'levelup', 'cull', 'telegraph', 'monster_slam', 'monster_die', 'drop_land', 'execute',
   'telegraph_line', 'telegraph_cone', 'warn', 'interrupt', 'chest_open', 'frost_ring', 'blood', 'flare', 'clank', 'freeze_shots',
   // Blackjack, see protocol.js
-  'shuffle', 'hand', 'joker', 'finale', 'twentyone', 'dice', 'dice_small', 'jackpot', 'coin', 'trick', 'reel', 'count', 'stand', 'bust',
+  'shuffle', 'hand', 'joker', 'finale', 'twentyone', 'dice', 'dice_small', 'jackpot', 'coin', 'trick', 'reel', 'count', 'stand', 'bust', 'deal',
 ];

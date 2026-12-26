@@ -75,6 +75,7 @@ namespace Game
                 case FxShape.Telegraph: _telegraphs.Show(TelegraphShape.Circle, to, Vector3.forward, r, 0f, seconds); break;
                 case FxShape.Strip: _telegraphs.Show(TelegraphShape.Strip, from, line, line.magnitude, size, seconds); break;
                 case FxShape.Wedge: _telegraphs.Show(TelegraphShape.Wedge, from, line, line.magnitude, size * 0.5f * Mathf.Deg2Rad, seconds); break;
+                case FxShape.Cards: Debris.Cards(from, 9, def.Color); break;
                 case FxShape.Glint: Glint(from, def.Color); break;
                 case FxShape.Opening: Opening(from, def.Color, Mathf.Max(0.3f, size)); break;
                 case FxShape.Reach: Ring(from, r, r, Palette.Alpha(def.Color, 0.55f), 1.05f); break;

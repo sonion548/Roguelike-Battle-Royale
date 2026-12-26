@@ -7,7 +7,8 @@ namespace Game
         None, Swing, Shoot, Fire, Frost, Water, Shadow, Zap, Beam, Explode, Slam, Impact, Dash, Blink, Buff, Heal, Deploy,
         Revive, Block, LevelUp, Kill, Hurt, HitMark, CritMark, MonsterDie, ChestOpen, Gold, Item, Jump, Land, Step,
         StepSand, StepSnow, StepStone, Growl, WindLoop, StormLoop,
-        UiMove, UiClick, UiBack, UiDeny, CardOffer, CardPick, StormWarning, Countdown, Fight, Victory, Defeat, Count
+        UiMove, UiClick, UiBack, UiDeny, CardOffer, CardPick, StormWarning, Countdown, Fight, Victory, Defeat,
+        CardThrow, Shuffle, Dice, Coin, Reel, Jackpot, Bust, Count
     }
 
     // Computed stand-ins, used for every effect that has no rendered takes in Assets/Audio (see tools/audio).
@@ -51,6 +52,13 @@ namespace Game
                 case Sfx.Land: return R(s, T(Sin, 120, 60, .1f, .4f), T(Sin, 90, 60, .08f, .3f, 1, .3f));
                 case Sfx.StepSand: case Sfx.StepSnow: case Sfx.StepStone:
                 case Sfx.Step: return R(s, T(Sin, 95, 60, .05f, .25f, .75f, .35f));
+                case Sfx.CardThrow: return R(s, T(Sin, 300, 200, .05f, .4f, .9f, .9f), T(Sin, 500, 200, .1f, .25f, .9f, .6f, .02f));
+                case Sfx.Shuffle: return R(s, T(Sin, 200, 200, .05f, .3f, 1, .9f), T(Sin, 200, 200, .05f, .3f, 1, .9f, .08f), T(Sin, 200, 200, .05f, .3f, 1, .9f, .16f), T(Sin, 200, 200, .08f, .4f, 1, .7f, .24f));
+                case Sfx.Dice: return R(s, T(Tri, 900, 700, .03f, .4f, .3f), T(Tri, 1100, 800, .03f, .35f, .3f, 1, .07f), T(Tri, 800, 600, .03f, .25f, .3f, 1, .16f));
+                case Sfx.Coin: return R(s, T(Tri, 2600, 2600, .35f, .25f), T(Tri, 3900, 3900, .25f, .15f));
+                case Sfx.Reel: return R(s, T(Sqr, 240, 160, .03f, .35f, .3f), T(Tri, 1200, 1200, .06f, .2f, 0, 1, .02f));
+                case Sfx.Jackpot: return R(s, T(Tri, 1320, 1320, .12f, .3f), T(Tri, 1660, 1660, .12f, .3f, 0, 1, .1f), T(Tri, 1980, 1980, .12f, .3f, 0, 1, .2f), T(Tri, 2640, 2640, .6f, .3f, 0, 1, .3f));
+                case Sfx.Bust: return R(s, T(Saw, 220, 90, .4f, .35f, .1f, .5f), T(Saw, 160, 60, .5f, .3f, .1f, .5f, .15f));
                 case Sfx.UiMove: return R(s, T(Tri, 720, 720, .03f, .16f));
                 case Sfx.UiClick: return R(s, T(Tri, 520, 780, .06f, .3f));
                 case Sfx.UiBack: return R(s, T(Tri, 620, 400, .07f, .26f));

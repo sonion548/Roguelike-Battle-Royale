@@ -324,7 +324,7 @@ export const KINDS = {
   deploy: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: DEPLOY },
   summon: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, speed: 8, deploy: 'drone', attack: {} } },
   // Blackjack: see deck.js and luck.js
-  deal: { anim: 'Attack1', fx: 'none', cast: castDeal, def: { ...SHOT, projectile: 'card_spade', hand: 1, reload: 1.4, finale: 0, blackjack: 0, gap: 0, colours: false, pocket: 0, kicker: 0, bluff: 0, deuces: false, raise: 0, sweep: 0, showdown: 0, pay: 1, floor: 0, grow: 0, growHand: 0 } },
+  deal: { anim: 'Attack1', fx: 'deal', cast: castDeal, def: { ...SHOT, projectile: 'card_spade', hand: 1, reload: 1.4, finale: 0, blackjack: 0, gap: 0, colours: false, pocket: 0, kicker: 0, bluff: 0, deuces: false, raise: 0, sweep: 0, showdown: 0, pay: 1, floor: 0, grow: 0, growHand: 0 } },
   dice: { anim: 'Attack2', fx: 'none', cast: castDice, def: { ...SHOT, projectile: 'dice', dice: 2, pip: 0.2, pipR: 0.2, again: 0.6, shaved: false, parity: false, ride: false, rides: false, hot: 0, pips: 0, insure: 0, giant: 0, rain: 0, natural: false } },
   coin: { anim: 'Attack2', fx: 'none', cast: castCoin, def: { ...SHOT, projectile: 'coin', focus: 0, heads: {}, tails: {}, edge: 0, coins: 1, toss: 1, streak: 0, stakes: 0, pot: 0 } },
   sleight: { anim: 'Dash', fx: 'none', cast: castSleight, def: { ...BLINK, tricks: 1, strong: 1, more: false, all: false, swap: 0, swapDmg: 2 } },

@@ -74,6 +74,21 @@ cat > "$WORK/all.json" <<'JSON'
   {"name": "CardPick", "n": 2, "recipe": {"name": "stamp", "says": "a card stamped", "layers": [
     {"sound": "stapler/desk"}, {"sound": "thump/door", "gain": -3}]}},
   {"name": "StormWarning", "sound": "thunder/clap", "n": 1, "dur": 5},
+  {"name": "CardThrow", "n": 4, "recipe": {"name": "cardthrow", "says": "a playing card flicked away", "layers": [
+    {"sound": "next/page", "pitch": 4, "cut": [0.12, 0.4], "decay": 0.12}, {"sound": "whoosh/fast", "pitch": 5, "gain": -9, "at": 0.03}]}},
+  {"name": "Shuffle", "n": 3, "recipe": {"name": "shuffle", "says": "a deck riffled and squared", "layers": [
+    {"sound": "next/page", "pitch": 5, "cut": [0.12, 0.3], "decay": 0.08}, {"sound": "next/page", "pitch": 6, "cut": [0.12, 0.3], "decay": 0.08, "at": 0.07},
+    {"sound": "next/page", "pitch": 5, "cut": [0.12, 0.3], "decay": 0.08, "at": 0.14}, {"sound": "next/page", "pitch": 7, "cut": [0.12, 0.3], "decay": 0.08, "at": 0.2},
+    {"sound": "next/page", "pitch": 6, "cut": [0.12, 0.3], "decay": 0.08, "at": 0.26}, {"sound": "tap/fingertip", "at": 0.42, "gain": -3}]}},
+  {"name": "Dice", "sound": "dice/throw", "n": 4},
+  {"name": "Coin", "n": 3, "recipe": {"name": "coinflip", "says": "a coin flipped off a thumb", "layers": [
+    {"sound": "tick/metal", "pitch": 3}, {"sound": "tick/metal", "pitch": 7, "gain": -6, "at": 0.09}, {"sound": "tick/metal", "pitch": 7, "gain": -10, "at": 0.17}]}},
+  {"name": "Reel", "n": 3, "recipe": {"name": "reel", "says": "a slot machine reel locking in", "layers": [
+    {"sound": "lock/latch"}, {"sound": "tick/metal", "gain": -8, "at": 0.03}]}},
+  {"name": "Jackpot", "n": 1, "recipe": {"name": "jackpot", "says": "a till ringing while coins pour out", "layers": [
+    {"sound": "cash_register/open", "cut": [0, 1.5], "decay": 0.9}, {"sound": "coins/floor", "at": 0.25, "gain": -3}, {"sound": "coins/floor", "at": 0.6, "gain": -6, "pitch": 2}]}},
+  {"name": "Bust", "n": 2, "recipe": {"name": "bust", "says": "two falling notes and a dull thud", "layers": [
+    {"sound": "error/fall", "pitch": -5}, {"sound": "thump/door", "at": 0.18, "gain": -2}]}},
   {"name": "Countdown", "sound": "tom/high", "n": 1},
   {"name": "Fight", "sound": "tom/floor", "n": 1},
   {"name": "Victory", "sound": "win/fanfare", "voice": "marimba", "n": 1},

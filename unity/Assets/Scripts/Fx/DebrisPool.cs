@@ -10,7 +10,7 @@ namespace Game
         const int Max = 160;
         static readonly int ColorId = Shader.PropertyToID("_Color");
 
-        struct Chunk { public Vector3 P, V, Axis; public float Angle, Spin, Size, Left; public Vector4 Color; }
+        struct Chunk { public Vector3 P, V, Axis; public float Angle, Spin, Size, Left; public Vector4 Color; public bool Card; }
 
         readonly Chunk[] _chunks = new Chunk[Max];
         readonly Matrix4x4[] _matrices = new Matrix4x4[Max];
@@ -52,6 +52,27 @@ namespace Game
             }
         }
 
+        // Playing cards that fly up and flutter down.
+        public void Cards(Vector3 p, int count, Color color)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                float a = (i + Random.value) / count * Mathf.PI * 2f;
+                _chunks[_next] = new Chunk
+                {
+                    P = p,
+                    V = new Vector3(Mathf.Sin(a) * 1.8f, Random.Range(4f, 6f), Mathf.Cos(a) * 1.8f),
+                    Axis = Random.onUnitSphere,
+                    Spin = Random.Range(400f, 900f),
+                    Size = 0.24f,
+                    Left = Random.Range(0.8f, 1.2f),
+                    Color = (i % 3 == 0 ? Palette.Blood : color).linear,
+                    Card = true,
+                };
+                _next = (_next + 1) % Max;
+            }
+        }
+
         public void Tick(float dt)
         {
             int n = 0;
@@ -60,7 +81,7 @@ namespace Game
                 ref var c = ref _chunks[i];
                 if (c.Left <= 0f) continue;
                 c.Left -= dt;
-                c.V.y -= 22f * dt;
+                c.V.y = c.Card ? Mathf.Max(-2.2f, c.V.y - 14f * dt) : c.V.y - 22f * dt; // a card sails down
                 c.P += c.V * dt;
                 c.Angle += c.Spin * dt;
                 float ground = _world.HeightAt(c.P.x, c.P.z);
@@ -71,7 +92,7 @@ namespace Game
                     c.Spin *= 0.5f;
                 }
                 float s = c.Size * Mathf.Clamp01(c.Left * 4f);
-                _matrices[n] = Matrix4x4.TRS(c.P, Quaternion.AngleAxis(c.Angle, c.Axis), new Vector3(s, s * 0.8f, s * 1.2f));
+                _matrices[n] = Matrix4x4.TRS(c.P, Quaternion.AngleAxis(c.Angle, c.Axis), c.Card ? new Vector3(s, s * 0.05f, s * 1.45f) : new Vector3(s, s * 0.8f, s * 1.2f));
                 _colors[n++] = c.Color;
             }
             if (n == 0) return;

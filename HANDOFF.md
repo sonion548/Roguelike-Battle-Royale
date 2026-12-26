@@ -44,7 +44,7 @@ Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What
 |---|---|---|
 | Match rules, map, storm, chests, loot, camps, levelling, duel | works in full matches | second critic round for 38 redone items; a few system faults |
 | Warden, Cinder | 8 abilities and 96 upgrades each | graded; the last three redone after round 4, one more look by a critic |
-| Blackjack | complete on the server and in the client | two redone items to grade; effects and sounds |
+| Blackjack | complete on the server and in the client | two redone items to grade |
 | Nyx | complete, new model (26 December) | critic for kit and model |
 | Kestrel, Rivet, Maren | complete: 8 abilities, 96 upgrades, mastery, tests, bots | critic |
 | Bots | play every mode, use all abilities | smarter items and aim |
@@ -53,7 +53,7 @@ Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What
 | Props, chests, deployables | made | 14 models to redo |
 | Unity client | all seven characters playable in the browser | polish |
 | Icons and models for items | none | all of them |
-| Sounds | first set in `unity/Assets/Audio` | Blackjack, a listening check |
+| Sounds | first set in `unity/Assets/Audio`, Blackjack's too | a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
 
 Estimate given to the owner: about 85% of the way to playable, 60% to finished.
@@ -206,7 +206,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
     redo, her eyes too big: she has a new head, which passed with 8.66 (`characters-nyx-r5`). New faces: Kestrel 8.72 and Rivet 8.66 passed (`characters-faces-r2`); Maren 8.64 and robot Blackjack 8.88 too (`characters-r6`). His dark moustache and thigh panels and her front skirt panels are newer than the build in `public/unity`. **Item models**: all 37 passed (`models-items-r3`). See section 6.
 13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Round 2 (`models-props-r2.json`): 8 of 14 passed; the other six passed in round 3.
 14. Icons for all items and upgrades are there, and a model for each of the 37 items on the ground (`tools/blender/props/items.py`, group `items`; critic left).
-    Left: effects and sounds for Blackjack.
+    **Blackjack's effects and sounds: done** (seven own sounds in `tools/audio/render.sh`, cards that fly up at a shuffle, effect id `deal` for a thrown card). Nobody has listened to them yet.
 
 **D. Accounts and server** (`server-accounts-r1.json`, `server-matchmaking-r1.json`)
 15. The server side of every point in those files is written (recovery code, sessions, delete, merging a guest, boards by mode and period, late joining, load limits).
