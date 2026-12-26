@@ -1,4 +1,5 @@
 // What every reworked item promises in its text, measured in the simulation, and how loot and chests hand it out.
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { CHARACTERS, CHAR_IDS, ITEMS, ITEM_IDS } from '../shared/data/index.js';
 import { applyStatus, hasStatus, hit, hurt, speedMul, statusPower } from '../server/game/combat.js';
@@ -343,4 +344,5 @@ for (const id of ITEM_IDS) {
   walk(BTN.INTERACT);
   assert.ok(me.items.has('void_crown'));
 }
+for (const id of ITEM_IDS) assert.ok(fs.existsSync(new URL(`../unity/Assets/Models/items/${id}.fbx`, import.meta.url)), `${id} has no model: add it to tools/blender/props/items.py`);
 console.log('sim-loot: Echo Bell on every special, 20 item texts, chests and drops ok');

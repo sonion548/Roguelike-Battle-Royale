@@ -27,4 +27,4 @@ def build(name):
     return [k.finish(name, **kw)]
 
 
-from . import camp, chests, deploy, nature, projectiles, structures  # noqa: E402,F401
+from . import camp, chests, deploy, items, nature, projectiles, structures  # noqa: E402,F401

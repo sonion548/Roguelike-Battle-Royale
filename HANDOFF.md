@@ -194,7 +194,8 @@ Each line is about one chat. The order gets the owner a game to play with friend
     then a critic for all of them.
     Nyx has been graded (`characters-nyx-r3`): only her model failed (shoulder), repaired since.
 13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Round 2 (`models-props-r2.json`): 8 of 14 passed; the other six passed in round 3.
-14. Icons for all items and upgrades are there. Left: **models for item drops**, effects and sounds for Blackjack.
+14. Icons for all items and upgrades are there, and a model for each of the 37 items on the ground (`tools/blender/props/items.py`, group `items`; critic left).
+    Left: effects and sounds for Blackjack.
 
 **D. Accounts and server** (`server-accounts-r1.json`, `server-matchmaking-r1.json`)
 15. The server side of every point in those files is written (recovery code, sessions, delete, merging a guest, boards by mode and period, late joining, load limits).
