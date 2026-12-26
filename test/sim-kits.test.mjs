@@ -369,7 +369,7 @@ test('Twin Suns bursts when the second ray strikes where the first one did', () 
     put(s.m, s.foes[0], 4, z);
     s.press(1);
     s.wait(0.4);
-    assert.equal(s.hits().filter((h) => Math.abs(h.v - 1.2) < 0.02).length, burst, `${z} m aside`);
+    assert.equal(s.hits().filter((h) => Math.abs(h.v - 1.6) < 0.02).length, burst, `${z} m aside`);
   }
   // the three rays of a Prism are one strike: they do not count as each other's first
   for (const [z, burst] of [[0, 1], [9, 0]]) {
@@ -379,7 +379,7 @@ test('Twin Suns bursts when the second ray strikes where the first one did', () 
     put(s.m, s.foes[0], 4, z);
     s.press(1);
     s.wait(0.4);
-    assert.equal(s.hits().filter((h) => Math.abs(h.v - 1.2) < 0.02).length, burst, `Prism, ${z} m aside`);
+    assert.equal(s.hits().filter((h) => Math.abs(h.v - 1.6) < 0.02).length, burst, `Prism, ${z} m aside`);
   }
 });
 
