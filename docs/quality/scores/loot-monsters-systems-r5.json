@@ -1,0 +1,50 @@
+{
+ "batch": "loot-monsters-systems",
+ "round": 5,
+ "items": [
+  {
+   "id": "system/movement-validation",
+   "type": "system",
+   "criteria": {
+    "works": 8,
+    "robust": 8.5,
+    "pacing": 9,
+    "fairness": 7.5
+   },
+   "benchmark": "server-checked movement of competitive shooters",
+   "evidence": [
+    "knock3.mjs, push.mjs: the real motor of the browser against the real server, 1800 pushes",
+    "hold.mjs: 60 min of holding the jump key; hop.mjs, bob.mjs, evade.mjs, cheat3.mjs, honest4.mjs",
+    "instfix/: a copy with the two proposed lines, measured the same way"
+   ],
+   "good": "Jump key on flat ground without a correction in 18 set-ups; hovering above 1.5 m is refused and what is left avoids next to no damage; ignoring a push or stun gains nothing; plain running 0 corrections in 10 minutes.",
+   "improve": [
+    "fairness: an honest player who runs into a push is thrown up to 5.8 m: 7 of 120 head-on pushes at 30 frames a second, 6 of 120 at 144, none at 25, 40 and 60. moveHuman sets p.vx = p.vz = 0 in a tick without a report, and the push starts from that. Keep the speed of the last accepted report (p.rvx, p.rvz) and use it in p.push.from: 0 of 600 afterwards.",
+    "works: holding jump on the island was corrected 9 times in 60 min (34 teleports), because two reports at the same height around the landing make p.vy 0. Test \"p.vy <= 0\" instead of \"< 0\": 2 times in 60 min afterwards."
+   ]
+  },
+  {
+   "id": "achievement/nyx_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8,
+    "clarity": 8.5,
+    "balance": 9,
+    "works": 9.5
+   },
+   "benchmark": "character challenges of hero games",
+   "evidence": [
+    "prog.mjs (prog.txt): 2 of 3 with too few eliminations, done at place 12 of 50 with 3, nothing at place 30",
+    "lb.mjs: earned through the real saver and a merge",
+    "560 stored bot matches as Nyx re-evaluated: 89 meet it",
+    "RecordTabs.cs Row(): bar and \"2 / 3\""
+   ],
+   "good": "Hiding is not enough and fighting is not enough; earned in 16% of bot matches; the bar only counts matches that ended in the top 25%, so it never shows a full bar that unlocks nothing.",
+   "improve": [
+    "distinct: 75 of those 89 matches also give Reaper (4 eliminations). Ask for something only a survivor does, such as one of the three eliminations inside the last 25%.",
+    "clarity: after 5 eliminations at place 30 the row still says \"0 / 3\". Add \"in a top 25% finish\" behind the numbers."
+   ]
+  }
+ ]
+}

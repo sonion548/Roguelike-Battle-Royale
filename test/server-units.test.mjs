@@ -6,7 +6,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { connect, createServer } from 'node:net';
 import { scryptSync } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { ipKey } from '../server/clientip.js';
+import { ipKey, lineKey } from '../server/clientip.js';
+import { parseMessage } from '../server/validate.js';
+import { BTN } from '../shared/constants.js';
 import { KeyedBuckets, TokenBucket, WindowLimiter } from '../server/ratelimit.js';
 import { packTeams } from '../server/matchmaking.js';
 import { parseDatabaseUrl, isTransient, PostgresStore } from '../server/db/postgres.js';
@@ -202,7 +204,7 @@ test('a flood of logins is refused instead of queued without end', async () => {
   await flood;
   const of = (code) => done.filter(([ip, c]) => ip === '1.1.1.1' && c === code).length;
   assert.deepEqual([of('busy'), of('bad_login')], [39, 21]);
-  assert.deepEqual([auth.busy, auth.waitingCount, auth.waiting.size], [0, 0, 0]);
+  assert.deepEqual([auth.busy, ...auth.lines.flatMap((l) => [l.count, l.waiting.size])], [0, 0, 0, 0, 0]);
 });
 
 test('a token bucket survives a clock that jumps', () => {
@@ -272,4 +274,29 @@ test('the loop keeps 20 Hz without drift and skips after a long stall', async ()
   assert.ok(host.stats.skipped >= 14);
   host.matches.clear();
   host.timer?.cancel();
+});
+
+test('every button of the game passes the message check', () => {
+  const input = { t: 'input', seq: 1, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, ax: 0, ay: 0, az: 0 };
+  const all = Object.values(BTN).reduce((a, b) => a + b, 0);
+  for (const btn of [0, ...Object.values(BTN), all]) assert.equal(parseMessage(JSON.stringify({ ...input, btn }))?.btn, btn);
+  assert.ok(!parseMessage(JSON.stringify({ ...input, btn: all + 1 })));
+});
+
+test('strangers from a hundred addresses do not keep a known player out', async () => {
+  const auth = new Auth({ getCredentials: async () => null }, loadConfig({}), quiet);
+  await auth.init();
+  auth.homes.set('owner', [ipKey('9.9.9.9')]);
+  const done = [];
+  const login = (username, ip) => auth.login({ username, password: 'x' }, ip).catch((e) => done.push([username, e.code]));
+  const flood = Promise.all(Array.from({ length: 100 }, (_, i) => login(`u${i}`, `1.1.${i}.1`)));
+  await sleep(5);
+  await login('owner', '9.9.9.9');
+  assert.deepEqual(done.at(-1), ['owner', 'bad_login'], 'checked, not refused');
+  assert.ok(done.filter(([, c]) => c === 'bad_login').length < 8, 'and soon');
+  await flood;
+  assert.ok(done.some(([, c]) => c === 'busy'), 'the flood was larger than the queue');
+  assert.deepEqual([auth.busy, ...auth.lines.map((l) => l.count)], [0, 0, 0]);
+  assert.equal(lineKey('2001:db8:1:2ff::1'), lineKey('2001:db8:1:200::9'));
+  assert.notEqual(lineKey('2001:db8:1:300::1'), lineKey('2001:db8:1:200::1'));
 });

@@ -1,0 +1,147 @@
+{
+ "batch": "server-accounts",
+ "round": 2,
+ "items": [
+  {
+   "id": "system/render-blueprint",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "correct": 9,
+    "security": 9.5,
+    "performance": 8,
+    "maintainable": 9
+   },
+   "benchmark": "one-click blueprints of established open source web apps",
+   "evidence": [
+    "read render.yaml; parsed it and the variant with \"databases\"/\"fromDatabase\" uncommented as YAML",
+    "server started with exactly its environment on port 3330: refuses without DATABASE_URL, healthz 200, HSTS, forged X-Forwarded-For ignored, SIGTERM exit 0",
+    "bash tools/bench/small-host.sh 3322 tenth 0.1 80 and 3321 fifth 0.2 45"
+   ],
+   "good": "Every field name and value matches the public schema as known to me; both database variants parse; secrets stay out; the 30 day limit of a free database is named; region, plan and trigger choices are explained.",
+   "improve": [
+    "performance: at the 0.1 core of the free plan a solo match with 5 people skipped 149 of about 1340 ticks (gaps p95 107 ms, p99 201 ms, worst 546 ms), against none at 0.2 core. The header calls it simply \"one free web service\": say there that a battle royale stutters on it, and name the plan that does not.",
+    "robust: \"Apply\" on Render itself, the plan names and their prices could not be verified from here."
+   ]
+  },
+  {
+   "id": "system/leaderboard",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 9,
+    "pacing": 9,
+    "fairness": 9,
+    "correct": 9.5,
+    "security": 9,
+    "performance": 9,
+    "maintainable": 9
+   },
+   "benchmark": "account leaderboards of session-based browser games",
+   "evidence": [
+    "lb.mjs: 40,000 accounts and 200,000 results in Postgres",
+    "node --test test/server.test.mjs (121 of 121)"
+   ],
+   "good": "Rank 35,587 agrees with a count in the database, own row and neighbours fit, the own result is in the table at once, all 36 filters validated, 200 requests at once in 209 ms, no user ids sent, repeated duels against one opponent stop counting after three.",
+   "improve": [
+    "performance: the first 30-day board took 860 ms with 200,000 results. Refresh the cached board in the background when it expires, or add an index on (created_at, user_id) including won, kills, xp."
+   ]
+  },
+  {
+   "id": "system/sessions",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 9.5,
+    "pacing": 9,
+    "fairness": 9,
+    "correct": 9.5,
+    "security": 9,
+    "performance": 9,
+    "maintainable": 9
+   },
+   "benchmark": "session lists of large consumer accounts",
+   "evidence": [
+    "acc.mjs: 45 checks against a real server and Postgres",
+    "ws.mjs: second tab, 20 reconnects, database away"
+   ],
+   "good": "Ten sessions, oldest pushed out, list with device names, ending one, all others or all; a password change keeps the own socket and ends the rest; expired and foreign tokens get 401; a lost connection resumes a match without the database.",
+   "improve": [
+    "security: a new sign-in from an unknown device is not announced to the sessions that are already open; one line in the menu (\"new sign-in: Chrome on Windows\") would tell an owner."
+   ]
+  },
+  {
+   "id": "system/registration-login",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 8,
+    "pacing": 9,
+    "fairness": 8.5,
+    "correct": 9.5,
+    "security": 8.5,
+    "performance": 9,
+    "maintainable": 9
+   },
+   "benchmark": "username accounts without email in small online games",
+   "evidence": [
+    "acc.mjs",
+    "rl.mjs: 30 registrations at once from one address, login flood",
+    "rl6.mjs: 100 IPv6 /64 of one line"
+   ],
+   "good": "Clear refusals for 11 bad names and passwords, one winner of six for a name, known and unknown names take the same time (156 and 153 ms), recovery code forgives sloppy typing and works once, the owner gets in while others guess.",
+   "improve": [
+    "robust: 100 addresses of one IPv6 line that send wrong passwords kept every honest sign-in out (32 of 32 refused with 503). Let an address that signed in to the account before (Auth.homes) wait in a queue of its own.",
+    "pacing: of 30 pupils registering at once on one address 9 were told to try again in 5 seconds: let the client repeat that request by itself, or raise HASH_QUEUE_PER_IP to 30."
+   ]
+  },
+  {
+   "id": "system/progress-saving",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 9,
+    "pacing": 9,
+    "fairness": 9,
+    "correct": 9.5,
+    "security": 9,
+    "performance": 9,
+    "maintainable": 9
+   },
+   "benchmark": "result saving of commercial session games",
+   "evidence": [
+    "db.mjs: database cut through a relay before the end of a match, during shutdown, and brought back",
+    "lb.mjs: the same result twice, four at once, two merges at once"
+   ],
+   "good": "Without the database the match goes on at 20 snapshots a second, the player is told after 8 s that the result is safe, and gets XP and unlock 0.9 s after it returns; a shutdown during the outage lost nothing and the result was shown once after the restart; every result counted once.",
+   "improve": [
+    "robust: when the 15 s at shutdown run out, flush() logs only how many results are lost. Log each one (user, match, result) as _run() does, so that they can be put back by hand."
+   ]
+  },
+  {
+   "id": "system/achievements-persistence",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 9,
+    "pacing": 9,
+    "fairness": 9,
+    "correct": 9.5,
+    "security": 9,
+    "performance": 9,
+    "maintainable": 9
+   },
+   "benchmark": "achievement storage of platform services",
+   "evidence": [
+    "db.mjs: Reaper earned while the database was away, shown and stored with its date",
+    "lb.mjs: Knife Edge carried over by a guest merge",
+    "prog.txt: best attempt per achievement"
+   ],
+   "good": "Unlocks are written with the result in one transaction, survive a restart, a merge and an outage, unlock the ability on the server only, and unfinished ones keep the best attempt.",
+   "improve": [
+    "fairness: an achievement whose condition changes later is only granted at the next finished match; check career goals once at sign-in as well."
+   ]
+  }
+ ]
+}

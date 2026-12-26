@@ -151,3 +151,14 @@ test('a Warlord whose challengers died next to it heals and shrinks', () => {
   run(m, 20, () => m.time % 1 < 0.05 && updateCamps(m));
   assert.ok(Math.abs(u.maxHp - hp) < 1 && u.hp >= u.maxHp - 1, `${u.hp} of ${u.maxHp}, state ${u.state}`);
 });
+
+test('running into a push with a gap between reports is judged by their real speed', () => {
+  const m = arena(['kestrel', 'maren'], { human: [true, false], send: () => {} });
+  const p = m.players[0];
+  p.rvx = 6;
+  p.rvz = -2;
+  p.push = { id: 0, x: 12, y: 0, z: 0, at: m.time - 2, from: null, end: 0 };
+  p.fresh = false;
+  m.tick(); // no report in this tick
+  assert.deepEqual([p.push.from.vx, p.push.from.vz, p.vx], [6, -2, 0], 'judged by the speed they really had');
+});

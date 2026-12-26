@@ -1,0 +1,148 @@
+{
+ "batch": "server-matchmaking",
+ "round": 2,
+ "items": [
+  {
+   "id": "system/late-join",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 9.5,
+    "pacing": 9,
+    "fairness": 8,
+    "correct": 9.5,
+    "security": 9.5,
+    "performance": 9.5,
+    "maintainable": 9
+   },
+   "benchmark": "backfill in popular battle royales",
+   "evidence": [
+    "mm.mjs: one player and a party of two join a running squad match over real sockets",
+    "full.mjs: full server",
+    "late.mjs: 419 takeovers in 70 matches at 20, 72 and 200 s"
+   ],
+   "good": "In within 6 ms, storm, chests, position and one offer per level arrive, a party stays together in a team without humans, nobody gets a second life in the same match, a full server lets people into a running match for longer.",
+   "improve": [
+    "fairness: 8 of 84 squad takeovers at 72 s started below 35% health and 10 of 84 were down or dead within 10 s of doing nothing. In replaceBots choose among the free teams the one whose members have the most health and no fight in the last 5 s (lastHurt), or lift a newcomer to at least 60%."
+   ]
+  },
+  {
+   "id": "system/match-loop",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 9.5,
+    "pacing": 9.5,
+    "fairness": 9,
+    "correct": 9.5,
+    "security": 9,
+    "performance": 9,
+    "maintainable": 9
+   },
+   "benchmark": "20 Hz authoritative servers",
+   "evidence": [
+    "loop.mjs: 6 battle royales and 8 duels at once for 40 s",
+    "small-host.sh at 1, 0.2 and 0.1 core"
+   ],
+   "good": "14 matches at 20.00 ticks a second each, gaps p99 60 ms, 38% of one core with the clients; after a stall of 1.5 s it goes on at normal speed; a match that throws is stopped alone and its player told; empty rooms close after 30 s.",
+   "improve": [
+    "performance: at 0.2 core the first seconds still show one gap of 250 ms; spread the first path searches of 47 bots over more ticks."
+   ]
+  },
+  {
+   "id": "system/rate-limiting",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 7.5,
+    "pacing": 9,
+    "fairness": 8,
+    "correct": 9.5,
+    "security": 8.5,
+    "performance": 9.5,
+    "maintainable": 9
+   },
+   "benchmark": "login protection of small online services",
+   "evidence": [
+    "acc.mjs: 8 free attempts, then 2, 4, 8 s; 30 parallel guesses, only 8 tried",
+    "rl.mjs, rl6.mjs, ws.mjs: 340 API calls, 155 guests, 100 sockets, 40 party requests, forged header"
+   ],
+   "good": "Guessing is slowed per account and address, parallel guesses do not slip through, forged headers and rotating IPv6 suffixes do not help, a login flood never touches the running match (gap p99 69 ms).",
+   "improve": [
+    "robust: wrong passwords from 100 IPv6 /64 of ONE line (an ordinary /56) filled the hashing queue and refused every honest sign-in for 74 s (32 of 32). Count IPv6 failures per /56 as well as per /64, and keep a third of HASH_QUEUE for addresses that signed in to that account before.",
+    "fairness: the 503 names 12 s, but trying again then fails just the same; served in turn, known addresses first, would keep that promise."
+   ]
+  },
+  {
+   "id": "system/matchmaking-teams",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 9.5,
+    "pacing": 9,
+    "fairness": 9,
+    "correct": 9.5,
+    "security": 9,
+    "performance": 9.5,
+    "maintainable": 9
+   },
+   "benchmark": "queue with bots in casual battle royales",
+   "evidence": [
+    "mm.mjs: all five modes with two people each",
+    "full.mjs: one battle royale and two duel places, 9 people waiting"
+   ],
+   "good": "12 s to a battle royale, 3.6 s to a duel when somebody comes, both people always in one match and in team modes in one team, honest countdown, place in line when full, a match that is only watched makes room after its time.",
+   "improve": [
+    "pacing: on a full server a squad player waits for the whole solo match with \"full\"; offer the modes that can be joined right now."
+   ]
+  },
+  {
+   "id": "system/websocket-layer",
+   "type": "system",
+   "criteria": {
+    "works": 6,
+    "robust": 9,
+    "pacing": 9,
+    "fairness": 8.5,
+    "correct": 5,
+    "security": 9,
+    "performance": 9.5,
+    "maintainable": 8.5
+   },
+   "benchmark": "realtime layers of commercial browser games",
+   "evidence": [
+    "rel.mjs, rel2.mjs: real server, Blackjack and Warden, R pressed and held",
+    "unity/Assets/Scripts/Player/Controls.cs:107 sends Btn.Reload = 32",
+    "ws.mjs: 11 malformed messages, flood, slow link (slow.mjs), silent sockets, wrong origin"
+   ],
+   "good": "Everything hostile is handled well: floods, garbage, oversized, silent and foreign connections, two tabs, reconnect storms; 20 snapshots a second down to 25 kB/s.",
+   "improve": [
+    "correct: server/validate.js accepts btn 0 to 31, but BTN.RELOAD is 32. Every input while Blackjack holds R is thrown away (no walking, no shooting, no shuffle) and counts as a bad message: holding R for 1.0 s, or 11 taps of 0.1 s, closes the socket with 1008, which the client treats as final (\"kicked\"). Accept 0 to 63 (better: the sum of all BTN values) and add a test that sends every BTN value through parseMessage. With 0 to 63 in a copy the shuffle ran and nothing was closed (rel3.mjs).",
+    "robust: a link of 8 kB/s runs 2.4 to 5.8 s behind because the server cannot see what lies in the network; compare the tick of the last acknowledged input and skip snapshots beyond 500 ms."
+   ]
+  },
+  {
+   "id": "system/parties",
+   "type": "system",
+   "criteria": {
+    "works": 9.5,
+    "robust": 9.5,
+    "pacing": 9,
+    "fairness": 9,
+    "correct": 9.5,
+    "security": 9,
+    "performance": 9.5,
+    "maintainable": 9
+   },
+   "benchmark": "party codes in popular party games",
+   "evidence": [
+    "mm.mjs: party of four, fifth refused, wrong mode, wait for the last one, friends duel",
+    "full.mjs: drop out and return, stay away, kick, old code, leader leaves"
+   ],
+   "good": "Forgiving codes, one team, clear refusals, waits until all are ready, a short drop costs nothing, a longer one only the search, a kick changes the code, the oldest member takes over the lead.",
+   "improve": [
+    "clarity: an invitation is a code to type; a link that carries it (?party=CODE) would save the typing."
+   ]
+  }
+ ]
+}

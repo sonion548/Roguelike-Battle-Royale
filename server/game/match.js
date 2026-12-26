@@ -238,7 +238,10 @@ export class Match {
     const living = (t) => t.members.filter((q) => q.life === LIFE.ALIVE);
     const free = this.teams.filter((t) => !t.members.some((q) => q.human) && living(t).length >= infos.length);
     if (!free.length) return [];
-    const bots = living(free[this.rng.int(0, free.length - 1)]);
+    // Rather a team that is healthy and not in a fight, so that nobody arrives only to fall.
+    const calm = free.filter((t) => living(t).slice(0, infos.length).every((q) => q.hp > q.maxHp * 0.6 && this.time - (q.lastHurt ?? -99) > 5));
+    const from = calm.length ? calm : free;
+    const bots = living(from[this.rng.int(0, from.length - 1)]);
     return infos.map((info, i) => this.takeOver(bots[i], info));
   }
 

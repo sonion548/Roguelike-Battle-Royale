@@ -1,7 +1,8 @@
 // Checks every client message (shared/protocol.js) and copies out only the known fields, so nothing a
 // client invents can reach the simulation.
-import { MODES } from '../shared/constants.js';
+import { BTN, MODES } from '../shared/constants.js';
 
+const ALL_BUTTONS = Object.values(BTN).reduce((a, b) => a | b, 0);
 const num = (v, lim) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= lim;
 const int = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 const str = (v, max) => typeof v === 'string' && v.length <= max;
@@ -28,7 +29,7 @@ const CHECKS = {
   party: (m) => ['create', 'join', 'leave', 'kick'].includes(m.op) && str(m.code ?? '', 12) && int(m.member ?? 0, 0, 1e9)
     && (m.op !== 'kick' || m.member > 0) && { op: m.op, code: (m.code ?? '').trim().toUpperCase(), member: m.member ?? 0 },
   input: (m) => {
-    if (!int(m.seq, 0, Number.MAX_SAFE_INTEGER) || !int(m.btn, 0, 31)) return null;
+    if (!int(m.seq, 0, Number.MAX_SAFE_INTEGER) || !int(m.btn, 0, ALL_BUTTONS)) return null;
     const out = { seq: m.seq, btn: m.btn };
     for (const [k, lim] of INPUT) {
       if (!num(m[k], lim)) return null;

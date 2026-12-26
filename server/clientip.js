@@ -123,13 +123,23 @@ export function makeClientIp(app, { trustProxy, production }, check) {
   };
 }
 
-// One IPv6 customer usually owns a whole /64, so limits count per /64.
-// An unknown address ('') stays ''; see WindowLimiter for what that means.
-export function ipKey(ip) {
-  if (!isIPv6(ip)) return ip;
+const groups = (ip) => {
   const [head, tail] = ip.split('%')[0].split('::');
   const a = head ? head.split(':') : [];
   const b = tail ? tail.split(':') : [];
   const full = tail === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b];
-  return full.slice(0, 4).map((x) => parseInt(x || '0', 16).toString(16)).join(':') + '::/64';
+  return full.slice(0, 4).map((x) => parseInt(x || '0', 16));
+};
+const hex = (list) => list.map((x) => x.toString(16)).join(':');
+
+// One IPv6 customer usually owns a whole /64, so limits count per /64.
+// An unknown address ('') stays ''; see WindowLimiter for what that means.
+export const ipKey = (ip) => (isIPv6(ip) ? `${hex(groups(ip))}::/64` : ip);
+
+// Many home lines get a /56, which is 256 of those. Wrong passwords and the queue for checking them count per line.
+export function lineKey(ip) {
+  if (!isIPv6(ip)) return ip;
+  const g = groups(ip);
+  g[3] &= 0xff00;
+  return `${hex(g)}::/56`;
 }

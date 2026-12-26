@@ -4,7 +4,7 @@ import { createHash, randomBytes, randomInt, randomUUID, timingSafeEqual } from 
 import { NAME, checkLogin, checkName, checkPassword, hashRecoveryCode, newRecoveryCode } from './credentials.js';
 import { ApiError, waitText } from './errors.js';
 import { Backoff, WindowLimiter } from './ratelimit.js';
-import { ipKey } from './clientip.js';
+import { ipKey, lineKey } from './clientip.js';
 import { Hasher } from './hasher.js';
 
 const DAY = 86400000;
@@ -31,6 +31,7 @@ const GUESSES = {
 const HASH_JOBS = 1; // password hashes at the same time: the same small CPU also runs the matches
 const HASH_QUEUE = 60;
 const HASH_QUEUE_PER_IP = 20;
+const HASH_KNOWN = 20; // places on top of HASH_QUEUE for players at an address they signed in from before
 const HASH_WAIT = 12000; // ms: refuse at once rather than let somebody wait longer than this
 
 export const hashToken = (token) => createHash('sha256').update(token).digest('hex');
@@ -58,8 +59,10 @@ export class Auth {
     this.homes = new Map(); // account -> addresses that signed in to it, newest last
     this.hasher = new Hasher({ cores: config.cpuCores, log });
     this.busy = 0;
-    this.waiting = new Map(); // address -> [start], served in turn
-    this.waitingCount = 0;
+    // address -> [start], addresses served in turn. Known players have a line of their own; the two lines alternate,
+    // so that a flood of strangers with wrong passwords does not keep them out.
+    this.lines = [false, true].map((known) => ({ known, waiting: new Map(), count: 0 }));
+    this.lastLine = 0;
     this.onSessionEnd = () => {}; // (tokenHash, message) -> closes sockets that used the session
     this.onSessionsReplaced = () => {}; // (userId, oldHash, newHash, message) -> moves one socket, closes the others
     this.onAccountDeleted = () => {}; // (userId, message)
@@ -74,16 +77,20 @@ export class Auth {
 
   // Hashing is deliberately slow. Few run at once, addresses take turns so that one busy (or hostile)
   // address does not hold up everybody else, and a flood is refused instead of queued.
-  async _scrypt(password, salt, params, ip = '') {
+  async _scrypt(password, salt, params, ip = '', known = false) {
     if (this.busy >= HASH_JOBS) {
-      const mine = this.waiting.get(ip) || [];
-      const full = mine.length >= (ip ? HASH_QUEUE_PER_IP : HASH_QUEUE) || this.waitingCount >= HASH_QUEUE;
-      if (full || (this.waitingCount + 1) * this.hasher.expected() > HASH_WAIT) {
-        const wait = Math.max(3, Math.ceil((this.waitingCount * this.hasher.expected()) / 1000));
+      const line = this.lines[known ? 1 : 0];
+      const mine = line.waiting.get(ip) || [];
+      const full = mine.length >= (ip ? HASH_QUEUE_PER_IP : HASH_QUEUE) || line.count >= (known ? HASH_KNOWN : HASH_QUEUE);
+      // How many go first: for a known player at most as many strangers as known players.
+      const other = this.lines[known ? 0 : 1].count;
+      const ahead = line.count + Math.min(other, line.count + 1);
+      if (full || (ahead + 1) * this.hasher.expected() > HASH_WAIT) {
+        const wait = Math.max(3, Math.ceil((ahead * this.hasher.expected()) / 1000));
         throw new ApiError(503, 'busy', `Many players are signing in right now. Try again in ${waitText(wait)}.`, wait);
       }
-      this.waiting.set(ip, mine);
-      this.waitingCount++;
+      line.waiting.set(ip, mine);
+      line.count++;
       await new Promise((go) => mine.push(go));
     } else {
       this.busy++;
@@ -91,13 +98,15 @@ export class Auth {
     try {
       return await this.hasher.hash(password.normalize('NFKC'), salt, 32, params);
     } finally {
-      const next = this.waiting.entries().next().value;
+      if (this.lines[1 - this.lastLine].count) this.lastLine = 1 - this.lastLine;
+      const line = this.lines[this.lastLine];
+      const next = line.waiting.entries().next().value;
       if (next) {
         const [key, list] = next;
         const go = list.shift();
-        this.waitingCount--;
-        this.waiting.delete(key);
-        if (list.length) this.waiting.set(key, list); // to the end of the line
+        line.count--;
+        line.waiting.delete(key);
+        if (list.length) line.waiting.set(key, list); // to the end of the line
         go(); // hands over its place
       } else this.busy--;
     }
@@ -110,11 +119,11 @@ export class Auth {
     return `scrypt$${N}$${r}$${p}$${salt.toString('base64')}$${key.toString('base64')}`;
   }
 
-  async verifyPassword(password, stored, ip) {
+  async verifyPassword(password, stored, ip, known = false) {
     const [kind, N, r, p, salt, key] = String(stored).split('$');
     if (kind !== 'scrypt') return false;
     const want = Buffer.from(key, 'base64');
-    const got = await this._scrypt(password, Buffer.from(salt, 'base64'), { N: +N, r: +r, p: +p }, ip);
+    const got = await this._scrypt(password, Buffer.from(salt, 'base64'), { N: +N, r: +r, p: +p }, ip, known);
     return want.length === got.length && timingSafeEqual(want, got);
   }
 
@@ -129,19 +138,24 @@ export class Auth {
     if (wait) throw this._tooMany(wait);
   }
 
+  _knows(account, ipk) {
+    return !!ipk && !!this.homes.get(account)?.includes(ipk);
+  }
+
   // Runs `check`, which returns something falsy for a wrong secret. Somebody who guesses is slowed down at
   // the address they guess from. The owner is never locked out by guesses made elsewhere: a known address
   // is not affected at all, and any other still has a few attempts of its own.
   async _guarded(account, ip, check) {
     const ipk = ipKey(ip);
+    const line = lineKey(ip);
     const pair = `${ipk}|${account}`;
-    const attacked = this.accounts.count(account) >= this.guesses.attack && !!ipk && !this.homes.get(account)?.includes(ipk);
-    let wait = Math.max(this.pairs.wait(pair, attacked ? this.guesses.stranger : this.guesses.pair), ipk ? this.addresses.wait(ipk) : 0);
+    const attacked = this.accounts.count(account) >= this.guesses.attack && !!ipk && !this._knows(account, ipk);
+    let wait = Math.max(this.pairs.wait(pair, attacked ? this.guesses.stranger : this.guesses.pair), ipk ? this.addresses.wait(line) : 0);
     // Without addresses the owner and whoever guesses look the same, so nobody waits long.
     if (!ipk) wait = Math.min(wait, 5);
     if (wait) throw this._tooMany(wait);
     // Counted before the slow part, so that parallel guesses cannot slip past.
-    const counters = [[this.pairs, pair], [this.accounts, account], ...(ipk ? [[this.addresses, ipk]] : [])];
+    const counters = [[this.pairs, pair], [this.accounts, account], ...(ipk ? [[this.addresses, line]] : [])];
     for (const [c, key] of counters) c.fail(key);
     let r;
     try {
@@ -260,7 +274,7 @@ export class Auth {
     try {
       cred = await this._guarded(nameKey, ip, async () => {
         const c = NAME.test(username) ? await this.store.getCredentials(nameKey) : null;
-        return (await this.verifyPassword(password, c?.passHash || this.dummyHash, ipk)) && c;
+        return (await this.verifyPassword(password, c?.passHash || this.dummyHash, lineKey(ip), this._knows(nameKey, ipk))) && c;
       });
     } finally {
       if (!cred) for (const [l, key] of booked) l.undo(key);
@@ -283,7 +297,7 @@ export class Auth {
     if (typeof password !== 'string' || password.length > 128) throw new ApiError(400, 'bad_request', 'The current password is required.');
     const cred = await this._guarded(who.name.toLowerCase(), ip, async () => {
       const c = await this.store.getCredentialsById(who.userId);
-      return c?.passHash && (await this.verifyPassword(password, c.passHash, ipKey(ip))) && c;
+      return c?.passHash && (await this.verifyPassword(password, c.passHash, ipKey(ip), true)) && c;
     });
     if (!cred) throw new ApiError(403, 'bad_login', 'The current password is wrong.');
     return cred;
