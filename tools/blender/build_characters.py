@@ -3,11 +3,12 @@ for the menus. Characters and monsters also get <name>_lod1, a far model on the 
 
     tools/blender/.venv/bin/python tools/blender/build_characters.py [name ...] [--no-portraits] [--no-check]
 
-Without names everything is rebuilt. Each model runs in its own process, so one model never depends on another.
+Without names everything is rebuilt; `cards` stands for all of Blackjack's playing cards. Each model runs in its own process, so one model never depends on another.
 Render any model or clip for review with characters/contact_sheet.py, check exports with characters/verify.py.
 """
 import importlib
 import os
+import re
 import subprocess
 import sys
 
@@ -17,6 +18,7 @@ CHARACTERS = ["warden", "kestrel", "cinder", "rivet", "nyx", "maren", "blackjack
 MONSTERS = ["gloop", "stalker", "spitter", "wisp", "golem", "warlord"]
 PROJECTILES = ["card_spade", "card_heart", "card_club", "card_diamond", "card_crown", "card_joker", "dice", "coin", "chip", "crown", "dove"]  # characters/cards.py
 DEPLOY = ["bandit"]  # the slot machine, characters/cards.py
+CARDS = re.findall(r"'(\w+)'", open(os.path.join(HERE, "..", "..", "shared", "data", "ids.js")).read().split("CARD_IDS = [")[1].split("]")[0])  # Blackjack's deck
 PORTRAITS = os.path.join(HERE, "..", "..", "public", "assets", "portraits")
 
 # clip, time, turn, look-at height or point, view height in metres, rim light
@@ -35,12 +37,12 @@ def prop(name):
     import palette  # noqa: F401  loads bpy first
     import cards
     ob, b = cards.build(name)
-    cards.export(ob, "projectiles" if name in PROJECTILES else "deploy", name)
+    cards.export(ob, "projectiles" if name in PROJECTILES else "cards" if name in CARDS else "deploy", name)
     print("%-12s %d triangles" % (name, sum(b.report().values())))
 
 
 def one(name, portraits):
-    if name in PROJECTILES + DEPLOY:
+    if name in PROJECTILES + DEPLOY + CARDS:
         return prop(name)
     import stage
     ob, arm, acts, b, skel = stage.assemble(name, importlib.import_module(name))
@@ -63,8 +65,8 @@ def main():
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     if "--one" in flags:
         return one(args[0], "--no-portraits" not in flags)
-    every = CHARACTERS + MONSTERS + PROJECTILES + DEPLOY
-    names = args or every
+    every = CHARACTERS + MONSTERS + PROJECTILES + DEPLOY + CARDS
+    names = CARDS if args == ["cards"] else args or every
     bad = [n for n in names if n not in every]
     if bad:
         sys.exit("unknown model: %s (choose from %s)" % (", ".join(bad), ", ".join(every)))

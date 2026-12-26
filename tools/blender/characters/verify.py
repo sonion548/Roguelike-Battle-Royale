@@ -16,6 +16,7 @@ MON = ["gloop", "stalker", "spitter", "wisp", "golem", "warlord"]
 PROJ = {"card_spade": (0.252, 0.052, 0.35), "card_heart": (0.252, 0.052, 0.35), "card_club": (0.252, 0.052, 0.35), "card_diamond": (0.252, 0.052, 0.35),
         "card_crown": (0.252, 0.052, 0.35), "card_joker": (0.252, 0.056, 0.35), "dice": (0.42, 0.25, 0.30), "coin": (0.21, 0.21, 0.03),
         "chip": (0.24, 0.24, 0.036), "crown": (0.32, 0.245, 0.32), "dove": (0.576, 0.21, 0.50), "bandit": (1.21, 2.01, 0.93)}  # width, height, length in glTF axes
+CARDS = re.findall(r"'(\w+)'", open(os.path.join(HERE, "..", "..", "..", "shared", "data", "ids.js")).read().split("CARD_IDS = [")[1].split("]")[0])
 BONES = {"blackjack": 35, "kestrel": 29}  # the shared 28; one per card of his fan, his coin and his hat; the other four arrows of her volley
 CLIPS = {"Idle", "Run", "Jump", "Fall", "Attack1", "Attack2", "Cast", "Dash", "Hit", "Downed", "Death", "Victory"}
 MCLIPS = {"Idle", "Run", "Attack1", "Hit", "Death"}
@@ -181,21 +182,21 @@ def plain(name, group):
 
 
 def check_projectile(name):
-    res, err = plain(name, "deploy" if name == "bandit" else "projectiles")
+    res, err = plain(name, "deploy" if name == "bandit" else "cards" if name in CARDS else "projectiles")
     if not res:
         return err, None
     p = res[0]
     w, l, h = (b - a for a, b in zip(p["low"], p["high"]))
-    if max(abs(x - y) for x, y in zip((w, h, l), PROJ[name])) > 0.015:
+    if max(abs(x - y) for x, y in zip((w, h, l), PROJ.get(name, (0.252, 0.056, 0.35)))) > 0.015:
         err.append("size %.3f x %.3f x %.3f" % (w, h, l))
     if name == "bandit":
         if abs(p["low"][2]) > 0.02:
             err.append("does not stand on the ground")
     elif max(abs(a + b) for a, b in zip(p["low"], p["high"])) > 0.09:
         err.append("pivot is not at the centre")
-    if name.startswith("card_") and min(q["mask"] for q in res) <= 0:
+    if (name.startswith("card_") or name in CARDS) and min(q["mask"] for q in res) <= 0:
         err.append("edge mask missing: %s" % [q["mask"] for q in res])
-    if p["tris"] > {"bandit": 2000, "dove": 650, "crown": 650}.get(name, 400):
+    if p["tris"] > {"bandit": 2000, "dove": 650, "crown": 650}.get(name, 2600 if name in CARDS else 400):
         err.append("%d triangles" % p["tris"])
     return err, "%-12s %-4s tris %4d  glb %3d KB  fbx %3d KB  %.2f x %.2f x %.2f m" % (name, "FAIL" if err else "ok", p["tris"], p["kb"], res[1]["kb"], w, h, l)
 
@@ -277,7 +278,7 @@ def main():
         return probe_plain(names[0])
     fail = 0
     for n in names:
-        if n in PROJ:
+        if n in PROJ or n in CARDS:
             err, line = check_projectile(n)
             fail += bool(err)
             print(line or n + " FAIL")

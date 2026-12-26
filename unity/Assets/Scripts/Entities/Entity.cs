@@ -25,7 +25,7 @@ namespace Game
 
         public bool Has(int flag) => (Flags & flag) != 0;
         public bool IsActor => Kind == Game.Kind.Player || Kind == Game.Kind.Monster;
-        public bool Dead => AnimId == Anim.Death;
+        public bool Dead => IsActor && AnimId == Anim.Death;
 
         public void Reset(int id)
         {

@@ -83,6 +83,7 @@ namespace Game
         public string[] charIds = Array.Empty<string>();
         public string[] monsterIds = Array.Empty<string>();
         public string[] projectileIds = Array.Empty<string>();
+        public string[] cardIds = Array.Empty<string>();
         public string[] zoneIds = Array.Empty<string>();
         public string[] deployIds = Array.Empty<string>();
         public CharacterInfo[] characters = Array.Empty<CharacterInfo>();
@@ -122,6 +123,8 @@ namespace Game
 
         public CharacterInfo Character(string id) => Get(_characters, id);
         public AbilityInfo Ability(string id) => Get(_abilities, id);
+        // Snapshots count cards from 1; 0 = none.
+        public string CardId(int number) => number > 0 && number <= cardIds.Length ? cardIds[number - 1] : "";
         public PlayingCard Card(string id) => Get(_cards, id);
         public ItemInfo Item(string id) => Get(_items, id);
         public AchievementInfo Achievement(string id) => Get(_achievements, id);

@@ -273,6 +273,8 @@ PROJECTILES = {
 
 
 DEPLOY = {"bandit": bandit}
+import cardart  # noqa: E402  uses the shapes above
+CARDS = {i: (lambda i=i: _up(cardart.playing(i))) for i in cardart.card_ids()}
 
 
 def build(name):
@@ -282,8 +284,8 @@ def build(name):
     mat = C.material()
     b = kit.Builder(name)
     big = name in DEPLOY
-    for i, (g, c, s) in enumerate({**PROJECTILES, **DEPLOY}[name]()):
-        b.add(g, c, "Root", shade=s, angle=30 if big or name in ("dove", "crown") else 20, ao=0.35 if not big else 0.7, name="edge" if i == 0 and name.startswith("card_") else "body")
+    for i, (g, c, s) in enumerate({**PROJECTILES, **DEPLOY, **CARDS}[name]()):
+        b.add(g, c, "Root", shade=s, angle=30 if big or name in ("dove", "crown") else 20, ao=0.35 if not big else 0.7, name="edge" if i == 0 and (name.startswith("card_") or name in CARDS) else "body")
     ob = b.mesh(mat, ao=0.35 if not big else 0.6, scale=0.5 if not big else 1.0)
     ob.vertex_groups.clear()
     ob.name = ob.data.name = name

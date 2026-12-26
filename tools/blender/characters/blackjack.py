@@ -86,8 +86,8 @@ def card_hook(i):
 
 
 def throw_hook(sk, out, p):
-    """The card he throws lies hidden inside the top packet and shoots straight off the deck; the right hand only flicks it and
-    never holds it. fly: metres it has left the deck by | card: size."""
+    """Where the card he throws would be: it shoots straight off the deck; the right hand only flicks it and never holds it.
+    Nothing hangs on this bone any more, the game shows the real card. fly: metres it has left the deck by | card: size."""
     s = max(0.01, p.get("card", (1,))[0])
     q, pos = packet(sk, out, p, TOP)
     fly = p.get("fly", (0,))[0]
@@ -324,8 +324,7 @@ def build():
             if k < 3 or i == 0:  # corner marks only on the bottom card
                 b.add(g_.xf(slot(B, i)), col, "Card%d" % (i + 1), name="cards", angle=0, shade=dict(sh, side=0.42 + 0.28 * (i % 2)) if k == 0 else sh, ao=0.25)
     G = V(B.grip["Right"])
-    for g_, col, sh in cards.hand_card("spade", 0.130, 0.190, 0.005, glow=True):
-        b.add(g_.xf(pinched(B)), col, "WeaponRight", name="cards", angle=0, shade=sh, ao=0)
+    # The card on top of the deck and the one he throws are models of their own, shown by the game (DeckCard.cs).
     for g_, col, sh in cards.coin(COIN_R, 0.013, n=12, light=True):
         b.add(g_.move(*G), col, "Coin", name="coin", angle=30, shade=sh, ao=0)
     for g_, col, sh in cards.dice_pair(0.078, n=5):

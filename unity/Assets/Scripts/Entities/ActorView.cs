@@ -22,6 +22,7 @@ namespace Game
         float _actionLeft, _bodyYaw, _twist, _height, _stepped, _emit, _opacity;
         bool _backwards, _wasAir;
         Extra _glider, _marker;
+        DeckCard _deck; // only Blackjack has one
 
         public ActorView(MatchContext match) : base(match, "Actor") { }
 
@@ -45,6 +46,8 @@ namespace Game
             _flags = -1;
             _opacity = 1f;
             _wasAir = false;
+            _deck = DeckCard.For(Match, _rig, Root);
+            _deck?.Show((int)e.Size, false);
         }
 
         float MonsterHeight(string id)
@@ -55,6 +58,8 @@ namespace Game
 
         protected override void OnUnbind()
         {
+            _deck?.Clear();
+            _deck = null;
             Match.Services.Models.Return(_rig);
             _rig = null;
         }
@@ -78,7 +83,9 @@ namespace Game
             float speed = flat.magnitude;
             UpdateFacing(flat, speed, dt);
             Root.SetPositionAndRotation(e.Position, Quaternion.Euler(0f, _bodyYaw, 0f));
+            bool dealt = e.AnimSeq != _seq && e.AnimId == Anim.Attack1;
             UpdateAnimation(speed, dt);
+            _deck?.Show((int)e.Size, dealt);
             UpdateLook(dt);
             Extras();
             Footsteps(speed, dt);
@@ -88,9 +95,13 @@ namespace Game
 
         public override void LateTick(float dt)
         {
-            if (Entity.Kind != Kind.Player || Entity.AnimId >= Anim.Downed) return;
-            float pitch = -Mathf.Clamp(Entity.Pitch * Mathf.Rad2Deg, -50f, 50f) * 0.6f;
-            _rig.TwistSpine(_twist, pitch);
+            if (Entity.Kind == Kind.Player && Entity.AnimId < Anim.Downed)
+            {
+                float pitch = -Mathf.Clamp(Entity.Pitch * Mathf.Rad2Deg, -50f, 50f) * 0.6f;
+                _rig.TwistSpine(_twist, pitch);
+            }
+            // The hands are busy with the cards during a shuffle; beyond 42 m nobody can read it.
+            _deck?.Tick(Entity.Yaw * Mathf.Rad2Deg, _opacity, Entity.AnimId < Anim.Downed && _reload <= 0f && (Match.Eye - Entity.Position).sqrMagnitude < 42f * 42f, dt);
         }
 
         // Legs point where the body goes, the chest where it aims. Moving away from the aim runs backwards.

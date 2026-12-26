@@ -4,12 +4,13 @@
 // out (and refreshed every 2 s), and far entities update at a third of the rate. The client keeps an entity
 // until its id shows up in `gone`. Enemies in stealth and hidden traps are not sent at all, so a modified
 // client has nothing to reveal.
-import { FLAG, SNAP_STRIDE } from '../../shared/protocol.js';
+import { FLAG, GOLD_CARD, SNAP_STRIDE } from '../../shared/protocol.js';
 import { KIND, LIFE, MAX_LEVEL, xpForLevel } from '../../shared/constants.js';
 import { effectiveCd, followUp, maxCharges } from './abilities.js';
 import { statusFlags } from './combat.js';
 import { openProgress } from './interact.js';
 import { canMove, currentSpeed } from './players.js';
+import { CARD_IDS } from '../../shared/data/ids.js';
 
 const VIEW = { player: 190, monster: 130, projectile: 150, zone: 140, deploy: 130, pickup: 90 };
 const NEAR = 75;
@@ -50,6 +51,10 @@ export function playerAnim(m, p) {
   return p.vx * p.vx + p.vz * p.vz > 1 ? 1 : 0;
 }
 
+// Which of Blackjack's cards, + 1; a golden one + GOLD_CARD.
+const CARD_NO = new Map(CARD_IDS.map((id, i) => [id, i + 1]));
+const topCard = (d) => (d && d.left.length ? CARD_NO.get(d.left[0].id) + (d.left[0].gold ? GOLD_CARD : 0) : 0);
+
 function packPlayer(m, p) {
   let f = statusFlags(p);
   const down = p.life === LIFE.DOWNED;
@@ -57,7 +62,7 @@ function packPlayer(m, p) {
   if (p.dropping) f |= FLAG.DROPPING;
   if (!p.grounded) f |= FLAG.AIR;
   if (p.swim) f |= FLAG.SWIM;
-  pack(p, m.tickNo, KIND.PLAYER, p.defIdx, p.x, p.y, p.z, p.yaw, p.pitch, p.life === LIFE.DEAD ? 0 : p.hp, down ? 100 : p.maxHp, p.barrier, p.team, f, playerAnim(m, p), p.animSeq, 1);
+  pack(p, m.tickNo, KIND.PLAYER, p.defIdx, p.x, p.y, p.z, p.yaw, p.pitch, p.life === LIFE.DEAD ? 0 : p.hp, down ? 100 : p.maxHp, p.barrier, p.team, f, playerAnim(m, p), p.animSeq, p.life === LIFE.ALIVE ? topCard(p.deck) : 0);
 }
 function packMonster(m, u) {
   const moving = u.vx * u.vx + u.vz * u.vz > 0.5;
@@ -127,7 +132,7 @@ export function buildSnapshot(m, p) {
     if (d2 < 0) continue;
     if (u.pkT !== tick) {
       const h = Math.sqrt(u.vx * u.vx + u.vz * u.vz);
-      pack(u, tick, KIND.PROJECTILE, u.def, u.x, u.y, u.z, Math.atan2(u.vx, u.vz), Math.atan2(u.vy, h), 1, 1, u.c.card ? u.c.card.tier : 0, u.team, 0, 0, 0, u.r);
+      pack(u, tick, KIND.PROJECTILE, u.def, u.x, u.y, u.z, Math.atan2(u.vx, u.vz), Math.atan2(u.vy, h), 1, 1, u.c.card ? u.c.card.tier : 0, u.team, 0, u.c.card ? CARD_NO.get(u.c.card.id) : 0, 0, u.r);
     }
     add(u, 0);
   }
@@ -200,7 +205,7 @@ export function targetMsg(m, p) {
     t: 'target', id: v.id, name: v.name, charId: v.charId, scope: list.some((q) => q.team === p.team) ? 'team' : 'all', count: list.length, index: Math.max(0, list.indexOf(v)),
     hp: Math.max(0, Math.ceil(v.hp)), maxHp: v.life === LIFE.DOWNED ? 100 : v.maxHp, barrier: Math.ceil(v.barrier), level: v.level, gold: Math.floor(v.gold), kills: v.kills, ...kitOf(v, m.time),
     // Blackjack: how much of his magazine is left; his next card only for his own team. deckSize 0 = has no deck
-    cards: v.deck ? v.deck.left.length : 0, deckSize: v.deck ? v.deck.all.length : 0, shuffling: !!v.deck && v.deck.reload > 0, nextCard: v.deck && v.team === p.team && v.deck.left.length ? v.deck.left[0].id : '',
+    cards: v.deck ? v.deck.left.length : 0, deckSize: v.deck ? v.deck.all.length : 0, shuffling: !!v.deck && v.deck.reload > 0, nextCard: v.deck && v.deck.left.length ? v.deck.left[0].id : '',
   };
 }
 

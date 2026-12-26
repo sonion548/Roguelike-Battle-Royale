@@ -1,6 +1,9 @@
 // Blackjack's deck: the rules its owner set, everything that can get in their way, and what goes over the network.
 import assert from 'node:assert/strict';
-import { CHARACTERS, defaultLoadout } from '../shared/data/index.js';
+import { existsSync } from 'node:fs';
+import { CARD_IDS, CHARACTERS, defaultLoadout } from '../shared/data/index.js';
+import { GOLD_CARD, SNAP, SNAP_STRIDE } from '../shared/protocol.js';
+import { buildSnapshot } from '../server/game/snapshot.js';
 import { handMsg, resetDeck, shuffleDeck, startReload } from '../server/game/deck.js';
 import { applyStatus } from '../server/game/combat.js';
 import { clearOffers, pick, queueOffer, takeUpgrade } from '../server/game/offers.js';
@@ -368,7 +371,7 @@ for (const loadout of [defaultLoadout('blackjack'), ALT]) {
   }
 }
 {
-  // Whoever watches him after dying sees how much is left, and his next card only if they are on his team.
+  // Whoever watches him after dying sees how much is left, and the card on top.
   for (const team of [0, 1]) {
     const got = [];
     const m = arena(['blackjack', 'maren', 'warden', 'warden'], { teams: [0, team, 2, 3], human: [false, true, false, false], mode: { ...MODES.duo, map: 'arena', players: 4 }, send: (id, msg) => got.push(msg) });
@@ -383,7 +386,38 @@ for (const loadout of [defaultLoadout('blackjack'), ALT]) {
     assert.equal(t.id, me.id);
     assert.equal(t.cards, 8);
     assert.equal(t.deckSize, 8);
-    assert.equal(t.nextCard, team === 0 ? me.deck.left[0].id : '', team ? 'an opponent learns nothing' : 'a team mate may look');
+    assert.equal(t.nextCard, me.deck.left[0].id, 'the top card lies face up for everybody');
   }
 }
 console.log('sim-blackjack: deck, reload, echoes, rounds, network ok');
+
+{
+  // Every card has a name, a number for the network and a model of its own.
+  const cards = CHARACTERS.blackjack.cards;
+  assert.deepEqual([...CARD_IDS].sort(), Object.keys(cards).sort());
+  assert.equal(new Set(Object.values(cards).map((q) => q.name)).size, CARD_IDS.length);
+  for (const id of CARD_IDS) assert.ok(existsSync(new URL(`../public/assets/models/cards/${id}.glb`, import.meta.url)), `no model for ${id}`);
+  // Snapshots carry the top card (golden: + 100) and which card a projectile is.
+  const { m, me, foe, d } = table();
+  const row = (u) => {
+    m.tickNo++;
+    me.known = new Map();
+    const { ents } = buildSnapshot(m, me);
+    for (let i = 0; i < ents.length; i += SNAP_STRIDE) if (ents[i] === u.id) return ents.slice(i, i + SNAP_STRIDE);
+  };
+  const number = (id) => CARD_IDS.indexOf(id) + 1;
+  assert.equal(row(me)[SNAP.SIZE], number(d.left[0].id));
+  assert.equal(row(foe)[SNAP.SIZE], 0);
+  d.left[0].gold = true;
+  assert.equal(row(me)[SNAP.SIZE], number(d.left[0].id) + GOLD_CARD);
+  d.left[0].gold = false;
+  const top = d.left[0].id;
+  for (let i = 0; i < 20 && !m.projectiles.length; i++) {
+    aim(me, foe, BTN.PRIMARY);
+    m.tick();
+  }
+  assert.equal(row(m.projectiles[0])[SNAP.ANIM], number(top), 'the card that lay on top is the one that flies');
+  startReload(m, me);
+  assert.equal(row(me)[SNAP.SIZE], 0, 'nothing on top during a shuffle');
+}
+console.log('sim-blackjack: cards on the deck ok');

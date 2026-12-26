@@ -13,6 +13,321 @@ MonoBehaviour:
   m_Name: GameAssets
   m_EditorClassIdentifier: Game.Runtime::Game.GameAssets
   models:
+  - group: cards
+    id: clubs_10
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: da84587b6b46bf13586c8b2be4917c05, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_2
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 967f9481b19012b06a1f241fd29fa320, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_4
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 560a115a240d9970eb08d6e38243bb3f, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_5
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 3ad896af9a5d1c2969bcf22e7a5def42, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_7
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 25956c8e60af49decadc84247d4c6989, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_8
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 500fcc7e3b56c9482bf38811a554bd0b, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_9
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: f8fd8e852409e7c7e8e8a0dffd6baecb, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_A
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 3a2240533d40620eebb018d4253b1c21, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_J
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: e377c7bca18786c52923ef8349fa3156, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_K
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 80f21ce27ba3502d7b521127a064d263, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: clubs_Q
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 6b097fee1d26828e4adee0a492ac4c3d, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: crowns_10
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 5715ee740940d8eb6bdb72c8a98d2536, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: crowns_A
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 776cbaa1dcef10bd7bdd717bd87d683f, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: crowns_J
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 31dcfcba82e9854fdb448fd4612209b4, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: crowns_K
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: ed47754eb8dc2ba2aa2fa35c87508486, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: crowns_Q
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 6bac216a3d0ecf1a68a68de297938855, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_10
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 06a191436d5cb859f84388404446f8d1, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_2
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: e2ba3eb86f48b6623aa204b8f4373683, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_6
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 5a5ba7befac112a4e9937192d3d2d104, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_7
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: e8fd1d69838c62b47bffe664db07e468, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_8
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 75b94f008620f17d98a9c8020d0b5055, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_A
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: cab7a7830cd9b569a8a9089ba1384ec2, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_J
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 60b96f7f78b29485190d6689c9c167c0, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_K
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 11249bf70d0c79d4c875685a574ae8c7, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: diamonds_Q
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 6819615a2b669b9b3a95ea1fdad1e3bd, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: hearts_4
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: fbb55c56e1ad0f79490c0d8dfe026321, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: hearts_6
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 7ea9128fa5e2c2d47a1355d3b40296c6, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: hearts_8
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: c73a64045ad69ecb486fe45344ce6cc5, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: hearts_A
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 7148c42efc507c8a6b62d5032ccb0c9a, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: hearts_J
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: b3a4c9bae509c14aeb094cf491a5303b, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: hearts_K
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: e6e0ab5027360aa38b082ec2e71ba6c2, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: hearts_Q
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 3fbde60f95740da7ca29c431817ca841, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: joker
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: fb2ff4c96423ca936bcc2cc412b6d71f, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: marked
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 7e89440c4f9b12244be0c250b50206d9, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_10
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 052823509a4a17cfe94586ef0f2bb141, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_3
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 91f66a6d778d12478ad041c7ed54b555, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_5
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: e20fac7fb2b26ae23a71ccc578984813, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_7
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 34d5961c5424c4e4895e8fdb3122f9f5, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_8
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: a23464c160547cbbe821ab0d30620d72, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_9
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: c6ea6068305402dd39c3f0d473fd3466, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_A
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 4903caea2a2e98a5b90b0f62d83694f1, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_J
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: f494d42431f312043b07be4440cd94f3, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_K
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 9ad6bbb87b5792efbbc97edff2fecc00, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: spades_Q
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 61f06de5c67ab8704ad46327c9e0e394, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: cards
+    id: wild
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 20eb6b2a67adb744093a0532d628ba35, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
   - group: characters
     id: blackjack
     prefab: {fileID: 4848283752330389456, guid: a8b7b5199b472023887770ed74621bd7, type: 3}

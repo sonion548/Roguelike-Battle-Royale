@@ -446,7 +446,7 @@ if (existsSync(layoutsCs)) {
     const renamed = new Map([...readFileSync(join(here, '../Assets/Scripts/Models/ModelNames.cs'), 'utf8').matchAll(/{ "([\w/]+)", "([\w/]+)" }/g)].map((m) => [m[1], m[2]]));
     const views = readFileSync(join(here, '../Assets/Scripts/Entities/ProjectileView.cs'), 'utf8') + readFileSync(join(here, '../Assets/Scripts/Entities/DeployView.cs'), 'utf8');
     const missing = [];
-    for (const [group, list] of [['deploy', D.DEPLOY_IDS], ['projectiles', D.PROJECTILE_IDS], ['characters', D.CHAR_IDS], ['monsters', D.MONSTER_IDS]]) {
+    for (const [group, list] of [['deploy', D.DEPLOY_IDS], ['projectiles', D.PROJECTILE_IDS], ['cards', D.CARD_IDS], ['items', D.ITEM_IDS], ['characters', D.CHAR_IDS], ['monsters', D.MONSTER_IDS]]) {
       assert.ok(list?.length, `no ids for ${group}`);
       for (const id of list) {
         const key = renamed.get(`${group}/${id}`) || `${group}/${id}`;

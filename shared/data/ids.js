@@ -37,3 +37,13 @@ export const FX_IDS = [
   // Blackjack, see protocol.js
   'shuffle', 'hand', 'joker', 'finale', 'twentyone', 'dice', 'dice_small', 'jackpot', 'coin', 'trick', 'reel', 'count', 'stand', 'bust', 'deal',
 ];
+
+// Blackjack's playing cards. SNAP sends the position in this list + 1: the card on top of his deck (players) and the card
+// that flies (projectiles). Each has a model of its own, public/assets/models/cards/<id>.glb.
+export const CARD_IDS = [
+  'spades_7', 'spades_9', 'hearts_4', 'clubs_5', 'diamonds_6', 'spades_J', 'hearts_8', 'clubs_10', 'hearts_Q',
+  'clubs_K', 'diamonds_A', 'wild', 'spades_8', 'spades_A', 'marked', 'joker', 'crowns_10', 'crowns_J',
+  'crowns_Q', 'crowns_K', 'crowns_A', 'clubs_A', 'diamonds_2', 'clubs_2', 'hearts_6', 'spades_3', 'diamonds_8',
+  'clubs_9', 'spades_Q', 'hearts_J', 'clubs_J', 'diamonds_J', 'clubs_Q', 'diamonds_Q', 'spades_K', 'hearts_K',
+  'clubs_7', 'diamonds_K', 'diamonds_10', 'spades_5', 'hearts_A', 'spades_10', 'clubs_8', 'diamonds_7', 'clubs_4',
+];

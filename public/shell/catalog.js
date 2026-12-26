@@ -63,6 +63,7 @@ export function buildCatalog(data) {
     charIds: ids('CHAR_IDS'),
     monsterIds: ids('MONSTER_IDS'),
     projectileIds: ids('PROJECTILE_IDS'),
+    cardIds: ids('CARD_IDS'),
     zoneIds: ids('ZONE_IDS'),
     deployIds: ids('DEPLOY_IDS'),
     characters: values(pick(data, 'CHARACTERS', 'characters')).map(character),

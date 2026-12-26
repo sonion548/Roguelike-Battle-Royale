@@ -76,6 +76,7 @@ namespace Game
 
     public sealed class ProjectileView : EntityView
     {
+        public const string CardGroup = "cards"; // one model per playing card
         static readonly string[] Groups = { "projectiles", "items", "deploy" };
         static readonly int ColorId = Shader.PropertyToID("_Color");
         static Mesh _ball, _dart, _hammer;
@@ -123,7 +124,9 @@ namespace Game
         {
             string id = Match.Catalog.DefId(Kind.Projectile, Entity.Def);
             _look = ProjectileLook.Get(id);
-            _rig = RentModel(id);
+            // A card of Blackjack's deck looks like the one that lay on top of it.
+            string card = Match.Catalog.CardId(Entity.AnimId);
+            _rig = card.Length > 0 && Match.Services.Models.Has(CardGroup, card) ? Match.Services.Models.Rent(CardGroup, card, _shape.parent) : RentModel(id);
             _renderer.enabled = _rig == null;
             bool ball = _look.Shape == ProjectileShape.Ball;
             _filter.sharedMesh = ball ? _ball : _look.Shape == ProjectileShape.Hammer ? _hammer : _dart;

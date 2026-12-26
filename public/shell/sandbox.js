@@ -26,7 +26,7 @@ export const SOUNDS = [
   'Blink', 'Buff', 'Heal', 'Deploy', 'Revive', 'Block', 'LevelUp', 'Kill', 'Hurt', 'HitMark', 'CritMark',
   'MonsterDie', 'ChestOpen', 'Gold', 'Item', 'Jump', 'Land', 'Step', 'StepSand', 'StepSnow', 'StepStone',
   'Growl', 'UiMove', 'UiClick', 'UiBack', 'UiDeny', 'CardOffer', 'CardPick', 'StormWarning', 'Countdown',
-  'Fight', 'Victory', 'Defeat',
+  'Fight', 'Victory', 'Defeat', 'CardThrow', 'Shuffle', 'Dice', 'Coin', 'Reel', 'Jackpot', 'Bust', 'Count',
 ];
 
 const FROM_PLAYER = ['swing', 'shoot', 'cone', 'cone_fire', 'beam', 'beam_fire', 'tracer', 'chain', 'dash', 'blink', 'leap', 'pull'];

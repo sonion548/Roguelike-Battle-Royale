@@ -27,8 +27,9 @@ namespace Game.EditorTools
                 var model = Generated.Require<GameObject>(path);
                 if (group != "props" && id.EndsWith(FarSuffix)) continue; // goes into the prefab of the full model
                 bool sways = Array.Exists(Swaying, s => id.StartsWith(s));
-                entries.Add(group == "props"
-                    ? new ModelEntry { group = group, id = id, mesh = Merge(id, model), material = sways ? swaying : solid }
+                bool merged = group == "props" || group == "cards";
+                entries.Add(merged
+                    ? new ModelEntry { group = group, id = id, mesh = Merge(group == "cards" ? "card_" + id : id, model), material = sways ? swaying : solid }
                     : WithPrefab(group, id, path, model, solid));
             }
             Debug.Log($"Model catalogue: {entries.Count} models.");
@@ -112,6 +113,7 @@ namespace Game.EditorTools
             mesh.CombineMeshes(parts.ToArray(), true, true);
             mesh.RecalculateBounds();
             mesh.UploadMeshData(false);
+            MeshUtility.SetMeshCompression(mesh, ModelImporterMeshCompression.Medium); // smaller download
             return Generated.Mesh(id, mesh);
         }
     }

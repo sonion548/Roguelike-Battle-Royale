@@ -53,7 +53,7 @@ export const PROTOCOL_VERSION = 1;
 //    5/s while you are dead and watch someone else. scope 'team': you can only switch between your `count` living
 //    team mates, so with count 1 the switch key does nothing; say so. index = place in that list, from 0.
 //    Also {cards, deckSize, shuffling (bool), nextCard}: the deck of a Blackjack, 0, false and '' for everybody else. nextCard is
-//    a card id only if he is on your team, otherwise ''.
+//    the card that everybody can see on top of it, '' while he shuffles.
 // {t:'deck', ids:[card ids], copies:[n per id], added}
 //    only to a Blackjack: every card he owns, for the deck view. Sent at the start, after each upgrade and after a
 //    reconnect. added = the card he got last ('' = none). Names, suits and texts: CHARACTERS.blackjack.cards.
@@ -102,12 +102,16 @@ export const CLOSE_FINAL = [CLOSE.REPLACED, CLOSE.AUTH, CLOSE.VERSION];
 // Pickups: HP / MAXHP = seconds left / total, ANIM 1 = dropped less than 5 s ago (show a beam), TEAM = the only team
 // that may take it for now (-1 = anyone), ANIMSEQ 0 = picked up by walking over it, 1 = needs E, 2 = needs E and is
 // one of a choice: taking it removes the other.
-// Playing cards (projectiles card_*): BARRIER = tier of the card, 0-4, 5 = golden.
+// Playing cards (projectiles card_*): BARRIER = tier of the card, 0-4, 5 = golden. ANIM = which card: its position in CARD_IDS + 1,
+//    0 = a plain card of that suit.
+// Players: SIZE = the card that lies face up on Blackjack's deck, position in CARD_IDS + 1, + GOLD_CARD if it is golden; 0 = none
+//    (empty, shuffling, down) and for everybody else. Everyone who sees him sees it; what comes after it is never sent.
 export const SNAP = {
   ID: 0, KIND: 1, DEF: 2, X: 3, Y: 4, Z: 5, YAW: 6, PITCH: 7, HP: 8, MAXHP: 9, BARRIER: 10,
   TEAM: 11, FLAGS: 12, ANIM: 13, ANIMSEQ: 14, SIZE: 15,
 };
 export const SNAP_STRIDE = 16;
+export const GOLD_CARD = 100;
 
 // Status flags (SNAP.FLAGS).
 export const FLAG = {
