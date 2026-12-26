@@ -7,7 +7,7 @@ namespace Game
     // Only for the eye: nothing here collides, and everything but a reed stays below the knee.
     public sealed class Foliage
     {
-        public const int MaxVertices = 4800; // per square of grass
+        public const int MaxVertices = 8400; // per square of grass
         const int LargestPlant = 300;
 
         enum Kind { Fern, Mushrooms, BroadLeaf, Reeds, Succulent, Shrub, Heather }
@@ -21,17 +21,17 @@ namespace Game
         // Indexed by Biome.
         static readonly Habitat[][] Habitats =
         {
-            new[] { new Habitat { Kind = Kind.Shrub, PerSquare = 0.5f } },
-            new[] { new Habitat { Kind = Kind.BroadLeaf, PerSquare = 5f }, new Habitat { Kind = Kind.Shrub, PerSquare = 0.3f } },
-            new[] { new Habitat { Kind = Kind.Fern, PerSquare = 9f }, new Habitat { Kind = Kind.Mushrooms, PerSquare = 1.6f } },
-            new[] { new Habitat { Kind = Kind.Succulent, PerSquare = 1.8f }, new Habitat { Kind = Kind.Shrub, PerSquare = 1.4f } },
-            new[] { new Habitat { Kind = Kind.Heather, PerSquare = 6f }, new Habitat { Kind = Kind.Fern, PerSquare = 1f } },
-            new[] { new Habitat { Kind = Kind.Shrub, PerSquare = 1.6f } },
+            new[] { new Habitat { Kind = Kind.Shrub, PerSquare = 1.2f } },
+            new[] { new Habitat { Kind = Kind.BroadLeaf, PerSquare = 12.5f }, new Habitat { Kind = Kind.Shrub, PerSquare = 0.8f } },
+            new[] { new Habitat { Kind = Kind.Fern, PerSquare = 22.5f }, new Habitat { Kind = Kind.Mushrooms, PerSquare = 4f } },
+            new[] { new Habitat { Kind = Kind.Succulent, PerSquare = 4.5f }, new Habitat { Kind = Kind.Shrub, PerSquare = 3.5f } },
+            new[] { new Habitat { Kind = Kind.Heather, PerSquare = 15f }, new Habitat { Kind = Kind.Fern, PerSquare = 2.5f } },
+            new[] { new Habitat { Kind = Kind.Shrub, PerSquare = 4f } },
         };
-        const float ReedsPerSquare = 16f;
+        const float ReedsPerSquare = 40f;
         const int Snow = 5;
 
-        static readonly Color FernGreen = Palette.Hex("#5E9E48"), LeafGreen = Palette.Hex("#86B04A"), ReedGreen = Palette.Hex("#93A857"),
+        static readonly Color FernGreen = Palette.Hex("#86C455"), LeafGreen = Palette.Hex("#86B04A"), ReedGreen = Palette.Hex("#93A857"),
             ReedHead = Palette.Hex("#7A5233"), Agave = Palette.Hex("#6FA184"), AgaveTip = Palette.Hex("#D8A25A"), Twig = Palette.Hex("#8A6A48"),
             DryLeaf = Palette.Hex("#C08A45"), Frost = Palette.Hex("#EAF3F2"), HeatherStem = Palette.Hex("#6E8450"), Stalk = Palette.Hex("#EADFC4");
         static readonly Color[] Caps = { Palette.Hex("#C9533F"), Palette.Hex("#D79A4B"), Palette.Hex("#8E6A9E") };
@@ -91,7 +91,7 @@ namespace Game
 
         void Grow(Kind kind, Color ground, bool snow)
         {
-            float turn = Next() * Mathf.PI * 2f, scale = Range(0.75f, 1.25f);
+            float turn = Next() * Mathf.PI * 2f, scale = Range(0.9f, 1.5f);
             switch (kind)
             {
                 case Kind.Fern:
