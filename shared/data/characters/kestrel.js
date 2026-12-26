@@ -6,7 +6,7 @@ const RAIN = [{ do: 'status', id: 'chill', dur: 0.6, power: 0.25 }];
 
 export default {
   id: 'kestrel', name: 'Kestrel', title: 'The High Wind', desc: 'Never stands where the arrow came from.',
-  hp: 165, speed: 7.5, damage: 13.2,
+  hp: 165, speed: 7.5, damage: 14.2,
   abilities: [
     [
       {

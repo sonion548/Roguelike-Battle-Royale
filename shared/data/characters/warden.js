@@ -7,7 +7,7 @@ const crack = (n, dur = 7) => ({ do: 'mark', id: 'crack', n, max: 5, dur, full: 
 
 export default {
   id: 'warden', name: 'Warden', title: 'The Unmoved', desc: 'A hammer, a promise, and no intention of stepping back.',
-  hp: 215, speed: 6.8, damage: 12,
+  hp: 220, speed: 6.8, damage: 12.1,
   abilities: [
     [
       {

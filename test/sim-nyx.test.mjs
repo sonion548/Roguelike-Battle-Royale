@@ -335,7 +335,10 @@ test('Hollow Needles heal for a part of the poison', () => {
   const s = needles('2:1');
   s.me.hp = 40;
   s.press(1);
-  s.wait(5);
+  for (let i = 0; i < 25; i++) {
+    s.me.lastFight = s.m.time; // no rest: only the needles heal
+    s.wait(0.2);
+  }
   const poison = s.sum(s.foe, true) * s.me.dmg;
   near((s.me.hp - 40) / poison, 0.6, 0.05);
 });

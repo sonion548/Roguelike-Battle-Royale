@@ -7,7 +7,7 @@ const WAKE = { zone: 'tide', r: 2.4, dur: 3, heal: 0.5, onTick: [slow(0.35)] };
 
 export default {
   id: 'maren', name: 'Maren', title: 'The Slow Tide', desc: 'Patient as the sea, and just as hard to argue with.',
-  hp: 168, speed: 7, damage: 11.5,
+  hp: 168, speed: 7, damage: 11.4,
   abilities: [
     [
       {

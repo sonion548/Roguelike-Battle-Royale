@@ -8,7 +8,7 @@ const STEAM = { zone: 'smoke', r: 2.2, dur: 3, dps: 0.6 };
 
 export default {
   id: 'rivet', name: 'Rivet', title: 'The Tinkerer', desc: 'If it can be bolted down, it can be weaponised.',
-  hp: 182, speed: 6.9, damage: 14.5,
+  hp: 182, speed: 6.9, damage: 13.5,
   abilities: [
     [
       {
