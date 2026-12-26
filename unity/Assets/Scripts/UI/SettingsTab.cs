@@ -117,7 +117,7 @@ namespace Game
             Ui.Button(row, "Make a new code", NewCode, "small");
             Ui.Text(safety, "Signed in on", "h3 spaced");
             _devices = Ui.Box(safety, "column");
-            _others = Ui.Button(safety, "Sign out everywhere else", EndOthers, "small end");
+            _others = Ui.Button(safety, "Sign out everywhere else", EndOthers, "small end others");
         }
 
         public override void OnOpen()
