@@ -75,18 +75,18 @@ function up(id, name, desc, cards, mods = {}, say = '') {
   return { id, name, desc: `${desc}${desc ? ' ' : ''}${say || `New in your deck: ${added.join(' ')}`}`, mods: { ...mods, cards } };
 }
 
-const DEAL = { projectile: 'card_spade', dmg: 1, speed: 62, range: 45, r: 0.35, lock: 0.12, reload: 1.8, grow: 0.02 };
+const DEAL = { projectile: 'card_spade', dmg: 1, speed: 62, range: 45, r: 0.35, lock: 0.12, reload: 1.8, grow: 0.05 };
 
 export default {
   id: 'blackjack', name: 'Blackjack', title: 'The Long Odds', desc: 'He never promised a fair game. Only an interesting one.',
-  hp: 140, speed: 7.2, damage: 11,
+  hp: 140, speed: 7.2, damage: 9.7,
   cards: CARDS,
   deck: { spades_7: 2, spades_9: 1, hearts_4: 2, clubs_5: 2, diamonds_6: 1 },
   abilities: [
     [
       {
         id: 'blackjack_deal', name: 'Deal', slot: 0, cd: 0.4, charges: 1, kind: 'deal',
-        desc: 'Throw the top card of your deck, one every 0.4s. Every card has its own effect, and each one you own comes up once. Then the deck is shuffled anew, which takes 1.8s. You can reload early. For every card you own above eight, all your cards deal 2% more damage. No single card takes more than 75% of a player\'s maximum health.',
+        desc: 'Throw the top card of your deck, one every 0.4s. Every card has its own effect, and each one you own comes up once. Then the deck is shuffled anew, which takes 1.8s. You can reload early. For every card you own above eight, all your cards deal 5% more damage. No single card takes more than 75% of a player\'s maximum health.',
         params: { ...DEAL },
         upgrades: {
           1: [
@@ -113,8 +113,8 @@ export default {
       },
       {
         id: 'blackjack_draw', name: 'Three-Card Draw', slot: 0, cd: 1.65, charges: 1, kind: 'deal', unlock: 'blackjack_ach0',
-        desc: 'Throw three cards of your deck at once, as a poker hand. A pair makes all three 20% stronger, a flush 35%, a straight 45%, three of a kind 70%, a straight flush 100%. If fewer than three cards are left, they follow sooner. The deck is shuffled anew when it is empty, which takes 1.8s. For every card you own above eight, all your cards deal 2% more damage and the bonus of every hand grows by 1%. No single card takes more than 75% of a player\'s maximum health.',
-        params: { ...DEAL, hand: 3, spread: 7, range: 34, growHand: 0.01 },
+        desc: 'Throw three cards of your deck at once in a narrow fan, as a poker hand. A pair makes all three 20% stronger, a flush 35%, a straight 45%, three of a kind 70%, a straight flush 100%. If fewer than three cards are left, they follow sooner. The deck is shuffled anew when it is empty, which takes 1.8s. For every card you own above eight, all your cards deal 2% more damage and the bonus of every hand grows by 1%. No single card takes more than 75% of a player\'s maximum health.',
+        params: { ...DEAL, grow: 0.02, hand: 3, spread: 4, range: 34, growHand: 0.01 },
         upgrades: {
           1: [
             up('gutshot', 'Gutshot', 'A straight may have one gap in it, such as 5-6-8.', { diamonds_8: 1 }, { set: { gap: 1 } }),
@@ -156,7 +156,7 @@ export default {
             up('hot', 'Hot Dice', 'Every pip above six takes 0.6s off the cooldown, and doubles ready the dice again at once.', { diamonds_Q: 1 }, { set: { hot: 0.6 } }),
           ],
           3: [
-            up('felt', 'Craps Table', 'The burst rolls out a table for 5s, 4.5m wide. Enemies on it take 45% damage per second, and every card of yours hits them for 40% more.', { clubs_7: 1 }, { onEnd: [{ do: 'zone', zone: 'felt', r: 4.5, dur: 5, dps: 0.45, onTick: [{ do: 'mark', id: 'felt', max: 1, dur: 0.7 }] }], other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.4, if: 'mark:felt', tcd: 0.05 }] } }),
+            up('felt', 'Craps Table', 'The burst rolls out a table for 5s, 9m wide. Enemies on it take 45% damage per second, and every card of yours hits them for 40% more.', { clubs_7: 1 }, { onEnd: [{ do: 'zone', zone: 'felt', r: 4.5, dur: 5, dps: 0.45, onTick: [{ do: 'mark', id: 'felt', max: 1, dur: 0.7 }] }], other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.4, if: 'mark:felt', tcd: 0.05 }] } }),
             up('pips', 'Running Count', 'Enemies hit carry as many pips as you rolled, for 8s. Each card that hits takes one off for 25% extra damage.', { spades_5: 1 }, { set: { pips: 8 }, other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.25, use: 'pips', tcd: 0.05 }] } }),
             up('insure', 'Insurance', 'A total of 6 or less is insured: you get a barrier of 10% of your maximum health, and the dice are thrown again for free.', { hearts_K: 1 }, { set: { insure: 6 } }),
           ],
@@ -213,7 +213,7 @@ export default {
           2: [
             up('double', 'Double Act', 'Two different tricks fall out instead of one, and smoke, barrier, speed, doves and mirror are 25% stronger. With The Whole Sleeve, which drops them all, the cooldown is 15% shorter instead of the second trick.', { diamonds_J: 1 }, { set: { tricks: 2, strong: 1.25 } }),
             up('sleeves', 'Up Both Sleeves', 'Holds two charges.', { hearts_J: 1 }, { add: { charges: 1 } }),
-            up('cooler', 'Top of the Deck', 'The strongest card left in your deck becomes your next one, and turns to gold: it is thrown twice.', { diamonds_Q: 1 }, { onEnd: [{ do: 'luck', what: 'top' }] }),
+            up('cooler', 'Top of the Deck', 'The strongest card left in your deck becomes your next one, and turns to gold: it is thrown twice. With an empty deck this waits for the shuffle.', { diamonds_Q: 1 }, { onEnd: [{ do: 'luck', what: 'top' }] }),
           ],
           3: [
             up('tricks', 'New Tricks', 'Two more tricks up your sleeve: a flock of 5 doves that hunt enemies for 45% damage each, and a mirror that throws projectiles back for 2.5s.', { diamonds_K: 1 }, { set: { more: true } }),
@@ -277,7 +277,7 @@ export default {
             up('build', 'Rolling Jackpot', 'Every spin without a jackpot makes the next one 25% stronger, up to 50%. A jackpot empties the pot.', { spades_K: 1 }, { set: { rolling: 0.25 } }),
           ],
           4: [
-            up('loaded', 'Loaded Reels', 'The first two reels always show the same symbol, and two times in three the third one joins them.', { hearts_A: 1 }, { set: { loaded: true } }),
+            up('loaded', 'Loaded Reels', 'The first two reels always show the same symbol, and two times in three the third one joins them. When it does not, that counts as three different symbols, and a jackpot only empties half of a rolling pot.', { hearts_A: 1 }, { set: { loaded: true } }),
             up('bandit', 'One-Armed Bandit', 'Leaves the machine standing where you spun it. It spins three more times by itself, every 2.5s, at 35% strength, aiming at the enemy nearest to it. It can be destroyed.', { clubs_8: 1 }, { set: { bandit: 0.35 } }),
             up('double', 'Double Pay', 'Whatever comes up is paid out a second time after 0.7s, at 60% strength.', { diamonds_7: 1 }, { set: { twice: 0.6 } }),
           ],
@@ -290,7 +290,7 @@ export default {
         upgrades: {
           1: [
             up('cushion', 'Soft Seat', 'Every card you draw gives a barrier of 0.3% of your maximum health for each of its points: 3% for a ten.', { hearts_6: 1 }, { set: { cushion: 0.003 } }),
-            up('table', 'Loud Table', 'Every card you draw tugs enemies within 11m towards you and slows them by 40% for 1.5s. Tens and aces also pin them for 0.4s.', { clubs_9: 1 }, { set: { loud: 11 } }),
+            up('table', 'Loud Table', 'Every time you draw, enemies within 11m are pulled right in front of you, take 35% damage and are slowed by 40% for 1.5s, or by 70% after a ten or an ace.', { clubs_9: 1 }, { set: { loud: 11 } }),
             up('reach', 'Long Arms', 'The blast reaches 2m further, and enemies in its outer third are hit 25% harder.', { clubs_2: 1 }, { add: { r: 2, rimDmg: 0.25 } }),
           ],
           2: [

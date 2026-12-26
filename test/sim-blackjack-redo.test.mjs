@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { CHARACTERS, defaultLoadout } from '../shared/data/index.js';
 import { variant } from '../server/game/abilities.js';
 import { hasStatus, hurt } from '../server/game/combat.js';
-import { resetDeck } from '../server/game/deck.js';
+import { deckEffect, gildNext, resetDeck, shuffleDeck } from '../server/game/deck.js';
 import { takeUpgrade } from '../server/game/offers.js';
 import { BTN, DT, LIFE, aim, arena, direct, put, run } from './arena.mjs';
 
@@ -281,6 +281,17 @@ test('Top of the Deck brings a golden card, also with a fresh Dead Man\'s Hand',
     t.play(0.4, (i) => i === 0 && (t.me.input.btn = BTN.UTILITY));
     assert.ok(t.me.deck.left[0].gold, `seed ${s}: ${t.me.deck.left[0].id} is next, without gold`);
   }
+});
+test('Top of the Deck and the Queens keep their gold for the shuffle when the deck is empty', () => {
+  const t = table({ ups: ['cooler'], seed: 5 });
+  const d = t.me.deck;
+  d.left = [];
+  deckEffect(t.m, { what: 'top' }, { p: t.me });
+  gildNext(t.m, t.me, 1);
+  shuffleDeck(t.m, t.me);
+  assert.ok(d.left[0].gold, 'the first card of the new magazine is golden');
+  shuffleDeck(t.m, t.me);
+  assert.ok(!d.left.some((c) => c.gold), 'only once');
 });
 test('no spin is worth nothing: Hearts burst where he aims, and fill his barrier', () => {
   const t = table({ foes: [[15, 0]], rolls: { '0,3': () => 1 } });

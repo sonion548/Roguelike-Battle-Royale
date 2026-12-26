@@ -145,7 +145,11 @@ export function shuffleDeck(m, p) {
   d.crowns = 0;
   d.hot = 0;
   d.landed.clear();
+  if (d.topNext) bestToTop(p); // promised while the deck was empty
+  d.topNext = false;
   settleTop(m, d);
+  if (d.goldNext) gildNext(m, p, d.goldNext);
+  d.goldNext = 0;
 }
 
 // The deck of a new life or a new round: nothing of the last fight is left over.
@@ -158,6 +162,8 @@ export function resetDeck(m, p) {
   d.hurts.fill(p.rec.damageTaken || 0);
   d.prev = '';
   d.thrown = [];
+  d.topNext = false;
+  d.goldNext = 0;
   p.luck = freshLuck();
   syncDeck(m, p);
   shuffleDeck(m, p);
@@ -366,7 +372,21 @@ export function gild(m, p, n) {
   const pool = m.rng.shuffle(d.left.filter((c) => !c.gold));
   for (let i = 0; i < n && i < pool.length; i++) pool[i].gold = true;
 }
+// The strongest card left comes next, golden.
+function bestToTop(p) {
+  const d = p.deck;
+  const cards = CHARACTERS[p.charId].cards;
+  // the Ace of Spades has to wait for its Eight, so it is no choice while that is still in the deck
+  const wait = d.left.some((q) => q.id === 'spades_8');
+  const pool = d.left.filter((q) => !(wait && q.id === 'spades_A'));
+  const best = pool.reduce((a, b) => (cardWorth(cards[b.id]) > cardWorth(cards[a.id]) ? b : a));
+  d.left.splice(d.left.indexOf(best), 1);
+  d.left.unshift(best);
+  best.gold = true;
+}
+// With an empty deck the gold waits for the shuffle.
 export function gildNext(m, p, n) {
+  if (p.deck && !p.deck.left.length) p.deck.goldNext = Math.max(p.deck.goldNext || 0, n);
   if (p.deck) for (const c of p.deck.left) if (!c.gold && n-- > 0) c.gold = true;
 }
 
@@ -446,16 +466,8 @@ export function deckEffect(m, e, c, tgt = null) {
     case 'gild': gild(m, p, e.n); break;
     case 'twohands': d.twoUntil = m.time + e.n; break;
     case 'top': { // the strongest card left comes next, golden
-      if (!d.left.length) break;
-      const cards = CHARACTERS[p.charId].cards;
-      // the Ace of Spades has to wait for its Eight, so it is no choice while that is still in the deck
-      const wait = d.left.some((q) => q.id === 'spades_8');
-      const pool = d.left.filter((q) => !(wait && q.id === 'spades_A'));
-      const best = pool.reduce((a, b) => (cardWorth(cards[b.id]) > cardWorth(cards[a.id]) ? b : a));
-      d.left.splice(d.left.indexOf(best), 1);
-      d.left.unshift(best);
-      best.gold = true;
-      settleTop(m, d);
+      if (!d.left.length) d.topNext = true;
+      else bestToTop(p);
       break;
     }
     case 'copies': // House of Cards

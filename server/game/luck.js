@@ -313,8 +313,8 @@ export function castReels(m, c) {
       if (i < syms.length - 1) return;
       const jackpot = readReels(syms).best >= 3;
       if (P.drinks) drink(m, p, s === 4 ? topSymbol(syms) : s, P.drinks);
-      if (P.rolling) L.rolling = jackpot ? 0 : Math.min(0.5, L.rolling + P.rolling);
-      if (P.near && Math.max(...readReels(syms).n) === 1) cut(p, 3, effectiveCd(p, 3) * P.near);
+      if (P.rolling) L.rolling = jackpot ? (P.loaded ? L.rolling / 2 : 0) : Math.min(0.5, L.rolling + P.rolling);
+      if (P.near && (P.loaded ? !jackpot : Math.max(...readReels(syms).n) === 1)) cut(p, 3, effectiveCd(p, 3) * P.near);
       if (jackpot) m.stats(p, 'jackpots', 1);
       const pay = (k) => payReels(m, { ...makeCtx(m, p, c.spec, c.mul * k, 0), use: c.use }, syms);
       pay(boost);
@@ -327,7 +327,7 @@ export function castReels(m, c) {
 // The machine that stays behind and spins by itself.
 function bandit(m, c) {
   const { p, P } = c;
-  const def = { deploy: 'bandit', hp: 5, dur: 9, max: 1, count: 1, radius: 0.6, height: 2, speed: 0, taunt: false, attack: null, aura: null, trap: false, calls: 0, link: 0, onEnd: [] };
+  const def = { deploy: 'bandit', hp: 2.5, dur: 9, max: 1, count: 1, radius: 0.6, height: 2, speed: 0, taunt: false, attack: null, aura: null, trap: false, calls: 0, link: 0, onEnd: [] };
   if (!p.luck.bandit) p.luck.bandit = def; // one object, so that a second machine replaces the first
   const x = p.x + Math.sin(p.yaw) * 1.6;
   const z = p.z + Math.cos(p.yaw) * 1.6;
@@ -338,7 +338,7 @@ function bandit(m, c) {
       const syms = spin(m, P);
       syms.forEach((s, k) => m.fx('reel', p.id, d.x, d.y + 2, d.z, k, syms.length, d.id, s));
       const u = m.nearestHostile(p, d.x, d.y + 1, d.z, 26, [], true, true);
-      const from = { ...makeCtx(m, p, c.spec, c.mul * P.bandit, 1), use: houseLimit(), ox: d.x, oy: d.y + 1.4, oz: d.z, from: d };
+      const from = { ...makeCtx(m, p, c.spec, c.mul * P.bandit, 1), use: i === 1 ? c.use : houseLimit(), ox: d.x, oy: d.y + 1.4, oz: d.z, from: d };
       if (u) payReels(m, { ...from, ax: u.x, ay: u.y + 1, az: u.z, ...dirTo(from, u) }, syms);
       d.animSeq++;
     });
@@ -420,11 +420,11 @@ export function castStand(m, c) {
     return;
   }
   L.stand = { total: 0, n: 0, aces: 0, done: false, soft: c.P.soft, limit: c.P.limit, until: 0, c: { ...c, use: houseLimit() }, echo: [] };
-  hitMe(m, p);
-  hitMe(m, p);
+  hitMe(m, p, false);
+  hitMe(m, p); // one press, one tug
 }
 // Draws one more card. Returns false if no hand is being played.
-export function hitMe(m, p) {
+export function hitMe(m, p, tug = true) {
   const s = p.luck && p.luck.stand;
   if (!s || s.done) return false;
   const { P } = s.c;
@@ -452,11 +452,12 @@ export function hitMe(m, p) {
   m.playAnim(p, 'Cast', 0.25);
   m.fx('count', p.id, p.x, p.y + 2.4, p.z, v, s.n, s.limit, s.total);
   if (P.cushion) addBarrier(m, p, p.maxHp * P.cushion * v, p);
-  if (P.loud) {
+  if (P.loud && tug) {
     each(m, p, P.loud, (u) => {
-      pullTo(m, u, p.x, p.z, 11);
-      applyStatus(m, u, 'chill', 1.5, 0.4, p, 3);
-      if (v >= 10) applyStatus(m, u, 'root', 0.4, 0, p, 3);
+      const d = Math.hypot(u.x - p.x, u.z - p.z) || 1;
+      if (d > 2) pullTo(m, u, p.x + ((u.x - p.x) / d) * 1.8, p.z + ((u.z - p.z) / d) * 1.8, 11);
+      applyStatus(m, u, 'chill', 1.5, v >= 10 ? 0.7 : 0.4, p, 3); // no root: it would shorten the stun of an exact 21
+      hit(m, plain(s.c, p.x, p.y + 1, p.z), u, 0.35, u.x, u.y + 1, u.z, 0);
     });
   }
   if (P.shower) {

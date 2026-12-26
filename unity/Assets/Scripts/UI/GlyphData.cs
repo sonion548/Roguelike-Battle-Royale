@@ -81,6 +81,16 @@ namespace Game
             { "rivet_boosters", "F M 6 2 L 11 2 L 11 14 L 6 14 Z|F M 13 2 L 18 2 L 18 14 L 13 14 Z|F M 6.6 16 L 10.4 16 L 8.5 22 Z|F M 13.6 16 L 17.4 16 L 15.5 22 Z" },
             { "rivet_turret", "F M 3 7 L 13 7 L 13 4.6 L 22 4.6 L 22 7.4 L 15 7.4 L 15 9.4 L 22 9.4 L 22 12.2 L 13 12.2 L 13 14 L 3 14 Z|S M 8 14 L 4 22|S M 8 14 L 12 22" },
 
+            // ---- Blackjack
+            { "blackjack_deal", "F M 5 3 L 15 3 L 15 17 L 5 17 Z|K M 10 5.6 L 13 10 L 10 14.4 L 7 10 Z|S M 18.5 7 L 18.5 21 L 9 21" },
+            { "blackjack_draw", "F M 9 3 L 15 3 L 15 16 L 9 16 Z|F M 6.6 4.6 L 7.4 16.4 L 4.4 17 L 1.6 6 Z|F M 17.4 4.6 L 16.6 16.4 L 19.6 17 L 22.4 6 Z|K M 12 6 L 13.8 9.4 L 12 12.8 L 10.2 9.4 Z" },
+            { "blackjack_dice", "F M 3 9 L 14 9 L 14 20 L 3 20 Z|K O 6 12 1.3|K O 8.5 14.5 1.3|K O 11 17 1.3|F M 15.6 2.6 L 22 6.4 L 18.4 12.8 L 16 11.4 L 16 7 L 13 7 Z" },
+            { "blackjack_coin", "F O 12 12 9.4|K O 12 12 6.8|F M 12 6.6 L 13.6 10.4 L 17.4 12 L 13.6 13.6 L 12 17.4 L 10.4 13.6 L 6.6 12 L 10.4 10.4 Z" },
+            { "blackjack_sleight", "F M 2 21 L 7 11 L 14 15 L 10 22 Z|S M 8 12 L 13.6 15.4|F M 12 9 L 17 2 L 22 5.4 L 17 12.6 Z|S M 9 6 L 11 7.4|S M 12 2.4 L 13 4.6" },
+            { "blackjack_shuffle", "S M 2 7 L 7 7 L 15 17 L 20 17|S M 2 17 L 7 17 L 15 7 L 20 7|F M 18.4 3.4 L 23 7 L 18.4 10.6 Z|F M 18.4 13.4 L 23 17 L 18.4 20.6 Z" },
+            { "blackjack_jackpot", "F M 2 5 L 19 5 L 19 19 L 2 19 Z|K M 4 8 L 8 8 L 8 16 L 4 16 Z|K M 9 8 L 12.6 8 L 12.6 16 L 9 16 Z|K M 13.6 8 L 17.4 8 L 17.4 16 L 13.6 16 Z|S M 19 13 L 22 13 L 22 6|F O 22 4.6 1.9" },
+            { "blackjack_stand", "F M 2 8 L 9 3 L 15.4 12 L 8.4 17 Z|S M 13 5 L 18 5 L 18 14|S M 4 21 L 20 21|K M 8.6 7 L 10.4 10 L 8.6 12.6 L 6.8 10 Z" },
+
             // ---- Nyx
             { "nyx_twinfang", "F M 3 2 L 8 4 L 12.4 13 L 10 14.6 Z|F M 21 2 L 16 4 L 11.6 13 L 14 14.6 Z|S M 8 18 L 5 21.6|S M 16 18 L 19 21.6|S M 7 14 L 10 18|S M 17 14 L 14 18" },
             { "nyx_needles", "F M 20 2 L 22 4 L 6 14 Z|F M 22 9 L 22.6 11.8 L 4 18 Z|F M 12 2 L 14.6 2 L 5 9.6 Z" },

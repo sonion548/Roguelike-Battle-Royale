@@ -13,7 +13,7 @@ namespace Game
 
         readonly MatchRunner _run;
         readonly Catalog _catalog;
-        readonly VisualElement _root, _face, _list, _view;
+        readonly VisualElement _root, _face, _list, _view, _over;
         readonly Label _rank, _name, _left, _luck, _hint;
         readonly Glyph _suit;
         readonly Bar _bar;
@@ -28,6 +28,7 @@ namespace Game
         {
             _run = run;
             _catalog = catalog;
+            _over = over;
             _root = Ui.Panel(parent, "deck");
             _face = Ui.Box(_root, "deck-face");
             _rank = Ui.Text(_face, "", "deck-rank");
@@ -41,7 +42,7 @@ namespace Game
             _luck = Ui.Text(side, "", "text small deck-luck");
             _view = Ui.Panel(over, "deck-view");
             Ui.Text(_view, "Your deck", "h3");
-            Ui.Text(_view, "Copies left in this magazine, of all you own", "text small muted");
+            Ui.Text(_view, "Left in this magazine / owned", "text small muted");
             _list = Ui.Box(_view, "deck-list");
             _root.Show(false);
             _view.Show(false);
@@ -62,6 +63,7 @@ namespace Game
 
         public void Tick(bool wantsDeck)
         {
+            _over.Toggle("gambler", _run.Watching ? _run.Target.deckSize > 0 : _run.Hand != null);
             if (_run.Watching)
             {
                 _view.Show(_open = false);

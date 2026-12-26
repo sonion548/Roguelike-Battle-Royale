@@ -135,6 +135,7 @@
 .card-name { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 24px; white-space: normal; }
 .card-desc { font-size: 18px; white-space: normal; flex-shrink: 0; }
 .offer-time { width: 760px; margin-top: 12px; }
+.gambler .offer { bottom: 170px; }
 .offer.draft { left: 0; right: 0; top: 0; bottom: 0; width: auto; align-items: center; translate: 0 26px; justify-content: center; background-color: rgba(10, 18, 23, 0.6); }
 .offer.draft { padding-bottom: 130px; }
 .drafting .vitals, .drafting .abilities, .drafting .item-toast { opacity: 0; }
@@ -187,9 +188,10 @@
 .tag-name { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 20px; margin: 0; padding: 1px 12px; background-color: rgba(15, 26, 32, 0.78); }
 .tag-note { font-size: 16px; margin: 0; padding: 0 8px 1px; color: #F1E7D2; -unity-font-definition: url("Fonts/Barlow-Bold.ttf"); background-color: rgba(15, 26, 32, 0.6); }
 
-/* ---- Blackjack's deck */
-.deck { position: absolute; left: 50%; bottom: 196px; width: 400px; margin-left: -200px; padding: 10px 18px 10px 12px; flex-direction: row; align-items: center; }
-.deck-face { width: 62px; height: 84px; margin-right: 16px; border-radius: 7px; background-color: #F1E7D2; align-items: center; justify-content: center; border-width: 3px; border-color: #F1E7D2; }
+/* ---- Blackjack's deck: right of the abilities, the items make room */
+.deck { position: absolute; left: 50%; bottom: 34px; width: 350px; margin-left: 250px; padding: 10px 16px 10px 12px; flex-direction: row; align-items: center; }
+.gambler .items { width: 290px; }
+.deck-face { width: 62px; height: 84px; margin-right: 14px; border-radius: 7px; background-color: #F1E7D2; align-items: center; justify-content: center; border-width: 3px; border-color: #F1E7D2; }
 .deck-face.gold { background-color: #FFE08A; border-color: #F6C04D; }
 .deck-face.back { background-color: #6B2331; }
 .deck-rank { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 34px; margin-bottom: -4px; }
@@ -198,11 +200,11 @@
 .deck-bar { height: 8px; margin: 5px 0; }
 .deck-luck { color: #F6C04D; white-space: normal; }
 .drafting .deck { opacity: 0; }
-.deck-view { position: absolute; right: 40px; top: 330px; width: 420px; padding: 18px 24px; }
-.deck-list { margin-top: 10px; }
-.deck-row { flex-direction: row; align-items: center; height: 34px; }
-.deck-row.spent { opacity: 0.4; }
+.deck-view { position: absolute; right: 14px; top: 372px; width: 316px; padding: 12px 16px; }
+.deck-list { margin-top: 6px; }
+.deck-row { flex-direction: row; align-items: center; height: 26px; }
+.deck-row.spent { opacity: 0.45; }
 .deck-row.new { background-color: rgba(246, 192, 77, 0.16); }
-.deck-row-suit { width: 22px; height: 22px; margin-right: 10px; }
-.deck-row-rank { width: 40px; font-size: 22px; color: #F1E7D2; }
+.deck-row-suit { width: 20px; height: 20px; margin-right: 8px; }
+.deck-row-rank { width: 34px; font-size: 20px; color: #F1E7D2; }
 .deck-row-name { flex-grow: 1; }

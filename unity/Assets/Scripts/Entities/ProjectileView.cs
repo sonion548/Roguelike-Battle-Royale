@@ -28,7 +28,7 @@ namespace Game
             Spin = spin;
         }
 
-        static ProjectileLook Card(Color suit) => new ProjectileLook(ProjectileShape.Card, 0.55f, suit, 0.16f, Puff.Glow, 8f, 1100f);
+        static ProjectileLook Card(Color suit) => new ProjectileLook(ProjectileShape.Card, 0.8f, suit, 0.24f, Puff.Glow, 8f, 1100f);
 
         static readonly ProjectileLook Default = new ProjectileLook(ProjectileShape.Ball, 0.35f, Palette.Bone, 0.2f, Puff.Glow, 10f);
 
@@ -176,7 +176,7 @@ namespace Game
             var facing = Quaternion.Euler(-e.Pitch * Mathf.Rad2Deg, e.Yaw * Mathf.Rad2Deg, 0f);
             float turn = Time.time * _look.Spin % 360f;
             if (_look.Shape == ProjectileShape.Upright) facing = Quaternion.Euler(0f, e.Yaw * Mathf.Rad2Deg + turn, 0f);
-            else if (_look.Shape == ProjectileShape.Card) facing *= Quaternion.Euler(0f, turn + e.Id * 47f, 0f);
+            else if (_look.Shape == ProjectileShape.Card) facing *= Quaternion.Euler(-24f, 0f, 0f) * Quaternion.Euler(0f, turn + e.Id * 47f, 0f); // tilted, so that its face shows from behind
             else if (_look.Spin > 0f) facing *= Quaternion.Euler(turn, 0f, 0f);
             Root.SetPositionAndRotation(e.Position, facing);
             if (_look.Shed <= 0f) return;
