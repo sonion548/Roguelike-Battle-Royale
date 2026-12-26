@@ -2,7 +2,7 @@
 # Field reference: https://render.com/docs/blueprint-spec
 #
 # Accounts need a Postgres database. "Apply" asks for DATABASE_URL, so create the database first:
-#   Neon (free, does not expire): neon.tech -> new project, region near Oregon (AWS us-west-2) -> Connect ->
+#   Neon (free, does not expire): neon.tech -> new project, region Singapore, next to the server -> Connect ->
 #     copy the connection string, postgresql://...neon.tech/neondb?sslmode=require
 #   Render: uncomment "databases" and the "fromDatabase" lines below and delete "sync: false". Mind the plan:
 #     a FREE Render database is deleted 30 days after it was created, with every account in it.
@@ -11,7 +11,7 @@
 # databases:
 #   - name: roguelike-br-db
 #     plan: basic-256mb # paid and lasting. "free" is only good for a trial of 30 days. Always name the plan.
-#     region: oregon # must be the same as the web service, or the internal address does not work
+#     region: singapore # must be the same as the web service, or the internal address does not work
 #     postgresMajorVersion: "17" # cannot be changed later
 #     ipAllowList: [] # reachable from Render services only, not from the internet
 
@@ -20,7 +20,7 @@ services:
     name: roguelike-br
     runtime: node
     plan: free # sleeps after 15 minutes without traffic; a paid plan stays awake and has more CPU
-    region: oregon
+    region: singapore # the nearest one to Australia; cannot be changed later
     buildCommand: npm ci --omit=dev
     startCommand: node server/index.js # not "npm start": the process has to receive SIGTERM itself
     healthCheckPath: /healthz
@@ -33,10 +33,10 @@ services:
         value: production
       - key: NODE_VERSION
         value: "22"
-      - key: MAX_MATCHES # battle royales at once; the free plan has a tenth of a CPU core, raise this on a paid plan
-        value: "2"
+      - key: MAX_MATCHES # battle royales at once; one already needs 0.2 of a core and the free plan has 0.1; raise this on a paid plan
+        value: "1"
       - key: MAX_DUELS # 1v1 matches at once, counted apart because they are small
-        value: "6"
+        value: "2"
       - key: DATABASE_URL
         sync: false # Render asks for the value and keeps it out of the repository
         # fromDatabase:

@@ -1,0 +1,36 @@
+# The whole game on one machine: database, game server and Caddy, which fetches the HTTPS certificate by itself.
+# Started by setup.sh, which writes SITE and DB_PASSWORD into .env next to this file.
+name: galebreak
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: game
+      POSTGRES_DB: game
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run setup.sh first}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U game"]
+      interval: 5s
+      retries: 20
+  game:
+    build: ../..
+    restart: unless-stopped
+    stop_grace_period: 30s # time to save running results
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://game:${DB_PASSWORD}@db/game # stays inside this machine
+      MAX_MATCHES: "3"
+      MAX_DUELS: "6"
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [game]
+    command: caddy reverse-proxy --from ${SITE:?run setup.sh first} --to game:3000
+    ports: ["80:80", "443:443"]
+    volumes: ["certificates:/data"]
+volumes:
+  db:
+  certificates:

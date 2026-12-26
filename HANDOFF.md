@@ -1,7 +1,7 @@
 # Handoff: everything the next chat needs
 
-Written 26 December 2026. Branch: `claude/youthful-rubin-20zal6` (no pull request; the owner hasn't asked for one).
-Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left**.
+Written 26 December 2026. Branch: `claude/wizardly-volta-8xp83d`, which continues `claude/youthful-rubin-20zal6` (no pull request; the owner hasn't asked for one).
+Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (next: line 2).
 
 ## 1. What the owner asked for
 
@@ -52,13 +52,13 @@ Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What
 | Unity client | six characters playable in the browser | Blackjack, new clips, polish |
 | Icons and models for items | none | all of them |
 | Sounds | first set in `unity/Assets/Audio` | Blackjack, a listening check |
-| Deployment | container tested with 0.2 core and 512 MB | the guide for the owner, README |
+| Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
 
 Estimate given to the owner: about 85% of the way to playable, 60% to finished.
 
 ## 3. Setting up a new chat
 
-1. Open this repository on branch `claude/youthful-rubin-20zal6`.
+1. Open this repository on branch `claude/wizardly-volta-8xp83d`.
 2. `tools/dev/setup.sh` for server work. Add `blender`, `audio`, `unity` or `postgres` **only** for a job that needs it.
    The script collects commands that worked one by one in the first chat; it hasn't been run as a whole on a new machine.
 3. Unity needs the owner: `unity auth login` prints a link they open and sign in with, then
@@ -167,9 +167,10 @@ A brief for the critic: the batch name, the item ids, the round, "score from you
 Each line is about one chat. The order gets the owner a game to play with friends first, then completes it.
 
 **A. A game friends can play**
-1. **Deploy guide.** `Dockerfile` (Northflank, Oracle) and `render.yaml` (Render) exist and the container was tested. Write the owner's step-by-step
-   guide as a Word document: Northflank project, Postgres, `DATABASE_URL`, health check `/healthz`, first start, updates; Render + Neon as plan B. Also a `README.md`.
-   Open question: does Northflank's free plan allow the Sydney region? If not, Oracle Cloud Sydney. A free Render database is deleted after 30 days.
+1. **Deploy guide: done 26 December.** `docs/Hosting guide.docx` (Northflank, Oracle Cloud, Render + Neon), `README.md`, and `deploy/oracle` (compose file and
+   `setup.sh`: install, update, backup), tested in containers with HTTPS, a solo match, a backup and a restore; not on an ARM machine.
+   `render.yaml` now uses Singapore and one battle royale at a time. Not known: whether Northflank's free plan offers Sydney (the owner sees it when creating
+   the project; a card is required). The guide names the branch to deploy: if work moves to another branch, tell the owner to change it on the host.
 2. **Client, solid six-character build.** Check in the running game: the new faces and clips, `Gait.cs` (its table of run speeds per model is empty: measure the
    natural speed of every Run clip and fill it in; crawl is 1.8 m/s), camera never inside a model or another body (`CameraBlockers.cs` is new), 1v1 played to the end, effects that were
    too short to see (`FxPlayer.cs`, last edit). The build of 26 December 05:36 UTC holds the new faces and clips; a short solo match ran without page errors and
