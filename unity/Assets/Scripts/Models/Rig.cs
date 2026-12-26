@@ -7,7 +7,9 @@ namespace Game
     // One instance of a model: its look (flash, tint, opacity) and its animation.
     public sealed class Rig
     {
+        public const string FarName = "Far"; // renderers with this name are the simpler model for a distance
         const float Fade = 0.12f;
+        const float FarFrom = 42f, NearFrom = 38f; // metres; the gap keeps a model from flickering between both
         static readonly int Flash = Shader.PropertyToID("_Flash");
         static readonly int Rim = Shader.PropertyToID("_Rim");
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
@@ -34,6 +36,7 @@ namespace Game
         float _flash;
         Color _flashColor;
         float _opacity = 1f;
+        bool _hasFar, _far, _visible = true;
 
         public Rig(string poolKey, GameObject root, bool upperLayer)
         {
@@ -43,7 +46,12 @@ namespace Game
             _renderers = root.GetComponentsInChildren<Renderer>(true);
             _materials = new Material[_renderers.Length];
             // Own material per renderer: keeps the SRP batcher, which property blocks would switch off.
-            for (int i = 0; i < _renderers.Length; i++) _materials[i] = _renderers[i].material;
+            for (int i = 0; i < _renderers.Length; i++)
+            {
+                _materials[i] = _renderers[i].material;
+                _materials[i].EnableKeyword("_SEE_THROUGH");
+                _hasFar |= IsFar(_renderers[i]);
+            }
             _animator = root.GetComponentInChildren<Animator>(true);
             if (_animator)
             {
@@ -55,6 +63,23 @@ namespace Game
             _spine = FindDeep(Transform, "Spine");
             for (int i = 0; i < _lengths.Length; i++) _lengths[i] = -1f;
             Size = Measure();
+            Refresh();
+        }
+
+        static bool IsFar(Renderer r) => r.name == FarName;
+
+        // Chooses between the full and the simple model.
+        public void SetDistance(float metres)
+        {
+            bool far = _hasFar && metres > (_far ? NearFrom : FarFrom);
+            if (far == _far) return;
+            _far = far;
+            Refresh();
+        }
+
+        void Refresh()
+        {
+            foreach (var r in _renderers) r.enabled = _visible && (!_hasFar || IsFar(r) == _far);
         }
 
         // Called while the new object still stands at the origin with no rotation.
@@ -129,7 +154,8 @@ namespace Game
 
         public void SetVisible(bool visible)
         {
-            foreach (var r in _renderers) r.enabled = visible;
+            _visible = visible;
+            Refresh();
         }
 
         // ---- animation

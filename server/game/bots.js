@@ -972,6 +972,7 @@ export class BotBrain {
 
   ready(s) {
     const p = this.p;
+    if ((s === 1 || s === 3) && p.hushT >= this.m.time) return false;
     if (p.charges[s] < 1 && !followUp(p, s, this.m.time)) {
       this.pressT[s] = 0;
       return false;
@@ -988,8 +989,17 @@ export class BotBrain {
     const { m, p } = this;
     const P = p.specs[s].P;
     if (P.press) {
-      if (gap > P.endR * 0.8) return false;
+      if (gap > P.endR * 0.8 + P.endStep) return false;
       for (const a of p.auras) if (!a.e && a.c.slot === s && a.t > 0.4 && a.left < P.dur * 0.35) return true;
+    } else if (P.swaps > 0) {
+      // Trades places with the shadow: to get at an enemy it stands next to, or away from one.
+      const u = this.foe && this.foe.u;
+      const near = !!this.kit && this.kit.melee;
+      if (u) for (const d of m.deploys) if (!d.dead && d.owner === p && d.c.slot === s && d.age > 1 && (d.swapped || 0) < P.swaps) {
+        const there = dist(d, u);
+        if (near && gap > 6 && there < 4 && p.hp > p.maxHp * 0.4) return true;
+        if (p.hp < p.maxHp * 0.35 && gap < 5 && there > gap + 6) return true;
+      }
     } else if (P.calls > 0 && gap < 22) {
       for (const d of m.deploys) if (!d.dead && d.owner === p && d.c.slot === s && d.age > 2 && (d.called || 0) < P.calls && dist(d, p) > 11) return true;
     }
@@ -1192,7 +1202,9 @@ export class BotBrain {
     // Hold fire until the hand has caught up with the point this bot means to hit (ahead of a moving target).
     const main = kit.main;
     const on = (this.aimX - this.wantX) ** 2 + (this.aimZ - this.wantZ) ** 2 < (0.6 + d * 0.04) ** 2;
-    if (c.vis && gap < main.reach && on && !(p.sm & M_STEALTH && kit.melee && gap > main.reach * 0.8)) i.btn |= BTNS[main.slot];
+    // An attack that is stronger after a pause is worth the wait, except face to face.
+    const hold = main.wait > 0 && gap > 7 && t - p.castAt[main.slot] < main.wait;
+    if (c.vis && gap < main.reach && on && !hold && !(p.sm & M_STEALTH && kit.melee && gap > main.reach * 0.8)) i.btn |= BTNS[main.slot];
     if (t < this.useT || p.lock > 0.05) return;
     this.useT = t + 0.1;
 
@@ -1260,7 +1272,7 @@ export class BotBrain {
         continue;
       }
       if (k.deploy) {
-        if (gap < k.reach + 2) return this.press(k, p.x + nx * 2.5, p.y, p.z + nz * 2.5);
+        if (gap < k.reach + 2) return p.specs[q].P.mirror ? this.press(k, c.x + nx, c.y, c.z + nz) : this.press(k, p.x + nx * 2.5, p.y, p.z + nz * 2.5);
         continue;
       }
       if (k.boost > 0.5 && (k.self || !k.offense)) {

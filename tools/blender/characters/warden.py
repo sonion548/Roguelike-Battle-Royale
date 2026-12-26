@@ -172,7 +172,7 @@ def build():
     b.decal([cp], [(x * 1.25, z * 1.25) for x, z in pts], "gold", faces=fcs, origin=(0, 1.0, 1.02), look=(0, -1, 0), right=(-1, 0, 0), eps=0.010, shade=0.55)
 
     hammer(b, B.weapon_matrix("Right"))
-    skel = Human(B, cloth=dict(stiff=55, grav=10, damp=8, back=0.05, ground=0.06), weapon_driven=True, haft=(-0.565, 0.95))
+    skel = Human(B, cloth=dict(stiff=55, grav=10, damp=8, back=0.05, ground=0.06), weapon_driven=True, haft=(-0.565, (-0.30, 0.65), (0.30, 0.65), (-0.30, 0.95), (0.30, 0.95)))
     return b, skel, clips.warden()
 
 

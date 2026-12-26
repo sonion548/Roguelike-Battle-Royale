@@ -86,11 +86,18 @@ class Body:
         t = smooth(self["LeftToes"].y + 0.03, self["LeftToes"].y - 0.03, p.y)
         return {"LeftFoot": 1 - t, "LeftToes": t}
 
-    def w_skirt(self, top, bottom, follow=0.8, knee=0.0):
-        """Cloth hanging from the waist that follows the thighs (and optionally the knees)."""
+    def w_skirt(self, top, bottom, follow=0.8, knee=0.0, hug=0.0):
+        """Cloth hanging from the waist that follows the thighs (and optionally the knees).
+        hug > 0: in front it bends at the hip exactly like the leg under it, so a raised thigh lifts the cloth instead of cutting through."""
+        h = self["LeftUpperLeg"].z
+
         def f(p):
             d = smooth(top, bottom, p.z) * follow
             r = smooth(-0.07, 0.07, p.x)
+            if hug:
+                k = hug * smooth(0.08, -0.02, p.y)
+                d = lerp(d, smooth(h + 0.07, h - 0.045, p.z), k)
+                r = lerp(r, smooth(-0.035, 0.035, p.x), k)
             q = {"Hips": 1 - d}
             kn = smooth(self.knee_z + 0.05, self.knee_z - 0.15, p.z) * knee
             for s, x in (("Left", r), ("Right", 1 - r)):
@@ -517,7 +524,7 @@ class Human(Skeleton):
                 wp = wp + V((0, 0, max(0.0, 0.012 - low)))
             W = (wp, wm)
         over = dict(over or {})
-        for s, x in (("Left", 1), ("Right", -1)):
+        for s, x in (("Right", -1), ("Left", 1)):
             c = s[0]
             ww = p.get(c + "w", (0,))[0]
             rest = weapon_frame((0, -1, 0), (x, 0, 0))
@@ -545,6 +552,13 @@ class Human(Skeleton):
                 continue
             delta = rot @ rest.transposed()
             hand0, grip = self.bones[s + "Hand"][0], B.grip[s]
+            if W and c == "R" and on >= 0.999:  # a weapon further away than the arm is long comes back into the hand
+                arm = sum((self.bones[s + b_][0] - self.bones[s + a_][0]).length for a_, b_ in (("UpperArm", "LowerArm"), ("LowerArm", "Hand")))
+                d = pos - delta @ (grip - hand0) - shw
+                far = d.length - arm - 0.012
+                if far > 0:
+                    pos = pos - d.normalized() * far
+                    W = (W[0] - d.normalized() * far, W[1])
             hp = pos - delta @ (grip - hand0)
             q[s + "Hand>"] = tuple(hp)
             q[s + "Hand>m"] = delta
@@ -568,7 +582,17 @@ class Human(Skeleton):
             off = p.get("f" + c, (0, 0, 0))
             r = p.get("f" + c + "r", (0, 0, 0))
             foot = self.bones[s + "Foot"][0]
-            tgt = foot + V(off) * k
+            tgt = foot + V(off) * k if "a" + c not in p else foot + V(p["a" + c])  # aL/aR: metres, for steps that must keep up with the ground
+            pl = None
+            if "kn" + c in p:  # kneeling: (sideways, +1 behind / -1 in front of the hip, height of the knee, turn of the shin); the shin lies on the ground
+                dx, back, kz, turn_ = p["kn" + c]
+                rh, ph_, _ = torso["Hips"]
+                j = ph_ + rh @ (self.bones[s + "UpperLeg"][0] - self.bones["Hips"][0])
+                l1 = (self.bones[s + "LowerLeg"][0] - self.bones[s + "UpperLeg"][0]).length
+                l2 = (foot - self.bones[s + "LowerLeg"][0]).length
+                kn = V((j.x + dx, j.y + back * math.sqrt(max(0.0, l1 * l1 - (j.z - kz) ** 2 - dx * dx)), kz))
+                tgt = kn + V((math.sin(math.radians(turn_)), math.cos(math.radians(turn_)), 0.02)).normalized() * l2
+                pl = kn - (j + tgt) / 2
             # sole contact: heel, ball and toe tip never sink into the ground
             toe = self.bones[s + "Toes"][0]
             tr = p.get("toe" + c, (0,))
@@ -581,13 +605,26 @@ class Human(Skeleton):
             q[s + "Foot>"] = tuple(tgt)
             q[s + "Foot>r"] = r
             yaw = math.radians(r[1]) * 0.7
-            pl = V(p["k" + c]) if "k" + c in p else V((x * 0.16 + math.sin(yaw), -math.cos(yaw), 0))
+            pl = pl or (V(p["k" + c]) if "k" + c in p else V((x * 0.16 + math.sin(yaw), -math.cos(yaw), 0)))
             q[s + "Foot>p"] = tuple(pl)
             q[s + "Toes"] = p.get("toe" + c, (0, 0, 0)) if len(p.get("toe" + c, (0,))) == 3 else (p["toe" + c][0], 0, 0) \
                 if "toe" + c in p else (0, 0, 0)
         if W:
             rest = weapon_frame((0, -1, 0), (-1, 0, 0))
-            over["WeaponRight"] = lambda out, pose: (W[1] @ rest.transposed(), W[0], V((1, 1, 1)))
+            ws = max(0.001, p.get("Ws", (1.0,))[0])  # 0: the weapon has been thrown
+            over["WeaponRight"] = lambda out, pose: (W[1] @ rest.transposed(), W[0], V((ws, ws, ws)))
+        for s, x in (("Left", 1), ("Right", -1)):
+            c = s[0]
+            w = p.get(c + "qw", (0.0,))[0]  # a weapon that slips out of the hand: Lq/Lqu/Lqf is where it comes to lie
+            if w <= 0 or (W and c == "R"):
+                continue
+
+            def loose(out, pose, s=s, x=x, c=c, w=w):
+                r, h, _ = out[s + "Hand"]
+                there = weapon_frame(p[c + "qu"], p[c + "qf"]) @ weapon_frame((0, -1, 0), (x, 0, 0)).transposed()
+                pos = h + r @ (B.grip[s] - self.bones[s + "Hand"][0])
+                return r.to_quaternion().slerp(there.to_quaternion(), w).to_matrix(), pos.lerp(V(p[c + "q"]), w), V((1, 1, 1))
+            over["Weapon" + s] = loose
         for bone, fn in self.hooks.items():
             over[bone] = lambda out, pose, fn=fn: fn(self, out, p)
         return super().solve(q, over)

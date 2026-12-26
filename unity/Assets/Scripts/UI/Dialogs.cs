@@ -218,7 +218,7 @@ namespace Game
     // End of a match.
     public sealed class ResultsScreen : Screen
     {
-        readonly Label _headline, _sub, _xp, _mastery;
+        readonly Label _headline, _sub, _xp, _note, _mastery;
         readonly VisualElement _stats, _unlocks, _pips;
         readonly CutPanel _card;
         readonly CutButton _spectate;
@@ -230,6 +230,7 @@ namespace Game
             _sub = Ui.Text(_card, "", "h3 muted");
             _stats = Ui.Box(_card, "row result-stats");
             _xp = Ui.Text(_card, "", "h2 ember");
+            _note = Ui.Text(_card, "", "text");
             _unlocks = Ui.Box(_card, "column");
             _mastery = Ui.Text(_card, "", "text");
             _pips = Ui.Box(_card, "row pips");
@@ -253,7 +254,9 @@ namespace Game
             Stat("Damage", r.damage.ToString("N0"));
             Stat("Level", r.level.ToString());
             Stat("Time", IntText.Clock(r.seconds));
-            _xp.text = $"+{r.xp:N0} experience";
+            _xp.text = r.pending ? "Saving" : $"+{r.xp:N0} experience";
+            _note.text = r.note;
+            _note.Show(r.note.Length > 0);
             _unlocks.Clear();
             if (r.unlocked != null)
                 foreach (var name in r.unlocked)
@@ -268,6 +271,7 @@ namespace Game
             _mastery.text = duel ? "Mastery counts battle royale wins only, so it did not change." :
                 wins >= Catalog.masteryWins ? $"{who} mastered" : $"{who} mastery: {wins} of {Catalog.masteryWins} battle royale wins";
             _mastery.Toggle("muted", duel);
+            _mastery.Show(!duel || r.note.Length == 0);
             _pips.Show(!duel);
             for (int i = 0; i < _pips.childCount; i++) _pips[i].Toggle("on", i < wins);
             _spectate.Show(!r.won && !duel);

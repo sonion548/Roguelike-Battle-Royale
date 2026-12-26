@@ -250,7 +250,7 @@ namespace Game
             _stormRow.Show(s.Active);
             if (!s.Active) return;
             float margin = s.Margin(_run.ViewPosition);
-            string text = margin < 0f ? "You are in the storm" : s.Shrinking ? "Storm closing" : "Storm moves in";
+            string text = margin < 0f ? "In the storm" : s.Shrinking ? "Closing" : "Storm in";
             if (_storm.text != text) _storm.text = text;
             _stormRow.Toggle("danger", margin < 0f);
             string clock = IntText.Clock(s.TimeLeft);

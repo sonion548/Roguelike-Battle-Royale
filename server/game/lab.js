@@ -14,13 +14,15 @@
 //   lone    a single enemy 4 m away, nobody else near (what an upgrade is worth in a 1v1)
 //   duel    the same single enemy hits back, me with all four abilities (walks up to it, like in `lone`)
 //   finish  enemies at 10-30% health, respawning          brawl   enemies hit back, me at 35% health
+//   tease   one enemy 4 m away walks off; single presses (after 1.2 s, 4.8 s, then every 1.2 s), every second one goes past it,
+//           movement always does; the other abilities are on cooldown, but for a utility or special the primary strikes in between
 //   team    a wounded ally 4 m away                       combo   all four abilities when ready, for 20 s
 //   roam    items only: run in circles, open a chest, gain a level, take a killing blow at 8 s
 // Everybody is put back in place every 2.5 s so knockback and dashes cannot end the scene early.
 import { fileURLToPath } from 'node:url';
 import { BTN, DT, LIFE, MODES } from '../../shared/constants.js';
 import { ABILITIES, CHARACTERS, CHAR_IDS, ITEMS, ITEM_IDS, MONSTER_IDS, defaultLoadout } from '../../shared/data/index.js';
-import { clearStatuses, hurt, STATUS_IDS } from './combat.js';
+import { clearStatuses, hurt, payToll, STATUS_IDS } from './combat.js';
 import { runHooks } from './items.js';
 import { Match } from './match.js';
 import { spawnMonster } from './monsters.js';
@@ -29,7 +31,7 @@ import { recompute } from './stats.js';
 
 const LAB_MODE = { ...MODES.solo, id: 'solo', map: 'arena', players: 6 };
 const BUTTON = [BTN.PRIMARY, BTN.SECONDARY, BTN.UTILITY, BTN.SPECIAL];
-export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel'];
+export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel', 'tease'];
 
 export function charOf(abilityId) {
   return CHAR_IDS.find((c) => CHARACTERS[c].abilities.some((l) => l.some((a) => a.id === abilityId)));
@@ -107,7 +109,8 @@ export function runScene(lab, scene, slot, secs = 10) {
   const { m, me, ally, foes } = lab;
   const o = (lab.out = newOut());
   const duel = scene === 'duel';
-  const lone = scene === 'lone' || duel;
+  const tease = scene === 'tease';
+  const lone = scene === 'lone' || duel || tease;
   const foeX = scene === 'far' ? [12.5, 14.5, 18, 24] : [2.4, 2.9, 5, 7.8];
   const foeHp = scene === 'finish' ? [0.15, 0.2, 0.1, 0.3] : [1, 1, 1, 1];
   const roam = scene === 'roam';
@@ -127,6 +130,7 @@ export function runScene(lab, scene, slot, secs = 10) {
     turn++;
   };
   if (roam) me.gold = 120;
+  if (tease) for (let s = 1; s < 4; s++) if (s !== slot) me.charges[s] = 0, me.cds[s] = 25;
   const before = { heal: me.rec.healing, ally: me.rec.healingAllies, bar: me.rec.barrier, casts: me.rec.casts || 0, taken: me.rec.damageTaken };
   const seen = new Set();
   reset();
@@ -140,6 +144,10 @@ export function runScene(lab, scene, slot, secs = 10) {
     inp.yaw = Math.atan2(a.x - me.x, a.z - me.z);
     inp.mx = roam ? Math.cos(i * 0.05) : 0;
     inp.mz = roam ? Math.sin(i * 0.05) : 0;
+    if (tease) {
+      a.input.mx = Math.sin(inp.yaw) * 0.6;
+      a.input.mz = Math.cos(inp.yaw) * 0.6;
+    }
     if (lone && Math.hypot(a.x - me.x, a.z - me.z) > 3) {
       inp.mx = Math.sin(inp.yaw);
       inp.mz = Math.cos(inp.yaw);
@@ -147,7 +155,13 @@ export function runScene(lab, scene, slot, secs = 10) {
     if (roam && i === 40) runHooks(m, me, 'chest', { tgt: null, cost: 50, slot: -1 });
     if (roam && i === 60) m.giveXp(me, 60);
     if (roam && i === 160) hurt(m, foes[0], me, 1e4, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
-    inp.btn = slot < 0 ? 0 : typeof slot === 'number' ? BUTTON[slot] : slot.reduce((s, k) => s | BUTTON[k], 0);
+    const step = Math.floor(i / 25);
+    const strike = tease && slot >= 2 && i % 50 === 12;
+    if (tease && !strike && (step % 2 || slot === 2)) {
+      inp.ax += Math.cos(inp.yaw) * (slot === 2 ? 14 : 3);
+      inp.az -= Math.sin(inp.yaw) * (slot === 2 ? 14 : 3);
+    }
+    inp.btn = strike ? BTN.PRIMARY : slot < 0 || (tease && (i % 25 !== 24 || step === 1 || step === 2)) ? 0 : typeof slot === 'number' ? BUTTON[slot] : slot.reduce((s, k) => s | BUTTON[k], 0);
     const px = me.x;
     const pz = me.z;
     const fp = foes.map((f) => [f.x, f.z]);
@@ -166,6 +180,8 @@ export function runScene(lab, scene, slot, secs = 10) {
       for (const f of foes) if (f.sm & (1 << b)) o.foeStatus[id] = (o.foeStatus[id] || 0) + DT;
       if (me.sm & (1 << b)) o.selfStatus[id] = (o.selfStatus[id] || 0) + DT;
     });
+    for (const f of foes) if (f.hushT > m.time) o.foeStatus.hush = (o.foeStatus.hush || 0) + DT;
+    if (duel && i % 40 === 0) payToll(m, a); // the enemy uses an ability
     if (scene === 'brawl' && i % 12 === 0) hurt(m, foes[(i / 12) % 4], me, 9, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (duel && i % 12 === 0) hurt(m, a, me, 7, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (o.damage > 0 && !o.firstHit) o.firstHit = i * DT;
@@ -183,6 +199,7 @@ export function runScene(lab, scene, slot, secs = 10) {
   o.barrier = me.rec.barrier - before.bar;
   o.taken = me.rec.damageTaken - before.taken;
   o.secs = ticks * DT;
+  o.owed = me.cds.reduce((a, t, s) => a + (me.charges[s] < 1 ? t : 0), 0); // cooldown still to run at the end
   o.xp = me.level * 1000 + me.xp;
   o.gold = me.gold;
   o.maxHp = me.maxHp;

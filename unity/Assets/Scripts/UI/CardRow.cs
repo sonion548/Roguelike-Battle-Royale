@@ -14,6 +14,7 @@ namespace Game
         readonly Bar _time;
         OfferMsg _offer;
         float _left, _total;
+        bool _draft;
 
         // During a draft the pointer is free and the cards can be clicked.
         public bool IsDraft => _offer != null && _run.Round != null && _run.Round.phase == "pick";
@@ -37,15 +38,21 @@ namespace Game
             _root.RemoveFromClassList("shown");
             _root.Show(offer != null);
             if (offer == null) return;
-            bool draft = IsDraft;
-            _root.Toggle("draft", draft);
             _left = _total = offer.left;
             _time.Show(offer.left > 0f);
             _title.text = offer.kind == "item" ? "Choose an item" : offer.kind == "powerup" ? "Choose a powerup" : "Level up";
-            _note.text = draft ? "Click a card or press 1, 2 or 3" : "Press 1, 2 or 3";
+            Arrange();
             _row.Clear();
             for (int i = 0; i < offer.cards.Length; i++) AddCard(offer.cards[i], i);
             _root.schedule.Execute(() => _root.AddToClassList("shown")).StartingIn(16);
+        }
+
+        // The first offer of a draft can arrive before the message that opens the draft.
+        void Arrange()
+        {
+            _draft = IsDraft;
+            _root.Toggle("draft", _draft);
+            _note.text = _draft ? "Click a card or press 1, 2 or 3" : "Press 1, 2 or 3";
         }
 
         void AddCard(CardData c, int index)
@@ -70,6 +77,7 @@ namespace Game
         public void Tick(float dt, Controls controls, bool active)
         {
             if (_offer == null) return;
+            if (_draft != IsDraft) Arrange();
             if (_left > 0f)
             {
                 _left = Mathf.Max(0f, _left - dt);

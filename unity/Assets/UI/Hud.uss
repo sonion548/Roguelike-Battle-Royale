@@ -51,14 +51,14 @@
 .item-count { position: absolute; right: 4px; bottom: 0; font-size: 16px; -unity-font-definition: url("Fonts/Barlow-Bold.ttf"); }
 
 /* ---- top right */
-.corner { position: absolute; right: 40px; top: 36px; width: 250px; }
-.minimap { width: 250px; height: 250px; overflow: hidden; background-color: #17566E; border-width: 3px; border-color: rgba(15, 26, 32, 0.85); }
+.corner { position: absolute; right: 40px; top: 30px; width: 214px; }
+.minimap { width: 214px; height: 214px; align-self: flex-end; overflow: hidden; background-color: #17566E; border-width: 3px; border-color: rgba(15, 26, 32, 0.85); }
 .minimap-image { position: absolute; left: 0; top: 0; }
 .minimap-marks { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.place { position: absolute; left: 3px; right: 3px; top: 213px; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 22px; margin: 0; padding: 3px 10px; -unity-text-align: middle-center; background-color: rgba(15, 26, 32, 0.85); }
-.storm-row { flex-direction: row; align-items: center; padding: 6px 12px; margin-top: 6px; --cut: 10; }
+.place { position: absolute; left: 3px; right: 3px; top: 177px; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 22px; margin: 0; padding: 3px 10px; -unity-text-align: middle-center; background-color: rgba(15, 26, 32, 0.85); }
+.storm-row { flex-direction: row; align-items: center; padding: 5px 9px; margin-top: 6px; --cut: 10; }
 .storm-row.danger { --fill: rgba(107, 42, 140, 0.95); }
-.storm-row .text { font-size: 19px; }
+.storm-row .text { font-size: 17px; }
 .storm-glyph { width: 24px; height: 24px; margin-right: 10px; }
 .storm-clock { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 24px; }
 .counts { margin-top: 6px; }
@@ -118,7 +118,7 @@
 .foe-name { font-size: 20px; }
 
 /* ---- cards */
-.offer { position: absolute; right: 40px; bottom: 112px; width: 450px; align-items: stretch; opacity: 0; translate: 40px 0; transition-property: opacity, translate; transition-duration: 0.2s; }
+.offer { position: absolute; right: 40px; bottom: 104px; width: 450px; align-items: stretch; opacity: 0; translate: 40px 0; transition-property: opacity, translate; transition-duration: 0.2s; }
 .offer.shown { opacity: 1; translate: 0 0; }
 .offer-head { flex-direction: row; justify-content: space-between; align-items: center; padding: 6px 18px; background-color: rgba(15, 26, 32, 0.9); }
 .offer-title { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 28px; }
@@ -136,6 +136,8 @@
 .card-desc { font-size: 18px; white-space: normal; flex-shrink: 0; }
 .offer-time { width: 760px; margin-top: 12px; }
 .offer.draft { left: 0; right: 0; top: 0; bottom: 0; width: auto; align-items: center; translate: 0 26px; justify-content: center; background-color: rgba(10, 18, 23, 0.6); }
+.offer.draft { padding-bottom: 90px; }
+.drafting .vitals, .drafting .abilities, .drafting .item-toast { opacity: 0; }
 .offer.draft.shown { translate: 0 0; }
 .draft .offer-row { flex-direction: row; }
 .draft .card-top { margin-bottom: 6px; }

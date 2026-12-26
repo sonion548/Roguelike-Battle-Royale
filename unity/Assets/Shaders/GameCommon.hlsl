@@ -12,6 +12,22 @@ half4 _AmbGround;
 float4 _StormCircle; // xy = centre (x, z), z = radius, w = strength 0..1
 half4 _StormTint;
 
+float4 _ViewTarget;  // xyz = chest of the player on screen, w = 1 during a match
+
+// Dissolves what stands between the lens and the player on screen, and what touches the lens.
+void GameSeeThrough(float3 positionWS, float2 pixel)
+{
+    float3 offset = positionWS - _WorldSpaceCameraPos;
+    float3 view = _ViewTarget.xyz - _WorldSpaceCameraPos;
+    float len = max(length(view), 0.01);
+    float along = dot(offset, view / len);
+    float aside = length(offset - view / len * along);
+    half keep = 1.0 - 0.85 * (1.0 - smoothstep(0.75, 1.3, aside)) * (1.0 - smoothstep(len - 1.7, len - 1.2, along));
+    keep = min(keep, smoothstep(0.8, 2.0, length(offset)));
+    float dither = frac(52.9829189 * frac(dot(floor(pixel), float2(0.06711056, 0.00583715))));
+    clip(_ViewTarget.w > 0.5 ? keep - dither : 1.0);
+}
+
 half3 GameAmbient(half3 n)
 {
     half3 c = lerp(_AmbSide.rgb, _AmbSky.rgb, saturate(n.y));

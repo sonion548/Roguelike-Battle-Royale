@@ -52,6 +52,22 @@ def arrow(b, B):
         put(g, {"": "rust", "tip": "cream", "back": "rust"}, angle=20)
 
 
+def volley(b, B):
+    """Four more arrows fanned out beside the first; only the volley shows them."""
+    g0 = B.grip["Right"]
+    for a in (-22, -11, 11, 22):
+        for g, c in ((sweep([(0, 0.01, 0), (0, -0.70, 0)], [0.0065, 0.0065], n=3), "wood_light"),
+                     (sweep([(0, -0.68, 0), (0, -0.705, 0), (0, -0.80, 0)], [(0.010, 0.006), (0.026, 0.009), (0.001, 0.001)], sec=kit.DIAMOND), "e_gold"),
+                     (feather(0.13, 0.050, 0.004).rot("X", 90).move(0.0, -0.005, 0.018), "rust")):
+            b.add(g.move(0, 0.10, 0).rot("Z", a).move(0, -0.10, 0).move(*g0), c, "Volley", name="arrow", ao=0.0, angle=20, shade=0.45 if c == "e_gold" else 0.5)
+
+
+def volley_hook(sk, out, p):
+    r, h, _ = out["WeaponRight"]
+    s = max(0.01, min(p.get("volley", (0,))[0], p.get("arrow", (0,))[0]))
+    return r, h, V((s, s, s))
+
+
 def nock_point(sk, out):
     r, p, _ = out["WeaponLeft"]
     B = sk.body
@@ -83,6 +99,7 @@ def build():
              upper=0.235, fore=0.215, hand=1.10, foot=0.98, stance=0.02,
              cloth=[(0, 0.12, 1.27), (0, 0.185, 1.03), (0, 0.215, 0.78), (0, 0.235, 0.50)])
     B.b["Aux"] = (B.weapon_matrix("Left") @ NOCK, B.weapon_matrix("Left") @ NOCK + V((0, 0, 0.1)), "Head")
+    B.b["Volley"] = (B.grip["Right"], B.grip["Right"] + V((0, -0.2, 0)), "RightHand")
     b = Builder("kestrel")
     H = B["Head"]
     # ---- body ------------------------------------------------------------
@@ -109,7 +126,7 @@ def build():
     b.add(prism([(-0.034, -0.030), (0.034, -0.030), (0.044, 0.004), (0, 0.040), (-0.044, 0.004)], 0.024, 0.008).move(0, -0.112, 0.976), "gold",
           {"Hips": .5, "Spine": .5}, name="belt", angle=20)
     # split tunic skirt: a front/back panel each side, plus feather tassets over the hips
-    sk = B.w_skirt(0.96, 0.66, 0.88)
+    sk = B.w_skirt(0.96, 0.66, 0.88, hug=1.0)
     b.add(shell([(0.655, 0.176, -0.140, 0.165), (0.76, 0.166, -0.128, 0.150), (0.86, 0.152, -0.112, 0.132), (0.965, 0.136, -0.098, 0.108)], n=18,
                 lip=0.012, depth=0.02), {"": "rust", "in": "wine"}, sk, name="skirt", grad=("z", -0.10, 0.10), angle=60)
     for row, (z, L, n, r) in enumerate(((0.80, 0.19, 9, 0.0), (0.90, 0.17, 9, 0.006))):
@@ -214,7 +231,8 @@ def build():
     hair(b, B, rows_h)
     bow(b, B)
     arrow(b, B)
-    skel = Human(B, cloth=dict(stiff=48, grav=9, damp=7, back=0.04, top=0.05, ground=0.13), hooks={"Aux": aux_hook, "WeaponRight": arrow_hook})
+    volley(b, B)
+    skel = Human(B, cloth=dict(stiff=48, grav=9, damp=7, back=0.04, top=0.05, ground=0.13), hooks={"Aux": aux_hook, "WeaponRight": arrow_hook, "Volley": volley_hook})
     return b, skel, clips.kestrel()
 
 

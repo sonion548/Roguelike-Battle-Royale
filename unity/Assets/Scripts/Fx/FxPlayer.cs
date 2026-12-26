@@ -50,6 +50,8 @@ namespace Game
         // One `fx` event from the server. `seconds`: how long a warning lasts until the blow lands.
         public void Play(string id, Vector3 from, Vector3 to, float size, float seconds = 0.8f)
         {
+            _age = 0f;
+            if (_hold > 0f) Speed = 0.12f;
             var def = FxTable.Get(id);
             if (def.Sound != Sfx.None) _audio.Play(def.Sound, from);
             if (def.Shake > 0f) _shake.AddAt(from, def.Shake, 26f);
@@ -92,11 +94,20 @@ namespace Game
                 _authored.SetSpeed(value);
             }
         }
-        float _speed = 1f;
+        float _speed = 1f, _hold, _age;
+
+        // For looking at an effect: slow motion until it is this old, then it stands still. 0 = off.
+        public void HoldAt(float seconds)
+        {
+            _hold = seconds;
+            _age = 0f;
+        }
 
         public void Tick(float dt)
         {
             dt *= _speed;
+            _age += dt;
+            if (_hold > 0f && _age >= _hold) Speed = 0f;
             _marks.Tick(dt);
             _rings.Tick(dt);
             _slashes.Tick(dt);

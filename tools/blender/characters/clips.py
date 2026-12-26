@@ -46,36 +46,65 @@ def idle(I, dur=2.4, sway=1.0, amp=1.0, extra=None):
     return Clip("Idle", dur, [(0, I)], loop=True, fn=fn, wind=(0, 0.5, 0))
 
 
-def run(I, carry, dur=0.6, stride=0.42, lean=13, lift=0.27, bounce=0.030, low=-0.075, twist=12, swing="", swing_amp=1.0,
-        narrow=0.05, head_up=9, extra=None, roll=3.0, wind=9.0):
-    """In-place run. Left foot strikes at t = 0. `swing`: which hands ('L', 'R', 'LR') pump freely."""
-    stance = 0.36
+def hermite(keys, m0, m1, u):
+    """Smooth curve through [(u, tuple)] with given slopes at both ends."""
+    n = len(keys)
+    i = next((j for j in range(n - 2) if u <= keys[j + 1][0]), n - 2)
 
-    def foot(ph):
+    def slope(j):
+        if j == 0 or j == n - 1:
+            return m1 if j else m0
+        (u0, a), (u1, b_), (u2, c) = keys[j - 1:j + 2]
+        w = (u1 - u0) / (u2 - u0)
+        return tuple((1 - w) * (y - x) / (u1 - u0) + w * (z - y) / (u2 - u1) for x, y, z in zip(a, b_, c))
+    (ua, a), (ub, b_) = keys[i], keys[i + 1]
+    h, k = ub - ua, (u - ua) / (ub - ua)
+    c0, c1, c2, c3 = 2 * k ** 3 - 3 * k * k + 1, k ** 3 - 2 * k * k + k, -2 * k ** 3 + 3 * k * k, k ** 3 - k * k
+    return tuple(c0 * x + c1 * h * mx + c2 * y + c3 * h * my for x, mx, y, my in zip(a, slope(i), b_, slope(i + 1)))
+
+
+def ankle(ball, pitch, foot=1.0):
+    """(y, height above its rest height) of the ankle while the ball of the foot stands at y = ball."""
+    a, b, c, s = 0.02 + 0.10 * foot, 0.105, C(math.radians(pitch)), S(math.radians(pitch))
+    return ball + a * c - b * s, max(0.0, b * c + a * s - b)
+
+
+def run(I, carry, speed, dur=16 / 30, stance=0.2, land=-0.40, leg=1.0, lean=13, lift=1.0, bounce=0.030, low=-0.075, twist=12, swing="", swing_amp=1.0,
+        narrow=0.05, head_up=9, extra=None, roll=3.0, wind=9.0, foot=1.0, wide=0.0):
+    """In-place run that covers `speed` metres per second at playback 1.0. The left foot strikes at t = 0 and its ball then travels
+    back exactly as fast as the ground, from `land` metres in front of the hips. `swing`: which hands ('L', 'R', 'LR') pump freely."""
+    travel = speed * dur * stance
+
+    def planted(u):
+        heel = smooth(0.30, 1.0, u)
+        pitch = lerp(5, 0, smooth(0, 0.25, u)) + 52 * heel
+        return ankle(land + travel * u, pitch, foot) + (pitch, -46 * heel)
+    y0, z0, p0, _ = planted(1.0)
+    y1, z1, p1, _ = planted(0.0)
+    v = speed * dur * (1 - stance)  # ground speed per unit of the swing phase
+    q = leg
+    keys = [(0.0, (y0, z0, p0)), (0.17, (y0 + 0.17 * q, z0 + 0.19 * lift * q, 84)), (0.36, (0.30 * q, 0.40 * lift * q, 98)), (0.56, (-0.10 * q, 0.36 * lift * q, 62)),
+            (0.74, (-0.40 * q, 0.31 * lift * q, 20)), (0.88, (y1 - 0.13 * q, 0.150 * lift * q, -4)), (1.0, (y1, z1, p1))]
+    m0, m1 = (v, 1.6 * dur, 120.0), (v, -1.5 * dur, 30.0)
+
+    def step(ph):
         ph %= 1.0
-        if ph < stance:
-            u = ph / stance
-            y = lerp(-stride * 0.92, stride * 1.05, u)
-            heel = smooth(0.55, 1.0, u)
-            return y, 0.055 * heel, lerp(-16, 0, smooth(0, 0.28, u)) + 38 * heel, -34 * heel
+        if ph <= stance:
+            return planted(ph / stance)
         u = (ph - stance) / (1 - stance)
-        e = u * u * (3 - 2 * u)
-        y = lerp(stride * 1.05, -stride * 0.92, e * 0.75 + u * 0.25) + 0.05 * S(PI * u)
-        z = lift * S(PI * u ** 0.72) ** 1.15 + 0.055 * (1 - smooth(0, 0.25, u))
-        pitch = lerp(38, 74, smooth(0, 0.25, u))
-        pitch = lerp(pitch, -20, smooth(0.35, 0.92, u))
-        return y, z, pitch, lerp(-34, 0, smooth(0, 0.3, u))
+        y, z, pitch = hermite(keys, m0, m1, u)
+        return y, max(z, 0.0), pitch, lerp(-46, 0, smooth(0, 0.22, u)) + 14 * smooth(0.6, 0.95, u) * (1 - smooth(0.95, 1.0, u))
 
     def fn(t, p):
         ph = t / dur
         a = 2 * PI * ph
         for c, off, x in (("L", 0.0, 1), ("R", 0.5, -1)):
-            y, z, pitch, toe = foot(ph + off)
-            p["f" + c] = (-x * narrow, y, z)
+            y, z, pitch, toe = step(ph + off)
+            p["a" + c] = (-x * narrow, y, z)
             p["f" + c + "r"] = (pitch, x * 4, 0)
             p["toe" + c] = (toe, 0, 0)
             p["k" + c] = (x * 0.10, -1, 0)
-        b = C(2 * (a - 2 * PI * (stance * 0.42)))
+        b = C(2 * (a - 2 * PI * stance * 0.55))  # lowest in the middle of the contact, highest in the middle of the flight
         p["hips"] = (0.012 * S(a + 0.5), -0.02, low - bounce * b)
         p["hipsR"] = (lean * 0.45, -twist * C(a), -roll * S(a + 0.4))
         add3(p, "spine", (lean * 0.35 + 1.5 * b, twist * 0.8 * C(a - 0.15), roll * 0.6 * S(a + 0.4)))
@@ -86,68 +115,80 @@ def run(I, carry, dur=0.6, stride=0.42, lean=13, lift=0.27, bounce=0.030, low=-0
             if c in swing:
                 s = sg * C(a - 0.12) * swing_amp  # opposite to the leg on the same side
                 f = max(0.0, s)
-                p[c + "p"] = (x * (0.285 - 0.10 * f), 0.02 - 0.30 * s, 0.93 + 0.17 * f + 0.05 * max(0, -s))
+                p[c + "p"] = (x * (0.330 - 0.11 * f), 0.02 - 0.32 * s, 0.94 + 0.20 * f + 0.06 * max(0, -s))
                 p[c + "f"] = (-x * 0.25 * f, -0.75 - 0.2 * s, 0.15 + 0.75 * f)
                 p[c + "u"] = (-x * 0.35, -0.35 * f + 0.3, 0.9)
-                p[c + "e"] = (x * 0.35, 1.0, -0.25)
+                p[c + "e"] = (x * 0.75, 1.0, -0.15)
             elif c + "p" in p:
-                add3(p, c + "p", (0, 0.015 * C(a), 0.016 * C(2 * a - 1.4)))
+                add3(p, c + "p", (x * wide, 0.020 * C(a), 0.020 * C(2 * a - 1.4)))
         if "Wp" in p:
-            add3(p, "Wp", (0, 0.02 * C(a), 0.020 * C(2 * a - 1.4)))
-            add3(p, "Wu", (0.04 * C(a), 0.05 * C(2 * a - 1.0), 0))
+            add3(p, "Wp", (0, 0.03 * C(a), 0.026 * C(2 * a - 1.4)))
+            add3(p, "Wu", (0.06 * C(a), 0.07 * C(2 * a - 1.0), 0))
         if extra:
             extra(t, a, p)
     base = mix(I, carry)
     for k in ("spine", "chest", "neck", "head"):
         base[k] = carry.get(k, (0, 0, 0))
-    return Clip("Run", dur, [(0, base)], loop=True, fn=fn, wind=(0, wind, 0))
+    out = Clip("Run", dur, [(0, base)], loop=True, fn=fn, wind=(0, wind, 0))
+    out.speed, out.loose = speed, 0.72
+    return out
 
 
-def jump(I, up, dur=0.5):
-    """Crouch, spring, tuck. Ends in the rising pose that Fall continues from."""
+def jump(I, up, dur=0.5, reach=None):
+    """Short dip, one fully stretched frame at take-off, tuck. Ends in the rising pose that Fall continues from.
+    `reach`: hands thrown up at take-off."""
     return Clip("Jump", dur, [
         (0.0, mix(I)),
-        (0.09, mix(hips=(0, 0.02, -0.17), hipsR=(16, 0, 0), spine=(10, 0, 0), chest=(8, 0, 0), head=(-16, 0, 0),
-                   fL=(0.03, -0.07, 0), fR=(-0.03, 0.09, 0), toeL=(0, 0, 0), toeR=(0, 0, 0))),
-        (0.20, mix(hips=(0, -0.03, 0.05), hipsR=(4, 0, 0), spine=(-6, 0, 0), chest=(-8, 0, 0), head=(6, 0, 0),
-                   fL=(0.0, 0.05, 0.09), fR=(0.0, 0.14, 0.09), fLr=(52, 4, 0), fRr=(56, -6, 0), toeL=(-22, 0, 0),
-                   toeR=(-22, 0, 0), **up)),
-        (0.36, mix(hips=(0, 0, 0.02), hipsR=(8, 0, 0), spine=(4, 0, 0), chest=(0, 0, 0), head=(2, 0, 0),
+        (0.05, mix(hips=(0, 0.02, -0.14), hipsR=(14, 0, 0), spine=(9, 0, 0), chest=(7, 0, 0), head=(-14, 0, 0),
+                   fL=(0.03, -0.07, 0), fR=(-0.03, 0.09, 0), fLr=(0, 6, 0), fRr=(6, -10, 0), toeL=(0, 0, 0), toeR=(-6, 0, 0))),
+        (0.10, mix(up, reach or {}, hips=(0, -0.03, 0.075), hipsR=(2, 0, 0), spine=(-8, 0, 0), chest=(-10, 0, 0), head=(4, 0, 0),
+                   fL=(0.0, 0.06, 0.10), fR=(0.0, 0.15, 0.10), fLr=(60, 4, 0), fRr=(62, -6, 0), toeL=(-26, 0, 0), toeR=(-26, 0, 0))),
+        (0.17, mix(up, reach or {}, hips=(0, -0.02, 0.06), hipsR=(4, 0, 0), spine=(-5, 0, 0), chest=(-8, 0, 0), head=(6, 0, 0),
+                   fL=(0.0, 0.02, 0.15), fR=(0.0, 0.17, 0.11), fLr=(50, 4, 0), fRr=(60, -6, 0), toeL=(-14, 0, 0), toeR=(-18, 0, 0))),
+        (0.34, mix(up, hips=(0, 0, 0.02), hipsR=(8, 0, 0), spine=(4, 0, 0), chest=(0, 0, 0), head=(2, 0, 0),
                    fL=(-0.02, -0.17, 0.36), fR=(0.0, 0.17, 0.14), fLr=(18, 4, 0), fRr=(56, -6, 0), toeL=(0, 0, 0))),
-        (dur, mix(hips=(0, 0, 0.02), hipsR=(8, 0, 0), spine=(3, 0, 0), chest=(0, 0, 0), head=(4, 0, 0),
+        (dur, mix(up, hips=(0, 0, 0.02), hipsR=(8, 0, 0), spine=(3, 0, 0), chest=(0, 0, 0), head=(4, 0, 0),
                   fL=(-0.01, -0.15, 0.32), fR=(0.0, 0.20, 0.17), fLr=(16, 4, 0), fRr=(52, -6, 0), toeR=(-8, 0, 0))),
     ], lag={"head": 0.02, "chest": 0.01})
 
 
 def fall(I, air, dur=0.8):
+    """The legs have changed places since Jump; free arms paddle once for balance while the torso rocks."""
     def fn(t, p):
         a = 2 * PI * t / dur
-        add3(p, "fL", (0, 0.045 * S(a), 0.03 * C(a)))
-        add3(p, "fR", (0, -0.045 * S(a), -0.03 * C(a)))
-        add3(p, "chest", (1.5 * S(a), 1.8 * C(a), 0))
-        for k, x in (("Rp", -1), ("Lp", 1)):
-            if k in p:
-                add3(p, k, (0.016 * x * C(a), 0.02 * S(a), 0.028 * S(a + (0 if x > 0 else 1.2))))
+        add3(p, "fL", (0, 0.065 * S(a), 0.035 * C(a)))
+        add3(p, "fR", (0, -0.065 * S(a), -0.035 * C(a)))
+        add3(p, "hipsR", (-1.8 * C(a), 0, 1.5 * S(a)))
+        add3(p, "spine", (-1.4 * C(a - 0.2), 0, 0))
+        add3(p, "chest", (-1.5 * C(a - 0.4), 2.2 * C(a), 1.8 * S(a - 0.3)))
+        add3(p, "head", (3.0 * C(a - 0.7), 0, 0))
+        for c, x in (("R", -1), ("L", 1)):
+            if c + "p" in p:
+                q = a + (0 if x > 0 else 0.9)
+                add3(p, c + "p", (0.020 * x * C(q), 0.075 * S(q), 0.070 * C(q)))
         if "Wp" in p:
-            add3(p, "Wp", (0, 0.01 * S(a), 0.018 * S(a)))
+            add3(p, "Wp", (0, 0.020 * S(a), 0.030 * C(a - 0.5)))
+            add3(p, "Wu", (0.05 * S(a), 0.05 * C(a), 0))
     base = mix(I, dict(hips=(0, 0, 0.02), hipsR=(6, 0, 0), spine=(2, 0, 0), chest=(-2, 0, 0), head=(10, 0, 0),
-                       fL=(0.0, -0.13, 0.26), fR=(0.0, 0.20, 0.17), fLr=(26, 4, 0), fRr=(50, -6, 0), toeL=(0, 0, 0),
-                       toeR=(-8, 0, 0)), air)
+                       fL=(0.03, 0.17, 0.12), fR=(-0.04, -0.19, 0.24), fLr=(46, 6, 0), fRr=(14, -8, 0), toeL=(-14, 0, 0),
+                       toeR=(0, 0, 0)), air)
     return Clip("Fall", dur, [(0, base)], loop=True, fn=fn, wind=(0, 2.0, 15))
 
 
-def dash(I, arms, dur=0.42):
-    lunge = mix(hips=(0, -0.10, -0.20), hipsR=(30, 0, 0), spine=(14, 0, 0), chest=(10, 0, 0), neck=(-14, 0, 0),
-                head=(-22, 0, 0), fL=(-0.05, -0.42, 0.02), fR=(0.04, 0.56, 0.11), fLr=(-14, 4, 0), fRr=(58, -4, 0),
+def dash(I, arms, dur=0.42, snap=0.07, duck=0.0, over=None):
+    """`snap`: when the stretched pose is reached. `duck`: extra degrees of the head. `over`: channels that swing past the stance when stopping."""
+    lunge = mix(hips=(0, -0.10, -0.20), hipsR=(30, 0, 0), spine=(14, 0, 0), chest=(10 + duck * 0.5, 0, 0), neck=(-14 + duck, 0, 0),
+                head=(-22 + duck, 0, 0), fL=(-0.05, -0.42, 0.02), fR=(0.04, 0.56, 0.11), fLr=(-14, 4, 0), fRr=(58, -4, 0),
                 toeR=(-22, 0, 0), **arms)
-    return Clip("Dash", dur, [
+    keys = [
         (0.0, mix(I)),
-        (0.07, lunge),
+        (snap, lunge),
         (0.24, mix(lunge, hips=(0, -0.12, -0.23), hipsR=(33, 0, 0), fL=(-0.05, -0.46, 0.02), fR=(0.04, 0.60, 0.13))),
-        (0.34, mix(hips=(0, -0.05, -0.13), hipsR=(4, 0, 0), spine=(-3, 0, 0), chest=(-3, 0, 0), neck=(0, 0, 0), head=(0, 0, 0),
-                   fL=(0.0, -0.22, 0.0), fR=(-0.02, 0.24, 0.06), fLr=(0, 6, 0), fRr=(26, -10, 0), toeR=(-14, 0, 0))),
+        (0.34, mix(dict(hips=(0, -0.05, -0.13), hipsR=(4, 0, 0), spine=(-3, 0, 0), chest=(-3, 0, 0), neck=(0, 0, 0), head=(0, 0, 0),
+                   fL=(0.0, -0.22, 0.0), fR=(-0.02, 0.24, 0.06), fLr=(0, 6, 0), fRr=(26, -10, 0), toeR=(-14, 0, 0)), **(over or {}))),
         (dur, mix(I)),
-    ], lag={"head": 0.02, "chest": 0.012}, wind=(0, 16, 0))
+    ]
+    return Clip("Dash", dur, keys, lag={"head": 0.02, "chest": 0.012}, wind=(0, 16, 0))
 
 
 def hit(I, arms, dur=0.36, side=1):
@@ -161,19 +202,75 @@ def hit(I, arms, dur=0.36, side=1):
     ], lag={"head": 0.02})
 
 
-def downed(I, arms, dur=2.2, extra=None):
-    """On one knee, propped up, breathing heavily."""
+LB = dict(Lp=(0.045, -0.165, 0.985), Lu=(0.10, -0.45, 0.85), Lf=(-0.95, -0.10, -0.10), Le=(1.0, 0.35, -0.35))  # a hand pressed to the belly
+RB = dict(Rp=(-0.045, -0.165, 0.985), Ru=(-0.10, -0.45, 0.85), Rf=(0.95, -0.10, -0.10), Re=(-1.0, 0.35, -0.35))
+CRAWL = 1.8  # m/s of a downed player
+
+
+def downed(I, side, crawl, wound, reach=0.0, extra=None, pitch=0.0, sink=0.0, foot=1.0):
+    """Drags himself along at CRAWL m/s: one hand pulls, the opposite foot pushes, the shin on the side of the hand trails on the ground and the
+    other hand holds the wound. Two unequal pulls per loop: in the second the hand slips and the breath catches.
+    `side`: the pulling hand, 'L', 'R' or 'W' (the right hand together with its weapon); `crawl` / `wound`: channels of both hands."""
+    cyc = 0.7
+    dur = 2 * cyc
+    c = "R" if side == "W" else side
+    o = "L" if c == "R" else "R"
+    x = 1 if c == "L" else -1
+    hold, push = 0.42, 0.40
+    v = CRAWL * cyc
+
+    def path(ph, share, front, lift):
+        """(y, z) of something that is planted for `share` of the cycle."""
+        ph %= 1.0
+        back = front + v * share
+        if ph <= share:
+            return front + v * ph, 0.0
+        u = (ph - share) / (1 - share)
+        k = v * (1 - share)
+        return hermite([(0.0, (back, 0.0)), (0.26, (back + 0.01, lift * 0.70)), (0.70, (front + 0.02, lift)), (1.0, (front, 0.0))], (k, lift * 3), (k * 0.6, -lift * 5), u)
+
     def fn(t, p):
-        a = 2 * PI * t / dur
-        add3(p, "hips", (0.010 * S(a), 0, 0.012 * S(a)))
-        add3(p, "chest", (4 * S(a), 0, 2 * S(a)))
-        add3(p, "head", (5 * S(a - 0.7), 5 * S(a), 0))
+        ph = t / cyc
+        a = 2 * PI * ph
+        second = 0.5 - 0.5 * C(PI * ph)  # 0 in the first pull, 1 in the second
+        slip = smooth(1.06, 1.16, ph) * (1 - smooth(1.22, 1.50, ph))
+        catch = smooth(1.52, 1.60, ph) * (1 - smooth(1.66, 1.90, ph))
+        y, z = path(ph, hold, -0.59 - reach, 0.12)
+        k = (side if side == "W" else c) + "p"
+        q = p[k]
+        p[k] = (q[0] - x * 0.05 * slip, y + 0.07 * slip, q[2] + z)
+        y, z = path(ph + 0.5, push, -0.53, 0.10)
+        heel = smooth(0.15, 0.40, (ph + 0.5) % 1.0) * (1 - smooth(0.45, 0.85, (ph + 0.5) % 1.0))
+        y, up = ankle(y, 34 * heel, foot)
+        p["a" + o] = (-x * 0.07, y, z + up)
+        p["f" + o + "r"] = (34 * heel, -x * 6, 0)
+        p["toe" + o] = (-30 * heel, 0, 0)
+        p["k" + o] = (-x * 0.75, -1, 0.35)
+        pull = S(a - 0.9)
+        add3(p, "hips", (-x * 0.020 * S(a - 0.4), 0.025 * C(a - 0.3), 0.012 * C(a + 0.4) - 0.020 * slip))
+        add3(p, "hipsR", (2 * pull, x * 7 * C(a), x * 5 * S(a)))
+        add3(p, "spine", (3 * pull + 3 * catch, x * 5 * C(a), -x * 2 * S(a)))
+        add3(p, "chest", (4 * pull + 9 * slip - 7 * catch, x * 9 * C(a - 0.2), x * (5 * S(a - 0.2) - 7 * slip)))
+        add3(p, "head", (6 * S(a - 1.6) + 12 * slip - 16 * catch + 4 * second, x * -8 * C(a - 0.5), 4 * S(a / 2)))
+        breath = S(2 * a - 0.6) * (1 - 0.6 * second)
+        add3(p, o + "p", (0, 0, 0.010 * breath + 0.02 * catch))
         if extra:
-            extra(t, a, p)
-    return Clip("Downed", dur, [(0, mix(I, dict(
-        hips=(0.0, 0.04, -0.375), hipsR=(12, 0, 2), spine=(16, 0, 0), chest=(14, 0, 0), neck=(6, 0, 0), head=(14, 0, 0),
-        fL=(0.03, -0.24, 0), fLr=(0, 10, 0), fR=(0.0, 0.36, 0.015), fRr=(66, -6, 0), toeR=(-58, 0, 0), toeL=(0, 0, 0),
-        kR=(-0.15, -1, -0.3)), arms))], loop=True, fn=fn)
+            extra(t, a, p, slip, catch)
+    base = mix(I, crawl, wound, hips=(0, 0.10, -0.455 - sink), hipsR=(64 + pitch, 0, 0), spine=(9, 0, 0), chest=(5, 0, 0), neck=(-8, 0, 0), head=(-12, 0, 0),
+               toeL=(0, 0, 0), toeR=(0, 0, 0))
+    base["kn" + c] = (x * 0.05, 1.0, 0.066, x * 9)
+    base["f" + c + "r"] = (150, x * 12, 0)
+    if side == "W":
+        base["Ww"] = (1.0,)
+    else:
+        base[c + "w"] = (1.0,)
+    base[o + "w"] = (0.0,)
+    out = Clip("Downed", dur, [(0, base)], loop=True, fn=fn, wind=(0, 1.0, 0))
+    out.speed = CRAWL
+    return out
+
+
+ARMS_LATE = dict({c + k: 0.067 for c in "RL" for k in "pufe"}, head=0.067, Rw=0.03, Lw=0.03)  # a falling body leads, arms and head follow
 
 
 def death(I, mid, end, dur=1.35, yaw=0, lie=0.0, prop=0):
@@ -189,10 +286,11 @@ def death(I, mid, end, dur=1.35, yaw=0, lie=0.0, prop=0):
         (0.60, mix(hips=(0.0, 0.26, -0.50), hipsR=(-38, yaw * .5, 0), spine=(-6, 0, 0), chest=(-4, 0, 0), head=(16, 0, 0),
                    fL=(0.06, -0.20, 0), fR=(-0.05, -0.10, 0), fLr=(-10, 14, 0), fRr=(-6, -22, 0))),
         (0.82, mix(flat, hips=(0.0, 0.31, -0.71 + lie), fL=(0.09, -0.40, 0.14), fR=(-0.08, -0.36, 0.04), head=(-16 + prop, 6, 0))),
-        (0.94, mix(flat, hips=(0.0, 0.30, -0.690 + lie), chest=(6, 0, 0), head=(14 + prop, 12, 0), fL=(0.10, -0.40, 0.03), fR=(-0.09, -0.36, 0.0))),
+        (0.94, mix(flat, hips=(0.0, 0.30, -0.700 + lie), chest=(6, 0, 0), head=(20 + prop, 10, 0), fL=(0.10, -0.40, 0.03), fR=(-0.09, -0.36, 0.0))),
+        (1.03, dict(head=(prop - 2, 15, 0))),
         (1.10, flat),
         (dur, flat),
-    ], lag={"head": 0.02})
+    ], lag=ARMS_LATE)
 
 
 def death_forward(I, mid, end, dur=1.3, rise=0.0):
@@ -220,33 +318,39 @@ def warden():
             fRr=(0, -28, 0), fLr=(0, 14, 0), hipsR=(0, -8, 0), spine=(2, 2, 0), chest=(2, 0, 0), head=(-2, 6, 0),
             Lp=(0.36, -0.13, 0.86), Lu=(-0.35, -0.85, 0.25), Lf=(-0.35, -0.35, -0.8))
     carry = dict(Wp=(-0.27, -0.24, 0.97), Wu=(-0.62, 0.34, 0.70), Lon=1.0, Ld=-0.30)
-    swing = Clip("Attack1", 0.62, [
-        (0.0, I),
-        (0.16, dict(hips=(-0.05, 0.05, -0.12), hipsR=(0, -30, 0), spine=(0, -16, 0), chest=(4, -20, 0), head=(0, 46, 0),
-                    Wp=(-0.30, -0.12, 1.08), Wu=(-0.72, 0.62, 0.42), Wf=(-0.6, -0.8, 0), fL=(0.05, -0.20, 0.03), Rd=0.05)),
-        (0.24, dict(hips=(0.0, -0.07, -0.15), hipsR=(6, -4, 0), spine=(6, -2, 0), chest=(6, 0, 0), head=(-2, 8, 0),
-                    Wp=(-0.24, -0.38, 1.05), Wu=(-0.86, -0.46, 0.34), Wf=(0.5, -0.85, 0), fL=(0.05, -0.30, 0), Rd=0.10)),
-        (0.30, dict(hips=(0.03, -0.12, -0.16), hipsR=(8, 16, 0), spine=(8, 12, 0), chest=(6, 14, 0), head=(-4, -18, 0),
-                    Wp=(0.02, -0.44, 1.00), Wu=(0.10, -1.0, 0.24), Wf=(1, 0.1, 0), Rd=0.10)),
-        (0.40, dict(hips=(0.05, -0.12, -0.14), hipsR=(6, 30, 0), spine=(4, 18, 0), chest=(4, 22, 0), head=(-2, -40, 0),
-                    Wp=(0.18, -0.30, 1.00), Wu=(0.93, -0.32, 0.22), Wf=(0.3, 1, 0), fR=(-0.03, 0.12, 0.0), fRr=(20, -14, 0))),
-        (0.46, dict(hipsR=(5, 31, 0), Wu=(0.96, -0.10, 0.16), Wp=(0.19, -0.27, 1.02), fL=(0.05, -0.28, 0))),
+    swing = Clip("Attack1", 0.62, [  # the ability acts at once, so the clip starts wound up, lands at 0.1 s and spends the rest on the follow-through
+        (0.0, mix(I, hips=(-0.05, 0.05, -0.12), hipsR=(0, -32, 0), spine=(0, -16, 0), chest=(4, -22, 0), head=(0, 48, 0), Wp=(-0.32, -0.08, 1.10), Wu=(-0.72, 0.66, 0.42),
+                  Wf=(-0.6, -0.8, 0), fL=(0.05, -0.22, 0.03), Rd=0.05, Lp=(0.26, -0.44, 1.14), Lu=(-0.5, -0.4, 0.75), Lf=(-0.3, -0.9, 0.1))),
+        (0.05, dict(hips=(0.0, -0.05, -0.14), hipsR=(6, -6, 0), spine=(6, -2, 0), chest=(6, 0, 0), head=(-2, 10, 0), Wp=(-0.26, -0.36, 1.06), Wu=(-0.88, -0.42, 0.34), Wf=(0.5, -0.85, 0),
+                    fL=(0.05, -0.32, 0), Rd=0.10)),
+        (0.10, dict(hips=(0.03, -0.15, -0.17), hipsR=(8, 18, 0), spine=(8, 13, 0), chest=(6, 16, 0), head=(-4, -20, 0), Wp=(0.02, -0.46, 1.00), Wu=(0.10, -1.0, 0.22), Wf=(1, 0.1, 0),
+                    Lp=(0.40, -0.10, 1.02), Lu=(-0.3, -0.7, 0.5), Lf=(0.1, -0.7, -0.6))),
+        (0.18, dict(hips=(0.05, -0.15, -0.15), hipsR=(6, 32, 0), spine=(4, 19, 0), chest=(4, 24, 0), head=(-2, -44, 0), Wp=(0.18, -0.30, 1.00), Wu=(0.95, -0.28, 0.20), Wf=(0.3, 1, 0),
+                    fR=(-0.03, 0.14, 0.0), fRr=(22, -14, 0), Lp=(0.46, 0.16, 1.04), Lu=(-0.1, -0.3, 0.9), Lf=(0.5, 0.2, -0.8), Le=(0.9, 0.9, -0.1))),
+        (0.32, dict(hips=(0.05, -0.14, -0.15), hipsR=(5, 34, 0), spine=(4, 19, 0), chest=(3, 25, 0), head=(-2, -46, 0), Wu=(0.97, -0.06, 0.12), Wp=(0.19, -0.26, 1.02), fL=(0.05, -0.32, 0),
+                    fR=(-0.03, 0.14, 0.0), Lp=(0.47, 0.17, 1.02), Le=(0.9, 0.9, -0.1))),
         (0.62, I),
     ], lag={"head": 0.015})
-    slam = Clip("Attack2", 0.95, [
-        (0.0, I),
-        (0.22, dict(hips=(0, 0.06, 0.0), hipsR=(-8, 0, 0), spine=(-12, 0, 0), chest=(-14, 0, 0), head=(16, 0, 0),
-                    Wp=(-0.05, -0.18, 1.62), Wu=(0.0, 0.62, 0.78), Wf=(0, -0.8, 0.6), fL=(0.06, -0.16, 0.10), fLr=(-10, 8, 0),
-                    Rd=0.08, Ww=0.0)),
-        (0.34, dict(hips=(0, 0.05, 0.02), Wp=(-0.03, -0.16, 1.68), Wu=(0.0, 0.80, 0.60), hipsR=(-10, 0, 0), chest=(-16, 0, 0))),
-        (0.42, dict(hips=(0, -0.10, -0.10), hipsR=(14, 0, 0), spine=(12, 0, 0), chest=(12, 0, 0), head=(-10, 0, 0),
-                    Wp=(0.0, -0.46, 1.42), Wu=(0.0, -0.72, 0.70), Wf=(0, -0.7, -0.7), fL=(0.06, -0.36, 0.0), fLr=(0, 8, 0))),
-        (0.48, dict(hips=(0, -0.16, -0.27), hipsR=(28, 0, 0), spine=(18, 0, 0), chest=(16, 0, 0), head=(-26, 0, 0),
-                    Wp=(0.0, -0.66, 0.52), Wu=(0.0, -0.96, -0.25), Wf=(0, 0.25, -0.96), Ww=1.0, fRr=(24, -18, 0))),
-        (0.56, dict(hips=(0, -0.16, -0.29), Wp=(0.0, -0.66, 0.56), hipsR=(26, 0, 0), chest=(17, 0, 0), Ww=1.0)),
-        (0.68, dict(hips=(0, -0.15, -0.26), hipsR=(24, 0, 0), spine=(16, 0, 0), chest=(14, 0, 0), head=(-20, 0, 0),
-                    Wp=(0.0, -0.64, 0.54), Wu=(0.0, -0.96, -0.22), Ww=1.0, fL=(0.06, -0.36, 0))),
-        (0.95, mix(I, Ww=0.0)),
+    slam = Clip("Attack2", 0.95, [  # hurls the hammer from the shoulder, reaches out for it and catches it
+        (0.0, mix(I, hips=(-0.02, 0.10, -0.12), hipsR=(-6, -36, 0), spine=(-6, -14, 0), chest=(-8, -20, 0), head=(6, 60, 0), Wp=(-0.40, 0.10, 1.36), Wu=(-0.45, 0.78, 0.42), Wf=(-0.4, -0.5, 0.7),
+                  Re=(-0.9, 0.8, 0.2), fL=(0.06, -0.24, 0.10), fLr=(-12, 6, 0), fR=(-0.06, 0.16, 0), Rd=0.06, Lp=(0.20, -0.50, 1.26), Lu=(-0.5, 0.0, 0.85), Lf=(-0.1, -1, 0.1), Le=(1, 0.2, -0.3),
+                  Ww=0.0, Ws=1.0, Ron=1.0, Rp=(-0.20, -0.52, 1.26), Ru=(0.3, -0.2, 0.9), Rf=(0.2, -1, 0.0), Rw=0.0)),
+        (0.05, dict(hips=(0.0, -0.05, -0.12), hipsR=(6, -8, 0), spine=(6, -2, 0), chest=(6, -2, 0), head=(-2, 12, 0), Wp=(-0.34, -0.28, 1.50), Wu=(-0.20, 0.10, 1.0), Wf=(0, -1, 0.1), Ww=0.0,
+                    fL=(0.06, -0.38, 0.02), fLr=(0, 6, 0))),
+        (0.10, dict(hips=(0.02, -0.17, -0.18), hipsR=(16, 16, 0), spine=(12, 10, 0), chest=(12, 14, 0), head=(-20, -26, 0), Wp=(-0.12, -0.80, 1.24), Wu=(0.05, -0.95, 0.30), Wf=(0, -0.3, -0.95), Ww=1.0,
+                    Ws=1.0, Ron=1.0, fL=(0.06, -0.42, 0), fR=(-0.05, 0.20, 0.03), fRr=(34, -14, 0), toeR=(-26, 0, 0), Lp=(0.44, 0.02, 1.02), Lu=(-0.1, -0.5, 0.8), Lf=(0.4, -0.2, -0.8))),
+        (0.133, dict(Wp=(-0.08, -1.35, 1.26), Wu=(0.05, -0.99, -0.10), Ron=0.0, Ws=1.0, Rp=(-0.08, -0.60, 1.18))),
+        (0.167, dict(Wp=(-0.05, -1.95, 1.27), Wu=(0.05, -0.80, -0.60), Ws=0.0)),
+        (0.20, dict(hips=(0.03, -0.18, -0.20), hipsR=(18, 24, 0), spine=(14, 14, 0), chest=(12, 20, 0), head=(-22, -40, 0), Rp=(0.16, -0.44, 0.92), Ru=(0.6, -0.5, 0.5), Rf=(0.5, -0.6, -0.6),
+                     Lp=(0.48, 0.18, 1.06), Le=(0.9, 0.9, 0))),
+        (0.32, dict(hips=(0.03, -0.17, -0.18), hipsR=(16, 24, 0), chest=(10, 20, 0), Rp=(0.17, -0.42, 0.90), Lp=(0.48, 0.18, 1.04), fL=(0.06, -0.42, 0))),
+        (0.49, dict(hips=(0.0, -0.08, -0.10), hipsR=(4, -6, 0), spine=(2, -2, 0), chest=(0, -6, 0), head=(-6, 14, 0), Rp=(-0.30, -0.50, 1.24), Ru=(0.1, 0.0, 1), Rf=(0.0, -0.8, 0.6), Re=(-0.9, 0.5, -0.3),
+                    Wp=(-0.32, -1.80, 1.30), Wu=(-0.05, -0.30, 1.0), Wf=(0, -1, 0), Ws=0.0, Ron=0.0, fR=(-0.05, 0.16, 0), fRr=(6, -24, 0), toeR=(0, 0, 0))),
+        (0.533, dict(Ws=1.0, Wp=(-0.32, -1.20, 1.28), Ron=0.0)),
+        (0.567, dict(Ws=1.0, Ron=1.0, Ww=1.0, Wp=(-0.34, -0.56, 1.24), Wu=(-0.10, 0.10, 1.0))),
+        (0.65, dict(hips=(-0.02, 0.07, -0.11), hipsR=(-4, -18, 0), spine=(-4, -8, 0), chest=(-6, -12, 0), head=(6, 34, 0), Wp=(-0.38, -0.12, 1.16), Wu=(-0.30, 0.45, 0.85), Ww=1.0, Lp=(0.36, -0.30, 1.04),
+                    fL=(0.07, -0.18, 0.02))),
+        (0.95, mix(I, Ww=0.0, Ws=1.0, Ron=1.0)),
     ], lag={"head": 0.015})
     cast = Clip("Cast", 0.9, [
         (0.0, I),
@@ -267,8 +371,7 @@ def warden():
     dsh = dict(Wp=(-0.24, -0.20, 0.95), Wu=(-0.45, 0.80, 0.35), Lon=0.0, Lp=(0.22, -0.40, 1.22), Lu=(-0.95, -0.1, 0.3),
                Lf=(-0.4, -0.3, 0.85), Le=(1.0, -0.5, 0.1))
     ht = dict(Wp=(-0.30, -0.20, 0.96), Wu=(-0.62, 0.30, 0.74))
-    dn = dict(Wp=(-0.34, -0.42, 0.60), Wu=(-0.04, 0.03, 1.0), Wf=(0.2, -1, 0), Ww=1.0, Rd=0.10, Lon=0.0, Lw=1.0,
-              Lp=(0.20, -0.36, 0.50), Lu=(-0.7, -0.6, 0.2), Lf=(-0.3, -0.7, -0.6), Le=(1, 0, 0.1))
+    dn = (dict(Wp=(-0.32, 0, 0.085), Wu=(-0.50, 0.85, 0.10), Wf=(-0.8, -0.3, -0.5), Rd=-0.36, Lon=0.0, Re=(-1.0, 0.3, 0.5)), dict(LB))
     gone = dict(Wp=(-0.75, 0.10, 0.17), Wu=(-0.35, 0.93, 0.03), Wf=(0.9, 0.35, 0), Ww=1.0, Ron=0.0, Rw=1.0,
                 Rp=(-0.52, 0.55, 0.07), Ru=(0.2, -0.9, 0.3), Rf=(-0.8, -0.3, 0.05), Re=(-0.6, 0.4, 0.5), Lw=1.0, Lon=0.0,
                 Lp=(0.58, 0.62, 0.09), Lu=(0.2, -0.95, 0.1), Lf=(0.9, 0.1, 0.05), Le=(0.6, 0.4, 0.5))
@@ -290,8 +393,8 @@ def warden():
         (2.05, dict(hips=(0, 0, -0.04), chest=(-4, 0, 0), spine=(-2, 0, 0), head=(-6, 4, 0), Wp=(-0.36, -0.36, 0.76), Ww=1.0)),
         (2.6, dict(hips=(0, 0, -0.05), chest=(-3, 0, 0), spine=(-2, 0, 0), head=(-6, 4, 0), Wp=(-0.36, -0.36, 0.76), Ww=1.0)),
     ], lag={"head": 0.03})
-    return [idle(I), run(I, carry, dur=0.66, stride=0.40, lean=12, twist=10, bounce=0.034, narrow=0.045), jump(I, up),
-            fall(I, air), swing, slam, cast, dash(I, dsh), hit(I, ht), downed(I, dn), death(I, die0, gone, lie=0.09), vic.settle()]
+    return [idle(I), run(I, carry, 6.8, dur=18 / 30, land=-0.44, leg=0.97, foot=1.22, lean=13, twist=11, bounce=0.036, narrow=0.055), jump(I, up),
+            fall(I, air), swing, slam, cast, dash(I, dsh), hit(I, ht), downed(I, "W", *dn), death(I, die0, gone, lie=0.09), vic.settle()]
 
 
 # ------------------------------------------------------------------ kestrel
@@ -306,29 +409,29 @@ def kestrel():
                fR=(-0.04, 0.17, 0), fRr=(0, -72, 0), hips=(0, -0.01, -0.07),
                Lp=(0.035, -0.54, 1.34), Lu=(0.10, 0, 1), Lf=(0, -1, 0), Lw=1.0, Le=(0.7, 0.3, -0.9))
     drawn = dict(Rp=(-0.075, 0.075, 1.355), Ru=(0.25, 0.1, 1), Rf=(0.15, -1, 0.0), Rw=1.0, Re=(-0.8, 0.9, 0.25))
-    a1 = Clip("Attack1", 0.55, [
-        (0.0, mix(I)),
-        (0.10, mix(aim, Rp=(0.02, -0.34, 1.34), Ru=(0.2, 0.1, 1), Rf=(0.2, -1, 0), Rw=1.0, Re=(-1, 0.4, 0), nock=1.0, arrow=1.0)),
-        (0.24, mix(aim, drawn, nock=1.0, arrow=1.0, hips=(0, 0.02, -0.08), chest=(-2, -16, 0))),
-        (0.285, mix(aim, drawn, nock=1.0, arrow=1.0, shot=0.0, hips=(0, 0.02, -0.08), chest=(-2, -17, 0))),
-        (0.315, mix(aim, nock=0.0, arrow=1.0, shot=0.9, Rp=(-0.13, 0.17, 1.35), Rf=(-0.2, -0.9, 0.35), Lp=(0.04, -0.57, 1.31), Lu=(0.10, -0.22, 1))),
-        (0.33, dict(arrow=0.0)),
-        (0.38, mix(aim, nock=0.0, Rp=(-0.22, 0.20, 1.30), Ru=(0.3, 0.2, 1), Rf=(-0.5, -0.7, 0.4), Rw=1.0, Re=(-0.8, 0.9, 0), Lp=(0.04, -0.55, 1.32),
-                   Lu=(0.10, -0.42, 0.9), hips=(0, 0.0, -0.06))),
+    a1 = Clip("Attack1", 0.55, [  # the arrow is in the air the moment the button is pressed: start at full draw, loose at 0.1 s
+        (0.0, mix(I, aim, drawn, nock=1.0, arrow=1.0, shot=0.0, hips=(0, 0.04, -0.08), chest=(-2, -17, 0))),
+        (0.067, mix(aim, drawn, nock=1.0, arrow=1.0, shot=0.0, hips=(0, 0.03, -0.085), chest=(-3, -18, 0), Rp=(-0.078, 0.085, 1.355))),
+        (0.10, mix(aim, nock=0.0, arrow=1.0, shot=0.9, Rp=(-0.15, 0.19, 1.34), Ru=(0.25, 0.1, 1), Rf=(-0.2, -0.9, 0.35), Rw=1.0, Re=(-0.8, 0.9, 0.25), Lp=(0.045, -0.60, 1.30), Lu=(0.10, -0.24, 1), hips=(0, -0.05, -0.09),
+                   hipsR=(2, -48, 0))),
+        (0.12, dict(arrow=0.0)),
+        (0.18, mix(aim, nock=0.0, Rp=(-0.30, 0.26, 1.26), Ru=(0.3, 0.2, 1), Rf=(-0.6, -0.5, 0.4), Rw=1.0, Re=(-0.8, 0.9, 0), Lp=(0.05, -0.59, 1.31), Lu=(0.10, -0.52, 0.85), hips=(0, -0.07, -0.09),
+                   hipsR=(3, -44, 0), chest=(2, -8, 0))),
+        (0.28, mix(aim, nock=0.0, Rp=(-0.32, 0.22, 1.20), Ru=(0.3, 0.2, 1), Rf=(-0.6, -0.5, 0.2), Rw=1.0, Re=(-0.8, 0.9, 0), Lp=(0.06, -0.56, 1.29), Lu=(0.10, -0.40, 0.9), hips=(0, -0.05, -0.08))),
         (0.55, mix(I)),
     ], lag={"head": 0.01})
     low = mix(aim, hips=(0, 0.02, -0.36), hipsR=(0, -48, 0), fL=(0.0, -0.32, 0), fR=(0.02, 0.36, 0.02), fRr=(58, -40, 0), toeR=(-54, 0, 0),
               kR=(-0.8, -0.8, -0.4), Lp=(0.02, -0.54, 1.02), Lu=(0.72, 0, 0.70), spine=(3, -10, 0), chest=(2, -12, 0))
     pull = dict(Rp=(-0.10, 0.10, 1.03), Ru=(0.72, 0.1, 0.7), Rf=(0.15, -1, 0.0), Rw=1.0, Re=(-0.9, 0.9, 0.4))
-    a2 = Clip("Attack2", 1.0, [
-        (0.0, mix(I, kR=(-0.16, -1, 0))),
-        (0.18, mix(low, Rp=(0.02, -0.32, 1.02), Ru=(0.6, 0.1, 0.8), Rf=(0.2, -1, 0), Rw=1.0, Re=(-1, 0.4, 0), nock=1.0, arrow=1.0)),
-        (0.46, mix(low, pull, nock=1.0, arrow=1.15, chest=(-2, -20, 0))),
-        (0.58, mix(low, pull, nock=1.0, arrow=1.25, shot=0.0, Rp=(-0.105, 0.115, 1.03), chest=(-3, -21, 0))),
-        (0.61, mix(low, nock=0.0, arrow=1.25, shot=1.1, Rp=(-0.24, 0.26, 1.02), Rf=(-0.6, -0.5, 0.5), Rw=1.0, Lp=(0.02, -0.60, 1.05), chest=(-6, -16, 0))),
-        (0.63, dict(arrow=0.0)),
-        (0.70, mix(low, nock=0.0, Rp=(-0.32, 0.26, 1.06), Ru=(0.3, 0.2, 1), Rf=(-0.7, -0.4, 0.5), Rw=1.0, Lp=(0.02, -0.56, 1.03), chest=(-3, -14, 0))),
-        (1.0, mix(I, kR=(-0.16, -1, 0))),
+    a2 = Clip("Attack2", 0.90, [  # five arrows across a bow held flat
+        (0.0, mix(I, low, pull, nock=1.0, arrow=1.1, volley=1.0, shot=0.0, hips=(0, 0.05, -0.36), chest=(-3, -21, 0))),
+        (0.067, mix(low, pull, nock=1.0, arrow=1.15, volley=1.0, shot=0.0, hips=(0, 0.05, -0.37), Rp=(-0.105, 0.115, 1.03), chest=(-3, -22, 0))),
+        (0.10, mix(low, nock=0.0, arrow=1.15, volley=1.0, shot=0.9, hips=(0, -0.05, -0.35), Rp=(-0.26, 0.28, 1.02), Ru=(0.5, 0.2, 0.8), Rf=(-0.6, -0.5, 0.5), Rw=1.0, Re=(-0.9, 0.9, 0.4), Lp=(0.02, -0.62, 1.05),
+                   chest=(2, -10, 0), hipsR=(6, -42, 0))),
+        (0.12, dict(arrow=0.0, volley=0.0)),
+        (0.20, mix(low, nock=0.0, hips=(0, -0.08, -0.34), Rp=(-0.42, 0.24, 1.10), Ru=(0.3, 0.2, 1), Rf=(-0.8, -0.3, 0.5), Rw=1.0, Lp=(0.03, -0.60, 1.06), Lu=(0.80, -0.30, 0.55), chest=(4, -6, 0), hipsR=(8, -40, 0))),
+        (0.36, mix(low, nock=0.0, hips=(0, -0.05, -0.32), Rp=(-0.44, 0.18, 1.08), Ru=(0.3, 0.2, 1), Rf=(-0.8, -0.3, 0.3), Rw=1.0, Lp=(0.03, -0.57, 1.05), Lu=(0.76, -0.20, 0.6), chest=(2, -8, 0))),
+        (0.90, mix(I, kR=(-0.16, -1, 0), toeR=(0, 0, 0), volley=0.0)),
     ], lag={"head": 0.015})
     sky = mix(aim, hipsR=(-10, -44, 0), spine=(-10, -8, 0), chest=(-10, -10, 0), head=(-20, 52, 0), Lp=(0.03, -0.32, 1.66), Lu=(0.1, 0.72, 0.70),
               Lf=(0, -0.70, 0.72), hips=(0, 0.02, -0.05))
@@ -348,11 +451,11 @@ def kestrel():
     dsh = dict(Lp=(0.33, 0.24, 1.05), Lu=(0.1, 0.9, 0.35), Lf=(0.1, -0.3, 0.9), Le=(0.4, 0.6, 0.6), Rp=(-0.30, 0.26, 1.02), Ru=(0.3, -0.4, 0.8),
                Rf=(-0.1, 0.8, -0.4), Re=(-0.5, 0.5, 0.6))
     ht = dict(Lp=(0.36, -0.26, 1.02), Rp=(-0.20, -0.26, 1.10), Rf=(0.4, -0.5, 0.7), Ru=(0.6, -0.4, 0.5), Re=(-1, 0.3, -0.4))
-    dn = dict(Lp=(0.22, -0.40, 0.74), Lu=(0.06, 0.04, 1.0), Lf=(0.2, -1, 0), Lw=1.0, Le=(1, 0.2, 0.2), Rp=(-0.13, -0.16, 0.98), Ru=(0.5, -0.3, 0.6),
-              Rf=(0.75, -0.2, -0.2), Re=(-0.8, 0.2, -0.6))
+    dn = (dict(Lp=(0.25, 0, 0.065), Lu=(0.45, -0.90, 0.10), Lf=(0.7, 0.3, -0.5), Le=(1, 0.3, 0.5)), dict(RB))
+    hi = dict(Rp=(-0.33, -0.06, 1.56), Ru=(0.1, -0.6, 0.6), Rf=(-0.35, -0.2, 0.95), Re=(-1, 0.3, -0.2), Lp=(0.40, -0.16, 1.24))
     die0 = dict(Lp=(0.42, -0.15, 0.95), Rp=(-0.20, -0.20, 1.12), Rf=(0.6, -0.3, 0.4), Ru=(0.5, -0.4, 0.6))
     gone = dict(Lp=(0.60, 0.48, 0.10), Lu=(0.45, -0.88, 0.05), Lf=(0.88, 0.45, 0.0), Lw=1.0, Le=(0.6, 0.4, 0.5), Rp=(-0.42, 0.95, 0.09),
-                Ru=(-0.8, -0.5, 0.1), Rf=(-0.4, 0.9, 0), Rw=1.0, Re=(-0.8, 0.2, 0.5))
+                Ru=(-0.8, -0.5, 0.1), Rf=(-0.4, 0.9, 0), Rw=1.0, Re=(-0.8, 0.2, 0.5), Lqw=1.0, Lq=(0.86, 0.30, 0.055), Lqu=(0.30, -0.95, 0.03), Lqf=(0.95, 0.30, 0.0))
     vic = Clip("Victory", 2.4, [
         (0.0, mix(I)),
         (0.22, dict(hips=(0, 0, -0.14), hipsR=(6, -10, 0), chest=(10, 0, 0), spine=(8, 0, 0), Lp=(0.26, -0.30, 0.92), Rp=(-0.24, -0.20, 0.95))),
@@ -366,8 +469,11 @@ def kestrel():
         (2.4, dict(hips=(-0.025, 0, -0.03), chest=(0, 4, 2), head=(-4, 12, -5), Lp=(0.36, -0.20, 1.01), Rp=(-0.215, 0.015, 0.91), Ru=(0.1, 0.55, 0.5),
                    Rf=(0.55, -0.30, -0.70), Re=(-1.0, 0.75, -0.1))),
     ], lag={"head": 0.03, "Rp": 0.0})
-    return [idle(I, dur=2.6), run(I, carry, dur=0.54, stride=0.46, lean=16, lift=0.30, swing="R", twist=13), jump(I, up), fall(I, air), a1, a2, cast,
-            dash(I, dsh), hit(I, ht), downed(I, dn), death(I, die0, gone, lie=0.03, prop=6), vic.settle()]
+    die = death(I, dict(die0, Lqw=0.0), gone, lie=0.03, prop=6)
+    die.tracks["Lqw"] = Track([(0.0, (0.0,)), (0.50, (0.0,)), (0.72, (0.75,)), (0.84, (1.0,)), (1.35, (1.0,))], False, die.dur)
+    die.flat = (0.62, 0.90)
+    return [idle(I, dur=2.6), run(I, carry, 7.5, foot=0.98, lean=16, lift=1.08, swing="R", twist=13), jump(I, up, reach=hi), fall(I, air), a1, a2, cast,
+            dash(I, dsh), hit(I, ht), downed(I, "L", *dn), die, vic.settle()]
 
 
 # ------------------------------------------------------------------ cinder
@@ -393,18 +499,16 @@ def cinder():
         (0.50, mix(I)),
     ], lag={"head": 0.015})
     ball = dict(Lu=(0.95, 0.1, 0.35), Lf=(0.15, -0.35, 0.92))
-    a2 = Clip("Attack2", 0.85, [
-        (0.0, mix(I)),
-        (0.22, dict(hips=(0.0, 0.09, -0.09), hipsR=(-4, 26, 0), spine=(-4, 14, 0), chest=(-6, 24, 0), head=(4, -52, 0), Lp=(0.34, 0.10, 1.26), **ball,
-                    Le=(0.9, 0.7, -0.2), Wp=(-0.30, -0.36, 1.06), Wu=(-0.55, -0.30, 0.80), fR=(-0.05, -0.18, 0.04), fRr=(-6, -8, 0), crown=1.12)),
-        (0.36, dict(hips=(0.0, 0.11, -0.11), Lp=(0.36, 0.15, 1.24), chest=(-8, 28, 0), crown=1.2)),
-        (0.45, dict(hips=(0.0, -0.13, -0.14), hipsR=(10, -14, 0), spine=(8, -10, 0), chest=(8, -20, 0), head=(-8, 34, 0), Lp=(0.10, -0.56, 1.26),
-                    Lu=(0.9, 0, 0.45), Lf=(0.0, -0.35, 0.95), Wp=(-0.38, 0.02, 1.02), Wu=(-0.60, 0.45, 0.65), fR=(-0.05, -0.32, 0), fRr=(0, -6, 0),
-                    fL=(0.05, 0.14, 0), fLr=(18, 14, 0), crown=1.3)),
-        (0.52, dict(hips=(0.0, -0.14, -0.15), Lp=(0.10, -0.58, 1.24))),
-        (0.62, dict(hips=(0.0, -0.11, -0.12), Lp=(0.14, -0.50, 1.20), chest=(4, -14, 0), crown=1.0, fR=(-0.05, -0.32, 0))),
-        (0.85, mix(I)),
-    ], lag={"head": 0.02})
+    a2 = Clip("Attack2", 0.75, [
+        (0.0, mix(I, hips=(0.0, 0.11, -0.11), hipsR=(-4, 28, 0), spine=(-4, 14, 0), chest=(-8, 28, 0), head=(4, -56, 0), Lp=(0.36, 0.15, 1.24), **ball, Le=(0.9, 0.7, -0.2),
+                  Wp=(-0.30, -0.36, 1.06), Wu=(-0.55, -0.30, 0.80), fR=(-0.05, -0.20, 0.04), fRr=(-6, -8, 0), crown=1.2)),
+        (0.10, dict(hips=(0.0, -0.17, -0.16), hipsR=(12, -16, 0), spine=(9, -11, 0), chest=(9, -22, 0), head=(-10, 38, 0), Lp=(0.10, -0.57, 1.26), Lu=(0.9, 0, 0.45), Lf=(0.0, -0.35, 0.95),
+                    Wp=(-0.38, 0.02, 1.02), Wu=(-0.60, 0.45, 0.65), fR=(-0.05, -0.36, 0), fRr=(0, -6, 0), fL=(0.05, 0.16, 0.01), fLr=(26, 14, 0), toeL=(-18, 0, 0), crown=1.35)),
+        (0.17, dict(hips=(0.0, -0.19, -0.18), hipsR=(14, -20, 0), chest=(10, -26, 0), Lp=(0.08, -0.60, 1.22), Wp=(-0.40, 0.08, 1.04), Wu=(-0.62, 0.55, 0.55))),
+        (0.32, dict(hips=(0.0, -0.16, -0.16), hipsR=(12, -18, 0), chest=(8, -22, 0), Lp=(0.11, -0.55, 1.18), Lf=(0.0, -0.55, 0.80), crown=1.05, fR=(-0.05, -0.36, 0), fL=(0.05, 0.16, 0.01))),
+        (0.50, dict(hips=(0.01, -0.06, -0.08), hipsR=(4, -4, 0), spine=(3, -4, 0), chest=(1, -8, 0), Lp=(0.26, -0.34, 1.02), Lu=(0.95, -0.1, 0.2), fR=(-0.05, -0.18, 0.03), crown=1.0)),
+        (0.75, mix(I, toeL=(0, 0, 0))),
+    ], lag={"head": 0.02, "Wp": 0.02, "Wu": 0.035})
     cast = Clip("Cast", 0.95, [
         (0.0, mix(I)),
         (0.26, dict(hips=(0, 0.02, 0.0), hipsR=(-4, 0, 0), spine=(-8, 0, 0), chest=(-12, 0, 0), head=(-8, 0, 0), Wp=(-0.27, -0.22, 1.52), Wu=(0.10, -0.05, 1.0),
@@ -419,8 +523,8 @@ def cinder():
     air = dict(Wp=(-0.38, -0.18, 1.18), Wu=(-0.35, -0.15, 0.92), Lp=(0.48, -0.10, 1.32), Lu=(0.3, -0.9, 0.2), Lf=(0.75, -0.1, 0.65), Le=(0.4, 0.8, -0.5))
     dsh = dict(Wp=(-0.36, 0.10, 0.98), Wu=(-0.25, -0.75, 0.60), Lp=(0.36, 0.22, 1.05), Lu=(0.6, 0.1, 0.8), Lf=(0.2, 0.85, -0.45), Le=(0.5, 0.4, 0.6), crown=0.8)
     ht = dict(Wp=(-0.36, -0.16, 1.00), Wu=(-0.30, 0.20, 0.92), Lp=(0.22, -0.30, 1.20), Lf=(-0.4, -0.4, 0.8), Lu=(-0.2, -0.8, 0.0), crown=0.85)
-    dn = dict(Wp=(-0.28, -0.40, 0.82), Wu=(0.03, 0.04, 1.0), Wf=(0.2, -1, 0), Ww=1.0, Lp=(0.10, -0.16, 1.06), Lu=(0.1, -0.5, 0.8), Lf=(-0.9, -0.2, 0),
-              Le=(0.9, 0.2, -0.6), crown=0.75, crownz=-0.03)
+    dn = (dict(Wp=(-0.25, 0, 0.065), Wu=(0.42, -0.90, 0.05), Wf=(-0.8, -0.3, -0.4), Re=(-1.0, 0.3, 0.5), crown=0.6, crownz=-0.04), dict(LB))
+    hi = dict(Lp=(0.36, -0.10, 1.58), Lu=(0.5, -0.4, 0.5), Lf=(0.30, -0.25, 0.95), Le=(1, 0.3, -0.2))
     gone = dict(Wp=(-0.72, 0.30, 0.05), Wu=(-0.45, 0.88, 0.02), Wf=(0.9, 0.35, 0), Ww=1.0, Ron=0.0, Rw=1.0, Rp=(-0.50, 0.62, 0.08), Ru=(0.2, -0.9, 0.3),
                 Rf=(-0.8, -0.3, 0.05), Re=(-0.6, 0.4, 0.5), Lw=1.0, Lp=(0.52, 0.90, 0.10), Lu=(0.75, -0.6, 0.1), Lf=(0.6, 0.75, 0.05), Le=(0.7, 0.2, 0.5),
                 crown=0.05, crownz=-0.10)
@@ -438,8 +542,8 @@ def cinder():
         (2.6, dict(hips=(0.02, 0, -0.03), hipsR=(0, 8, 2.5), spine=(-1, -2, -2), chest=(-4, -2, -1), head=(-2, -8, 3), Wp=(-0.36, -0.17, 0.96),
                    Lp=(0.26, -0.40, 1.28), crown=1.0, crownz=0.02)),
     ], lag={"head": 0.03})
-    out = [idle(I, dur=2.8, extra=idle_x), run(I, carry, dur=0.60, stride=0.42, lean=14, swing="L", twist=11), jump(I, up), fall(I, air), a1, a2, cast,
-           dash(I, dsh), hit(I, ht), downed(I, dn), death(I, die0, gone, lie=0.05, prop=14), vic.settle()]
+    out = [idle(I, dur=2.8, extra=idle_x), run(I, carry, 7.0, foot=1.02, lean=15, lift=0.78, swing="L", twist=12), jump(I, up, reach=hi), fall(I, air), a1, a2, cast,
+           dash(I, dsh), hit(I, ht), downed(I, "W", *dn), death(I, die0, gone, lie=0.05, prop=14), vic.settle()]
     step = 360 / 7  # the crown has seven equal shards, so any multiple of this is seamless
     for c in out:
         old, turn = c.fn, step * max(1, round(70 * c.dur / step))
@@ -462,37 +566,41 @@ def rivet():
     carry = dict(Wp=(-0.165, -0.170, 0.99), Wu=(-0.30, -0.15, 0.94), Wf=(0.62, -0.72, 0.10), hips=(0, 0, 0))
     aim = dict(Wp=(-0.115, -0.255, 1.130), Wu=(0, 0.02, 1), Wf=(0.05, -1, 0.02), hipsR=(0, -16, 0), spine=(4, 4, 0), chest=(6, 6, 0), head=(-6, 6, -6),
                hips=(0, 0.0, -0.07), fL=(0.05, -0.16, 0), fR=(-0.06, 0.13, 0))
-    kick = mix(aim, Wp=(-0.115, -0.175, 1.150), Wu=(0, 0.26, 0.97), Wf=(0.05, -0.97, 0.26), chest=(-5, 4, 0), spine=(-2, 4, 0), hips=(0, 0.045, -0.06), head=(2, 6, -6))
-    a1 = Clip("Attack1", 0.42, [
-        (0.0, mix(I)), (0.09, aim), (0.115, aim), (0.15, kick), (0.24, mix(aim, Wp=(-0.115, -0.262, 1.120), Wu=(0, -0.05, 1), Wf=(0.05, -1, -0.05), chest=(8, 6, 0))),
-        (0.29, aim), (0.42, mix(I)),
+    kick = mix(aim, Wp=(-0.115, -0.190, 1.158), Wu=(0, 0.24, 0.97), Wf=(0.05, -0.97, 0.24), chest=(-4, 2, 0), spine=(-1, 2, 0), hips=(0, 0.030, -0.075), hipsR=(-2, -20, 0), head=(2, 10, -6))
+    a1 = Clip("Attack1", 0.42, [  # restarts every 0.2 s: first and last frame are the same aiming pose, the kick comes at once
+        (0.0, mix(I, aim)), (0.034, kick), (0.10, mix(aim, Wp=(-0.115, -0.268, 1.116), Wu=(0, -0.06, 1), Wf=(0.05, -1, -0.06), chest=(9, 7, 0), spine=(5, 4, 0), hips=(0, -0.012, -0.080))),
+        (0.18, aim), (0.42, mix(I, aim)),
     ], lag={"head": 0.01})
-    hip = dict(Wp=(-0.21, -0.12, 0.93), Wu=(-0.10, 0.05, 1), Wf=(0.10, -1, 0.05), hipsR=(0, -28, 0), spine=(4, 8, 0), chest=(8, 12, 0), head=(-10, 8, 0), hips=(0, 0.02, -0.15),
-               fL=(0.08, -0.22, 0), fR=(-0.10, 0.20, 0))
-    keys = [(0.0, mix(I)), (0.16, dict(hip, Wp=(-0.21, -0.06, 0.95), chest=(4, 12, 0), hips=(0, 0.05, -0.16)))]
-    for i in range(4):  # four-shot burst
-        t = 0.22 + 0.115 * i
-        j = 0.012 * (1 if i % 2 else -1)
-        keys += [(t, dict(hip)), (t + 0.035, dict(hip, Wp=(-0.21 + j, -0.02, 0.965 + 0.006 * i), Wf=(0.10 + 3 * j, -1, 0.15 + 0.02 * i), Wu=(-0.1, 0.16, 1), chest=(0, 12, 0),
-                                                  hips=(j, 0.05, -0.14), head=(-6, 8, j * 200)))]
-    keys += [(0.72, dict(hip, chest=(10, 12, 0))), (0.92, mix(I))]
-    a2 = Clip("Attack2", 0.92, keys, lag={"head": 0.01})
-    cast = Clip("Cast", 0.90, [  # slaps a gadget down in front of her
-        (0.0, mix(I)),
-        (0.20, dict(hips=(0, 0.02, -0.02), hipsR=(-2, 10, 0), spine=(-4, 6, 0), chest=(-8, 12, 0), head=(2, -14, 0), Lon=0.0, Lp=(0.30, 0.03, 1.46), Lu=(-0.4, 0.3, 0.8),
-                    Lf=(0.1, -0.3, 0.95), Le=(1, 0.5, 0), Wp=(-0.26, -0.10, 0.92), Wu=(-0.3, 0.1, 0.95), Wf=(-0.1, -0.7, -0.7), fL=(0.05, -0.18, 0.06))),
-        (0.36, dict(hips=(0, -0.13, -0.33), hipsR=(26, -10, 0), spine=(20, -6, 0), chest=(16, -8, 0), head=(-28, 8, 0), Lw=1.0, Lp=(0.09, -0.58, 0.30), Lu=(-0.8, -0.4, 0.3),
-                    Lf=(0.0, -0.55, -0.83), Le=(1, 0.3, 0.2), fL=(0.05, -0.32, 0), fR=(-0.05, 0.22, 0.03), fRr=(34, -14, 0), toeR=(-28, 0, 0))),
-        (0.42, dict(hips=(0, -0.13, -0.35), Lp=(0.09, -0.58, 0.27))),
-        (0.54, dict(hips=(0, -0.11, -0.29), Lp=(0.10, -0.55, 0.36), Lw=1.0, Lon=0.0, head=(-30, 6, 0), hipsR=(22, -8, 0), fL=(0.05, -0.32, 0))),
-        (0.90, mix(I)),
+    # one grenade, lobbed from the hip with the muzzle 30 degrees up; she has to step back to hold the gun
+    lob = dict(Wp=(-0.185, -0.185, 0.985), Wu=(-0.04, 0.52, 0.86), Wf=(0.06, -0.86, 0.50), hipsR=(4, -26, 0), spine=(4, 6, 0), chest=(6, 10, 0), head=(-12, 12, 0), hips=(0, -0.02, -0.10),
+               fL=(0.07, -0.18, 0), fR=(-0.08, 0.14, 0), fRr=(0, -34, 0))
+    a2 = Clip("Attack2", 0.80, [
+        (0.0, mix(I, lob)),
+        (0.067, mix(lob, Wp=(-0.205, -0.055, 0.985), Wu=(-0.04, 0.68, 0.73), Wf=(0.06, -0.74, 0.67), hipsR=(-9, -34, 0), spine=(-8, -4, 0), chest=(-13, -6, 0), head=(12, 28, 4), hips=(-0.01, 0.10, -0.06),
+                    fL=(0.07, -0.16, 0.05), fLr=(-14, 12, 0), fR=(-0.09, 0.26, 0.06), fRr=(16, -34, 0))),
+        (0.15, mix(lob, Wp=(-0.205, -0.070, 0.970), Wu=(-0.04, 0.60, 0.80), Wf=(0.06, -0.80, 0.60), hipsR=(-6, -36, 0), spine=(-2, -4, 0), chest=(-8, -8, 0), head=(6, 32, 2), hips=(-0.02, 0.17, -0.17),
+                    fL=(0.07, -0.14, 0.0), fR=(-0.10, 0.40, 0))),
+        (0.27, mix(lob, Wp=(-0.190, -0.190, 0.960), Wu=(-0.04, 0.34, 0.94), Wf=(0.06, -0.94, 0.32), hipsR=(8, -28, 0), spine=(6, 4, 0), chest=(9, 8, 0), head=(-14, 14, 0), hips=(-0.01, 0.11, -0.20),
+                    fL=(0.07, -0.14, 0), fR=(-0.10, 0.40, 0))),
+        (0.42, mix(lob, Wp=(-0.180, -0.170, 0.965), Wu=(-0.08, 0.10, 0.99), Wf=(0.15, -0.97, 0.12), hipsR=(3, -20, 0), chest=(5, 4, 0), hips=(0, 0.08, -0.11), fL=(0.06, -0.12, 0), fR=(-0.09, 0.32, 0.03))),
+        (0.80, mix(I)),
     ], lag={"head": 0.02})
+    cast = Clip("Cast", 0.80, [  # slaps a gadget down in front of her
+        (0.0, mix(I)),
+        (0.09, dict(hips=(0, 0.03, -0.03), hipsR=(-4, 14, 0), spine=(-6, 8, 0), chest=(-10, 14, 0), head=(2, -16, 0), Lon=0.0, Lp=(0.42, 0.00, 1.50), Lu=(-0.4, 0.3, 0.8),
+                    Lf=(0.3, -0.3, 0.95), Le=(1, 0.5, 0), Wp=(-0.38, -0.06, 1.00), Wu=(-0.5, 0.1, 0.85), Wf=(-0.5, -0.7, -0.4), fL=(0.06, -0.20, 0.08))),
+        (0.20, dict(hips=(0, -0.13, -0.40), hipsR=(28, -10, 0), spine=(20, -6, 0), chest=(16, -8, 0), head=(-30, 8, 0), Lw=1.0, Lp=(0.09, -0.58, 0.27), Lu=(-0.8, -0.4, 0.3),
+                    Lf=(0.0, -0.55, -0.83), Le=(1, 0.3, 0.2), Wp=(-0.36, -0.10, 0.96), fL=(0.06, -0.34, 0), fR=(-0.06, 0.24, 0.03), fRr=(42, -14, 0), toeR=(-34, 0, 0))),
+        (0.26, dict(hips=(0, -0.13, -0.42), Lp=(0.09, -0.58, 0.25))),
+        (0.42, dict(hips=(0, -0.11, -0.34), Lp=(0.12, -0.54, 0.38), Lw=1.0, Lon=0.0, head=(-32, 6, 0), hipsR=(24, -8, 0), fL=(0.06, -0.34, 0))),
+        (0.80, mix(I)),
+    ], lag={"head": 0.02, "Wp": 0.03, "Wu": 0.03})
     up = dict(Wp=(-0.18, -0.24, 1.16), Wf=(0.45, -0.75, 0.40))
     air = dict(Wp=(-0.24, -0.20, 1.14), Wu=(-0.35, -0.10, 0.92), Wf=(0.3, -0.8, 0.45), Lon=0.0, Lp=(0.44, -0.08, 1.28), Lu=(0.3, -0.9, 0.2), Lf=(0.8, -0.1, 0.55),
                Le=(0.4, 0.8, -0.5))
     dsh = dict(Wp=(-0.20, -0.02, 0.96), Wu=(-0.2, 0.5, 0.8), Wf=(0.2, -0.85, -0.4), Lon=0.0, Lp=(0.34, 0.22, 1.02), Lu=(0.3, -0.4, 0.8), Lf=(0.1, 0.8, -0.4), Le=(0.5, 0.5, 0.6))
     ht = dict(Wp=(-0.19, -0.14, 1.05), Wu=(-0.2, 0.2, 0.95), Wf=(0.4, -0.8, 0.4))
-    dn = dict(Wp=(-0.24, -0.36, 0.42), Wu=(-0.08, 0.10, 1.0), Wf=(0.15, -1, 0.1), Ww=1.0, Lon=0.0, Lp=(0.12, -0.20, 0.98), Lu=(0.1, -0.6, 0.7), Lf=(-0.9, -0.2, 0), Le=(0.9, 0.2, -0.6))
+    dn = (dict(Wp=(-0.27, 0, 0.10), Wu=(0.90, 0.10, 0.25), Wf=(-0.10, -1.0, 0.15), Lon=0.0, Re=(-1.0, 0.3, 0.5)), dict(LB))
     gone = dict(Wp=(-0.62, 0.22, 0.10), Wu=(-0.92, 0.25, 0.05), Wf=(-0.25, -0.95, 0.0), Ww=1.0, Ron=0.0, Rw=1.0, Rp=(-0.52, 0.66, 0.10), Ru=(0.2, -0.9, 0.3), Rf=(-0.8, -0.3, 0.05),
                 Re=(-0.6, 0.4, 0.5), Lw=1.0, Lp=(0.50, 0.95, 0.12), Lu=(0.75, -0.6, 0.1), Lf=(0.6, 0.75, 0.05), Le=(0.7, 0.2, 0.5))
     die0 = dict(Wp=(-0.34, -0.22, 0.75), Wu=(-0.5, 0.1, 0.85), Ww=0.5, Ron=0.6, Rp=(-0.34, -0.2, 0.92), Ru=(0, -0.5, 0.8), Rf=(-0.5, -0.7, 0), Rw=0.5, Lon=0.0,
@@ -514,12 +622,12 @@ def rivet():
         (1.55, dict(Lp=(0.17, -0.44, 1.41), head=(-2, -8, 9))),
         (2.4, dict(hips=(0.02, 0, -0.035), hipsR=(0, 10, 3), spine=(0, -4, -3), chest=(-3, -4, -2), head=(-4, -8, 8), Wp=(-0.29, -0.10, 1.26), Lp=(0.17, -0.42, 1.40))),
     ], lag={"head": 0.03})
-    out = [idle(I, dur=2.2, amp=1.15), run(I, carry, dur=0.56, stride=0.38, lean=12, lift=0.26, twist=9, bounce=0.036, low=-0.06), jump(I, up), fall(I, air), a1, a2, cast,
-           dash(I, dsh), hit(I, ht), downed(I, dn), death_forward(I, die0, gone), vic.settle()]
+    out = [idle(I, dur=2.2, amp=1.15), run(I, carry, 6.9, dur=14 / 30, stance=0.21, land=-0.36, leg=0.86, foot=1.16, lean=13, twist=10, bounce=0.032, low=-0.055), jump(I, up), fall(I, air), a1, a2, cast,
+           dash(I, dsh, snap=0.034, duck=12, over=dict(hips=(0, 0.04, -0.09), hipsR=(-6, -10, 0), chest=(-7, 0, 0), spine=(-5, 0, 0), head=(8, 0, 0))), hit(I, ht), downed(I, "W", *dn, sink=-0.06, foot=1.16), death_forward(I, die0, gone), vic.settle()]
     step = 360 / 4  # eight teeth but four spokes
     for c in out:
         old = c.fn
-        rate = {"Attack2": 360, "Cast": 240, "Run": 180, "Dash": 360}.get(c.name, 60)
+        rate = {"Attack2": 450, "Cast": 270, "Run": 180, "Dash": 360}.get(c.name, 60)
         turn = step * max(1, round(rate * c.dur / step))
 
         def fn(t, p, old=old, turn=turn, dur=c.dur):
@@ -549,20 +657,16 @@ def nyx():
         (0.27, dict(hips=(0.02, -0.13, -0.16), Rp=(0.215, -0.33, 0.90), chest=(8, 26, 0), fL=(0.05, -0.36, 0))),
         (0.44, mix(I)),
     ], lag={"head": 0.01})
-    cross = dict(hips=(0, -0.20, -0.20), hipsR=(20, 0, 0), spine=(16, 0, 0), chest=(14, 0, 0), head=(-32, 0, 0), fL=(0.05, -0.46, 0), fR=(-0.04, 0.32, 0.06), fRr=(44, -10, 0),
-                 toeR=(-34, 0, 0), fLr=(0, 6, 0))
-    a2 = Clip("Attack2", 0.70, [
-        (0.0, mix(I)),
-        (0.18, dict(hips=(0, 0.08, -0.22), hipsR=(4, 0, 0), spine=(8, 0, 0), chest=(10, 0, 0), head=(-14, 0, 0), Rp=(0.17, -0.27, 1.26), Ru=(0.55, 0.35, 0.75), Rf=(0.75, -0.40, 0.30),
-                    Re=(-0.8, -0.5, -0.3), Lp=(-0.17, -0.31, 1.20), Lu=(0.4, -0.2, 0.9), Lf=(-0.85, -0.40, 0.20), Le=(0.8, -0.5, -0.3), fL=(0.05, -0.24, 0.03), fR=(-0.05, 0.14, 0),
-                    fRr=(8, -24, 0), toeR=(-8, 0, 0))),
-        (0.27, dict(hips=(0, 0.09, -0.24), Rp=(0.18, -0.25, 1.28), Lp=(-0.18, -0.29, 1.22))),
-        (0.345, mix(cross, Rp=(-0.20, -0.56, 1.14), Ru=(-0.55, -0.55, 0.55), Rf=(-0.30, -0.95, 0.0), Lp=(0.20, -0.56, 1.10), Lu=(-0.35, 0.40, 0.85), Lf=(0.30, -0.95, 0.0),
-                    Re=(-0.9, 0.2, 0.2), Le=(0.9, 0.2, 0.2))),
-        (0.40, mix(cross, chest=(2, 0, 0), spine=(10, 0, 0), Rp=(-0.52, -0.16, 1.13), Ru=(-0.45, 0.55, 0.65), Rf=(-0.92, -0.10, -0.20), Lp=(0.52, -0.16, 1.11), Lu=(0.05, -0.80, 0.60),
-                   Lf=(0.92, -0.10, -0.20), hips=(0, -0.23, -0.21))),
-        (0.50, mix(cross, chest=(3, 0, 0), spine=(10, 0, 0), Rp=(-0.53, -0.10, 1.10), Lp=(0.53, -0.10, 1.09), hips=(0, -0.21, -0.20))),
-        (0.70, mix(I)),
+    a2 = Clip("Attack2", 0.70, [  # a backhand flick: needles or daggers leave the left hand in a fan; the right arm swings back as counterweight
+        (0.0, mix(I, hips=(-0.02, 0.07, -0.17), hipsR=(6, -34, 0), spine=(8, -14, 0), chest=(6, -22, 0), head=(-14, 62, 0), Lp=(-0.13, -0.27, 1.25), Lu=(0.15, -0.35, 0.93), Lf=(-0.85, -0.45, 0.15),
+                  Le=(0.9, -0.5, 0.1), Rp=(-0.30, -0.24, 0.98), Ru=(-0.20, -0.30, 0.9), Rf=(0.1, -0.9, -0.3), fL=(0.05, -0.26, 0.04), fR=(-0.05, 0.18, 0.01), toeL=(0, 0, 0))),
+        (0.05, dict(hips=(0, -0.06, -0.18), hipsR=(12, -4, 0), spine=(11, 0, 0), chest=(8, 0, 0), head=(-20, 6, 0), Lp=(0.10, -0.46, 1.27), Lf=(-0.50, -0.85, 0.15), Lu=(0.30, -0.10, 0.95), fL=(0.05, -0.42, 0.01))),
+        (0.10, dict(hips=(0.01, -0.20, -0.21), hipsR=(18, 22, 0), spine=(14, 10, 0), chest=(9, 16, 0), head=(-30, -34, 0), Lp=(0.28, -0.53, 1.27), Lu=(0.55, 0.05, 0.85), Lf=(0.20, -0.98, 0.10), Le=(0.9, -0.1, 0.1),
+                    Rp=(-0.42, 0.14, 1.12), Ru=(-0.35, 0.30, 0.88), Rf=(-0.60, 0.70, -0.20), Re=(-0.8, 0.5, 0.4), fL=(0.05, -0.50, 0), fLr=(0, 6, 0), fR=(-0.04, 0.34, 0.06), fRr=(46, -12, 0), toeR=(-36, 0, 0))),
+        (0.18, dict(hips=(0.02, -0.23, -0.22), hipsR=(18, 34, 0), spine=(13, 14, 0), chest=(6, 24, 0), head=(-28, -56, 0), Lp=(0.53, -0.26, 1.24), Lu=(0.75, 0.25, 0.60), Lf=(0.75, -0.65, -0.10),
+                    Rp=(-0.40, 0.26, 1.20), Rf=(-0.45, 0.85, 0.05))),
+        (0.31, dict(hips=(0.02, -0.21, -0.20), hipsR=(17, 33, 0), chest=(5, 24, 0), Lp=(0.54, -0.20, 1.18), Rp=(-0.40, 0.25, 1.16), fL=(0.05, -0.50, 0), fR=(-0.04, 0.34, 0.06), fRr=(46, -12, 0), toeR=(-36, 0, 0))),
+        (0.70, mix(I, toeL=(0, 0, 0))),
     ], lag={"head": 0.01})
     cast = Clip("Cast", 0.72, [  # vanishing twirl: gathers the scarf round herself, then flings smoke down
         (0.0, mix(I)),
@@ -580,10 +684,10 @@ def nyx():
     dsh = dict(Rp=(-0.27, 0.30, 1.10), Ru=(-0.15, 0.45, 0.85), Rf=(-0.10, 0.90, -0.10), Re=(-0.6, 0.0, 0.8), Lp=(0.10, -0.40, 1.22), Lu=(0.25, 0.25, 0.9), Lf=(-0.80, -0.55, 0.1),
                Le=(0.9, -0.2, 0.2))
     ht = dict(Rp=(-0.34, -0.08, 1.05), Lp=(0.20, -0.30, 1.22), Lf=(-0.7, -0.5, 0.4))
-    dn = dict(Rp=(-0.17, -0.48, 0.20), Ru=(-0.70, -0.35, 0.25), Rf=(-0.30, -0.45, -0.85), Rw=1.0, Re=(-1, 0.2, 0.2), Lp=(0.06, -0.17, 0.95), Lu=(0.4, -0.3, 0.8), Lf=(-0.85, -0.3, -0.1),
-              Le=(0.9, 0.2, -0.6))
+    dn = (dict(Rp=(-0.25, 0, 0.060), Ru=(0.30, -0.95, 0.10), Rf=(-0.85, -0.3, -0.35), Re=(-1, 0.3, 0.5)), dict(LB))
+    hi = dict(Rp=(-0.44, 0.00, 1.52), Lp=(0.44, 0.00, 1.52), Rf=(-0.6, -0.1, 0.75), Lf=(0.6, -0.1, 0.75), Ru=(-0.5, -0.4, -0.5), Lu=(0.5, 0.4, 0.5))
     gone = dict(Rp=(-0.58, 0.45, 0.065), Ru=(0.15, -0.95, 0.12), Rf=(-0.95, -0.15, 0.0), Rw=1.0, Re=(-0.6, 0.4, 0.5), Lp=(0.44, 0.92, 0.065), Lu=(-0.80, 0.55, 0.12), Lf=(0.55, 0.80, 0.0),
-                Lw=1.0, Le=(0.7, 0.2, 0.5))
+                Lw=1.0, Le=(0.7, 0.2, 0.5), Lqw=1.0, Lq=(0.78, 0.86, 0.035), Lqu=(0.75, 0.60, 0.02), Lqf=(0.0, 0.0, 1.0), Rqw=1.0, Rq=(-0.86, 0.20, 0.035), Rqu=(-0.45, -0.90, 0.02), Rqf=(0.0, 0.0, 1.0))
     die0 = dict(Rp=(-0.36, -0.16, 0.95), Lp=(0.10, -0.24, 1.10), Lf=(-0.8, -0.3, 0.1), Lu=(0.4, -0.3, 0.8))
     spin = [(0.62 + 0.09 * i, dict(Ru=u, Rf=f)) for i, (u, f) in enumerate((((0, 0.1, 1), (0, -1, 0.1)), ((0, -1, 0.1), (0, -0.1, -1)), ((0, -0.1, -1), (0, 1, -0.1)),
                                                                             ((0, 1, -0.1), (0, 0.1, 1)), ((0, 0.1, 1), (0, -1, 0.1))))]
@@ -600,9 +704,18 @@ def nyx():
     ], lag={"head": 0.03})
 
     def idle_x(t, a, p):
-        add3(p, "Lu", (0.05 * S(a), 0, 0))
-    return [idle(I, dur=2.0, amp=1.2, extra=idle_x), run(I, carry, dur=0.50, stride=0.50, lean=27, lift=0.30, twist=9, bounce=0.020, low=-0.12, head_up=26, roll=2), jump(I, up), fall(I, air),
-            a1, a2, cast, dash(I, dsh, dur=0.36), hit(I, ht), downed(I, dn), death(I, die0, gone, lie=0.05, prop=16), vic.settle()]
+        w = smooth(0.12, 0.26, t / 2.6) * (1 - smooth(0.70, 0.86, t / 2.6))  # turns the left blade up to the light, holds it, lets it sink again
+        add3(p, "Lp", (0.015 * w, -0.030 * w, 0.075 * w))
+        add3(p, "Lu", (0.05 * S(a) - 0.75 * w, -0.45 * w, 0.10 * w))
+        add3(p, "Lf", (0.10 * w, -0.05 * w, 0.55 * w))
+        add3(p, "head", (3 * w + 1.6 * S(a - 1.35), 7 * w, -3 * w))
+        add3(p, "hips", (0.014 * S(a), 0, 0))
+        add3(p, "chest", (0, 0, -1.5 * S(a - 0.2)))
+    die = death(I, dict(die0, Lqw=0.0, Rqw=0.0), gone, lie=0.05, prop=16)
+    for k, t0 in (("Lqw", 0.52), ("Rqw", 0.46)):
+        die.tracks[k] = Track([(0.0, (0.0,)), (t0, (0.0,)), (t0 + 0.20, (0.7,)), (t0 + 0.32, (1.0,)), (1.35, (1.0,))], False, die.dur)
+    return [idle(I, dur=2.6, amp=1.2, extra=idle_x), run(I, carry, 7.7, dur=14 / 30, stance=0.21, land=-0.44, foot=0.98, lean=27, twist=9, bounce=0.020, low=-0.12, head_up=26, roll=2, wide=0.03), jump(I, up, reach=hi), fall(I, air),
+            a1, a2, cast, dash(I, dsh, dur=0.36), hit(I, ht), downed(I, "R", *dn), die, vic.settle()]
 
 
 # ------------------------------------------------------------------ maren
@@ -626,17 +739,18 @@ def maren():
         (0.36, dict(hips=(0.0, -0.17, -0.16), Wp=(-0.10, -0.46, 1.15), Wu=(0.02, -0.99, 0.10), fL=(0.03, -0.40, 0), orb=0.6)),
         (0.55, mix(I)),
     ], lag={"head": 0.015})
-    a2 = Clip("Attack2", 0.85, [  # gathers the orb, then hurls it like a breaker
-        (0.0, mix(I)),
-        (0.20, dict(hips=(0, 0.07, -0.10), hipsR=(-2, 30, 0), spine=(-2, 14, 0), chest=(-4, 22, 0), head=(2, -54, 0), Lp=(0.36, 0.14, 1.10), Lu=(0.7, 0.4, 0.4), Lf=(0.5, -0.2, 0.85), Le=(0.9, 0.6, -0.4),
-                    Wp=(-0.24, -0.38, 1.10), Wu=(-0.62, -0.20, 0.76), fR=(-0.05, -0.18, 0.04), orb=1.35, orbo=(0, 0, 0.03))),
-        (0.36, dict(hips=(0, 0.10, -0.14), chest=(-6, 28, 0), Lp=(0.38, 0.18, 1.16), orb=1.75, orbo=(0, 0, 0.05))),
-        (0.47, dict(hips=(0, -0.14, -0.15), hipsR=(10, -16, 0), spine=(8, -10, 0), chest=(8, -22, 0), head=(-10, 38, 0), Lp=(0.06, -0.57, 1.26), Lu=(0.9, 0.1, 0.4), Lf=(-0.05, -0.55, 0.83),
-                    Wp=(-0.38, 0.03, 1.02), Wu=(-0.62, 0.45, 0.65), fR=(-0.05, -0.34, 0), fRr=(0, -6, 0), fL=(0.05, 0.15, 0), fLr=(18, 14, 0), orb=1.5, orbo=(0, -0.10, 0.06))),
-        (0.52, dict(orb=0.05, orbo=(0, -0.75, 0.05), Lp=(0.06, -0.59, 1.24), hips=(0, -0.15, -0.16))),
-        (0.64, dict(hips=(0, -0.12, -0.12), Lp=(0.12, -0.50, 1.18), orb=0.05, orbo=(0, 0, 0), fR=(-0.05, -0.34, 0))),
-        (0.85, mix(I)),
-    ], lag={"head": 0.02})
+    a2 = Clip("Attack2", 0.80, [  # hurls the orb like a breaker, then lets a new one gather in the palm
+        (0.0, mix(I, hips=(0, 0.10, -0.14), hipsR=(-2, 30, 0), spine=(-2, 14, 0), chest=(-6, 28, 0), head=(2, -58, 0), Lp=(0.38, 0.18, 1.16), Lu=(0.7, 0.4, 0.4), Lf=(0.5, -0.2, 0.85), Le=(0.9, 0.6, -0.4),
+                  Wp=(-0.24, -0.38, 1.10), Wu=(-0.62, -0.20, 0.76), fR=(-0.05, -0.20, 0.04), orb=1.6, orbo=(0, 0, 0.05), toeL=(0, 0, 0))),
+        (0.08, dict(hips=(0, -0.13, -0.15), hipsR=(9, -12, 0), spine=(8, -8, 0), chest=(7, -18, 0), head=(-10, 32, 0), Lp=(0.08, -0.55, 1.26), Lu=(0.9, 0.1, 0.4), Lf=(-0.05, -0.55, 0.83), fR=(-0.05, -0.36, 0),
+                    fRr=(0, -6, 0), orb=1.5, orbo=(0, -0.10, 0.06))),
+        (0.10, dict(Wp=(-0.38, 0.03, 1.02), Wu=(-0.62, 0.45, 0.65), fL=(0.05, 0.16, 0.01), fLr=(26, 14, 0), toeL=(-18, 0, 0), orb=1.0, orbo=(0, -0.45, 0.06))),
+        (0.12, dict(orb=0.02, orbo=(0, -0.80, 0.05))),
+        (0.17, dict(hips=(0, -0.19, -0.19), hipsR=(13, -20, 0), spine=(9, -11, 0), chest=(9, -25, 0), head=(-12, 44, 0), Lp=(0.06, -0.60, 1.21), Wp=(-0.40, 0.09, 1.05), Wu=(-0.60, 0.58, 0.55), orbo=(0, 0, 0))),
+        (0.34, dict(hips=(0, -0.16, -0.16), hipsR=(11, -17, 0), chest=(7, -21, 0), Lp=(0.12, -0.52, 1.12), Lf=(-0.05, -0.80, 0.50), orb=0.05, orbo=(0, 0, 0), fR=(-0.05, -0.36, 0), fL=(0.05, 0.16, 0.01))),
+        (0.55, dict(orb=0.75)),
+        (0.80, mix(I, toeL=(0, 0, 0))),
+    ], lag={"head": 0.02, "Wp": 0.02, "Wu": 0.05})
     cast = Clip("Cast", 1.0, [  # raises the tide: both arms sweep up, trident planted
         (0.0, mix(I)),
         (0.22, dict(hips=(0, 0.0, -0.17), hipsR=(12, 0, 0), spine=(12, 0, 0), chest=(12, 0, 0), head=(-4, 0, 0), Wp=(-0.36, -0.26, 0.84), Wu=(-0.06, 0.02, 1.0), Ww=1.0, Lp=(0.26, -0.36, 0.72), Lu=(0.95, 0, 0.1),
@@ -650,7 +764,7 @@ def maren():
     air = dict(Wp=(-0.38, -0.16, 1.16), Wu=(-0.32, -0.12, 0.94), Lp=(0.47, -0.12, 1.30), Lu=(0.6, 0.6, 0.3), Lf=(0.65, -0.45, 0.55), Le=(0.4, 0.8, -0.5))
     dsh = dict(Wp=(-0.20, -0.36, 1.14), Wu=(0.05, -0.94, 0.48), Lp=(0.34, 0.22, 1.02), Lu=(0.6, 0.1, 0.8), Lf=(0.2, 0.85, -0.45), Le=(0.5, 0.4, 0.6), orb=0.5)
     ht = dict(Wp=(-0.36, -0.14, 1.02), Wu=(-0.28, 0.20, 0.93), Lp=(0.24, -0.32, 1.18), Lf=(-0.4, -0.5, 0.7), Lu=(-0.1, -0.8, 0.1), orb=0.6)
-    dn = dict(Wp=(-0.27, -0.40, 0.84), Wu=(0.03, 0.04, 1.0), Wf=(0.2, -1, 0), Ww=1.0, Lp=(0.10, -0.17, 1.04), Lu=(0.1, -0.5, 0.8), Lf=(-0.9, -0.2, 0), Le=(0.9, 0.2, -0.6), orb=0.02)
+    dn = (dict(Wp=(-0.25, 0, 0.065), Wu=(0.42, -0.90, 0.08), Wf=(-0.8, -0.3, -0.4), Re=(-1.0, 0.3, 0.5), orb=0.02), dict(LB))
     gone = dict(Wp=(-0.72, 0.25, 0.06), Wu=(-0.40, 0.90, 0.02), Wf=(0.1, 0.0, 1), Ww=1.0, Ron=0.0, Rw=1.0, Rp=(-0.50, 0.62, 0.08), Ru=(0.2, -0.9, 0.3), Rf=(-0.8, -0.3, 0.05), Re=(-0.6, 0.4, 0.5),
                 Lw=1.0, Lp=(0.48, 0.93, 0.09), Lu=(0.75, -0.6, 0.1), Lf=(0.6, 0.75, 0.05), Le=(0.7, 0.2, 0.5), orb=0.02)
     die0 = dict(Wp=(-0.42, -0.20, 0.85), Wu=(-0.45, 0.1, 0.85), Ww=0.6, Ron=0.6, Rp=(-0.36, -0.2, 0.95), Ru=(0, -0.5, 0.8), Rf=(-0.5, -0.7, 0), Rw=0.5, Lp=(0.14, -0.26, 1.12), Lw=0.3, orb=0.2)
@@ -664,8 +778,8 @@ def maren():
                     Wu=(-0.08, -0.04, 1.0), orb=1.05, orbo=(0, 0, 0.02))),
         (2.8, dict(hips=(0.022, 0, -0.03), hipsR=(0, 12, 3), spine=(-1, -4, -3), chest=(-3, -4, -2), head=(1, -12, 6), Lp=(0.19, -0.40, 1.19), orb=1.0, orbo=(0, 0, 0.0), Wp=(-0.36, -0.15, 0.97))),
     ], lag={"head": 0.03})
-    out = [idle(I, dur=3.0, sway=1.5, extra=idle_x), run(I, carry, dur=0.58, stride=0.44, lean=15, swing="L", twist=12), jump(I, up), fall(I, air), a1, a2, cast, dash(I, dsh), hit(I, ht),
-           downed(I, dn), death(I, die0, gone, lie=0.03, prop=6), vic.settle()]
+    out = [idle(I, dur=3.0, sway=1.5, extra=idle_x), run(I, carry, 7.0, lean=15, swing="L", twist=12), jump(I, up), fall(I, air), a1, a2, cast, dash(I, dsh), hit(I, ht),
+           downed(I, "W", *dn), death(I, die0, gone, lie=0.03, prop=6), vic.settle()]
     for c in out:
         old, turn = c.fn, 360 * max(1, round(110 * c.dur / 360))
 
@@ -708,26 +822,22 @@ def blackjack():
         (0.33, dict(coin=1.0, knuckle=0.7)),
         (0.40, mix(I)),
     ], lag={"head": 0.01})
-    # ---- loaded dice: rattle them by the ear, then an underhand toss
-    ear = dict(Rp=(-0.265, -0.190, 1.440), Ru=(0.55, 0.15, 0.80), Rf=(0.40, -0.35, 0.85), Re=(-1.0, 0.0, -0.6))
-    shake = []
-    for i in range(5):
-        x = 0.030 * (1 if i % 2 else -1)
-        shake.append((0.20 + 0.05 * i, dict(Rp=(-0.265 - x * 0.4, -0.190 + x * 0.3, 1.440 + x), rattle=0.9 * (1 if i % 2 else -1), dice=1.0)))
+    # ---- loaded dice: they leave the hand at 0.1 s, underhand; then he shows the empty palm and flips his coin without watching the roll
     a2 = Clip("Attack2", 0.80, [
-        (0.0, mix(I)),
-        (0.06, dict(coin=0.0, knuckle=0.5)),
-        (0.14, mix(ear, hipsR=(0, -20, -4), spine=(-3, -4, 3), chest=(-4, -8, 3), head=(4, 14, -14), hips=(-0.03, 0.03, -0.05), dice=1.0, knuckle=0.0, Lp=(0.36, -0.22, 1.02))),
-        *shake,
-        (0.46, dict(hipsR=(2, -34, 0), spine=(2, -10, 0), chest=(4, -16, 0), head=(0, 52, -4), hips=(-0.03, 0.05, -0.12), Rp=(-0.36, 0.22, 0.86), Ru=(0.85, 0.20, -0.20), Rf=(-0.10, 0.55, -0.80),
-                    Re=(-0.8, 0.8, 0.3), dice=1.0, throw=0.0, fL=(0.07, -0.24, 0.04), Lp=(0.34, -0.36, 1.10))),
-        (0.56, dict(hipsR=(8, 10, 0), spine=(8, 6, 0), chest=(5, 8, 0), head=(-14, -20, 0), hips=(0.0, -0.10, -0.15), Rp=(-0.150, -0.560, 0.940), Ru=(1.0, 0.05, 0.05), Rf=(0.05, -0.90, 0.40),
-                    Re=(-0.9, 0.3, -0.6), dice=1.0, throw=0.0, fL=(0.07, -0.34, 0), Lp=(0.40, -0.05, 1.06), fR=(-0.02, 0.10, 0.02), fRr=(16, -20, 0))),
-        (0.63, dict(Rp=(-0.120, -0.560, 1.120), Rf=(0.05, -0.75, 0.70), dice=1.0, throw=0.75, chest=(2, 10, 0))),
-        (0.66, dict(dice=0.05, throw=1.0)),
-        (0.67, dict(dice=0.0, throw=1.0)),
-        (0.70, dict(throw=0.0, coin=0.0, Rp=(-0.13, -0.53, 1.13))),
-        (0.80, mix(I)),
+        (0.0, mix(I, hipsR=(2, -36, 0), spine=(2, -11, 0), chest=(4, -17, 0), head=(0, 55, -4), hips=(-0.03, 0.06, -0.12), Rp=(-0.36, 0.20, 0.88), Ru=(0.85, 0.20, -0.20), Rf=(-0.10, 0.45, -0.85),
+                  Re=(-0.8, 0.8, 0.3), dice=1.0, coin=0.0, knuckle=0.0, throw=0.0, rattle=0.6, fL=(0.07, -0.24, 0.04), Lp=(0.34, -0.36, 1.10))),
+        (0.05, dict(hipsR=(6, -8, 0), spine=(6, -2, 0), chest=(5, -4, 0), hips=(-0.01, -0.03, -0.15), Rp=(-0.27, -0.26, 0.80), Rf=(0.0, -0.60, -0.75), rattle=0.0, fL=(0.07, -0.34, 0.01))),
+        (0.10, dict(hipsR=(10, 16, 0), spine=(9, 9, 0), chest=(6, 13, 0), head=(-14, -30, 0), hips=(0.0, -0.15, -0.17), Rp=(-0.150, -0.590, 1.000), Ru=(1.0, 0.05, 0.05), Rf=(0.05, -0.90, 0.45),
+                    Re=(-0.9, 0.3, -0.6), dice=1.0, throw=0.10, fL=(0.07, -0.36, 0), Lp=(0.42, 0.02, 1.06), fR=(-0.02, 0.12, 0.02), fRr=(22, -20, 0), toeR=(-14, 0, 0))),
+        (0.133, dict(dice=1.0, throw=0.80, Rp=(-0.130, -0.590, 1.180), Rf=(0.05, -0.70, 0.75))),
+        (0.15, dict(dice=0.0, throw=1.0)),
+        (0.19, dict(hipsR=(8, 22, 0), chest=(1, 18, 0), Rp=(-0.150, -0.500, 1.420), Ru=(0.9, 0.3, 0.2), Rf=(0.05, -0.15, 1.0), hips=(0.0, -0.17, -0.15), throw=0.0, head=(-10, -36, 0), Lp=(0.45, 0.08, 1.08))),
+        (0.30, dict(Rp=(-0.170, -0.470, 1.400), hips=(0.0, -0.15, -0.13), hipsR=(7, 20, 0), coin=0.0, toss=0.0, flip=0.0, fL=(0.07, -0.36, 0), fR=(-0.02, 0.12, 0.02))),
+        (0.38, dict(Rp=(-0.235, -0.380, 1.120), Ru=(0.30, -0.30, 0.90), Rf=(0.35, -0.90, 0.10), Re=(-0.9, 0.5, -0.5), coin=1.0, toss=0.02, flip=60.0, hips=(-0.02, -0.06, -0.09))),
+        (0.50, dict(toss=0.42, flip=520.0, head=(-12, 6, -5), Rp=(-0.235, -0.370, 1.100))),
+        (0.62, dict(toss=0.03, flip=1020.0, Rp=(-0.235, -0.370, 1.110), knuckle=0.2)),
+        (0.65, dict(toss=0.0, flip=1080.0)),
+        (0.80, mix(I, flip=1080.0, toeR=(0, 0, 0))),
     ], lag={"head": 0.012})
     # ---- jackpot: reaches up for a lever that is not there and pulls it
     cast = Clip("Cast", 0.95, [
@@ -771,8 +881,7 @@ def blackjack():
     # slips away behind the fan, hat pulled low
     dsh = dict(hold_hat, Lp=(0.170, -0.420, 1.400), Lu=(0.25, -0.20, 1.0), Lf=(-0.92, -0.42, 0.10), Le=(1.0, 0.1, -0.3), Rp=(-0.215, 0.030, 1.690), Ru=(0.45, -0.75, -0.40), Rf=(0.65, 0.20, 0.70), fan=1.12)
     ht = dict(knuckle=0.0, Rp=(-0.36, -0.18, 1.20), Rf=(-0.2, -0.75, 0.6), Lp=(0.40, -0.26, 1.16), toss=0.0, fan=1.2)
-    dn = dict(knuckle=0.0, coin=0.0, Rp=(-0.165, -0.330, 0.555), Rw=1.0, Ru=(0.80, 0.35, 0.10), Rf=(0.45, -0.75, -0.45), Re=(-0.9, 0.2, 0.2), Lp=(0.31, -0.38, 0.70), Lw=1.0, Lu=(0.75, -0.45, 0.50),
-              Lf=(-0.65, -0.70, -0.20), Le=(1, 0.2, 0.1), head=(-12, 10, -6), neck=(-2, 0, 0), chest=(9, 0, 0))
+    dn = (dict(Lp=(0.25, 0, 0.075), Lu=(0.10, -0.95, 0.25), Lf=(0.95, 0.05, -0.30), Le=(1, 0.3, 0.5), fan=0.75, knuckle=0.0, coin=0.0, hato=(0.0, -0.045, -0.010), hatr=(15, 0, 6)), dict(RB))
     gone = dict(knuckle=0.0, coin=0.0, Rp=(-0.56, 0.52, 0.065), Ru=(0.15, -0.95, 0.10), Rf=(-0.95, -0.15, 0.0), Rw=1.0, Re=(-0.6, 0.4, 0.5), Lp=(0.50, 0.42, 0.075), Lu=(0.95, 0.35, 0.05),
                 Lf=(0.35, -0.95, 0.0), Lw=1.0, Le=(0.7, 0.2, 0.5), fan=1.2)
     die0 = dict(knuckle=0.0, coin=0.0, Rp=(-0.12, -0.24, 1.20), Rf=(0.7, 0.2, 0.2), Ru=(0.2, -0.3, 0.9), Lp=(0.42, -0.26, 1.00), fan=0.8)
@@ -801,5 +910,5 @@ def blackjack():
         (2.26, dict(Rp=(-0.225, -0.255, 1.680), hato=(0, 0, 0), hatr=(0, 0, 0), head=(4, 8, -10))),
         (2.6, mix(hold_hat, hips=(-0.03, 0, -0.04), chest=(2, 6, 3), spine=(1, 5, 4), head=(4, 8, -10), Rp=(-0.225, -0.260, 1.685), Lp=(0.43, -0.30, 1.30), fan=1.0, coin=0.0, toss=0.0, flip=2880.0)),
     ], lag={"head": 0.03})
-    return [idle(I, dur=3.2, sway=1.5, amp=1.1, extra=idle_x), run(I, carry, dur=0.56, stride=0.46, lean=16, swing="R", twist=11, lift=0.28), jump(I, up), fall(I, air), a1, a2, cast,
-            dash(I, dsh), hit(I, ht), downed(I, dn), die, vic.settle(), reload]
+    return [idle(I, dur=3.2, sway=1.5, amp=1.1, extra=idle_x), run(I, carry, 7.2, lean=16, swing="R", twist=12, foot=1.0), jump(I, up), fall(I, air), a1, a2, cast,
+            dash(I, dsh), hit(I, ht), downed(I, "L", *dn), die, vic.settle(), reload]

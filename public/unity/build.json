@@ -1,8 +1,8 @@
 {
-    "loader": "/unity/1f7cabe3e58ec6df44f8141548be7eaf.loader.js",
-    "data": "/unity/c16c1f57633b3a36efae8b026a57c8c7.data",
+    "loader": "/unity/cca2444bb610469a250e5f8e43b3c576.loader.js",
+    "data": "/unity/cff3d1210321a513bf6ab37eba624b0c.data",
     "framework": "/unity/c92243af90dd40e8b5fa82b4f61d082d.framework.js",
-    "code": "/unity/a227776116b48b177a5c4f3197d62c11.wasm",
-    "version": "202612251101",
-    "bytes": 15920505
+    "code": "/unity/b6f8abd3d319aa750babe10fc8898d5e.wasm",
+    "version": "202612260105",
+    "bytes": 15942664
 }

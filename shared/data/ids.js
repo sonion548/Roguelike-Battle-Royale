@@ -23,6 +23,7 @@ export const ZONE_IDS = [
 // Looks of placed or summoned objects (`deploy`).
 export const DEPLOY_IDS = [
   'turret', 'drone', 'mine', 'snare', 'repair_beacon', 'banner', 'decoy', 'flame_totem', 'tide_spring', 'rampart', 'bandit',
+  'shadow', // Nyx: a dark double of herself, stands and moves on the ground; ANIM.SEQ counts its cuts and throws
 ];
 
 // Every value the `s` field of an 'fx' event can take. a = caster id, v = radius or arc size,

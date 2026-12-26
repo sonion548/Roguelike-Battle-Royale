@@ -58,6 +58,9 @@ Varyings ForwardVert(Attributes v)
 
 half4 ForwardFrag(Varyings i) : SV_Target
 {
+#if _SEE_THROUGH
+    GameSeeThrough(i.positionWS, i.positionCS.xy);
+#endif
     half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv) * _BaseColor;
     half3 n = normalize(i.normalWS);
     half3 color = GameLight(tex.rgb, n, i.positionWS);
@@ -88,12 +91,27 @@ float4 ShadowVert(Attributes v) : SV_POSITION
 
 half4 ShadowFrag() : SV_Target { return 0; }
 
-float4 DepthVert(Attributes v) : SV_POSITION
+struct DepthVaryings
+{
+    float4 positionCS : SV_POSITION;
+    float3 positionWS : TEXCOORD0;
+};
+
+DepthVaryings DepthVert(Attributes v)
 {
     UNITY_SETUP_INSTANCE_ID(v);
-    return TransformWorldToHClip(Sway(TransformObjectToWorld(v.positionOS.xyz)));
+    DepthVaryings o;
+    o.positionWS = Sway(TransformObjectToWorld(v.positionOS.xyz));
+    o.positionCS = TransformWorldToHClip(o.positionWS);
+    return o;
 }
 
-half4 DepthFrag() : SV_Target { return 0; }
+half4 DepthFrag(DepthVaryings i) : SV_Target
+{
+#if _SEE_THROUGH
+    GameSeeThrough(i.positionWS, i.positionCS.xy);
+#endif
+    return 0;
+}
 
 #endif

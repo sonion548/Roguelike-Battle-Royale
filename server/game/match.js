@@ -844,12 +844,12 @@ export class Match {
 
   // kind 'dash': (x,y,z) is a velocity held for `dur`; 'impulse': velocity to add once; 'teleport': position;
   // 'root': cannot move for `dur`. The client answers with moveAck.
-  sendMove(p, kind, x, y, z, dur, fly) {
+  sendMove(p, kind, x, y, z, dur, fly, yaw) {
     if (!p.human) return 0;
     const id = ++p.moveSeq;
     if (kind === 'teleport') p.tpId = id;
     const r = (v) => Math.round(v * 1000) / 1000;
-    this.sendTo(p, { t: 'move', id, kind, x: r(x), y: r(y), z: r(z), dur: r(dur), fly: !!fly });
+    this.sendTo(p, { t: 'move', id, kind, x: r(x), y: r(y), z: r(z), dur: r(dur), fly: !!fly, ...(yaw === undefined ? null : { yaw: r(yaw) }) });
     return id;
   }
   forceDash(p, vx, vy, vz, dur, fly) {
@@ -869,7 +869,8 @@ export class Match {
     allowMove(p, Math.hypot(x, z) * 0.6 + 0.5, (y * y) / 56 + y * 0.2, 1.3);
     trackPush(this, p, this.sendMove(p, 'impulse', x, y, z, 0, false), x, y, z);
   }
-  teleport(p, x, y, z) {
+  // yaw: turns the player as well (arriving behind somebody)
+  teleport(p, x, y, z, yaw) {
     const lim = this.world.half - 3;
     p.x = clamp(x, -lim, lim);
     p.z = clamp(z, -lim, lim);
@@ -878,7 +879,11 @@ export class Match {
     p.grounded = true;
     allowMove(p, 0, 2, 1);
     p.push = null;
-    this.sendMove(p, 'teleport', p.x, p.y, p.z, 0, false);
+    if (yaw !== undefined) {
+      p.yaw = p.input.yaw = yaw;
+      if (p.brain) p.brain.yaw = yaw;
+    }
+    this.sendMove(p, 'teleport', p.x, p.y, p.z, 0, false, yaw);
   }
 
   // ---- events --------------------------------------------------------------------------------

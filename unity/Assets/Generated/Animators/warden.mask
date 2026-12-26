@@ -71,3 +71,7 @@ AvatarMask:
     m_Weight: 1
   - m_Path: WardenRig/Root/Hips/Spine/Chest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/WeaponRight
     m_Weight: 1
+  - m_Path: Far
+    m_Weight: 0
+  - m_Path: Far/Far
+    m_Weight: 0

@@ -38,6 +38,7 @@ namespace Game
 
         // Whom the camera follows: yourself, or somebody else once you are dead.
         public int ViewId;
+        public Vector3 Eye;           // where the camera was in the last frame
         public float OwnOpacity = 1f; // below 1 while the camera is pressed against the player
 
         public MatchContext(Services services, MatchMsg info)

@@ -96,18 +96,18 @@ def build():
     b.add(patch(collar, 10, 2, 0.013, "b", bv=0.2, away=(0, 0.01, 1.42)), {"": "wine", "trim": "copper", "side": "copper", "back": "charcoal"},
           {"Chest": .85, "Neck": .15}, name="coat", angle=50)
     # sash
-    b.add(shell([(0.930, 0.170, -0.134, 0.136), (0.965, 0.176, -0.138, 0.141), (1.012, 0.172, -0.134, 0.138)], n=16, lip=0.012, depth=0.01),
+    b.add(shell([(0.932, 0.182, -0.144, 0.148), (0.968, 0.188, -0.149, 0.153), (1.018, 0.185, -0.146, 0.152)], n=16, lip=0.012, depth=0.01),
           "orange", B.w_torso, name="coat", angle=40)
-    b.add(kit.rock(9, 0.036, 0.020, 0.036, n=10, bevel=0.004).move(0, -0.150, 0.970), "e_ember", {"Hips": .5, "Spine": .5}, name="coat", angle=10,
+    b.add(kit.rock(9, 0.036, 0.020, 0.036, n=10, bevel=0.004).move(0, -0.160, 0.972), "e_ember", {"Hips": .5, "Spine": .5}, name="coat", angle=10,
           shade=0.5)
-    b.add(lathe([(0.040, 0), (0.050, 0.008), (0.050, 0.018), (0.040, 0.026)], 8, closed=False).rot("X", 90).move(0, -0.124, 0.970), "copper",
+    b.add(lathe([(0.040, 0), (0.050, 0.008), (0.050, 0.018), (0.040, 0.026)], 8, closed=False).rot("X", 90).move(0, -0.134, 0.972), "copper",
           {"Hips": .5, "Spine": .5}, name="coat", angle=25)
     for x, L in ((-0.030, 0.30), (0.024, 0.24)):  # sash ends
         b.add(patch(lambda u, v: (x + lerp(-0.024, 0.024, u) * (1 + 0.4 * v), -0.146 - 0.035 * v, lerp(0.95, 0.94 - L + 0.03 * abs(u - 0.5), v)), 2, 4,
-                    0.010, "b", bv=0.12, out=(0, -1, 0)), {"": "orange", "trim": "e_ember"}, B.w_skirt(0.95, 0.62, 0.8), name="coat", angle=60,
+                    0.010, "b", bv=0.12, out=(0, -1, 0)), {"": "orange", "trim": "e_ember"}, B.w_skirt(0.95, 0.62, 0.9, hug=1.0), name="coat", angle=60,
               grad=("z", -0.1, 0.1))
     # ---- coat skirt with a burning hem -----------------------------------
-    cw, sw = B.w_cloth(root="Hips", root_blend=0.08), B.w_skirt(0.98, 0.56, 0.95, knee=0.7)
+    cw, sw = B.w_cloth(root="Hips", root_blend=0.08), B.w_skirt(0.98, 0.56, 0.95, knee=0.7, hug=1.0)
 
     def coat_w(p):
         k = smooth(0.02, 0.13, p.y) * smooth(1.0, 0.85, p.z)
@@ -122,8 +122,14 @@ def build():
         jag = (0.055 * abs(math.sin(u * math.pi * 7)) + 0.03 * math.sin(u * 23)) * smooth(0.85, 1.0, v)
         z = lerp(0.985, 0.30 + 0.10 * max(0, math.cos(a)), v) + jag
         return (rx * math.sin(a) * (1 + 0.04 * math.sin(a * 8) * v), 0.004 - ry * math.cos(a) + back, z)
-    b.add(patch(skirt, 21, 7, 0.013, "b", bv=0.035, away=(0, 0.05, 0.7)), {"": "wine", "trim": "e_fire", "side": "e_ember", "back": "charcoal"}, coat_w,
+    robe = b.add(patch(skirt, 21, 7, 0.013, "b", bv=0.035, away=(0, 0.05, 0.7)), {"": "wine", "trim": "e_fire", "side": "e_ember", "back": "charcoal"}, coat_w,
           name="skirt", angle=70, grad=("z", -0.24, 0.12), shade={"": 0.5, "trim": 0.4, "back": 0.35, "side": .4})
+    # the fire inside shows on the back as well: a cracked centre seam with branches
+    bk = dict(origin=(0, 1, 0), look=(0, -1, 0), right=(-1, 0, 0), eps=0.004, shade=0.62)
+    for line, wd in (([(0.004, 0.900), (-0.010, 0.800), (0.012, 0.700), (-0.008, 0.590), (0.010, 0.480), (0.0, 0.395)], [0.002, 0.006, 0.009, 0.011, 0.013, 0.015]),
+                     ([(0.008, 0.705), (0.050, 0.655), (0.066, 0.600), (0.108, 0.560)], [0.006, 0.006, 0.005, 0.001]), ([(-0.004, 0.590), (-0.052, 0.545), (-0.070, 0.480), (-0.122, 0.445)], [0.007, 0.007, 0.006, 0.001]),
+                     ([(-0.008, 0.800), (-0.040, 0.765), (-0.052, 0.725)], [0.005, 0.004, 0.001])):
+        b.strip([robe], line, wd, "e_fire", sub=0, **bk)
     for s in (24.5, 335.5):  # copper front edges
         a = math.radians(s)
         line = [V(skirt((s - 24) / 312, v, 0.004)) for v in (0, 0.25, 0.5, 0.75, 0.93)]
@@ -207,7 +213,7 @@ def build():
         b.add(hull([(0, 0, 0.022), (0, 0, -0.022)] + [(0.013 * x, 0.013 * y, 0) for x, y in kit.section(4)]).rot("Z", math.degrees(q)).move(0.215 * math.sin(q), 0.02 - 0.215 * math.cos(q), H.z + 0.330),
               "e_yellow", "Aux", name="crown", angle=0, shade=0.5, ao=0)
     staff(b, B)
-    skel = Human(B, cloth=dict(anchor="Hips", stiff=60, grav=10, damp=9, back=-0.10, top=-0.25, ground=0.10), weapon_driven=True, haft=(-0.90, 0.90), hooks={"Aux": crown_hook})
+    skel = Human(B, cloth=dict(anchor="Hips", stiff=60, grav=10, damp=9, back=-0.10, top=-0.25, ground=0.10), weapon_driven=True, haft=(-0.90, (-0.10, 0.76), (0.10, 0.76), 0.94), hooks={"Aux": crown_hook})
     return b, skel, clips.cinder()
 
 

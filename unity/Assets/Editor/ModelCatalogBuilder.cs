@@ -10,6 +10,7 @@ namespace Game.EditorTools
     // single merged mesh for props, which are drawn by the thousand.
     public static class ModelCatalogBuilder
     {
+        const string FarSuffix = "_lod1";
         static readonly string[] Swaying = { "tree_", "bush", "grass", "flower", "banner" };
 
         public static ModelEntry[] Build()
@@ -24,6 +25,7 @@ namespace Game.EditorTools
                 string path = file.Replace('\\', '/');
                 string group = Path.GetFileName(Path.GetDirectoryName(path)), id = Path.GetFileNameWithoutExtension(path);
                 var model = Generated.Require<GameObject>(path);
+                if (group != "props" && id.EndsWith(FarSuffix)) continue; // goes into the prefab of the full model
                 bool sways = Array.Exists(Swaying, s => id.StartsWith(s));
                 entries.Add(group == "props"
                     ? new ModelEntry { group = group, id = id, mesh = Merge(id, model), material = sways ? swaying : solid }
@@ -48,6 +50,7 @@ namespace Game.EditorTools
             var copy = (GameObject)PrefabUtility.InstantiatePrefab(model);
             try
             {
+                AddFar(copy, path);
                 foreach (var r in copy.GetComponentsInChildren<Renderer>(true))
                 {
                     var materials = new Material[r.sharedMaterials.Length];
@@ -69,6 +72,34 @@ namespace Game.EditorTools
             {
                 UnityEngine.Object.DestroyImmediate(copy);
             }
+        }
+
+        // Puts the meshes of <id>_lod1.fbx beside the full ones, on the same bones. Rig.cs shows one set or the other.
+        static void AddFar(GameObject near, string path)
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(path.Replace(".fbx", FarSuffix + ".fbx"));
+            if (!model) return;
+            var far = UnityEngine.Object.Instantiate(model);
+            var root = new GameObject(Rig.FarName).transform;
+            root.SetParent(near.transform, false);
+            foreach (var r in far.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r is SkinnedMeshRenderer skin)
+                {
+                    skin.bones = Array.ConvertAll(skin.bones, b => Bone(near, b, path));
+                    skin.rootBone = skin.rootBone ? Bone(near, skin.rootBone, path) : null;
+                    r.transform.SetParent(root, false);
+                }
+                else r.transform.SetParent(Bone(near, r.transform.parent, path), false);
+                r.name = Rig.FarName;
+            }
+            UnityEngine.Object.DestroyImmediate(far);
+        }
+
+        static Transform Bone(GameObject near, Transform bone, string path)
+        {
+            if (bone.parent == null) return near.transform;
+            return Rig.FindDeep(near.transform, bone.name) ?? throw new Exception($"{path}: the far model has a bone '{bone.name}' that the full model does not have.");
         }
 
         static Mesh Merge(string id, GameObject model)

@@ -22,7 +22,7 @@ SPADE = [(0, 0.50), (0.31, 0.16), (0.46, -0.06), (0.42, -0.25), (0.25, -0.32), (
          (-0.21, -0.50), (-0.10, -0.36), (-0.07, -0.21), (-0.25, -0.32), (-0.42, -0.25), (-0.46, -0.06), (-0.31, 0.16)]
 CLUB = [(0.22, -0.50), (0.09, -0.34), (0.07, -0.20)] + _arc(0.27, -0.08, 0.215, -125, 75, 4) + [(0.12, 0.08)] + _arc(0, 0.275, 0.225, -30, 210, 5) + \
        [(-0.12, 0.08)] + _arc(-0.27, -0.08, 0.215, 105, 305, 4) + [(-0.07, -0.20), (-0.09, -0.34), (-0.22, -0.50)]
-DIAMOND = [(0, 0.50), (0.15, 0.20), (0.38, 0), (0.15, -0.20), (0, -0.50), (-0.15, -0.20), (-0.38, 0), (-0.15, 0.20)]
+DIAMOND = [(0, 0.53), (0.235, 0.245), (0.43, 0), (0.235, -0.245), (0, -0.53), (-0.235, -0.245), (-0.43, 0), (-0.235, 0.245)]
 STAR = [(0.5 * (1 if i % 2 == 0 else 0.45) * math.sin(math.pi * i / 5), 0.5 * (1 if i % 2 == 0 else 0.45) * math.cos(math.pi * i / 5)) for i in range(10)]
 CROWN = [(-0.40, -0.42), (0.40, -0.42), (0.38, -0.20), (0.50, 0.24), (0.24, 0.02), (0.0, 0.46), (-0.24, 0.02), (-0.50, 0.24), (-0.38, -0.20)]
 BOLT = [(0.12, 0.50), (-0.30, -0.08), (-0.05, -0.08), (-0.16, -0.50), (0.30, 0.10), (0.05, 0.10), (0.24, 0.50)]
@@ -85,7 +85,12 @@ def _card(suit):
     parts = [(prism(outline(WIDTH, LENGTH, 0.034), 0.020, 0.005), glow, {"": 0.32, "back": 0.32, "edge": 0.48, "side": 0.38}),
              (prism(outline(WIDTH - 0.038, LENGTH - 0.038, 0.024), 0.030, 0.003), "black" if suit == "crown" else "cloth_cream",
               {"": 0.88, "back": 0.88, "edge": 0.95, "side": 0.6})]
-    parts.append((prism(scaled(poly, 0.215), 0.052, 0.006), glow, {"": 0.30, "back": 0.30, "edge": 0.70, "side": 0.15}))
+    deep = suit == "diamond"  # blue is the palest of the glows: darker and larger, or it fades against the paper and the sky
+    parts.append((prism(scaled(poly, 0.228 if deep else 0.215), 0.052, 0.006), glow, {"": 0.10 if deep else 0.30, "back": 0.10 if deep else 0.30, "edge": 0.46 if deep else 0.70, "side": 0.08 if deep else 0.15}))
+    for front in (True, False):  # corner marks on both faces, for the deck screen
+        for k in (1, -1):
+            mark = scaled(poly, 0.034, -k * (WIDTH / 2 - 0.042), k * (LENGTH / 2 - 0.044), 0 if k > 0 else 180)
+            parts.append((flat(mark, -0.0156 if front else 0.0156, front), glow, 0.08 if deep else 0.22))
     return parts
 
 

@@ -142,6 +142,7 @@ export function applyStatus(m, u, id, dur, power, src, slot = -1, mul = 1) {
     s.p = 0;
     s.raw = 0;
     s.n = 0;
+    s.leech = s.toll = 0;
     s.tk = DOT_TICK;
   }
   u.sm |= 1 << i;
@@ -181,7 +182,9 @@ export function tickStatuses(m, u, dt) {
         if (i === S.regen) healUnit(m, u, s.p * DOT_TICK, s.src);
         else {
           dotOpts.slot = s.slot;
-          hurt(m, s.src, u, s.p * s.n * DOT_TICK, dotOpts);
+          const { src, leech } = s;
+          const got = hurt(m, src, u, s.p * s.n * DOT_TICK, dotOpts);
+          if (leech && got > 0) healUnit(m, src, got * leech, src);
           if (u.dead || u.life === LIFE.DEAD) return;
         }
       }
@@ -197,6 +200,15 @@ export function tickStatuses(m, u, dt) {
     }
   }
 }
+// An enemy whose poison has a `toll` uses an ability (monsters: attacks), and it costs it.
+export function payToll(m, u) {
+  for (const i of [S.burn, S.poison, S.bleed]) {
+    const s = u.st[i];
+    if (!(u.sm & (1 << i)) || !s.toll || !s.src) continue;
+    m.fx('poison_burst', s.src.id, u.x, u.y + 1, u.z, u.x, u.y + 1, u.z, 1);
+    hurt(m, s.src, u, s.src.dmg * s.toll, { ...dotOpts, slot: s.slot });
+  }
+}
 const dotOpts = { slot: -1, crit: false, dot: true, depth: 1, deploy: false, raw: false };
 
 // One ability hit: multipliers, crit, damage, knockback, on-hit effects and item hooks.
@@ -207,6 +219,7 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
   const P = c.P;
   const p = c.p;
   if (u.dead || u.life === LIFE.DEAD || u.falling || u.sm & M_INVULN || u.dropping || m.frozen) return 0;
+  const fresh = m.time - (u.lastHurt ?? -99) > 3; // nobody has hurt it for a while (condition `fresh`)
   let crit = false;
   let dealt = 0;
   if (coef > 0) {
@@ -236,10 +249,13 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
         crit = true;
         k *= p.stats.critDmg + P.critMul;
       }
-      if (p.ambush && !tick && m.time <= p.ambushUntil) {
+      // Out of hiding: the whole attack counts, but only on the first enemy it strikes.
+      const amb = c.cast && c.cast.amb;
+      if (p.ambush && !tick && m.time <= p.ambushUntil && !(c.cast && c.cast.born <= p.hideT)) { // (not the attack that hid it)
         k *= 1 + p.ambush;
+        if (c.cast) c.cast.amb = { id: u.id, v: p.ambush, t: m.time };
         p.ambush = 0;
-      }
+      } else if (amb && amb.id === u.id && c.depth === 0 && !tick && m.time - amb.t < 0.5) k *= 1 + amb.v;
       const mods = p.hooks.mod;
       for (let i = 0; i < mods.length; i++) k *= mods[i].fn(m, p, u, mods[i].n);
     }
@@ -252,13 +268,15 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
     if (dealt < 0) return 0; // blocked
   }
   if (!tick) {
-    if (P.knock || P.knockUp) {
-      if (P.knock < 0) pullTo(m, u, sx === undefined ? p.x : sx, sz === undefined ? p.z : sz, -P.knock, P.knockUp);
-      else knock(m, u, sx === undefined ? p.x : sx, sz === undefined ? p.z : sz, P.knock, P.knockUp);
+    // (whoever a leap carries along stays with it)
+    if ((P.knock || P.knockUp) && c.carried !== u.id) {
+      const f = force(m, c, u, P.knock < 0, Math.abs(P.knock), P.knockUp);
+      if (f && P.knock < 0) pullTo(m, u, sx === undefined ? p.x : sx, sz === undefined ? p.z : sz, f.v, f.up);
+      else if (f) knock(m, u, sx === undefined ? p.x : sx, sz === undefined ? p.z : sz, f.v, f.up);
     }
-    if (P.onHit.length) runEffects(m, P.onHit, c, u, x, y, z, { crit });
-    if (p.isPlayer) afterHit(m, c, u, x, y, z, { crit, dealt });
-    if (crit && P.onCrit.length) runEffects(m, P.onCrit, c, u, x, y, z, { crit });
+    if (P.onHit.length) runEffects(m, P.onHit, c, u, x, y, z, { crit, fresh });
+    if (p.isPlayer) afterHit(m, c, u, x, y, z, { crit, dealt, fresh });
+    if (crit && P.onCrit.length) runEffects(m, P.onCrit, c, u, x, y, z, { crit, fresh });
   }
   if (coef > 0 && p.isPlayer) {
     if (crit) m.stats(p, 'crits', 1);
@@ -275,6 +293,23 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
     }
   }
   return dealt;
+}
+// One press pushes an enemy once and pulls it once, however many explosions, waves or hits it consists of: a second push
+// within 2 s only adds what it is stronger by. Returns what is left of { v, up }, or null.
+export function force(m, c, u, pull, v, up) {
+  if (!c.cast) return { v, up };
+  const all = c.cast.moved || (c.cast.moved = new Map());
+  const key = u.id * 2 + (pull ? 1 : 0);
+  const q = all.get(key);
+  if (!q || m.time - q.t > 2) {
+    all.set(key, { v, up, t: m.time });
+    return { v, up };
+  }
+  const f = { v: Math.max(0, v - q.v), up: Math.max(0, up - q.up) };
+  if (!f.v && !f.up) return null;
+  q.v = Math.max(q.v, v);
+  q.up = Math.max(q.up, up);
+  return f;
 }
 const opts = { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false, use: null };
 

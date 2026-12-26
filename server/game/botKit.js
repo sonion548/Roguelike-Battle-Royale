@@ -69,12 +69,14 @@ export function studyAbility(spec) {
   const k = {
     slot: spec.slot, kind: spec.kind, cd: spec.cd, reach: 0, min: 0, speed: 0, delay: P.windup, ground: false, self: false, hold: 0,
     move: 0, moveAim: true, stealth: spec.kind === 'stealth', aura: 0, deploy: false, trap: false, pull: spec.kind === 'pull', splash: 0, r: P.r || 0.3, ally: 0, gravity: 0,
-    dmg: 0, heal: 0, guard: 0, boost: 0, cc: a.cc, gives: a.gives, needs: a.needs, value: 0,
+    wait: P.patient ? P.patient.after : 0, dmg: 0, heal: 0, guard: 0, boost: 0, cc: a.cc, gives: a.gives, needs: a.needs, value: 0,
   };
   let dmg = 0;
   switch (spec.kind) {
     case 'projectile':
       dmg = P.dmg * (1 + (P.count - 1) * 0.35) * P.burst * (P.returns ? 1.4 : 1) + (P.split ? P.splitDmg * 0.8 : 0);
+      // held back between shots: about as often as not
+      if (spec.pat) dmg = (dmg + (spec.pat.P.dmg * spec.pat.P.count ** 0.5 * spec.cd) / Math.max(spec.cd, P.patient.after)) * 0.6;
       k.speed = P.speed;
       k.splash = P.splash;
       k.gravity = P.gravity;
@@ -115,7 +117,7 @@ export function studyAbility(spec) {
       k.reach = Math.min(P.range, 75);
       break;
     case 'melee': case 'cone':
-      dmg = P.dmg * P.hits;
+      dmg = P.dmg * (P.hits + P.flurry * 0.6) * (1 + P.bonusBack * 0.3);
       k.reach = P.range + 0.35;
       break;
     case 'pull':
@@ -160,7 +162,7 @@ export function studyAbility(spec) {
       k.reach = P.dist + P.r * 0.4;
       break;
     case 'blink': case 'sleight':
-      dmg = P.r > 0 ? P.dmg : 0;
+      dmg = (P.r > 0 ? P.dmg : 0) + (P.cut || 0) * 0.7;
       k.move = P.range;
       k.ground = true;
       k.reach = P.range + (P.r > 0 ? P.r * 0.4 : 0);
@@ -184,7 +186,7 @@ export function studyAbility(spec) {
       k.ally = P.range > 0 ? P.range : P.r;
       break;
     case 'deploy': case 'summon': case 'trap':
-      dmg = deployDamage(P);
+      dmg = deployDamage(P) + P.mirror * P.max * Math.min(8, P.dur) * 0.9;
       k.deploy = true;
       k.trap = P.trap;
       k.ground = true;
@@ -196,7 +198,7 @@ export function studyAbility(spec) {
         k.boost += b.boost;
         k.guard += b.guard;
       }
-      k.reach = P.attack ? P.attack.range * 0.8 : P.trap ? P.range + P.triggerR : P.aura ? P.aura.r : 10;
+      k.reach = P.attack ? P.attack.range * 0.8 : P.trap ? P.range + P.triggerR : P.mirror ? P.range + 2 : P.aura ? P.aura.r : 10;
       break;
     default:
   }

@@ -105,7 +105,7 @@ namespace Game
             Context.Fx = new FxPlayer(assets, world, _s.Audio, Context.Shake, _s.Camera.transform, Context.Root);
             Chests.Fx = Context.Fx;
             Camps = new CampMarkers(world, Context);
-            Camera = new CameraRig(_s.Camera, _s.Bridge, Context.Shake);
+            Camera = new CameraRig(_s.Camera, _s.Bridge, Context.Shake, new CameraBlockers(world, _s.Models));
             Aim = new Aim(Context);
             _player = new LocalPlayer(Context, _controls);
             _events = new EventPlayer(Context, Signals, Chests);
@@ -271,6 +271,7 @@ namespace Game
             Context.Entities.LateTick(dt);
             Context.Shake.Tick(ViewPosition, dt);
             Camera.Tick(ViewPosition, dt);
+            Context.Eye = Camera.Position;
             Context.OwnOpacity = Mathf.Lerp(0.15f, 1f, Camera.Clearance);
             Aim.Tick(Camera, ViewPosition);
             Chests.Tick(Camera.Position, dt);
@@ -371,6 +372,7 @@ namespace Game
         public void Dispose()
         {
             _disposed = true;
+            CameraRig.Release();
             _s.Settings.Changed -= ApplySettings;
             Context.Entities.Clear();
             if (Loaded) _scene.Dispose();

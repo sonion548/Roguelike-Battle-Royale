@@ -103,6 +103,7 @@ namespace Game
             _announcer.Tick(dt);
             _duel.Tick();
             _cards.Tick(dt, _context.Controls, active);
+            _root.Toggle("drafting", _cards.IsDraft);
             _scores.Tick(scores);
 
             _hurt = Mathf.MoveTowards(_hurt, 0f, dt * 2.2f);

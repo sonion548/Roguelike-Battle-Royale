@@ -6,7 +6,7 @@ import { LIFE } from '../../shared/constants.js';
 import { makeMoveState, stepMove, startDash } from '../../shared/movement.js';
 import { CAMP_RULES, MONSTERS, MONSTER_IDS, MONSTER_SCALING } from '../../shared/data/index.js';
 import { COMMON, burst, compileEffects } from './abilities.js';
-import { hasStatus, hit, hurt, initStatuses, isHostile, speedMul, tickStatuses, M_ROOT, M_STUN } from './combat.js';
+import { hasStatus, hit, hurt, initStatuses, isHostile, payToll, speedMul, tickStatuses, M_ROOT, M_STUN } from './combat.js';
 import { spawnProjectile } from './entities.js';
 
 const IDLE = 0;
@@ -461,6 +461,7 @@ function tryAttack(m, u, t, d) {
     }
     u.atkCds[i] = a.cd * (0.9 + m.rng.next() * 0.3);
     u.atk = a;
+    if (u.sm) payToll(m, u);
     u.state = WINDUP;
     u.wait = a.windup;
     if (u.def.pack && c) {

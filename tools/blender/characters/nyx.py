@@ -62,7 +62,7 @@ def build():
                        (1.150, 0.130, -0.122, 0.094), (1.220, 0.138, -0.112, 0.100), (1.285, 0.112, -0.070, 0.082), (1.328, 0.058, -0.050, 0.052)], n=16, sub=1), "charcoal",
                  B.w_torso, name="torso", shade=0.62, grad=("z", -0.06, 0.05))
     b.add(shell([(1.010, 0.103, -0.084, 0.080), (1.080, 0.113, -0.102, 0.086), (1.155, 0.137, -0.133, 0.101), (1.215, 0.144, -0.122, 0.106), (1.262, 0.128, -0.090, 0.098)],
-                n=18, sub=1, lip=0.010, depth=0.010), {"": "purple", "in": "ink"}, B.w_torso, name="torso", shade=0.30, grad=("z", -0.12, 0.06))
+                n=18, sub=1, lip=0.010, depth=0.010), {"": "purple", "in": "ink"}, B.w_torso, name="torso", shade=0.44, grad=("z", -0.12, 0.06))
     # overlapping front wrap and straps
     for s, c, z0, z1 in ((1, "purple", 1.262, 1.020), (-1, "purple", 1.262, 1.020)):
         line = [V((lerp(0.092, -0.070, t) * s, -0.100 - 0.046 * math.sin(math.pi * min(1, 0.25 + 0.75 * t)), lerp(z0, z1, t))) for t in [i / 5 for i in range(6)]]
@@ -85,15 +85,18 @@ def build():
         g = prism([(-0.011, 0.028), (-0.011, -0.030), (0.0, -0.092), (0.011, -0.030), (0.011, 0.028), (0.005, 0.034), (0.005, 0.060), (-0.005, 0.060), (-0.005, 0.034)], 0.010, 0.003)
         b.add(g.rot("Z", a).move(*p), "steel", {"Hips": .6, "LeftUpperLeg": .4}, name="belt", angle=20)
     # split tabard, longer on her left
-    sk = B.w_skirt(0.93, 0.62, 0.9, knee=0.35)
-    for (a0, a1, L, sgn) in ((-34, 34, 0.40, 1), (150, 210, 0.44, 1), (52, 118, 0.30, 1), (-118, -58, 0.22, 1)):
-        def tab(u, v, a0=a0, a1=a1, L=L):
+    sk = B.w_skirt(0.93, 0.62, 0.9, knee=0.35, hug=1.0)
+    for (a0, a1, L, sgn) in ((-36, 36, 0.42, 1), (150, 210, 0.46, 1), (50, 120, 0.32, 1), (-120, -56, 0.24, 1)):
+        front = a0 == -36
+
+        def tab(u, v, a0=a0, a1=a1, L=L):  # starts under the belt, stands clear of hip and thigh
             a = math.radians(lerp(a0, a1, u))
-            r = lerp(0.0, 0.055, v ** 1.2)
+            r = lerp(-0.026, 0.020, smooth(0, 0.17, v)) + 0.040 * v
             point = 0.075 * (1 - abs(2 * u - 1)) * smooth(0.55, 1, v)
-            return ((0.140 + r) * math.sin(a), 0.008 - (0.105 + r) * math.cos(a), lerp(0.930, 0.930 - L, v) - point)
-        b.add(patch(tab, 4, 4, 0.010, "b l r" if a0 != -34 else 1, bw=0.09, bv=0.07, away=(0, 0.008, 0.75), back=True), {"": "purple", "trim": "crystal_red", "side": "crystal_red", "back": "ink"},
-              sk, name="skirt", angle=60, shade={"": 0.28, "back": 0.5}, grad=("z", -0.10, 0.08))
+            return ((0.140 + r) * math.sin(a), 0.008 - (0.105 + r) * math.cos(a), lerp(0.960, 0.930 - L, v) - point)
+        b.add(patch(tab, 4, 4, 0.010, "b l r", bw=0.09, bv=0.07, away=(0, 0.008, 0.75), back=True),
+              {"": "crystal_red" if front else "purple", "trim": "gold" if front else "crystal_red", "side": "gold" if front else "crystal_red", "back": "ink"},
+              sk, name="skirt", angle=60, shade={"": 0.42 if front else 0.36, "back": 0.5}, grad=("z", -0.10, 0.08))
     # ---- legs ------------------------------------------------------------
     add_legs(b, B, "charcoal", thigh=0.080, knee=0.054, calf=0.057, ankle=0.038, shade=0.60)
     k, f, u = B["LeftLowerLeg"], B["LeftFoot"], B["LeftUpperLeg"]
@@ -107,8 +110,11 @@ def build():
         t = (u.z - z) / (u.z - k.z)
         b.add(lathe([(0.0, -0.013), (0.009, 0.0), (0.0, 0.013)], 10, closed=True).map(lambda p: V((p.x, p.y, p.z)) + V((p.x, p.y, 0)).normalized() * lerp(0.080, 0.064, t * 1.2) if
               (p.x or p.y) else V((math.cos(0), 0, p.z))).move(lerp(u.x, k.x, t), 0.0, z) if False else
-              lathe([(lerp(0.081, 0.066, t), -0.013), (lerp(0.090, 0.075, t), 0.0), (lerp(0.081, 0.066, t), 0.013)], 10, closed=True).move(-lerp(u.x, k.x, t), -0.004, z), c, "RightUpperLeg",
+              lathe([(lerp(0.081, 0.066, t), -0.013), (lerp(0.090, 0.075, t), 0.0), (lerp(0.081, 0.066, t), 0.013)], 8, closed=True).move(-lerp(u.x, k.x, t), -0.004, z), c, "RightUpperLeg",
               name="legs", angle=30, shade=0.5)
+    # heel guard with a gold spur strap: what the chase camera sees of the boots
+    b.add(ring_plate(f.x, 0.030, 0.085, 0.300, 0.062, 0.066, 118, 242, n=3, m=2, thick=0.012, flare=-0.10, border="t", bv=0.14), {"": "purple", "trim": "gold", "side": "gold"}, "LeftLowerLeg", mirror=True,
+          name="legs", angle=40, shade={"": .46})
     add_boot(b, B, "darkleather", "ink", w=0.80, point=0.4, toe_up=0.018, shade=0.50)
     # ---- arms ------------------------------------------------------------
     add_arms(b, B, "charcoal", r0=0.050, r1=0.040, r2=0.040, r3=0.030, shade=0.60)
@@ -135,8 +141,8 @@ def build():
     b.add(shell([(1.235, 0.172, -0.118, 0.132), (1.285, 0.150, -0.104, 0.118), (1.335, 0.098, -0.082, 0.092), (1.380, 0.086, -0.088, 0.088)], n=16, lip=0.012, depth=0.01), {"": "purple", "in": "ink"},
           B.w_torso, name="hood", angle=50, shade=0.27, grad=("z", -0.05, 0.06))
     for i, (z, rx, ry, rr, tilt, c) in enumerate(((1.330, 0.112, 0.106, 0.036, 0.030, 0.42), (1.372, 0.098, 0.100, 0.034, -0.016, 0.52))):
-        pts = [V((rx * math.sin(t), 0.000 - ry * math.cos(t), z - tilt * math.cos(t) + 0.010 * math.sin(2 * t))) for t in [kit.TAU * j / 14 for j in range(14)]]
-        b.add(sweep(pts, [(rr * 0.80, rr)] * 14, n=6, up=(0, 0, 1), closed=True), "crystal_red", {"Chest": .55, "Neck": .45}, name="scarf", angle=50, shade=c, grad=("z", -.1, .1))
+        pts = [V((rx * math.sin(t), 0.000 - ry * math.cos(t), z - tilt * math.cos(t) + 0.010 * math.sin(2 * t))) for t in [kit.TAU * j / 12 for j in range(12)]]
+        b.add(sweep(pts, [(rr * 0.80, rr)] * 12, n=6, up=(0, 0, 1), closed=True), "crystal_red", {"Chest": .55, "Neck": .45}, name="scarf", angle=50, shade=c, grad=("z", -.1, .1))
     b.add(kit.rock(12, 0.044, 0.032, 0.044, n=12, bevel=0.006).move(0.040, 0.112, 1.345), "crystal_red", "Chest", name="scarf", angle=30, shade=0.48)
     cw = B.w_cloth(blend=0.09)
     c = B.cloth_pts

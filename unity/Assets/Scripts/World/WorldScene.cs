@@ -70,6 +70,7 @@ namespace Game
         public void Dispose()
         {
             _water.Dispose();
+            _props.Dispose();
             _grass.Dispose();
             _terrain.Dispose();
             UnityEngine.Object.Destroy(Root.gameObject);

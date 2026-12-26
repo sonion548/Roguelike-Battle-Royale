@@ -17,7 +17,8 @@ namespace Game
 
         Rig _rig;
         int _seq, _flags;
-        float _actionLeft, _bodyYaw, _twist, _runSpeed = 7f, _height, _stepped, _emit, _opacity;
+        Gait _gait;
+        float _actionLeft, _bodyYaw, _twist, _height, _stepped, _emit, _opacity;
         bool _backwards, _wasAir;
         Extra _glider, _marker;
 
@@ -34,7 +35,7 @@ namespace Game
             string id = Match.Catalog.DefId(e.Kind, e.Def);
             _rig = Match.Services.Models.Rent(e.Kind == Kind.Player ? "characters" : "monsters", id, Root);
             var info = Match.Catalog.Character(id);
-            _runSpeed = info != null ? info.speed * 1.15f : 5f;
+            _gait = new Gait(id, info != null ? info.speed * 1.15f : 5f, Scale);
             _height = e.Kind == Kind.Player ? 1.8f : MonsterHeight(id) * Scale;
             Root.localScale = Vector3.one * Scale;
             _seq = e.AnimSeq;
@@ -74,6 +75,7 @@ namespace Game
             UpdateLook(dt);
             Extras();
             Footsteps(speed, dt);
+            _rig.SetDistance((Match.Eye - e.Position).magnitude);
             _rig.Tick(dt);
         }
 
@@ -115,7 +117,7 @@ namespace Game
             _actionLeft -= dt;
             if (e.AnimId >= Anim.Downed)
             {
-                _rig.Loop(e.AnimId);
+                _rig.Loop(e.AnimId, e.AnimId == Anim.Downed ? Gait.Crawling(speed) : 1f);
                 _rig.SetUpperWeight(0f, dt);
                 return;
             }
@@ -123,7 +125,7 @@ namespace Game
             bool upper = _rig.HasUpperLayer && moving && _actionLeft > 0f;
             _rig.SetUpperWeight(upper ? 1f : 0f, dt);
             if (_actionLeft > 0f && (!moving || !_rig.HasUpperLayer)) return; // the action owns the whole body
-            _rig.Loop(Locomotion(speed), Mathf.Clamp(speed / _runSpeed, 0.45f, 1.7f) * (_backwards ? -1f : 1f));
+            _rig.Loop(Locomotion(speed), _gait.Run(speed) * (_backwards ? -1f : 1f));
         }
 
         int Locomotion(float speed)
@@ -177,6 +179,15 @@ namespace Game
             }
         }
 
+        // 0 while the camera is inside this body.
+        float OutsideLens()
+        {
+            var d = Match.Eye - Entity.Position;
+            d.y -= Mathf.Clamp(d.y, 0f, _height);
+            float radius = 0.35f * _height;
+            return Mathf.InverseLerp(radius, radius + 0.8f, d.magnitude);
+        }
+
         void UpdateLook(float dt)
         {
             var e = Entity;
@@ -187,6 +198,7 @@ namespace Game
             }
             float goal = e.Has(Flag.Stealth) ? 0.35f : 1f;
             if (Match.ViewId == e.Id) goal = Mathf.Min(goal, Match.OwnOpacity);
+            else goal = Mathf.Min(goal, OutsideLens());
             _opacity = Mathf.MoveTowards(_opacity, goal, dt * 5f);
             _rig.SetOpacity(_opacity);
 

@@ -24,7 +24,7 @@ export default {
             { id: 'skin', name: 'Second Skin', desc: 'Each enemy hit grants a barrier worth 1% of maximum health, or 2.2% on the overhead blow. Counts up to 3 enemies per swing.', mods: { onHit: [{ do: 'barrier', pct: 0.01, atOnce: 3 }, { do: 'barrier', pct: 0.012, atOnce: 3, if: 'finisher' }] } },
           ],
           2: [
-            { id: 'after', name: 'Aftershock', desc: 'Every 3rd swing sends a shockwave 14m forward for 100% damage, passing through enemies.', mods: { onCast: [{ do: 'shards', projectile: 'shockwave', count: 1, dmg: 1, speed: 28, range: 14, r: 1.2, pierce: 9, aim: 'forward', every: 3 }] } },
+            { id: 'after', name: 'Aftershock', desc: 'Every overhead blow sends a shockwave 14m along the ground for 100% damage, passing through enemies. Your hammer glints when it is next.', mods: { onCast: [{ do: 'shards', projectile: 'shockwave', count: 1, dmg: 1, speed: 28, range: 14, r: 1.2, pierce: 9, aim: 'forward', hug: true, if: 'finisher' }] } },
             { id: 'crack', name: 'Cracked Plate', desc: 'Every hit puts a crack in an enemy. The 5th one shatters its guard for 140% damage and destroys its barrier.', mods: { onHit: [crack(1)] } },
             { id: 'grudge', name: 'Grudge', desc: 'Every further hit on the same enemy deals 4% more, up to 20%. The 5th hit in a row also makes your next secondary deal 35% more.', mods: { add: { ramp: 0.04 }, onHit: [{ do: 'mark', id: 'grudge', max: 5, dur: 3, full: [{ do: 'empower', slot: 1, mul: 1.35, n: 1, dur: 8 }] }] } },
           ],
@@ -61,7 +61,7 @@ export default {
             { id: 'reson', name: 'Resonance', desc: 'Each enemy hit takes 0.5s off all your other cooldowns, once per punch.', mods: { onHit: [{ do: 'cd', slot: 'others', sec: 0.5, perCast: 1, per: 'target' }] } },
           ],
           4: [
-            { id: 'plates', name: 'Moving Plates', desc: 'Four more waves swing out to both sides and close in on your aim point like jaws, each for 20% of the damage.', mods: { set: { wings: 2, wingSpread: 110, wingMul: 0.2 } } },
+            { id: 'plates', name: 'Moving Plates', desc: 'Four more waves swing out to both sides and snap shut exactly on your aim point like jaws, each for 20% of the damage.', mods: { set: { wings: 2, wingSpread: 110, wingMul: 0.2 } } },
             { id: 'hunt', name: 'Seismic Hunt', desc: 'Waves chase enemies for 26m and never stop for a body, gaining 20% damage for each one passed. They turn round once to hit the last one again at 60%.', mods: { set: { homing: 6, pierce: 20, pierceRamp: 0.2, rehit: 1, rehitMul: 0.5 }, add: { range: 12 } } },
             { id: 'drum', name: 'War Drum', desc: 'Two more waves follow every punch, slower and half as wide again, at 40% power each and wherever you are aiming by then. The last one trips whoever it hits for 0.6s, once every 5s.', mods: { set: { echo: 2, echoMul: 0.4, echoDelay: 0.25, echoWith: { mul: { r: 1.5, speed: 0.75 }, onHit: [{ do: 'status', id: 'stun', dur: 0.6, if: 'last', tcd: 5 }] } } } },
           ],
@@ -90,7 +90,7 @@ export default {
             { id: 'shelter', name: 'Sheltering Catch', desc: 'When the hammer returns to you, gain a barrier worth 5% of maximum health, up to 15% if it struck 3 times on its way, and 25% speed for 3s.', mods: { onCatch: [{ do: 'barrier', pct: 0.05, scale: 'hits', top: 3, icd: 1 }, { do: 'buff', id: 'haste', dur: 3, power: 0.25 }] } },
           ],
           4: [
-            { id: 'storm', name: 'Stormpath', desc: 'The hammer ploughs through everyone, 5m past your aim point, and strikes each of them again on its way back. Its path crackles for 3s, dealing 110% damage per second.', mods: { set: { pierce: 20, endAim: 5, recall: true, trail: { zone: 'storm', r: 2.4, dur: 3, dps: 1.1 } } } },
+            { id: 'rally', name: 'Restless Iron', desc: 'When the hammer comes back you strike it straight out again at your aim, twice, each time for half the damage. Only the last return lands in your hand.', mods: { set: { rally: 2, rallyMul: 0.5 } } },
             { id: 'wheel', name: 'Wheel of Iron', desc: 'Instead of landing in your hand, the hammer circles you for 4s and hits everyone within 4m for 60% damage every 0.6s. Kills with the throw ready it again.', mods: { set: { orbit: 4, orbitDmg: 0.6 }, onKill: [{ do: 'charge', slot: 'self' }] } },
             { id: 'colossal', name: 'Colossal Head', desc: 'A hammer the size of a cart: triple width and 60% more damage. It flies 20% slower to your aim point, passes through enemies and launches them.', mods: { mul: { dmg: 1.6, speed: 0.8, r: 3 }, set: { pierce: 20, endAim: true }, add: { knockUp: 8, knock: 4 } } },
           ],
@@ -141,14 +141,14 @@ export default {
             { id: 'breach', name: 'Breach', desc: 'The charge stops at the first enemy it meets and ends in a slam: 230% damage in 4.5m.', mods: { set: { stopOnHit: true, r: 4.5, landDmg: 2.3 } } },
           ],
           3: [
-            { id: 'rally', name: 'Rallying Charge', desc: 'Gain a barrier worth 9% of maximum health, plus 4% for each of up to 3 enemies hit. Allies you run past within 3m gain 25%.', mods: { onCast: [{ do: 'barrier', pct: 0.09 }], onHit: [{ do: 'barrier', pct: 0.04, perCast: 3 }], onAlly: [{ do: 'barrier', pct: 0.25 }] } },
+            { id: 'rally', name: 'Rallying Charge', desc: 'Gain a barrier worth 9% of maximum health, plus 4% for each of up to 3 enemies hit. Allies you run past within 3m gain 25%.', mods: { onCast: [{ do: 'barrier', pct: 0.09 }], onHit: [{ do: 'barrier', pct: 0.04, foes: 3 }], onAlly: [{ do: 'barrier', pct: 0.25 }] } },
             { id: 'unstop', name: 'Unstoppable', desc: 'Shake off every harmful effect and take no damage for 0.6s.', mods: { set: { invuln: 0.6 }, onCast: [{ do: 'cleanse' }] } },
             { id: 'bowling', name: 'Human Skittles', desc: 'Every enemy you run into goes off like a skittle: 90% damage to it and everyone within 3.5m. One enemy takes at most 3 of these.', mods: { onHit: [{ do: 'explode', r: 3.5, dmg: 0.9, knock: 6, cap: 3, fx: 'slam' }] } },
           ],
           4: [
-            { id: 'warpath', name: 'Warpath', desc: 'Each enemy hit takes 2s off this cooldown and empowers your next 3 primary attacks by 50%.', mods: { onHit: [{ do: 'cd', slot: 'self', sec: 2 }, { do: 'empower', slot: 0, mul: 1.5, n: 3, dur: 6 }] } },
+            { id: 'warpath', name: 'Warpath', desc: 'Each enemy hit takes 2s off this cooldown and empowers your next 3 primary attacks by 50%.', mods: { onHit: [{ do: 'cd', slot: 'self', sec: 2, perCast: 1, per: 'target' }, { do: 'empower', slot: 0, mul: 1.5, n: 3, dur: 6 }] } },
             { id: 'runaway', name: 'Runaway', desc: 'Nothing stops you, not even Breach: run for 26m in 1.3s, steering sharply with your aim. Turn round and you hit the same enemies again.', mods: { set: { dist: 26, dur: 1.3, steer: 11, rehit: 0.4 }, with: { barge: {}, breach: { set: { stopOnHit: false } } } } },
-            { id: 'aegis', name: 'Aegis Reborn', desc: 'Each enemy hit adds a barrier worth 14% of maximum health. The charge ends in a burst that grows with your barrier: 180% to 400% damage in 5m.', mods: { onHit: [{ do: 'barrier', pct: 0.14 }], onEnd: [{ do: 'explode', r: 5, dmg: 1.8, knock: 5, fx: 'slam', scale: 'barrier', top: 2.222 }] } },
+            { id: 'aegis', name: 'Aegis Reborn', desc: 'Each enemy hit adds a barrier worth 14% of maximum health. The charge ends in a burst that grows with your barrier: 180% to 400% damage in 5m.', mods: { onHit: [{ do: 'barrier', pct: 0.14, perCast: 1, per: 'target' }], onEnd: [{ do: 'explode', r: 5, dmg: 1.8, knock: 5, fx: 'slam', scale: 'barrier', top: 2.222 }] } },
           ],
         },
       },
@@ -161,7 +161,7 @@ export default {
         },
         upgrades: {
           1: [
-            { id: 'march', name: 'Marching Orders', desc: 'Walk 25% faster while braced. Once a second you shoulder everyone within 3m away: 40% damage and about 3m back.', mods: { onCast: [{ do: 'buff', id: 'haste', dur: 0, power: 0.25 }, { do: 'zone', zone: 'quake', at: 'self', r: 3, dur: 4, withYou: true, onTick: [{ do: 'knock', v: 14, up: 4, tcd: 1 }, { do: 'dmg', dmg: 0.4, tcd: 1 }] }] } },
+            { id: 'march', name: 'Marching Orders', desc: 'Walk 20% faster while braced. When the brace ends you surge up to 8m towards your aim, and what you throw back goes off there.', mods: { set: { endStep: 7.5 }, onCast: [{ do: 'buff', id: 'haste', dur: 0, power: 0.2 }] } },
             { id: 'thorn', name: 'Thorned Wall', desc: '40% of the damage enemies deal to you while you are braced is dealt back to them.', mods: { onHurt: [{ do: 'thorns', share: 0.4 }] } },
             { id: 'breath', name: 'Deep Breath', desc: 'Heal 5% of maximum health now. When the brace ends heal another 5%, up to 15% the more barrier you still have.', mods: { onCast: [{ do: 'heal', pct: 0.05 }], onEnd: [{ do: 'heal', pct: 0.05, scale: 'barrier', top: 3 }] } },
           ],
@@ -228,7 +228,7 @@ export default {
           ],
           3: [
             { id: 'last', name: 'Last Word', desc: 'When the banner falls, fades or is called away it explodes in 9m: 200% damage at once, up to 400% the longer it stood.', mods: { onEnd: [{ do: 'explode', r: 9, dmg: 2, knock: 8, fx: 'slam', scale: 'held', top: 2 }] } },
-            { id: 'marked', name: 'Called Out', desc: 'The banner calls out the enemy within 9m that you hit last, or the one nearest to it. That enemy takes 35% more damage from everyone and cannot dash, leap or blink.', mods: { push: { 'aura.onTick': [{ do: 'status', id: 'vuln', dur: 0.6, power: 0.35, one: true }, { do: 'ground', dur: 0.6, one: true }] } } },
+            { id: 'marked', name: 'Called Out', desc: 'The banner calls out the enemy within 9m that you hit last, or the one nearest to it. That enemy takes 25% more damage from everyone and cannot dash, leap or blink.', mods: { push: { 'aura.onTick': [{ do: 'status', id: 'vuln', dur: 0.6, power: 0.25, one: true }, { do: 'ground', dur: 0.6, one: true }] } } },
             { id: 'renew', name: 'Renewed Vows', desc: 'Near the banner gain a barrier worth 3% of maximum health each second, or 5% while an ally stands within 9m of you.', mods: { push: { 'aura.onAlly': [{ do: 'barrier', pct: 0.015 }, { do: 'barrier', pct: 0.01, if: 'company' }] } } },
           ],
           4: [

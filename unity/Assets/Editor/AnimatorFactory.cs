@@ -31,7 +31,7 @@ namespace Game.EditorTools
             {
                 var state = AddState(machine, clip);
                 if (clip.name == "Idle") machine.defaultState = state;
-                if (clip.name != "Run") continue;
+                if (clip.name != "Run" && clip.name != "Downed") continue; // follow the ground speed
                 state.speedParameterActive = true;
                 state.speedParameter = "MoveSpeed";
             }

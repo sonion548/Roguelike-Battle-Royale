@@ -2,7 +2,7 @@
 // links between two units, shields against projectiles, stored damage, and the damage bonuses hit() asks for.
 import { LIFE, clamp, DT } from '../../shared/constants.js';
 import { startDash } from '../../shared/movement.js';
-import { M_INVULN, addBarrier, hasStatus, hit, hurt, isHostile } from './combat.js';
+import { M_INVULN, M_ROOT, addBarrier, hasStatus, hit, hurt, isHostile } from './combat.js';
 import { areaTick, burst, runEffects, subCtx, subParams } from './abilities.js';
 import { cardHit } from './deck.js';
 import { spawnProjectile } from './entities.js';
@@ -139,11 +139,12 @@ export function updateAttached(m, p, a, dt) {
   if (a.on) {
     const u = a.on;
     if (!alive(u) || a.left <= 0) return true;
-    const d = Math.hypot(u.x - p.x, u.z - p.z);
-    if (d > 40) return true;
+    const o = a.at || p; // `stake`: nailed to a spot instead of to its owner
+    const d = Math.hypot(u.x - o.x, u.z - o.z);
+    if (d > 40 && !e.free) return true;
     if (e.len > 0 && d > e.len && m.time >= a.tugT) {
       a.tugT = m.time + 0.25;
-      dragTo(m, u, p.x, p.z, e.len * 0.8);
+      dragTo(m, u, o.x, o.z, e.len * 0.8);
     }
     const away = d > a.d + 0.02;
     a.d = d;
@@ -153,15 +154,15 @@ export function updateAttached(m, p, a, dt) {
       a.tick += e.tick;
       const dps = e.dps + (a.away ? e.flee : 0);
       a.away = false;
-      m.fx('chain', p.id, p.x, p.y + 1, p.z, u.x, u.y + 1, u.z, 0.2);
+      if (!e.free) m.fx('chain', p.id, o.x, o.y + (a.at ? 0.1 : 1), o.z, u.x, u.y + 1, u.z, 0.2);
       if (dps > 0) hurt(m, p, u, p.dmg * a.c.mul * dps * e.tick, { slot: a.c.slot, crit: false, dot: true, depth: a.c.depth, deploy: false, raw: false });
-      if (alive(u) && e.onTick.length) runEffects(m, e.onTick, a.c, u, u.x, u.y, u.z, null);
+      if (alive(u) && e.onTick.length) runEffects(m, e.onTick, { ...a.c, cast: {} }, u, u.x, u.y, u.z, null);
     }
     return false;
   }
   if (p.travelled - a.from >= e.metres) {
     a.from = p.travelled;
-    runEffects(m, e.onStep, a.c, null, p.x, p.y, p.z, null);
+    runEffects(m, e.onStep, { ...a.c, cast: {} }, null, p.x, p.y, p.z, null);
   }
   return a.left <= 0;
 }
@@ -190,6 +191,19 @@ export function auraSave(m, u) {
   return true;
 }
 export function endAura(m, p, a) {
+  const { endStep } = a.c.P;
+  if (!endStep || !alive(p) || p.dash || p.sm & M_ROOT) return burstAura(m, p, a);
+  // `endStep`: first a rush towards the aim point, stopping just short of it
+  const ex = p.input.ax - p.x;
+  const ez = p.input.az - p.z;
+  const d = Math.hypot(ex, ez) || 1;
+  const go = Math.min(endStep, d - 1.8);
+  if (go < 0.5) return burstAura(m, p, a);
+  m.forceDash(p, ((ex / d) * go) / 0.2, 0, ((ez / d) * go) / 0.2, 0.2, false);
+  m.fx('dash', p.id, p.x, p.y, p.z, p.x + (ex / d) * go, p.y, p.z + (ez / d) * go, 1);
+  m.after(0.25, () => alive(p) && burstAura(m, p, a));
+}
+function burstAura(m, p, a) {
   const P = a.c.P;
   const c = { ...a.c, held: Math.min(1, a.t / Math.max(0.1, P.dur)), soak: Math.min(1, a.soak / (p.maxHp * SOAK_FULL)) };
   if (P.endDmg > 0) {
@@ -218,6 +232,33 @@ export function shareOath(m, u, src, amount) {
 
 // ---- hooks of hit() ----------------------------------------------------------------------------------
 
+// Does this hit come from behind? Behind = in the rear third of the circle the enemy cannot see. `flip`: struck by a shadow
+// that stands on the other side. An enemy with the mark `openback` has no front.
+export function isBehind(m, c, u) {
+  if (c.P.flip || (c.spec && c.spec.P.flip)) return true;
+  if (marksOn(m, c.p, u, 'openback') > 0) return true;
+  const o = c.from || c.p;
+  const ex = o.x - u.x;
+  const ez = o.z - u.z;
+  const d = Math.sqrt(ex * ex + ez * ez);
+  return d > 0.2 && (Math.sin(u.yaw || 0) * ex + Math.cos(u.yaw || 0) * ez) / d < -0.35;
+}
+// The spot right behind an enemy, or null if something solid is there.
+export function behindSpot(m, u, gap) {
+  const x = Math.sin(u.yaw || 0);
+  const z = Math.cos(u.yaw || 0);
+  for (const a of [0, 0.7, -0.7]) {
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    const dx = -(x * ca + z * sa);
+    const dz = -(z * ca - x * sa);
+    const q = { x: u.x + dx * (gap + u.radius), z: u.z + dz * (gap + u.radius), y: 0 };
+    q.y = m.world.groundAt(q.x, q.z, u.y + 1);
+    if (Math.abs(q.y - u.y) < 2.5 && m.world.raycast(u.x, u.y + 1, u.z, dx, 0, dz, gap + u.radius + 0.4, true) < 0) return q;
+  }
+  return null;
+}
+
 // Damage multiplier from the conditional bonuses of an ability.
 export function extraMul(m, c, u) {
   const P = c.P;
@@ -225,6 +266,7 @@ export function extraMul(m, c, u) {
   let k = 1;
   if (P.bonusLow) k *= 1 + P.bonusLow * (1 - Math.max(0, u.hp) / u.maxHp);
   if (P.bonusFresh && m.time - (u.lastHurt ?? -99) > 3) k *= 1 + P.bonusFresh;
+  if (P.bonusBack && isBehind(m, c, u)) k *= 1 + P.bonusBack;
   if (P.bonusLone && !m.nearestHostile(p, u.x, u.y + 1, u.z, 9, [u], false, true)) k *= 1 + P.bonusLone;
   if (P.bonusCross && u.sm & (1 << BURN)) for (let s = 0; s < 4; s++) if (s !== c.slot && marksOn(m, p, u, `lit${s}`)) { k *= 1 + P.bonusCross; break; }
   if (P.tip && Math.hypot(u.x - p.x, u.z - p.z) - u.radius > P.range * 0.65) k *= 1 + P.tip;

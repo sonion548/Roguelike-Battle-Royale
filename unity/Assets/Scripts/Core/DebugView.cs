@@ -12,6 +12,7 @@ namespace Game
         public int tab = -1;
         public float yaw = 999f, pitch, distance; // yaw 999 = leave the camera alone
         public float speed = 1f; // slow motion for effects
+        public float hold;       // stop effects once the next one is this many seconds old
         public bool hud = true;
     }
 
@@ -43,6 +44,7 @@ namespace Game
             ui.HudLayer.visible = m.hud;
             Distance = m.distance;
             run.Context.Fx.Speed = m.speed;
+            run.Context.Fx.HoldAt(m.hold);
             if (m.yaw > 900f) return;
             run.Camera.Yaw = m.yaw;
             run.Camera.Pitch = m.pitch;

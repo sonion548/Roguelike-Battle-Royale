@@ -80,6 +80,21 @@ namespace Game
             { "clank", new FxDef(FxShape.Clank, Palette.Steel, Sfx.Block) },
             { "monster_slam", new FxDef(FxShape.Burst, Palette.Dust, Sfx.Slam, 0.35f, Element.Earth) },
             { "monster_die", new FxDef(FxShape.Burst, Palette.Leaf, Sfx.MonsterDie, 0f, Element.Poison) },
+            // Blackjack
+            { "shuffle", new FxDef(FxShape.Dust, Palette.Bone, Sfx.CardOffer) },
+            { "hand", new FxDef(FxShape.Aura, Palette.Gold, Sfx.CardPick) },
+            { "joker", new FxDef(FxShape.Burst, Palette.Shadow, Sfx.Shadow, 0.2f, Element.Shadow) },
+            { "finale", new FxDef(FxShape.Burst, Palette.Gold, Sfx.Explode, 0.45f, Element.Fire) },
+            { "twentyone", new FxDef(FxShape.Burst, Palette.Gold, Sfx.Explode, 0.45f, Element.Shock) },
+            { "dice", new FxDef(FxShape.Burst, Palette.Bone, Sfx.Impact, 0.2f) },
+            { "dice_small", new FxDef(FxShape.Burst, Palette.Bone, Sfx.Impact) },
+            { "jackpot", new FxDef(FxShape.Pillar, Palette.Gold, Sfx.LevelUp, 0.3f) },
+            { "coin", new FxDef(FxShape.Glint, Palette.Gold, Sfx.Gold) },
+            { "trick", new FxDef(FxShape.Dust, Palette.Shadow, Sfx.Blink) },
+            { "reel", new FxDef(FxShape.Glint, Palette.Gold, Sfx.UiClick) },
+            { "count", new FxDef(FxShape.Glint, Palette.Bone, Sfx.CardPick) },
+            { "stand", new FxDef(FxShape.Burst, Palette.Gold, Sfx.Slam, 0.4f) },
+            { "bust", new FxDef(FxShape.Burst, Palette.Dust, Sfx.UiDeny, 0.1f, Element.Earth) },
             { "drop_land", new FxDef(FxShape.Dust, Palette.Dust, Sfx.Slam, 0.3f) },
         };
 

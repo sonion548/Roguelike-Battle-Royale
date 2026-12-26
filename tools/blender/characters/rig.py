@@ -240,7 +240,8 @@ def simulate(skel, solved_frames, clip, substeps=4):
     dirs = [(rest[i + 1] - rest[i]).normalized() for i in range(len(chain))]
     a0 = skel.bones[anchor][0]
     n = len(solved_frames)
-    stiff, grav, damp = c.get("stiff", 60), c.get("grav", 9), c.get("damp", 7)
+    loose = getattr(clip, "loose", 1.0)  # below 1 the cloth answers later and swings further
+    stiff, grav, damp = c.get("stiff", 60) * loose, c.get("grav", 9), c.get("damp", 7) * loose
     ground = c.get("ground", 0.03)
     dt = 1 / FPS / substeps
 
@@ -301,6 +302,25 @@ def simulate(skel, solved_frames, clip, substeps=4):
                     vel[b + 1] = vel[b + 1].normalized() * 4.5
                 pts[b + 1] = np_
                 prev = (prev @ dirs[b]).rotation_difference(d).to_matrix() @ prev
+    flat = getattr(clip, "flat", None)
+    if flat:  # the body lies on its cape: from flat[0] to flat[1] the cloth comes to rest on the ground under it
+        t0, t1 = flat
+        for i, fr in enumerate(solved_frames):
+            w = min(1.0, max(0.0, (i / FPS - t0) / (t1 - t0)))
+            w = w * w * (3 - 2 * w)
+            if w <= 0:
+                continue
+            q, _ = anch(fr)
+            ps = result[i]
+            down = q @ V((0, 0, -1))
+            down = V((down.x, down.y, 0)).normalized()
+            there = ps[0].copy()
+            old = [v.copy() for v in ps]
+            for b in range(len(chain)):
+                z = max(ground * 0.4, there.z - 0.5 * lens[b])
+                drop = there.z - z
+                there = there + down * math.sqrt(max(0.0, lens[b] ** 2 - drop ** 2)) + V((0, 0, -drop))
+                ps[b + 1] = ps[b] + (old[b + 1] - old[b]).lerp(there - ps[b] if w >= 1 else (there - old[b]), w).normalized() * lens[b]
     if clip.loop:  # close any residual drift
         tail = 6
         end = [q - e for q, e in zip(result[0], result[n - 1])]

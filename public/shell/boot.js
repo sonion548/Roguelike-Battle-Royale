@@ -75,6 +75,16 @@ async function makeSandbox(bridge) {
   return new Sandbox(bridge, data, what);
 }
 
+// Browsers may refuse the pointer, for instance right after Escape. The game sees that by itself and asks for a
+// click, but Unity leaves the refusal unhandled, which would count as a crash.
+function forgiveRefusedLock(canvas) {
+  const request = canvas.requestPointerLock.bind(canvas);
+  canvas.requestPointerLock = (...args) => {
+    const asked = request(...args);
+    return asked?.catch ? asked.catch(() => {}) : asked;
+  };
+}
+
 async function start() {
   progress(0, 'Checking your browser');
   checkBrowser();
@@ -102,6 +112,7 @@ async function start() {
   await loadScript(build.loader);
   const size = build.bytes ? `${(build.bytes / MB).toFixed(0)} MB, kept by your browser for next time` : '';
   const canvas = $('game');
+  forgiveRefusedLock(canvas);
   await window.createUnityInstance(canvas, {
     dataUrl: build.data,
     frameworkUrl: build.framework,

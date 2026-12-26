@@ -13,6 +13,8 @@ namespace Game
         readonly Camera _camera;
         readonly GameBridge _bridge;
         readonly CameraShake _shake;
+        readonly CameraBlockers _blockers;
+        static readonly int ViewTarget = Shader.PropertyToID("_ViewTarget");
         float _distance = 4.6f, _pivotY, _fov = 62f, _punch;
         bool _placed;
 
@@ -26,11 +28,12 @@ namespace Game
         public Vector3 Position => _camera.transform.position;
         public Vector3 Forward => _camera.transform.forward;
 
-        public CameraRig(Camera camera, GameBridge bridge, CameraShake shake)
+        public CameraRig(Camera camera, GameBridge bridge, CameraShake shake, CameraBlockers blockers)
         {
             _camera = camera;
             _bridge = bridge;
             _shake = shake;
+            _blockers = blockers;
         }
 
         public void Turn(Vector2 degrees)
@@ -67,6 +70,7 @@ namespace Game
             float floor = _bridge.HeightAt(position.x, position.z) + Floor;
             if (position.y < floor) position.y = floor;
             _camera.transform.SetPositionAndRotation(position, rotation * Quaternion.Euler(_shake.Angles));
+            Shader.SetGlobalVector(ViewTarget, new Vector4(target.x, _pivotY - 0.6f, target.z, 1f));
             Clearance = Mathf.InverseLerp(0.6f, 1.7f, _distance);
 
             _punch = Mathf.MoveTowards(_punch, 0f, dt * 22f);
@@ -77,7 +81,11 @@ namespace Game
         float Free(Vector3 from, Vector3 dir, float max)
         {
             float hit = _bridge.Raycast(from, dir, max + Skin, true);
-            return hit < 0f ? max : Mathf.Max(0.05f, hit - Skin);
+            float free = _blockers.Free(from, dir, hit < 0f ? max + Skin : hit);
+            return Mathf.Clamp(free - Skin, 0.05f, max);
         }
+
+        // Outside a match nothing is cut open.
+        public static void Release() => Shader.SetGlobalVector(ViewTarget, Vector4.zero);
     }
 }

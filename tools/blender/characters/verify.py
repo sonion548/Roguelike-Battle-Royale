@@ -16,7 +16,7 @@ MON = ["gloop", "stalker", "spitter", "wisp", "golem", "warlord"]
 PROJ = {"card_spade": (0.252, 0.052, 0.35), "card_heart": (0.252, 0.052, 0.35), "card_club": (0.252, 0.052, 0.35), "card_diamond": (0.252, 0.052, 0.35),
         "card_crown": (0.252, 0.052, 0.35), "card_joker": (0.252, 0.056, 0.35), "dice": (0.42, 0.25, 0.30), "coin": (0.21, 0.21, 0.03),
         "chip": (0.24, 0.24, 0.036), "crown": (0.32, 0.245, 0.32), "dove": (0.576, 0.21, 0.50), "bandit": (1.21, 2.01, 0.93)}  # width, height, length in glTF axes
-BONES = {"blackjack": 35}  # the shared 28, one per card of his fan, his coin and his hat
+BONES = {"blackjack": 35, "kestrel": 29}  # the shared 28; one per card of his fan, his coin and his hat; the other four arrows of her volley
 CLIPS = {"Idle", "Run", "Jump", "Fall", "Attack1", "Attack2", "Cast", "Dash", "Hit", "Downed", "Death", "Victory"}
 MCLIPS = {"Idle", "Run", "Attack1", "Hit", "Death"}
 LOOPS = ("Idle", "Run", "Fall", "Downed", "Victory")

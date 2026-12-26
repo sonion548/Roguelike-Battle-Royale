@@ -1,7 +1,7 @@
 // Projectiles, ground zones and deployables: everything on the map that is not a player or a monster.
 import { DT, LIFE } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS } from '../../shared/data/ids.js';
-import { areaTick, burst, markSpot, raySphereCapsule, runEffects, subCtx } from './abilities.js';
+import { areaTick, burst, castProjectile, makeCtx, markSpot, raySphereCapsule, runEffects, subCtx } from './abilities.js';
 import { hit, isHostile, hasStatus } from './combat.js';
 import { collectShields, rimSlide, shielded } from './mechanics.js';
 
@@ -169,6 +169,7 @@ function stepProjectile(m, pr, dt) {
       const P = pr.P;
       pr.dead = true;
       if (owner.life !== LIFE.ALIVE || d > 150) return;
+      if (rally(m, pr.c, P)) return;
       if (P.onCatch && P.onCatch.length) runEffects(m, P.onCatch, pr.c, null, owner.x, owner.y, owner.z, null);
       if (P.orbit > 0) {
         pr.dead = false;
@@ -408,6 +409,23 @@ function strike(m, pr, u, x, y, z, dx, dz) {
   return true;
 }
 
+// `rally`: caught, and at once thrown out again at whatever its owner aims at by then. Every flight is a press of its own;
+// what happens on a catch happens after the last one. True while there is another flight to come.
+function rally(m, c, P) {
+  const n = c.flight || 0;
+  if (!(P.rally > n) || P !== c.P) return false;
+  c.home = (c.home || 0) + 1;
+  if (c.home < P.count) return true; // waits for the other hammer
+  const p = c.p;
+  m.after(0.1, () => {
+    if (p.life !== LIFE.ALIVE) return;
+    const mul = n ? c.mul : c.mul * P.rallyMul;
+    m.playAnim(p, P.anim || 'Attack2', 0.3);
+    castProjectile(m, Object.assign(makeCtx(m, p, c.spec, mul, c.depth, {}), { flight: n + 1, nHit: c.nHit }));
+  });
+  return true;
+}
+
 const ORBIT_R = 3.2;
 // Caught, but not put away: it wheels around its owner and strikes each enemy every 0.6 s.
 function circle(m, pr, owner, dt) {
@@ -538,7 +556,7 @@ export function updateZones(m, dt) {
       q.tk -= dt;
       if (q.tk <= 1e-6) {
         q.tk += P.tick || 0.5;
-        areaTick(m, q.c, q.x, q.y, q.z, q.r, P.tick || 0.5, P.dps || 0, P.heal || 0, P.pull || 0, P.onTick, P.onAlly, q.key, P.stack || 1);
+        areaTick(m, q.c, q.x, q.y, q.z, q.r, P.tick || 0.5, P.dps || 0, P.heal || 0, P.pull || 0, P.onTick, P.onAlly, q.key, P.stack || 1, null, P.core || 0);
       }
       if (P.rim) rimSlide(m, q.c.p, q.x, q.z, q.r, P.rim, q.slid || (q.slid = new Map()));
       q.left -= dt;
@@ -680,8 +698,13 @@ function followOwner(m, d, dt) {
   const o = d.owner;
   let tx = o.x + Math.sin(d.orbit) * 2.2;
   let tz = o.z + Math.cos(d.orbit) * 2.2;
+  if (d.P.hunts) d.prey = m.nearestHostile(o, d.x, d.y + 1, d.z, 22, [], false, true);
   const u = d.prey;
-  if (u && !u.dead && u.life !== LIFE.DEAD && Math.hypot(u.x - o.x, u.z - o.z) < 24) {
+  if (d.P.hunts && u) {
+    // comes up from behind and stays there
+    tx = u.x - Math.sin(u.yaw || 0) * 1.5;
+    tz = u.z - Math.cos(u.yaw || 0) * 1.5;
+  } else if (u && !u.dead && u.life !== LIFE.DEAD && Math.hypot(u.x - o.x, u.z - o.z) < 24) {
     tx = u.x + Math.sin(d.orbit) * 5;
     tz = u.z + Math.cos(d.orbit) * 5;
   } else d.prey = null;
@@ -698,7 +721,7 @@ function followOwner(m, d, dt) {
     d.z += ez * s;
     if (!d.prey) d.yaw = Math.atan2(ex, ez);
   }
-  const gy = m.world.groundAt(d.x, d.z, Math.max(d.y, o.y) + 1) + 1.1;
+  const gy = m.world.groundAt(d.x, d.z, Math.max(d.y, o.y) + 1) + (d.P.mirror ? 0 : 1.1);
   d.y += (gy - d.y) * Math.min(1, dt * 8);
 }
 

@@ -23,7 +23,7 @@ namespace Game
         MatchRunner _run;
         Hud _hud;
         DebugView _debug;
-        bool _loading, _resultShown, _drafting;
+        bool _loading, _resultShown, _resultPending, _drafting;
         float _resultIn = -1f;
         string _queuedMode = "", _shownResult = "";
         string[] _queuedLoadout;
@@ -195,9 +195,18 @@ namespace Game
                 return;
             }
             // The server repeats a result that may have been lost with the connection.
-            if (m.matchId.Length > 0 && m.matchId == _shownResult) return;
+            bool again = m.matchId.Length > 0 && m.matchId == _shownResult;
+            if (again && !_resultPending) return;
             _shownResult = m.matchId;
-            Session.Refresh();
+            _resultPending = m.pending;
+            if (!m.pending) Session.Refresh();
+            if (again)
+            {
+                if (Playing) _ui.Get<ResultsScreen>("results").Fill(m, _run.Context);
+                else _ui.Toast($"Match saved: +{m.xp:N0} experience", Palette.Gold);
+                if (Playing && _run.Decided) _ui.Get<ResultsScreen>("results").MatchOver("");
+                return;
+            }
             if (!Playing)
             {
                 // The match was left before the team was done.

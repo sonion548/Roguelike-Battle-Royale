@@ -31,16 +31,16 @@ def gun(b, B):
     put(sweep([(0, -0.03, 0.060), (0, -0.075, 0.050), (0, -0.080, 0.010), (0, -0.030, -0.010)], [(0.007, 0.006)] * 4, sec=kit.SQUARE, up=(1, 0, 0)), "brass", angle=30)
     put(box(0.086, 0.250, 0.105, 0.020, taper=(0.80, 0.94)).move(0, -0.045, zb), {"": "mustard", "edge": "mustard"}, angle=25, grad=("z", -.1, .1))
     put(lathe([(0.030, -0.09), (0.048, -0.075), (0.052, -0.03), (0.052, 0.0)], 10).xf(fwd).move(0, 0.080, zb), "copper", angle=30)
-    put(lathe([(0.054, 0.0), (0.054, 0.050), (0.040, 0.068), (0.040, 0.20), (0.058, 0.230), (0.058, 0.275), (0.042, 0.285),
-               (0.034, 0.25)], 10).xf(fwd).move(0, -0.155, zb), "copper", angle=30, shade=0.52)
+    put(lathe([(0.054, 0.0), (0.054, 0.050), (0.040, 0.068), (0.040, 0.185), (0.074, 0.240), (0.074, 0.285), (0.056, 0.297),
+               (0.040, 0.25)], 10).xf(fwd).move(0, -0.155, zb), "copper", angle=30, shade=0.52)
     put(lathe([(0.034, 0.262), (0.001, 0.262)], 10).xf(fwd).move(0, -0.155, zb), "e_fire", angle=0, shade=0.35) if False else None
-    put(ball(0.030, 0.012, 0.030, 8, 4).move(0, -0.428, zb), "e_ember", shade=0.5)
+    put(ball(0.041, 0.012, 0.041, 8, 4).move(0, -0.425, zb), "e_ember", shade=0.5)
     # rivet drum under the barrel, magazine side on
     put(lathe([(0.030, -0.052), (0.074, -0.046), (0.080, -0.030), (0.080, 0.030), (0.074, 0.046), (0.030, 0.052)], 10).rot("Y", 90).move(0, -0.125, zb - 0.075), "steel",
         angle=30)
     put(lathe([(0.026, -0.060), (0.026, 0.060)], 6).rot("Y", 90).move(0, -0.125, zb - 0.075), "gold", angle=30)
     # fore grip
-    put(box(0.036, 0.045, 0.120, 0.010).move(0, -0.255, zb - 0.110), "darkleather", angle=25)
+    put(box(0.036, 0.045, 0.165, 0.010).move(0, -0.255, zb - 0.0875), "darkleather", angle=25)
     # pressure gauge and recoil spring on top
     put(lathe([(0.036, 0), (0.040, 0.006), (0.040, 0.022), (0.031, 0.026)], 8).rot("X", 65).move(0, 0.030, zb + 0.066), "brass", angle=25)
     put(lathe([(0.030, 0), (0.028, 0.004)], 8).rot("X", 65).move(0, 0.052, zb + 0.077), "e_yellow", shade=0.7, angle=0)
@@ -98,8 +98,9 @@ def pack(b, B):
     put(lathe([(0.026, 0), (0.026, 0.016), (0.012, 0.026)], 8).rot("X", -90).move(GEAR.x, GEAR.y + 0.014, GEAR.z), "steel", w="Aux", angle=30)
     put(gear(0.058, 6, 0.028, bevel=0).rot("Y", 18).move(0.100, GEAR.y - 0.012, GEAR.z + 0.112), "steel", angle=20)
     # toolbox and spanner
-    put(box(0.200, 0.110, 0.095, 0.014).move(0.0, 0.225, 0.858), {"": "crimson"}, angle=25, w={"Spine": .7, "Chest": .3})
-    put(box(0.060, 0.020, 0.028, 0.0).move(0.0, 0.285, 0.878), "brass", angle=25, w={"Spine": .7, "Chest": .3})
+    # hangs from the boiler, so it belongs to the same bone
+    put(box(0.200, 0.110, 0.095, 0.014).move(0.0, 0.232, 0.872), {"": "crimson"}, angle=25)
+    put(box(0.060, 0.020, 0.028, 0.0).move(0.0, 0.292, 0.892), "brass", angle=25)
 
 
 def gear_hook(sk, out, p):

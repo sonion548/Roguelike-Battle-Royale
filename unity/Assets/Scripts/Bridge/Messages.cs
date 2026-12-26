@@ -127,6 +127,8 @@ namespace Game
         public int xp;
         public string[] unlocked;
         public int masteryWins;
+        public string note = ""; // why something did not count, in words for the player
+        public bool pending;     // not saved yet: the same match comes again with experience and unlocks
     }
 
     // ---- made by public/shell, never by the server

@@ -339,8 +339,9 @@ const drive = (s, secs, how, each) => s.wait(secs, (i) => {
   for (const f of s.foes) {
     const l = dist(f, s.me) || 1;
     const k = how === 'flee' ? 1 : how === 'chase' && l > 2 ? -1 : 0;
-    f.input.mx = (k * (f.x - s.me.x)) / l;
-    f.input.mz = (k * (f.z - s.me.z)) / l;
+    const side = how === 'dodge' ? (Math.sin(s.m.time * 2.3 + f.id) > 0 ? 1 : -1) : 0;
+    f.input.mx = (k * (f.x - s.me.x) - side * (f.z - s.me.z)) / l;
+    f.input.mz = (k * (f.z - s.me.z) + side * (f.x - s.me.x)) / l;
   }
   if (each) each(i);
 });
@@ -462,8 +463,8 @@ test('pushes and pulls move a standing enemy as far as the text says', () => {
   for (const d of [2, 3, 4]) near('Point Blank', push('warden_quakefist:2:2', d, 0, 1)[0], 1, 0.3);
   for (const a of [0, -1.5]) {
     const [far, up] = push('cinder_fireball:1:2', 10, 1, 1.6, { aim: a });
-    near('Concussive Blast', far, 5, 0.8);
-    near('Concussive Blast, height', up, 2, 0.5);
+    near('Concussive Blast', far, 0, 0.5);
+    near('Concussive Blast, height', up, 2.2, 0.4);
   }
   near('Phoenix Dive', push('cinder_phoenix', 9, 2, 1.8, { aim: -2 })[0], 4, 0.8);
   for (const a of [-3, -5]) {
@@ -478,7 +479,7 @@ test('pushes and pulls move a standing enemy as far as the text says', () => {
   d.wait(0.9, () => aim(d.me, c));
   const x = d.foes[0].x;
   d.wait(3, () => aim(d.me, c));
-  near('Rising Draught, a second', (x - d.foes[0].x) / 3, 1, 0.25);
+  near('Rising Draught, the landing', 13 - 2 - 0 - (x - 6) - 5, 4, 1.2);
   const q = scene(['cinder_pyreheart:2:2'], [[5.5, 0, 'warden']]);
   q.press(3);
   q.wait(4);
@@ -497,17 +498,6 @@ test('stuns and roots last as long as the text says', () => {
     s.wait(4, () => (held += hasStatus(s.foes[0], 'stun') || hasStatus(s.foes[0], 'root') ? 0.05 : 0));
     assert.ok(Math.abs(held - secs) <= 0.11, `${key}: held ${held.toFixed(2)}s, the text says ${secs}s`);
   }
-});
-
-test('Marching Orders keeps a chaser out of hammer reach for a good part of the brace', () => {
-  const t = (key) => {
-    const s = scene([key], [[4, 0, 'warden']]);
-    let close = 0;
-    s.press(2, { x: -20, y: s.me.y, z: 0 });
-    drive(s, 4, 'chase', () => (close += dist(s.me, s.foes[0]) < 3.6 ? 0.05 : 0));
-    return close;
-  };
-  assert.ok(t('warden_bastion:1:0') < t('warden_bastion') * 0.75, `${t('warden_bastion:1:0').toFixed(2)}s against ${t('warden_bastion').toFixed(2)}s`);
 });
 
 test('Safe Harbour rises where the step ends and never lets go of those inside', () => {
@@ -551,15 +541,6 @@ test('Runaway turns fast enough to hit the same enemy again', () => {
   s.press(2);
   s.wait(1.6, () => aim(s.me, s.foes[0]));
   assert.ok(s.hits().length >= 2, `${s.hits().length} hits`);
-});
-
-test('Stormpath strikes on its way back, even a runner', () => {
-  for (const how of ['stand', 'flee']) {
-    const s = scene(['warden_throw:4:0'], [[8, 0, 'warden']]);
-    s.press(1);
-    drive(s, 1.8, how);
-    assert.ok(s.hits().filter((h) => h.v > 1.5).length === 2, `${how}: ${s.hits().map((h) => h.v.toFixed(1)).join(' ')}`);
-  }
 });
 
 test('Hungry Embers never leaves the enemy you aim at for a bystander', () => {
@@ -610,6 +591,183 @@ test('the last wave of War Drum trips, the others do not', () => {
   let at = 0;
   s.wait(1.2, () => !at && hasStatus(s.foes[0], 'stun') && (at = s.hits().length));
   assert.equal(at, 3, 'with the third wave');
+});
+
+// ---- faults the third critic found -------------------------------------------------------------------------------
+
+test('one press pushes an enemy once and pulls it once', () => {
+  const moved = (keys, slot, at, secs = 3) => {
+    const s = scene(keys, [[at, 0.01]]);
+    const f = s.foes[0];
+    const from = { x: f.x, z: f.z };
+    s.press(slot);
+    s.wait(secs);
+    return dist(f, from);
+  };
+  const rebound = moved(['warden_quakefist:2:1'], 0, 3);
+  for (const more of [['warden_quakefist:4:0'], ['warden_quakefist:4:0', 'warden_quakefist:1:0'], ['warden_quakefist:4:2']]) {
+    const d = moved(['warden_quakefist:2:1', ...more], 0, 3);
+    assert.ok(d < rebound + 0.6 && d < 2, `Rebound with ${more}: ${d.toFixed(1)}m, alone ${rebound.toFixed(1)}m`);
+  }
+  for (const d of [8, 12, 16]) assert.ok(moved(['cinder_fireball:3:1', 'cinder_fireball:4:1'], 1, d) < 2.2, `Implosion with Barrage at ${d}m`);
+  // but a new press pushes anew, and so does every step of Living Mountain
+  const s = scene(['warden_quakefist:2:1'], [[8, 0]]);
+  for (let i = 0; i < 2; i++) {
+    const x = s.foes[0].x;
+    s.press(0);
+    s.wait(1.6);
+    assert.ok(x - s.foes[0].x > 0.3, `press ${i + 1}`);
+  }
+});
+
+test('Aftershock runs along the ground when aimed at somebody close, with every overhead blow', () => {
+  for (const near of [1.8, 2.5]) {
+    const s = scene(['warden_hammer:2:0'], [[near, 0, 'warden'], [12, 0, 'warden']]);
+    s.press(0, s.foes[0], 1.6);
+    s.wait(0.6);
+    assert.equal(s.hits(s.foes[1]).length, 1, `aimed ${near}m ahead, the one at 12m`);
+    assert.ok(s.m.log.some((e) => e.s === 'clank' && e.a === s.me.id), 'announced by a glint');
+  }
+});
+
+test('Restless Iron flies three times, follows the aim and lands in the hand once', () => {
+  const s = scene(['warden_throw:4:0', 'warden_throw:3:2', 'warden_throw:1:0'], [[8, 0, 'warden'], [0, 8, 'warden']]);
+  s.press(1);
+  const cd = s.me.cds[1];
+  s.wait(0.3);
+  s.wait(3, () => aim(s.me, s.foes[1]));
+  assert.deepEqual(s.hits().map((h) => +h.v.toFixed(1)), [1.6, 1.6], 'the first flight');
+  assert.deepEqual(s.hits(s.foes[1]).map((h) => +h.v.toFixed(1)), [0.8, 0.8, 0.8, 0.8], 'the other two');
+  assert.ok(Math.abs(cd - 3.3 - s.me.cds[1] - 1.5) < 0.12, `Magnet Grip took ${(cd - 3.3 - s.me.cds[1]).toFixed(1)}s off`);
+  const two = scene(['warden_throw:4:0', 'warden_throw:3:0'], [[8, 0, 'warden']]);
+  two.press(1);
+  let most = 0;
+  two.wait(4, () => (most = Math.max(most, two.m.projectiles.length)));
+  assert.equal(most, 2, 'a pair stays a pair');
+  assert.equal(two.m.projectiles.length, 0);
+});
+
+test('Marching Orders carries the end of the brace to the enemy', () => {
+  const blow = (key, at) => {
+    const s = scene([key], [[at, 0, 'warden']]);
+    s.press(2, { x: -20, y: s.me.y, z: 0 });
+    s.wait(0.6);
+    put(s.m, s.foes[0], s.me.x + at, 0);
+    s.press(2);
+    s.wait(0.5);
+    return [s.sum(), dist(s.me, s.foes[0])];
+  };
+  for (const at of [3, 8, 11]) assert.ok(blow('warden_bastion:1:0', at)[0] >= 0.59, `reaches ${at}m`);
+  assert.equal(blow('warden_bastion', 8)[0], 0, 'without it 8m is too far');
+  const s = scene(['warden_bastion:1:0', 'warden_bastion:3:1'], [[30, 0]]);
+  s.press(2, { x: -20, y: s.me.y, z: 0 });
+  s.wait(5.7);
+  assert.ok(hasStatus(s.me, 'haste') && s.me.auras.length === 1, 'as long as Living Stone lasts');
+});
+
+test('Cash In burns up at most 180%, and does not go to waste with Combustion', () => {
+  const sum = (keys) => {
+    const s = scene(['cinder_bolt', ...keys], [[10, 0, 'warden']]);
+    s.press(1);
+    s.wait(5);
+    return s.sum();
+  };
+  const plain = scene(['cinder_bolt:3:0', 'cinder_fireball'], [[10, 0, 'warden']]);
+  plain.press(1);
+  plain.wait(1);
+  assert.ok(plain.hits().some((h) => Math.abs(h.v - 1.8) < 0.03), plain.hits().map((h) => h.v.toFixed(2)).join(' '));
+  const more = sum(['cinder_bolt:3:0', 'cinder_fireball:3:2']) - sum(['cinder_fireball:3:2']);
+  assert.ok(Math.abs(more - 0.6) < 0.05, `with Combustion ${more.toFixed(2)}`);
+});
+
+test("Dragon's Hiccup finds a dodging enemy", () => {
+  let hits = 0;
+  for (const d of [5, 8]) {
+    const s = scene(['cinder_flamelash:4:2'], [[d, 0, 'warden']]);
+    s.foes[0].maxHp = s.foes[0].hp = 1e6;
+    for (let i = 0; i < 200; i++) {
+      drive(s, 0.05, 'dodge');
+      aim(s.me, s.foes[0], BTN.PRIMARY);
+    }
+    hits += s.hits().filter((h) => Math.abs(h.v - 1.9) < 0.03).length;
+  }
+  assert.ok(hits >= 9, `${hits} of 12`);
+});
+
+test('Concussive Blast leaves enemies inside your own later upgrades', () => {
+  for (const late of ['cinder_fireball:4:0', 'cinder_fireball:3:0']) {
+    const [a, b] = [[late], ['cinder_fireball:1:2', late]].map((keys) => {
+      const s = scene(keys, [[10, 0, 'warden']]);
+      s.foes[0].maxHp = s.foes[0].hp = 1e6;
+      s.press(1);
+      s.wait(6);
+      return s.sum();
+    });
+    assert.ok(b > a - 0.35, `${late}: ${a.toFixed(1)} alone, ${b.toFixed(1)} with it`);
+  }
+});
+
+test('Rising Draught holds a runner twice as long', () => {
+  const inside = (key) => {
+    const s = scene([key], [[21, 0, 'warden']]);
+    let t = 0;
+    s.press(3, { x: 8, y: s.me.y, z: 0 });
+    s.wait(4, () => {
+      const z = s.m.zones[0];
+      aim(s.me, { x: 8, y: s.me.y, z: 0 });
+      if (!z || !z.active) return;
+      s.foes[0].input.mx = 1;
+      t += Math.abs(s.foes[0].x - z.x) < 7.3 ? 0.05 : 0;
+    });
+    return t;
+  };
+  const [with_, without] = [inside('cinder_firestorm:1:0'), inside('cinder_firestorm')];
+  assert.ok(with_ > without * 2, `${with_.toFixed(2)}s against ${without.toFixed(2)}s`);
+});
+
+test('Hot Landing lies exactly where you arrive, whichever way you look', () => {
+  const s = scene(['cinder_flamestep:2:2'], [[-15, 0, 'warden']]);
+  s.me.input.mx = 1;
+  s.press(2, { x: -20, y: s.me.y, z: 0 });
+  s.me.input.mx = 0;
+  const mine = s.m.deploys.find((d) => d.trap);
+  assert.ok(dist(mine, s.me) < 0.3, `${dist(mine, s.me).toFixed(1)}m away`);
+});
+
+test('what counts "each enemy hit" of a charge counts nobody twice with Breach', () => {
+  const s = scene(['warden_charge:3:0', 'warden_charge:2:2'], [[5, 0, 'warden']]);
+  s.press(2);
+  s.wait(0.6);
+  assert.ok(Math.abs(s.me.rec.barrier / s.me.maxHp - 0.13) < 0.01, `Rallying Charge ${(s.me.rec.barrier / s.me.maxHp).toFixed(2)}`);
+  const a = scene(['warden_charge:4:2', 'warden_charge:2:2'], [[5, 0, 'warden']]);
+  a.press(2);
+  a.wait(0.6);
+  assert.ok(Math.abs(a.me.rec.barrier / a.me.maxHp - 0.14) < 0.01, `Aegis Reborn ${(a.me.rec.barrier / a.me.maxHp).toFixed(2)}`);
+});
+
+test('Talons lets go of nobody: the landing leaves the carried enemy at your feet', () => {
+  const s = scene(['cinder_phoenix:2:1'], [[4, 0, 'warden'], [11, 2, 'warden']]);
+  s.press(2, { x: 2, y: s.me.y, z: 0 });
+  s.wait(1.6);
+  assert.ok(dist(s.me, s.foes[0]) < 2, `carried ${dist(s.me, s.foes[0]).toFixed(1)}m away`);
+  assert.ok(dist(s.me, s.foes[1]) > 3.5, `the other ${dist(s.me, s.foes[1]).toFixed(1)}m`);
+});
+
+test('a quick second tap is kept until the first use lets you act', () => {
+  for (const [key, slot] of [['cinder_fireball:2:1', 1], ['cinder_sunlance:3:2', 1], ['warden_charge:2:1', 2]]) {
+    for (const gap of [0.1, 0.2, 0.35]) {
+      const s = scene([key], [[14, 0, 'warden']], { human: [true] });
+      const casts = () => s.me.rec.casts || 0;
+      const n = casts();
+      s.press(slot);
+      s.wait(gap - 0.05);
+      s.press(slot);
+      s.wait(1);
+      assert.equal(casts() - n, 2, `${key}, ${gap}s later`);
+      s.wait(1);
+      assert.equal(casts() - n, 2, 'and no third');
+    }
+  }
 });
 
 const only = process.argv[2];

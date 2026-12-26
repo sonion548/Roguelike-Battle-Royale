@@ -193,7 +193,7 @@ def build():
         rr = [0.004 + 0.009 * (0.5 + 0.5 * math.sin(kit.TAU * i / m)) for i in range(m)]
         b.add(sweep(ring, [(q * 0.55, q) for q in rr], n=4, up=(0, 0, 1), closed=True).rot("X", tl).rot("Y", 18 * (1 - 2 * k_)).move(*A), "e_cyan" if k_ else "water", "Aux", name="orb", angle=50,
               shade=0.55, ao=0)
-    skel = Human(B, cloth=dict(anchor="Head", stiff=24, grav=6, damp=5.0, back=0.10, top=0.35, ground=0.07), weapon_driven=True, haft=(-0.90, 1.0), hooks={"Aux": orb_hook})
+    skel = Human(B, cloth=dict(anchor="Head", stiff=24, grav=6, damp=5.0, back=0.10, top=0.35, ground=0.07), weapon_driven=True, haft=(-0.90, (-0.07, 0.67), (0.07, 0.67), 1.02), hooks={"Aux": orb_hook})
     return b, skel, clips.maren()
 
 

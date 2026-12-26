@@ -87,7 +87,7 @@ export class Sandbox {
   }
 
   view(v) {
-    this.send({ t: '_view', page: '', dialog: '', tab: -1, sound: '', yaw: 999, pitch: 0, distance: 0, hud: true, held: '', speed: 1, ...v });
+    this.send({ t: '_view', page: '', dialog: '', tab: -1, sound: '', yaw: 999, pitch: 0, distance: 0, hud: true, held: '', speed: 1, hold: 0, ...v });
   }
 
   open() {
@@ -96,10 +96,10 @@ export class Sandbox {
     else this.match();
   }
 
-  repeat(seconds, fn, menu = false) {
-    fn();
+  repeat(seconds, fn, menu = false, first = 0) {
+    if (!first) fn();
     if (menu) setInterval(fn, seconds * 1000);
-    else this.loops.push({ every: seconds, left: seconds, fn });
+    else this.loops.push({ every: seconds, left: first || seconds, fn });
   }
 
   screen(id) {
@@ -171,6 +171,10 @@ export class Sandbox {
       const at = list[Number(this.extra) || 0];
       return [at.x + (this.kind === 'camp' ? at.r + 6 : 2.4), at.z];
     }
+    if (this.kind === 'lens' && this.id !== 'body') {
+      const p = w.props.filter((q) => q.type === this.id)[Number(this.extra.split('/')[1]) || 0];
+      return [p.x - 1, p.z + (Number(this.extra.split('/')[0]) || 4.2)];
+    }
     let best = [0, 0];
     let score = -1e9;
     for (let i = 0; i < 2600; i++) {
@@ -237,10 +241,12 @@ export class Sandbox {
     const d = this.data;
     const show = (v) => setTimeout(() => this.view({ yaw: 0, pitch: -8, ...v }), 300);
     switch (this.kind) {
-      case 'fx':
-        // The third part is the speed: fx:explode:0.2 is slow motion.
-        show({ hud: false, speed: Number(this.extra) || 1 });
-        this.repeat(1.6 / (Number(this.extra) || 1), () => {
+      case 'fx': {
+        // The third part is the speed: fx:explode:0.2 is slow motion. With @ it is an age: fx:explode:@0.1 plays the
+        // effect once and stops it when it is 0.1 s old.
+        const hold = this.extra.startsWith('@') ? Number(this.extra.slice(1)) : 0;
+        show({ hud: false, speed: Number(this.extra) || 1, hold });
+        this.repeat(hold ? 1e6 : 1.6 / (Number(this.extra) || 1), () => {
           // Where it happens in a match: on the player, or some way ahead.
           if (WARNINGS[this.id]) {
             this.fx(this.id, this.at(1, 5), this.at(1, 12), WARNINGS[this.id]);
@@ -248,8 +254,9 @@ export class Sandbox {
           } else if (FROM_PLAYER.includes(this.id)) this.fx(this.id, this.at(0, 0, 1.1), this.at(2.4, 11, 1.1), this.id.startsWith('cone') ? 7 : 3);
           else if (ON_PLAYER.includes(this.id)) this.fx(this.id, this.at(0, 0, 0.1), this.at(0, 0, 0.1), 3);
           else this.fx(this.id, this.at(2.6, 9, 0.5), this.at(5, 13, 1.1), 3);
-        });
+        }, false, hold ? 2 : 0);
         break;
+      }
       case 'projectile':
         show({ hud: false });
         this.repeat(1.4, () => {
@@ -297,6 +304,11 @@ export class Sandbox {
       case 'biome':
       case 'arena':
         show({ hud: false, yaw: Number(this.extra) || 0, pitch: -4, distance: 6 });
+        break;
+      case 'lens':
+        // What the camera does when a prop (lens:tent:4.2/0 = metres behind you / which one) or a body is where it wants to be.
+        show({ hud: false, pitch: -4 });
+        if (this.id === 'body') this.add(KIND.PLAYER, 0, 1, -4, { hp: 100 });
         break;
       case 'camp':
         show({ hud: this.id === '', yaw: 270, pitch: -8 });
@@ -530,6 +542,7 @@ export function listAll(data) {
     Biomes: [...of('biome', Object.keys(BIOME).map((b) => b.toLowerCase())), 'arena'],
     Camps: ['camp:1', 'camp:2', 'camp:3'],
     Chests: ['chest:0', 'chest:1', 'chest:2'],
+    Camera: ['lens:tent', 'lens:hut', 'lens:tower', 'lens:oak', 'lens:pine', 'lens:wall', 'lens:body'],
     Characters: of('char', data.CHAR_IDS),
     Monsters: of('monster', data.MONSTER_IDS),
     Effects: of('fx', data.FX_IDS),

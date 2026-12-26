@@ -28,7 +28,7 @@ export default {
             { id: 'pierce', name: 'White-hot Core', desc: 'Bolts go through 2 enemies, dealing 25% more for each one passed, and their burn is hotter: 50% damage per second.', mods: { set: { pierce: 2, pierceRamp: 0.25 }, onHit: [{ do: 'status', id: 'burn', dur: 3, power: 0.5 }] } },
           ],
           3: [
-            { id: 'cash', name: 'Cash In', desc: 'Every 5th hit, counted once per enemy and attack, and the first hit of your secondary on an enemy burn up the fire on its target at once: up to 135% damage in 3m.', mods: { onHit: [{ do: 'detonate', id: 'burn', dmg: 0.45, r: 3, every: 5, cap: 2 }], other: { slot: 1, onHit: [{ do: 'detonate', id: 'burn', dmg: 0.45, r: 3, cap: 2, perCast: 1, per: 'target' }] } } },
+            { id: 'cash', name: 'Cash In', desc: 'Every 5th hit, and the first hit of your secondary on each enemy, set off the whole fire on it at once: up to 180% damage in 3m, or 60% if nothing burns. An attack counts once for each enemy.', mods: { onHit: [{ do: 'detonate', id: 'burn', dmg: 0.45, r: 3, every: 5, cap: 2 }], other: { slot: 1, onHit: [{ do: 'detonate', id: 'burn', dmg: 0.45, r: 3, cap: 2, orDmg: 0.6, perCast: 1, per: 'target' }] } } },
             { id: 'litter', name: 'Rolling Coals', desc: 'Once a second a bolt drops a glowing coal that rolls after the nearest enemy and bursts for 45% damage in 2m, leaving a small fire for 2s.', mods: { onEnd: [{ do: 'shards', projectile: 'ember', count: 1, dmg: 0.45, speed: 9, range: 14, r: 0.4, homing: 6, splash: 2, arm: 0.25, up: 0.3, icd: 1, onEnd: [{ do: 'zone', zone: 'fire', r: 1.8, dur: 2, dps: 0.2, onTick: KINDLES }] }] } },
             { id: 'fever', name: 'Fever Pitch', desc: 'Your bolts come back 30% faster while an enemy near you burns, and 10% faster for each further one, up to 60%.', mods: { onHit: [{ do: 'buff', id: 'swift', dur: 2, power: 0.3, scale: 'burning', top: 2 }] } },
           ],
@@ -62,7 +62,7 @@ export default {
           4: [
             { id: 'blue', name: 'Blue Flame', desc: 'Your breath narrows to a cutting beam: 26m of reach, straight through everything in line, at 250% damage per second. Attack speed makes it cut faster.', mods: { set: { kind: 'beam', range: 26, r: 0.8, dur: 4, tick: 0.2, dmg: 0.5, pierce: 9, fx: 'beam_fire', moveMul: 0.8 }, with: { wide: { add: { r: 0.9 } }, tongue: { set: { tip: 0 }, mul: { dmg: 1.12 } } } } },
             { id: 'wild', name: 'Wildfire', desc: 'Your burn jumps to enemies within 6m of the target. With nobody to jump to it feeds on itself instead, up to 90% damage per second. Kills explode for 200% in 5m.', mods: { onHit: [{ do: 'spread', id: 'burn', r: 6, icd: 0.5, lone: 0.15, loneMax: 0.9 }], onKill: [{ do: 'explode', r: 5, dmg: 2, fx: 'fire_burst' }] } },
-            { id: 'hiccup', name: "Dragon's Hiccup", desc: 'Every 8th breath also coughs up a fireball that explodes for 190% damage in 4m.', mods: { onCast: [{ do: 'shards', projectile: 'fireball', count: 1, dmg: 1.9, splash: 4, speed: 30, range: 28, aim: 'forward', every: 8 }] } },
+            { id: 'hiccup', name: "Dragon's Hiccup", desc: 'Every 8th breath also coughs up a fireball that turns after burning enemies and explodes for 190% damage in 4m.', mods: { onCast: [{ do: 'shards', projectile: 'fireball', count: 1, dmg: 1.9, splash: 4, speed: 30, range: 28, aim: 'forward', homing: 9, seek: 'burn', every: 8 }] } },
           ],
         },
       },
@@ -76,7 +76,7 @@ export default {
           1: [
             { id: 'line', name: 'Line Drive', desc: 'Flies flat and twice as fast, with 30% more critical chance.', mods: { set: { gravity: 0 }, mul: { speed: 2 }, add: { critAdd: 0.3 } } },
             { id: 'slag', name: 'Slag', desc: 'Leaves a pool of slag for 4s that deals 75% damage per second. Its grip is heavy: enemies in it cannot dash, leap or blink.', mods: { onEnd: [{ do: 'zone', zone: 'fire', r: 4, dur: 4, dps: 0.75, onTick: [...KINDLES, { do: 'ground', dur: 0.7 }] }] } },
-            { id: 'concuss', name: 'Concussive Blast', desc: 'The explosion throws enemies about 5m away and 2m into the air. Stand in it yourself and it launches you the same way, unharmed.', mods: { set: { knock: 17, knockUp: 12 }, onEnd: [{ do: 'launch', r: 4, v: 17, up: 12 }], with: { implode: { set: { knockUp: 10 } }, barrage: { set: { knock: 4, knockUp: 3 } } } } },
+            { id: 'concuss', name: 'Concussive Blast', desc: 'The explosion throws enemies 2m straight up, where they hang for almost a second. Aim at your feet and it launches you 5m away, unharmed.', mods: { set: { knock: 2, knockUp: 12 }, onEnd: [{ do: 'launch', r: 4, v: 17, up: 12 }], with: { implode: { set: { knockUp: 10 } } } } },
           ],
           2: [
             { id: 'cluster', name: 'Cluster Ember', desc: 'The explosion throws out 6 embers that hunt enemies within 9m for 70% damage each, two per enemy at most.', mods: { onEnd: [{ do: 'shards', projectile: 'ember', count: 6, dmg: 0.7, speed: 18, range: 14, homing: 9, arm: 0.2, up: 0.4, cap: 2 }] } },
@@ -85,7 +85,7 @@ export default {
           ],
           3: [
             { id: 'roll', name: 'Rolling Inferno', desc: 'The fireball rolls flat through up to 6 enemies and explodes at your aim point, hitting each only once. It leaves a trail of fire for 3s: 45% damage per second.', mods: { set: { pierce: 6, gravity: 0, endAim: true, trail: { zone: 'fire', r: 2.2, dur: 3, dps: 0.45, onTick: KINDLES } } } },
-            { id: 'implode', name: 'Implosion', desc: 'Explodes 2m wider and sucks enemies 1 to 2m towards its centre instead.', mods: { add: { splash: 2 }, set: { knock: -13, knockUp: 2 } } },
+            { id: 'implode', name: 'Implosion', desc: 'Explodes 2m wider and sucks enemies up to 2m towards its centre instead.', mods: { add: { splash: 2 }, set: { knock: -13, knockUp: 2 } } },
             { id: 'combust', name: 'Combustion', desc: 'Everyone in the blast burns out at once: their whole fire goes off for up to 280% damage instead of burning for 4s. Once per enemy and throw.', mods: { onHit: [{ do: 'detonate', id: 'burn', dmg: 0.7, perCast: 1, per: 'target' }] } },
           ],
           4: [
@@ -186,7 +186,7 @@ export default {
         params: { zone: 'firestorm', range: 38, r: 7, delay: 0.7, dur: 6, tick: 0.5, dmg: 0.6, dps: 0.95, drift: 2, anim: 'Cast', lock: 0.4, onTick: [{ do: 'status', id: 'burn', dur: 2, power: 0.2 }] },
         upgrades: {
           1: [
-            { id: 'draught', name: 'Rising Draught', desc: 'The storm drags enemies about 1m a second towards its centre.', mods: { set: { pull: 6 } } },
+            { id: 'draught', name: 'Rising Draught', desc: 'The landing sucks everyone inside up to 4m towards the centre, and the storm drags them on by 1m a second. In the inner 3m it burns 35% hotter.', mods: { set: { knock: -10, pull: 6, core: 0.35 } } },
             { id: 'choke', name: 'Choking Smoke', desc: 'The smoke swallows enemy projectiles that fly into the storm. Enemies inside deal 20% less damage until 3s after they get out.', mods: { set: { blocks: true }, onTick: [{ do: 'status', id: 'weak', dur: 3, power: 0.2 }] } },
             { id: 'stoked', name: 'Stoked', desc: 'Casting it stokes you for 7s: primary attacks come back 30% faster while one enemy near you burns, up to 55% with four.', mods: { onCast: [{ do: 'buff', id: 'swift', dur: 7, power: 0.3 }], onTick: [{ do: 'buff', id: 'swift', dur: 2, power: 0.3, scale: 'burning', top: 1.84, icd: 0.5 }] } },
           ],

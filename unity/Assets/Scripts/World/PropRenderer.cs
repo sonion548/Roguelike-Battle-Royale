@@ -17,7 +17,7 @@ namespace Game
             public Matrix4x4[] Instances;
             public int[] Start; // first instance of each square; one extra entry closes the last run
             public float DrawDistance;
-            public Batch Near, Far;
+            public Batch Close, Near, Far;
         }
 
         // Collects matrices and draws whenever the buffer is full.
@@ -67,6 +67,7 @@ namespace Game
         readonly float[] _distance;
         readonly bool[] _visible;
         readonly List<Layer> _layers = new List<Layer>();
+        readonly Dictionary<Material, Material> _seeThrough = new Dictionary<Material, Material>();
         readonly Plane[] _frustum = new Plane[6];
 
         public float DistanceScale { get; set; } = 1f;
@@ -121,9 +122,25 @@ namespace Game
                 Instances = instances,
                 Start = start,
                 DrawDistance = Mathf.Clamp(50f + size * 42f, 95f, 430f),
+                Close = new Batch(model.Near, SeeThrough(model.Material), size > 1.2f),
                 Near = new Batch(model.Near, model.Material, size > 1.2f),
                 Far = new Batch(model.Far, model.Material, false),
             });
+        }
+
+        // The same look, but it dissolves where it would hide the player.
+        Material SeeThrough(Material source)
+        {
+            if (_seeThrough.TryGetValue(source, out var copy)) return copy;
+            copy = new Material(source);
+            copy.EnableKeyword("_SEE_THROUGH");
+            _seeThrough[source] = copy;
+            return copy;
+        }
+
+        public void Dispose()
+        {
+            foreach (var copy in _seeThrough.Values) Object.Destroy(copy);
         }
 
         int SquareAt(float x, float z)
@@ -153,8 +170,9 @@ namespace Game
                 {
                     int count = layer.Start[s + 1] - layer.Start[s];
                     if (count == 0 || !_visible[s] || _distance[s] > limit) continue;
-                    (_distance[s] < lodDistance ? layer.Near : layer.Far).Add(layer.Instances, layer.Start[s], count);
+                    (_distance[s] < 8f ? layer.Close : _distance[s] < lodDistance ? layer.Near : layer.Far).Add(layer.Instances, layer.Start[s], count);
                 }
+                layer.Close.Flush();
                 layer.Near.Flush();
                 layer.Far.Flush();
             }
