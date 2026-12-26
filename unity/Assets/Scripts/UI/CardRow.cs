@@ -67,7 +67,7 @@ namespace Game
             Ui.Text(top, IntText.Get(index + 1), "key-cap inline");
             var middle = Ui.Box(card, "row card-middle");
             var ability = c.slot >= 0 ? _run.Loadout(c.slot) : null;
-            Ui.Icon(middle, ability != null ? GlyphData.ForAbility(ability) : c.icon, "card-glyph").Color = color;
+            Ui.Icon(middle, ability == null ? c.icon : UpgradeGlyphs.Icons.ContainsKey(c.id) ? c.id : GlyphData.ForAbility(ability), ability != null ? "card-glyph upgrade" : "card-glyph").Color = color;
             var names = Ui.Box(middle, "card-names");
             Ui.Text(names, c.name, "card-name");
             if (ability != null) Ui.Text(names, ability.name, "text small muted");

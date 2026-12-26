@@ -1,0 +1,282 @@
+# One icon per upgrade: four tiers of three options, in the order of shared/data.
+# main -bottomright _bottomleft ^topright 'topleft =behind; 2x 3x fan; %90 turn; ~r colour; Blackjack's cards are added by build.py
+## warden_hammer
+longhammer | hammer ^dizzy | barrier -hammer
+shockwave ^hammer | crackshield -hammer | angry -up
+millstone | bell -skull | blood -hammer
+fissure ^hammer | cycle -hammer | axe -skull
+## warden_quakefist
+2xwave ^fist | tripped -fist | bigfist
+fissure | wave ^returnarrow | fist =blast
+eruption | shackle -boulder | clock -fist
+plates | wave -target | drum
+## warden_throw
+magnet -hammer | gash -hammer | hammer%200 ^dizzy
+bounce -hammer | rope -hammer | rivet -flame
+2xhammer | meteor -hammer | barrier ^hammer
+hammer =cycle | wheel -hammer | bighammer
+## warden_chainhook
+barbs | longchain | ballchain
+net | windup -fist | nail -footprint
+mat | barrier -chain | 2xgrapple
+tornado -chain | door -grapple | chain =cycle
+## warden_charge
+helm -barrier | ram | boots -wind
+ridge | boots -returnarrow | crackwall
+banner -barrier | nohand -boots | pin
+bolt -boots | bull | dome -boots
+## warden_bastion
+boots -up | thornshield | lungs -healheart
+shield -friend | shout | shockwave ^shield
+blast -shield | stoneman | counterweight -hammer
+nohand -shield | rampart | dome
+## warden_titanfall
+crater -flame | spring -barrier | falcon -target
+boulder ^rocks | crackshield -boulder | angry -flame
+shockwave -clock | implode | crown -healheart
+volcano | crown -axe | mountain
+## warden_oathbanner
+drum -hammer | banner -snow | banner -boots
+bannerspike | banner -flame | shieldwall
+banner =blast | target -banner | barrier ^banner
+2xbanner | stormcloud -banner | nohand -banner
+## kestrel_longshot
+arrowdown -feather | target -star | boots -clock
+pierce | bigarrow | shackle -arrow
+distance | boots ^arrow | splinters
+rainarrows -target | beam -arrow | 2xarrow -wing
+## kestrel_rattlebow
+curve -feather | feather -boots | stitches
+bounce -arrow | drum -arrow | blood ^dart
+leap -dart | angry -dart | quiver
+fanarrows | pinwheel -dart | rope ^dart
+## kestrel_volley
+recoil | fanarrows -down | wing -lock
+fanarrows -return2 | caltrops | tally -arrow
+returnarrow -arrow | target -crackshield | wind -bricks
+feather ^3xarrow | bigarrow =blast | bomb -arrow
+## kestrel_headwind
+bricks -dizzy | stopshot | friend -wind
+loadedarrow -wind | thermal | 3xarrow -wind
+gash -wind | lungs -wind | cycle -wind
+tornado | windwall | wing -wind
+## kestrel_windstep
+footprint -arrow | leap -rocks | shackle -cross
+barrier -wind | falcon -gash | dust -eye
+arrow -boots | boots =wind | clock -wind
+tornado -footprint | scarecrow | compass
+## kestrel_kitejump
+blast -kite | feather -healheart | kite
+rainfeathers | falcon -down | bow -clock
+kite -return2 | wing -barrier | eye -target
+rainarrows -kite | stormcloud -kite | cloud -kite
+## kestrel_arrowfall
+rainarrows -footprint | nail -raindrop | cloud -stopshot
+cloud -up | eye -raindrop | target -raindrop
+bow -raindrop | clock -arrowdown | hail
+bigcloud | cloud -boots | bigarrow%135 -crater
+## kestrel_fullgale
+boots ^up -wind | blast -wind | cloak -barrier
+2xarrow -wind | bolt -feather | friend -bow
+hourglass -wind | mirror -wind | healheart -wind
+bow ^2xarrow | tornado -eye | rainarrows -moon
+## cinder_bolt
+fanflames | kindling | bounce -spark
+curve -ember | flashpoint | whitecore
+coin -flame | coal | thermo
+sunface | 3xfireball | infinity
+## cinder_flamelash
+tongue | close -flame | boots -flame
+melt | firebeast | healheart -flame
+door -flame | whitecore -up | firesnake
+beam~s -flame | wildfire | dragon
+## cinder_fireball
+2xmotion -fireball | slag | blast -up
+cluster | 2xfireball -hand | star -fireball
+fireball =wheelring | implode~o | bonfire -blast
+meteor | 3xbomb | chain -bomb
+## cinder_sunlance
+hand -beam | brand | hourglass -flame
+prism | pierce~y | pin -sun
+blast -sun | dagger -crackheart | 2xsun
+pillar | beam -sun | moon -sun
+## cinder_flamestep
+gift | haze | bandage -flame
+2xfootprint -flame | smoke -mask | angry -footprint
+effigy | lens -spark | mountain -boots
+fireflies | comet | clock -spark
+## cinder_phoenix
+feather~o -healheart | rainflames | brand -wing
+wing -return2 | talons | thermal -wing
+smoke -flame | egg | falcon -flame
+phoenix | sunface -down | 3xfalcon~o
+## cinder_firestorm
+updraft | smoke -stopshot | shovel
+3xtornado~o | tar | furnace -healheart
+eye -flame | implode~o -clock | urn
+globe -flame | bolt -smoke | tornado~o -wave
+## cinder_pyreheart
+boots =flame | blood -flame | bonfire
+shield -flame | ember -target | moth
+candle -blast | logs -clock | thermo -spark
+effigy~d -2xflame | egg -flame | chain -flame
+## rivet_nailgun
+chalk | bounce -nail | plate -barrier
+rivet | hand -nail | clock -wrench
+2xnail | bolt -nail | 3xnail -blast
+gatling | rocket | drone -nail
+## rivet_sparkcoil
+cable | plug -shackle | battery -barrier
+jar | thunder -coil | flame -cable
+relay | battery -up | scramble
+orb | forked | overload
+## rivet_bouncer
+fuse | grease | blast -boots
+bomb -3xnail | 2xgrenade | magnet -grenade
+bell -grenade | gear -clock | lamp
+crate | bigbomb | suitcase
+## rivet_jawtrap
+jawtrap | gash -jawtrap | bell -boots
+oilcan | spring -jawtrap | target -jawtrap
+chain -jawtrap | cycle -jawtrap | teeth
+3xjawtrap | keg | magnet -gear
+## rivet_boosters
+exhaust | bandage -wrench | rocketboot
+mine | tank | toolbelt
+angry -rocketboot | plate -down | boots -bolt
+piston | turret -rocketboot | 3xrocket
+## rivet_steamskates
+puddle -down | valve | foggy
+ram -steam | rails | plate -skate
+skate =wind | boiler -blast | skate -return2
+engine | boiler -wheelring | beacon -wrench
+## rivet_turret
+tripod | plate -turret | gear -blast
+turret -snow | wrench -healheart | fence
+nail =pierce | walker | clock -turret
+mortar | crane | fortress
+## rivet_drones
+propeller | drone -shield | drone -cross
+binoculars | wire | 3xdrone
+drone%30 -blast | dogtag | bolt -drone
+hangar | drone -bomb | formation
+## nyx_twinfang
+gash | leap -knife | boots -hand
+crackshield -knife | lungs -knife | mute -knife
+snout -blood | returnarrow -knife | vial -knife
+3xknife | ghost -knife | candle -mask
+## nyx_knives
+hourglass -knife | knife -blood | thread -knife
+fanknives | tongue -knife | spring -boots
+ghost -nail | knife =wind | back -knife
+moon -knife | returnarrow -3xknife | cloak -knife
+## nyx_needles
+needle -shackle | vial -clock | needle -leap
+moon -zzz | syringe -healheart | caltrops -vial
+barbs -thread | nerve | vial -up
+snake | plague | sleeve -needle
+## nyx_thread
+scissors | thread -distance | cocoon
+web | knife -leap | ticket
+hand~v -thread | mute -thread | tally -thread
+needle -stitches | spool -pierce | spider
+## nyx_shadowstep
+clock -footprint | footprint -knife | gash -footprint
+cycle -footprint | hand -dizzy | chalice -moon
+ghost -footprint | back -mask | door -down
+door | cloak -footprint | sack
+## nyx_smoke
+smoke -up | dust -vial | hourglass -smoke
+2xsmoke | healheart -smoke | tripped -smoke
+knife =smoke | cloak -smoke | returnarrow -smoke
+house -smoke | 2xghost -smoke | road
+## nyx_vanish
+hourglass -mask | bandage -moon | coat
+clock -moon | gash -mask | smoke -shield
+curtain | back -dizzy | whetstone -knife
+hand -2xknife | coin -mask | fanknives -moon
+## nyx_double
+revolving | ghost -snow | jester
+scroll -ghost | cycle -knife | mask
+ghost -target | 2xmask | ghost -returnarrow
+3xghost | brain -ghost | mirror
+## maren_waterbolt
+boots -drop | chalice -drop | skipstone
+stillwater | salt | 3xwave
+2xstream | puddle -healheart | gauge
+3xdrop | wave -up | fish
+## maren_ebbwave
+crest | healheart -wave | brine
+returnarrow -wave | rope -wave | choppy
+2xwave -cross2 | puddle -footprint | ship
+cycle -wave | breaker | tally -wave
+## maren_bubble
+bubble -up | bubble -wind | barrier -bubble
+drown | implode~b -bubble | heavydrop
+foam | bubble =blast | chalice -bubble
+bathtub | cage | 2xbubble
+## maren_whirlpool
+whirl -up | whirl -down | whirl -healheart
+eye -whirl | skirt | silt
+whirl -target | spout | drain
+abyss | 2xwhirl | shackle -whirl
+## maren_riptide
+wave -snow | hand -drop | surfboard
+soap | friend -wave | pin -wave
+wave -return2 | barrier -crest | jellyfish
+flood | rope -ship | breakwater
+## maren_tideshell
+pearl | shell -stopshot | wind -shell
+2xshell | drop -star | raindrop -snow
+shell =blast | urchin | lungs -drop
+pearl~d -ankh | wave =wind | fountain
+## maren_spring
+well | snow -drop | basin
+salt -drop | sailor | fountain -barrier
+fountain -footprint | fountain -target | spout -hand
+whirl -fountain | 2xfountain | lifebuoy
+## maren_greatwave
+wave -ice | surfboard -foam | lifebuoy -barrier
+breaker -dizzy | ship -distance | brokenmast
+puddle -flood | 2xwave | wreck
+globe -wave | returnarrow -crest | seven
+## blackjack_deal
+@ | @ | @
+@ | @ | @
+@ | @ | @
+@ | crown3 | twentyone
+## blackjack_draw
+straight | flush | pocket ^barrier
+fourcards | kicker ^up | bluff ^snow
+deuces | handup | pot
+showdown | cards ^clock | infinity~y ^chips
+## blackjack_dice
+die ^up | 2xdie ^leap | oddeven
+3xdie | die ^return2 | die ^flame
+table | tally ^die | umbrella ^die
+bigdie | raindice | jackpot7
+## blackjack_coin
+coinedge | 3xcoin | callit
+bigcoin | highstakes | coin ^spark
+2xcoin | moltengold | debt
+boat ^coin | cascade | pot ^up
+## blackjack_sleight
+sleeve ^boots | hand ^cards | sack~n ^dust
+hat ^2xstar | 2xsleeve | cards ^goldcard
+doves | hand ^coin | openlock
+hat | swap | house~r ^cards
+## blackjack_shuffle
+shoe | gash ^cards | dust ^cards
+goldcard | 2xhand ^cards | pile
+goldcard ^blast | cards ^thermo | goldcard ^clock
+goldcard ^cycle | tornado ^cards | 2xhand
+## blackjack_jackpot
+reel ^cycle | reel ^chips | glass
+reel ^star | reel ^crackheart | reel ^paint
+fourreel | chips ^hand | jackpot7 ^up
+loadedreel | bandit | 2xpot
+## blackjack_stand
+chair | shout ^cards | hand ^distance
+softace | 2xchips ^up | cards =blast
+fivecards | angry ^cards | healheart ^chips
+trophy | 2xblast | highroller

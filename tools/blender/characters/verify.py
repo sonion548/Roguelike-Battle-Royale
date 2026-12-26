@@ -93,7 +93,7 @@ def probe(path):
             bad += vol < 0
     out["closed_shells"], out["inverted_shells"] = closed, bad
     # shading normals must agree with the winding
-    out["normals_against_winding"] = sum(1 for p in me.polygons for li in p.loop_indices if me.corner_normals[li].vector.dot(p.normal) < -0.2)
+    out["normals_against_winding"] = sum(1 for p in me.polygons if p.area > 1e-8 for li in p.loop_indices if me.corner_normals[li].vector.dot(p.normal) < -0.2)
     b = {x.name: arm.matrix_world @ x.head_local for x in arm.data.bones}
     # glTF axes: (x, z, -y) of Blender
     out["heads"] = {k: [round(v.x, 4), round(v.z, 4), round(-v.y, 4)] for k, v in b.items()}
@@ -156,7 +156,7 @@ def probe_plain(path):
     out = dict(mask=mask, objects=len(obs), tris=len(me.loop_triangles), clips=len(bpy.data.actions), bones=sorted(b.name for b in arms[0].data.bones) if arms else [],
                materials=sorted(s.material.name for s in ob.material_slots), low=[min(p[i] for p in co) for i in range(3)], high=[max(p[i] for p in co) for i in range(3)],
                unweighted=sum(1 for w in ws if len(w) > 4 or abs(sum(w) - 1) > 0.02) if arms else 0,
-               against=sum(1 for p in me.polygons for li in p.loop_indices if me.corner_normals[li].vector.dot(p.normal) < -0.2))
+               against=sum(1 for p in me.polygons if p.area > 1e-8 for li in p.loop_indices if me.corner_normals[li].vector.dot(p.normal) < -0.2))
     print("PROBE " + json.dumps(out))
 
 

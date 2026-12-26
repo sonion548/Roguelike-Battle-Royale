@@ -114,7 +114,7 @@
 .foe { position: absolute; left: 50%; bottom: 30px; width: 1320px; margin-left: -660px; padding: 10px 26px 14px; align-items: center; }
 .foe-cards { flex-direction: row; flex-wrap: wrap; justify-content: center; align-self: stretch; }
 .foe-card { flex-direction: row; align-items: center; padding: 6px 16px 6px 14px; margin: 8px 4px 0; --cut: 9; --accent-width: 5; --fill: #22353E; }
-.foe-glyph { width: 32px; height: 32px; margin-right: 12px; }
+.foe-glyph { width: 40px; height: 40px; margin-right: 12px; }
 .foe-name { font-size: 20px; }
 
 /* ---- cards */
@@ -132,6 +132,7 @@
 .card-middle { margin-bottom: 4px; flex-shrink: 0; }
 .card-names { flex-grow: 1; flex-shrink: 1; }
 .card-glyph { width: 38px; height: 38px; margin-right: 14px; }
+.card-glyph.upgrade { width: 60px; height: 60px; }
 .card-name { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 24px; white-space: normal; }
 .card-desc { font-size: 18px; white-space: normal; flex-shrink: 0; }
 .offer-time { width: 760px; margin-top: 12px; }
