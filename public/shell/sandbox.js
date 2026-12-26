@@ -170,6 +170,7 @@ export class Sandbox {
 
   // Level ground, away from big props, in the wanted biome.
   place() {
+    if (this.kind === 'at') return this.id.split('/').map(Number); // at:x/z:yaw/pitch
     const w = this.world;
     const want = this.kind === 'biome' ? BIOME[this.id.toUpperCase()] : undefined;
     if (this.kind === 'camp' || this.kind === 'chest') {
@@ -307,6 +308,11 @@ export class Sandbox {
           for (let i = 0; i < 20 && this.id !== 'none'; i++) this.fx(this.id, this.at((i % 5) * 2.4 - 5, 5 + Math.floor(i / 5) * 3, 0.1), this.at((i % 5) * 2.4 - 5, 5 + Math.floor(i / 5) * 3, 0.1), 2);
         });
         break;
+      case 'at': {
+        const [yaw = 0, pitch = -4] = this.extra.split('/').map(Number);
+        show({ hud: false, yaw, pitch, distance: 6 });
+        break;
+      }
       case 'biome':
       case 'arena':
         show({ hud: false, yaw: Number(this.extra) || 0, pitch: -4, distance: 6 });
