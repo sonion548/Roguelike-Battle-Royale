@@ -267,14 +267,16 @@ def spare_coil(k, add):
 
 @item('hunters_tally')
 def tally(k, add):
-    add(C.extrude([(-0.17, -0.33), (0.17, -0.33), (0.19, 0.2), (0.0, 0.33), (-0.19, 0.2)], 0.09, 'wood_light', bevel=0.08))
+    # a notched tally stick on a cord, a red and white feather hanging free beside it
+    side = [(0.15, -0.36), (0.15, -0.2), (0.1, -0.16), (0.15, -0.12), (0.15, -0.02), (0.1, 0.02), (0.15, 0.06), (0.15, 0.16), (0.1, 0.2), (0.15, 0.24), (0.12, 0.34)]
+    add(C.extrude(side + [(-0.12, 0.34), (-0.15, -0.36)], 0.09, 'wood_light', bevel=0.06).move(-0.12, 0, 0))
     for y in (-1, 1):  # carved on both sides
         for i in range(4):
-            add(C.box((0.025, 0.03, 0.2), 'wood_dark', shade=0.2).move(-0.09 + i * 0.06, y * 0.045, -0.03))
-        add(C.box((0.026, 0.035, 0.34), 'e_red').rot(0, 58, 0).move(0, y * 0.055, -0.03))
-    add(C.tube([(0, 0, 0.25), (0.1, 0, 0.36), (0.2, 0, 0.26)], 0.014, 4, 'leather'))
-    for s in (0, 1):
-        add(C.extrude([(0, 0), (0.05, -0.09), (0, -0.24), (-0.05, -0.09)], 0.02, 'cloth_red' if s else 'cloth_white').rot(0, -14 + s * 30, 0).move(0.2, -0.02 * s, 0.26))
+            add(C.box((0.026, 0.03, 0.22), 'wood_dark', shade=0.2).move(-0.225 + i * 0.056, y * 0.045, -0.03))
+        add(C.box((0.028, 0.035, 0.32), 'e_red').rot(0, 56, 0).move(-0.14, y * 0.055, -0.03))
+    add(C.tube([(-0.12, 0, 0.32), (0.04, 0, 0.42), (0.2, 0, 0.3)], 0.016, 4, 'leather'))
+    add(C.extrude([(0, 0.02), (0.075, -0.1), (0.085, -0.28), (-0.085, -0.28), (-0.075, -0.1)], 0.035, 'cloth_white').rot(0, -8, 0).move(0.2, 0, 0.3))
+    add(C.extrude([(0.085, -0.28), (0.06, -0.44), (0, -0.56), (-0.06, -0.44), (-0.085, -0.28)], 0.035, 'cloth_red').rot(0, -8, 0).move(0.2, 0, 0.3))
 
 
 @item('red_ledger')
