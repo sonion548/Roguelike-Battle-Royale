@@ -3,6 +3,8 @@
     "rootNamespace": "Game.EditorTools",
     "references": [
         "Game.Runtime",
+        "Effekseer",
+        "Effekseer.URP",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Core.Editor",
         "Unity.RenderPipelines.Universal.Runtime",

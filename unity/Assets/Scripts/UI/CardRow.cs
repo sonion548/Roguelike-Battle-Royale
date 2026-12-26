@@ -1,0 +1,140 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Game
+{
+    // Three cards to choose from: upgrades on a level up, powerup and item in a duel draft.
+    // In a battle royale the match goes on, so they are a narrow column at the right edge and only the keys 1, 2 and 3 work.
+    public sealed class CardRow
+    {
+        readonly MatchRunner _run;
+        readonly Catalog _catalog;
+        readonly VisualElement _root, _row;
+        readonly Label _title, _note;
+        readonly Bar _time;
+        OfferMsg _offer;
+        float _left, _total;
+
+        // During a draft the pointer is free and the cards can be clicked.
+        public bool IsDraft => _offer != null && _run.Round != null && _run.Round.phase == "pick";
+
+        public CardRow(VisualElement parent, MatchRunner run, Catalog catalog)
+        {
+            _run = run;
+            _catalog = catalog;
+            _root = Ui.Box(parent, "offer");
+            var head = Ui.Box(_root, "offer-head");
+            _title = Ui.Text(head, "", "offer-title");
+            _note = Ui.Text(head, "", "text muted");
+            _row = Ui.Box(_root, "offer-row");
+            _time = Ui.Bar(_root, "offer-time");
+            _root.Show(false);
+        }
+
+        public void Show(OfferMsg offer)
+        {
+            _offer = offer;
+            _root.RemoveFromClassList("shown");
+            _root.Show(offer != null);
+            if (offer == null) return;
+            bool draft = IsDraft;
+            _root.Toggle("draft", draft);
+            _left = _total = offer.left;
+            _time.Show(offer.left > 0f);
+            _title.text = offer.kind == "item" ? "Choose an item" : offer.kind == "powerup" ? "Choose a powerup" : "Level up";
+            _note.text = draft ? "Click a card or press 1, 2 or 3" : "Press 1, 2 or 3";
+            _row.Clear();
+            for (int i = 0; i < offer.cards.Length; i++) AddCard(offer.cards[i], i);
+            _root.schedule.Execute(() => _root.AddToClassList("shown")).StartingIn(16);
+        }
+
+        void AddCard(CardData c, int index)
+        {
+            bool item = c.rarity.Length > 0;
+            var color = item ? _catalog.RarityColor(c.rarity) : c.slot >= 0 ? _catalog.TierColor(c.tier) : Palette.Mist;
+            var card = Ui.Button(_row, "", () => _run.Pick(index), "card tier-" + Mathf.Clamp(c.tier, 1, 4));
+            card.Accent = color;
+            var top = Ui.Box(card, "row between card-top");
+            var badge = Ui.Text(top, item ? _catalog.RarityName(c.rarity) : c.slot >= 0 ? _catalog.TierName(c.tier) : "Boost", "card-badge");
+            badge.style.color = color;
+            Ui.Text(top, IntText.Get(index + 1), "key-cap inline");
+            var middle = Ui.Box(card, "row card-middle");
+            var ability = c.slot >= 0 ? _run.Loadout(c.slot) : null;
+            Ui.Icon(middle, ability != null ? GlyphData.ForAbility(ability) : c.icon, "card-glyph").Color = color;
+            var names = Ui.Box(middle, "card-names");
+            Ui.Text(names, c.name, "card-name");
+            if (ability != null) Ui.Text(names, ability.name, "text small muted");
+            Ui.Text(card, c.desc, "card-desc");
+        }
+
+        public void Tick(float dt, Controls controls, bool active)
+        {
+            if (_offer == null) return;
+            if (_left > 0f)
+            {
+                _left = Mathf.Max(0f, _left - dt);
+                _time.Set(_left / _total);
+            }
+            if (!active && !IsDraft) return;
+            for (int i = 0; i < 3; i++)
+            {
+                if (!controls.CardPressed(i)) continue;
+                _run.Pick(i);
+                return;
+            }
+        }
+    }
+
+    // Tab: who is in the match.
+    public sealed class Scoreboard
+    {
+        readonly MatchRunner _run;
+        readonly Catalog _catalog;
+        readonly VisualElement _root, _columns;
+        readonly Label _title;
+        bool _shown;
+
+        public Scoreboard(VisualElement parent, MatchRunner run, Catalog catalog)
+        {
+            _run = run;
+            _catalog = catalog;
+            _root = Ui.Panel(parent, "scoreboard");
+            _title = Ui.Text(_root, "", "h2");
+            _columns = Ui.Box(_root, "score-columns");
+            _root.Show(false);
+        }
+
+        public void Tick(bool wanted)
+        {
+            if (wanted == _shown) return;
+            _shown = wanted;
+            _root.Show(wanted);
+            if (wanted) Fill();
+        }
+
+        void Fill()
+        {
+            var m = _run.Context;
+            _title.text = $"{m.Mode.name}: {(int)_run.Me[MeField.Left]} players left";
+            _columns.Clear();
+            // Your team first, then the others in order of eliminations.
+            var list = new System.Collections.Generic.List<RosterEntry>(m.Roster);
+            list.Sort((a, b) => Rank(b).CompareTo(Rank(a)));
+            foreach (var r in list)
+            {
+                bool gone = m.IsOut(r.id);
+                var row = Ui.Box(_columns, "row score-row" + (gone ? " out" : "") + (r.team == m.Team ? " friend" : ""));
+                Ui.Icon(row, gone ? "kills" : "alive", "score-glyph");
+                Ui.Text(row, r.name, "score-name");
+                Ui.Text(row, _catalog.Character(r.charId)?.name ?? "", "score-char");
+                Ui.Text(row, IntText.Get(m.KillsOf(r.id)), "score-kills");
+            }
+        }
+
+        int Rank(RosterEntry r)
+        {
+            var m = _run.Context;
+            return (r.team == m.Team ? 10000 : 0) + (m.IsOut(r.id) ? 0 : 1000) + m.KillsOf(r.id) * 10 - r.team % 10;
+        }
+    }
+}

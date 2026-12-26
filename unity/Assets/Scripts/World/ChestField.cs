@@ -9,7 +9,9 @@ namespace Game
         const float ShowDistance = 160f;
         const float OpenSeconds = 0.5f;
         const float OpenAngle = -108f;
-        static readonly string[] ModelIds = { "chest", "chest_large", "chest_legendary" };
+        const int Legendary = 2;
+        static readonly Color LegendaryLight = Palette.Hex("#FFB53D");
+        static readonly string[] ModelIds = { "chest_small", "chest_large", "chest_legendary" };
 
         public sealed class Chest
         {
@@ -28,6 +30,9 @@ namespace Game
         readonly ModelLibrary _models;
         readonly Transform _parent;
         int _next;
+        float _glow;
+
+        public FxPlayer Fx { private get; set; }
 
         public ChestField(WorldData w, ModelLibrary models, Transform parent)
         {
@@ -85,11 +90,28 @@ namespace Game
                 _next = (_next + 1) % _all.Count;
                 UpdateVisibility(_all[_next], eye);
             }
+            Glow(dt);
             foreach (var c in _all)
             {
                 if (!c.Open || c.Swing >= 1f || c.Rig == null) continue;
                 c.Swing = Mathf.Min(1f, c.Swing + dt / OpenSeconds);
                 PoseLid(c);
+            }
+        }
+
+        // Legendary chests stand in an orange light. Violet, the colour of their wood, means epic elsewhere.
+        void Glow(float dt)
+        {
+            _glow -= dt;
+            if (_glow > 0f) return;
+            _glow = 0.3f;
+            foreach (var c in _all)
+            {
+                if (c.Type != Legendary || c.Open || c.Rig == null) continue;
+                Fx.Shaft(c.Position, 9f, LegendaryLight, 0.6f);
+                Fx.Ring(c.Position + Vector3.up * 0.1f, 1.5f, 1.5f, LegendaryLight, 0.6f);
+                var side = Random.insideUnitCircle * 1.1f;
+                Fx.Particles.Emit(Puff.Glow, c.Position + new Vector3(side.x, 0.3f, side.y), Vector3.up * 1.4f, LegendaryLight, 0.24f, 1.4f);
             }
         }
 
@@ -101,6 +123,7 @@ namespace Game
                 c.Rig = _models.Rent("chests", ModelIds[c.Type], _parent);
                 c.Rig.Transform.localPosition = c.Position;
                 c.Rig.Transform.localRotation = c.Rotation;
+                if (c.Type == Legendary) c.Rig.SetRim(LegendaryLight);
                 c.Lid = FindLid(c.Rig.Transform);
                 if (c.Lid) c.LidRest = c.Lid.localRotation;
                 PoseLid(c);

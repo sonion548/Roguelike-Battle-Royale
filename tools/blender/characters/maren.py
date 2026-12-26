@@ -34,10 +34,10 @@ def trident(b, B):
         b.add(g.xf(M), c, "WeaponRight", name="weapon", **k)
     put(sweep([(0, 0, -0.80), (0, 0, -0.3), (0, 0, 0.2), (0, 0, 0.60)], [0.015, 0.0195, 0.0195, 0.022], n=8, up=(0, 1, 0)), "verdigris", angle=50, grad=("z", -.1, .1))
     # rope of gold spiralling round the grip
-    pts = [V((0.0215 * math.cos(t), 0.0215 * math.sin(t), lerp(-0.16, 0.16, i / 20))) for i, t in enumerate([kit.TAU * 2 * i / 20 for i in range(21)])]
-    put(sweep(pts, [0.0055] * 21, n=3, up=(0, 0, 1)), "gold", angle=60)
+    pts = [V((0.0215 * math.cos(t), 0.0215 * math.sin(t), lerp(-0.16, 0.16, i / 14))) for i, t in enumerate([kit.TAU * 2 * i / 14 for i in range(15)])]
+    put(sweep(pts, [0.0055] * 15, n=3, up=(0, 0, 1)), "gold", angle=60)
     for z in (-0.19, 0.19, 0.50):
-        put(lathe([(0.020, -0.016), (0.030, -0.006), (0.030, 0.006), (0.020, 0.016)], 8, closed=True).move(z=z), "gold", angle=30)
+        put(lathe([(0.020, -0.016), (0.030, -0.006), (0.030, 0.006), (0.020, 0.016)], 6, closed=True).move(z=z), "gold", angle=30)
     put(lathe([(0.001, -0.900), (0.016, -0.850), (0.024, -0.815), (0.017, -0.785)], 6), "gold", angle=25)
     # shell socket, pearl and three blades
     put(lathe([(0.022, 0.55), (0.048, 0.585), (0.062, 0.625), (0.052, 0.632), (0.034, 0.60)], 9), CORAL, angle=25, shade=0.55)
@@ -84,15 +84,15 @@ def build():
     H = B["Head"]
     # ---- body ------------------------------------------------------------
     body = b.add(loft([(0.79, 0.105, -0.085, 0.106), (0.865, 0.146, -0.098, 0.124), (0.935, 0.134, -0.092, 0.106), (1.01, 0.103, -0.080, 0.078), (1.08, 0.109, -0.092, 0.080),
-                       (1.16, 0.133, -0.124, 0.096), (1.235, 0.143, -0.114, 0.102), (1.30, 0.116, -0.072, 0.084), (1.345, 0.060, -0.052, 0.054)], n=16, sub=1), SKIN, B.w_torso, name="torso",
+                       (1.16, 0.133, -0.124, 0.096), (1.235, 0.143, -0.114, 0.102), (1.30, 0.116, -0.072, 0.084), (1.345, 0.060, -0.052, 0.054)], n=14, sub=0), SKIN, B.w_torso, name="torso",
                  shade=SK, grad=("z", -0.08, 0.05))
     # deep-sea bodice with coral breastplate
-    b.add(shell([(0.985, 0.112, -0.088, 0.088), (1.06, 0.113, -0.098, 0.086), (1.14, 0.134, -0.130, 0.100), (1.205, 0.148, -0.130, 0.107), (1.240, 0.144, -0.116, 0.106)], n=18, sub=1, lip=0.010,
+    b.add(shell([(0.985, 0.112, -0.088, 0.088), (1.06, 0.113, -0.098, 0.086), (1.14, 0.134, -0.130, 0.100), (1.205, 0.148, -0.130, 0.107), (1.240, 0.144, -0.116, 0.106)], n=16, sub=0, lip=0.010,
                 depth=0.008), {"": "navy", "in": "ink"}, B.w_torso, name="torso", shade=0.52, grad=("z", -0.12, 0.06))
     for s in (1, -1):
         g = scallop(0.112, 5, 0.012, 0.42, 84).rot("X", 180).rot("X", -8).rot("Z", 16 * s).move(0.063 * s, -0.112, 1.236)
         b.add(g, {"": CORAL, "trim": "gold", "side": "gold", "back": CORAL}, "Chest", name="armour", angle=35, shade={"": 0.52}, grad=("z", -0.08, 0.10))
-    b.add(shell([(1.215, 0.150, -0.120, 0.108), (1.245, 0.148, -0.112, 0.107), (1.262, 0.140, -0.100, 0.103)], n=16, lip=0.010, depth=0.006), "gold", B.w_torso, name="armour", angle=35)
+    b.add(shell([(1.215, 0.150, -0.120, 0.108), (1.245, 0.148, -0.112, 0.107), (1.262, 0.140, -0.100, 0.103)], n=12, lip=0.010, depth=0.006), "gold", B.w_torso, name="armour", angle=35)
     b.add(ball(0.020, 0.014, 0.020, 8, 5).move(0, -0.142, 1.215), "white", "Chest", name="armour", shade=0.6)
     b.add(lathe([(0.019, 0), (0.027, 0.005), (0.020, 0.012)], 8).rot("X", 90).move(0, -0.128, 1.215), "gold", "Chest", name="armour", angle=30)
     # necklace collar
@@ -103,7 +103,7 @@ def build():
         b.add(sweep([(0.098 * math.sin(t), 0.002 - 0.088 * math.cos(t), 1.283), (0.108 * math.sin(t), -0.012 - 0.096 * math.cos(t), 1.250 - 0.012 * math.cos(3 * t))], [0.010, 0.002], n=4), CORAL,
               "Chest", name="armour", angle=40, shade=0.62)
     # ---- girdle ------------------------------------------------------------
-    b.add(shell([(0.900, 0.153, -0.110, 0.126), (0.940, 0.142, -0.104, 0.114), (0.985, 0.120, -0.094, 0.094)], n=16, lip=0.014, depth=0.01), "gold", B.w_torso, name="belt", angle=35, shade=0.45)
+    b.add(shell([(0.900, 0.153, -0.110, 0.126), (0.940, 0.142, -0.104, 0.114), (0.985, 0.120, -0.094, 0.094)], n=12, lip=0.014, depth=0.01), "gold", B.w_torso, name="belt", angle=35, shade=0.45)
     g = scallop(0.074, 5, 0.012, 0.40, 88).rot("X", 180).move(0, -0.098, 0.985)
     b.add(g, {"": "cloth_white", "trim": "gold", "back": "gold"}, {"Hips": .6, "Spine": .4}, name="belt", angle=35, shade={"": 0.5})
     b.add(ball(0.018, 0.013, 0.018, 8, 5).move(0, -0.132, 0.966), "e_cyan", {"Hips": .5, "Spine": .5}, name="belt", shade=0.5)
@@ -125,29 +125,29 @@ def build():
         b.add(patch(wave, waves * 2 - 4, 3, 0.010, "b", bv=0.12, away=(0, 0.01, 0.65)), {"": col, "trim": tip, "side": tip, "back": "navy"}, sk, name="skirt", angle=50,
               shade={"": sh, "trim": 0.55, "back": 0.40}, grad=("z", -0.02, 0.10))
     # ---- legs: shell greaves over bare skin -----------------------------------
-    add_legs(b, B, SKIN, thigh=0.080, knee=0.054, calf=0.057, ankle=0.038, shade=SK)
+    add_legs(b, B, SKIN, n=8, thigh=0.080, knee=0.054, calf=0.057, ankle=0.038, shade=SK)
     k, f = B["LeftLowerLeg"], B["LeftFoot"]
-    b.add(loft([(0.115, 0.047, -0.036, 0.062), (0.20, 0.052, -0.048, 0.068), (0.31, 0.066, -0.070, 0.080), (0.39, 0.068, -0.080, 0.062), (0.395, 0.052, -0.06, 0.045)], n=10, sub=0).move(f.x, 0, 0), "navy",
+    b.add(loft([(0.115, 0.047, -0.036, 0.062), (0.20, 0.052, -0.048, 0.068), (0.31, 0.066, -0.070, 0.080), (0.39, 0.068, -0.080, 0.062), (0.395, 0.052, -0.06, 0.045)], n=8, sub=0).move(f.x, 0, 0), "navy",
           "LeftLowerLeg", mirror=True, name="legs", angle=50, shade=0.50)
     b.add(ring_plate(f.x, 0.002, 0.155, 0.420, 0.070, 0.090, -54, 54, n=4, m=3, thick=0.014, flare=-0.28, bulge=0.05, border=1, bw=.09, bv=.08), {"": CORAL, "trim": "gold", "side": "gold"},
           "LeftLowerLeg", mirror=True, name="legs", angle=30)
     g = scallop(0.090, 5, 0.012, 0.45, 80).move(k.x, -0.066, 0.440)
     b.add(g, {"": CORAL, "trim": "gold", "back": CORAL}, {"LeftLowerLeg": .55, "LeftUpperLeg": .45}, mirror=True, name="legs", angle=35)
     for z in (0.135,):
-        b.add(lathe([(0.047, -0.012), (0.056, 0.0), (0.047, 0.012)], 9, closed=True).move(f.x, 0.012, z), "gold", "LeftLowerLeg", mirror=True, name="legs", angle=30)
+        b.add(lathe([(0.047, -0.012), (0.056, 0.0), (0.047, 0.012)], 8, closed=True).move(f.x, 0.012, z), "gold", "LeftLowerLeg", mirror=True, name="legs", angle=30)
     add_boot(b, B, "navy", "gold", w=0.80, point=0.45, toe_up=0.022, shade=0.55, toe=CORAL)
     # ---- arms --------------------------------------------------------------
     add_arms(b, B, SKIN, r0=0.050, r1=0.040, r2=0.040, r3=0.030, shade=SK, n=8)
     e, w, s0 = B["LeftLowerArm"], B["LeftHand"], B["LeftUpperArm"]
     b.add(sweep([(e.x + 0.045, 0.010, e.z), (e.x + 0.050, 0.010, e.z), (lerp(e.x, w.x, .6), 0.003, e.z), (w.x - 0.006, 0, e.z), (w.x - 0.004, 0, e.z)], [0.036, 0.053, 0.047, 0.040, 0.030], n=10,
                 up=(0, 0, 1)), CORAL, "LeftLowerArm", mirror=True, name="arms", angle=40)
-    for x, r in ((0.050, 0.052), (0.205, 0.040)):
-        b.add(lathe([(r, -0.009), (r + 0.008, 0.0), (r, 0.009)], 10, closed=True).rot("Y", 90).move(e.x + x, 0.005, e.z), "gold", "LeftLowerArm", mirror=True, name="arms", angle=30)
+    for x, r in ((0.205, 0.040),):
+        b.add(lathe([(r, -0.009), (r + 0.008, 0.0), (r, 0.009)], 8, closed=True).rot("Y", 90).move(e.x + x, 0.005, e.z), "gold", "LeftLowerArm", mirror=True, name="arms", angle=30)
     # forearm fins
     fin = [(0.0, 0.0), (0.045, 0.062), (0.030, 0.100), (0.080, 0.092), (0.072, 0.128), (0.118, 0.098), (0.150, 0.0)]
     b.add(prism([(-x, z) for x, z in fin], 0.012, 0.005).rot("X", 0).move(w.x - 0.020, 0.0, e.z + 0.034).xf(Matrix.Identity(4)), {"": "crystal_blue", "edge": "white"}, "LeftLowerArm", mirror=True,
           name="arms", angle=25, shade={"": .5, "edge": .5})
-    b.add(lathe([(0.045, -0.011), (0.054, 0.0), (0.045, 0.011)], 10, closed=True).rot("Y", 90).move(s0.x + 0.150, 0.006, e.z), "gold", "LeftUpperArm", mirror=True, name="arms", angle=30)
+    b.add(lathe([(0.045, -0.011), (0.054, 0.0), (0.045, 0.011)], 8, closed=True).rot("Y", 90).move(s0.x + 0.150, 0.006, e.z), "gold", "LeftUpperArm", mirror=True, name="arms", angle=30)
     add_hand(b, B, "left", palm=SKIN, curl=0.20, spread=0.25, shade=SK)
     add_hand(b, B, "right", palm=SKIN, curl=1.0, shade=SK)
     # ---- scallop pauldrons ---------------------------------------------------
@@ -162,11 +162,11 @@ def build():
         def putc(g, c, **k):
             b.add(g, c, wt, name="coral", **k)
         for i, (x, y, z, d, L) in enumerate(((0.110, 0.045, 1.345, (0.35, 0.50, 1.0), 0.165), (0.150, -0.020, 1.352, (0.55, -0.10, 1.0), 0.115))[:2 if sg > 0 else 1]):
-            branch(b, putc, (x * sg, y, z), (d[0] * sg, d[1], d[2]), L * (1 if sg > 0 else 0.72), 0.019, 11 + i + sg, col="terracotta")
+            branch(b, putc, (x * sg, y, z), (d[0] * sg, d[1], d[2]), L * (1 if sg > 0 else 0.72), 0.019, 11 + i + sg, col="cloth_orange")
     # ---- head ----------------------------------------------------------------
     add_neck(b, B, SKIN, shade=SK - 0.08, r=(0.056, 0.050, 0.052))
     rows = head_rows(w=0.96, jaw=0.80, chin=0.0)
-    hd = b.add(skull(rows, n=18).move(*H), SKIN, "Head", name="head", angle=180, shade=SK, grad=("z", -0.04, 0.06))
+    hd = b.add(skull(rows, n=16).move(*H), SKIN, "Head", name="head", angle=180, shade=SK, grad=("z", -0.04, 0.06))
     add_face(b, B, hd, iris="gold", brow="navy", skin=SKIN, size=(0.035, 0.0250), tilt=9, brow_tilt=6, brow_h=0.0075, brow_z=0.170, lash=1.9, mouth=0.026, smile=0.007,
              nose=(0.014, 0.022, 0.044), lips="flesh", lid=0.20, iris_r=0.0220, ears=False)
     ho = (H.x, H.y - 1, H.z)
@@ -186,14 +186,14 @@ def build():
     b.add(core.move(*A), "e_blue", "Aux", name="orb", angle=30, shade=0.55, grad=("z", -0.25, 0.35), ao=0)
     for k_, (r, tl) in enumerate(((0.078, 24), (0.088, -38))):
         ring = []
-        m = 12
+        m = 11
         for i in range(m):
             t = kit.TAU * i / m
             ring.append(V((r * math.cos(t), r * math.sin(t), 0)))
         rr = [0.004 + 0.009 * (0.5 + 0.5 * math.sin(kit.TAU * i / m)) for i in range(m)]
         b.add(sweep(ring, [(q * 0.55, q) for q in rr], n=4, up=(0, 0, 1), closed=True).rot("X", tl).rot("Y", 18 * (1 - 2 * k_)).move(*A), "e_cyan" if k_ else "water", "Aux", name="orb", angle=50,
               shade=0.55, ao=0)
-    skel = Human(B, cloth=dict(anchor="Head", stiff=24, grav=6, damp=5.0, back=0.10, top=0.35), weapon_driven=True, hooks={"Aux": orb_hook})
+    skel = Human(B, cloth=dict(anchor="Head", stiff=24, grav=6, damp=5.0, back=0.10, top=0.35, ground=0.07), weapon_driven=True, haft=(-0.90, 1.0), hooks={"Aux": orb_hook})
     return b, skel, clips.maren()
 
 
@@ -207,7 +207,7 @@ def hair(b, B, rows):
         if d < 76:
             return lerp(0.222, 0.120, (d - 46) / 30)
         return lerp(0.120, 0.000, smooth(76, 130, d))
-    b.add(cap(rows, 0.014, edge, n=20, thick=0.014).move(*H), {"": "water", "in": "ink"}, "Head", name="hair", angle=70, shade=0.36, grad=("z", -0.12, 0.14))
+    b.add(cap(rows, 0.014, edge, n=16, thick=0.014).move(*H), {"": "water", "in": "ink"}, "Head", name="hair", angle=70, shade=0.36, grad=("z", -0.12, 0.14))
     L = [  # a cresting wave: swept up from her right brow and breaking to the left
         ([(-0.060, -0.118, 0.250), (0.010, -0.150, 0.300), (0.090, -0.125, 0.305), (0.150, -0.085, 0.235), (0.150, -0.080, 0.160)], [0.026, 0.050, 0.052, 0.036, 0.004], "crystal_blue"),
         ([(-0.070, -0.095, 0.262), (-0.010, -0.100, 0.345), (0.080, -0.075, 0.355), (0.158, -0.030, 0.290), (0.178, -0.010, 0.205)], [0.026, 0.050, 0.054, 0.040, 0.004], "water"),
@@ -220,7 +220,7 @@ def hair(b, B, rows):
     for i, (pts, r, c) in enumerate(L):
         up = V(pts[1]) - V((0, 0.03, 0.12))
         b.add(lock(pts, r, n=5, flat=0.60, up=up, sub=0).move(*H), c, "Head", name="hair", angle=35, shade=0.46, grad=("z", -0.06, 0.18))
-    for p in ((0.190, -0.012, 0.180), (0.172, -0.090, 0.140), (0.202, 0.090, 0.205)):  # spray thrown off the crest
+    for p in ((0.190, -0.012, 0.180), (0.172, -0.090, 0.140)):  # spray thrown off the crest
         b.add(ball(0.011, None, None, 6, 4).move(*(V(p) + H)), "e_cyan", "Head", name="hair", shade=0.6)
     # long surf strands on the cloth chain
     cw = B.w_cloth(root="Head", root_blend=0.05, blend=0.12)
@@ -240,7 +240,7 @@ def hair(b, B, rows):
             pts.append(p + V((x * lerp(0.75, 1.0, k) * (1 - 0.25 * i / m) + 0.036 * wob * k, y + 0.022 * math.cos(i * 1.25 + ph) * k, 0)))
             rad.append(r * (1.0 if 0 < i < m - 1 else 0.75 if i == 0 else 0.62 if i == m - 1 else 0.05) * (1 + 0.16 * math.sin(i * 1.9 + ph)))
         thin = 0.35 if col == "e_cyan" else 0.60
-        b.add(lock(pts, rad, n=5, flat=thin, up=(0, 1, 0.2), sub=0), col, cw, name="hair", angle=40, shade=0.42 if col != "e_cyan" else 0.38, grad=("z", 0.20, -0.06))
+        b.add(lock(pts, rad, n=4, flat=thin, up=(0, 1, 0.2), sub=0), col, cw, name="hair", angle=40, shade=0.42 if col != "e_cyan" else 0.38, grad=("z", 0.20, -0.06))
     # coral tiara
     def put(g, col, **k):
         b.add(g.move(*H), col, "Head", name="tiara", **k)

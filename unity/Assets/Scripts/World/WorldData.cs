@@ -76,6 +76,13 @@ namespace Game
             return d + (Heights[k + N] - d) * (1f - u) + (Heights[k + 1] - d) * (1f - v);
         }
 
+        public int BiomeAt(float x, float z)
+        {
+            int i = Mathf.Clamp(Mathf.RoundToInt((x + Half) / Cell), 0, N - 1);
+            int j = Mathf.Clamp(Mathf.RoundToInt((z + Half) / Cell), 0, N - 1);
+            return Biomes[j * N + i];
+        }
+
         // Name of the point of interest at a position, or null.
         public string PlaceAt(float x, float z)
         {

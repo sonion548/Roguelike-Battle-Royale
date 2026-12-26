@@ -101,6 +101,13 @@ class Clip:
         self.tracks = {k: Track(sorted(v), loop, dur) for k, v in chan.items()}
         self.frames = round(dur * FPS)
 
+    def settle(self, extra=0.45):
+        """Return to the first pose at the end, so the clip can be looped or hand over to Idle without a jump."""
+        self.dur = round((self.dur + extra) * FPS) / FPS
+        self.tracks = {k: Track(tr.keys + [(self.dur - self.lag.get(k, 0.0), tr(0.0))], self.loop, self.dur) for k, tr in self.tracks.items()}
+        self.frames = round(self.dur * FPS)
+        return self
+
     def sample(self, t):
         p = {}
         for k, tr in self.tracks.items():
@@ -121,6 +128,9 @@ class Skeleton:
         self.iks = iks or {}
         self.cloth = cloth  # dict(chain=[...], anchor=bone, stiff=, grav=, damp=)
         self.rest = {}
+        self.flat = {}  # {bone: parent used in the exported rig}, keeps bones out of squashed parents (no shear)
+        self.upright = ()  # squashed bones rest straight up, so their scale axes match the character's
+        self.scale = 1.0  # models may be authored at human size and exported larger
 
     def build(self, name):
         arm = bpy.data.armatures.new(name + "Rig")
@@ -131,7 +141,10 @@ class Skeleton:
         bpy.ops.object.mode_set(mode="EDIT")
         for k, (h, t, p) in self.bones.items():
             b = arm.edit_bones.new(k)
-            b.head, b.tail, b.roll = h, t, 0.0
+            if k in self.upright:
+                t = h + V((0, 0, (t - h).length))
+            b.head, b.tail, b.roll = h * self.scale, t * self.scale, 0.0
+            p = self.flat.get(k, p)
             if p:
                 b.parent = arm.edit_bones[p]
         bpy.ops.object.mode_set(mode="OBJECT")
@@ -210,7 +223,7 @@ class Skeleton:
             r, pos, s = solved[k]
             # scale is expressed on character axes; map it onto the bone axes
             rest = self.rest[k].to_3x3()
-            m[k] = (Matrix.Translation(pos) @ (r @ Matrix.Diagonal(s) @ rest).to_4x4())
+            m[k] = (Matrix.Translation(pos * self.scale) @ (r @ Matrix.Diagonal(s) @ rest).to_4x4())
         return m
 
 
@@ -228,6 +241,7 @@ def simulate(skel, solved_frames, clip, substeps=4):
     a0 = skel.bones[anchor][0]
     n = len(solved_frames)
     stiff, grav, damp = c.get("stiff", 60), c.get("grav", 9), c.get("damp", 7)
+    ground = c.get("ground", 0.03)
     dt = 1 / FPS / substeps
 
     def anch(fr):
@@ -248,6 +262,7 @@ def simulate(skel, solved_frames, clip, substeps=4):
         if step >= record_from:
             result[i] = [q.copy() for q in pts]
             result[i][0] = p0.copy()
+        wind = clip.wind if clip.loop or step >= record_from else V()  # one-shot clips start from cloth at rest
         for s in range(substeps):
             f = (s + 1) / substeps
             q = r0.to_quaternion().slerp(r1.to_quaternion(), f).to_matrix()
@@ -256,13 +271,13 @@ def simulate(skel, solved_frames, clip, substeps=4):
             prev = q
             for b in range(len(chain)):
                 want = pts[b] + (prev @ dirs[b]) * lens[b]
-                flutter = 0.18 * clip.wind.length * V((math.sin(tm * 11 + b * 1.7), 0, math.sin(tm * 14 + b * 2.1)))
+                flutter = 0.18 * wind.length * V((math.sin(tm * 11 + b * 1.7), 0, math.sin(tm * 14 + b * 2.1)))
                 if clip.loop:  # flutter must repeat with the clip
                     w = math.tau / clip.dur
                     k1 = max(1, round(9 / w))
                     flutter = 0.18 * clip.wind.length * V((math.sin(tm * w * k1 + b * 1.7) * 0.6, 0,
                                                            math.sin(tm * w * k1 + b * 2.1)))
-                acc = (want - pts[b + 1]) * stiff * (1 - 0.18 * b) + V((0, 0, -grav)) + clip.wind + flutter \
+                acc = (want - pts[b + 1]) * stiff * (1 - 0.18 * b) + V((0, 0, -grav)) + wind + flutter \
                     - vel[b + 1] * damp
                 vel[b + 1] += acc * dt
                 new = pts[b + 1] + vel[b + 1] * dt
@@ -278,8 +293,8 @@ def simulate(skel, solved_frames, clip, substeps=4):
                     d.z = top
                     d.normalize()
                 np_ = pts[b] + d * lens[b]
-                if np_.z < 0.03:  # the ground
-                    np_.z = 0.03
+                if np_.z < ground:
+                    np_.z = ground
                     np_ = pts[b] + (np_ - pts[b]).normalized() * lens[b]
                 vel[b + 1] = (np_ - pts[b + 1]) / dt
                 if vel[b + 1].length > 4.5:
@@ -293,6 +308,16 @@ def simulate(skel, solved_frames, clip, substeps=4):
             f = n - 1 - k
             w = (1 - k / tail) ** 2
             result[f] = [q + e * w for q, e in zip(result[f], end)]
+    else:
+        (r0, p0), (r1, p1) = anch(solved_frames[0]), anch(solved_frames[-1])
+        if (p1 - p0).length < 0.02 and r0.to_quaternion().rotation_difference(r1.to_quaternion()).angle < 0.06:
+            # the clip returns to its first pose: bring the cloth back as well, or it would jump when Idle takes over
+            home = [r0.transposed() @ (q - p0) for q in result[0]]
+            for i, fr in enumerate(solved_frames):
+                u = max(0.0, (i / (n - 1) - 0.45) / 0.55)
+                w = u * u * (3 - 2 * u)
+                r, p = anch(fr)
+                result[i] = [a.lerp(p + r @ h, w) for a, h in zip(result[i], home)]
     for i, fr in enumerate(solved_frames):
         q, _ = anch(fr)
         ps = result[i]
@@ -314,10 +339,11 @@ def bake(skel, clips, keep_loc=()):
         pb.rotation_mode = "QUATERNION"
     ob.animation_data_create()
     actions = {}
-    parent = {k: v[2] for k, v in skel.bones.items()}
+    parent = {k: skel.flat.get(k, v[2]) for k, v in skel.bones.items()}
+    baked, moves, scales = [], set(keep_loc), set()
     for clip in clips:
         n = clip.frames + 1
-        frames = [skel.solve(clip.sample(i / FPS if i < n - 1 or not clip.loop else 0.0)) for i in range(n)]
+        frames = [skel.solve(clip.sample(i / FPS if i < n - 1 or not clip.loop else clip.dur)) for i in range(n)]
         for fn in getattr(skel, "post", []):
             for i, fr in enumerate(frames):
                 fn(clip, i / FPS, fr)
@@ -334,6 +360,11 @@ def bake(skel, clips, keep_loc=()):
                     q = -q
                 last[k] = q.copy()
                 rows[k].append((loc, q, s))
+            moves |= {k for k in rows if rows[k][-1][0].length > 1e-4}
+            scales |= {k for k in rows if max(abs(c - 1) for c in rows[k][-1][2]) > 1e-4}
+        baked.append((clip, n, rows))
+    # a channel used by one clip is keyed in all of them, or it would leak from clip to clip
+    for clip, n, rows in baked:
         act = bpy.data.actions.new(clip.name)
         act.use_fake_user = True
         slot = act.slots.new(id_type="OBJECT", name=ob.name)
@@ -341,8 +372,7 @@ def bake(skel, clips, keep_loc=()):
         for k in skel.bones:
             path = f'pose.bones["{k}"].'
             r = rows[k]
-            use_loc = k in keep_loc or max(x[0].length for x in r) > 1e-4
-            use_s = max(abs(c - 1) for x in r for c in x[2]) > 1e-4
+            use_loc, use_s = k in moves, k in scales
             sets = [("rotation_quaternion", 4, 1)] + ([("location", 3, 0)] if use_loc else []) + \
                 ([("scale", 3, 2)] if use_s else [])
             for prop, dim, src in sets:
@@ -363,6 +393,9 @@ def bake(skel, clips, keep_loc=()):
 
 
 def play(ob, act, frame):
+    if ob.animation_data.action != act:
+        for pb in ob.pose.bones:
+            pb.matrix_basis.identity()
     ob.animation_data.action = act
     ob.animation_data.action_slot = act.slots[0]
     bpy.context.scene.frame_set(int(frame), subframe=frame - int(frame))

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game
 {
-    public enum FxShape { Burst, Swing, Muzzle, Cone, Line, Lightning, Trail, Aura, Pillar, Dust, Telegraph }
+    public enum FxShape { Burst, Swing, Muzzle, Cone, Line, Lightning, Trail, Aura, Pillar, Dust, Telegraph, Strip, Wedge, Glint, Opening, Reach, Dome, BloodTrail, Clank }
 
     // What the burst is made of.
     public enum Element { Plain, Fire, Frost, Water, Shadow, Shock, Poison, Earth }
@@ -68,6 +68,16 @@ namespace Game
             { "cull", new FxDef(FxShape.Burst, Palette.Blood, Sfx.Kill, 0.2f) },
             { "execute", new FxDef(FxShape.Burst, Palette.Blood, Sfx.Kill, 0.2f) },
             { "telegraph", new FxDef(FxShape.Telegraph, Palette.Blood, Sfx.None) },
+            { "telegraph_line", new FxDef(FxShape.Strip, Palette.Blood, Sfx.None) },
+            { "telegraph_cone", new FxDef(FxShape.Wedge, Palette.Blood, Sfx.None) },
+            { "warn", new FxDef(FxShape.Glint, Palette.Blood, Sfx.Growl) },
+            { "interrupt", new FxDef(FxShape.Clank, Palette.Blood, Sfx.Block) },
+            { "chest_open", new FxDef(FxShape.Opening, Palette.Gold, Sfx.Deploy) },
+            { "frost_ring", new FxDef(FxShape.Reach, Palette.Frost, Sfx.None) },
+            { "freeze_shots", new FxDef(FxShape.Dome, Palette.Frost, Sfx.Frost, 0.1f) },
+            { "blood", new FxDef(FxShape.BloodTrail, Palette.Blood, Sfx.None) },
+            { "flare", new FxDef(FxShape.Burst, Palette.Fire, Sfx.Fire, 0f, Element.Fire) },
+            { "clank", new FxDef(FxShape.Clank, Palette.Steel, Sfx.Block) },
             { "monster_slam", new FxDef(FxShape.Burst, Palette.Dust, Sfx.Slam, 0.35f, Element.Earth) },
             { "monster_die", new FxDef(FxShape.Burst, Palette.Leaf, Sfx.MonsterDie, 0f, Element.Poison) },
             { "drop_land", new FxDef(FxShape.Dust, Palette.Dust, Sfx.Slam, 0.3f) },

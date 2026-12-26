@@ -3,7 +3,8 @@ Shader "Game/Terrain"
 {
     Properties
     {
-        _Detail("Brush strokes", Range(0, 0.4)) = 0.14
+        _Detail("Brush strokes", Range(0, 0.4)) = 0.16
+        _Facet("Flat facets, like the props", Range(0, 1)) = 0.55
     }
     SubShader
     {
@@ -13,6 +14,7 @@ Shader "Game/Terrain"
         #include "GameCommon.hlsl"
         CBUFFER_START(UnityPerMaterial)
             half _Detail;
+            half _Facet;
         CBUFFER_END
         ENDHLSL
 
@@ -49,17 +51,23 @@ Shader "Game/Terrain"
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
-                o.color = v.color;
+                o.color = half4(GameToLinear(v.color.rgb), 1);
                 o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
             half4 frag(Varyings i) : SV_Target
             {
-                half3 n = normalize(i.normalWS);
+                half3 flatN = normalize(cross(ddy(i.positionWS), ddx(i.positionWS)));
+                flatN *= sign(flatN.y);
+                half3 n = normalize(lerp(normalize(i.normalWS), flatN, _Facet));
                 float2 p = i.positionWS.xz;
-                half strokes = GameNoise(p * 0.35) * 0.6 + GameNoise(float2(p.x * 1.9, p.y * 0.7)) * 0.4 - 0.5;
-                half3 albedo = i.color.rgb * (1.0h + strokes * _Detail * 2.0h);
+                // Broad patches of older and younger ground, then short strokes that follow the slope.
+                half patches = GameNoise(p * 0.055 + 3.1) * 0.65 + GameNoise(p * 0.17 + 9.0) * 0.35;
+                float2 along = float2(dot(p, i.normalWS.xz) * 3.0 + p.x, p.y);
+                half strokes = GameNoise(float2(along.x * 0.8, along.y * 2.1)) * 0.6 + GameNoise(along * 4.3) * 0.4 - 0.5;
+                half3 albedo = i.color.rgb * (1.0h + strokes * _Detail);
+                albedo *= lerp(half3(0.8h, 0.86h, 0.84h), half3(1.16h, 1.1h, 0.96h), smoothstep(0.25h, 0.75h, patches));
                 half3 color = GameLight(albedo, n, i.positionWS);
                 color = GameStorm(color, i.positionWS);
                 return half4(MixFog(color, i.fog), 1);

@@ -1,9 +1,9 @@
 // Projectiles, ground zones and deployables: everything on the map that is not a player or a monster.
-import { LIFE } from '../../shared/constants.js';
+import { DT, LIFE } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS } from '../../shared/data/ids.js';
 import { areaTick, burst, markSpot, raySphereCapsule, runEffects, subCtx } from './abilities.js';
 import { hit, isHostile, hasStatus } from './combat.js';
-import { collectShields, rimTug, shielded } from './mechanics.js';
+import { collectShields, rimSlide, shielded } from './mechanics.js';
 
 const DT_HOME = 0.15;
 const IMPACT_FX = {
@@ -62,6 +62,8 @@ export function spawnProjectile(m, c, P, x, y, z, dx, dy, dz, dmg, target = null
   pr.at = 0; // metres until the aim point, where a shot with endAim 'pass' goes off without stopping
   pr.first = false; // onEnd has already happened, on the first enemy struck
   pr.again = null; // struck once more right after turning back
+  pr.recall = P.recall ? [] : null; // enemies struck on the way out, to be struck again on the way home
+  pr.line = null; // the line it was aimed along, for `seek`
   m.projectiles.push(pr);
   return pr;
 }
@@ -117,6 +119,7 @@ export function updateProjectiles(m, dt) {
       pr.last = null;
       pr.again = null;
       pr.volley = null;
+      pr.recall = null;
       if (m.projPool.length < 400) m.projPool.push(pr);
     } else list[k++] = pr;
   }
@@ -151,9 +154,10 @@ function stepProjectile(m, pr, dt) {
   }
   if (pr.back) {
     // flying home ignores walls and catches enemies again on the way
-    const ex = owner.x - pr.x;
-    const ey = owner.y + 1.2 - pr.y;
-    const ez = owner.z - pr.z;
+    const goal = pr.recall && recalled(pr);
+    const ex = (goal || owner).x - pr.x;
+    const ey = (goal ? goal.y + goal.height * 0.5 : owner.y + 1.2) - pr.y;
+    const ez = (goal || owner).z - pr.z;
     const d = Math.sqrt(ex * ex + ey * ey + ez * ez);
     if (pr.again) {
       // whoever stopped it is always caught by the way back
@@ -161,7 +165,7 @@ function stepProjectile(m, pr, dt) {
       pr.again = null;
       if (isHostile(m, owner, u) && strike(m, pr, u, pr.x, pr.y, pr.z, -ex / (d || 1), -ez / (d || 1))) pr.hits.push(u.id);
     }
-    if (d < pr.speed * dt + 0.8 || owner.life !== LIFE.ALIVE || d > 150) {
+    if ((!goal && d < pr.speed * dt + 0.8) || owner.life !== LIFE.ALIVE || d > 150) {
       const P = pr.P;
       pr.dead = true;
       if (owner.life !== LIFE.ALIVE || d > 150) return;
@@ -177,7 +181,8 @@ function stepProjectile(m, pr, dt) {
     pr.vx = (ex / d) * pr.speed;
     pr.vy = (ey / d) * pr.speed;
     pr.vz = (ez / d) * pr.speed;
-  } else if (pr.homing && pr.arm <= 0) {
+  } else if (pr.homing && pr.P.seek) sniff(m, pr, owner, dt);
+  else if (pr.homing && pr.arm <= 0) {
     pr.seekT -= dt;
     const t = pr.target;
     if (pr.seekT <= 0 && (!t || t.dead || t.life === LIFE.DEAD || t.life === LIFE.DOWNED || pr.hits.includes(t.id) || m.hiddenFrom(t, pr.c.p))) {
@@ -190,8 +195,7 @@ function stepProjectile(m, pr, dt) {
       let ey = u.y + u.height * 0.5 - pr.y;
       let ez = u.z - pr.z;
       const d = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1;
-      // `seek`: turns hard towards enemies with that status, gently towards the rest
-      const k = Math.min(1, pr.homing * (pr.P.seek && !hasStatus(u, pr.P.seek) ? 0.3 : 1) * dt);
+      const k = Math.min(1, pr.homing * dt);
       ex = pr.vx + ((ex / d) * pr.speed - pr.vx) * k;
       ey = pr.vy + ((ey / d) * pr.speed - pr.vy) * k;
       ez = pr.vz + ((ez / d) * pr.speed - pr.vz) * k;
@@ -325,6 +329,66 @@ function stepProjectile(m, pr, dt) {
   }
 }
 
+// The next enemy a hammer with `recall` still has to strike on its way home.
+function recalled(pr) {
+  const list = pr.recall;
+  while (list.length) {
+    const u = list[list.length - 1];
+    if (!u.dead && !(u.isPlayer && u.life !== LIFE.ALIVE) && !pr.hits.includes(u.id) && Math.hypot(u.x - pr.x, u.z - pr.z) < 25) return u;
+    list.pop();
+  }
+  return null;
+}
+
+const ahead = { x: 0, y: 0, z: 0, radius: 0, height: 0 };
+// Where a unit will be when the projectile gets there.
+function lead(pr, u) {
+  const t = Math.min(0.5, Math.hypot(u.x - pr.x, u.z - pr.z) / pr.speed);
+  ahead.x = u.x + (u.vx || 0) * t;
+  ahead.y = u.y;
+  ahead.z = u.z + (u.vz || 0) * t;
+  ahead.radius = u.radius;
+  ahead.height = u.height;
+  return ahead;
+}
+// `seek`: homing that respects the aim. It goes for the enemy nearest to the line it was fired along, turns hard towards
+// one with that status and gently towards any other, and not at all while it is going to hit by itself.
+function sniff(m, pr, owner, dt) {
+  const L = pr.line && pr.line.n === pr.hits.length ? pr.line : (pr.line = { n: pr.hits.length, x: pr.x, y: pr.y, z: pr.z, dx: pr.vx / pr.speed, dy: pr.vy / pr.speed, dz: pr.vz / pr.speed });
+  const buf = m.grab();
+  m.query(pr.x + L.dx * 8, pr.z + L.dz * 8, 14, buf);
+  let best = null;
+  let bs = 0.6; // metres aside per metre ahead: about 30 degrees
+  for (const u of buf) {
+    if (!isHostile(m, owner, u) || u.life === LIFE.DOWNED || pr.hits.includes(u.id) || m.hiddenFrom(u, owner)) continue;
+    const a = lead(pr, u);
+    const t = (a.x - L.x) * L.dx + (a.z - L.z) * L.dz;
+    if (t < 0.5 || (a.x - pr.x) * L.dx + (a.z - pr.z) * L.dz < 0) continue;
+    const off = Math.abs((a.x - L.x) * L.dz - (a.z - L.z) * L.dx) - u.radius - pr.r;
+    const s = off <= 0 ? t * 1e-4 : off / t + 0.01; // on the line: the first one in the way
+    if (s >= bs || !m.world.los(pr.x, pr.y, pr.z, u.x, u.y + u.height * 0.7, u.z)) continue;
+    bs = s;
+    best = u;
+  }
+  m.free(buf);
+  if (!best) return;
+  const a = lead(pr, best);
+  const { speed } = pr;
+  if (raySphereCapsule(a, pr.x, pr.y, pr.z, pr.vx / speed, pr.vy / speed, pr.vz / speed, 24, pr.r * 0.7) >= 0) return;
+  const ex = a.x - pr.x;
+  const ey = a.y + a.height * 0.5 - pr.y;
+  const ez = a.z - pr.z;
+  const d = Math.hypot(ex, ey, ez) || 1;
+  const k = Math.min(1, pr.homing * (hasStatus(best, pr.P.seek) ? 1 : 0.3) * dt);
+  const vx = pr.vx + ((ex / d) * speed - pr.vx) * k;
+  const vy = pr.vy + ((ey / d) * speed - pr.vy) * k;
+  const vz = pr.vz + ((ez / d) * speed - pr.vz) * k;
+  const l = Math.hypot(vx, vy, vz) || 1;
+  pr.vx = (vx / l) * speed;
+  pr.vy = (vy / l) * speed;
+  pr.vz = (vz / l) * speed;
+}
+
 // One hit of a projectile. False if its volley has already struck this enemy often enough.
 function strike(m, pr, u, x, y, z, dx, dz) {
   if (pr.volley && pr.volley.cap) {
@@ -336,6 +400,7 @@ function strike(m, pr, u, x, y, z, dx, dz) {
   hit(m, pr.c, u, pr.dmg * (1 + (pr.P.pierceRamp || 0) * pr.passed), x, y, z, 1, x - dx * 3, z - dz * 3);
   pr.c.back = false;
   pr.passed++;
+  if (pr.recall && !pr.back && !u.isDeploy) pr.recall.push(u);
   if (pr.rehit > 0 && !u.isDeploy) {
     pr.last = u;
     pr.lastT = m.time;
@@ -418,7 +483,8 @@ export function spawnZone(m, c, P, x, y, z) {
   if (n >= MAX_ZONES_PER_OWNER) oldest.dead = true;
   const zone = {
     id: m.newId(), def: Math.max(0, ZONE_IDS.indexOf(P.zone)), x, y, z, r: P.r, delay: P.delay || 0, left: P.dur || 0, dur: Math.max(0.01, (P.dur || 0) + (P.delay || 0)),
-    tk: 0, t: 0, key: P, gx: 0, gz: 0, c, P, team: c.p.team, active: false, dead: false,
+    tk: DT, t: 0, key: P, main: false, // tk: the first tick comes at once, the next one a whole interval later
+    gx: 0, gz: 0, c, P, team: c.p.team, active: false, dead: false,
   };
   m.zones.push(zone);
   if (zone.delay <= 0) land(m, zone);
@@ -427,12 +493,13 @@ export function spawnZone(m, c, P, x, y, z) {
 
 function land(m, q) {
   q.active = true;
-  if (q.key === q.c) markSpot(m, q.c, q.x, q.z);
+  if (q.main) markSpot(m, q.c, q.x, q.z);
   const P = q.P;
   if (P.dmg > 0 || (P.onHit && P.onHit.length)) {
     m.fx(P.fx && P.fx !== 'none' ? P.fx : ZONE_FX[P.zone] || 'explode', q.c.p.id, q.x, q.y, q.z, q.x, q.y, q.z, q.r);
     burst(m, q.c, q.x, q.y, q.z, q.r, P.dmg);
   }
+  if (P.endOnLand && P.onEnd.length) runEffects(m, P.onEnd, q.c, null, q.x, q.y, q.z, null);
 }
 
 export function updateZones(m, dt) {
@@ -442,7 +509,7 @@ export function updateZones(m, dt) {
     const q = list[i];
     if (q.dead) continue;
     const P = q.P;
-    if (P.follow) {
+    if (P.withYou) {
       q.x = q.c.p.x;
       q.y = q.c.p.y;
       q.z = q.c.p.z;
@@ -455,7 +522,7 @@ export function updateZones(m, dt) {
     }
     q.t += dt;
     if (P.grow) q.r = Math.max(1, Math.round((P.r + P.grow * Math.min(1, q.t / P.dur)) * 5) / 5);
-    if (P.drift && !P.follow && q.c.p.life === LIFE.ALIVE) {
+    if (P.drift && !P.withYou && q.c.p.life === LIFE.ALIVE) {
       // creeps towards where its owner is aiming; several from one cast keep their formation
       const ex = q.c.p.input.ax + q.gx - q.x;
       const ez = q.c.p.input.az + q.gz - q.z;
@@ -472,13 +539,13 @@ export function updateZones(m, dt) {
       if (q.tk <= 1e-6) {
         q.tk += P.tick || 0.5;
         areaTick(m, q.c, q.x, q.y, q.z, q.r, P.tick || 0.5, P.dps || 0, P.heal || 0, P.pull || 0, P.onTick, P.onAlly, q.key, P.stack || 1);
-        if (P.rim) rimTug(m, q.c.p, q.x, q.z, q.r, P.rim);
       }
+      if (P.rim) rimSlide(m, q.c.p, q.x, q.z, q.r, P.rim, q.slid || (q.slid = new Map()));
       q.left -= dt;
     }
     if (q.left <= 1e-6) {
       q.dead = true;
-      if (P.onEnd && P.onEnd.length) runEffects(m, P.onEnd, q.c, null, q.x, q.y, q.z, null);
+      if (P.onEnd && P.onEnd.length && !P.endOnLand) runEffects(m, P.onEnd, q.c, null, q.x, q.y, q.z, null);
     }
   }
   let k = 0;
@@ -558,6 +625,7 @@ export function updateDeploys(m, dt) {
           const ty = tgt.y + tgt.height * 0.55 - (d.y + 1);
           const c = subCtx(d.c, A.P, d.x, d.y + 1, d.z);
           c.depth = d.c.depth;
+          c.cast = {}; // each shot counts by itself
           for (let k = 0; k < A.count; k++) {
             const a = A.count > 1 ? ((k / (A.count - 1) - 0.5) * A.spread * Math.PI) / 180 : 0;
             const ca = Math.cos(a);

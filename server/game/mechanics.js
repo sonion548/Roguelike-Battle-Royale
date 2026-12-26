@@ -2,7 +2,7 @@
 // links between two units, shields against projectiles, stored damage, and the damage bonuses hit() asks for.
 import { LIFE, clamp, DT } from '../../shared/constants.js';
 import { startDash } from '../../shared/movement.js';
-import { M_INVULN, addBarrier, hasStatus, hurt, isHostile, pullTo } from './combat.js';
+import { M_INVULN, addBarrier, hasStatus, hit, hurt, isHostile } from './combat.js';
 import { areaTick, burst, runEffects, subCtx, subParams } from './abilities.js';
 import { cardHit } from './deck.js';
 import { spawnProjectile } from './entities.js';
@@ -58,6 +58,13 @@ export function shove(m, u, vx, vz, dur) {
   } else startDash(u, vx, 0, vz, dur, false);
 }
 const alive = (u) => !u.dead && (!u.isPlayer || u.life === LIFE.ALIVE);
+
+// Metres a push moves somebody who stands still: 24 m/s2 of braking in the air, 75 on the ground (see movement.js).
+export function pushLength(v, up) {
+  const t = Math.max(up, Math.min(5, v * 0.4)) / 14; // seconds in the air
+  const left = v - 24 * t;
+  return left > 0 ? v * t - 12 * t * t + (left * left) / 150 : (v * v) / 48;
+}
 
 // Is something solid within `reach` metres of the unit in this direction?
 export function wallNear(m, u, dx, dz, reach) {
@@ -152,7 +159,7 @@ export function updateAttached(m, p, a, dt) {
     }
     return false;
   }
-  if (p.travelled - a.from >= e.every) {
+  if (p.travelled - a.from >= e.metres) {
     a.from = p.travelled;
     runEffects(m, e.onStep, a.c, null, p.x, p.y, p.z, null);
   }
@@ -195,7 +202,7 @@ export function endAura(m, p, a) {
 export function auraTick(m, p, a) {
   const P = a.c.P;
   const r = P.r + P.grow * Math.min(1, a.t / P.dur);
-  if (P.onPulse.length) runEffects(m, P.onPulse, { ...a.c, aura: a }, null, p.x, p.y, p.z, null);
+  if (P.onPulse.length) runEffects(m, P.onPulse, { ...a.c, aura: a, cast: {} }, null, p.x, p.y, p.z, null);
   if (P.r > 0) areaTick(m, a.c, p.x, p.y, p.z, r, P.pulse, P.dps, P.heal, 0, P.onTick, P.onAlly, null, 1, a);
 }
 
@@ -227,8 +234,13 @@ export function extraMul(m, c, u) {
 export function afterHit(m, c, u, x, y, z, info) {
   const p = c.p;
   if (c.depth === 0) c.nHit = (c.nHit || 0) + 1;
+  if (c.depth === 0 && !c.deploy && !u.isDeploy) p.lastFoe = u, p.lastFoeT = m.time;
+  if (c.cast && c.cast.flat) flatHit(m, c, u);
   // healing beyond full health turns into barrier, up to a share of maximum health
-  if (c.P.overheal && info.dealt > 0 && p.hp >= p.maxHp - 0.5 && p.barrier < p.maxHp * c.P.overheal) addBarrier(m, p, Math.min(info.dealt * c.P.lifesteal, p.maxHp * c.P.overheal - p.barrier), p);
+  if (c.P.overheal && info.dealt > 0 && p.hp >= p.maxHp - 0.5 && p.barrier <= p.maxHp * c.P.overheal) {
+    addBarrier(m, p, Math.min(info.dealt * c.P.lifesteal, p.maxHp * c.P.overheal - p.barrier), p);
+    p.fedT = m.time; // barrier does not fade while it is being fed
+  }
   if (p.deck) cardHit(m, c, u, x, y, z, info);
   if (!p.imbues || c.deploy || !c.spec || c.P !== c.spec.P) return;
   for (let i = p.imbues.length - 1; i >= 0; i--) {
@@ -238,6 +250,13 @@ export function afterHit(m, c, u, x, y, z, info) {
   }
 }
 
+// Extra damage an `empower` with `flat` put into this press: all of it goes to the first enemy struck.
+export function flatHit(m, c, u) {
+  const n = c.cast.flat;
+  c.cast.flat = 0;
+  hit(m, subCtx(c, subParams({})), u, n, u.x, u.y + 1, u.z, 0);
+}
+
 // Tears off a share of the target's barrier; `keep` of that goes to the attacker.
 export function stripBarrier(m, p, u, frac, keep) {
   const n = (u.barrier || 0) * frac;
@@ -245,13 +264,16 @@ export function stripBarrier(m, p, u, frac, keep) {
   u.barrier -= n;
   if (keep) addBarrier(m, p, n * keep, p);
 }
-// Steep rim of a zone: whoever is in the outer third is dragged back.
-export function rimTug(m, owner, x, z, r, v) {
+// Steep rim of a zone: whoever is in the outer third slides back to the middle. Dashes and leaps get out.
+// slid: when each enemy slid last.
+export function rimSlide(m, owner, x, z, r, every, slid) {
   const buf = m.grab();
   m.query(x, z, r + 1, buf);
   for (const u of buf) {
     const d = Math.hypot(u.x - x, u.z - z);
-    if (d > r * 0.62 && d < r + 0.8 && isHostile(m, owner, u)) pullTo(m, u, x, z, v);
+    if (d < r * 0.62 || d > r + 0.5 || u.dash || u.dashT > 0 || !isHostile(m, owner, u) || m.time - (slid.get(u.id) ?? -99) < every) continue;
+    slid.set(u.id, m.time);
+    dragTo(m, u, x, z, 0.8);
   }
   m.free(buf);
 }

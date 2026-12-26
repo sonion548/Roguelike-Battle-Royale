@@ -3,16 +3,17 @@ using UnityEngine.Rendering;
 
 namespace Game
 {
-    public enum Puff { Glow, Smoke, Spark, Flame }
+    // Flame burns down from its start colour to dark red; Wisp has the same torn shape but keeps its colour.
+    public enum Puff { Glow, Smoke, Spark, Flame, Wisp }
 
     // Shared particle systems that everything emits into. No system per effect means no instantiation, no
-    // garbage and four draw calls at most.
+    // garbage and five draw calls at most.
     public sealed class Particles
     {
         static readonly int Shape = Shader.PropertyToID("_Shape");
         static readonly int Boost = Shader.PropertyToID("_Boost");
 
-        readonly ParticleSystem[] _systems = new ParticleSystem[4];
+        readonly ParticleSystem[] _systems = new ParticleSystem[5];
         ParticleSystem.EmitParams _p;
 
         public float Density = 1f; // quality setting
@@ -21,13 +22,27 @@ namespace Game
         {
             var shrink = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
             var grow = new AnimationCurve(new Keyframe(0f, 0.45f, 0f, 2.5f), new Keyframe(1f, 1.5f, 0.3f, 0f));
-            _systems[(int)Puff.Glow] = Create("Glow", assets.fxAdditive, 0f, 1.5f, 1200, false, shrink, 2.5f, parent);
-            _systems[(int)Puff.Smoke] = Create("Smoke", assets.fxBlend, 4f, 1f, 700, false, grow, 2.2f, parent);
-            _systems[(int)Puff.Spark] = Create("Sparks", assets.fxAdditive, 2f, 2.4f, 900, true, shrink, 0.6f, parent);
-            _systems[(int)Puff.Flame] = Create("Flames", assets.fxAdditive, 4f, 1.7f, 900, false, shrink, 3f, parent);
+            var lick = new AnimationCurve(new Keyframe(0f, 0.4f, 0f, 4f), new Keyframe(0.35f, 1f, 0f, 0f), new Keyframe(1f, 0.55f, -0.8f, 0f));
+            var still = Fade(Color.white, Color.white, Color.white);
+            var burn = Fade(new Color(1f, 0.74f, 0.3f), new Color(0.95f, 0.32f, 0.08f), new Color(0.3f, 0.07f, 0.04f));
+            _systems[(int)Puff.Glow] = Create("Glow", assets.fxAdditive, 0f, 1.5f, 1200, false, shrink, still, 2.5f, parent);
+            _systems[(int)Puff.Smoke] = Create("Smoke", assets.fxBlend, 4f, 1f, 700, false, grow, still, 2.2f, parent);
+            _systems[(int)Puff.Spark] = Create("Sparks", assets.fxAdditive, 2f, 2.4f, 900, true, shrink, still, 0.6f, parent);
+            // Blended rather than additive: in daylight, light added to a bright meadow is hardly visible.
+            _systems[(int)Puff.Flame] = Create("Flames", assets.fxBlend, 4f, 2.1f, 900, false, lick, burn, 3f, parent);
+            _systems[(int)Puff.Wisp] = Create("Wisps", assets.fxBlend, 4f, 1.7f, 600, false, lick, still, 3f, parent);
         }
 
-        static ParticleSystem Create(string name, Material source, float shape, float boost, int max, bool stretch, AnimationCurve size, float drag, Transform parent)
+        static Gradient Fade(Color early, Color late, Color last)
+        {
+            var g = new Gradient();
+            g.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(early, 0.22f), new GradientColorKey(late, 0.58f), new GradientColorKey(last, 1f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.9f, 0.45f), new GradientAlphaKey(0f, 1f) });
+            return g;
+        }
+
+        static ParticleSystem Create(string name, Material source, float shape, float boost, int max, bool stretch, AnimationCurve size, Gradient fade, float drag, Transform parent)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -50,10 +65,6 @@ namespace Game
             over.size = new ParticleSystem.MinMaxCurve(1f, size);
             var color = ps.colorOverLifetime;
             color.enabled = true;
-            var fade = new Gradient();
-            fade.SetKeys(
-                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.85f, 0.4f), new GradientAlphaKey(0f, 1f) });
             color.color = fade;
             var limit = ps.limitVelocityOverLifetime;
             limit.enabled = true;
@@ -110,6 +121,15 @@ namespace Game
                 var dir = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
                 Emit(Puff.Smoke, position + dir * radius + Vector3.up * 0.2f, dir * speed + Vector3.up * 0.7f, color,
                     size * Random.Range(0.7f, 1.3f), life * Random.Range(0.7f, 1.1f));
+            }
+        }
+
+        public void SetSpeed(float speed)
+        {
+            foreach (var ps in _systems)
+            {
+                var main = ps.main;
+                main.simulationSpeed = speed;
             }
         }
 

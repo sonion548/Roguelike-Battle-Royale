@@ -67,7 +67,11 @@ function loadScript(src) {
 async function makeSandbox(bridge) {
   const what = new URLSearchParams(location.search).get('debug');
   if (!LOCAL || what === null) return null;
-  const { Sandbox } = await import('./sandbox.js');
+  const { Sandbox, showIndex } = await import('./sandbox.js');
+  if (what === '') {
+    showIndex(data, document.body);
+    return new Promise(() => {}); // the list replaces the game
+  }
   return new Sandbox(bridge, data, what);
 }
 
@@ -86,6 +90,7 @@ async function start() {
         cover.classList.add('done');
         $('game').focus();
       },
+      reload: () => location.reload(),
       status: (text) => { $('status').textContent = text; },
     },
   });

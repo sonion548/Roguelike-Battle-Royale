@@ -1,3 +1,5 @@
+using System.Linq;
+using Effekseer;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,13 +19,18 @@ namespace Game.EditorTools
         {
             var a = Generated.Asset<GameAssets>(Generated.Root + "/GameAssets.asset");
             a.models = models;
+            a.sounds = SoundImport.Collect();
+            a.effects = Effects();
             a.terrain = Generated.Material("Terrain", "Game/Terrain");
+            a.grass = Generated.Material("Grass", "Game/Grass");
             a.water = Generated.Material("Water", "Game/Water");
             a.storm = Generated.Material("Storm", "Game/StormWall");
             a.storm.SetColor("_Color", Palette.Storm);
             a.storm.SetColor("_Glow", Palette.StormGlow);
             a.sky = Generated.Material("Sky", "Game/Sky");
             a.zone = Generated.Material("Zone", "Game/Zone");
+            a.telegraph = Generated.Material("Telegraph", "Game/Telegraph");
+            a.telegraph.SetColor("_Color", Palette.Blood);
             a.debris = Generated.Material("Debris", "Game/Debris");
             a.debris.enableInstancing = true;
             a.fxAdditive = Generated.Material("FxAdditive", "Game/Fx");
@@ -39,6 +46,17 @@ namespace Game.EditorTools
             for (int i = 0; i < Styles.Length; i++) a.styles[i] = Generated.Require<StyleSheet>($"Assets/UI/{Styles[i]}.uss");
             EditorUtility.SetDirty(a);
             return a;
+        }
+
+        // Effekseer's importer has turned every project file in Assets/Effects into an asset next to it.
+        static EffekseerEffectAsset[] Effects()
+        {
+            var effects = AssetDatabase.FindAssets("t:EffekseerEffectAsset", new[] { "Assets/Effects" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<EffekseerEffectAsset>).ToArray();
+            foreach (var e in effects)
+                if (!FxTable.Ids.Contains(e.name)) throw new System.Exception($"Assets/Effects/{e.name} is not named after an effect id in FxTable.");
+            Debug.Log($"Authored effects: {string.Join(", ", effects.Select(e => e.name))}");
+            return effects;
         }
 
         static PanelSettings Panel()

@@ -18,7 +18,7 @@ namespace Game
     {
         public const int Hp = 0, MaxHp = 1, Barrier = 2, Gold = 3, Level = 4, Xp = 5, XpNext = 6, Alive = 7,
             Kills = 8, Cd = 9, CdMax = 13, Charges = 17, Speed = 21, JumpMul = 22, ExtraJumps = 23, CanMove = 24,
-            View = 25, Revive = 26, Left = 27, Teams = 28, Size = 32;
+            View = 25, Revive = 26, Left = 27, Teams = 28, Open = 29, Size = 32;
     }
 
     public static class EventField
@@ -28,7 +28,7 @@ namespace Game
 
     public enum EventKind
     {
-        Unknown, Hit, Kill, Down, Revive, Heal, Fx, Chest, Gold, Xp, Level, Item, Feed, Announce
+        Unknown, Hit, Kill, Down, Revive, Heal, Fx, Chest, Gold, Xp, Level, Item, Feed, Announce, Need
     }
 
     public static class WorldInfo
@@ -65,7 +65,13 @@ namespace Game
 
     public static class Btn
     {
-        public const int Primary = 1, Secondary = 2, Utility = 4, Special = 8, Interact = 16;
+        public const int Primary = 1, Secondary = 2, Utility = 4, Special = 8, Interact = 16, Reload = 32;
+    }
+
+    // Same as BIOME in shared/worldgen.js.
+    public static class Biome
+    {
+        public const int Beach = 0, Plains = 1, Forest = 2, Desert = 3, Highland = 4, Snow = 5;
     }
 
     public static class Kind
@@ -76,7 +82,8 @@ namespace Game
     public static class Flag
     {
         public const int Burn = 1, Chill = 2, Stun = 4, Root = 8, Poison = 16, Bleed = 32, Stealth = 64, Invuln = 128,
-            Vuln = 256, Weak = 512, Haste = 1024, Power = 2048, Downed = 4096, Air = 8192, Swim = 16384, Dropping = 32768;
+            Vuln = 256, Weak = 512, Haste = 1024, Power = 2048, Downed = 4096, Air = 8192, Swim = 16384, Dropping = 32768,
+            Swift = 65536, Guard = 131072;
     }
 
     public static class Anim

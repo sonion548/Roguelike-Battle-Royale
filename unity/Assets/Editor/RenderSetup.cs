@@ -1,3 +1,5 @@
+using System.Linq;
+using Effekseer;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -18,6 +20,7 @@ namespace Game.EditorTools
             renderer.renderingMode = RenderingMode.Forward;
             renderer.shadowTransparentReceive = false;
             ResourceReloader.TryReloadAllNullIn(renderer, UniversalRenderPipelineAsset.packagePath);
+            AddEffekseer(renderer);
             EditorUtility.SetDirty(renderer);
 
             string path = $"{folder}/URP.asset";
@@ -50,6 +53,28 @@ namespace Game.EditorTools
             s.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(urp);
             GraphicsSettings.defaultRenderPipeline = urp;
+        }
+
+        static void AddEffekseer(UniversalRendererData renderer)
+        {
+            if (!renderer.rendererFeatures.Any(f => f is EffekseerURPRenderPassFeature))
+            {
+                var feature = ScriptableObject.CreateInstance<EffekseerURPRenderPassFeature>();
+                feature.name = "Effekseer";
+                AssetDatabase.AddObjectToAsset(feature, renderer);
+                renderer.rendererFeatures.Add(feature);
+            }
+            // Read at run time through Resources. WebAssembly here has one thread, and distortion or depth would
+            // each need a copy of the screen.
+            var s = Generated.Asset<EffekseerSettings>($"{Generated.Folder("Resources")}/EffekseerSettings.asset");
+            s.threadCount = 1;
+            s.effectInstances = 4000;
+            s.maxSquares = 4000;
+            s.soundInstances = 1;
+            s.enableDistortion = s.enableDistortionMobile = false;
+            s.enableDepth = s.enableDepthMobile = false;
+            s.drawInSceneView = false;
+            EditorUtility.SetDirty(s);
         }
 
         public static VolumeProfile PostProfile()

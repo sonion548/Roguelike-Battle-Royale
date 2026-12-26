@@ -23,6 +23,7 @@ namespace Game
             _sun.transform.rotation = Quaternion.Euler(42f, -38f, 0f);
 
             sky.SetColor("_Top", Palette.SkyTop);
+            sky.SetColor("_Mid", Palette.SkyMid);
             sky.SetColor("_Horizon", Palette.SkyHorizon);
             sky.SetColor("_Haze", Palette.Haze);
             sky.SetColor("_SunColor", Palette.Sun);

@@ -14,6 +14,7 @@ namespace Game
             public int A, B, Text;
             public Vector3 From, To;
             public float V;
+            public float Seconds; // of a warning area: until the blow
         }
 
         const float OwnRange = 5f; // your own effects near your body are immediate, distant impacts are not
@@ -51,9 +52,20 @@ namespace Game
                     To = new Vector3(e[o + EventField.X2], e[o + EventField.Y2], e[o + EventField.Z2]),
                     V = e[o + EventField.V],
                 };
+                if (p.Kind == EventKind.Fx) TimeWarnings(p);
                 if (IsImmediate(p)) Play(p);
                 else _waiting.Add(p);
             }
+        }
+
+        // `warn` says when a blow lands and comes right behind the area it belongs to.
+        void TimeWarnings(in Pending warn)
+        {
+            if (_match.Services.Bridge.Text(warn.Text) != "warn" || _waiting.Count == 0) return;
+            var area = _waiting[_waiting.Count - 1];
+            if (area.A != warn.A || area.Tick != warn.Tick || area.Kind != EventKind.Fx) return;
+            area.Seconds = warn.V;
+            _waiting[_waiting.Count - 1] = area;
         }
 
         bool IsImmediate(in Pending p)
@@ -93,7 +105,8 @@ namespace Game
                 case EventKind.Heal:
                     if (p.B == _match.You && p.V >= 1f) _signals.Number?.Invoke(p.From, Mathf.RoundToInt(p.V), NumberKind.Heal);
                     break;
-                case EventKind.Fx: _match.Fx.Play(bridge.Text(p.Text), p.From, p.To, p.V); break;
+                case EventKind.Fx: Effect(p, bridge.Text(p.Text)); break;
+                case EventKind.Need: _signals.NeedGold?.Invoke(Mathf.CeilToInt(p.V)); break;
                 case EventKind.Chest: OpenChest(p); break;
                 case EventKind.Gold:
                     if (!mine) break;
@@ -114,6 +127,7 @@ namespace Game
                     if (mine && p.B != _match.You) audio.Play(Sfx.Kill);
                     break;
                 case EventKind.Kill:
+                    _match.Eliminated(p.A, p.B);
                     if (!mine || p.B == _match.You) break;
                     audio.Play(Sfx.Kill);
                     _signals.Eliminated?.Invoke(_match.NameOf(p.B));
@@ -125,6 +139,12 @@ namespace Game
                     break;
                 case EventKind.Announce: _signals.Announce?.Invoke(bridge.Text(p.Text)); break;
             }
+        }
+
+        void Effect(in Pending p, string id)
+        {
+            _match.Fx.Play(id, p.From, p.To, p.V, p.Seconds > 0f ? p.Seconds : 0.8f);
+            if (id == "interrupt" && p.A == _match.You) _signals.Interrupted?.Invoke(p.V);
         }
 
         Vector3 Follow(int id, Vector3 fallback)

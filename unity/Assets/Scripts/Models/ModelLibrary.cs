@@ -28,7 +28,7 @@ namespace Game
             _poolRoot = poolRoot;
         }
 
-        static string Key(string group, string id) => group + "/" + id;
+        static string Key(string group, string id) => ModelNames.Resolve(group + "/" + id);
 
         public bool Has(string group, string id) => _entries.ContainsKey(Key(group, id));
 
@@ -82,7 +82,17 @@ namespace Game
         {
             var e = Find(group, id);
             if (e != null && e.prefab) return new Rig(key, Object.Instantiate(e.prefab), e.upperLayer);
+            if (e != null && e.mesh) return new Rig(key, Single(e), false);
             return new Rig(key, Placeholder.Create(group, id, _placeholder), false);
+        }
+
+        // A prop used as a thing of its own.
+        static GameObject Single(ModelEntry e)
+        {
+            var go = new GameObject(e.id);
+            go.AddComponent<MeshFilter>().sharedMesh = e.mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterial = e.material;
+            return go;
         }
 
         ModelEntry Find(string group, string id)

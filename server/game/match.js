@@ -542,7 +542,7 @@ export class Match {
     let regen = p.stats.regen;
     if (this.time - p.lastHurt > 7 && this.time - p.lastFight > 4) regen += 0.018;
     if (p.hp < p.maxHp) p.hp = Math.min(p.maxHp, p.hp + p.maxHp * regen * dt);
-    if (p.barrier > 0 && this.time - p.lastHurt > 1) p.barrier = Math.max(0, p.barrier - p.maxHp * 0.025 * dt);
+    if (p.barrier > 0 && this.time - Math.max(p.lastHurt, p.fedT || 0) > 1) p.barrier = Math.max(0, p.barrier - p.maxHp * 0.025 * dt);
     if (!this.frozen) interact(this, p, btn, dt);
   }
 

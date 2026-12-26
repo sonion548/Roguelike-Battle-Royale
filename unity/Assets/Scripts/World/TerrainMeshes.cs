@@ -30,6 +30,16 @@ namespace Game
             _normals = Normals(world);
         }
 
+        public Color ColorAt(float x, float z) => _colors[Nearest(x, z)];
+        public Vector3 NormalAt(float x, float z) => _normals[Nearest(x, z)];
+
+        int Nearest(float x, float z)
+        {
+            int i = Mathf.Clamp(Mathf.RoundToInt((x + _world.Half) / _world.Cell), 0, _world.N - 1);
+            int j = Mathf.Clamp(Mathf.RoundToInt((z + _world.Half) / _world.Cell), 0, _world.N - 1);
+            return j * _world.N + i;
+        }
+
         // False once every chunk exists.
         public bool BuildNext()
         {
@@ -109,11 +119,11 @@ namespace Game
             var colors = new Color32[n * n];
             for (int j = 0; j < n; j++)
             for (int i = 0; i < n; i++)
-                colors[j * n + i] = ColorAt(w, i, j);
+                colors[j * n + i] = Blend(w, i, j);
             return colors;
         }
 
-        static Color ColorAt(WorldData w, int i, int j)
+        static Color Blend(WorldData w, int i, int j)
         {
             int n = w.N;
             // Average the neighbourhood so biomes fade into each other.

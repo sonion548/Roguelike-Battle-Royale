@@ -9,13 +9,13 @@ export const HEADER = { TICK: 0, ACK: 1, ENTS: 2, GONE: 3, EVENTS: 4, HAS_ME: 5,
 export const ME = {
   HP: 0, MAX_HP: 1, BARRIER: 2, GOLD: 3, LEVEL: 4, XP: 5, XP_NEXT: 6, ALIVE: 7, KILLS: 8,
   CD: 9, CD_MAX: 13, CHARGES: 17, SPEED: 21, JUMP_MUL: 22, EXTRA_JUMPS: 23, CAN_MOVE: 24,
-  VIEW: 25, REVIVE: 26, LEFT: 27, TEAMS: 28, SIZE: 32,
+  VIEW: 25, REVIVE: 26, LEFT: 27, TEAMS: 28, OPEN: 29, SIZE: 32,
 };
 
 // Events (Float32), EVENT_STRIDE numbers each. KIND indexes EVENT_KINDS, S is an interned string id.
 export const EVENT = { KIND: 0, A: 1, B: 2, X: 3, Y: 4, Z: 5, X2: 6, Y2: 7, Z2: 8, V: 9, S: 10, STRIDE: 12 };
 export const EVENT_KINDS = [
-  'unknown', 'hit', 'kill', 'down', 'revive', 'heal', 'fx', 'chest', 'gold', 'xp', 'level', 'item', 'feed', 'announce',
+  'unknown', 'hit', 'kill', 'down', 'revive', 'heal', 'fx', 'chest', 'gold', 'xp', 'level', 'item', 'feed', 'announce', 'need',
 ];
 
 // World data (Float32).

@@ -6,10 +6,16 @@ const MAX_DELAY = 8000;
 // Closes after which only the player may dial again (Bridge.connect), and the `_net` state the UI gets.
 // Two tabs with one account would otherwise kick each other forever.
 const REASONS = { [CLOSE.REPLACED]: 'replaced', [CLOSE.AUTH]: 'auth', [CLOSE.VERSION]: 'version', [CLOSE.ABUSE]: 'kicked' };
+// Closes that say why, or that ask for more patience.
+const RETRY = {
+  [CLOSE.RESTARTING]: { reason: 'restarting', wait: 2000 },
+  [CLOSE.TOO_SLOW]: { reason: 'slow', wait: 1000 },
+  [CLOSE.TRY_LATER]: { reason: 'busy', wait: 5000 },
+};
 const isFinal = (code) => CLOSE_FINAL.includes(code) || code === CLOSE.ABUSE;
 
 export class Connection {
-  // onMessage(msg) gets every decoded server message plus {t:'_net', state, attempt, delay, ping}.
+  // onMessage(msg) gets every decoded server message plus {t:'_net', state, reason, attempt, delay, ping}.
   constructor({ url, onMessage, WebSocketImpl = globalThis.WebSocket }) {
     this.url = url;
     this.onMessage = onMessage;
@@ -47,8 +53,8 @@ export class Connection {
     return true;
   }
 
-  _state(state, delay = 0) {
-    this.onMessage({ t: '_net', state, attempt: this.attempt, delay: delay / 1000, ping: this.ping });
+  _state(state, delay = 0, reason = '') {
+    this.onMessage({ t: '_net', state, reason, attempt: this.attempt, delay: delay / 1000, ping: this.ping });
   }
 
   _dial() {
@@ -101,8 +107,9 @@ export class Connection {
       return;
     }
     this.attempt++;
-    const delay = Math.min(MAX_DELAY, 500 * 2 ** (this.attempt - 1));
-    this._state('lost', delay);
+    const why = RETRY[code] || { reason: '', wait: 0 };
+    const delay = Math.max(why.wait, Math.min(MAX_DELAY, 500 * 2 ** (this.attempt - 1)));
+    this._state('lost', delay, why.reason);
     this.timer = setTimeout(() => this._dial(), delay);
   }
 }

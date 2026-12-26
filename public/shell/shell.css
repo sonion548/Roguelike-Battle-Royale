@@ -33,3 +33,8 @@ button:focus-visible { outline: 3px solid var(--bone); outline-offset: -6px; }
 kbd { padding: 2px 9px; margin-right: 6px; background: var(--line); color: var(--bone); font: 600 15px 'Chakra Petch', monospace; }
 
 @media (prefers-reduced-motion: reduce) { .storm i { animation: none; } #cover { transition: none; } }
+
+/* Development: the list of everything ?debug= can open. */
+html:has(.sandbox-index), .sandbox-index { height: auto; overflow: auto; }
+.sandbox-index { padding: 24px 40px; }
+.sandbox-index a { display: inline-block; margin: 0 10px 6px 0; color: var(--ember); }

@@ -24,12 +24,13 @@ namespace Game
         readonly Transform _parent;
         readonly List<Item> _live = new List<Item>();
         readonly Stack<Item> _free = new Stack<Item>();
-        readonly float _shape;
+        readonly float _shape, _boost;
 
-        public ShapePool(Material source, float shape, string name, Transform parent)
+        public ShapePool(Material source, float shape, float boost, string name, Transform parent)
         {
             _source = source;
             _shape = shape;
+            _boost = boost;
             _parent = new GameObject(name).transform;
             _parent.SetParent(parent, false);
         }
@@ -59,6 +60,7 @@ namespace Game
             var i = new Item { Transform = go.transform, Filter = go.AddComponent<MeshFilter>(), Renderer = go.AddComponent<MeshRenderer>() };
             i.Material = new Material(_source);
             i.Material.SetFloat("_Shape", _shape);
+            i.Material.SetFloat("_Boost", _boost);
             i.Renderer.sharedMaterial = i.Material;
             i.Renderer.shadowCastingMode = ShadowCastingMode.Off;
             i.Renderer.receiveShadows = false;

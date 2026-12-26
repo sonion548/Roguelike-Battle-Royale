@@ -6,7 +6,8 @@
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Universal.Runtime",
         "UniTask",
-        "LitMotion"
+        "LitMotion",
+        "Effekseer"
     ],
     "autoReferenced": true
 }

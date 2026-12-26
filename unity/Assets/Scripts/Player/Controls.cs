@@ -10,9 +10,11 @@ namespace Game
         const float MaxCounts = 250f; // browsers sometimes report one huge jump after locking the pointer
 
         readonly InputActionMap _map = new InputActionMap("Game");
-        readonly InputAction _move, _look, _jump, _primary, _secondary, _utility, _special, _interact, _scores, _menu;
+        readonly InputAction _move, _look, _jump, _primary, _secondary, _utility, _special, _reload, _interact, _scores, _menu;
         readonly InputAction[] _cards = new InputAction[3];
         readonly GameSettings _settings;
+        bool _held;
+        int _capturedFrames;
 
         public Controls(GameSettings settings)
         {
@@ -28,6 +30,7 @@ namespace Game
             _secondary = Button("Secondary", "<Mouse>/rightButton");
             _utility = Button("Utility", "<Keyboard>/leftShift");
             _special = Button("Special", "<Keyboard>/r");
+            _reload = Button("Reload", "<Keyboard>/f"); // only for characters with a magazine
             _interact = Button("Interact", "<Keyboard>/e");
             _scores = Button("Scores", "<Keyboard>/tab");
             _menu = Button("Menu", "<Keyboard>/escape");
@@ -44,15 +47,26 @@ namespace Game
         // True while the pointer is captured. The browser frees it on Escape or when the tab loses focus.
         public bool Captured => Cursor.lockState == CursorLockMode.Locked;
 
+        // True once when the browser took the pointer away without the game asking for it.
+        public bool TakeLostCapture()
+        {
+            bool lost = _held && !Captured;
+            _capturedFrames = Captured ? _capturedFrames + 1 : 0;
+            _held = Captured && Application.isFocused;
+            return lost;
+        }
+
         // Must be called from a click: browsers refuse pointer lock otherwise.
         public void Capture()
         {
+            _held = false;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
 
         public void Release()
         {
+            _held = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
@@ -72,6 +86,7 @@ namespace Game
         {
             get
             {
+                if (_capturedFrames < 3) return Vector2.zero; // how the mouse got to the click must not turn the view
                 var d = Vector2.ClampMagnitude(_look.ReadValue<Vector2>(), MaxCounts) * (DegreesPerCount * _settings.Sensitivity);
                 return new Vector2(d.x, _settings.InvertY ? -d.y : d.y);
             }
@@ -86,6 +101,7 @@ namespace Game
                 if (_secondary.IsPressed()) b |= Btn.Secondary;
                 if (_utility.IsPressed()) b |= Btn.Utility;
                 if (_special.IsPressed()) b |= Btn.Special;
+                if (_reload.IsPressed()) b |= Btn.Reload;
                 if (_interact.IsPressed()) b |= Btn.Interact;
                 return b;
             }

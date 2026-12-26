@@ -20,6 +20,8 @@ def assemble(name, module):
     b, skel, clips = module.build()
     b.name = name.capitalize()
     ob = b.mesh(mat, **getattr(module, "SHADING", {}))
+    if skel.scale != 1.0:
+        ob.data.transform(Matrix.Scale(skel.scale, 4))
     arm = skel.build(b.name)
     ob.parent = arm
     m = ob.modifiers.new("Armature", "ARMATURE")
@@ -30,7 +32,75 @@ def assemble(name, module):
     return ob, arm, acts, b, skel
 
 
+# ------------------------------------------------------------------ far model
+
+def lod(ob, share=0.35):
+    """Simplified copy of a skinned model for the distance: same bones, same palette, about `share` of the triangles."""
+    from mathutils.bvhtree import BVHTree
+    src = ob.data
+    lay = src.uv_layers.active.data
+    tree = BVHTree.FromPolygons([v.co for v in src.vertices], [tuple(p.vertices) for p in src.polygons])
+    cen = [sum((lay[li].uv for li in p.loop_indices), lay[p.loop_indices[0]].uv * 0) / p.loop_total for p in src.polygons]
+    nrm = [p.normal.copy() for p in src.polygons]
+    far = ob.copy()
+    far.data = src.copy()
+    far.modifiers.clear()
+    bpy.context.scene.collection.objects.link(far)
+    # weld first, so that neighbouring faces of one part collapse together instead of tearing open
+    m = far.modifiers.new("Few", "DECIMATE")
+    m.ratio, m.use_collapse_triangulate = share, True
+    me = bpy.data.meshes.new_from_object(far.evaluated_get(bpy.context.evaluated_depsgraph_get()), preserve_all_data_layers=True, depsgraph=bpy.context.evaluated_depsgraph_get())
+    far.modifiers.clear()
+    far.data = me
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < 1e-8], context="FACES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    bm.to_mesh(me)
+    bm.free()
+    # collapsing mixes palette cells: give every face the flat colour of the closest original face that looks the same way
+    uv = me.uv_layers.active.data
+    step = (C.CELL_W / 256.0, C.CELL_H / 256.0)
+    shades = {}  # (vertex, palette cell) -> shades of the faces that meet there, so faces of one colour share vertices
+    for p in me.polygons:
+        near = tree.find_nearest_range(p.center, 0.03) or [tree.find_nearest(p.center)]
+        best = min(near, key=lambda h: (h[3] + 0.02 * (1 - nrm[h[2]].dot(p.normal)), h[2]))[2]
+        cell = tuple(int(c / s) for c, s in zip(cen[best], step))
+        for li in p.loop_indices:
+            shades.setdefault((me.loops[li].vertex_index, cell), []).append((li, cen[best].copy()))
+        p.use_smooth = True
+    for group in shades.values():
+        mid = sum((c for _, c in group), group[0][1] * 0) / len(group)
+        for li, _ in group:
+            uv[li].uv = mid
+    me.set_sharp_from_angle(angle=math.radians(60))
+    names = [g.name for g in far.vertex_groups]
+    for v in me.vertices:
+        ws = sorted(((g.weight, g.group) for g in v.groups if g.weight > 0.004), key=lambda t: (-t[0], names[t[1]]))[:4]
+        t = sum(w for w, _ in ws)
+        for g in list(v.groups):
+            far.vertex_groups[g.group].remove([v.index])
+        for w, g in ws:
+            far.vertex_groups[g].add([v.index], w / t, "REPLACE")
+    far.name = far.data.name = ob.name + "Far"
+    return far
+
+
 # ------------------------------------------------------------------ export
+
+def export_far(name, group, ob, arm):
+    """<name>_lod1: the far model on the same skeleton, without clips."""
+    far = lod(ob)
+    arm.animation_data.action = None
+    for pb in arm.pose.bones:
+        pb.matrix_basis.identity()
+    bpy.data.objects.remove(ob)
+    m = far.modifiers.new("Armature", "ARMATURE")
+    m.object = arm
+    C.export_all([arm], group, name + "_lod1")
+    return [os.path.join(r, group, name + "_lod1." + e) for r, e in ((C.WEB, "glb"), (C.UNITY, "fbx"))]
+
 
 def export(name, group, ob, arm, acts):
     """GLB for the web and FBX for Unity. The FBX step turns the rig to Y-up, so it must come last."""
@@ -87,6 +157,8 @@ def camera(loc, target, lens=50, ortho=None):
 
 def setup_render(w, h, samples=20, transparent=False):
     s = bpy.context.scene
+    for k in ("date", "render_time", "time"):  # keeps rebuilt PNGs byte-identical
+        setattr(s.render, "use_stamp_" + k, False)
     try:
         bpy.ops.preferences.addon_enable(module="cycles")
     except Exception:
@@ -97,7 +169,7 @@ def setup_render(w, h, samples=20, transparent=False):
     s.cycles.max_bounces = 4
     s.cycles.seed = 1
     s.render.threads_mode = "FIXED"
-    s.render.threads = 3
+    s.render.threads = 2
     s.render.resolution_x, s.render.resolution_y = w, h
     s.render.resolution_percentage = 100
     s.render.film_transparent = transparent

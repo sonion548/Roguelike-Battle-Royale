@@ -24,9 +24,10 @@ namespace Game
 
         // Sky, sun and fog
         public static readonly Color Sun = Hex("#FFE3B3");
-        public static readonly Color SkyTop = Hex("#3E86B0");
-        public static readonly Color SkyHorizon = Hex("#F4D9B0");
-        public static readonly Color Haze = Hex("#BFD3CC");
+        public static readonly Color SkyTop = Hex("#2C6FA8");
+        public static readonly Color SkyMid = Hex("#7CC4D6");
+        public static readonly Color SkyHorizon = Hex("#F6DDB4");
+        public static readonly Color Haze = Hex("#B9D8D6");
         public static readonly Color AmbientSky = Hex("#7FA6BE");
         public static readonly Color AmbientSide = Hex("#8C9288");
         public static readonly Color AmbientGround = Hex("#5E4F46");
@@ -34,7 +35,7 @@ namespace Game
         // Terrain, indexed by BIOME in shared/worldgen.js: beach, plains, forest, desert, highland, snow
         public static readonly Color[] Biomes =
         {
-            Hex("#E3C88F"), Hex("#86B04A"), Hex("#4F8745"), Hex("#DDA45E"), Hex("#8B8F73"), Hex("#EAF1F5"),
+            Hex("#E3C88F"), Hex("#8DAC58"), Hex("#56844C"), Hex("#DDA45E"), Hex("#8B8F73"), Hex("#EAF1F5"),
         };
         public static readonly Color Cliff = Hex("#8A7763");
         public static readonly Color SeaBed = Hex("#B79F74");
@@ -46,6 +47,7 @@ namespace Game
 
         // Elements used by effects
         public static readonly Color Fire = Hex("#FF8A2B");
+        public static readonly Color FireCore = Hex("#FFEFB0"); // flames start here and burn down to red
         public static readonly Color Frost = Hex("#9FE7FF");
         public static readonly Color Water = Hex("#46B8F0");
         public static readonly Color Shadow = Hex("#8A5BE0");

@@ -52,8 +52,23 @@ namespace Game
             SetRoster(info.roster);
         }
 
+        // ---- eliminations, counted from the `kill` events
+        readonly HashSet<int> _out = new HashSet<int>();
+        readonly Dictionary<int, int> _kills = new Dictionary<int, int>();
+        public bool IsOut(int id) => _out.Contains(id);
+        public int KillsOf(int id) => _kills.TryGetValue(id, out var n) ? n : 0;
+
+        public void Eliminated(int killer, int victim)
+        {
+            if (Mode.br) _out.Add(victim);
+            if (killer != victim && Player(killer) != null) _kills[killer] = KillsOf(killer) + 1;
+        }
+
+        public int RosterVersion { get; private set; }
+
         public void SetRoster(RosterEntry[] roster)
         {
+            RosterVersion++;
             _roster.Clear();
             if (roster == null) return;
             foreach (var r in roster) _roster[r.id] = r;

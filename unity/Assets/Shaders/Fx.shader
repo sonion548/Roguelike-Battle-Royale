@@ -3,7 +3,7 @@ Shader "Game/Fx"
 {
     Properties
     {
-        _Shape("0 soft dot, 1 ring, 2 streak, 3 solid, 4 torn puff, 5 shell", Float) = 0
+        _Shape("0 soft dot, 1 ring, 2 streak, 3 solid, 4 torn puff, 5 shell, 6 ground mark", Float) = 0
         _Color("Tint", Color) = (1, 1, 1, 1)
         _Boost("Brightness", Range(0, 6)) = 1.5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend("Destination blend (One = additive)", Float) = 1
@@ -49,7 +49,7 @@ Shader "Game/Fx"
                 float r = length(q);
                 half a = 1;
                 if (_Shape < 0.5) a = pow(saturate(1.0 - r), 1.6);
-                else if (_Shape < 1.5) a = smoothstep(0.62, 0.92, r) * smoothstep(1.0, 0.95, r);
+                else if (_Shape < 1.5) a = (smoothstep(0.8, 0.94, r) + 0.35 * r * r * r) * smoothstep(1.0, 0.96, r); // a crisp front with a thin veil behind it
                 else if (_Shape < 2.5) a = pow(saturate(1.0 - abs(q.y)), 1.4);
                 else if (_Shape < 3.5) a = 1;
                 else if (_Shape < 4.5)
@@ -60,10 +60,17 @@ Shader "Game/Fx"
                     half body = saturate(1.0 - r) * 1.5 + n - 0.55;
                     a = smoothstep(0.55 - 0.5 * i.color.a, 0.95 - 0.4 * i.color.a, body) * saturate((1.0 - r) * 4.0);
                 }
-                else
+                else if (_Shape < 5.5)
                 {
                     half facing = abs(dot(normalize(i.normalWS), GetWorldSpaceNormalizeViewDir(i.positionWS)));
                     a = 0.25 + 0.75 * facing * facing;
+                }
+                else
+                {
+                    // Scorched, frozen or soaked ground with a ragged edge and darker rays.
+                    half n = GameNoise(i.positionWS.xz * 1.6) * 0.6 + GameNoise(i.positionWS.xz * 4.7) * 0.4;
+                    half rays = GameNoise(float2(atan2(q.y, q.x) * 3.2, r * 1.5));
+                    a = smoothstep(0.05, 0.45, 1.0 - r - n * 0.35 + rays * 0.22 - 0.05) * (0.7 + 0.3 * n);
                 }
                 return half4(i.color.rgb * _Boost, i.color.a * a);
             }

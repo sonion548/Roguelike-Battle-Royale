@@ -5,9 +5,10 @@ namespace Game
     // Third-person camera over the right shoulder. It collides with the same world the movement code uses.
     public sealed class CameraRig
     {
-        const float PivotHeight = 1.62f;
-        const float Shoulder = 0.72f;
-        const float Skin = 0.25f; // keeps the near plane out of walls
+        const float PivotHeight = 1.72f;
+        const float Shoulder = 1.02f;
+        const float Skin = 0.25f;  // keeps the near plane out of walls
+        const float Floor = 0.55f; // and the grass below the lens
 
         readonly Camera _camera;
         readonly GameBridge _bridge;
@@ -63,7 +64,7 @@ namespace Game
             _placed = true;
 
             var position = from + rotation * Vector3.back * _distance;
-            float floor = _bridge.HeightAt(position.x, position.z) + Skin;
+            float floor = _bridge.HeightAt(position.x, position.z) + Floor;
             if (position.y < floor) position.y = floor;
             _camera.transform.SetPositionAndRotation(position, rotation * Quaternion.Euler(_shake.Angles));
             Clearance = Mathf.InverseLerp(0.6f, 1.7f, _distance);

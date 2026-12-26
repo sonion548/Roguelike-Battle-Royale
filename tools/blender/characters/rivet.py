@@ -10,13 +10,13 @@ from mathutils import Matrix, Vector as V
 GEAR = V((0.0, 0.395, 1.085))
 
 
-def gear(r=0.10, teeth=8, depth=0.03, hole=0.45):
+def gear(r=0.10, teeth=8, depth=0.03, bevel=0.006):
     poly = []
     for i in range(teeth):
         for f, k in ((-0.30, 0.80), (-0.20, 1.0), (0.20, 1.0), (0.30, 0.80)):
             a = kit.TAU * (i + f) / teeth
             poly.append((r * k * math.sin(a), r * k * math.cos(a)))
-    return prism(poly, depth, 0.006)
+    return prism(poly, depth, bevel)
 
 
 def gun(b, B):
@@ -60,11 +60,11 @@ def pack(b, B):
         b.add(g, c, k.pop("w", w), name="pack", **k)
     put(box(0.300, 0.080, 0.36, 0.024).move(0, 0.150, 1.120), "leather", angle=25, shade=0.42)
     # boiler
-    put(lathe([(0.030, 0.255), (0.085, 0.240), (0.140, 0.195), (0.152, 0.165), (0.152, -0.150), (0.135, -0.195), (0.070, -0.225), (0.030, -0.230)], 12)
+    put(lathe([(0.030, 0.255), (0.085, 0.240), (0.140, 0.195), (0.152, 0.165), (0.152, -0.150), (0.135, -0.195), (0.070, -0.225), (0.030, -0.230)], 10)
         .move(0, y0, 1.115), "copper", angle=35, grad=("z", -0.12, 0.10))
     for z in (-0.135, 0.150):
-        put(lathe([(0.150, -0.016), (0.161, -0.010), (0.161, 0.010), (0.150, 0.016)], 12, closed=True).move(0, y0, 1.115 + z), "brass", angle=30)
-    put(lathe([(0.030, 0), (0.044, 0.010), (0.044, 0.030), (0.018, 0.044), (0.012, 0.075), (0.030, 0.085), (0.030, 0.10), (0.008, 0.105)], 8).move(0, y0, 1.360), "brass",
+        put(lathe([(0.150, -0.016), (0.161, -0.010), (0.161, 0.010), (0.150, 0.016)], 10, closed=True).move(0, y0, 1.115 + z), "brass", angle=30)
+    put(lathe([(0.030, 0), (0.044, 0.010), (0.044, 0.030), (0.018, 0.044), (0.012, 0.075), (0.030, 0.085), (0.030, 0.10), (0.008, 0.105)], 6).move(0, y0, 1.360), "brass",
         angle=30)
     # side pressure bottles with glowing sight glasses
     for s in (1, -1):
@@ -73,12 +73,12 @@ def pack(b, B):
         put(lathe([(0.0575, -0.045), (0.0600, -0.040), (0.0600, 0.055), (0.0575, 0.060)], 8, closed=True).move(0.196 * s, y0 - 0.010, 1.070), "e_yellow", angle=30, shade=0.4)
         for z in (0.070,):
             put(lathe([(0.055, -0.011), (0.066, 0.0), (0.055, 0.011)], 8, closed=True).move(0.196 * s, y0 - 0.010, 1.070 + z), "brass", angle=30)
-        put(sweep([(0.196 * s, y0 - 0.010, 1.24), (0.190 * s, y0, 1.300), (0.130 * s, y0 + 0.005, 1.310), (0.09 * s, y0, 1.29)], [0.013] * 4, n=5), "brass", angle=50)
+        put(sweep([(0.196 * s, y0 - 0.010, 1.24), (0.190 * s, y0, 1.300), (0.130 * s, y0 + 0.005, 1.310), (0.09 * s, y0, 1.29)], [0.013] * 4, n=4), "brass", angle=50)
     # exhaust stacks on her right, lamp arm on her left
     for x, h, y in ((-0.110, 0.40, 0.345), (-0.170, 0.30, 0.325)):
-        put(sweep([(x, y - 0.02, 1.02), (x, y + 0.030, 1.06), (x, y + 0.035, 1.16), (x, y + 0.035, 1.16 + h)], [0.027, 0.027, 0.027, 0.027], n=7), "iron", angle=50)
-        put(lathe([(0.027, -0.02), (0.038, 0.0), (0.041, 0.055), (0.030, 0.055), (0.027, 0.02)], 8).move(x, y + 0.035, 1.16 + h), "copper", angle=30)
-        put(lathe([(0.030, 0.0), (0.001, 0.004)], 8).move(x, y + 0.035, 1.16 + h + 0.035), "ink", angle=0, shade=0.2)
+        put(sweep([(x, y - 0.02, 1.02), (x, y + 0.030, 1.06), (x, y + 0.035, 1.16), (x, y + 0.035, 1.16 + h)], [0.027, 0.027, 0.027, 0.027], n=6), "iron", angle=50)
+        put(lathe([(0.027, -0.02), (0.038, 0.0), (0.041, 0.055), (0.030, 0.055), (0.027, 0.02)], 6).move(x, y + 0.035, 1.16 + h), "copper", angle=30)
+        put(lathe([(0.030, 0.0), (0.001, 0.004)], 6).move(x, y + 0.035, 1.16 + h + 0.035), "ink", angle=0, shade=0.2)
     j = [V((0.120, 0.330, 1.270)), V((0.225, 0.330, 1.440)), V((0.205, 0.180, 1.600)), V((0.200, 0.045, 1.575))]
     for a, c in zip(j, j[1:]):
         put(sweep([a, a.lerp(c, 0.5), c], [(0.015, 0.019), (0.019, 0.024), (0.013, 0.017)], sec=kit.section(6, 2.6), up=(1, 0, 0)), "steel", angle=35)
@@ -94,12 +94,12 @@ def pack(b, B):
     put(g.move(*GEAR), {"": "gold", "back": "gold", "edge": "gold"}, w="Aux", angle=20)
     for i in range(4):
         a = kit.TAU * i / 4
-        put(box(0.026, 0.018, 0.050, 0.004).move(z=0.048).rot("Y", math.degrees(a)).move(GEAR.x, GEAR.y + 0.014, GEAR.z), "bronze", w="Aux", angle=20)
+        put(box(0.026, 0.018, 0.050, 0.0).move(z=0.048).rot("Y", math.degrees(a)).move(GEAR.x, GEAR.y + 0.014, GEAR.z), "bronze", w="Aux", angle=20)
     put(lathe([(0.026, 0), (0.026, 0.016), (0.012, 0.026)], 8).rot("X", -90).move(GEAR.x, GEAR.y + 0.014, GEAR.z), "steel", w="Aux", angle=30)
-    put(gear(0.058, 6, 0.028).rot("Y", 18).move(0.100, GEAR.y - 0.012, GEAR.z + 0.112), "steel", angle=20)
+    put(gear(0.058, 6, 0.028, bevel=0).rot("Y", 18).move(0.100, GEAR.y - 0.012, GEAR.z + 0.112), "steel", angle=20)
     # toolbox and spanner
     put(box(0.200, 0.110, 0.095, 0.014).move(0.0, 0.225, 0.858), {"": "crimson"}, angle=25, w={"Spine": .7, "Chest": .3})
-    put(box(0.060, 0.020, 0.028, 0.006).move(0.0, 0.285, 0.878), "brass", angle=25, w={"Spine": .7, "Chest": .3})
+    put(box(0.060, 0.020, 0.028, 0.0).move(0.0, 0.285, 0.878), "brass", angle=25, w={"Spine": .7, "Chest": .3})
 
 
 def gear_hook(sk, out, p):
@@ -116,9 +116,9 @@ def build():
     H = B["Head"]
     # ---- body: overalls over a rolled shirt --------------------------------
     b.add(loft([(0.96, 0.140, -0.118, 0.105), (1.04, 0.152, -0.132, 0.110), (1.12, 0.156, -0.122, 0.110), (1.175, 0.130, -0.088, 0.095), (1.218, 0.070, -0.060, 0.060),
-                (1.235, 0.058, -0.052, 0.050)], n=16, sub=0), "cream", B.w_torso, name="torso", grad=("z", -.08, .08))
+                (1.235, 0.058, -0.052, 0.050)], n=12, sub=0), "cream", B.w_torso, name="torso", grad=("z", -.08, .08))
     over = b.add(loft([(0.685, 0.120, -0.095, 0.115), (0.760, 0.168, -0.124, 0.146), (0.830, 0.166, -0.130, 0.132), (0.900, 0.150, -0.126, 0.114), (0.965, 0.151, -0.132, 0.114),
-                       (1.005, 0.154, -0.138, 0.116), (1.006, 0.140, -0.124, 0.102)], n=16, sub=0), "blue", B.w_torso, name="torso", shade=0.44, grad=("z", -.10, .06), angle=50)
+                       (1.005, 0.154, -0.138, 0.116), (1.006, 0.140, -0.124, 0.102)], n=14, sub=0), "blue", B.w_torso, name="torso", shade=0.44, grad=("z", -.10, .06), angle=50)
     bib = lambda u, v: (lerp(-1, 1, u) * lerp(0.082, 0.112, v), -lerp(0.143, 0.156, smooth(0, .6, v)) + 0.034 * lerp(-1, 1, u) ** 2, lerp(1.140, 0.985, v))
     b.add(patch(bib, 4, 3, 0.016, 1, bw=0.10, bv=0.09, out=(0, -1, 0)), {"": "blue", "trim": "mustard", "side": "blue"}, B.w_torso, name="torso", angle=40)
     for s in (1, -1):  # braces and buttons
@@ -126,14 +126,14 @@ def build():
         b.add(sweep(pts, [(0.021, 0.008)] * 5, sec=kit.section(4, 8, math.pi / 4), up=(0, -1, 0.3), sub=0), "leather", B.w_torso, name="belt", angle=40)
         b.add(lathe([(0.018, 0), (0.021, 0.006), (0.014, 0.014)], 8).rot("X", 90).move(0.068 * s, -0.142, 1.118), "brass", B.w_torso, name="belt", angle=30)
     # emblem on the bib: a cog
-    b.add(gear(0.032, 6, 0.012).move(0, -0.166, 1.066), "mustard", B.w_torso, name="torso", angle=20)
+    b.add(gear(0.032, 6, 0.012, bevel=0).move(0, -0.166, 1.066), "mustard", B.w_torso, name="torso", angle=20)
     b.add(ball(0.013, 0.008, 0.013, 6, 4).move(0, -0.174, 1.066), "teal", B.w_torso, name="torso")
     # tool belt
     b.add(shell([(0.800, 0.180, -0.142, 0.148), (0.835, 0.184, -0.148, 0.150), (0.868, 0.172, -0.142, 0.138)], n=14, lip=0.014, depth=0.01), "leather", B.w_torso, name="belt",
           angle=35)
     b.add(box(0.070, 0.026, 0.056, 0.010).move(0, -0.154, 0.835), "brass", {"Hips": .6, "Spine": .4}, name="belt", angle=25)
     for a, c, h in ((58, "darkleather", 0.105), (-52, "leather", 0.115), (100, "leather", 0.085), (-100, "darkleather", 0.095)):
-        g = box(0.082, 0.052, h, 0.014, taper=(1.12, 1.1)).move(0, -0.170, 0.812 - h * 0.35)
+        g = box(0.082, 0.052, h, 0.0, taper=(1.12, 1.1)).move(0, -0.170, 0.812 - h * 0.35)
         b.add(g.rot("Z", a), c, B.w_skirt(0.86, 0.70, 0.45), name="belt", angle=25)
         b.add(box(0.088, 0.060, 0.030, 0.0).move(0, -0.170, 0.822).rot("Z", a), "leather" if c == "darkleather" else "darkleather", "Hips", name="belt", angle=25, shade=.45)
     # thigh strap with spare rivet belt on her right leg
@@ -148,11 +148,11 @@ def build():
     b.add(prism([(-0.009, -0.03), (0.009, -0.03), (0.009, 0.095), (0.028, 0.112), (0.028, 0.140), (0.011, 0.132), (0.0, 0.118), (-0.011, 0.132), (-0.028, 0.140), (-0.028, 0.112),
                  (-0.009, 0.095)], 0.014, 0.004).xf(sp), "steel", "Hips", name="belt", angle=20)
     # ---- legs ------------------------------------------------------------
-    add_legs(b, B, "blue", thigh=0.096, knee=0.072, calf=0.074, ankle=0.066, bottom=0.17, shade=0.42)
+    add_legs(b, B, "blue", thigh=0.096, knee=0.072, calf=0.074, ankle=0.066, bottom=0.17, shade=0.42, n=8)
     k, f = B["LeftLowerLeg"], B["LeftFoot"]
     b.add(patch(lambda u, v: (k.x + lerp(-0.046, 0.046, u), -0.108 + 0.022 * (2 * u - 1) ** 2 + 0.012 * abs(v - .5), lerp(k.z + 0.058, k.z - 0.062, v)), 3, 3, 0.022, 1, bw=.12,
                 bv=.12, out=(0, -1, 0)), {"": "leather", "trim": "darkleather"}, {"LeftLowerLeg": .5, "LeftUpperLeg": .5}, mirror=True, name="legs", angle=35)
-    b.add(shell([(0.165, 0.078, -0.068, 0.090), (0.200, 0.084, -0.074, 0.096), (0.235, 0.078, -0.072, 0.088)], n=12, lip=0.012, depth=0.008).move(f.x, 0, 0), "cloth_white",
+    b.add(shell([(0.165, 0.078, -0.068, 0.090), (0.200, 0.084, -0.074, 0.096), (0.235, 0.078, -0.072, 0.088)], n=9, lip=0.012, depth=0.008).move(f.x, 0, 0), "cloth_white",
           "LeftLowerLeg", mirror=True, name="legs", angle=40)
     b.add(loft([(0.10, 0.060, -0.05, 0.080), (0.19, 0.066, -0.062, 0.084)], n=10).move(f.x, 0, 0), "darkleather", "LeftLowerLeg", mirror=True, name="legs", angle=40)
     add_boot(b, B, "darkleather", "ink", w=1.10, shade=0.55, toe="brass")
@@ -163,13 +163,13 @@ def build():
     b.add(sweep([(x, 0.004, s0.z) for x, _ in sl], [r for _, r in sl], n=8, up=(0, 0, 1)), "cream", B.w_arm, mirror=True, name="arms", angle=40, shade=0.5)
     b.add(sweep([(w.x - 0.105, 0, e.z), (w.x - 0.108, 0, e.z), (w.x - 0.030, 0, e.z), (w.x + 0.012, 0, e.z)], [0.050, 0.064, 0.050, 0.046], n=8, up=(0, 0, 1)), "leather",
           "LeftLowerArm", mirror=True, name="arms", angle=40)
-    b.add(lathe([(0.052, -0.012), (0.060, -0.007), (0.060, 0.007), (0.052, 0.012)], 8, closed=True).rot("Y", 90).move(w.x - 0.045, 0, e.z), "brass", "LeftLowerArm", mirror=True,
+    b.add(lathe([(0.052, -0.012), (0.060, -0.007), (0.060, 0.007), (0.052, 0.012)], 6, closed=True).rot("Y", 90).move(w.x - 0.045, 0, e.z), "brass", "LeftLowerArm", mirror=True,
           name="arms", angle=30)
     add_hand(b, B, "both", palm="leather", finger="leather", curl=1.0, shade=0.56)
     # ---- head ------------------------------------------------------------
     add_neck(b, B, "skin_light", r=(0.058, 0.052, 0.054), shade=0.40)
     rows = head_rows(w=1.06, jaw=0.96, chin=-0.004, long=1.02)
-    hd = b.add(skull(rows, n=18).move(*H), "skin_light", "Head", name="head", angle=180, grad=("z", -0.04, 0.05))
+    hd = b.add(skull(rows, n=16).move(*H), "skin_light", "Head", name="head", angle=180, grad=("z", -0.04, 0.05))
     ho = (H.x, H.y - 1, H.z)
     for x, y in ((0.030, 0.066), (0.050, 0.074), (0.066, 0.062), (0.044, 0.056), (0.016, 0.076)):  # freckles
         for s in (1, -1):
@@ -214,7 +214,7 @@ def hair(b, B, rows):
             return lerp(0.214, 0.075, (d - 50) / 26)
         return lerp(0.075, 0.010, smooth(76, 130, d))
     col = "hair_red"
-    b.add(cap(rows, 0.016, edge, n=22, thick=0.016).move(*H), {"": col, "in": "ink"}, "Head", name="hair", angle=70, grad=("z", -0.15, 0.10))
+    b.add(cap(rows, 0.016, edge, n=16, thick=0.016).move(*H), {"": col, "in": "ink"}, "Head", name="hair", angle=70, grad=("z", -0.15, 0.10))
     L = [
         # fringe swept across the brow under the goggles
         ([(-0.010, -0.130, 0.262), (0.045, -0.166, 0.236), (0.098, -0.146, 0.200), (0.132, -0.100, 0.158)], [0.026, 0.036, 0.030, 0.004]),

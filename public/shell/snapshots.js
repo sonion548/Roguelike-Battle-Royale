@@ -143,4 +143,5 @@ function writeMe(me, out) {
   out[ME.REVIVE] = me.revive || 0;
   out[ME.LEFT] = me.left || 0;
   out[ME.TEAMS] = me.teams || 0;
+  out[ME.OPEN] = me.open || 0;
 }

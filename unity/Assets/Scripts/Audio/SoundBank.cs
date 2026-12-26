@@ -6,10 +6,11 @@ namespace Game
     {
         None, Swing, Shoot, Fire, Frost, Water, Shadow, Zap, Beam, Explode, Slam, Impact, Dash, Blink, Buff, Heal, Deploy,
         Revive, Block, LevelUp, Kill, Hurt, HitMark, CritMark, MonsterDie, ChestOpen, Gold, Item, Jump, Land, Step,
+        StepSand, StepSnow, StepStone, Growl, WindLoop, StormLoop,
         UiMove, UiClick, UiBack, UiDeny, CardOffer, CardPick, StormWarning, Countdown, Fight, Victory, Defeat, Count
     }
 
-    // Recipes for every sound effect.
+    // Computed stand-ins, used for every effect that has no rendered takes in Assets/Audio (see tools/audio).
     // T(wave, from Hz, to Hz, decay s, volume, noise, cutoff, delay s, attack s, vibrato Hz)
     public static class SoundBank
     {
@@ -48,6 +49,7 @@ namespace Game
                 case Sfx.Item: return R(s, T(Sin, 587, 587, .2f, .35f), T(Sin, 880, 880, .2f, .35f, 0, 1, .08f), T(Sin, 1175, 1175, .4f, .35f, 0, 1, .16f));
                 case Sfx.Jump: return R(s, T(Sin, 170, 330, .1f, .25f));
                 case Sfx.Land: return R(s, T(Sin, 120, 60, .1f, .4f), T(Sin, 90, 60, .08f, .3f, 1, .3f));
+                case Sfx.StepSand: case Sfx.StepSnow: case Sfx.StepStone:
                 case Sfx.Step: return R(s, T(Sin, 95, 60, .05f, .25f, .75f, .35f));
                 case Sfx.UiMove: return R(s, T(Tri, 720, 720, .03f, .16f));
                 case Sfx.UiClick: return R(s, T(Tri, 520, 780, .06f, .3f));
@@ -60,7 +62,8 @@ namespace Game
                 case Sfx.Fight: return R(s, T(Tri, 880, 880, .4f, .45f), T(Sin, 110, 55, .4f, .7f));
                 case Sfx.Victory: return R(s, T(Tri, 392, 392, .3f, .35f), T(Tri, 494, 494, .3f, .35f, 0, 1, .16f), T(Tri, 587, 587, .3f, .35f, 0, 1, .32f), T(Tri, 784, 784, 1.1f, .45f, 0, 1, .48f, .003f, 5), T(Sin, 196, 196, 1.2f, .4f, 0, 1, .48f));
                 case Sfx.Defeat: return R(s, T(Tri, 330, 311, .5f, .35f), T(Tri, 247, 220, .9f, .4f, 0, 1, .32f));
-                default: return null;
+                case Sfx.Growl: return R(s, T(Saw, 90, 55, .4f, .4f, .4f, .3f, 0, .05f, 14));
+                default: return null; // the wind loops have no stand-in
             }
         }
 

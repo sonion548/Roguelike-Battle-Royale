@@ -39,8 +39,8 @@ namespace Game
             { "storm", new ZoneLook(Palette.Shock, 1.2f, Puff.Spark, 0.8f, 10f, true) },
             { "whirlpool", new ZoneLook(Palette.Water, 2f, Puff.Glow, 1f, 1f) },
             { "tide", new ZoneLook(Palette.Tide, 0.8f, Puff.Glow, 0.8f, 1.2f) },
-            { "gravity", new ZoneLook(Palette.Shadow, 2.5f, Puff.Flame, 0.8f, -0.5f) },
-            { "shadow", new ZoneLook(Palette.Shadow, 0.4f, Puff.Flame, 0.7f, 1f) },
+            { "gravity", new ZoneLook(Palette.Shadow, 2.5f, Puff.Wisp, 0.8f, -0.5f) },
+            { "shadow", new ZoneLook(Palette.Shadow, 0.4f, Puff.Wisp, 0.7f, 1f) },
             { "arrows", new ZoneLook(Palette.Bone, 0f, Puff.Spark, 1.2f, 26f, true) },
         };
 
@@ -138,8 +138,8 @@ namespace Game
                 float ground = Mathf.Max(Match.World.HeightAt(x, z), e.Position.y - 2f);
                 var from = new Vector3(x, ground + (_look.Falls ? 6f : 0.2f), z);
                 float life = _look.Falls ? 6f / Mathf.Max(1f, _look.Rise) : Random.Range(0.6f, 1.2f);
-                float size = _look.Puff == Puff.Smoke ? 1.6f : _look.Puff == Puff.Flame ? 0.9f : 0.24f;
-                var color = _look.Puff == Puff.Smoke ? Palette.Alpha(_look.Color, 0.35f) : _look.Color;
+                float size = _look.Puff == Puff.Smoke ? 1.6f : _look.Puff == Puff.Flame || _look.Puff == Puff.Wisp ? 0.9f : 0.24f;
+                var color = _look.Puff == Puff.Smoke ? Palette.Alpha(_look.Color, 0.35f) : _look.Puff == Puff.Flame ? Palette.FireCore : _look.Color;
                 Match.Fx.Particles.Emit(_look.Puff, from, (_look.Falls ? Vector3.down : Vector3.up) * _look.Rise, color, size * Random.Range(0.7f, 1.2f), life);
             }
         }

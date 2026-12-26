@@ -88,7 +88,7 @@ def build():
     # ---- body ------------------------------------------------------------
     b.add(loft([(0.79, 0.105, -0.085, 0.105), (0.86, 0.142, -0.098, 0.122), (0.93, 0.134, -0.092, 0.108), (1.01, 0.104, -0.082, 0.080),
                 (1.08, 0.108, -0.092, 0.082), (1.16, 0.130, -0.122, 0.096), (1.235, 0.142, -0.116, 0.102), (1.30, 0.120, -0.075, 0.086),
-                (1.345, 0.060, -0.052, 0.054)], n=16, sub=1), "charcoal", B.w_torso, name="torso", shade=0.55)
+                (1.345, 0.060, -0.052, 0.054)], n=14, sub=0), "charcoal", B.w_torso, name="torso", shade=0.55)
     jerkin = b.add(shell([(0.995, 0.110, -0.090, 0.086), (1.08, 0.116, -0.104, 0.090), (1.16, 0.139, -0.134, 0.104), (1.23, 0.151, -0.128, 0.110),
                           (1.292, 0.134, -0.090, 0.096)], n=18, sub=1, lip=0.012, depth=0.012), {"": "cream", "in": "leather"}, B.w_torso,
                    name="torso", grad=("z", -0.14, 0.08))
@@ -129,7 +129,8 @@ def build():
     k, f = B["LeftLowerLeg"], B["LeftFoot"]
     x = f.x
     b.add(loft([(0.10, 0.052, -0.045, 0.072), (0.17, 0.052, -0.044, 0.070), (0.28, 0.066, -0.066, 0.082), (0.39, 0.071, -0.080, 0.066),
-                (0.445, 0.076, -0.090, 0.064), (0.450, 0.060, -0.070, 0.050)], n=10, sub=1).move(x, 0, 0), "mustard", "LeftLowerLeg", mirror=True,
+                (0.445, 0.077, -0.092, 0.062), (0.492, 0.074, -0.086, 0.060), (0.497, 0.058, -0.066, 0.046)], n=10, sub=0).move(x, 0, 0), "mustard",
+               lambda p: {"LeftLowerLeg": 1 - 0.5 * smooth(0.40, 0.49, p.z), "LeftUpperLeg": 0.5 * smooth(0.40, 0.49, p.z)}, mirror=True,
           name="legs", grad=("z", -0.16, 0.06), angle=50)
     for i in range(2):  # boot wraps
         z = 0.19 + 0.12 * i
@@ -144,7 +145,7 @@ def build():
     e, w = B["LeftLowerArm"], B["LeftHand"]
     s0 = B["LeftUpperArm"]
     b.add(sweep([(s0.x - 0.045, 0, s0.z), (s0.x, 0, s0.z), (s0.x + 0.055, 0.002, s0.z), (s0.x + 0.115, 0.004, s0.z), (s0.x + 0.112, 0.004, s0.z)],
-                [0.052, 0.062, 0.062, 0.060, 0.050], n=10, up=(0, 0, 1)), "cream", B.w_arm, mirror=True, name="arms", angle=50, shade=0.42)
+                [0.052, 0.062, 0.062, 0.060, 0.050], n=10, up=(0, 0, 1)), "cream", B.w_arm, mirror=True, name="arms", angle=28, shade=0.42)
     b.add(sweep([(e.x + 0.050, 0.010, e.z), (e.x + 0.056, 0.010, e.z), (lerp(e.x, w.x, .6), 0.004, e.z), (w.x - 0.012, 0, e.z), (w.x - 0.010, 0, e.z)],
                 [0.040, 0.054, 0.050, 0.043, 0.036], n=10, up=(0, 0, 1)), "leather", "LeftLowerArm", mirror=True, name="arms", angle=40)
     for i in range(3):  # bracer plumes sweep off the elbow
@@ -204,7 +205,7 @@ def build():
     # ---- head ------------------------------------------------------------
     add_neck(b, B, "skin_brown")
     rows_h = head_rows(w=0.95, jaw=0.80, chin=0.000)
-    hd = b.add(skull(rows_h, n=22).move(*H), "skin_brown", "Head", name="head", angle=180, grad=("z", -0.04, 0.05))
+    hd = b.add(skull(rows_h, n=18).move(*H), "skin_brown", "Head", name="head", angle=180, grad=("z", -0.04, 0.05))
     # falcon cheek marks, painted before the eyes
     b.strip([hd, hd], [(0.050, 0.098), (0.057, 0.060), (0.052, 0.022)], [0.012, 0.010, 0.002], "charcoal", origin=(H.x, H.y - 1, H.z), mirror=True,
             eps=0.0015, shade=0.4)
@@ -213,7 +214,7 @@ def build():
     hair(b, B, rows_h)
     bow(b, B)
     arrow(b, B)
-    skel = Human(B, cloth=dict(stiff=48, grav=9, damp=7, back=0.04, top=0.05), hooks={"Aux": aux_hook, "WeaponRight": arrow_hook})
+    skel = Human(B, cloth=dict(stiff=48, grav=9, damp=7, back=0.04, top=0.05, ground=0.13), hooks={"Aux": aux_hook, "WeaponRight": arrow_hook})
     return b, skel, clips.kestrel()
 
 
@@ -227,7 +228,7 @@ def hair(b, B, rows):
         if d < 75:
             return lerp(0.214, 0.115, (d - 50) / 25)
         return lerp(0.115, 0.020, smooth(75, 130, d))
-    b.add(cap(rows, 0.012, edge, n=22, thick=0.014).move(*H), {"": "slate", "in": "ink", "trim": "slate"}, "Head", name="hair", angle=70,
+    b.add(cap(rows, 0.012, edge, n=18, thick=0.014).move(*H), {"": "slate", "in": "ink", "trim": "slate"}, "Head", name="hair", angle=70,
           grad=("z", -0.15, 0.10))
     # swept locks: roots on the brow and temples, tips behind the head
     L = [

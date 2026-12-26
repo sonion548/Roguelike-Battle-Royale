@@ -22,6 +22,7 @@ namespace Game
         public readonly GameObject Root;
         public readonly Transform Transform;
         public readonly bool HasUpperLayer;
+        public readonly Vector3 Size; // metres, at scale 1
 
         readonly Renderer[] _renderers;
         readonly Material[] _materials;
@@ -53,6 +54,16 @@ namespace Game
             HasUpperLayer = upperLayer && _animator && _animator.layerCount > 1;
             _spine = FindDeep(Transform, "Spine");
             for (int i = 0; i < _lengths.Length; i++) _lengths[i] = -1f;
+            Size = Measure();
+        }
+
+        // Called while the new object still stands at the origin with no rotation.
+        Vector3 Measure()
+        {
+            if (_renderers.Length == 0) return Vector3.one;
+            var b = _renderers[0].bounds;
+            foreach (var r in _renderers) b.Encapsulate(r.bounds);
+            return Vector3.Max(b.size, Vector3.one * 0.05f);
         }
 
         static int[] Hashes()

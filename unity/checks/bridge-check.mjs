@@ -4,20 +4,28 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
-import { generateWorld } from '../../shared/worldgen.js';
+import { generateWorld, BIOME } from '../../shared/worldgen.js';
 import { makeMoveState, stepMove, startDash } from '../../shared/movement.js';
 import * as K from '../../shared/constants.js';
 import * as P from '../../shared/protocol.js';
 import * as L from '../../public/shell/layouts.js';
+import * as D from '../../shared/data/index.js';
+import { SOUNDS } from '../../public/shell/sandbox.js';
 import { Bridge } from '../../public/shell/bridge.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 let passed = 0;
+let failed = 0;
 async function check(name, fn) {
-  await fn();
-  passed++;
-  console.log(`ok   ${name}`);
+  try {
+    await fn();
+    passed++;
+    console.log(`ok   ${name}`);
+  } catch (err) {
+    failed++;
+    console.log(`FAIL ${name}: ${err.message}`);
+  }
 }
 
 // ---- a stand-in for the browser and the server ----
@@ -371,6 +379,7 @@ if (existsSync(layoutsCs)) {
     same('Flag', P.FLAG);
     same('Btn', K.BTN);
     same('Kind', K.KIND);
+    same('Biome', BIOME);
     const list = (name) => {
       const at = cs.indexOf(`${name} =`);
       return [...cs.slice(at, cs.indexOf('};', at)).matchAll(/"(\w+)"/g)].map((m) => m[1]);
@@ -418,7 +427,16 @@ if (existsSync(layoutsCs)) {
     lib.GB_MotorStep(0.016, at + 11000, L.CONTROL.SIZE, at + 12000, L.MOTOR.SIZE);
     assert.ok(Math.abs(ctx.HEAPF32[(at + 12000 >> 2) + L.MOTOR.X] + 40) < 0.01);
   });
+
+  await check('the sandbox knows every sound and effect id', () => {
+    const ids = (file, pattern) => [...readFileSync(join(here, '../Assets/Scripts', file), 'utf8').matchAll(pattern)].map((m) => m[1]);
+    const sfx = readFileSync(join(here, '../Assets/Scripts/Audio/SoundBank.cs'), 'utf8').match(/enum Sfx\s*{([^}]*)}/)[1];
+    const names = sfx.split(',').map((s) => s.trim()).filter((s) => s && s !== 'None' && s !== 'Count' && !s.endsWith('Loop'));
+    assert.deepEqual(SOUNDS, names);
+    const table = new Set(ids('Fx/FxTable.cs', /^\s*{ "(\w+)", new FxDef/gm));
+    for (const id of D.FX_IDS) assert.ok(table.has(id), `FxTable.cs has no effect "${id}"`);
+  });
 } else console.log('skip C# parity: Layouts.cs does not exist yet');
 
-console.log(`${passed} checks passed`);
-process.exit(0);
+console.log(`${passed} checks passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

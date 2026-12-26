@@ -175,7 +175,7 @@ def build():
     hood(b, B, rows)
     dagger(b, B, "Right", False)
     dagger(b, B, "Left", True)
-    skel = Human(B, cloth=dict(stiff=16, grav=6.5, damp=4.0, back=0.10, top=0.25))
+    skel = Human(B, cloth=dict(stiff=16, grav=6.5, damp=4.0, back=0.10, top=0.25, ground=0.06))
     return b, skel, clips.nyx()
 
 

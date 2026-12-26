@@ -16,6 +16,8 @@ var BridgeLib = {
   GB_PageReady: function () { if (window.GameBridge.page.ready) window.GameBridge.page.ready(); },
   GB_PageStatus: function (text) { if (window.GameBridge.page.status) window.GameBridge.page.status(UTF8ToString(text)); },
 
+  GB_Reload: function () { if (window.GameBridge.page.reload) window.GameBridge.page.reload(); },
+
   GB_Catalog: function () { return BridgeUtil.text(window.GameBridge.catalog); },
   GB_NextMessage: function () { return BridgeUtil.text(window.GameBridge.nextMessage()); },
   GB_HasMessage: function () { return window.GameBridge.messages.length; },

@@ -28,6 +28,8 @@ namespace Game
         public void PageReady() => Native.GB_PageReady();
         public void PageStatus(string text) => Native.GB_PageStatus(text);
 
+        public void Reload() => Native.GB_Reload();
+
         // ---- messages
         public bool TryNextMessage(out string json)
         {

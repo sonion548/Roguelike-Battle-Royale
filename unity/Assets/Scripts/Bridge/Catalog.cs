@@ -16,6 +16,7 @@ namespace Game
         public string desc;
         public int slot;
         public float cd;
+        public string kind;
         public int charges;
         public string unlock;
         public bool isDefault;
@@ -38,10 +39,11 @@ namespace Game
     }
 
     [Serializable] public class ItemInfo { public string id; public string name; public string desc; public string rarity; public string icon; }
+    [Serializable] public class BoostInfo { public string id; public string name; }
     [Serializable] public class MonsterInfo { public string id; public string name; public bool boss; public float height; }
     [Serializable] public class AchievementInfo { public string id; public string name; public string desc; public string charId; public string unlocks; public float goal; public bool lifetime; }
     [Serializable] public class RarityInfo { public string id; public string name; public string color; }
-    [Serializable] public class ChestInfo { public int id; public string name; public int cost; }
+    [Serializable] public class ChestInfo { public int id; public string name; public int cost; public float open; }
 
     [Serializable]
     public class ModeInfo
@@ -73,6 +75,7 @@ namespace Game
         public RarityInfo[] rarities = Array.Empty<RarityInfo>();
         public ModeInfo[] modes = Array.Empty<ModeInfo>();
         public ChestInfo[] chests = Array.Empty<ChestInfo>();
+        public BoostInfo[] boosts = Array.Empty<BoostInfo>();
         public string[] charIds = Array.Empty<string>();
         public string[] monsterIds = Array.Empty<string>();
         public string[] projectileIds = Array.Empty<string>();

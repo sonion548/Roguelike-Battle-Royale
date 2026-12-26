@@ -12,14 +12,12 @@ namespace Game
         readonly Services _s;
         readonly Controls _controls;
         readonly SnapshotClock _clock;
-        readonly Transform _worldRoot;
 
-        TerrainMeshes _terrain;
-        WaterPlane _water;
-        PropRenderer _props;
+        WorldScene _scene;
         EventPlayer _events;
         LocalPlayer _player;
-        bool _spectating;
+        readonly string[] _loadout; // what the player queued with
+        bool _disposed;
 
         public readonly MatchContext Context;
         public readonly MatchSignals Signals = new MatchSignals();
@@ -34,9 +32,39 @@ namespace Game
         public ResultMsg Result { get; private set; }
         public bool Loaded { get; private set; }
         public float RoundLeft { get; private set; }
+        public bool Decided { get; private set; }
 
         public float[] Me => _s.Bridge.Me;
         public bool Alive => Me[MeField.Alive] > 0f;
+
+        // While you watch somebody: their state, in the same layout as your own.
+        public TargetMsg Target { get; private set; }
+        readonly float[] _targetState = new float[MeField.Size];
+        BuildMsg _targetBuild;
+        bool _watching;
+        public bool Watching => !Alive && Target != null && Target.id == Context.ViewId;
+        public float[] Shown => Watching ? _targetState : Me;
+        public BuildMsg ShownBuild => Watching ? _targetBuild : Build;
+
+        // The ability in a slot of the player on screen. After a reload the queued loadout is unknown, and a watched
+        // player's is never sent, but upgrades name their ability.
+        public AbilityInfo Loadout(int slot)
+        {
+            foreach (var u in ShownBuild.upgrades)
+            {
+                var a = _s.Catalog.Ability(u.Substring(0, u.IndexOf(':')));
+                if (a != null && a.slot == slot) return a;
+            }
+            if (Watching) return DefaultAbility(Target.charId, slot);
+            return _loadout != null && slot < _loadout.Length ? _s.Catalog.Ability(_loadout[slot]) : null;
+        }
+
+        AbilityInfo DefaultAbility(string charId, int slot)
+        {
+            var c = _s.Catalog.Character(charId);
+            return c == null ? null : Array.Find(c.abilities, a => a.slot == slot);
+        }
+
         public Entity You => Context.Entities.Find(Context.You);
         public Entity Viewed => Context.Entities.Find(Context.ViewId);
         public LocalPlayer Player => _player;
@@ -45,46 +73,37 @@ namespace Game
         public ChestField.Chest NearChest { get; private set; }
         // A downed teammate in reach, or null.
         public Entity NearDowned { get; private set; }
+        // An item in reach that is only taken with E, or null.
+        public Entity NearPickup { get; private set; }
 
-        public MatchRunner(Services services, Controls controls, MatchMsg info)
+        public MatchRunner(Services services, Controls controls, MatchMsg info, string[] loadout)
         {
+            _loadout = loadout;
             _s = services;
             _controls = controls;
             Context = new MatchContext(services, info);
             _clock = new SnapshotClock(services.Catalog.tickRate);
             Context.Entities = new EntityStore(CreateView);
-            _worldRoot = new GameObject("World").transform;
-            _worldRoot.SetParent(Context.Root, false);
             Array.Clear(Me, 0, Me.Length);
             Me[MeField.Alive] = 1f;
         }
 
-        // Spread over several frames so the loading screen keeps moving.
         public async UniTask Load(Action<float> progress)
         {
             var assets = _s.Assets;
-            progress(0.05f);
-            await UniTask.NextFrame();
-            var world = Context.World = WorldData.Load(_s.Bridge, Context.Info.map, Context.Info.seed);
-            progress(0.3f);
-            await UniTask.NextFrame();
-
-            _terrain = new TerrainMeshes(world, assets.terrain, _worldRoot);
-            while (_terrain.BuildNext())
+            _scene = await WorldScene.Load(_s, Context.Info.map, Context.Info.seed, Context.Root, p => progress(p * 0.95f));
+            if (_disposed)
             {
-                progress(0.3f + 0.4f * _terrain.Progress);
-                if (_terrain.Built % 6 == 0) await UniTask.NextFrame();
+                _scene.Dispose();
+                return;
             }
-            _water = new WaterPlane(world, assets.water, _worldRoot);
-            _props = new PropRenderer(world, _s.Models);
-            progress(0.8f);
-            await UniTask.NextFrame();
-
-            Chests = new ChestField(world, _s.Models, _worldRoot);
-            Storm = new StormWall(assets.storm, _worldRoot);
+            var world = Context.World = _scene.Data;
+            Chests = new ChestField(world, _s.Models, _scene.Root);
+            Storm = new StormWall(assets.storm, _scene.Root);
             Storm.PhaseChanged += OnStormPhase;
             Context.Shake = new CameraShake();
-            Context.Fx = new FxPlayer(assets, world, _s.Audio, Context.Shake, Context.Root);
+            Context.Fx = new FxPlayer(assets, world, _s.Audio, Context.Shake, _s.Camera.transform, Context.Root);
+            Chests.Fx = Context.Fx;
             Camps = new CampMarkers(world, Context);
             Camera = new CameraRig(_s.Camera, _s.Bridge, Context.Shake);
             Aim = new Aim(Context);
@@ -100,7 +119,8 @@ namespace Game
         {
             Context.Shake.Scale = _s.Settings.Shake;
             Context.Fx.Particles.Density = _s.Settings.Quality == GameSettings.QualityLow ? 0.5f : 1f;
-            _props.DistanceScale = _s.Settings.Quality == GameSettings.QualityLow ? 0.6f : _s.Settings.Quality == GameSettings.QualityHigh ? 1.35f : 1f;
+            _scene.DistanceScale = _s.Settings.Quality == GameSettings.QualityLow ? 0.6f : _s.Settings.Quality == GameSettings.QualityHigh ? 1.35f : 1f;
+            _scene.Grass = _s.Settings.Quality == GameSettings.QualityLow ? 0f : 1f;
         }
 
         EntityView CreateView(int kind)
@@ -119,7 +139,7 @@ namespace Game
 
         // ---- messages from the server
 
-        // The same match again: a new roster, or a fresh start after a reconnect.
+        // The same match again after a reconnect: the server starts its snapshots from nothing.
         public void Rejoin(MatchMsg m)
         {
             Context.SetRoster(m.roster);
@@ -162,7 +182,34 @@ namespace Game
         public void OnBuild(BuildMsg m)
         {
             Build = m;
-            Signals.Build?.Invoke(m);
+            if (!Watching) Signals.Build?.Invoke(m);
+        }
+
+        public void OnTarget(TargetMsg m)
+        {
+            bool sameBuild = Target != null && Target.id == m.id && _targetBuild != null && Same(_targetBuild, m);
+            Target = m;
+            var s = _targetState;
+            s[MeField.Hp] = m.hp;
+            s[MeField.MaxHp] = m.maxHp;
+            s[MeField.Barrier] = m.barrier;
+            s[MeField.Gold] = m.gold;
+            s[MeField.Level] = m.level;
+            s[MeField.Kills] = m.kills;
+            for (int i = 0; i < 4; i++)
+            {
+                s[MeField.Cd + i] = i < m.cd.Length ? m.cd[i] : 0f;
+                s[MeField.CdMax + i] = i < m.cdMax.Length ? m.cdMax[i] : 0f;
+                s[MeField.Charges + i] = i < m.charges.Length ? m.charges[i] : 0f;
+            }
+            if (sameBuild) return;
+            _targetBuild = new BuildMsg { items = m.items, itemCount = m.itemCount, upgrades = m.upgrades };
+            Signals.Build?.Invoke(_targetBuild);
+        }
+
+        static bool Same(BuildMsg b, TargetMsg m)
+        {
+            return b.items.AsSpan().SequenceEqual(m.items) && b.itemCount.AsSpan().SequenceEqual(m.itemCount) && b.upgrades.AsSpan().SequenceEqual(m.upgrades);
         }
 
         public void OnResult(ResultMsg m)
@@ -227,9 +274,11 @@ namespace Game
             Context.OwnOpacity = Mathf.Lerp(0.15f, 1f, Camera.Clearance);
             Aim.Tick(Camera, ViewPosition);
             Chests.Tick(Camera.Position, dt);
-            _props.Draw(_s.Camera, 60f * _props.DistanceScale);
+            _scene.Draw(_s.Camera);
             float danger = Storm.Active && Storm.Margin(ViewPosition) < 0f ? 1f : _events.Calm < 6f ? 1f : 0f;
             _s.Audio.SetTension(Context.Mode.br ? danger : 1f);
+            float near = Storm.Active ? Mathf.InverseLerp(60f, 0f, Storm.Margin(ViewPosition)) : 0f;
+            _s.Audio.SetWeather(Mathf.Lerp(0.35f, 0.9f, ViewPosition.y / 60f), near);
         }
 
         public Vector3 ViewPosition { get; private set; }
@@ -249,12 +298,18 @@ namespace Game
                 Context.ViewId = view;
                 Camera.Cut();
             }
-            _spectating = !Alive;
-            if (_spectating && active)
+            if (Watching != _watching)
+            {
+                _watching = Watching;
+                Signals.Build?.Invoke(ShownBuild);
+            }
+            if (!Alive && active)
             {
                 if (_controls.PrimaryPressed) Spectate(1);
                 if (_controls.SecondaryPressed) Spectate(-1);
             }
+            if (!Decided && Result != null && Context.Mode.br && !Alive && Me[MeField.Left] > 0f && Me[MeField.Teams] <= 1f) Decide();
+            if (!Alive && Offer != null && Context.Mode.br) CloseOffer(); // the dead choose nothing
             if (_player.Warped && Alive) Camera.Cut();
             var target = Viewed;
             if (Alive && _player.Ready) ViewPosition = _player.Position;
@@ -262,6 +317,16 @@ namespace Game
             bool dropping = target != null && target.Has(Flag.Dropping);
             Camera.DistanceGoal = dropping ? DropDistance : WalkDistance;
             Camera.FovGoal = dropping ? 74f : _player.Dashing ? 72f : FastRun() ? 66f : 62f;
+        }
+
+        // The server ends the match without a word to those who only watch.
+        void Decide()
+        {
+            Decided = true;
+            string name = Context.NameOf(Context.ViewId);
+            if (name.Length > 0 && Context.Mode.teamSize > 1) name += "'s team";
+            if (name.Length > 0) Signals.Announce?.Invoke($"{name} wins the match");
+            Signals.Decided?.Invoke(name);
         }
 
         bool FastRun()
@@ -274,6 +339,7 @@ namespace Game
         {
             NearChest = null;
             NearDowned = null;
+            NearPickup = null;
             var you = You;
             if (!Alive || you == null || you.Has(Flag.Downed)) return;
             foreach (var e in Context.Entities.All)
@@ -281,18 +347,37 @@ namespace Game
                 if (e.Kind != Kind.Player || e.Team != Context.Team || e.Id == you.Id || !e.Has(Flag.Downed)) continue;
                 if ((e.Position - you.Position).sqrMagnitude < 9f) NearDowned = e;
             }
-            if (NearDowned == null && Context.Mode.br) NearChest = Chests.NearestClosed(you.Position, 3f);
+            // The same order as on the server: a teammate, then loot, then a chest.
+            if (NearDowned != null || !Context.Mode.br) return;
+            NearPickup = NearestLoot(you.Position);
+            if (NearPickup == null) NearChest = Chests.NearestClosed(you.Position, 3f);
+        }
+
+        Entity NearestLoot(Vector3 p)
+        {
+            Entity best = null;
+            float bestSqr = 2.4f * 2.4f;
+            foreach (var e in Context.Entities.All)
+            {
+                if (e.Kind != Kind.Pickup || e.AnimSeq == 0 || e.Team >= 0 && e.Team != Context.Team) continue;
+                float dx = e.Position.x - p.x, dz = e.Position.z - p.z, d = dx * dx + dz * dz;
+                if (d >= bestSqr || Mathf.Abs(e.Position.y - p.y) > 2.5f) continue;
+                bestSqr = d;
+                best = e;
+            }
+            return best;
         }
 
         public void Dispose()
         {
+            _disposed = true;
             _s.Settings.Changed -= ApplySettings;
             Context.Entities.Clear();
+            if (Loaded) _scene.Dispose();
             Chests?.Dispose();
             Storm?.Dispose();
-            _water?.Dispose();
-            _terrain?.Dispose();
             _s.Audio.SetTension(0f);
+            _s.Audio.SetWeather(0f, 0f);
             UnityEngine.Object.Destroy(Context.Root.gameObject);
         }
     }

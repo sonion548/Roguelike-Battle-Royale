@@ -472,7 +472,7 @@ class Human(Skeleton):
     Wp Wu Wf Ww (free weapon) with Ron/Lon (hand on haft 0..1) at offsets Rd/Ld | shL shR | Apos Arot.
     Hand and weapon positions are written for the 1.8 m base body and scale with chest height."""
 
-    def __init__(self, body, cloth=None, weapon_driven=False, hooks=None):
+    def __init__(self, body, cloth=None, weapon_driven=False, hooks=None, haft=None):
         iks = {}
         for s, x in (("Left", 1), ("Right", -1)):
             iks[s + "Hand"] = (s + "UpperArm", s + "LowerArm", (0, 1, 0))
@@ -480,6 +480,7 @@ class Human(Skeleton):
         super().__init__(body.b, iks, dict(chain=CLOTH, anchor="Chest", **(cloth or {})) if "anchor" not in (cloth or {})
                          else dict(chain=CLOTH, **cloth))
         self.body, self.driven, self.hooks = body, weapon_driven, hooks or {}
+        self.haft = haft  # points of a driven weapon kept above ground: heights on the shaft, or (y, z) for blade corners
 
     def solve(self, p, over=None):
         B = self.body
@@ -511,6 +512,9 @@ class Human(Skeleton):
             ww = p.get("Ww", (0,))[0]
             wp = place(p["Wp"], ww)
             wm = weapon_frame(turn(p["Wu"], ww), turn(p["Wf"], ww))
+            if self.haft:  # the shaft may touch the ground but not enter it
+                low = min((wp + wm @ V((0, *(h if isinstance(h, tuple) else (0, h))))).z for h in self.haft)
+                wp = wp + V((0, 0, max(0.0, 0.012 - low)))
             W = (wp, wm)
         over = dict(over or {})
         for s, x in (("Left", 1), ("Right", -1)):
@@ -562,8 +566,19 @@ class Human(Skeleton):
         for s, x in (("Left", 1), ("Right", -1)):
             c = s[0]
             off = p.get("f" + c, (0, 0, 0))
-            q[s + "Foot>"] = tuple(self.bones[s + "Foot"][0] + V(off) * k)
             r = p.get("f" + c + "r", (0, 0, 0))
+            foot = self.bones[s + "Foot"][0]
+            tgt = foot + V(off) * k
+            # sole contact: heel, ball and toe tip never sink into the ground
+            toe = self.bones[s + "Toes"][0]
+            tr = p.get("toe" + c, (0,))
+            rf = euler(r)
+            rt = rf @ euler((tr[0], 0, 0))
+            ball = V((toe.x, toe.y, 0.0))
+            tip = V((toe.x, foot.y - 0.185 * B.foot_s, 0.0))
+            pts = [tgt + rf @ (V((foot.x, 0.085 * B.foot_s, 0.0)) - foot), tgt + rf @ (ball - foot), tgt + rf @ (toe - foot) + rt @ (tip - toe)]
+            tgt.z += max(0.0, -0.004 - min(q_.z for q_ in pts))
+            q[s + "Foot>"] = tuple(tgt)
             q[s + "Foot>r"] = r
             yaw = math.radians(r[1]) * 0.7
             pl = V(p["k" + c]) if "k" + c in p else V((x * 0.16 + math.sin(yaw), -math.cos(yaw), 0))

@@ -58,6 +58,12 @@ Shader "Game/StormWall"
                 half base = exp(-y * 0.05);
                 half3 color = lerp(_Color.rgb, _Glow.rgb, saturate(n * 0.5 + streak * 0.6 + base * 0.5));
                 half alpha = (0.30 + 0.35 * n + 0.35 * base + 0.25 * streak) * saturate(1.3 - i.uv.y * 1.3);
+                // Far away it is weather on the horizon: thinner, lower and hazed, so it does not fill half the sky.
+                half far = saturate((length(toEye) - 70.0) / 330.0);
+                alpha *= lerp(1.0, 0.55 * saturate(1.6 - i.uv.y * 3.2), far);
+                // A small circle gets a low wall, or there would be no sky left.
+                alpha *= saturate(1.5 - y / max(18.0, _StormCircle.z * 0.5));
+                color = lerp(color, unity_FogColor.rgb, far * 0.4);
                 return half4(color, saturate(alpha) * lerp(0.35, 1.0, near));
             }
             ENDHLSL

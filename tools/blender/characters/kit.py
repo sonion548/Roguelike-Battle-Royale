@@ -216,10 +216,14 @@ def sweep(path, radii, n=8, sec=None, up=(0, 0, 1), sub=0, dome=0.3, closed=Fals
     m = len(path)
     u = V(up)
     rings = []
+    prev = None
     for i, p in enumerate(path):
         a = path[(i - 1) % m] if closed or i else path[0]
         b = path[(i + 1) % m] if closed or i < m - 1 else path[-1]
         t = (b - a).normalized()
+        if not closed and i == m - 1 and prev is not None and t.dot(prev) < 0:
+            t = -t  # a hem that folds back inside keeps the ring orientation
+        prev = t
         u = u - t * u.dot(t)
         if u.length < 1e-4:
             u = t.orthogonal()
@@ -622,6 +626,13 @@ class Builder:
         bm.from_mesh(me)
         bm.faces.ensure_lookup_table()
         uvl = bm.loops.layers.uv.new("UVMap")
+        # Parts named "edge" can be recoloured in the game: vertex colour alpha 0 there, 1 everywhere else. The colour itself
+        # stays white, so a shader that multiplies by it changes nothing.
+        edge = {i for n, a, b in self.parts if n == "edge" for i in range(a, b)}
+        mask = bm.loops.layers.color.new("Mask") if edge else None
+        vid = bm.verts.layers.int.new("vid")  # deleting dead faces renumbers vertices, weights need the original index
+        for v in bm.verts:
+            v[vid] = v.index
         for f in bm.faces:
             i = f.index
             glow = palette.is_glow(self.col[i])
@@ -629,6 +640,8 @@ class Builder:
             f.smooth = self.ang[i] > 0
             for lp in f.loops:
                 vi = lp.vert.index
+                if mask:
+                    lp[mask] = (1, 1, 1, 0 if i in edge else 1)
                 s = self.sh[i] + self.vsh[vi] + bonus - (0 if glow else occ[vi] * ao)
                 c = lp.vert.co
                 lp[uvl].uv = palette.uv(self.col[i], s, math.sin(c.x * 41 + c.y * 23 + c.z * 31))
@@ -642,15 +655,19 @@ class Builder:
         dead = [f for f in bm.faces if f.calc_area() < 1e-10]
         if dead:
             bmesh.ops.delete(bm, geom=dead, context="FACES")
+        order = [v[vid] for v in bm.verts]
+        bm.verts.layers.int.remove(vid)
         bm.to_mesh(me)
         bm.free()
         me.materials.append(material)
         ob = bpy.data.objects.new(self.name, me)
         bpy.context.scene.collection.objects.link(ob)
         groups = {}
-        for i, w in enumerate(self.w):
-            for bone, x in w.items():
-                g = groups.get(bone) or groups.setdefault(bone, ob.vertex_groups.new(name=bone))
+        for i, src in enumerate(order):
+            for bone, x in self.w[src].items():
+                if bone not in groups:
+                    groups[bone] = ob.vertex_groups.new(name=bone)
+                g = groups[bone]
                 g.add([i], x, "REPLACE")
         return ob
 

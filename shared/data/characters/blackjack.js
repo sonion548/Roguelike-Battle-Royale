@@ -184,7 +184,7 @@ export default {
           2: [
             up('heavy', 'Heavy Coin', 'Heads nails enemies to the spot for 0.7s. Tails drags the enemy along on its way back.', { clubs_J: 1 }, { push: { 'heads.onHit': [{ do: 'status', id: 'root', dur: 0.7, orDmg: 0.5 }], 'tails.onHit': [{ do: 'drag', stop: 3, icd: 0.5 }] } }),
             up('stakes', 'High Stakes', 'Heads deals up to 60% more the healthier you are. Tails heals up to twice as much the more health you are missing.', { hearts_J: 1 }, { set: { stakes: 0.6 } }),
-            up('bounce', 'Off the Rail', 'Where heads strikes first, a spark jumps to 3 more enemies for 80% damage, or back into the only one. Tails strikes one more enemy before it comes back, or deals 40% more to a lone one.', { diamonds_Q: 1 }, { push: { 'heads.onHit': [{ do: 'chain', dmg: 0.8, jumps: 3, max: 1 }] }, set: { 'tails.set.ricochet': 1, 'tails.set.bonusLone': 0.4 } }),
+            up('bounce', 'Off the Rail', 'Where heads strikes first, a spark jumps to 3 more enemies for 80% damage, or back into the only one. Tails strikes one more enemy before it comes back, or deals 40% more to a lone one.', { diamonds_Q: 1 }, { push: { 'heads.onHit': [{ do: 'chain', dmg: 0.8, jumps: 3, atOnce: 1 }] }, set: { 'tails.set.ricochet': 1, 'tails.set.bonusLone': 0.4 } }),
           ],
           3: [
             up('two', 'Two for the Road', 'Flip two coins and shoot both, at 65% strength each.', { diamonds_10: 1 }, { set: { coins: 2 } }),

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game
@@ -90,6 +91,33 @@ namespace Game
                 t[o++] = 5; t[o++] = b; t[o++] = a;
             }
             return Solid("Dart", v, t);
+        }
+
+        // War hammer along Z with its head in front, 1 long.
+        public static Mesh Hammer()
+        {
+            var v = new List<Vector3>();
+            var t = new List<int>();
+            Box(v, t, new Vector3(0f, 0f, -0.14f), new Vector3(0.035f, 0.035f, 0.36f));
+            Box(v, t, new Vector3(0f, 0f, 0.33f), new Vector3(0.12f, 0.26f, 0.15f));
+            Box(v, t, new Vector3(0f, 0.29f, 0.33f), new Vector3(0.15f, 0.05f, 0.18f));
+            Box(v, t, new Vector3(0f, -0.29f, 0.33f), new Vector3(0.15f, 0.05f, 0.18f));
+            return Solid("Hammer", v.ToArray(), t.ToArray());
+        }
+
+        static void Box(List<Vector3> v, List<int> t, Vector3 centre, Vector3 half)
+        {
+            for (int axis = 0; axis < 3; axis++)
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector3 n = Vector3.zero, a = Vector3.zero, b = Vector3.zero;
+                n[axis] = side;
+                a[(axis + 1) % 3] = 1f;
+                b[(axis + 2) % 3] = side;
+                int o = v.Count;
+                foreach (var corner in new[] { -a - b, a - b, a + b, b - a }) v.Add(centre + Vector3.Scale(n + corner, half));
+                t.AddRange(new[] { o, o + 1, o + 2, o, o + 2, o + 3 });
+            }
         }
 
         static Mesh Solid(string name, Vector3[] v, int[] t)

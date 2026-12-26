@@ -47,40 +47,43 @@ def build():
     # ---- body core -------------------------------------------------------
     b.add(loft([(0.76, 0.13, -0.10, 0.11), (0.84, 0.175, -0.13, 0.145), (0.95, 0.180, -0.135, 0.140),
                 (1.02, 0.186, -0.142, 0.140)], n=16), "navy", B.w_torso, name="torso", shade=0.4)
-    plate = loft([(1.00, 0.176, -0.135, 0.130), (1.015, 0.196, -0.160, 0.146), (1.10, 0.226, -0.196, 0.166),
-                  (1.20, 0.250, -0.208, 0.180), (1.29, 0.256, -0.190, 0.182), (1.355, 0.215, -0.140, 0.155),
-                  (1.395, 0.150, -0.095, 0.115), (1.40, 0.120, -0.075, 0.095)], n=16, p=2.5, sub=1)
+    plate = loft([(1.00, 0.176, -0.135, 0.130), (1.015, 0.196, -0.160, 0.146), (1.10, 0.232, -0.198, 0.168),
+                  (1.20, 0.268, -0.214, 0.184), (1.29, 0.278, -0.196, 0.186), (1.355, 0.232, -0.142, 0.157),
+                  (1.395, 0.150, -0.095, 0.115), (1.40, 0.120, -0.075, 0.095)], n=14, p=2.5, sub=0)
     core = b.add(plate, "steel", B.w_torso, name="torso", grad=("z", -0.12, 0.08), angle=50)
     # teal enamel chest panel with a gold sunburst
     for x0 in (1, -1):
-        b.add(ring_plate(0, -0.006, 1.085, 1.325, 0.243, 0.214, 4 * x0, 62 * x0, n=6, m=4, thick=0.022, bulge=0.04, p=2.4),
+        b.add(ring_plate(0, -0.006, 1.085, 1.325, 0.258, 0.220, 4 * x0, 62 * x0, n=5, m=3, thick=0.022, bulge=0.04, p=2.4),
               {"": "teal", "trim": "gold", "side": "gold", "back": "gold"}, B.w_torso, name="armour", angle=35)
     star = []
-    for i in range(16):
-        r = 0.070 if i % 2 == 0 else 0.040
-        star.append((r * math.sin(kit.TAU * i / 16), r * math.cos(kit.TAU * i / 16)))
-    b.add(prism(star, 0.024, 0.008).rot("X", 6).move(0, -0.226, 1.215), "gold", "Chest", name="armour", angle=20)
-    b.add(ball(0.030, 0.016, 0.030, 8, 6).move(0, -0.240, 1.215), "e_cyan", "Chest", name="armour", shade=0.5)
+    for i in range(12):
+        r = 0.072 if i % 2 == 0 else 0.040
+        star.append((r * math.sin(kit.TAU * i / 12), r * math.cos(kit.TAU * i / 12)))
+    b.add(prism(star, 0.024, 0.008).rot("X", 6).move(0, -0.232, 1.215), "gold", "Chest", name="armour", angle=20)
+    b.add(ball(0.030, 0.016, 0.030, 8, 6).move(0, -0.246, 1.215), "e_cyan", "Chest", name="armour", shade=0.5)
+    for z, k in ((1.058, 1.0), (1.022, 0.955)):
+        b.add(ring_plate(0, -0.004, z - 0.010, z + 0.040, 0.226 * k, 0.190 * k, -72, 72, n=6, m=1, thick=0.020, flare=0.10, border="b", bv=0.3, p=2.4),
+              {"": "steel", "trim": "gold", "side": "gold"}, B.w_torso, name="armour", angle=35)
     # gorget
-    b.add(shell([(1.335, 0.190, -0.135, 0.145), (1.385, 0.155, -0.118, 0.122), (1.440, 0.150, -0.125, 0.118)], n=16,
+    b.add(shell([(1.335, 0.190, -0.135, 0.145), (1.385, 0.155, -0.118, 0.122), (1.440, 0.150, -0.125, 0.118)], n=12,
                 lip=0.018), {"": "gold", "in": "ink"}, B.w_torso, name="armour", shade=0.45, angle=30)
     # belt and buckle
     b.add(shell([(0.925, 0.192, -0.150, 0.152), (0.955, 0.200, -0.158, 0.160), (1.000, 0.198, -0.157, 0.156),
-                 (1.020, 0.190, -0.150, 0.148)], n=18, lip=0.02), "leather", B.w_torso, name="belt", angle=35)
+                 (1.020, 0.190, -0.150, 0.148)], n=14, lip=0.02), "leather", B.w_torso, name="belt", angle=35)
     b.add(prism([(-0.055, -0.045), (0.055, -0.045), (0.072, 0), (0.055, 0.045), (-0.055, 0.045), (-0.072, 0)], 0.03, 0.01)
           .move(0, -0.166, 0.972), "gold", {"Hips": .5, "Spine": .5}, name="belt", angle=20)
     b.add(prism([(-0.025, -0.022), (0.025, -0.022), (0.025, 0.022), (-0.025, 0.022)], 0.02, 0.006).rot("Y", 45)
           .move(0, -0.182, 0.972), "teal", {"Hips": .5, "Spine": .5}, name="belt", angle=20)
     for a in (48, -48, 130, -130):
-        b.add(box(0.062, 0.045, 0.07, 0.012).move(0, -0.18, 0.945).rot("Z", a), "darkleather", "Hips", name="belt", angle=25)
+        b.add(box(0.066, 0.048, 0.074, 0.0).move(0, -0.18, 0.945).rot("Z", a), "darkleather", "Hips", name="belt", angle=25)
 
     # ---- skirt armour ----------------------------------------------------
     sk = B.w_skirt(0.96, 0.60, 0.85)
     b.add(loft([(0.955, 0.176, -0.135, 0.14), (0.80, 0.205, -0.155, 0.165), (0.66, 0.225, -0.165, 0.185),
-                (0.655, 0.200, -0.145, 0.165)], n=18, sub=1), "navy", sk, name="skirt", shade=0.42, grad=("z", -.12, .1))
+                (0.655, 0.200, -0.145, 0.165)], n=14, sub=0), "navy", sk, name="skirt", shade=0.42, grad=("z", -.12, .1))
     for a, w in ((44, 40), (-44, 40), (90, 44), (-90, 44)):  # layered tassets
         for i, (z0, z1, r) in enumerate(((0.80, 0.945, 0.0), (0.665, 0.83, -0.004))):
-            b.add(ring_plate(0, 0.005, z0, z1, 0.205 + r, 0.166 + r, a - w / 2, a + w / 2, n=4, m=2, thick=0.018,
+            b.add(ring_plate(0, 0.005, z0, z1, 0.243 + r, 0.206 + r, a - w / 2, a + w / 2, n=3, m=2, thick=0.018,
                              flare=0.10, p=2.3).move(z=0),
                   {"": "steel", "trim": "gold" if i else "steel", "side": "gold"}, sk, name="skirt", angle=35)
     tab = lambda s: (lambda u, v: (lerp(-0.075, 0.075, u) * (1 + 0.12 * v), s * (0.172 + 0.035 * v + (0.012 if s > 0 else 0)),
@@ -93,11 +96,11 @@ def build():
     kx = B["LeftLowerLeg"].x
     fx = B["LeftFoot"].x
     greave = loft([(0.145, 0.074, -0.055, 0.100), (0.20, 0.076, -0.066, 0.106), (0.32, 0.092, -0.094, 0.108),
-                   (0.41, 0.092, -0.104, 0.080), (0.43, 0.075, -0.09, 0.066)], n=12, p=2.6, sub=1).move(fx * 0.99, 0, 0)
+                   (0.41, 0.092, -0.104, 0.080), (0.43, 0.075, -0.09, 0.066)], n=10, p=2.6, sub=0).move(fx * 0.99, 0, 0)
     b.add(greave, "steel", "LeftLowerLeg", mirror=True, name="legs", grad=("z", -.1, .08), angle=45)
-    b.add(ring_plate(fx * 0.99, 0.0, 0.15, 0.40, 0.080, 0.088, -38, 38, n=4, m=3, thick=0.016, flare=-0.12, bulge=.06, p=2.4),
+    b.add(ring_plate(fx * 0.99, -0.010, 0.16, 0.405, 0.088, 0.104, -40, 40, n=4, m=3, thick=0.018, flare=-0.16, bulge=.06, p=2.4),
           {"": "teal", "trim": "gold", "side": "gold"}, "LeftLowerLeg", mirror=True, name="legs", angle=35)
-    knee = dome_plate((kx, -0.030, 0.475), (0.078, 0.082, 0.085), 0, 78, 0, 360, nu=8, nv=3, thick=0.02, border=1,
+    knee = dome_plate((kx, -0.030, 0.475), (0.078, 0.082, 0.085), 0, 78, 0, 360, nu=8, nv=2, thick=0.02, border=1,
                       axis=(0, -1, 0.15))
     b.add(knee, {"": "gold", "trim": "gold"}, {"LeftLowerLeg": .55, "LeftUpperLeg": .45}, mirror=True, name="legs", angle=30)
     add_boot(b, B, "steel", "darkleather", w=1.12, h=0.01)
@@ -105,12 +108,12 @@ def build():
           {"": "steel", "trim": "gold", "side": "gold"}, "LeftFoot", mirror=True, name="boot", angle=35)
 
     # ---- arms ------------------------------------------------------------
-    add_arms(b, B, "navy", r0=0.082, r1=0.068, r2=0.066, r3=0.050, shade=0.42, end=0.01)
+    add_arms(b, B, "navy", n=8, r0=0.082, r1=0.068, r2=0.066, r3=0.050, shade=0.42, end=0.01)
     e, w = B["LeftLowerArm"], B["LeftHand"]
     vam = sweep([(e.x + 0.045, 0, e.z), (e.x + 0.06, 0, e.z), (lerp(e.x, w.x, .55), 0, e.z), (w.x - 0.035, 0, e.z),
-                 (w.x + 0.012, 0, e.z)], [0.070, 0.082, 0.078, 0.068, 0.082], n=12, up=(0, 0, 1))
+                 (w.x + 0.012, 0, e.z)], [0.070, 0.084, 0.080, 0.068, 0.086], n=10, up=(0, 0, 1))
     b.add(vam, "steel", "LeftLowerArm", mirror=True, name="arms", angle=30)
-    b.add(kit.lathe([(0.083, 0), (0.092, 0.006), (0.092, 0.024), (0.080, 0.03)], 12).rot("Y", 90).move(w.x - 0.012, 0, e.z),
+    b.add(kit.lathe([(0.083, 0), (0.092, 0.006), (0.092, 0.024), (0.080, 0.03)], 10).rot("Y", 90).move(w.x - 0.012, 0, e.z),
           "gold", "LeftLowerArm", mirror=True, name="arms", angle=30)
     b.add(dome_plate((e.x + 0.004, 0.035, e.z), (0.074, 0.074, 0.060), 0, 80, 0, 360, nu=8, nv=2, thick=0.016, axis=(0, 1, 0)),
           {"": "gold"}, {"LeftUpperArm": .5, "LeftLowerArm": .5}, mirror=True, name="arms", angle=30)
@@ -121,14 +124,14 @@ def build():
     # ---- right pauldron: stacked lames ----------------------------------
     s = B["RightUpperArm"]
     pw = {"RightUpperArm": 0.62, "RightShoulder": 0.38}
-    for i, (r, dx, c) in enumerate(((0.172, 0.0, "steel"), (0.158, -0.062, "teal"), (0.138, -0.118, "steel"))):
-        b.add(dome_plate((s.x + 0.012 + dx, 0, s.z - 0.012), (r, r * 1.06, r * 0.92), 6 if i == 0 else 40, 92, -112, 112, nu=8, nv=3,
-                         thick=0.02, axis=(-0.55, 0, 1), up=(-1, 0, 0)) if i == 0 else
-              ring_lame(s, dx, r), {"": c, "trim": "gold", "side": "gold"}, pw if i == 0 else "RightUpperArm", name="pauldron", angle=35)
-    for k in range(3):  # studs
-        a = math.radians(-50 + 50 * k)
-        b.add(ball(0.016, None, None, 6, 4).move(s.x - 0.075, math.sin(a) * 0.115, s.z + 0.045 + 0.055 * math.cos(a)), "gold", pw,
-              name="pauldron")
+    c0 = V((s.x + 0.020, 0, s.z - 0.020))
+    ax = (-0.62, 0, 1)
+    for i, (r, e0, e1, dx) in enumerate(((0.146, 60, 104, -0.034), (0.158, 46, 88, -0.020), (0.180, 0, 60, 0.0))):  # lowest lame first, cap on top
+        b.add(dome_plate(c0 + V((dx, 0, 0)), (r, r * 1.10, r * 0.98), e0, e1, 0 if i == 2 else -98, 360 if i == 2 else 98, nu=10 if i == 2 else 7, nv=3 if i == 2 else 2, thick=0.022,
+                         border=1 if i == 2 else "b l r", bw=0.07, bv=0.22, axis=ax, up=(-1, 0, -0.62)),
+              {"": ("steel", "teal", "steel")[i], "trim": "gold", "side": "gold"}, "RightUpperArm" if i == 0 else pw, name="pauldron", angle=32, shade={"": (.40, .5, .55)[i]})
+    n_ = V(ax).normalized()
+    b.add(lathe([(0.050, 0.0), (0.054, 0.012), (0.036, 0.022), (0.014, 0.050), (0.001, 0.056)], 8).xf(kit.frame(c0 + n_ * 0.176, n_, (0, 1, 0))), "gold", pw, name="pauldron", angle=25)
     # ---- left pauldron: the gate-leaf tower shield ----------------------
     gate_shield(b, B)
 
@@ -136,7 +139,7 @@ def build():
     b.add(sweep([(0, 0, 1.36), (0, -0.005, 1.47), (0, -0.01, 1.52)], [0.088, 0.082, 0.085], n=10, up=(0, 1, 0)), "skin_tan", B.w_neck,
           name="head", shade=0.4)
     rows = head_rows(w=1.05, jaw=1.12, chin=0.004)
-    hd = b.add(skull(rows, n=20).move(*H), "skin_tan", "Head", name="head", angle=180, grad=("z", -0.05, 0.05))
+    hd = b.add(skull(rows, n=16).move(*H), "skin_tan", "Head", name="head", angle=180, grad=("z", -0.05, 0.05))
     add_face(b, B, hd, iris="e_cyan", brow="hair_grey", skin="skin_tan", mouth=0.0, tilt=4, brow_tilt=16, brow_h=0.016,
              brow_z=0.150, lid=0.42, size=(0.031, 0.021), iris_r=0.0165, nose=(0.026, 0.036, 0.058), ears=False, brow_w=0.045)
     # beard: moustache plus braided lobes
@@ -150,11 +153,26 @@ def build():
         z = lerp(1.365, 0.40 + 0.05 * math.cos(a * 9), v)
         y = 0.150 + 0.105 * smooth(0, 0.35, v) + 0.06 * v - 0.05 * a * a + 0.012 * math.cos(a * 11) * v
         return (-a * wd, y, z)
-    b.add(patch(capef, 12, 8, 0.014, 1, bw=0.04, out=(0, 1, 0)), {"": "crimson", "trim": "gold", "side": "gold", "back": "crimson"},
-          B.w_cloth(), name="cape", angle=70, grad=("z", -0.16, 0.10), shade={"": .5, "back": .25})
+    cp = b.add(patch(capef, 10, 7, 0.014, 1, bw=0.05, out=(0, 1, 0)), {"": "crimson", "trim": "gold", "side": "gold", "back": "crimson"},
+               B.w_cloth(), name="cape", angle=70, grad=("z", -0.16, 0.10), shade={"": .5, "back": .25})
+    # gate emblem: two battlemented towers and the arch between them
+    q = []
+    for x in (1, -1):
+        q += [(x * 0.070, x * 0.122, -0.120, -0.010), (x * 0.070, x * 0.122, -0.010, 0.085), (x * 0.062, x * 0.130, 0.085, 0.112),
+              (x * 0.062, x * 0.082, 0.112, 0.138), (x * 0.110, x * 0.130, 0.112, 0.138)]
+    q += [(-0.070, 0.0, 0.020, 0.052), (0.0, 0.070, 0.020, 0.052), (-0.012, 0.012, 0.052, 0.080), (-0.046, -0.026, 0.052, 0.080), (0.026, 0.046, 0.052, 0.080)]
+    pts, fcs = [], []
+    for x0, x1, z0, z1 in q:
+        k = len(pts)
+        pts += [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+        fcs.append((k, k + 1, k + 2, k + 3))
+    k = len(pts)
+    pts += [(0, -0.095), (0.034, -0.045), (0, 0.005), (-0.034, -0.045)]
+    fcs.append((k, k + 1, k + 2, k + 3))
+    b.decal([cp], [(x * 1.25, z * 1.25) for x, z in pts], "gold", faces=fcs, origin=(0, 1.0, 1.02), look=(0, -1, 0), right=(-1, 0, 0), eps=0.010, shade=0.55)
 
     hammer(b, B.weapon_matrix("Right"))
-    skel = Human(B, cloth=dict(stiff=55, grav=10, damp=8, back=0.05), weapon_driven=True)
+    skel = Human(B, cloth=dict(stiff=55, grav=10, damp=8, back=0.05, ground=0.06), weapon_driven=True, haft=(-0.565, 0.95))
     return b, skel, clips.warden()
 
 
@@ -214,7 +232,7 @@ def beard(b, B):
         lobes.append(((0.092 * x, -0.070, 0.045), (0.105 * x, -0.110, -0.010), (0.090 * x, -0.140, -0.065), (0.070 * x, -0.145, -0.112),
                       (0.030, 0.040, 0.032, 0.008)))
     for p0, p1, p2, p3, r in lobes:
-        b.add(sweep([p0, p1, p2, p3], [(q, q * 0.72) for q in r], n=7, up=(0, -1, 0), sub=1).move(*H), "hair_grey",
+        b.add(sweep([p0, p1, p2, p3], [(q, q * 0.72) for q in r], n=6, up=(0, -1, 0), sub=1).move(*H), "hair_grey",
               "Head", name="beard", angle=35, grad=("z", -0.12, 0.10))
     for x in (1, -1):  # moustache
         b.add(sweep([(0.004 * x, -0.160, 0.040), (0.036 * x, -0.166, 0.032), (0.070 * x, -0.150, 0.008), (0.096 * x, -0.132, -0.028)],
@@ -238,7 +256,7 @@ def helm(b, B, rows):
         if d < 95:
             return lerp(0.010, -0.010, (d - 62) / 33)
         return lerp(-0.010, -0.030, smooth(95, 180, d))
-    g = cap(rows, 0.022, edge, top=0.004, n=24, thick=0.020)
+    g = cap(rows, 0.022, edge, top=0.004, n=20, thick=0.020)
     b.add(g.move(*H), {"": "steel", "trim": "gold", "in": "ink"}, "Head", name="helm", angle=38, grad=("z", -.10, .10))
     # brow band and nasal
     b.add(ring_plate(0, 0.002, 0.180, 0.222, 0.166, 0.170, -88, 88, n=12, m=1, thick=0.016, border=0, p=2.4).move(*H), "gold", "Head",

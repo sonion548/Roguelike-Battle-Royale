@@ -36,6 +36,12 @@ half3 GameStorm(half3 color, float3 positionWS)
     return lerp(color, grey * _StormTint.rgb * 1.6h, k * 0.65h);
 }
 
+// Vertex colours arrive as they were picked (sRGB); light is added up in linear space.
+half3 GameToLinear(half3 c)
+{
+    return c * (c * (c * 0.305306011h + 0.682171111h) + 0.012522878h);
+}
+
 float GameHash(float2 p)
 {
     p = frac(p * float2(123.34, 456.21));

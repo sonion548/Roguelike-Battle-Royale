@@ -57,7 +57,7 @@ def crown_hook(sk, out, p):
 
 def build():
     B = Body(hip=0.89, hip_w=0.092, knee=0.485, spine=1.00, chest=1.14, neck=1.365, head=1.435, top=1.80, sh_w=0.172, sh_z=1.305,
-             upper=0.24, fore=0.22, hand=1.18, foot=1.02, aux=(0, 0.01, 1.435 + 0.330),
+             upper=0.24, fore=0.22, hand=1.18, foot=1.02, aux=(0, 0.02, 1.435 + 0.330),
              cloth=[(0, 0.115, 0.98), (0, 0.185, 0.75), (0, 0.235, 0.52), (0, 0.275, 0.29)])
     b = Builder("cinder")
     H = B["Head"]
@@ -144,7 +144,7 @@ def build():
     arm = len(b.parts) - 2
     e, w, s0 = B["LeftLowerArm"], B["LeftHand"], B["LeftUpperArm"]
     sl = [(s0.x - 0.05, 0.054), (s0.x - 0.005, 0.068), (s0.x + 0.06, 0.070), (s0.x + 0.125, 0.078), (s0.x + 0.120, 0.060)]
-    b.add(sweep([(x, 0.002, s0.z) for x, _ in sl], [r for _, r in sl], n=10, up=(0, 0, 1)), "wine", B.w_arm, mirror=True, name="arms", angle=50)
+    b.add(sweep([(x, 0.002, s0.z) for x, _ in sl], [r for _, r in sl], n=10, up=(0, 0, 1)), "wine", B.w_arm, mirror=True, name="arms", angle=28)
     for q in (0, 1):
         top = dict(origin=(0, 0, s0.z + 1), look=(0, 0, -1), right=(1, 0, 0)) if q == 0 else dict(origin=(0, -1, s0.z), look=(0, 1, 0))
         for line, wd in (([(s0.x + 0.14, 0.0), (e.x - 0.03, 0.012), (e.x + 0.02, -0.008), (e.x + 0.09, 0.012), (w.x - 0.05, -0.004)],
@@ -204,10 +204,10 @@ def build():
         g = hull([(0, 0, 0.125 * tall), (0, 0, -0.055)] + [(0.027 * x, 0.019 * y, 0.006) for x, y in kit.section(4, 2, 0.0)])
         b.add(g.rot("X", -14).rot("Z", math.degrees(a)).move(*p), "e_fire", "Aux", name="crown", angle=0, shade=0.45, grad=("z", -0.30, 0.45), ao=0)
         q = a + kit.TAU / SHARDS / 2
-        b.add(hull([(0, 0, 0.022), (0, 0, -0.022)] + [(0.013 * x, 0.013 * y, 0) for x, y in kit.section(4)]).move(0.215 * math.sin(q), 0.02 - 0.215 * math.cos(q), H.z + 0.330),
+        b.add(hull([(0, 0, 0.022), (0, 0, -0.022)] + [(0.013 * x, 0.013 * y, 0) for x, y in kit.section(4)]).rot("Z", math.degrees(q)).move(0.215 * math.sin(q), 0.02 - 0.215 * math.cos(q), H.z + 0.330),
               "e_yellow", "Aux", name="crown", angle=0, shade=0.5, ao=0)
     staff(b, B)
-    skel = Human(B, cloth=dict(anchor="Hips", stiff=60, grav=10, damp=9, back=-0.10, top=-0.25), weapon_driven=True, hooks={"Aux": crown_hook})
+    skel = Human(B, cloth=dict(anchor="Hips", stiff=60, grav=10, damp=9, back=-0.10, top=-0.25, ground=0.10), weapon_driven=True, haft=(-0.90, 0.90), hooks={"Aux": crown_hook})
     return b, skel, clips.cinder()
 
 
