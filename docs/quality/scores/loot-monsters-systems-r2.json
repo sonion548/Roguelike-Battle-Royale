@@ -1,0 +1,808 @@
+{
+ "batch": "loot-monsters-systems",
+ "round": 2,
+ "items": [
+  {
+   "id": "item/echo_bell",
+   "type": "item",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.5,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item echo_bell",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 59.8% of rounds (se 0.9, n 3128; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/bell.mjs and bell2.mjs: all 14 specials with 0/1/3 stacks"
+   ],
+   "good": "Every special of all 7 characters really repeats: Titanfall 155 > 240, Arrowfall 318 > 493, second turret, longer Vanish (5.0 > 7.7 s). Epic median is about 57%.",
+   "improve": [
+    "Two Oathbanners on one spot add only 3% damage: let the twin banner land 5 m further out, or add its power"
+   ]
+  },
+  {
+   "id": "item/iron_scale",
+   "type": "item",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item iron_scale",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 57.3% of rounds (se 0.9, n 3188; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "3 stacks: 58.7% (se 1.2)"
+   ],
+   "good": "Exact, readable rhythm; the clank gives the block a voice. Not touched by damage over time.",
+   "improve": [
+    "Further stacks add almost nothing (57.3% > 58.7% for three): block 50/60/70% as well as sooner",
+    "Show the count (a pip) so that a player can bait the sixth hit"
+   ]
+  },
+  {
+   "id": "item/thistle_charm",
+   "type": "item",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item thistle_charm",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 54.7% of rounds (se 0.9, n 3146; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)"
+   ],
+   "good": "Clear counter to close fighters; per-attacker timer keeps it modest.",
+   "improve": [
+    "Let the thorn also slow by 15% for 1 s, so that being hit gives a small opening"
+   ]
+  },
+  {
+   "id": "item/rime_bead",
+   "type": "item",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item rime_bead",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 53.4% of rounds (se 0.9, n 3150; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "3 stacks 54.9%"
+   ],
+   "good": "The third chill rooting the same enemy gives a rhythm to a plain slow.",
+   "improve": [
+    "Mark the enemy after the second chill, so the root can be planned"
+   ]
+  },
+  {
+   "id": "item/ember_vial",
+   "type": "item",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item ember_vial",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 53.7% of rounds (se 0.9, n 3229; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "3 stacks 59.8% (se 1.2): stacks well"
+   ],
+   "good": "Flare on burning targets makes it a combo piece.",
+   "improve": [
+    "Say in the text that burning applied by abilities also triggers the flare"
+   ]
+  },
+  {
+   "id": "item/funeral_powder",
+   "type": "item",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item funeral_powder",
+    "mirrored bot duels 55.8% (se 1.0, n 2635; seed 28 left out because the match ran away, see system/duel)",
+    "lab finish scene: 11 > 25 kills"
+   ],
+   "good": "Chain reactions in camps, and still something in a 1v1.",
+   "improve": [
+    "Delay each link of a chain by 0.1 s so the chain can be seen running through a camp"
+   ]
+  },
+  {
+   "id": "item/spare_coil",
+   "type": "item",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 9,
+    "clarity": 8.5,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item spare_coil",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 54.9% of rounds (se 0.9, n 3180; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/func.mjs: all 14 secondaries gain, e.g. fireball 126 > 142, thread 33 > 44, coin 75 > 107"
+   ],
+   "good": "A second throw at a price: a real decision.",
+   "improve": [
+    "Jawtrap gains only 5% (91 > 96): let the second trap keep full damage"
+   ]
+  },
+  {
+   "id": "item/red_ledger",
+   "type": "item",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 9,
+    "clarity": 8.5,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item red_ledger",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 56.3% of rounds (se 0.9, n 3193; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)"
+   ],
+   "good": "Bleed plus a trail that betrays hidden enemies: damage and information in one.",
+   "improve": [
+    "+5% crit is little for its own trigger: 7%"
+   ]
+  },
+  {
+   "id": "item/gravity_pearl",
+   "type": "item",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.5,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item gravity_pearl",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 58.8% of rounds (se 0.9, n 3169; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "lab finish: 440 > 642 damage, 11 > 17 kills"
+   ],
+   "good": "Big, visible payoff which now also works in a 1v1.",
+   "improve": [
+    "State the 20% vulnerability time (2 s) in the text"
+   ]
+  },
+  {
+   "id": "item/overclock_core",
+   "type": "item",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item overclock_core",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 58.9% of rounds (se 0.9, n 3130; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "lab finish: 21 > 33 casts, 11 > 19 kills"
+   ],
+   "good": "Keeps a camp run or a third-party fight rolling.",
+   "improve": [
+    "Give the owner a visible glow for the 4 s"
+   ]
+  },
+  {
+   "id": "item/void_crown",
+   "type": "item",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item void_crown",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 64.7% of rounds (se 0.9, n 3102; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "2 stacks 66.6% (se 1.2)",
+    "legendary median about 62% (n about 580 rounds each, se 2)"
+   ],
+   "good": "Short rule, strong moment: lab finish 11 > 27 kills and 210 healed.",
+   "improve": [
+    "Show the 20% mark on enemy health bars for the owner"
+   ]
+  },
+  {
+   "id": "item/broken_hourglass",
+   "type": "item",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item broken_hourglass",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 61% of rounds (se 0.9, n 3138; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "2 stacks 70.2% (se 1.2)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/hg.mjs: a fireball hangs at 8.5 m for 1 s and then continues"
+   ],
+   "good": "Stopping shots in the air is a memorable moment, and it works.",
+   "improve": [
+    "Two sentences would do; move the numbers for the refund to the second line of the card",
+    "Second stack reaches the 60% cap: slow 0.5 s longer instead of 4 s more"
+   ]
+  },
+  {
+   "id": "item/trail_boots",
+   "type": "item",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item trail_boots",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 52.2% of rounds (se 0.9, n 3200; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/func.mjs: 10.34 m/s in a fight, 11.78 at peace, 11.78 outside the circle while fighting"
+   ],
+   "good": "Gets you to the next chest and out of the storm.",
+   "improve": [
+    "Leave a short dust trail while the +14% is on, so the state can be felt"
+   ]
+  },
+  {
+   "id": "item/stone_heart",
+   "type": "item",
+   "criteria": {
+    "fun": 7.5,
+    "distinct": 8,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 8.5
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item stone_heart",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 55.2% of rounds (se 0.9, n 3176; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/func.mjs: first hit halved saves 2.4 (Rivet nail), 4.1 (Blackjack), 5.0 (Nyx), 5.2 (Cinder), 5.7 (Maren), 8.2 (Warden) of about 175 health"
+   ],
+   "good": "The +5% health is honest and the rule is easy to read.",
+   "improve": [
+    "The halving is spent on whatever comes first: a Rivet nail uses it up and saves 2.4 damage. Ignore hits under 4% of maximum health, as Mirror Mask already does, or halve all damage in the first 0.6 s",
+    "Show a stone shell on the character while it is ready, so that opening a fight with it is a choice"
+   ]
+  },
+  {
+   "id": "item/leech_fang",
+   "type": "item",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item leech_fang",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 58.5% of rounds (se 0.9, n 3179; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)"
+   ],
+   "good": "The barrier at full health removes the usual dead time of life steal.",
+   "improve": [
+    "At the upper end for a rare: 7% instead of 8%"
+   ]
+  },
+  {
+   "id": "item/notched_whetstone",
+   "type": "item",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item notched_whetstone",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 57% of rounds (se 0.9, n 3176; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)"
+   ],
+   "good": "Crit, burst of speed, quicker dash: a small loop inside a common.",
+   "improve": [
+    "Shorten the text: \"A critical hit gives 12% speed for 2s; a utility used in that time is ready 25% sooner\""
+   ]
+  },
+  {
+   "id": "item/quick_band",
+   "type": "item",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item quick_band",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 55.4% of rounds (se 0.9, n 3158; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)"
+   ],
+   "good": "Rewards weaving abilities instead of only holding the button.",
+   "improve": [
+    "Flash the hand while the +7% is on: the bonus is too small to be felt without a sign"
+   ]
+  },
+  {
+   "id": "item/frost_lantern",
+   "type": "item",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item frost_lantern",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 53.8% of rounds (se 0.9, n 3144; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs); Warden 66, Rivet 47, Cinder 48",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/func.mjs: a hidden enemy loses 0, a visible one 8.9 in 2 s; dark while its owner hides"
+   ],
+   "good": "No longer a radar for stealth, and still worth it for melee.",
+   "improve": [
+    "Useless for ranged characters (47-49%): grow the ring to 10 m, or slow by 35% at the edge"
+   ]
+  },
+  {
+   "id": "item/mirror_mask",
+   "type": "item",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "item pools of well-reviewed action roguelikes",
+   "evidence": [
+    "node server/game/lab.js item mirror_mask",
+    "mirrored bot duels, same character and loadout, only one side starts with it: 65.9% of rounds (se 0.9, n 3071; /tmp/claude-0/s/259125797236/scratchpad/critic/mirror.mjs)",
+    "2 stacks 65.7% (se 1.2)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/func.mjs: hits of 3 and 6 pass, 30 is negated and answered with exactly 100%"
+   ],
+   "good": "Small hits cannot strip it any more; the answer is a real moment.",
+   "improve": [
+    "Top quarter of the epics (median 57%) and a second stack adds nothing: 15 s base, 10 s with two stacks"
+   ]
+  },
+  {
+   "id": "achievement/warden_ach0",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.5
+   },
+   "benchmark": "character challenges of popular roguelikes and hero shooters",
+   "evidence": [
+    "3 enemies: not given, 4: given; four enemies under the hammer do not count",
+    "reached in 5 of 80 solo and 4 of 42 squad bot matches",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/ach.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/pace.mjs solo 201 10 and squad 201 6 (bots)"
+   ],
+   "good": "Teaches the best use of his special.",
+   "improve": [
+    "Say that monsters count (\"4 enemies or monsters\")"
+   ]
+  },
+  {
+   "id": "achievement/warden_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.5
+   },
+   "benchmark": "character challenges of popular roguelikes and hero shooters",
+   "evidence": [
+    "only direct hits from within 8 m count; shots from 30 m, burns and the storm do not",
+    "reached in 11 of 80 solo and 5 of 42 squad bot matches (median 408)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/ach.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/pace.mjs solo 201 10 and squad 201 6 (bots)"
+   ],
+   "good": "Asks for the brawling he is made for.",
+   "improve": [
+    "Taking damage is passive: count damage taken while you hit back within 3 s"
+   ]
+  },
+  {
+   "id": "achievement/warden_ach3",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.5
+   },
+   "benchmark": "character challenges of popular roguelikes and hero shooters",
+   "evidence": [
+    "16% share and somebody else's last hit counts, 10% does not; adds up over matches and is given with the third",
+    "a Warlord share in 21 of 80 solo and 18 of 42 squad bot matches",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/ach.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/pace.mjs solo 201 10 and squad 201 6 (bots)"
+   ],
+   "good": "Shared credit is fair in teams and stops last-hit stealing.",
+   "improve": [
+    "Show 1/3, 2/3 on the result screen (screen not judged here)"
+   ]
+  },
+  {
+   "id": "achievement/cinder_ach0",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.5
+   },
+   "benchmark": "character challenges of popular roguelikes and hero shooters",
+   "evidence": [
+    "4 burning: not given, 5: given",
+    "reached in 6 of 70 solo and 3 of 42 squad bot matches; median 3",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/ach.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/pace.mjs solo 201 10 and squad 201 6 (bots)"
+   ],
+   "good": "Exactly the picture you want from a fire mage.",
+   "improve": [
+    "A \"4/5 burning\" counter near the crosshair would help"
+   ]
+  },
+  {
+   "id": "achievement/cinder_ach3",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 9,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 8.5
+   },
+   "benchmark": "character challenges of popular roguelikes and hero shooters",
+   "evidence": [
+    "three burned camps give it, a fourth without fire does not count",
+    "reached in 15 of 70 solo and 3 of 42 squad bot matches",
+    "a burning Gloop that splits after 3 minutes leaves two halves without fire, so the camp is not cleared yet",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/ach.mjs",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/pace.mjs solo 201 10 and squad 201 6 (bots)"
+   ],
+   "good": "Makes you plan the last kill of a camp.",
+   "improve": [
+    "Let the halves of a burning Gloop inherit the fire",
+    "Tell the player during the match which camps counted"
+   ]
+  },
+  {
+   "id": "enemy/gloop",
+   "type": "enemy",
+   "criteria": {
+    "threat": 8,
+    "readability": 9,
+    "variety": 8.5,
+    "works": 8.5
+   },
+   "benchmark": "camp monsters and bosses of popular action roguelikes",
+   "evidence": [
+    "node server/game/lab.js monster gloop",
+    "three of them: 5.9 damage/s standing still, 1.3 running straight, 0.5 strafing, 0.3 reacting",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/perch.mjs: helpless against a player on a 3.2 m wall",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/threat.mjs (12 runs of 20 s per movement habit)"
+   ],
+   "good": "Announced, dodgeable, never unfair; the split makes late camps different.",
+   "improve": [
+    "Aim at the average of the last 0.5 s of movement, so that quick left-right strafing (2 hits in 21 jumps) is not a complete answer",
+    "Let it jump up to a target 3 m higher"
+   ]
+  },
+  {
+   "id": "enemy/stalker",
+   "type": "enemy",
+   "criteria": {
+    "threat": 8.5,
+    "readability": 9,
+    "variety": 8.5,
+    "works": 8.5
+   },
+   "benchmark": "camp monsters and bosses of popular action roguelikes",
+   "evidence": [
+    "node server/game/lab.js monster stalker",
+    "three of them: 6.0/s standing, 1.6/s strafing (6 of 24 hit), 0.7/s circling, 0.1/s reacting",
+    "perch.mjs: helpless against a player on a 3.2 m wall",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/threat.mjs (12 runs of 20 s per movement habit)"
+   ],
+   "good": "One in front, one from behind, one spring at a time: reads as a pack.",
+   "improve": [
+    "When the target stands out of reach, circle at 10 m out of sight instead of waiting under the wall"
+   ]
+  },
+  {
+   "id": "enemy/spitter",
+   "type": "enemy",
+   "criteria": {
+    "threat": 8.5,
+    "readability": 8.5,
+    "variety": 8.5,
+    "works": 9
+   },
+   "benchmark": "camp monsters and bosses of popular action roguelikes",
+   "evidence": [
+    "node server/game/lab.js monster spitter",
+    "one: 3.4/s standing, 2.1 strafing, 2.0 circling, 0.1 reacting to it; hits players on walls too",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/threat.mjs (12 runs of 20 s per movement habit)"
+   ],
+   "good": "The puddle punishes staying put; the reason to move in a camp.",
+   "improve": [
+    "Dies in 2 s to a level 4 Kestrel from any range: a hop back of 5 m when first hit, once"
+   ]
+  },
+  {
+   "id": "enemy/golem",
+   "type": "enemy",
+   "criteria": {
+    "threat": 8,
+    "readability": 9,
+    "variety": 8.5,
+    "works": 9
+   },
+   "benchmark": "camp monsters and bosses of popular action roguelikes",
+   "evidence": [
+    "node server/game/lab.js monster golem",
+    "snipe.mjs, snipe2.mjs: a strafing Kestrel kills it from 30 to 38 m in 10 s for 0 to 3 damage",
+    "above half health hits nobody who circles; below half the second ring hits 6 of 6 against the same habit (2.0/s)",
+    "rock reaches players on walls (3.3 to 3.8/s)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/threat.mjs (12 runs of 20 s per movement habit)"
+   ],
+   "good": "Two phases you learn: jump out, then get out further.",
+   "improve": [
+    "Kited by a level 4 Kestrel it does 0 to 3 damage in 10 to 56 s: throw the rock every 3 s when the target stays over 15 m"
+   ]
+  },
+  {
+   "id": "enemy/warlord",
+   "type": "enemy",
+   "criteria": {
+    "threat": 7,
+    "readability": 9,
+    "variety": 9,
+    "works": 8.5
+   },
+   "benchmark": "camp monsters and bosses of popular action roguelikes",
+   "evidence": [
+    "node server/game/lab.js monster warlord",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/camp.mjs: squads of 4 level 1 bots at a shrine: 20 of 20 wins, median 13.7 s, 13% of the team's health, nobody downed; level 4: 14 of 14 in 9.8 s; pairs level 3: 19 of 20 in 21.8 s; alone level 1: 5 of 28 within 90 s, 94% of the health, 3 deaths",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/pace.mjs: in squads and trios the first Warlords fall at 21 to 40 s of the match",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/threat.mjs (12 runs of 20 s per movement habit)"
+   ],
+   "good": "Alone it is a proper boss: five announced attacks, helpers, and sniping does not pay.",
+   "improve": [
+    "No match for a team: 1035 health for one player or four. On waking give it +60% health and one more target per attack for every further player within 40 m (health only grows, never shrinks)",
+    "Hold it back a little: asleep under a shield until 60 s into the match, so the landing does not decide who gets 130 gold and 300 experience"
+   ]
+  },
+  {
+   "id": "system/downed-revive",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 8.5,
+    "fairness": 8.5
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/sys.mjs: revive 4.00 s to 36% health; bleed 35/25/15 s; both mates in one tick, last mate falling, helper or downed player quitting, double knock-out of the last two teams: every case ends with the right places and one winner",
+    "10 revives of 44 downs per squad match with bots"
+   ],
+   "good": "All odd endings hold; a hit sets the revive back instead of cancelling it.",
+   "improve": [
+    "Let a downed player press E to give up when no mate is within 60 m"
+   ]
+  },
+  {
+   "id": "system/movement-validation",
+   "type": "system",
+   "criteria": {
+    "works": 8,
+    "robust": 5,
+    "pacing": 8,
+    "fairness": 6
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/fly.mjs and fly2.mjs: a player who never touches the ground after the drop flies for the rest of the match: 25 to 30 m up, 150 s, 0 rejects, 106 damage dealt from the air",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/cheat.mjs: +18% speed for 60 s with 0 rejects; +20% and more is held at +10%; walks up a slope of 13 m in 6 m (legal limit 56 degrees) with 0 rejects; 422 walls tried, 0 crossed; roots, pushes, lag bursts and junk are handled",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/push.mjs"
+   ],
+   "good": "Walls, pushes, roots, junk and lag switches are solid.",
+   "improve": [
+    "p.baseY starts at 1e9 and is only set on touching ground (players.js), and match.js ends the drop after 12 s by itself. When dropping ends without ground contact, set the height to the ground (or baseY = y, baseV = 0) and send a teleport",
+    "Drop: hold the height under y0 - 9 m/s * dropT so nobody can glide for 12 s",
+    "The 0.05 m of free distance per tick is +1 m/s on top of MARGIN 1.1: take it off the budget (let the budget go to -0.3) and use MARGIN 1.05",
+    "Reject a climb steeper than the 1.5 rise per metre that stepMove allows"
+   ]
+  },
+  {
+   "id": "system/camps",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 8,
+    "fairness": 8.5
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/camp.mjs: tier 1 alone level 1: 27 of 28 in 6 s, 0.6% health; tier 2: 25 of 28 in 13.5 s, 12.5%; squad of 4 tier 2: 4.3 s, 1.3%",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/shrine.mjs: no safe perch inside any camp tried",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/pace.mjs: 87 camps cleared per solo match, 75 per squad match"
+   ],
+   "good": "Clear steps from starter camp to shrine; no safe spots; the storm takes camps cleanly.",
+   "improve": [
+    "Tier 2 camps fall in 4 s to a squad: wake one more monster per two extra players within 40 m"
+   ]
+  },
+  {
+   "id": "system/levelling",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 7.5,
+    "fairness": 8
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/pace.mjs, 10 solo matches: median survivor level 3 at 60 s, 4 at 120, 5 at 180, 5 at 240, 6 at 360, 6 at 420; winners 11 to 16; level 9 (last tier) reached by 1 to 6 of 50; nobody near 20",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/level.mjs: 1140 offers, always 3 different cards, new tier guaranteed 180 of 180, 19 levels at once queue correctly"
+   ],
+   "good": "Cards are always valid, and every tier arrives exactly when promised.",
+   "improve": [
+    "After 3 minutes the median solo survivor gains one level in four minutes, while winners stand at 11 to 16. Let monster experience grow 12% per minute and the experience per second go from 1 to 1 + minutes",
+    "Catch-up: +20% experience per level below the average of the survivors, capped at +60%"
+   ]
+  },
+  {
+   "id": "system/duel",
+   "type": "system",
+   "criteria": {
+    "works": 8,
+    "robust": 5,
+    "pacing": 8.5,
+    "fairness": 8.5
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/duel.mjs: double knock-out replays the round, a second one goes to the higher damage; quitting while picking, idle players, killing the winner in the end phase and a 4:3 all end correctly",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/fp.mjs: seed 28 of 400 drafted bot duels ran out of memory in round 5; /tmp/claude-0/s/259125797236/scratchpad/critic/storm2.mjs: Spite Doll against Spite Doll + Iron Maiden, one hit of 20: 9, 27, 81, 6561 timers after 1, 2, 3, 7 ticks, out of memory after 0.5 s",
+    "node server/game/pacing.js duel 101 40: rounds of about 15 to 20 s with bots"
+   ],
+   "good": "Rounds, draws and quitting are watertight; the loser drafts better.",
+   "improve": [
+    "A drafted pair of items takes the whole server down, not only the match: damage returned by items must not trigger `hurt` hooks of items again (pass depth >= 1 through `opts.depth` and skip reactive hooks for it), and Iron Maiden's later() must carry the depth on",
+    "Safety net: end a match whose tick creates more than 2000 timers or takes over 250 ms"
+   ]
+  },
+  {
+   "id": "system/loot-drops",
+   "type": "system",
+   "criteria": {
+    "works": 8.5,
+    "robust": 7.5,
+    "pacing": 8.5,
+    "fairness": 8.5
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/drops.mjs: best item always, two others at random; commons on touch, epics on E; gone after 90 s",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/hut.mjs: 64 deaths against a hut or tower wall: 80 of 192 items land inside the building, 16 cannot be picked up at all"
+   ],
+   "good": "Best item is always there, and nobody takes the epic by accident.",
+   "improve": [
+    "dropItem(): push the spot out of colliders with world.collideCircle(o, 0.6, y, 1) and check world.los from the body, otherwise drop at the body",
+    "Let E also take commons and rares within 2.4 m (takeNearest skips them now)"
+   ]
+  },
+  {
+   "id": "system/chests",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 7,
+    "fairness": 8.5
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/chestodds.mjs: 6012 openings match the table (77.9/19.9/2.2, ...)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/chests.mjs, 4 solo and 4 squad matches: small chests left inside the circle at 240 s: solo 0 0 0 0, squad 3 0 2 0; at 360 s no chest of any kind in 8 of 8, while the living hold 860 to 1340 gold (solo) and 4400 to 6300 (squad); matches last about 440 s"
+   ],
+   "good": "Odds are honest, the choice of two in the Large Chest is the best part, contests and interruptions hold.",
+   "improve": [
+    "For the last 2 to 3 minutes gold buys nothing: at the start of each storm phase from the third on, drop one Large Chest per 5 living teams and one Legendary Chest inside the next circle, shown on the map 15 s before",
+    "Or let an opened chest refill after 120 s at twice the price"
+   ]
+  },
+  {
+   "id": "system/map-layout",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 8.5,
+    "fairness": 8
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/map.mjs seeds 1 to 10: 99.7% of the land walkable, 0 unreachable camps, chests or spawns, 54 to 60 camps, 167 to 178 chests, next chest 28 m from a spawn (at most 71), built in 24 to 109 ms",
+    "final circles of 8 matches all on land (8.6 to 17.5 m high)",
+    "looks not judged: needs the Unity client"
+   ],
+   "good": "Every seed is playable and dense, with 17 named places.",
+   "improve": [
+    "Balance the quarters: seed 5 has 26 chests in one and 60 in another; move loose chests until no quarter has under 35"
+   ]
+  },
+  {
+   "id": "system/spectating",
+   "type": "system",
+   "criteria": {
+    "works": 8.5,
+    "robust": 9,
+    "pacing": 7,
+    "fairness": 9
+   },
+   "benchmark": "leading battle royales and arena duels",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic/spec.mjs: own death for 2.5 s, then the killer; living mates only while there are any; next and previous work; full kit of the watched player in `target`",
+    "when the watched P4 was killed by P6 the view was on P2, the first name of the list, in the same tick; the same after a storm death"
+   ],
+   "good": "Fair rules against scouting, and complete information about the watched player.",
+   "improve": [
+    "When the watched player dies, stay 1.5 s on the body and then follow whoever won that fight (v.killerId), only then list[0]. Now the camera cuts at once to an unrelated player across the map",
+    "If nobody won it (storm), take the nearest living player"
+   ]
+  }
+ ]
+}
