@@ -236,14 +236,14 @@ def clips():
         # lumbering charge: heavy double-beat, each fist swings with the opposite leg
         a = TAU * t / 0.86
         for c, off, x in (("L", 0.0, 1), ("R", 0.5, -1)):
-            y, z, r = step(t / 0.86 + off, 0.50, 0.27, 0.17, 0.0, tip=20)
+            y, z, r = step(t / 0.86 + off, 0.42, 0.40, 0.21, 0.0, tip=28)
             p["f" + c], p["f" + c + "r"] = (x * 0.03, y, z), (r, x * 8, 0)
             p["toe" + c] = (-r * 0.6 if z < 0.01 else 0, 0, 0)
             s = -C(a + (0 if x > 0 else math.pi))   # +1: hand forward
             p[c + "p"] = (x * (0.86 - 0.06 * max(0, s)), -0.10 - 0.34 * s, 0.76 + 0.12 * max(0, s) + 0.05 * max(0, -s))
             p[c + "f"] = (-x * 0.16, -0.35 * s - 0.1, -1.0)
         bob = C(2 * (a - 0.9))
-        p["hips"] = (0.050 * S(a + 0.4), -0.03, -0.045 - 0.026 * bob)
+        p["hips"] = (0.050 * S(a + 0.4), -0.03, -0.075 - 0.032 * bob)
         p["hipsR"] = (14, -9 * C(a), -7 * S(a + 0.4))
         add3(p, "spine", (4 + 2 * bob, 7 * C(a - 0.2), 5 * S(a + 0.3)))
         add3(p, "chest", (4, 11 * C(a - 0.3), 4 * S(a + 0.1)))

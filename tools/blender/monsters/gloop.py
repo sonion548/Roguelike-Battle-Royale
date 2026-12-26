@@ -41,7 +41,7 @@ def build():
     zs = [0.0, 0.035, 0.09, 0.17, 0.27, 0.38, 0.49, 0.59, 0.68, 0.75, 0.81, 0.85, 0.872]
     n = 28
     rings = [[skin(z, TAU * i / n) for i in range(n)] for z in zs]
-    body = b.add(kit.stitch(rings), "slime_green", w_body, name="body", angle=60, shade=0.46, grad=("z", -0.30, 0.20))
+    body = b.add(kit.stitch(rings), "cloth_teal", w_body, name="body", angle=60, shade=0.46, grad=("z", -0.30, 0.20))
     # glossy streaks and bubbles
     for a0, a1, z0, z1, w in ((-0.95, -0.60, 0.50, 0.70, 0.030), (0.98, 1.10, 0.52, 0.66, 0.018), (2.3, 2.7, 0.46, 0.68, 0.030), (-2.4, -2.2, 0.50, 0.64, 0.020)):
         line = [skin(lerp(z0, z1, t), lerp(a0, a1, t ** 1.4), -0.004) for t in (0, .25, .5, .75, 1)]
@@ -71,7 +71,7 @@ def face(b, body):
     lo = [(lerp(-0.215, 0.215, i / n), 0.050 - 0.170 * (1 - (2 * i / n - 1) ** 2) ** 0.75) for i in range(n + 1)]
     pts, faces = up + lo, [(i, n + 1 + i, n + 2 + i, i + 1) for i in range(n)]
     o = (0, -1.2, 0.315)
-    b.decal([body], pts, "scale_green", faces=faces, origin=o, eps=0.014, shade=0.05)
+    b.decal([body], pts, "navy", faces=faces, origin=o, eps=0.014, shade=0.05)
     b.w[-len(set(sum(faces, ()))):] = [{"Mouth": 1.0}] * len(set(sum(faces, ())))
     k = len(b.v)
     tongue = [(0.085 * C(t) + 0.02, -0.062 + 0.034 * S(t)) for t in [TAU * i / 8 for i in range(8)]]
@@ -97,10 +97,10 @@ def face(b, body):
         b.add(ball(r * 0.15, r * 0.15, r * 0.05, 6, 3).move(r * 0.17, r * 0.19, r * 0.13).xf(m), "white", bone, name="eye", shade=0.9, ao=0)
 
         def lid(u, v, p=p, r=r):
-            a, e = lerp(-1.75, 1.75, u), lerp(1.45, 0.50 - 0.18 * (1 if p.x > 0 else -1) * (2 * u - 1), v)
+            a, e = lerp(-1.75, 1.75, u), lerp(1.45, 0.52 + 0.36 * (1 if p.x > 0 else -1) * (2 * u - 1), v)
             q = 1.10 * r
             return p + V((q * S(a) * C(e), -q * 0.92 * C(a) * C(e), q * S(e)))
-        b.add(patch(lid, 8, 3, 0.012, 0, away=p), "slime_green", bone, name="lid", angle=60, shade=0.30)
+        b.add(patch(lid, 8, 3, 0.012, 0, away=p), "cloth_teal", bone, name="lid", angle=60, shade=0.30)
 
 
 def loot(b):
@@ -120,7 +120,7 @@ def sword(b):
     m = kit.frame(SEAT, V((0.30, 0.34, 1)), (1, 0, -0.3))
 
     def put(g, c, **k):
-        b.add(g.xf(m), c, "Sword", name="sword", **k)
+        b.add(g.scale(1.3).xf(m), c, "Sword", name="sword", **k)
     put(prism([(-0.040, -0.12), (0.040, -0.12), (0.040, 0.10), (-0.040, 0.10)], 0.022, 0.009), "steel", angle=15, shade=0.6)
     put(prism([(-0.115, 0.118), (-0.120, 0.088), (-0.04, 0.092), (0.04, 0.092), (0.120, 0.088), (0.115, 0.118), (0.04, 0.126), (-0.04, 0.126)], 0.044, 0.010), "gold", angle=25)
     put(lathe([(0.016, 0.12), (0.020, 0.15), (0.017, 0.20), (0.020, 0.225)], 7), "cloth_red", angle=40)

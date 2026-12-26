@@ -222,19 +222,19 @@ def clips():
         # toad hop: hind legs shove together, land on the hands
         a = TAU * t / 0.64
         ph = t / 0.64
-        air = S(math.pi * min(1, max(0, (ph - 0.20) / 0.52)))
-        crouch = 1 - smooth(0.0, 0.22, ph) + smooth(0.72, 1.0, ph)
+        air = S(math.pi * min(1, max(0, (ph - 0.16) / 0.60)))
+        crouch = 1 - smooth(0.0, 0.18, ph) + smooth(0.76, 1.0, ph)
         p["Hips@"] = (0, 0.02 - 0.05 * S(a), 0.24 * air - 0.045 * crouch)
         p["Hips"] = (lerp(-20, 14, smooth(0.15, 0.75, ph)) * (1 - smooth(0.82, 1.0, ph)) - 20 * smooth(0.82, 1.0, ph), 0, 0)
         p["Chest"] = (6 * C(a - 1), 0, 0)
         p["Head"] = (8 * S(a - 0.8), 0, 0)
         p["Jaw"] = (6 + 6 * air, 0, 0)
         for s in "LR":
-            hy = lerp(-0.10, 0.26, smooth(0.0, 0.30, ph)) - 0.36 * smooth(0.42, 0.86, ph)
-            hz = 0.16 * S(math.pi * min(1, max(0, (ph - 0.24) / 0.58)))
+            hy = lerp(-0.17, 0.30, min(1, ph / 0.24)) - 0.47 * smooth(0.38, 0.90, ph)
+            hz = 0.16 * S(math.pi * min(1, max(0, (ph - 0.22) / 0.66)))
             p["h" + s], p["h" + s + "r"] = (0, hy, hz), (46 * smooth(0.12, 0.34, ph) * (1 - smooth(0.5, 0.82, ph)), 0, 0)
-            fy = lerp(0.12, -0.20, smooth(0.10, 0.62, ph)) + 0.32 * smooth(0.70, 1.0, ph)
-            fz = 0.20 * S(math.pi * min(1, max(0, (ph - 0.06) / 0.62)))
+            fy = lerp(0.18, -0.26, smooth(0.10, 0.66, ph)) + 0.44 * max(0, (ph - 0.74) / 0.26)
+            fz = 0.20 * S(math.pi * min(1, max(0, (ph - 0.03) / 0.70)))
             p["f" + s], p["f" + s + "r"] = (0, fy, fz), (34 * S(math.pi * min(1, max(0, (ph - 0.06) / 0.5))), 0, 0)
         add3(p, "Stem", (-10 * C(a - 1.6), 0, 0))
         add3(p, "Fan", (-14 * C(a - 2.2), 0, 0))
