@@ -198,6 +198,7 @@ const toFight = (m) => {
   const round = m.round;
   a.items.delete('undying_ember');
   b.items.delete('undying_ember');
+  Object.assign(a, { ward: { until: 1e9, r: 2, n: 9 }, twice: { slot: 0, until: 1e9, mul: 1 }, imbues: [], follows: [1], hushT: 1e9, heavyT: 1e9 });
   const think = b.brain.think;
   b.brain.think = () => {
     // both blows land in the same tick
@@ -210,6 +211,7 @@ const toFight = (m) => {
   for (let i = 0; i < 400 && m.round === round && m.phase !== 'fight'; i++) m.tick();
   run(m, 0.2);
   assert.deepEqual(m.score, [0, 0], 'nobody gets the point');
+  assert.ok(!a.ward && !a.twice && !a.imbues && !a.follows && !a.hushT && !a.heavyT, 'nothing of the last round is left');
   toFight(m);
   assert.equal(m.round, round, 'the round is played again');
   assert.ok(sent.some((q) => q.t === 'round' && q.last === 'draw'));

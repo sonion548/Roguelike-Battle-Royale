@@ -36,6 +36,8 @@ export function startRound(m, again = false) {
     clearStatuses(p);
     p.empower.length = 0;
     p.auras.length = 0;
+    p.ward = p.twice = p.imbues = p.follows = null; // effects of the last round that wait for something
+    p.hushT = p.heavyT = 0;
     p.channel = null;
     p.dash = null;
     p.dashT = 0;

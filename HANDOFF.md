@@ -62,7 +62,7 @@ Estimate given to the owner: about 85% of the way to playable, 60% to finished.
 2. `tools/dev/setup.sh` for server work. Add `blender`, `audio`, `unity` or `postgres` **only** for a job that needs it.
    The script collects commands that worked one by one in the first chat; it hasn't been run as a whole on a new machine.
 3. Unity needs the owner: `unity auth login` prints a link they open and sign in with, then
-   `unity license activate --personal --accept-eula`. The Unity addresses are already allowed in the owner's cloud environment.
+   `unity license activate --personal --accept-eula`. The Unity addresses are allowed in both of the owner's cloud environments called Default. The sign-in link expires after some minutes.
    Without Unity, everything except the client can be worked on.
 4. A cloud machine is thrown away when idle. **Only what is pushed survives.**
 
@@ -170,11 +170,9 @@ Each line is about one chat. The order gets the owner a game to play with friend
    `setup.sh`: install, update, backup), tested in containers with HTTPS, a solo match, a backup and a restore; not on an ARM machine.
    `render.yaml` now uses Singapore and one battle royale at a time. Not known: whether Northflank's free plan offers Sydney (the owner sees it when creating
    the project; a card is required). The guide names the branch to deploy: if work moves to another branch, tell the owner to change it on the host.
-2. **Client, solid six-character build: code done, new build missing.** `public/unity` is still the build of 05:36 UTC and does not hold these changes (needs Unity and
-   the owner's sign-in): run speeds in `Gait.cs` (measure with `node tools/dev/gait.mjs`), Nyx's shadow (was a white box, now her own model in dark violet), 1v1 draft panel
-   (ran off the screen and covered health and abilities). `bridge-check.mjs` now also fails on a missing model (15 checks). Played in the old build: a 1v1 to its end, solo
-   and squad for over a minute, no page errors, all six characters look right from behind. After the build, check: those three changes, camera at walls and tents
-   (`?debug=lens:...`), effects (`?debug=fx:<id>:@0.1`), faces up close.
+2. **Client, solid six-character build: done 26 December.** Built and looked at in the browser: run speeds in `Gait.cs` (measure with `node tools/dev/gait.mjs`), Nyx's
+   shadow (was a white box, now her own model in dark violet), the 1v1 draft panel (ran off the screen), camera outside tent and hut, effects, faces. A 1v1 played to its
+   end. `bridge-check.mjs` now also fails on a missing model. Pictures of effects (`?debug=fx:<id>:@0.1`) need about 11 s on a machine without a graphics card.
 3. **Blackjack in the client.** Reload key, hand and deck display (`deck`, `hand`, `target`, `hand.bonus` in the protocol; offers use `add` and `addN`),
    projectiles card_spade, _heart, _club, _diamond, _crown, _joker, dice, coin, chip, crown, dove, deployable `bandit`. Cards fly flat, face up, top edge forward, spinning, with a
    trail in the suit's colour; coin and chip face the flight; crown and dove stay upright. `Reload` clip as an upper-body clip. Card edge tint = 1 - vertex
@@ -195,7 +193,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 7. **Kestrel**, 8. **Rivet**, 9. **Maren**: 8 abilities, 96 upgrades, mastery, tests, bots each. They average under 0.4 kills with bots; Warden 2.9, Cinder 1.2.
    Their 16 achievements get their rewards then, and new grades.
 10. **Bots**: a different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
-11. Duel resets should clear `p.ward`, `p.twice`, `p.imbues` and `p.follows`.
+11. Duel resets: done, with a check in `sim-rules`.
 
 **C. Looks and sound**
 12. **Animations and models, 48 items** (`characters-r1.json`). New clips for the seven characters exist and are exported (planted running, crawl, real throws,
