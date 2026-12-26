@@ -117,7 +117,7 @@ export function studyAbility(spec) {
       k.reach = Math.min(P.range, 75);
       break;
     case 'melee': case 'cone':
-      dmg = P.dmg * (P.hits + P.flurry * 0.6) * (1 + P.bonusBack * 0.3);
+      dmg = P.dmg * (P.hits + (P.flurry || 0) * 0.6) * (1 + (P.bonusBack || 0) * 0.3);
       k.reach = P.range + 0.35;
       break;
     case 'pull':

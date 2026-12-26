@@ -16,6 +16,7 @@
 //   finish  enemies at 10-30% health, respawning          brawl   enemies hit back, me at 35% health
 //   tease   one enemy 4 m away walks off; single presses (after 1.2 s, 4.8 s, then every 1.2 s), every second one goes past it,
 //           movement always does; the other abilities are on cooldown, but for a utility or special the primary strikes in between
+//   flee    one enemy runs away at full speed; one press every 2.5 s, right at the start
 //   team    a wounded ally 4 m away                       combo   all four abilities when ready, for 20 s
 //   roam    items only: run in circles, open a chest, gain a level, take a killing blow at 8 s
 // Everybody is put back in place every 2.5 s so knockback and dashes cannot end the scene early.
@@ -31,7 +32,7 @@ import { recompute } from './stats.js';
 
 const LAB_MODE = { ...MODES.solo, id: 'solo', map: 'arena', players: 6 };
 const BUTTON = [BTN.PRIMARY, BTN.SECONDARY, BTN.UTILITY, BTN.SPECIAL];
-export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel', 'tease'];
+export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel', 'tease', 'flee'];
 
 export function charOf(abilityId) {
   return CHAR_IDS.find((c) => CHARACTERS[c].abilities.some((l) => l.some((a) => a.id === abilityId)));
@@ -110,7 +111,8 @@ export function runScene(lab, scene, slot, secs = 10) {
   const o = (lab.out = newOut());
   const duel = scene === 'duel';
   const tease = scene === 'tease';
-  const lone = scene === 'lone' || duel || tease;
+  const flee = scene === 'flee';
+  const lone = scene === 'lone' || duel || tease || flee;
   const foeX = scene === 'far' ? [12.5, 14.5, 18, 24] : [2.4, 2.9, 5, 7.8];
   const foeHp = scene === 'finish' ? [0.15, 0.2, 0.1, 0.3] : [1, 1, 1, 1];
   const roam = scene === 'roam';
@@ -148,7 +150,11 @@ export function runScene(lab, scene, slot, secs = 10) {
       a.input.mx = Math.sin(inp.yaw) * 0.6;
       a.input.mz = Math.cos(inp.yaw) * 0.6;
     }
-    if (lone && Math.hypot(a.x - me.x, a.z - me.z) > 3) {
+    if (flee) {
+      a.input.mx = Math.sin(inp.yaw);
+      a.input.mz = Math.cos(inp.yaw);
+    }
+    if (lone && !flee && Math.hypot(a.x - me.x, a.z - me.z) > 3) {
       inp.mx = Math.sin(inp.yaw);
       inp.mz = Math.cos(inp.yaw);
     }
@@ -161,7 +167,7 @@ export function runScene(lab, scene, slot, secs = 10) {
       inp.ax += Math.cos(inp.yaw) * (slot === 2 ? 14 : 3);
       inp.az -= Math.sin(inp.yaw) * (slot === 2 ? 14 : 3);
     }
-    inp.btn = strike ? BTN.PRIMARY : slot < 0 || (tease && (i % 25 !== 24 || step === 1 || step === 2)) ? 0 : typeof slot === 'number' ? BUTTON[slot] : slot.reduce((s, k) => s | BUTTON[k], 0);
+    inp.btn = strike ? BTN.PRIMARY : slot < 0 || (tease && (i % 25 !== 24 || step === 1 || step === 2)) || (flee && i % 50 !== 3) ? 0 : typeof slot === 'number' ? BUTTON[slot] : slot.reduce((s, k) => s | BUTTON[k], 0);
     const px = me.x;
     const pz = me.z;
     const fp = foes.map((f) => [f.x, f.z]);

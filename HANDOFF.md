@@ -120,9 +120,8 @@ Blocked websites for fetching: render.com, neon.com, northflank.com, docs.oracle
 - `node tools/quality/gate.mjs [batch]` lists every item under 8.5; `docs/quality/scores/*.json` hold score, reason and suggested fix per item.
 - The test for "a card comes once per magazine": 29,656 magazines with random builds, no repeat, none lost. Repeat it if `deck.js` changes.
 
-**Two test files fail right now**, both from the unfinished kit work:
-- `sim-bots`: bots never use Cinder's Flame Lash (alternate primary). It passed before the last edits of the kit engine or bot files.
-- `sim-kits-nyx`: Nyx's upgrade Nailed Shadow does nothing in one combination (see section 8, line 6).
+Both tests that used to fail are fixed (26 December): bots rated every cone attack as "not a number" and never used one (`botKit.js`); Nailed Shadow
+always worked, but no test scene let the enemy run far enough to show it (new scene `flee` in `lab.js`).
 
 ## 6. The faces (26 December)
 
