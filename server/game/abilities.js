@@ -54,7 +54,7 @@
 // bonusBack 0      +fraction if it is struck from behind (the rear third of the circle; `flip` true = always, see echoWith)
 // bonusLone 0      +fraction if no other enemy is within 9 m of it;  bonusCross 0  if another ability of yours lit it
 // bonus {}         +fraction per status on the target: { burn: 0.3, chill: 0.2 }
-// ramp 0           +fraction for each earlier hit on the same target (max rampMax 5, lost after 3s without a hit)
+// ramp 0           +fraction for each earlier hit on the same target (max rampMax 5, lost after rampDur 3 s without a hit)
 // refund 0         chance that a cast does not use a charge
 // invuln 0         seconds of invulnerability from the cast
 // overheal 0       lifesteal at full health becomes barrier, up to this share of maximum health
@@ -123,7 +123,7 @@
 // leap        dist 13, dur 0.65, toAim true (land on the aim point if closer), r 4, landDmg 1 (burst on landing), hitR 0
 //             grab 0 (carries the nearest enemy within this many metres along)
 // blink       range 9, toAim false, r 0 + dmg (burst on arrival). onCast happens at the old place, onEnd at the new one
-//             dir 'aim' | 'move', phase false (through walls), back false (for `follow`: to where the first step began),
+//             dir 'aim' | 'move', unroot false (can start while rooted), phase false (through walls), back false (for `follow`: to where the first step began),
 //             behind 0 (an enemy within this of the aim point: you arrive right behind it), to '<mark>' (behind the enemy with
 //             your mark, else where this ability last landed), cut 0 (coefficient for everybody between here and there),
 //             take 0 (an enemy within this many metres comes along instead: condition `carried`). onArrive runs on the enemy
@@ -193,7 +193,7 @@
 //       (no ally / an ally near) | 'wall' | 'open' (a carried enemy hit a wall / did not) | 'carried' | 'loose' (grabbed by
 //       this leap / not) | 'behind' | 'front' (struck from behind / not) | 'patient' | 'ambush' (this attack came out of
 //       hiding) | 'fresh' (nobody hurt it for 3 s) | 'hurt' (you were hurt in the last 0.6 s) | 'alone' (no enemy within 6 m of
-//       you, but for one you brought along) | 'laced' (five doses of poison) | 'calm' (you have not attacked for 1 s) | 'miss' (it hit nobody) | 'missAll' (nor did anything else this press threw) | 'unspent' (you have not come out of hiding
+//       you, but for one you brought along) | 'laced' (five doses of poison) | 'calm' (you have not attacked for 1 s) | 'miss' (this projectile hit nobody) | 'flown' (it ended in nobody, but has hit somebody on the way) | 'missAll' (nor did anything else this press threw) | 'unspent' (you have not come out of hiding
 //       to attack since this began) | 'mark:<name>' (target has your mark) | 'self:<status>' (you have it)
 //   and: a second condition that must hold as well
 //   at: 'self' to place area effects on the caster instead of the point where it happened
@@ -229,7 +229,7 @@
 //   tear {id, dmg 0.4, pull 0, r 40}  rips your marks of that name out of every enemy near: dmg for each, and a tug
 // On yourself:
 //   buff {id, dur 3, power, r 0}      friendly status, r > 0 also for allies nearby
-//   (dur 0 = as long as the ability; ambush on stealth: next attack +fraction, quiet: as in the kind `stealth`)
+//   (dur 0 = until what the ability puts down is over; ambush on stealth: next attack +fraction, quiet: as in the kind `stealth`)
 //   heal {heal 0, pct 0, r 0}         barrier {pct 0, amount 0 (coefficient), r 0}      cleanse {r 0, pct 0 healed per effect}
 //   cd {slot, sec 1 | frac}           slot 0-3 | 'self' | 'others' | 'all': shorten the running cooldown
 //   charge {slot 'self', n 1}         give charges back (up to the maximum)
@@ -275,7 +275,7 @@ const DEG = Math.PI / 180;
 
 export const COMMON = {
   dmg: 0, anim: '', fx: '', lock: 0.25, windup: 0, moveMul: 1, knock: 0, knockUp: 0, critAdd: 0, critMul: 0, lifesteal: 0,
-  execute: 0, bonusFull: 0, bonusSelfLow: 0, bonusFar: 0, bonusClose: 0, bonus: {}, ramp: 0, rampMax: 5, refund: 0,
+  execute: 0, bonusFull: 0, bonusSelfLow: 0, bonusFar: 0, bonusClose: 0, bonus: {}, ramp: 0, rampMax: 5, rampDur: 3, refund: 0,
   invuln: 0, echo: 0, echoDelay: 0.25, echoMul: 0.6, echoWith: null, echoCounts: false, proc: 1,
   closeR: 5, tip: 0, bonusLow: 0, bonusFresh: 0, bonusLone: 0, bonusAir: 0, bonusCore: 0, bonusCross: 0, overheal: 0, finisher: null, follow: null,
   onCast: [], onHit: [], onCrit: [], onKill: [], onEnd: [], onTick: [], onAlly: [], onCatch: [], onArrive: [], onMiss: [], onCross: [], onPulse: [], onHurt: [], onReady: [], onSwap: [],
@@ -294,7 +294,7 @@ const DEPLOY = {
 const BUFF = { dur: 5, pulse: 0.5, r: 0, grow: 0, dps: 0, heal: 0, press: false, saves: false, endR: 5, endDmg: 0, endTop: 1, endBy: 'held', endKnock: 0, endFx: 'slam', endStep: 0 };
 
 const SHOT = { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, rally: 0, rallyMul: 0.5, returns: false, returnMul: 1, trail: null, endAim: false, recall: false, pierceRamp: 0, widen: 0, hug: false, seek: '', rehit: 0, rehitMul: 1, orbit: 0, orbitDmg: 0.6, fuel: 0, cross: 0, wings: 0, wingSpread: 70, wingMul: 0.3 };
-const STEP = { dist: 8, dur: 0.2, dir: 'move', up: 0, hitR: 1.3, stopOnHit: false, carry: 0, steer: 0, rehit: 0, r: 0, landDmg: 0, trail: null };
+const STEP = { unroot: false, dist: 8, dur: 0.2, dir: 'move', up: 0, hitR: 1.3, stopOnHit: false, carry: 0, steer: 0, rehit: 0, r: 0, landDmg: 0, trail: null };
 const BLINK = { range: 9, toAim: false, dir: 'aim', phase: false, back: false, behind: 0, to: '', cut: 0, take: 0, r: 0 };
 
 export const KINDS = {
@@ -353,7 +353,7 @@ export const EFFECTS = {
   detonate: { id: 'burn', dmg: 0.3, r: 0, cap: 0, orDmg: 0 },
   explode: { r: 3, dmg: 0.5, knock: 0, knockUp: 0, cap: 0, fx: 'explode', onHit: [] },
   zone: { ...ZONE_DEF },
-  shards: { projectile: 'spark', count: 3, dmg: 0.3, speed: 28, range: 16, r: 0.3, homing: 0, seek: '', splash: 0, pierce: 0, ricochet: 0, aim: 'around', up: 0.04, arm: 0, cap: 2, hug: false, returns: false, returnMul: 1, trail: null, onHit: [], onEnd: [], onCatch: [] },
+  shards: { projectile: 'spark', count: 3, dmg: 0.3, speed: 28, range: 16, r: 0.3, homing: 0, seek: '', splash: 0, pierce: 0, ricochet: 0, aim: 'around', fan: 0.5, up: 0.04, arm: 0, cap: 2, hug: false, returns: false, returnMul: 1, trail: null, onHit: [], onEnd: [], onCatch: [] },
   chain: { dmg: 0.4, jumps: 3, r: 9, self: false, onHit: [] },
   deploy: { kind: 'deploy', dmg: 0, onHit: [], onEnd: [], onKill: [], ...DEPLOY, trap: false },
   buff: { id: 'haste', dur: 3, power: -1, r: 0, ambush: 0, quiet: 0 },
@@ -379,7 +379,7 @@ export const EFFECTS = {
   luck: { what: '', n: 0, v: 0, r: 0, dmg: 0 },
 };
 let condSet = null; // built on first use: combat.js and this file import each other
-const conds = () => (condSet ??= new Set(['', 'low', 'half', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', 'back', 'finisher', 'last', 'close', 'far', 'still', 'direct', 'solo', 'company', 'spot', 'wall', 'open', 'carried', 'loose', 'behind', 'front', 'patient', 'ambush', 'fresh', 'hurt', 'alone', 'calm', 'miss', 'missAll', 'unspent', 'laced', ...STATUS_IDS]));
+const conds = () => (condSet ??= new Set(['', 'low', 'half', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', 'back', 'finisher', 'last', 'close', 'far', 'still', 'direct', 'solo', 'company', 'spot', 'wall', 'open', 'carried', 'loose', 'behind', 'front', 'patient', 'ambush', 'fresh', 'hurt', 'alone', 'calm', 'miss', 'flown', 'missAll', 'unspent', 'laced', ...STATUS_IDS]));
 const SCALES = ['', 'soak', 'held', 'barrier', 'missing', 'far', 'hits', 'burning'];
 
 // ---- building a spec from an ability and its upgrades ----------------------------------------
@@ -626,7 +626,7 @@ export function tryCast(m, p, slot, fresh = true) {
   if (slot === 0 && p.deck && !(p.lock > 0 || p.channel) && !canDeal(m, p)) return false;
   const MOVES = next ? next.spec.kind : p.specs[slot].kind;
   if (slot === 2) {
-    if (p.sm & M_ROOT || (p.dash && !(next && next.spec.P.follow.air))) return false;
+    if ((p.sm & M_ROOT && !(next ? next.spec : p.specs[slot]).P.unroot) || (p.dash && !(next && next.spec.P.follow.air))) return false;
     if (p.heavyT >= m.time && (MOVES === 'dash' || MOVES === 'leap' || MOVES === 'blink' || MOVES === 'sleight' || MOVES === 'slide')) return false;
     if (p.channel) p.channel.left = 0;
   } else if (p.lock > 0 || p.channel) return false;
@@ -1748,7 +1748,8 @@ function condOk(m, e, c, tgt, info, cond = e.if) {
     case 'alone': return !m.nearestHostile(p, p.x, p.y + 1, p.z, 6, m.players.concat(m.monsters).filter((u) => u.id === c.carried));
     case 'calm': return m.time - p.lastAttack >= 1;
     case 'laced': return !!tgt && hasStatus(tgt, 'poison') && tgt.st[STATUS_IDS.indexOf('poison')].n >= 5;
-    case 'miss': return !tgt;
+    case 'miss': return !tgt && !c.met;
+    case 'flown': return !tgt && !!c.met;
     case 'missAll': return !tgt && !(c.cast && c.cast.struck);
     case 'unspent': return (p.revealT ?? -99) < ((c.cast && c.cast.born) || 0);
     case 'far': return !!tgt && Math.hypot(tgt.x - p.x, tgt.z - p.z) >= 25;
@@ -2046,7 +2047,7 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       const sc = subCtx(c, e.P, x, y, z);
       const near = e.aim === 'nearest' ? m.nearestHostile(p, x, y + 1, z, e.range, []) : null;
       const base = e.aim === 'forward' ? Math.atan2(c.dx, c.dz) : near ? Math.atan2(near.x - x, near.z - z) : m.rng.next() * 6.283;
-      const fan = e.aim === 'around' ? 6.283 : 0.5;
+      const fan = e.aim === 'around' ? 6.283 : e.fan;
       const volley = { cap: e.cap, by: new Map() };
       for (let i = 0; i < e.count; i++) {
         const a = base + (e.count > 1 ? (i / (e.aim === 'around' ? e.count : e.count - 1) - (e.aim === 'around' ? 0 : 0.5)) * fan : 0);
@@ -2083,7 +2084,7 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
         break;
       }
       if (e.ambush && p.isPlayer && !(p.sm & M_STEALTH && p.hide)) p.hideT = m.time;
-      allies(m, p, e.r, (u) => applyStatus(m, u, e.id, lasting(e, c), e.power < 0 ? e.power : e.power * k, src, c.slot));
+      allies(m, p, e.r, (u) => applyStatus(m, u, e.id, lasting(e, c) + (e.dur ? 0 : c.spec?.P.delay || 0), e.power < 0 ? e.power : e.power * k, src, c.slot));
       if (e.ambush && p.isPlayer) {
         p.ambush = e.ambush;
         p.hide = { t: m.time, dur: lasting(e, c), ripen: 0, quiet: e.quiet, ambush: e.ambush };

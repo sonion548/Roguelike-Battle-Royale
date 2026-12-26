@@ -1,0 +1,46 @@
+{
+ "batch": "kits-redo",
+ "round": 7,
+ "items": [
+  {
+   "id": "upgrade/nyx_needles:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/n1.mjs",
+    "critic5/fight.mjs (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Text and game agree: six bites of 0.35 on one enemy, at most two per viper and enemy. Somebody running away at 7 or 7.7 m/s is bitten all six times from 5m and 8m (was 0); from 10 m/s on he escapes. Duels 47% against 41 and 43 (34 without).",
+   "improve": [
+    "A bitten group shares unevenly (6 bites on the second of two enemies, 0 on the third of five): let each viper prefer an enemy that has not been bitten yet."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.3,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/n1.mjs",
+    "critic5/fight.mjs (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "The jump now pays: 3.04 per second against somebody who turns after 0.3, 0.6 or 0.9s (2.41 without, 3.39 for Bitter Edge), 4.19 against one who does not turn. Jumps every 2.35 to 2.65s, the text says 2.3s. Duels 29% against 27 and 31 (18 without).",
+   "improve": [
+    "Still 10% under Bitter Edge against an enemy that turns: open the back for 1.2s."
+   ]
+  }
+ ]
+}

@@ -30,14 +30,15 @@ def dagger(b, B, side, down):
         a = lerp(0.0, 1.15, t)
         cy = -0.018 - 0.30 * (1 - math.cos(a)) * 0.62
         cz = 0.085 + 0.40 * math.sin(a) / math.sin(1.15)
-        w_ = 0.036 * (1 - t ** 2.2) + 0.010 * math.sin(math.pi * min(1, t * 1.6)) + 0.0005
+        w_ = 0.036 * (1 - t ** 2.2) + 0.010 * math.sin(math.pi * min(1, t * 1.6)) + 0.003
         d = V((-math.sin(a) * 0.186, 0.40 * math.cos(a) / math.sin(1.15))).normalized()
         outer.append((cy - d.y * w_, cz + d.x * w_))
         inner.append((cy + d.y * w_ * 0.72, cz - d.x * w_ * 0.72))
     v, f, tag = [], [], []
-    for (oy, oz), (iy, iz) in zip(outer, inner):
+    thick = [0.0095 * (1 - 0.8 * smooth(0.6, 1, i / n)) for i in range(n + 1)]  # thins out to the point, or it ends in a sheet without a body
+    for (oy, oz), (iy, iz), h in zip(outer, inner, thick):
         my, mz = lerp(oy, iy, 0.55), lerp(oz, iz, 0.55)
-        v += [(0, oy, oz), (0.0095, my, mz), (0, iy, iz), (-0.0095, my, mz)]
+        v += [(0, oy, oz), (h, my, mz), (0, iy, iz), (-h, my, mz)]
     for i in range(n):
         for j in range(4):
             k = (j + 1) % 4
@@ -47,7 +48,7 @@ def dagger(b, B, side, down):
     tag += ["", "edge"]
     put(kit.Geo(v, f, tag).outward(), {"": "iron", "edge": "silver"}, angle=12, shade={"": 0.45, "edge": 0.62}, grad=("z", -0.05, 0.2))
     for s in (1, -1):  # glowing fuller
-        pts = [V((s * 0.0098, lerp(o[0], i[0], 0.62), lerp(o[1], i[1], 0.62))) for o, i in list(zip(outer, inner))[1:7]]
+        pts = [V((s * h * 1.03, lerp(o[0], i[0], 0.62), lerp(o[1], i[1], 0.62))) for o, i, h in list(zip(outer, inner, thick))[1:7]]
         put(sweep(pts, [(0.0052, 0.003), (0.0062, 0.003), (0.006, 0.003), (0.005, 0.003), (0.004, 0.003), (0.001, 0.001)], sec=kit.SQUARE, up=(s, 0, 0)), "e_violet", angle=20,
             shade=0.5)
 
@@ -69,7 +70,7 @@ def build():
     # ---- suit: narrow waist, clear hips ----------------------------------------
     g = loft([(0.805, 0.092, -0.078, 0.096), (0.870, 0.136, -0.092, 0.120), (0.930, 0.130, -0.088, 0.108), (1.010, 0.094, -0.072, 0.070), (1.075, 0.098, -0.084, 0.072),
                 (1.160, 0.126, -0.124, 0.090), (1.225, 0.134, -0.112, 0.096), (1.292, 0.108, -0.068, 0.078), (1.340, 0.054, -0.048, 0.050)], n=16, sub=1)
-    col, sh = under(g, "charcoal", 0.40, "purple", 0.0, 0.965)
+    col, sh = under(g, "charcoal", 0.40, "purple", 0.0, 0.985)
     b.add(g, col, B.w_torso, name="torso", shade=sh, grad=("z", -0.06, 0.05))
     # coat bodice, cut to a point at the front
     coat = [(1.000, 0.104, -0.082, 0.082), (1.070, 0.109, -0.096, 0.084), (1.155, 0.137, -0.138, 0.102), (1.212, 0.143, -0.126, 0.107), (1.270, 0.126, -0.086, 0.096)]
@@ -158,8 +159,17 @@ def build():
     add_hand(b, B, "both", palm="charcoal", finger="charcoal", curl=1.0, shade=0.80)
     # ---- a moth's wing on the right shoulder: three long feathers of cloth -----------
     s = B["RightUpperArm"]
-    wt = {"RightShoulder": .45, "RightUpperArm": .55}
-    for i, (r, dx, reach, sh) in enumerate(((0.082, 0.020, 0.55, 0.50), (0.090, -0.006, 0.42, 0.40), (0.096, -0.030, 0.30, 0.52))):
+
+    def wt(p):  # like the arm under it, but stiffer: feathers that lag behind let the arm through
+        q = B.w_arm(V((max(-p.x, s0.x + 0.01), p.y, p.z)))
+        return {k_.replace("Left", "Right"): v_ for k_, v_ in q.items()}
+
+    def wr(p):
+        return {k_.replace("Left", "Right"): v_ for k_, v_ in B.w_arm(V((-p.x, p.y, p.z))).items()}
+    # a dark sleeve under the feathers, down to the glove; the other shoulder stays bare
+    b.add(sweep([(-x, 0.003, s0.z) for x in (s0.x - 0.055, s0.x + 0.005, lerp(s0.x, e.x, 0.2), gx + 0.010)], [0.047, 0.0505, 0.048, 0.045], n=10, up=(0, 0, 1)), "charcoal", wr, name="arms",
+          angle=60, shade=0.77)
+    for i, (r, dx, reach, sh) in enumerate(((0.092, 0.020, 0.55, 0.50), (0.101, -0.006, 0.42, 0.40), (0.108, -0.030, 0.30, 0.52))):
         def pet(p, u, v, reach=reach):
             k_ = 1 + reach * (1 - abs(2 * u - 1)) ** 1.3 * smooth(0.35, 1, v)
             return V((p.x * k_, p.y, p.z - 0.018 * smooth(0.4, 1, v)))
@@ -247,5 +257,5 @@ def hair(b, B, rows):
         g = lathe([(r, -0.016), (r + 0.007, 0.0), (r, 0.016)], 9, closed=True).rot("X", math.degrees(math.atan2(d.y, -d.z)))
         b.add(g.move(*p), "silver", cw, name="braid", angle=30, shade=0.55)
     p, d = on(0.999)
-    blade = prism([(-0.012, 0.030), (0.012, 0.030), (0.034, -0.030), (0.012, -0.075), (0.0, -0.165), (-0.012, -0.075), (-0.034, -0.030)], 0.012, 0.005)
+    blade = prism([(-0.012, 0.030), (0.012, 0.030), (0.034, -0.030), (0.012, -0.075), (0.0, -0.165), (-0.012, -0.075), (-0.034, -0.030)], 0.014, 0.003)
     b.add(blade.rot("X", math.degrees(math.atan2(d.y, -d.z))).move(*p), "silver", cw, name="braid", angle=20, shade=0.6)

@@ -240,7 +240,7 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
         if (p.ramp.size > 24) p.ramp.clear();
         p.ramp.set(u.id, (r = { n: 0, t: -9 }));
       }
-      if (m.time - r.t < 3) r.n = Math.min(P.rampMax, r.n + (tick ? 0 : 1));
+      if (m.time - r.t < P.rampDur) r.n = Math.min(P.rampMax, r.n + (tick ? 0 : 1));
       else r.n = 0;
       r.t = m.time;
       k *= 1 + P.ramp * r.n;

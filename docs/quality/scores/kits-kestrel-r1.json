@@ -1,0 +1,2303 @@
+{
+ "batch": "kits-kestrel",
+ "round": 1,
+ "items": [
+  {
+   "id": "ability/kestrel_longshot",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:1..4.txt (bot duels)"
+   ],
+   "good": "1.07 at 15m, 1.30 at 40m as promised; 1.89 damage per second at 15m. Distance is a real question on every shot.",
+   "improve": [
+    "The arrow falls 0.5m on 32m but nothing teaches that: a small mark under the crosshair at 40m."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "+0.35 only with the feet off the ground (1.89 to 2.12 per second when jumping all the time). Jump, then shoot is a rhythm of its own. bot duels 63%, 60 without",
+   "improve": [
+    "Only every second arrow profits while hopping: raise it to 45%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "1.96 on an enemy nobody has hurt for 3s, 1.09 afterwards. bot duels 63%, as its siblings",
+   "improve": [
+    "Show the ready state on the enemy (a thin ring in the crosshair)."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "One more dash after 5s of hits; 0.4s per arrow, measured. bot duels 64%",
+   "improve": [
+    "Give the utility icon a tick at each hit so that the player sees it."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Four in a row take 1.07, 1.38, 1.70 and 2.04; a lone enemy takes 15% more. bot duels 61%",
+   "improve": [
+    "Two rules on one card: put the lone enemy in a second line."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.1,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "The fourth arrow deals 2.2 times as much, flies flat and glints before. A little drum in the hand.",
+   "improve": [
+    "bot duels 70% against 61 and 56 and +28% damage on everything, always: 100% more instead of 120%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 7.3,
+    "balance": 7.3,
+    "works": 7.4
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Stopping a leap in mid-air is a great idea and nothing else in the kit does it.",
+   "improve": [
+    "The text promises 0.6s each time. Measured roots during steady fire: 0.60s, 0.30s, 0.15s, then none for the rest of 30s (repeated roots get shorter): 1.05s in all. Say so (\"shorter each time on the same enemy\"), and give the hits that no longer root something: 40% extra damage when the root would last under 0.2s (`orDmg`).",
+    "bot duels 56% against 61 and 70, 54 without: it is the weak one; every 3rd arrow instead of every 4th."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "1.70 at 40m as promised, 2.89 per second there against 2.21; the speed makes it easy to stay far away.",
+   "improve": [
+    "At 15m it is worth 14%, Never Still 38% while moving: let the full bonus begin at 32m."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.8,
+    "clarity": 8.7,
+    "balance": 8.2,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Nothing when standing still, 1.91 to 2.63 per second when running: exactly the character. The best line in the kit.",
+   "improve": [
+    "bot duels 72% against 63 and 68: 50% stronger instead of 60%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Splinters find enemies round the corner, two come back into a lone one (+36% there).",
+   "improve": [
+    "In a line of four only two others were touched, 0.2 each: 5 splinters."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "+50% on a target that stands still or walks, +21% on one that changes direction at 7 m/s: can be dodged and looks great. bot duels 70 and 62%",
+   "improve": [
+    "Show the circle on the ground from the moment of the hit."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 5.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Hits at once, through everybody, exactly as described.",
+   "improve": [
+    "Far too strong: bot duels 86% against 70 and 71 (second set of seeds 82 against 62 and 63). Against somebody who changes direction at 7 m/s it deals 2.57 per second, plain arrows 0.89. No flight time and going through everyone are reward enough: remove the 35% (or 10% at most) and cut `bonusFar` to 0.15 with it, then measure again; it should land at 70 to 74%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_longshot:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Dash, then twin arrows: 1.91 to 2.79 per second when the dashes are spread out; links two buttons. bot duels 71 and 63%",
+   "improve": [
+    "With Rattlebow the same card would be welcome too; here say \"for 3s after your utility\" on the utility icon."
+   ]
+  },
+  {
+   "id": "ability/kestrel_rattlebow",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 6.9,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:1..4.txt (bot duels)"
+   ],
+   "good": "A real other weapon: three darts, 0.25 growing to 0.35 on one enemy, 34m. 2.05 per second at rest.",
+   "improve": [
+    "bot duels 33 to 44% over four sets of 400 without a further upgrade, Longshot 54 to 60% in the same setting. It gives up 60m of range and the bonus for distance for 8% more damage, and deals no more than Longshot against a moving enemy (1.48 against 1.53 per second). 28% per dart instead of 25% and the bonus kept for 4s instead of 3s."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 7.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Darts aimed 2m beside an enemy at 20m all hit (0 of 23 without), at 3m none: forgiving, not a robot.",
+   "improve": [
+    "bot duels 54 and 52% against 40 to 44 and 42 to 47: turning speed 2 instead of 3."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 7.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "18% speed for as long as you shoot; lets you circle at the edge of the range.",
+   "improve": [
+    "bot duels 40 and 44%, 39 and 44 without: bots gain nothing from it. 25% speed."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "0.22 extra each time all three darts hit: +21% at rest and while circling.",
+   "improve": [
+    "Give the third stitch its own sound; the number alone gets lost."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "With two enemies the damage doubles (4.09 in all), a lone one takes 18% more.",
+   "improve": [
+    "State that the second enemy also builds up the bonus of 4%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Seven darts on the fourth attack, +34% in all, audible rhythm.",
+   "improve": [
+    "The glint of Fourth Beat should be used here as well."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Eight wounds are 0.40 per second and 1.2 more after you stop, as promised.",
+   "improve": [
+    "Show the number of wounds over the health bar."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Springs 7m away at the first hit up close and shoots faster for 2s: turns being caught into an attack.",
+   "improve": [
+    "Not tested near a cliff: if it can spring you over an edge or into a wall, check the way and turn 45 degrees if it is blocked."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "The bonus reaches 80%, 2.05 to 2.49 per second over 10s: rewards staying on one enemy.",
+   "improve": [
+    "Show the bonus as a small bar beside the crosshair."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "36 hits in 6s: three charges and 3% health each time; feeds the dash.",
+   "improve": [
+    "Tell the player how many darts are missing (a row of 12 marks)."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 8.1,
+    "balance": 8.4,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "A shotgun: 3.41 per second up to 5m against 2.01, 1.10 from 8m on.",
+   "improve": [
+    "The loss is not on the card: beyond 7m you deal 45% LESS than without it. Add \"far away only one of them does\".",
+    "Blackjack already has an upgrade called Open Hand: another name, for example \"Spread Fingers\"."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.7,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Three darts of 0.45 on one enemy, two to three on each of three. Makes the dash an attack.",
+   "improve": [
+    "A single enemy never got the promised 4: aim one more dart at the nearest."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_rattlebow:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_rattlebow:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Exactly 1.35 when it stands, 3.60 when it runs away: punishes the usual answer to an archer.",
+   "improve": [
+    "Draw the line thicker while it hurts more."
+   ]
+  },
+  {
+   "id": "ability/kestrel_volley",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:1..4.txt (bot duels)"
+   ],
+   "good": "Five hits up to 4m (3.25), three at 7m, one from 12m: a reason to let somebody come close.",
+   "improve": [
+    "At 25m it is worth less than an arrow: say on the card that it is meant for close range."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "7.5m back; twice with Two Ranks (15m), and the fan narrows then so that the second still hits.",
+   "improve": [
+    "The throw always goes straight back from the aim: let a held movement key bend it by up to 45 degrees."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "All five arrows hit at 12m (3.25 against 0.65), three at 25m: a different weapon.",
+   "improve": [
+    "Speed does not show: a longer trail on these arrows."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "The enemy pressed its dash and moved 0m; slowed as well.",
+   "improve": [
+    "Show a broken wing over the enemy for the 2s."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "4.88 instead of 3.25, second press with its own aim.",
+   "improve": [
+    "A lone second fan is dull: turn it upright so that it fans in height."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.1,
+    "clarity": 7.2,
+    "balance": 7.9,
+    "works": 6.7
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Missed arrows become a barrier behind the target: at 10 to 12m it turns 0.65 into 2.25. Nothing else like it.",
+   "improve": [
+    "\"Arrows that hit nobody\" is not true with Borrowed Arrows or The Big One. At 4m all five arrows hit, and with Borrowed Arrows five traps still appear and all go off: 9.04 instead of 5.04 on one enemy; with A Hundred Feathers as well 21.8 (288 damage, every hero dead at once). The Big One: 4.45 + 0.8. Cause: condition `miss` in server/game/abilities.js is only `!tgt`, true for every arrow that flies on after a hit. Let the projectile remember that it struck somebody (`!tgt && !shot.struck`)."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "0.65 to 1.17 for the fifth arrow, 4.55 in all.",
+   "improve": [
+    "With A Hundred Feathers it counts through all 15 arrows (10.6 at 4m): fine, but show the climbing number."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Hits again on the way back for 55%: 5.04 on one, 8.06 in a group. bot duels 55%",
+   "improve": [
+    "Let the returning arrows curve to where she is now, so that moving steers them."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "The next arrow deals 1.24 instead of 1.03; helps the team as well.",
+   "improve": [
+    "The mark needs a sign that team mates see."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Thrown from 4m to 6.9m; the wall is worth more than a whole fan arrow.",
+   "improve": [
+    "With A Hundred Feathers it costs damage (4.22 against 5.07 at 6m, the first fan pushes the enemy out of the next two): throw with the last fan only (`with: { hundred: ... if: last }`)."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "15 arrows, 6.34 at 4m, a feast for on-hit upgrades. bot duels 62 and 66%",
+   "improve": [
+    "With Tight Grip, Counted Arrows and Borrowed Arrows one press does 16.8 at 12m (222 damage, more than any hero has). The strongest presses of Warden (18.3) and Cinder (20.4) are of the same size, so it is not out of line for the game, but no full health bar should go with one press: limit Counted Arrows to 60% here."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "4.3 near, 6.7 at 40m, through everybody in its way: turns a close-range fan into a sniper shot.",
+   "improve": [
+    "bot duels 67 and 65%, the best of the three: 390% instead of 420%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.4,
+    "balance": 7.7,
+    "works": 6.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_volley:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "4.60 instead of 3.25 at 4m, and it reaches neighbours (8.65 in a group of four).",
+   "improve": [
+    "With Borrowed Arrows it does nothing at all: 5.04 with both and 5.04 with Borrowed Arrows alone; in a group of three 5.04 against 6.65 for Bursting Shafts without it. The arrow flies on, so `onEnd` never comes at the enemy. Explode in onHit (perCast 3 per enemy), or add `with: { return: {...} }`.",
+    "bot duels 55 and 55% against 62 to 67: 60% damage per blast."
+   ]
+  },
+  {
+   "id": "ability/kestrel_headwind",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:1..4.txt (bot duels)"
+   ],
+   "good": "1.90 to everybody in front, thrown 3.7m, she glides 3.9m back: a clear \"no\" to somebody who came close.",
+   "improve": [
+    "The cone has no edge on the ground: show the 9m for a moment."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.6,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "130% extra at a wall, a short stun in the open: rewards looking where the enemy stands.",
+   "improve": [
+    "bot duels 49%, 50 without, stun measured 0.35s: 0.6s. In the open the enemy also flies 5.6m instead of 4m because it cannot brake; mention it."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "An archer took 0 instead of 29 health in 1.4s. bot duels 56%",
+   "improve": [
+    "25% less from everything else is hard to feel; a wind sound on each stopped shot helps."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 8.1,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "30% faster for 3s for the group, simple and good to get away.",
+   "improve": [
+    "bot duels 49%, 50 without: 40% speed."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "The next three arrows deal 1.76 instead of 1.10: gust, then punish.",
+   "improve": [
+    "Make the bow glow for each loaded arrow."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "3.6m up and 6% health: opens the way to From Above and to high ground.",
+   "improve": [
+    "Let the fall be slower for 0.5s so that two arrows fit in."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.3,
+    "clarity": 7.9,
+    "balance": 7.4,
+    "works": 8.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Gives the gust a reach of 34m.",
+   "improve": [
+    "Only at 1.5m do three arrows hit one enemy; from 3m on it is one: 0.55 on top of 1.90, while Loaded Gust adds 1.98 on the next arrows. bot duels 52%, 51 without. Narrow the three to a fan of 8 degrees so that all hit up to 6m, and say how they fly."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "1.40 over 4s, exactly 35% per second.",
+   "improve": [
+    "Bleeding could show the wind: a white slash on the enemy."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "3.04 at 14m, 1.90 near: changes the right distance completely.",
+   "improve": [
+    "Mark the last third on the ground so that it can be aimed."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "2.28 on somebody behind her, thrown away just as far, no glide.",
+   "improve": [
+    "\"You stay where you are\" is a loss for some: allow the glide while the movement key is held."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 7,
+    "balance": 7.7,
+    "works": 6.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Three gusts, 1.90 + 1.14 + 1.14, the last one throws.",
+   "improve": [
+    "Works only within 5m. From 6m to 9m the enemy is hit once (1.90) and not thrown at all, so there the upgrade is worse than none: she glides 4m back and the next gusts start from her new place, 9m reach. With Long Breath the same from 12m on. Let the repeats start where the first gust was cast (keep c.ox/oz), or give echoes 4m more range (echoWith: { add: { range: 4 } })."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "1.80 more to everybody up to 32m, 3.70 up close: the gust becomes a wave. bot duels 57 and 60%",
+   "improve": [
+    "A second, fainter wall behind the first would show its depth."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.7,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_headwind:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Both dashes back, then 7 arrows instead of 5 in 3s: chains three buttons.",
+   "improve": [
+    "Maren also has an upgrade called Slipstream: rename one, for example \"Tail of the Gale\"."
+   ]
+  },
+  {
+   "id": "ability/kestrel_windstep",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.3,
+    "clarity": 9.3,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:1..4.txt (bot duels)"
+   ],
+   "good": "8m in the direction of movement, twice; keeps the distance game alive.",
+   "improve": [
+    "Leave a trail of feathers so that the enemy can read where she went."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "0.75 on the nearest enemy, up to 26m, every dash. bot duels 57%",
+   "improve": [
+    "It chose the enemy at 6m, not the one aimed at: prefer the one in the crosshair."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "3m up, over rocks, and it feeds From Above. bot duels 61%",
+   "improve": [
+    "A small cloud at the highest point would make it read as wind."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 6.8,
+    "balance": 8.2,
+    "works": 5.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Slow, burn, poison and bleeding are gone at once, 3% health.",
+   "improve": [
+    "\"Frees you from ... roots\" is false: a rooted player cannot dash. Measured: moved 0m, charge not used, root stays (server/game/abilities.js line 737, `p.sm & M_ROOT`). Either let this dash start while rooted (cleanse before the check, for a dash whose onCast has cleanse), which would be the reason to take it, or strike the word."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "8% barrier when no enemy is within 6m on arrival, none otherwise: asks for a clever direction.",
+   "improve": [
+    "Show at the start which direction would pay (thin 6m ring at the end point)."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "1.00 on contact, and the next arrow deals 1.25: a brave way for an archer.",
+   "improve": [
+    "A stronger sound when it connects."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "0.40 and 30% less damage for 3s to everybody within 5m.",
+   "improve": [
+    "Not visible for the enemy: a dust veil on whoever is weakened."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "2.01 instead of 1.05 for the next arrow; dash and shoot is the heart of her.",
+   "improve": [
+    "With Rattlebow only one attack of three darts profits; good, but say \"attack\" with an example."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "13m, untouchable for 0.30s. bot duels 65%",
+   "improve": [
+    "The dash is so short that the safety is not noticed: a ghostly look while it lasts."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Exactly 1.5s and 1s per dash.",
+   "improve": [
+    "With Four Winds it gives 10s of cooldown in 20s: fine, but let the icons flash."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Pulls somebody 5m away to 2.3m and deals 2.0 in 2.5s: whoever follows is caught.",
+   "improve": [
+    "Pull 8 instead of 6, a running enemy hardly notices it."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.1,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Six arrows of 0.55 per bird, two birds 6.6, monsters turn to it. Charming.",
+   "improve": [
+    "bot duels 70% against 61 and 65: 45% damage per arrow."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_windstep:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "7 dashes in 20s instead of 4, each 6m: a clear exchange of length for number.",
+   "improve": [
+    "Say that the shorter dash also shortens Breakaway."
+   ]
+  },
+  {
+   "id": "ability/kestrel_kitejump",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:1..4.txt (bot duels)"
+   ],
+   "good": "12.6m in 1.0s, 3.9m high, arrows all the way: the archer in the air is a picture of its own.",
+   "improve": [
+    "The way is always 13m: a short tap for a short jump would make landing spots a skill."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "0.80 within 5m, thrown 2.0m.",
+   "improve": [
+    "bot duels 49%, 48 without: 110%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "8% on landing, measured 0.08.",
+   "improve": [
+    "Give it a choice: double when nobody is within 6m."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "19.6m instead of 12.6m, 1.85s in the air: more arrows, new ways across the map.",
+   "improve": [
+    "You are an easy target for 1.85s; let the last third be faster."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "2.75 to whoever stays under the start.",
+   "improve": [
+    "Nobody stays: let it slow by 25% like Arrowfall."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.6,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "1.50 and a stun within 4m of the landing: turns the escape into an attack.",
+   "improve": [
+    "The jump always goes 13m, so an enemy at 6m cannot be hit (measured: 10m and 13m yes, 6m and 17m no): with this upgrade land on the aim point if it is nearer (toAim: true)."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "35% faster shots for 3s after landing. bot duels 54%",
+   "improve": [
+    "Maren also has a Second Breath: rename one."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "A second jump of 10m within 2.5s, a new direction, and the effects of take-off happen again (0.8 at both places).",
+   "improve": [
+    "It can only be pressed on the ground; pressing in the air should wait until the landing."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.8,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "14% barrier and two shots that miss while everybody can see you in the sky.",
+   "improve": [
+    "bot duels 60% against 50 and 53: 11% barrier."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Fan Volley arrows deal 1.10 instead of 0.65: jump over, fan down.",
+   "improve": [
+    "Show the loaded secondary on its icon."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Everybody below the flight takes 1.30, once, also at the start. Best picture of the kit.",
+   "improve": [
+    "Let the circles appear one after the other a little earlier, so that enemies can step out."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "3.90 to whoever stays in the storm for 3s, slowed. bot duels 56%",
+   "improve": [
+    "Very near to Arrowfall in feel: let the storm drift 2m/s in the direction of the jump."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_kitejump:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_kitejump:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Only hits in the air count; four jumps in 20s instead of three when jumping all the time.",
+   "improve": [
+    "2s instead of 1.5s: two arrows per jump are all that fit."
+   ]
+  },
+  {
+   "id": "ability/kestrel_arrowfall",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:1..4.txt (bot duels)"
+   ],
+   "good": "5.6 to somebody who stays, 1.05 to somebody who walks out: takes ground away.",
+   "improve": [
+    "The picture is familiar: let the wind blow the rain slanted, from her direction, to make it her own."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "2.80 instead of 1.05 to somebody who walks away in a straight line.",
+   "improve": [
+    "Show where the rain is heading with a small arrow."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "1.20 and a root of 0.90s; 3.30 instead of 1.05 to somebody who wants to leave.",
+   "improve": [
+    "The warning of 0.7s should look different from plain rain."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "An archer outside deals 0 instead of 72 in 3s; inside you run faster: attack turned into cover.",
+   "improve": [
+    "bot duels 46%, 45 without, bots do not use it: also 10% less damage inside."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "8.4 instead of 5.6, and reaches somebody 8m from the middle for 3.5.",
+   "improve": [
+    "Darken the sky as it grows."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "8.96 in the inner 2.4m, 5.6 outside it.",
+   "improve": [
+    "bot duels 46% against 51 and 48, nobody stays in the middle: 3m, and 70%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "5.6 to 6.65 from the rain alone, everybody's arrows as well.",
+   "improve": [
+    "It is the third upgrade of her kit that gives 20% more damage (Open Season, Talon Pass): make this one 20% faster shots for allies."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 7.6,
+    "balance": 8.4,
+    "works": 7.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "13 arrows instead of 10 in 6s, from anywhere.",
+   "improve": [
+    "\"While the rain falls\" is only true for the plain rain. With Gathering Clouds it rains until 6.4s and with Walking Storm until 6.9s, but the faster shooting always stops after 5.0s. Add `with: { gather: +2s, with: +3s }`, or run it from the zone for as long as it exists."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.6,
+    "clarity": 8.4,
+    "balance": 7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "0.4s per enemy, twice a second, up to three: 3.2s for one, 9.6s for three; counts as told.",
+   "improve": [
+    "For one enemy it saves 3.2 of 22s, about 0.8 damage per cast, while Hailstones adds 4.4 and Sharpened Rain three arrows (3.2). bot duels 43% against 51 and 54, 43 without. 0.8s for the first enemy and 0.4s for each further one."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Four heavy arrows of 1.10 on the enemy you hit last: 10.0 instead of 5.6.",
+   "improve": [
+    "bot duels 54%, best of the three: 95%."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.3,
+    "clarity": 9.2,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "9m and 7.28: simple and large. bot duels 59%",
+   "improve": [
+    "Say how far it reaches with a darker ring, it is easy to walk into."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Goes with her for 7s, 9.8 to whoever stays close; with Following Rain it reaches 7.5m.",
+   "improve": [
+    "Her enemies are 15m away: 7m instead of 6m."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_arrowfall:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "4.20 and a stun at the end: everybody must leave in time or pay. A fine finish.",
+   "improve": [
+    "A sound that swells in the last second."
+   ]
+  },
+  {
+   "id": "ability/kestrel_fullgale",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:1..4.txt (bot duels)"
+   ],
+   "good": "7.0s of 45% faster shots, 30% speed, a dash more: 1.80 to 2.8 per second.",
+   "improve": [
+    "The end comes without notice: let the wind fade in the last second."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.2,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Two charges at once and one more during the gale.",
+   "improve": [
+    "bot duels 57%, 59 without, often wasted because charges are full: a full charge becomes 5% barrier."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "1.50 within 7m, thrown 3.7m: room at the start.",
+   "improve": [
+    "Useless when the enemy is far: reach 8m."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.3,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:1.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "16% barrier. bot duels 62%",
+   "improve": [
+    "Plain; let the barrier refresh by 1% per arrow that hits."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "3.66 instead of 2.76 per second at 30m, nothing at 6m: stay far.",
+   "improve": [
+    "bot duels 55%, 56 without since duels are fought nearer: from 20m."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Every fourth hit 0.90, then 0.81 and 0.73 on the neighbours; goes on during a longer gale.",
+   "improve": [
+    "Write \"90% damage, 10% less for each jump\"."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.6,
+    "balance": 8.4,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:2.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "15% health over the gale when alone, speed for the group otherwise: works in every mode.",
+   "improve": [
+    "It does not say that you do not gain speed twice; \"you keep yours\" is enough."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "12.25s instead of 7.0s with either bow, and bolts, twin arrows and storm go on as well.",
+   "improve": [
+    "Show the added time as a second colour in the bar."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 7.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "Turns five shots aside, 61 instead of 144 damage from an archer in 6s.",
+   "improve": [
+    "bot duels 72 and 68% against 58 to 61: three projectiles instead of five."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:3.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "21% health in 8s of hitting.",
+   "improve": [
+    "Let it work for allies near you at half strength to set it apart from other healing."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "3.59 instead of 2.48 per second, goes on during a longer gale.",
+   "improve": [
+    "bot duels 70% against 59 and 62: 40% for the second arrow."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 7.8,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "11.25 to somebody who stays within 7m for the whole gale, slowed by 35%.",
+   "improve": [
+    "bot duels 59%, 59 without, it pulls an archer into close combat: 9m, so that it guards her instead."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_fullgale:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/f/kestrel_fullgale:4.txt (bot duels, 400 paired seeds per option)"
+   ],
+   "good": "6.6 within 9m after the gale, moves with her: a second wave when the enemy thinks it is over.",
+   "improve": [
+    "A darker sky 1s before."
+   ]
+  },
+  {
+   "id": "mastery/kestrel",
+   "type": "mastery",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/k7.mjs"
+   ],
+   "good": "10.29 instead of 9.73m in a second, one jump more, 0.6s off the utility per second for hits from 30m and none from 15m.",
+   "improve": [
+    "Three effects in one: tie the speed to the same condition (6% for 2s after a far hit), so that it tells one story."
+   ]
+  }
+ ]
+}

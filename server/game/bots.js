@@ -1244,7 +1244,7 @@ export class BotBrain {
       }
       if (k.move && q === 2 && p.dash) continue;
       if (k.move) {
-        if (p.sm & M_ROOT) continue;
+        if (p.sm & M_ROOT && !p.specs[q].P.unroot) continue;
         // Close the gap, land on them, or side-step.
         const chase = this.dive ? real && gap > near.reach && gap < k.move + near.reach * 0.7 : kit.melee && gap > main.reach + 2 && gap < k.move + main.reach + 1 && (real || tough);
         const slamIt = k.offense && gap < k.reach && gap > 2 && (kit.melee || k.slot !== 2 || gap < 7) && (real || tough);

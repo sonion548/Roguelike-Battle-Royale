@@ -1,0 +1,175 @@
+{
+ "batch": "characters-nyx",
+ "round": 3,
+ "items": [
+  {
+   "id": "model/nyx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 7.9,
+    "color": 8.8,
+    "detail": 8.8,
+    "technical": 6.8
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/nA.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z2.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z5.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z6.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z8.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/crop.png"
+   ],
+   "good": "Gloves and coat are repaired: no skin at either elbow in 20 pictures of Idle, Run, Attack1, Attack2, Downed and Death, the coat tail is whole from behind, the silver bands lie on the chest. Strong face, five real fingers, outline clear even small. 10240 triangles, 28 bones.",
+   "improve": [
+    "The bare right shoulder breaks through the three feathers of the shoulder piece, in jagged patches: in Idle a patch as large as her chin, in Run the whole upper arm lies in front and the feathers stick out behind it like a comb (crop.png). Seen in every view from the front, so also in the hero selection. Likely cause: the feathers follow the shoulder at 0.45 and the upper arm at 0.55 and are only 8 to 10cm wide. Give the feathers the weights of the arm skin under them and 1.5cm more radius (0.082/0.090/0.096 to 0.097/0.105/0.111), and end the right arm skin under the feathers (charcoal sleeve from the shoulder to the glove).",
+    "The dagger blades seen edge-on and the needle at the end of the braid still show a dotted pattern (crop.png left): two faces lie in the same place. Remove the doubled faces or give the edge 4mm."
+   ]
+  },
+  {
+   "id": "portrait/nyx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "color": 8.6,
+    "detail": 8.7,
+    "clarity": 8.6
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "public/assets/portraits/nyx.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/port.jpg"
+   ],
+   "good": "Raised dagger, tilted stance and hand on the hip: beside the other three she now has a clear outline of her own, the face is large and well lit on a dark menu.",
+   "improve": [
+    "The raised dagger is seen edge-on, a grey bar with a blunt end: turn the wrist 60 degrees so that the curve and the violet edge show.",
+    "The hair is close to a dark menu colour: a stronger violet rim light on the left side."
+   ]
+  },
+  {
+   "id": "clip/nyx_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.9,
+    "timing": 8.6,
+    "polish": 8.5
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/nA.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z7.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/anim.py"
+   ],
+   "good": "Low ready stance, feet stay within 2mm of the ground, loops without a jump; the elbows are clean from behind.",
+   "improve": [
+    "The shoulder comes through its feathers from the front (see model/nyx)."
+   ]
+  },
+  {
+   "id": "clip/nyx_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.3
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/nA.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z7.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/anim.py"
+   ],
+   "good": "The coat tail stays whole over the lifted thigh and both gloves are clean from the camera behind her; long low stride, feet on the ground within 2mm, loop closes.",
+   "improve": [
+    "When the right arm swings back it leaves the feathers of the shoulder (seen from the front only, see model/nyx)."
+   ]
+  },
+  {
+   "id": "clip/nyx_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.6,
+    "polish": 8.5
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/nA.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z7.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/anim.py"
+   ],
+   "good": "High raise, then a wide cut with the whole shoulder; the elbow is clean.",
+   "improve": [
+    "Hold the end pose about 0.04s longer so that the cut lands heavier."
+   ]
+  },
+  {
+   "id": "clip/nyx_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.6,
+    "timing": 8.5,
+    "polish": 8.4
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/nB.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z2.png"
+   ],
+   "good": "Coils, then throws the body forward; gloves clean, braid and coat follow late.",
+   "improve": [
+    "The hand stays closed round the dagger while three needles fly: open the fingers at the release.",
+    "A dark speck and a torn corner of the rim show at the top of the left coat tail from behind (z1.png, 0.3s): 1cm more distance to the hip there."
+   ]
+  },
+  {
+   "id": "clip/nyx_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.6,
+    "polish": 8.5
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/nB.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z3.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/anim.py"
+   ],
+   "good": "A real crawl on one hand and one knee, knee and hand touch the ground (7mm), loops exactly; the supporting arm is clean.",
+   "improve": [
+    "The head hardly moves in 1.4s: let it sink 4cm and rise with each breath."
+   ]
+  },
+  {
+   "id": "clip/nyx_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/nB.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/z3.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/anim.py"
+   ],
+   "good": "Staggers, sinks, falls on her back and now lies on the ground: hips 0.6cm, head 5cm, chest 7cm above it (were 9, 20 and 15cm); one dagger lies beside each hand.",
+   "improve": [
+    "The chest is still arched 7cm off the ground: 3cm lower.",
+    "At 0.67s the left dagger is 2.8cm under the ground."
+   ]
+  }
+ ]
+}

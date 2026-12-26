@@ -95,7 +95,13 @@ function arrive(m, pr, x, y, z, unit) {
       if (unit) s.hits.push(unit.id);
     }
   }
-  if (P.onEnd && P.onEnd.length) runEffects(m, P.onEnd, c, unit, x, y, z, null);
+  if (P.onEnd && P.onEnd.length) ended(m, pr, unit, x, y, z);
+}
+// `met`: this very projectile has struck somebody, so where it ends is not a miss.
+function ended(m, pr, unit, x, y, z) {
+  pr.c.met = pr.passed > 0;
+  runEffects(m, pr.P.onEnd, pr.c, unit, x, y, z, null);
+  pr.c.met = false;
 }
 function endProjectile(m, pr, x, y, z, unit) {
   pr.dead = true;
@@ -453,7 +459,7 @@ function circle(m, pr, owner, dt) {
 }
 
 function turnBack(m, pr, x, y, z, unit) {
-  if (pr.P.onEnd && pr.P.onEnd.length) runEffects(m, pr.P.onEnd, pr.c, unit, x, y, z, null);
+  if (pr.P.onEnd && pr.P.onEnd.length) ended(m, pr, unit, x, y, z);
   pr.back = true;
   pr.dmg *= pr.P.returnMul ?? 1;
   pr.again = unit;

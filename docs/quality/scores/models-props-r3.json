@@ -1,0 +1,134 @@
+{
+ "batch": "models-props",
+ "round": 3,
+ "items": [
+  {
+   "id": "prop/rock_a",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 8.8
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/p_rock_a.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/exp.py (source exported again and compared byte for byte)"
+   ],
+   "good": "The exported file is byte for byte what the source builds, 199 of 260 triangles. Median gap to its collider 0.08m at 0.9m height, 80% of the top within 0.25m of standing height.",
+   "improve": [
+    "Seen from the front the LOD shows a thin dark strip where two stones meet: merge the small stone into the large one there."
+   ]
+  },
+  {
+   "id": "prop/rock_b",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.7,
+    "technical": 8.6
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/p_rock_b.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/exp.py (source exported again and compared byte for byte)"
+   ],
+   "good": "Export and source are identical, 232 of 260 triangles. Median gap 0.04m at chest height, 0.14m at 2m; reads as a taller brother of rock_a.",
+   "improve": [
+    "One corner is 0.76m inside the collider at 2m and 1.03m at 2.5m: raise the front stone by 0.4m."
+   ]
+  },
+  {
+   "id": "prop/tree_oak",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 8.8
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/p_tree_oak.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/exp.py (source exported again and compared byte for byte)"
+   ],
+   "good": "Export and source are identical, 864 of 900 triangles. Limbs end inside the leaves, three greens give the crown depth, trunk within 0.30m of its collider.",
+   "improve": [
+    "Give one side of the crown a gap so that the round outline is not equal from all sides."
+   ]
+  },
+  {
+   "id": "prop/tree_palm",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 8.8
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/p_tree_palm.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/exp.py (source exported again and compared byte for byte)"
+   ],
+   "good": "Export and source are identical, 754 of 900 triangles. The trunk stands within 0.17m of the collider all round up to 2.5m and still leans nicely above.",
+   "improve": [
+    "The LOD trunk is one plain colour: keep two of the darker rings."
+   ]
+  },
+  {
+   "id": "prop/grass",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.7,
+    "color": 8.7,
+    "detail": 8.6,
+    "technical": 8.7
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/p_grass.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/exp.py (source exported again and compared byte for byte)"
+   ],
+   "good": "Export and source are identical, 90 triangles. A dense tuft with three heights and darker roots, readable beside a player.",
+   "improve": [
+    "The tallest blade is a straight spike: bend its upper third by about 15 degrees."
+   ]
+  },
+  {
+   "id": "prop/watchtower",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 9,
+    "technical": 8.6
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/p_watchtower.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/exp.py (source exported again and compared byte for byte)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic7/wt.jpg"
+   ],
+   "good": "Export and source are identical, 2484 of 2500 triangles. The ladder now hangs broken well above the stone base, so nobody expects to climb the solid box.",
+   "improve": [
+    "A dark slit between the planks and the roof is still visible all round: lower the roof by 8cm or raise the upper rail.",
+    "The upright of the ladder ends clean cut: a splintered end and one crooked rung would show that it broke."
+   ]
+  }
+ ]
+}

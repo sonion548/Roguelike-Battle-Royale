@@ -1,6 +1,6 @@
 // What Kestrel's texts promise, measured on a victim.
 import { scene, test, runTests, assert } from './kit-scene.mjs';
-import { hasStatus } from '../server/game/combat.js';
+import { applyStatus, hasStatus } from '../server/game/combat.js';
 
 const S = (keys, spots, o) => scene(keys.map((k) => `kestrel_${k}`), spots.map((s) => [...s, 'warden']), { hp: 99999, ...o });
 const near = (what, is, want, tol = 0.06) => assert.ok(Math.abs(is - want) <= tol, `${what}: ${is.toFixed(2)}, the text says ${want}`);
@@ -43,8 +43,8 @@ test('Rattlebow builds up on one enemy to 40%', () => {
   const s = S(['rattlebow'], [[12, 0]]);
   s.fight(4);
   s.wait(0.4);
-  near('first dart', s.hits()[0].v, 0.25, 0.01);
-  near('later darts', s.hits().at(-1).v, 0.35, 0.01);
+  near('first dart', s.hits()[0].v, 0.28, 0.01);
+  near('later darts', s.hits().at(-1).v, 0.39, 0.01);
 });
 test('Fan Volley hits with all arrows close up; Tight Grip further away; The Big One is one', () => {
   assert.equal(shot('volley', 1, 4).hits().length, 5);
@@ -72,6 +72,29 @@ test('Headwind keeps its distances, and Tempest hits three times but glides once
   t.wait(2);
   assert.equal(t.hits().length, 3);
   near('glide', z - t.me.x, 4, 0.6);
+});
+test('Tempest reaches everyone it could reach at first', () => {
+  for (const d of [6, 8.5]) assert.equal(shot('headwind:4:0', 1, d).hits().length, 3, `${d} m`);
+});
+test('Slippery: a rooted player can dash, others cannot', () => {
+  for (const [key, far] of [['windstep:1:2', true], ['windstep', false]]) {
+    const s = S([key], [[15, 0]]);
+    applyStatus(s.m, s.me, 'root', 3, 0, s.foe, 0);
+    s.wait(0.1);
+    const { x, z } = s.me;
+    s.press(2);
+    s.wait(0.5);
+    assert.equal(Math.hypot(s.me.x - x, s.me.z - z) > 5, far, key);
+  }
+});
+test('Bursting Shafts goes off at the enemy, with arrows that come back too', () => {
+  const plain = shot('volley:4:2', 1, 4).sum();
+  assert.ok(plain > 5 * 0.4, `${plain}`);
+  const two = S(['volley:3:0', 'volley:4:2'], [[4, 0]]);
+  two.press(1);
+  two.wait(3);
+  assert.ok(two.me.specs[1].P.returns, 'both owned');
+  assert.equal(two.hits().filter((h) => Math.abs(h.v - 0.6) < 0.02).length, 3);
 });
 test('Rising Step rises 3 m, Kite Jump lets you shoot, Kite String jumps twice', () => {
   const s = S(['windstep:1:1'], [[15, 0]]);

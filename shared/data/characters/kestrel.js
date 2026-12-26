@@ -22,7 +22,7 @@ export default {
           2: [
             up('needle', 'Through the Needle', 'Arrows pass through 3 enemies and deal 25% more after each. An enemy with nobody within 9m takes 15% more instead.', { set: { pierce: 3, pierceRamp: 0.25, bonusLone: 0.15 } }),
             up('beat', 'Fourth Beat', 'Every 4th arrow is a heavy one: 120% more damage, a flat path and twice as wide. It glints when it is next.', { set: { finisher: { every: 4, set: { projectile: 'heavy_arrow', gravity: 0, r: 0.5 }, mul: { dmg: 2.2 } } } }),
-            up('ham', 'Hamstring', 'Every 4th arrow that hits the same enemy stops its dash or leap and pins it to the spot for 0.6s.', { onHit: [{ do: 'halt', every: 4, per: 'target' }, { do: 'status', id: 'root', dur: 0.6, every: 4, per: 'target' }] }),
+            up('ham', 'Hamstring', 'Every 3rd arrow that hits the same enemy stops its dash or leap and pins it to the spot for 0.6s. On players each further pin is half as long; one that would no longer hold deals 40% damage instead.', { onHit: [{ do: 'halt', every: 3, per: 'target' }, { do: 'status', id: 'root', dur: 0.6, every: 3, per: 'target', orDmg: 0.4 }] }),
           ],
           3: [
             up('gone', 'Already Gone', 'The bonus for distance grows to 70% at 40m. A hit from beyond 25m makes you 20% faster for 2s.', { set: { bonusFar: 0.7 }, onHit: [{ do: 'buff', id: 'haste', dur: 2, power: 0.2, if: 'far' }] }),
@@ -31,15 +31,15 @@ export default {
           ],
           4: [
             up('shrike', 'Called Shot', 'Every 3rd arrow that hits calls a volley out of the sky: 0.4s later it strikes everyone within 2.5m of that spot for 190% damage.', { onHit: [{ do: 'zone', zone: 'arrows', r: 2.5, delay: 0.4, dur: 0.3, dmg: 1.9, dps: 0, every: 3 }] }),
-            up('straight', 'Straight as Light', 'Your arrow arrives the moment you loose it, passes through everyone within 90m and deals 35% more damage.', { set: { kind: 'hitscan', range: 90, pierce: 9, fx: 'tracer' }, mul: { dmg: 1.35 }, with: { needle: {}, beat: { set: { 'finisher.set.r': 0.5 } } } }),
+            up('straight', 'Straight as Light', 'Your arrow arrives the moment you loose it, and passes through everyone within 90m. Distance adds only half as much damage.', { set: { kind: 'hitscan', range: 90, pierce: 9, fx: 'tracer' }, mul: { bonusFar: 0.5 }, with: { needle: {}, beat: { set: { 'finisher.set.r': 0.5 } } } }),
             up('twice', 'Twice on the Wing', 'For 3s after your utility every arrow is followed by another at 70% damage.', { other: { slot: 2, onCast: [{ do: 'double', slot: 0, dur: 3, mul: 0.7 }] } }),
           ],
         },
       },
       {
         id: 'kestrel_rattlebow', name: 'Rattlebow', slot: 0, cd: 0.5, charges: 1, kind: 'projectile', unlock: 'kestrel_ach0',
-        desc: 'Loose 3 quick darts up to 34m for 25% damage each. Every dart that hits the same enemy within 3s makes the next deal 4% more, up to 40%.',
-        params: { projectile: 'nail', dmg: 0.25, speed: 60, range: 34, r: 0.28, burst: 3, burstGap: 0.07, scatter: 1.2, ramp: 0.04, rampMax: 10, lock: 0.2, proc: 0.45 },
+        desc: 'Loose 3 quick darts up to 34m for 28% damage each. Every dart that hits the same enemy within 4s makes the next deal 4% more, up to 40%.',
+        params: { projectile: 'nail', dmg: 0.28, speed: 60, range: 34, r: 0.28, burst: 3, burstGap: 0.07, scatter: 1.2, ramp: 0.04, rampMax: 10, rampDur: 4, lock: 0.2, proc: 0.45 },
         upgrades: {
           1: [
             up('curl', 'Curling Feathers', 'Darts curve towards the enemy nearest to your aim.', { set: { homing: 3 } }),
@@ -57,7 +57,7 @@ export default {
             up('quiver', 'Rattling Quiver', 'Every 12th dart that hits refills a charge of your utility and heals you for 3% of maximum health.', { onHit: [{ do: 'charge', slot: 2, every: 12 }, { do: 'heal', pct: 0.03, every: 12 }] }),
           ],
           4: [
-            up('hand', 'Open Hand', 'Every dart becomes a fan of three, each at 55% damage. Close up, all of them hit.', { set: { count: 3, spread: 15 }, mul: { dmg: 0.55 } }),
+            up('hand', 'Loose Fingers', 'Every dart becomes a fan of three, each at 55% damage. Strong up close; beyond about 7m only one of the three hits.', { set: { count: 3, spread: 15 }, mul: { dmg: 0.55 } }),
             up('wheel', 'Pinwheel', 'Your utility throws 12 homing darts around the place you leave, 45% damage each. At most 4 hit the same enemy.', { other: { slot: 2, onCast: [{ do: 'shards', projectile: 'nail', count: 12, dmg: 0.45, speed: 36, range: 22, homing: 7, cap: 4 }] } }),
             up('line', 'Hooked Line', 'Every 3rd attack that hits the same enemy hooks a line into it for 3s: 45% damage per second, and 120% while it moves away from you.', { onHit: [{ do: 'attach', dur: 3, tick: 0.5, len: 0, dps: 0.45, flee: 0.75, every: 3, per: 'target' }] }),
           ],
@@ -77,7 +77,7 @@ export default {
           ],
           2: [
             up('ranks', 'Two Ranks', 'Press again within 2.5s for a second fan at 50% damage.', { set: { follow: { window: 2.5, mul: { dmg: 0.5 } } } }),
-            up('caltrops', 'Caltrops', 'Arrows that hit nobody come down just behind the spot you aimed at and stay in the ground for 6s. Whoever comes within 2m of one takes 80% damage and is 30% slower for 1.5s.', { set: { endAim: 1.5 }, onEnd: [{ do: 'deploy', kind: 'trap', deploy: 'snare', arm: 0.2, triggerR: 2, r: 2, dmg: 0.8, dur: 6, max: 10, if: 'miss', onHit: [{ do: 'status', id: 'chill', dur: 1.5, power: 0.3 }] }] }),
+            up('caltrops', 'Caltrops', 'Arrows that hit nobody come down just behind the spot you aimed at and stay in the ground for 6s. Whoever comes within 2m of one takes 80% damage and is 30% slower for 1.5s. An arrow that flew through somebody first does the same for 40%.', { set: { endAim: 1.5 }, onEnd: [{ do: 'deploy', kind: 'trap', deploy: 'snare', arm: 0.2, triggerR: 2, r: 2, dmg: 0.8, dur: 6, max: 10, if: 'miss', onHit: [{ do: 'status', id: 'chill', dur: 1.5, power: 0.3 }] }, { do: 'deploy', kind: 'trap', deploy: 'snare', arm: 0.2, triggerR: 2, r: 2, dmg: 0.4, dur: 6, max: 10, if: 'flown', onHit: [{ do: 'status', id: 'chill', dur: 1.5, power: 0.3 }] }] }),
             up('count', 'Counted Arrows', 'Each arrow that hits the same enemy deals 20% more than the one before it.', { set: { ramp: 0.2, rampMax: 4 } }),
           ],
           3: [
@@ -88,7 +88,7 @@ export default {
           4: [
             up('hundred', 'A Hundred Feathers', 'Three fans in half a second, each arrow at 65% of its damage.', { set: { burst: 3, burstGap: 0.18 }, mul: { dmg: 0.65 } }),
             up('one', 'The Big One', 'All five arrows become one: 420% damage through everyone in its way, up to 60% more at 40m.', { set: { count: 1, projectile: 'heavy_arrow', pierce: 9, r: 0.6, speed: 85, range: 70, dmg: 4.2, bonusFar: 0.6, knock: 8 }, with: { return: {}, tight: { mul: { dmg: 1.12 } }, count: { set: { ramp: 0 }, mul: { dmg: 1.2 } }, caltrops: { set: {} } } }),
-            up('burst', 'Bursting Shafts', 'Every arrow also explodes where it strikes: 45% damage in 3m, up to 3 times on the same enemy.', { onEnd: [{ do: 'explode', r: 3, dmg: 0.45, fx: 'explode', perCast: 3 }] }),
+            up('burst', 'Bursting Shafts', 'Every arrow also explodes where it strikes, on its way back as well: 60% damage in 3m, up to 3 times on the same enemy.', { onHit: [{ do: 'explode', r: 3, dmg: 0.6, fx: 'explode', perCast: 3, per: 'target' }], onEnd: [{ do: 'explode', r: 3, dmg: 0.6, fx: 'explode', perCast: 3, if: 'miss' }] }),
           ],
         },
       },
@@ -105,7 +105,7 @@ export default {
           2: [
             up('gust', 'Loaded Gust', 'Your next 3 primary attacks within 5s deal 60% more damage.', { onCast: [{ do: 'empower', slot: 0, mul: 1.6, n: 3, dur: 5 }] }),
             up('thermal', 'Thermal', 'The gust also lifts you 4m into the air and heals you for 6% of maximum health.', { onCast: [{ do: 'hop', v: 15 }, { do: 'heal', pct: 0.06 }] }),
-            up('three', 'Arrows on the Wind', 'Three arrows ride on the gust, 34m far: 55% damage each.', { onCast: [{ do: 'shards', projectile: 'arrow', count: 3, dmg: 0.55, speed: 55, range: 34, aim: 'forward', cap: 3 }] }),
+            up('three', 'Arrows on the Wind', 'Three arrows ride on the gust side by side, 34m far: 55% damage each.', { onCast: [{ do: 'shards', projectile: 'arrow', count: 3, dmg: 0.55, speed: 55, range: 34, aim: 'forward', fan: 0.12, cap: 3 }] }),
           ],
           3: [
             up('cut', 'Cutting Wind', 'The gust leaves cuts that bleed for 35% damage per second over 4s.', { onHit: [{ do: 'status', id: 'bleed', dur: 4, power: 0.35 }] }),
@@ -113,9 +113,9 @@ export default {
             up('ring', 'Ring of Wind', 'The gust blows in every direction, 8m far, and deals 20% more damage. You stay where you are.', { set: { kind: 'nova', r: 8, fx: 'cone', onCast: [] }, mul: { dmg: 1.2 }, with: { breath: {} } }),
           ],
           4: [
-            up('tempest', 'Tempest', 'Two more gusts follow at 60% damage. Only the last one throws enemies away.', { set: { echo: 2, echoMul: 0.6, echoDelay: 0.35, knock: 0, knockUp: 0 }, onHit: [{ do: 'knock', v: 15, up: 5, if: 'last' }] }),
+            up('tempest', 'Tempest', 'Two more gusts follow at 60% damage. Only the last one throws enemies away.', { set: { echo: 2, echoMul: 0.6, echoDelay: 0.35, knock: 0, knockUp: 0, echoWith: { add: { range: 4 } } }, onHit: [{ do: 'knock', v: 15, up: 5, if: 'last' }] }),
             up('front', 'Storm Front', 'The gust rolls on as a wall of wind, 32m far: 180% damage to everyone it passes through.', { onCast: [{ do: 'shards', projectile: 'shockwave', count: 1, dmg: 1.8, speed: 24, range: 32, r: 1.8, pierce: 9, aim: 'forward', hug: true }] }),
-            up('slip', 'Slipstream', 'Your utility has all its charges again, and after your next one you shoot 50% faster for 3s.', { onCast: [{ do: 'charge', slot: 2, n: 3 }], other: { slot: 2, onCast: [{ do: 'buff', id: 'swift', dur: 3, power: 0.5 }] } }),
+            up('slip', 'Riding the Gust', 'Your utility has all its charges again, and after your next one you shoot 50% faster for 3s.', { onCast: [{ do: 'charge', slot: 2, n: 3 }], other: { slot: 2, onCast: [{ do: 'buff', id: 'swift', dur: 3, power: 0.5 }] } }),
           ],
         },
       },
@@ -129,7 +129,7 @@ export default {
           1: [
             up('parting', 'Parting Arrow', 'Each dash looses an arrow at the nearest enemy within 26m: 75% damage.', { onCast: [{ do: 'shards', projectile: 'arrow', count: 1, dmg: 0.75, speed: 60, range: 28, aim: 'nearest', homing: 4 }] }),
             up('rise', 'Rising Step', 'The dash also carries you 3m up, over rocks and fences.', { set: { up: 15 } }),
-            up('slippery', 'Slippery', 'The dash frees you from slows, roots, burns and poison and heals 3% of maximum health.', { onCast: [{ do: 'cleanse', pct: 0 }, { do: 'heal', pct: 0.03 }] }),
+            up('slippery', 'Slippery', 'You can dash while you are rooted. The dash frees you from slows, roots, burns and poison and heals 3% of maximum health.', { set: { unroot: true }, onCast: [{ do: 'cleanse', pct: 0 }, { do: 'heal', pct: 0.03 }] }),
           ],
           2: [
             up('clean', 'Clean Getaway', 'If no enemy is within 6m where you arrive, you gain a barrier of 8% of maximum health.', { onEnd: [{ do: 'barrier', pct: 0.08, if: 'alone' }] }),
@@ -161,7 +161,7 @@ export default {
           2: [
             up('shed', 'Shed Feathers', 'Sharp feathers rain where you took off: 110% damage per second within 5.5m for 2.5s.', { onCast: [{ do: 'zone', zone: 'arrows', r: 5.5, dur: 2.5, tick: 0.25, dps: 1.1 }] }),
             up('dive', 'Stoop', 'You come down like a falcon: 150% damage within 4m of where you land, and enemies are stunned for 0.4s.', { set: { r: 4, landDmg: 1.5 }, onHit: [{ do: 'status', id: 'stun', dur: 0.4 }] }),
-            up('calm', 'Second Breath', 'For 3s after you land your primary attacks come 35% faster.', { onEnd: [{ do: 'buff', id: 'swift', dur: 3, power: 0.35 }] }),
+            up('calm', 'Sure Landing', 'For 3s after you land your primary attacks come 35% faster.', { onEnd: [{ do: 'buff', id: 'swift', dur: 3, power: 0.35 }] }),
           ],
           3: [
             up('again', 'Kite String', 'Press again within 2.5s for a second jump, 10m far.', { set: { follow: { window: 2.5, mul: { dist: 0.77, dur: 0.8 } } } }),
@@ -193,8 +193,8 @@ export default {
             up('hunt', 'Hunting Weather', 'Enemies in the rain take 20% more damage from your team.', { onTick: [{ do: 'status', id: 'vuln', dur: 0.6, power: 0.2 }] }),
           ],
           3: [
-            up('cross', 'Sharpened Rain', 'While the rain falls your primary attacks come 40% faster, wherever you stand.', { onCast: [{ do: 'buff', id: 'swift', dur: 5, power: 0.4 }] }),
-            up('fetch', 'Gleaned Arrows', 'Each enemy in the rain takes 0.4s off the rain\'s own cooldown twice a second, for up to 3 enemies.', { onTick: [{ do: 'cd', slot: 'self', sec: 0.4, icd: 0.5, all: true, atOnce: 3 }] }),
+            up('cross', 'Sharpened Rain', 'While the rain falls your primary attacks come 40% faster, wherever you stand.', { onCast: [{ do: 'buff', id: 'swift', dur: 0, power: 0.4 }] }),
+            up('fetch', 'Gleaned Arrows', 'Twice a second, the first enemy in the rain takes 1s off the rain\'s own cooldown and the next two 0.4s each.', { onTick: [{ do: 'cd', slot: 'self', sec: 0.6, icd: 0.5 }, { do: 'cd', slot: 'self', sec: 0.4, icd: 0.5, all: true, atOnce: 3 }] }),
             up('hail', 'Hailstones', 'Every second a heavy arrow falls on one enemy in the rain, the one you hit last if you can: 110% damage.', { onTick: [{ do: 'dmg', dmg: 1.1, one: true, icd: 1 }] }),
           ],
           4: [
