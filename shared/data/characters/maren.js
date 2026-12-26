@@ -12,8 +12,8 @@ export default {
     [
       {
         id: 'maren_waterbolt', name: 'Water Bolt', slot: 0, cd: 0.6, charges: 1, kind: 'projectile',
-        desc: 'A gently homing bolt for 100% damage. Heal for 8% of the damage dealt.',
-        params: { projectile: 'waterbolt', dmg: 1, speed: 42, range: 48, r: 0.4, homing: 2.5, lifesteal: 0.08, lock: 0.15 },
+        desc: 'A bolt for 100% damage that turns towards the enemy nearest to your aim. Heal for 8% of the damage dealt.',
+        params: { projectile: 'waterbolt', dmg: 1, speed: 42, range: 48, r: 0.4, homing: 2.5, seek: 'aim', lifesteal: 0.08, lock: 0.15 },
         upgrades: {
           1: [
             up('soak', 'Soaked Boots', 'Bolts slow enemies by 22% for 1.5s.', { onHit: [slow(0.22, 1.5)] }),
@@ -27,7 +27,7 @@ export default {
           ],
           3: [
             up('twin', 'Twin Streams', 'Two bolts at a time, each at 63% damage.', { set: { count: 2, spread: 7 }, mul: { dmg: 0.63 } }),
-            up('puddle', 'Puddle Jumper', 'Every 5th hit leaves a pool, 3m wide, for 4s: it heals you and allies for 90% of your base damage per second and hurts enemies for 60%.', { onHit: [{ do: 'zone', zone: 'tide', r: 3, dur: 4, heal: 0.9, dps: 0.6, every: 5 }] }),
+            up('puddle', 'Puddle Jumper', 'Every 5th cast that hits leaves a pool, 3m wide, for 4s: it heals you and allies for 90% of your base damage per second and hurts enemies for 60%.', { onHit: [{ do: 'zone', zone: 'tide', r: 3, dur: 4, heal: 0.9, dps: 0.6, every: 5 }] }),
             up('mark', 'High-water Mark', 'Every hit raises the water around an enemy. At the 6th it closes over their head: 190% damage and a stun of 0.5s.', { onHit: [{ do: 'mark', id: 'water', max: 6, dur: 6, full: [{ do: 'dmg', dmg: 1.9 }, { do: 'status', id: 'stun', dur: 0.5 }] }] }),
           ],
           4: [
@@ -39,13 +39,13 @@ export default {
       },
       {
         id: 'maren_ebbwave', name: 'Ebb and Flow', slot: 0, cd: 0.85, charges: 1, kind: 'projectile', unlock: 'maren_ach0',
-        desc: 'A wave rolls 14m out and back again, through everybody: 85% damage each way. Heal for 8% of the damage dealt.',
-        params: { projectile: 'wave', dmg: 0.85, speed: 36, range: 14, r: 1.1, lifesteal: 0.08, pierce: 9, returns: true, hug: true, lock: 0.2, proc: 0.7 },
+        desc: 'A wave rolls 17m out and back again, through everybody: 110% damage each way. Heal for 8% of the damage dealt.',
+        params: { projectile: 'wave', dmg: 1.1, speed: 40, range: 17, r: 1.6, lifesteal: 0.08, pierce: 9, returns: true, hug: true, lock: 0.2, proc: 0.7 },
         upgrades: {
           1: [
             up('broad', 'Broad Crest', 'The wave is half as wide again and rolls 4m further.', { mul: { r: 1.5 }, add: { range: 4 } }),
             up('fresh', 'Fresh Water', 'Every wave that comes home heals you for 1.5% of maximum health.', { onCatch: [{ do: 'heal', pct: 0.015 }] }),
-            up('brine', 'Brine', 'Every 4th hit on the same enemy marks it for 3s: it takes 15% more damage from you and your team.', { onHit: [{ do: 'status', id: 'vuln', dur: 3, power: 0.15, every: 4, per: 'target' }] }),
+            up('brine', 'Brine', 'Every 4th wave that hits the same enemy marks it for 3s: it takes 15% more damage from you and your team.', { onHit: [{ do: 'status', id: 'vuln', dur: 3, power: 0.15, every: 4, per: 'target' }] }),
           ],
           2: [
             up('ebb', 'Strong Ebb', 'The way back hits 60% harder.', { set: { returnMul: 1.6 } }),
@@ -54,7 +54,7 @@ export default {
           ],
           3: [
             up('cross', 'Cross Sea', 'Two waves side by side, each at 64% damage. Both can hit the same enemy.', { set: { count: 2, spread: 9 }, mul: { dmg: 0.64 } }),
-            up('deep', 'Knee-deep', 'Waves slow by 25% for 1.5s, and every 5th hit on the same enemy roots it for 0.6s.', { onHit: [slow(0.25, 1.5), { do: 'status', id: 'root', dur: 0.6, every: 5, per: 'target' }] }),
+            up('deep', 'Knee-deep', 'Waves slow by 25% for 1.5s, and every 3rd wave that hits the same enemy roots it for 0.6s.', { onHit: [slow(0.25, 1.5), { do: 'status', id: 'root', dur: 0.6, every: 3, per: 'target' }] }),
             up('seventh', 'The Seventh Wave', 'Every 4th wave is the big one that sailors warn of: twice the size and 90% more damage. (They cannot count.)', { set: { finisher: { every: 4, mul: { r: 2, dmg: 1.9 } } } }),
           ],
           4: [
@@ -73,7 +73,7 @@ export default {
         upgrades: {
           1: [
             up('big', 'Deep Breath In', 'A bigger bubble: it bursts 2m wider and is easier to hit with.', { add: { splash: 2, r: 0.4 } }),
-            up('brisk', 'Brisk Current', 'The bubble flies 80% faster and gently follows enemies.', { mul: { speed: 1.8 }, set: { homing: 2.5 } }),
+            up('brisk', 'Brisk Current', 'The bubble flies 80% faster and turns towards the enemy nearest to your aim.', { mul: { speed: 1.8 }, set: { homing: 2.5, seek: 'aim' } }),
             up('film', 'Soap Film', 'Every enemy caught gives you a barrier of 6% of maximum health, up to 3 times.', { onHit: [{ do: 'barrier', pct: 0.06, foes: 3 }] }),
           ],
           2: [
@@ -96,7 +96,7 @@ export default {
       {
         id: 'maren_whirlpool', name: 'Whirlpool', slot: 1, cd: 9, charges: 1, kind: 'zone', unlock: 'maren_ach1',
         desc: 'After 0.5s a whirlpool opens within 28m for 4s: it draws enemies within 5m to its middle and deals 70% damage per second.',
-        params: { zone: 'whirlpool', range: 28, r: 5, delay: 0.5, dur: 4, tick: 0.5, dps: 0.7, pull: 4, lock: 0.3, anim: 'Cast' },
+        params: { zone: 'whirlpool', range: 28, r: 5, delay: 0.5, dur: 4, tick: 0.5, dps: 0.7, pull: 8, lock: 0.3, anim: 'Cast' },
         upgrades: {
           1: [
             up('wide', 'Wider Rings', 'The whirlpool reaches 1.8m further on every side.', { add: { r: 1.8 } }),
@@ -104,7 +104,7 @@ export default {
             up('eddy', 'Healing Eddy', 'You and allies in it heal 120% of your base damage per second.', { set: { heal: 1.2 } }),
           ],
           2: [
-            up('eye', 'The Eye', 'It hurts twice as much in the inner 2m.', { set: { core: 1 } }),
+            up('eye', 'The Eye', 'It hurts twice as much in the inner 3m.', { set: { core: 1 } }),
             up('heavy', 'Heavy Skirts', 'Enemies in it are 35% slower and cannot dash, leap or blink.', { onTick: [slow(0.35, 0.7), { do: 'ground', dur: 0.7 }] }),
             up('silt', 'Silt', 'Enemies in it take 18% more damage from everyone.', { onTick: [{ do: 'status', id: 'vuln', dur: 0.8, power: 0.18 }] }),
           ],
@@ -114,9 +114,9 @@ export default {
             up('drain', 'Down the Drain', 'Every half second an enemy spends in it brings your utility and your special 0.25s closer.', { onTick: [{ do: 'cd', slot: 2, sec: 0.25, icd: 0.5 }, { do: 'cd', slot: 3, sec: 0.25, icd: 0.5 }] }),
           ],
           4: [
-            up('abyss', 'The Abyss', 'It lasts 2s longer, pulls harder and deals 60% more damage.', { add: { dur: 2 }, mul: { pull: 1.6, dps: 1.6 } }),
+            up('abyss', 'The Abyss', 'It lasts 2s longer, pulls harder and deals 60% more damage.', { add: { dur: 2 }, mul: { pull: 2.2, dps: 1.6 } }),
             up('two', 'Two Mouths', 'Carry a second whirlpool.', { add: { charges: 1 } }),
-            up('rim', 'No Way Out', 'Whoever reaches its rim slides back to the middle, once every 1.5s, and takes 80% damage. Dashes and leaps still get out.', { set: { rim: 1.5 }, onTick: [{ do: 'dmg', dmg: 0.8, tcd: 1.5 }] }),
+            up('rim', 'No Way Out', 'Whoever reaches its rim slides back to the middle, once every 1.5s, and takes 80% damage each time. Dashes and leaps still get out.', { set: { rim: 1.5, rimDmg: 0.8 } }),
           ],
         },
       },
@@ -140,7 +140,7 @@ export default {
           3: [
             up('twice', 'Ebb Tide', 'Press again within 3s to surf once more, 7m far.', { set: { follow: { window: 3, mul: { dist: 0.7, dur: 0.7 } } } }),
             up('crest', 'On the Crest', 'You arrive behind a barrier of 10% of maximum health, and your next 2 primary casts deal 60% more damage.', { onEnd: [{ do: 'barrier', pct: 0.1 }, { do: 'empower', slot: 0, mul: 1.6, n: 2, dur: 5 }] }),
-            up('jelly', 'Jellyfish', 'The water stings: 80% damage per second.', { set: { 'trail.dps': 0.8 } }),
+            up('jelly', 'Jellyfish', 'The water stings: 130% damage at the first touch, then 80% per second.', { set: { 'trail.dps': 0.8 }, push: { 'trail.onTick': [{ do: 'dmg', dmg: 1.3, tcd: 4 }] } }),
           ],
           4: [
             up('plain', 'Flood Plain', 'The water spreads 4m to each side and stays for 7s.', { set: { 'trail.r': 4, 'trail.dur': 7 } }),
@@ -166,7 +166,7 @@ export default {
           ],
           3: [
             up('burst', 'Burst Shell', 'When the water falls it bursts: 160% damage in 5m, throwing enemies about 2m back.', { onEnd: [{ do: 'explode', r: 5, dmg: 1.6, knock: 11, knockUp: 4, fx: 'water_burst' }] }),
-            up('sting', 'Urchin', 'Whoever hurts you while it lasts is hurt for 60% of that damage.', { onHurt: [{ do: 'thorns', share: 0.6 }] }),
+            up('sting', 'Urchin', 'Whoever hurts you while it lasts is hurt for 25% of that damage.', { onHurt: [{ do: 'thorns', share: 0.25 }] }),
             up('sleep', 'Breathing Space', 'When the water falls you heal 9% of maximum health.', { onEnd: [{ do: 'heal', pct: 0.09 }] }),
           ],
           4: [
@@ -196,7 +196,7 @@ export default {
           3: [
             up('carry', 'Come Along', 'Press again to call the spring to you, twice.', { set: { calls: 2 } }),
             up('spit', 'Spitting Spring', 'The spring spits water at enemies within 20m: 55% damage every 0.8s.', { set: { attack: { dmg: 0.55, every: 0.8, range: 20, projectile: 'waterbolt', speed: 38, homing: 3 } } }),
-            up('last', 'Last Gush', 'When it dries up or is broken it erupts: 240% damage in 7m, and you and allies within 12m heal 10% of maximum health.', { onEnd: [{ do: 'explode', r: 7, dmg: 2.4, knock: 6, knockUp: 6, fx: 'water_burst' }, { do: 'heal', pct: 0.1, r: 12 }] }),
+            up('last', 'Last Gush', 'Press again to make it erupt; it also does when it dries up or is broken: 240% damage in 7m, and you and allies within 12m heal 10% of maximum health.', { set: { break: true }, onEnd: [{ do: 'explode', r: 7, dmg: 2.4, knock: 6, knockUp: 6, fx: 'water_burst' }, { do: 'heal', pct: 0.1, r: 12 }] }),
           ],
           4: [
             up('pull', 'Maelstrom', 'The spring draws enemies towards it and deals 110% damage per second.', { set: { 'aura.pull': 3.2 }, add: { 'aura.dps': 1.1 } }),
@@ -217,7 +217,7 @@ export default {
           ],
           2: [
             up('crash', 'Crashing Down', 'Whoever it hits is stunned for 0.7s.', { onHit: [{ do: 'status', id: 'stun', dur: 0.7, perCast: 1, per: 'target' }] }),
-            up('ocean', 'Open Ocean', 'It rolls 18m further, and hits 35% harder the further it has come.', { add: { range: 18 }, set: { bonusFar: 0.7 } }),
+            up('ocean', 'Open Ocean', 'It rolls 18m further, and hits harder the further it has come, up to 70% at 40m.', { add: { range: 18 }, set: { bonusFar: 0.7 } }),
             up('strip', 'Strip the Decks', 'It tears off half the barrier of whoever it hits, and they take 20% more damage from everyone for 4s.', { onHit: [{ do: 'strip', frac: 0.5 }, { do: 'status', id: 'vuln', dur: 4, power: 0.2 }] }),
           ],
           3: [

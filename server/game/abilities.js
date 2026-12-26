@@ -89,6 +89,7 @@
 //             endAim false (true: ends or turns at the aim point; a number: that many metres past it; 'pass': does its onEnd
 //             there and flies on), recall false (returns: on its way back it goes after everybody it struck on the way out),
 //             pierceRamp 0 (+damage per enemy passed), widen 0 (+fraction of r by the end), hug false (runs along the ground),
+//             seek 'aim' (homing: turns hard to the enemy nearest to your line of aim) or
 //             seek '<status>' (homing: takes the enemy nearest to your line of aim, turns hard if it has the status, gently if
 //             not, and flies straight on if it is going to hit anyway), rehit 0 (homing: turns round this often to strike the same enemy
 //             again, x rehitMul), rally 0 (returns: when caught, flies straight out again at your aim, this many times,
@@ -109,7 +110,7 @@
 //             onTick (each enemy each tick), onAlly (each ally each tick). onHit runs on the landing hit.
 //             ring 0 (strikes stand on a circle), stack 1 (how many overlapping patches of one cast hurt an enemy per tick),
 //             core 0 (+fraction of dps in the inner 40% of the radius), drift 0 (m/s towards your aim), grow 0 (metres over its life), blocks false (stops enemy projectiles from
-//             outside), rim 0 (whoever steps on the outer third slides back to the middle, once in this many
+//             outside), rimDmg 0, rim 0 (whoever steps on the outer third slides back to the middle and takes rimDmg, once in this many
 //             seconds; dashes and leaps get out), endOnLand false (onEnd runs when it lands, not when it is over: for a
 //             projectile whose explosion became a zone)
 // beam        hold to channel: dur 2, tick 0.15, range 22, r 0.4, dmg per tick, pierce 9, rampUp 0 (extra fraction
@@ -144,7 +145,7 @@
 //             height 1.2, speed 0 (> 0: follows you and chases), taunt false (monsters prefer it),
 //             attack null | { dmg, every 0.6, range 22, projectile 'nail', speed 45, splash 0, count 1, spread 8, pierce 0,
 //             homing 0, ricochet 0, onHit [] }, aura null | { r 6, every 0.5, dps 0, heal 0, pull 0, onTick [], onAlly [] }
-//             calls 0 (pressing again calls it to you, this often; onEnd runs where it stood), link 0 (coefficient per second
+//             calls 0 (pressing again calls it to you, this often; onEnd runs where it stood), break false (pressing again ends it at once), link 0 (coefficient per second
 //             on the line between two of them), mirror 0 (repeats each of your primary attacks from where it stands, at this
 //             share; mirrorAll: the secondary too), swaps 0 (pressing again trades places with it, this often, swapDmg 0 within
 //             3.5 m of both places, then onSwap), hunts false (with speed: walks up to the enemy nearest to it; walks: on the ground, and waits where it is if nobody is there),
@@ -266,8 +267,9 @@ import { ANIM } from '../../shared/protocol.js';
 import { MUZZLE_HEIGHT, EYE_HEIGHT, BTN, LIFE, clamp } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS, FX_IDS } from '../../shared/data/ids.js';
 import { STATUS_IDS, applyStatus, countMulti, force, hit, payToll, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, hasStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
-import { spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
+import { expireDeploy, spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
 import { addMarks, auraTick, behindSpot, burningNear, dragTo, endAura, flatHit, isBehind, marksOn, mayTick, pushLength, shove, stripBarrier, takeMarks, updateAttached, wallNear } from './mechanics.js';
+import { revive } from './interact.js';
 import { runHooks } from './items.js';
 import { canDeal, castDeal, startReload } from './deck.js';
 import { castCoin, castDice, castReels, castSleight, castStand, hitMe, luckEffect } from './luck.js';
@@ -285,13 +287,13 @@ export const COMMON = {
   bonusBack: 0, flip: false, patient: null,
 };
 
-export const ZONE_DEF = { zone: 'fire', r: 3, delay: 0, dur: 3, tick: 0.5, dps: 0, dmg: 0, heal: 0, pull: 0, withYou: false, grow: 0, blocks: false, rim: 0, knock: 0, knockUp: 0, both: false, like: false, onTick: [], onAlly: [], onHit: [], onEnd: [] };
+export const ZONE_DEF = { zone: 'fire', r: 3, delay: 0, dur: 3, tick: 0.5, dps: 0, dmg: 0, heal: 0, pull: 0, withYou: false, grow: 0, blocks: false, rim: 0, rimDmg: 0, knock: 0, knockUp: 0, both: false, like: false, onTick: [], onAlly: [], onHit: [], onEnd: [] };
 export const ATTACK_DEF = { dmg: 0.5, every: 0.6, range: 22, projectile: 'nail', speed: 45, splash: 0, count: 1, spread: 8, pierce: 0, homing: 0, ricochet: 0, onHit: [] };
 export const AURA_DEF = { r: 6, every: 0.5, dps: 0, heal: 0, pull: 0, onTick: [], onAlly: [] };
 
 const DEPLOY = {
   deploy: 'turret', range: 5, hp: 5, dur: 20, max: 1, count: 1, radius: 0.6, height: 1.2, speed: 0, taunt: false,
-  attack: null, aura: null, arm: 0, triggerR: 0, r: 0, trap: false, calls: 0, link: 0, mirror: 0, mirrorAll: false, swaps: 0, swapDmg: 0, hunts: false, walks: false, cover: 0,
+  attack: null, aura: null, arm: 0, triggerR: 0, r: 0, trap: false, calls: 0, break: false, link: 0, mirror: 0, mirrorAll: false, swaps: 0, swapDmg: 0, hunts: false, walks: false, cover: 0,
 };
 
 const BUFF = { dur: 5, pulse: 0.5, r: 0, grow: 0, dps: 0, heal: 0, press: false, saves: false, endR: 5, endDmg: 0, endTop: 1, endBy: 'held', endKnock: 0, endFx: 'slam', endStep: 0 };
@@ -309,7 +311,7 @@ export const KINDS = {
   melee: { anim: 'Attack1', fx: 'swing', cast: castMelee, def: { range: 3.2, arc: 120, hits: 1, hitGap: 0.14, lunge: 0, pounce: 0, flurry: 0 } },
   cone: { anim: 'Cast', fx: 'cone', cast: castMelee, def: { range: 9, arc: 45, hits: 1, hitGap: 0.12, lunge: 0 } },
   pull: { anim: 'Cast', fx: 'pull', cast: castPull, def: { range: 14, arc: 30, stop: 2, gather: 0 } },
-  zone: { anim: 'Cast', fx: 'none', cast: castZone, def: { zone: 'fire', range: 30, r: 4, delay: 0.5, dur: 0, tick: 0.5, dps: 0, heal: 0, pull: 0, withYou: false, strikes: 1, strikeGap: 0.25, scatter: 0, ring: 0, stack: 1, core: 0, drift: 0, grow: 0, blocks: false, rim: 0, endOnLand: false } },
+  zone: { anim: 'Cast', fx: 'none', cast: castZone, def: { zone: 'fire', range: 30, r: 4, delay: 0.5, dur: 0, tick: 0.5, dps: 0, heal: 0, pull: 0, withYou: false, strikes: 1, strikeGap: 0.25, scatter: 0, ring: 0, stack: 1, core: 0, drift: 0, grow: 0, blocks: false, rim: 0, rimDmg: 0, endOnLand: false } },
   beam: { anim: 'Cast', fx: 'beam', cast: castBeam, def: { dur: 2, tick: 0.15, range: 22, r: 0.4, count: 1, spread: 8, focus: 0, pierce: 9, pierceRamp: 0, rampUp: 0 } },
   chain: { anim: 'Cast', fx: 'none', cast: castChain, def: { range: 26, jumps: 3, jumpR: 9, jumpBurn: 1, falloff: 0.85 } },
   nova: { anim: 'Attack2', fx: 'none', cast: castNova, def: { r: 6, delay: 0, pulses: 1, pulseGap: 0.5 } },
@@ -720,6 +722,11 @@ function pressAgain(m, p, slot) {
     return !!a;
   }
   if (spec.P.swaps > 0) return tradePlaces(m, p, slot);
+  if (spec.P.break) { // ends the oldest one now
+    const d = m.deploys.find((q) => !q.dead && q.owner === p && q.c.slot === slot && q.P === spec.P && q.age > 0.4);
+    if (d) expireDeploy(m, d);
+    return !!d;
+  }
   if (!(spec.P.calls > 0)) return false;
   let d = null;
   for (const q of m.deploys) if (!q.dead && q.owner === p && q.c.slot === slot && q.P === spec.P && q.age > 0.4 && (q.called || 0) < spec.P.calls) d = q;
@@ -1670,7 +1677,7 @@ export function areaTick(m, c, x, y, z, r, tick, dps, heal, pull, onTick, onAlly
     if (key && !mayTick(m, key, stack, c.p, u, tick)) continue;
     if (isHostile(m, c.p, u)) {
       if (dps > 0) {
-        const hot = core && ex * ex + ez * ez < r * r * 0.16 ? 1 + core : 1;
+        const hot = core && ex * ex + ez * ez < r * r * (core >= 1 ? 0.36 : 0.16) ? 1 + core : 1;
         hit(m, c, u, dps * tick * hot, u.x, u.y + 1, u.z, 0.25, x, z, true);
         if (c.cast && c.cast.flat) flatHit(m, c, u);
       }
@@ -2215,7 +2222,11 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       break;
     }
     case 'lift':
-      if (p.isPlayer) for (const u of m.teams[p.team].members) if (u.life === LIFE.DOWNED && Math.hypot(u.x - p.x, u.z - p.z) <= e.r) u.reviveP = Math.max(u.reviveP, e.frac);
+      if (p.isPlayer) for (const u of m.teams[p.team].members) {
+        if (u.life !== LIFE.DOWNED || Math.hypot(u.x - p.x, u.z - p.z) > e.r) continue;
+        if (e.frac >= 1) revive(m, u, p);
+        else u.reviveP = Math.max(u.reviveP, e.frac);
+      }
       break;
     case 'luck':
       if (p.isPlayer) luckEffect(m, e, c, x, y, z, tgt);

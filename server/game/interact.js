@@ -68,7 +68,7 @@ function help(m, p, mate, dt) {
   if (mate.reviveP >= 1 - 1e-6) revive(m, mate, p);
 }
 
-function revive(m, u, by) {
+export function revive(m, u, by) {
   u.life = LIFE.ALIVE;
   u.hp = u.maxHp * 0.35;
   u.reviveP = 0;

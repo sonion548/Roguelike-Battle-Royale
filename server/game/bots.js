@@ -1000,6 +1000,9 @@ export class BotBrain {
         if (near && gap > 6 && there < 4 && p.hp > p.maxHp * 0.4) return true;
         if (p.hp < p.maxHp * 0.35 && gap < 5 && there > gap + 6) return true;
       }
+    } else if (P.break && this.foe) {
+      // set off when an enemy stands in the blast and most of the healing is done
+      for (const d of m.deploys) if (!d.dead && d.owner === p && d.c.slot === s && d.age > 4 && dist(d, this.foe.u) < 6) return true;
     } else if (P.calls > 0 && gap < 22) {
       for (const d of m.deploys) if (!d.dead && d.owner === p && d.c.slot === s && d.age > 2 && (d.called || 0) < P.calls && dist(d, p) > 11) return true;
     }

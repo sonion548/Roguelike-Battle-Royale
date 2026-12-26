@@ -1,6 +1,10 @@
 // What Maren's texts promise, measured on a victim.
 import { scene, dist, test, runTests, assert } from './kit-scene.mjs';
 import { hasStatus } from '../server/game/combat.js';
+import { BTN, LIFE, MODES } from '../shared/constants.js';
+import { goDown } from '../server/game/interact.js';
+import { takeUpgrade } from '../server/game/offers.js';
+import { arena, put, run, aim } from './arena.mjs';
 
 const S = (keys, spots, o) => scene(keys.map((k) => `maren_${k}`), spots.map((s) => [...s, 'warden']), { hp: 99999, ...o });
 const near = (what, is, want, tol = 0.06) => assert.ok(Math.abs(is - want) <= tol, `${what}: ${is.toFixed(2)}, the text says ${want}`);
@@ -22,11 +26,47 @@ test('six hits close the water over an enemy', () => {
   assert.equal(s.hits().filter((h) => Math.abs(h.v - 1.9) < 0.02).length, 1);
 });
 test('Ebb and Flow hits on both ways, and not beyond its reach', () => {
-  near('there and back', once('ebbwave', 0, 12).sum, 1.7);
-  near('out of reach', once('ebbwave', 0, 18).sum, 0);
-  near('Breakers', once('ebbwave:4:1', 0, 12).sum, 2.5);
-  near('Restless Sea', once('ebbwave:4:0', 0, 8).sum, 1.7 * 1.55, 0.05);
+  near('there and back', once('ebbwave', 0, 12).sum, 2.2);
+  near('out of reach', once('ebbwave', 0, 22).sum, 0);
+  near('Breakers', once('ebbwave:4:1', 0, 15).sum, 3.0);
+  near('Restless Sea', once('ebbwave:4:0', 0, 8).sum, 2.2 * 1.55, 0.05);
   near('Haul In', once('ebbwave:2:1', 0, 8).moved, -1, 0.3);
+});
+test('Water Bolt and Brisk Current hit whoever is aimed at, with somebody else beside the line', () => {
+  for (const [key, slot] of [['waterbolt', 0], ['bubble:1:1', 1]]) for (const x of [6, 14, 22]) for (const z of [2, 6]) {
+    const s = S([key], [[20, 0], [x, z]]);
+    if (slot) s.press(slot);
+    else s.fight(1);
+    s.wait(2.5);
+    assert.ok(s.sum(s.foes[0]) > 0, `${key}: the enemy at 20m took nothing with another at ${x}/${z}`);
+  }
+});
+test('Nobody Drowns brings a fallen ally back to their feet', () => {
+  const m = arena(['maren', 'warden', 'warden', 'warden'], { mode: { ...MODES.duo, map: 'arena', players: 4 }, teams: [0, 0, 1, 2] });
+  const me = m.players[0];
+  const ally = m.players.find((p) => p !== me && p.team === me.team);
+  takeUpgrade(m, me, 3, 4, 2);
+  put(m, me, 0, 0);
+  put(m, ally, 3, 1);
+  m.players.filter((p) => p.team !== me.team).forEach((p, i) => put(m, p, 30 + i * 3, 40));
+  m.rebuildHash();
+  goDown(m, ally);
+  aim(me, { x: 3, y: me.y, z: 0 }, BTN.SPECIAL);
+  run(m, 0.5);
+  me.input.btn = 0;
+  assert.equal(ally.life, LIFE.ALIVE);
+  run(m, 2);
+  assert.equal(ally.life, LIFE.ALIVE);
+});
+test('Last Gush goes off when the button is pressed again', () => {
+  const s = S(['spring:3:2'], [[6, 0]]);
+  s.press(3, s.at(6));
+  s.wait(1);
+  assert.equal(s.sum(s.foe), 0);
+  s.press(3);
+  s.wait(0.3);
+  assert.ok(s.sum(s.foe) > 2);
+  assert.equal(s.m.deploys.filter((d) => !d.dead).length, 0);
 });
 test('Snare Bubble holds, drowns, gathers and floats', () => {
   const b = once('bubble', 1, 12);

@@ -382,9 +382,10 @@ function lead(pr, u) {
 function sniff(m, pr, owner, dt) {
   const L = pr.line && pr.line.n === pr.hits.length ? pr.line : (pr.line = { n: pr.hits.length, x: pr.x, y: pr.y, z: pr.z, dx: pr.vx / pr.speed, dy: pr.vy / pr.speed, dz: pr.vz / pr.speed });
   const buf = m.grab();
-  m.query(pr.x + L.dx * 8, pr.z + L.dz * 8, 14, buf);
+  const aim = pr.P.seek === 'aim'; // looks further ahead, but less far aside
+  m.query(pr.x + L.dx * (aim ? 18 : 8), pr.z + L.dz * (aim ? 18 : 8), aim ? 22 : 14, buf);
   let best = null;
-  let bs = 0.6; // metres aside per metre ahead: about 30 degrees
+  let bs = aim ? 0.4 : 0.6; // metres aside per metre ahead: about 30 degrees
   for (const u of buf) {
     if (!isHostile(m, owner, u) || u.life === LIFE.DOWNED || pr.hits.includes(u.id) || m.hiddenFrom(u, owner)) continue;
     const a = lead(pr, u);
@@ -405,7 +406,7 @@ function sniff(m, pr, owner, dt) {
   const ey = a.y + a.height * 0.5 - pr.y;
   const ez = a.z - pr.z;
   const d = Math.hypot(ex, ey, ez) || 1;
-  const k = Math.min(1, pr.homing * (hasStatus(best, pr.P.seek) ? 1 : 0.3) * dt);
+  const k = Math.min(1, pr.homing * (aim || hasStatus(best, pr.P.seek) ? 1 : 0.3) * dt);
   const vx = pr.vx + ((ex / d) * speed - pr.vx) * k;
   const vy = pr.vy + ((ey / d) * speed - pr.vy) * k;
   const vz = pr.vz + ((ez / d) * speed - pr.vz) * k;
@@ -586,7 +587,7 @@ export function updateZones(m, dt) {
         q.tk += P.tick || 0.5;
         areaTick(m, q.c, q.x, q.y, q.z, q.r, P.tick || 0.5, P.dps || 0, P.heal || 0, P.pull || 0, P.onTick, P.onAlly, q.key, P.stack || 1, null, P.core || 0);
       }
-      if (P.rim) rimSlide(m, q.c.p, q.x, q.z, q.r, P.rim, q.slid || (q.slid = new Map()));
+      if (P.rim) rimSlide(m, q.c.p, q.x, q.z, q.r, P.rim, q.slid || (q.slid = new Map()), P.rimDmg ? (u) => hit(m, q.c, u, P.rimDmg, u.x, u.y + 1, u.z, 0) : null);
       q.left -= dt;
     }
     if (q.left <= 1e-6) {

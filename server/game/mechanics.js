@@ -311,7 +311,8 @@ export function stripBarrier(m, p, u, frac, keep) {
 }
 // Steep rim of a zone: whoever is in the outer third slides back to the middle. Dashes and leaps get out.
 // slid: when each enemy slid last.
-export function rimSlide(m, owner, x, z, r, every, slid) {
+// caught: called with everybody who slides
+export function rimSlide(m, owner, x, z, r, every, slid, caught) {
   const buf = m.grab();
   m.query(x, z, r + 1, buf);
   for (const u of buf) {
@@ -319,6 +320,7 @@ export function rimSlide(m, owner, x, z, r, every, slid) {
     if (d < r * 0.62 || d > r + 0.5 || u.dash || u.dashT > 0 || !isHostile(m, owner, u) || m.time - (slid.get(u.id) ?? -99) < every) continue;
     slid.set(u.id, m.time);
     dragTo(m, u, x, z, 0.8);
+    if (caught) caught(u);
   }
   m.free(buf);
 }
