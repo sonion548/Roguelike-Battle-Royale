@@ -106,20 +106,23 @@ def tooth(k, add):
 
 @item('iron_scale')
 def scale(k, add):
-    out = [(0, -0.36), (0.22, -0.12), (0.27, 0.14), (0.16, 0.3), (-0.16, 0.3), (-0.27, 0.14), (-0.22, -0.12)]
-    add(C.extrude(out, 0.14, 'iron', bevel=0.22, shade=0.6))
-    add(C.extrude([(x * 0.62, z * 0.62 - 0.02) for x, z in out], 0.2, 'steel', bevel=0.3, shade=0.6))
-    add(C.box((0.03, 0.24, 0.3), 'iron', shade=0.3).move(0, 0, -0.03))
-    for x in (-0.13, 0.13):
-        add(face(C.cyl(0.03, 0.022, 0.05, 6, 'brass')).move(x, -0.05, 0.22))
+    # three overlapping scales, as cut from a coat of armour, each with a bright worn edge
+    arc = [math.radians(a) for a in range(180, 361, 30)]
+    out = [(0.2 * math.cos(a), 0.24 * math.sin(a) - 0.02) for a in arc] + [(0.15, 0.17), (-0.15, 0.17)]
+    for x, z, y, t in ((-0.155, 0.02, 0.02, 0), (0.155, 0.02, 0.02, 0), (0, -0.13, 0.07, 0), (0, 0.2, -0.05, 0)):
+        add(C.extrude(out, 0.045, 'silver', bevel=0.1).rot(-14, t, 0).move(x, y, z))
+        add(C.extrude([(a * 0.80, b * 0.80 + 0.008) for a, b in out], 0.085, 'iron', bevel=0.25, shade=0.6).rot(-14, t, 0).move(x, y, z))
+    add(face(C.cyl(0.04, 0.026, 0.05, 6, 'brass')).move(0, -0.14, 0.27))
 
 
 @item('quick_band')
 def band(k, add):
-    add(C.torus(0.25, 0.055, 14, 6, 'silver').rot(68, 0, 0))
-    add(C.torus(0.25, 0.024, 14, 4, 'e_cyan').scale(1.13, 1.13, 1).rot(68, 0, 0))
-    for i in range(3):
-        add(C.extrude([(-0.09, -0.07), (0.03, 0.0), (-0.09, 0.07), (0.0, 0.07), (0.12, 0.0), (0.0, -0.07)], 0.04, 'e_cyan').rot(0, 0, 0).move(-0.12 + i * 0.12, -0.12, 0.3))
+    # a broad arm ring seen from slightly above, with three arrows racing round its front
+    add(C.lathe([(0.235, -0.13), (0.285, -0.12), (0.285, 0.12), (0.235, 0.13), (0.235, -0.13)], 15, 'silver', cap0=False, cap1=False).rot(18, 0, 0))
+    for z in (-0.125, 0.125):
+        add(C.torus(0.275, 0.026, 15, 4, 'gold').move(0, 0, z).rot(18, 0, 0))
+    for a in (-40, 0, 40):
+        add(C.extrude([(-0.075, -0.085), (0.0, -0.085), (0.075, 0.0), (0.0, 0.085), (-0.075, 0.085), (0.0, 0.0)], 0.05, 'e_cyan').move(0, -0.285, 0).rot(0, 0, a).rot(18, 0, 0))
 
 
 @item('rime_bead')
@@ -220,14 +223,16 @@ def ico_skull(s=1.0):
 
 @item('second_wind')
 def second_wind(k, add):
-    add(C.extrude(heart(0.19), 0.16, 'e_green', bevel=0.3))
-    for a0, c in ((0, 'cloth_white'), (180, 'e_teal')):  # two gusts wind up around the heart
-        n = 13
-        pts = []
-        for t in range(n + 1):
-            a, R = math.radians(a0 + 400 * t / n), 0.25 + 0.07 * t / n
-            pts.append((R * math.cos(a), R * math.sin(a), -0.3 + 0.6 * t / n))
-        add(C.tube(pts, [0.006 + 0.036 * math.sin(math.pi * (t + 0.5) / (n + 1)) for t in range(n + 1)], 4, c))
+    add(C.extrude(heart(0.27), 0.2, 'e_green', bevel=0.3))
+    for side in (-1, 1):  # a gust sweeps up on both sides and curls outwards; nothing crosses the heart
+        for reach, c, y in ((1.0, 'cloth_white', 0.02), (0.72, 'e_teal', 0.09)):
+            n = 9
+            pts = []
+            for t in range(n + 1):
+                a, out = math.radians(-100 + 125 * t / n), max(0.0, t / n - 0.55)
+                R = 0.33 * reach ** 0.2
+                pts.append((side * (R * math.cos(a) + out * 0.42), y, R * math.sin(a) * 0.95 + out * 0.5 * reach - 0.02))
+            add(C.tube(pts, [0.006 + 0.036 * math.sin(math.pi * (t + 0.4) / (n + 0.8)) for t in range(n + 1)], 4, c))
 
 
 @item('glass_compass')
@@ -263,9 +268,10 @@ def spare_coil(k, add):
 @item('hunters_tally')
 def tally(k, add):
     add(C.extrude([(-0.17, -0.33), (0.17, -0.33), (0.19, 0.2), (0.0, 0.33), (-0.19, 0.2)], 0.09, 'wood_light', bevel=0.08))
-    for i in range(4):
-        add(C.box((0.025, 0.03, 0.2), 'wood_dark', shade=0.2).move(-0.09 + i * 0.06, -0.045, -0.03))
-    add(C.box((0.026, 0.035, 0.34), 'e_red').rot(0, 58, 0).move(0, -0.055, -0.03))
+    for y in (-1, 1):  # carved on both sides
+        for i in range(4):
+            add(C.box((0.025, 0.03, 0.2), 'wood_dark', shade=0.2).move(-0.09 + i * 0.06, y * 0.045, -0.03))
+        add(C.box((0.026, 0.035, 0.34), 'e_red').rot(0, 58, 0).move(0, y * 0.055, -0.03))
     add(C.tube([(0, 0, 0.25), (0.1, 0, 0.36), (0.2, 0, 0.26)], 0.014, 4, 'leather'))
     for s in (0, 1):
         add(C.extrude([(0, 0), (0.05, -0.09), (0, -0.24), (-0.05, -0.09)], 0.02, 'cloth_red' if s else 'cloth_white').rot(0, -14 + s * 30, 0).move(0.2, -0.02 * s, 0.26))

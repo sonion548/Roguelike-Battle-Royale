@@ -1,0 +1,36 @@
+{
+ "batch": "characters-nyx",
+ "round": 5,
+ "items": [
+  {
+   "id": "model/nyx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 8.4
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/face.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/eyes.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/fz.png (face, 2500 pixels per metre)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/body.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/sh.png (shoulder)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/bl.png (blades, thighs)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/act.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/gm.png (130 pixels, as in the game)",
+    "public/assets/portraits/nyx.png"
+   ],
+   "good": "The face is attractive now from the front, three quarters and side: clear planes, a small nose with a real bridge, a confident half smile, eyes of a believable size with lash line and violet lid, brows that give her a temper. It still reads at 130 pixels. No pale skin through the right sleeve any more, blades solid to the tip, thigh boots clean. 10418 triangles.",
+   "improve": [
+    "Eyes, seen close: the lower lid is a thin separate ridge whose outer end stands off the cheek as a pale splinter, most visible under her right eye from 0 to 30 degrees and in the portrait. Sink both ends into the skin or stop it at the lash wing.",
+    "The upper edge of the violet lid colour is a jagged row of steps (fz.png) and the iris an octagon with a nearly square pupil: 12 to 14 sides for iris and pupil and an evenly curved lid edge cost about 80 triangles.",
+    "The ear is one plain faceted wedge: add an inner fold of 4 to 6 faces in a darker skin tone. Under the nose tip there is a small dark crease on her right that looks like a dent.",
+    "From the front the shoulder feathers still leave a small gap of sky next to the neck (sh.png): bring the inner one 1cm closer."
+   ]
+  }
+ ]
+}

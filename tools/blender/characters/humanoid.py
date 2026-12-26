@@ -429,7 +429,9 @@ def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan"
         x, z = ring[i]
         d = V((x - ex, z - ez, 0)).normalized()
         xo, zo = x + d.x * w, z + d.y * w
-        rows[0].append(V((xo, surf(xo, zo) + 0.0015, zo)) + o)
+        # painted lids end in a clean line on the skin; the others and every lower lid run out under it
+        sink = 0.0040 if u < 0.05 else -0.0007 if isinstance(lid_color, dict) else 0.0020
+        rows[0].append(V((xo, surf(xo, zo) + sink, zo)) + o)
         xc, zc = crease[i]
         rows[1].append(V((xc, min(flat(xc, zc), surf(xc, zc)) - h, zc)) + o)
         rows[2].append(V((x, flat(x, z) - h * 0.9, z)) + o)

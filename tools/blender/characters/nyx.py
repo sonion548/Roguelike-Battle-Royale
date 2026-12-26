@@ -188,7 +188,7 @@ def build():
     b.add(lathe([(0.053, -0.011), (0.058, 0.0), (0.053, 0.011)], 12, closed=True).move(0, 0.000, 1.352), "charcoal", B.w_neck, name="collar", angle=30, shade=0.5)
     rows = [(z, w * lerp(0.93, 1.0, smooth(0.0, 0.13, z)), *r) for z, w, *r in SOFT_HEAD]
     hd = b.add(sculpted_head(rows, nose=1.12, cheek=0.85).move(*H), "skin_pale", "Head", name="head", angle=180, shade=0.52, grad=("z", -0.04, 0.05))
-    add_face(b, B, hd, iris="crystal_violet", brow="hair_black", skin="skin_pale", size=(0.0330, 0.0280), tilt=12, lid=0.36, lash=1.8, seg=16, brow_tilt=12, brow_h=0.0048, brow_w=0.037, brow_z=0.147,
+    add_face(b, B, hd, iris="crystal_violet", brow="hair_black", skin="skin_pale", size=(0.0330, 0.0280), tilt=12, lid=0.36, lash=1.8, seg=18, brow_tilt=12, brow_h=0.0048, brow_w=0.037, brow_z=0.147,
              mouth=0.0245, mouth_z=0.0195, smile=0.004, full=1.0, nose=None, lips="wine", ears=True, eye=(0.0560, 0.107), tone=0.52,
              lid_color={"": "cloth_purple", "low": "skin_pale", "edge": "charcoal"}, lid_tone=0.36)
     ho = (H.x, H.y - 1, H.z)

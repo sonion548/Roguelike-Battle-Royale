@@ -70,7 +70,7 @@ export default {
       {
         id: 'rivet_bouncer', name: 'Bouncer', slot: 1, cd: 6, charges: 1, kind: 'projectile',
         desc: 'Lob a grenade at the spot you aim at. It hops on a little and explodes 0.6s later, or at the first enemy it touches: 210% damage in 4.5m.',
-        params: { projectile: 'grenade', dmg: 2.1, speed: 24, range: 34, r: 0.4, gravity: 20, bounce: 2, grip: 0.15, fuse: 0.6, splash: 4.5, lock: 0.3, anim: 'Attack2' },
+        params: { projectile: 'grenade', dmg: 2.1, speed: 24, range: 34, r: 0.4, gravity: 20, bounce: 2, grip: 0.06, fuse: 0.6, splash: 4.5, lock: 0.3, anim: 'Attack2' },
         upgrades: {
           1: [
             up('fuse', 'Cut Fuse', 'The grenade flies faster and explodes the first time it touches anything, 1m wider.', { set: { bounce: 0 }, mul: { speed: 1.5 }, add: { splash: 1 } }),
@@ -80,7 +80,7 @@ export default {
           2: [
             up('nails', 'Nail Filling', 'The blast throws out 10 nails that seek the enemies around it: 40% damage each, at most 3 into the same one.', { onEnd: [{ do: 'shards', projectile: 'nail', count: 10, dmg: 0.4, speed: 34, range: 11, homing: 6, cap: 3 }] }),
             up('second', 'One for the Road', 'Press again within 3s to throw a second grenade at 55% damage.', { set: { follow: { window: 3, mul: { dmg: 0.55 } } } }),
-            up('magnet', 'Magnet Core', 'Before it goes off, the grenade drags everyone within 6m to its middle. Together with Kicking Charge it also deals 15% more damage.', { set: { implode: 0.35 }, add: { splash: 1.5 }, with: { kick: { mul: { dmg: 1.15 } } } }),
+            up('magnet', 'Magnet Core', 'Before it goes off, the grenade drags everyone within 6m to its middle, and its blast is 1.5m wider. Together with Kicking Charge it also deals 15% more damage.', { set: { implode: 0.35 }, add: { splash: 1.5 }, with: { kick: { mul: { dmg: 1.15 } } } }),
           ],
           3: [
             up('daze', 'Bell Ringer', 'Enemies in the blast are stunned for 0.7s.', { onHit: [{ do: 'status', id: 'stun', dur: 0.7, perCast: 1, per: 'target' }] }),
@@ -196,11 +196,11 @@ export default {
           ],
           3: [
             up('through', 'Hardened Tips', 'Its nails pass through 2 enemies. An enemy with nobody else within 8m takes a second nail every other shot instead.', { set: { 'attack.pierce': 2 }, push: { 'attack.onHit': [{ do: 'dmg', dmg: 0.4, every: 2, if: 'lone' }] } }),
-            up('legs', 'Walking Frame', 'The turret gets legs: it walks up to the nearest enemy it can see and has 20% more health. With nobody in sight it waits.', { set: { speed: 4, hunts: true, walks: true }, mul: { hp: 1.2 } }),
+            up('legs', 'Walking Frame', 'The turret gets legs: it walks up to the nearest enemy it can see, but its shots deal 15% less damage. With nobody in sight it waits.', { set: { speed: 3.2, hunts: true, walks: true }, mul: { 'attack.dmg': 0.85 } }),
             up('hurry', 'Hurry Up', 'Every nail of a turret that hits takes 0.25s off its own recharge.', { push: { 'attack.onHit': [{ do: 'cd', slot: 3, sec: 0.25 }] } }),
           ],
           4: [
-            up('mortar', 'Mortar', 'The turret lobs grenades instead: 130% damage in 4.5m, one every 1.1 seconds.', { set: { 'attack.projectile': 'rocket', 'attack.splash': 4.5, 'attack.every': 1.1, 'attack.dmg': 1.3, 'attack.speed': 55 } }),
+            up('mortar', 'Mortar', 'The turret lobs grenades instead: 130% damage in 4.5m, one every 1.1 seconds.', { set: { 'attack.projectile': 'rocket', 'attack.splash': 4.5, 'attack.every': 1.1, 'attack.dmg': 1.3, 'attack.speed': 80 } }),
             up('line', 'Assembly Line', 'You carry one more turret, 4 can stand at once, and it comes back a quarter faster.', { add: { charges: 1, max: 2 }, mul: { cd: 0.75 } }),
             up('fortress', 'Fortress', 'Only one can stand, but what a turret: three times the health, two nails at a time, each at 25% more damage.', { set: { max: 1, 'attack.count': 2, 'attack.spread': 3 }, mul: { hp: 3, 'attack.dmg': 1.25 } }),
           ],
@@ -208,8 +208,8 @@ export default {
       },
       {
         id: 'rivet_drones', name: 'Drone Wing', slot: 3, cd: 22, charges: 1, kind: 'summon', unlock: 'rivet_ach3',
-        desc: 'Two drones follow you for 16s and shoot enemies within 22m: 28% damage, twice a second each.',
-        params: { deploy: 'drone', range: 3, hp: 4, dur: 16, max: 2, count: 2, speed: 8, height: 1.6, attack: { dmg: 0.28, every: 0.5, range: 22, projectile: 'nail', speed: 55 } },
+        desc: 'Two drones follow you for 16s and shoot enemies within 22m: 22% damage, twice a second each.',
+        params: { deploy: 'drone', range: 3, hp: 4, dur: 16, max: 2, count: 2, speed: 8, height: 1.6, attack: { dmg: 0.22, every: 0.5, range: 22, projectile: 'nail', speed: 55 } },
         upgrades: {
           1: [
             up('prop', 'Spare Propellers', 'The drones fly 7s longer and have twice the health.', { add: { dur: 7 }, mul: { hp: 2 } }),
@@ -223,12 +223,12 @@ export default {
           ],
           3: [
             up('crash', 'Crash Course', 'A drone that breaks or runs down dives at the nearest enemy within 24m and explodes: 140% damage in 4m.', { onEnd: [{ do: 'shards', projectile: 'rocket', count: 1, dmg: 1.4, splash: 4, speed: 22, range: 30, aim: 'nearest', homing: 9, cap: 0 }] }),
-            up('wolves', 'Off the Leash', 'The drones hunt on their own, up to 28m from their target, and shoot 10% faster.', { set: { hunts: true, 'attack.range': 28 }, mul: { 'attack.every': 0.9 } }),
+            up('wolves', 'Off the Leash', 'The drones hunt on their own, and shoot from up to 28m away.', { set: { hunts: true, 'attack.range': 28 } }),
             up('arcs', 'Arc Tips', 'Every 5th hit of a drone sends a shock through up to 3 enemies: 70% damage.', { push: { 'attack.onHit': [{ do: 'chain', dmg: 0.7, jumps: 3, r: 9, self: true, every: 5 }] } }),
           ],
           4: [
             up('swarm', 'The Whole Hangar', 'Five drones take off, each at 60% damage.', { add: { count: 3, max: 3 }, mul: { 'attack.dmg': 0.6 } }),
-            up('bombers', 'Bombers', 'The drones drop rockets instead: 95% damage in 3m, one every 1.2 seconds.', { set: { 'attack.projectile': 'rocket', 'attack.splash': 3, 'attack.every': 1.2, 'attack.dmg': 0.95, 'attack.speed': 32 }, with: { wolves: { mul: { 'attack.every': 0.77 } } } }),
+            up('bombers', 'Bombers', 'The drones drop rockets instead: 95% damage in 3m, one every 1.2 seconds.', { set: { 'attack.projectile': 'rocket', 'attack.splash': 3, 'attack.every': 1.2, 'attack.dmg': 0.95, 'attack.speed': 32 } }),
             up('sync', 'In Formation', 'While they fly, your own primary attacks deal 35% more damage and come 20% faster.', { onCast: [{ do: 'buff', id: 'power', dur: 16, power: 0.35 }, { do: 'buff', id: 'swift', dur: 16, power: 0.2 }] }),
           ],
         },

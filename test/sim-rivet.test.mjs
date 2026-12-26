@@ -79,12 +79,12 @@ test('the turret fires as often as it says, and its scrap explodes', () => {
 });
 // aim() looks one metre above the point it is given
 test('the Bouncer goes off near the spot you aim at, and leaves its mine there', () => {
-  for (const d of [8, 15, 25]) {
+  for (const d of [4, 8, 15, 25]) {
     const s = S(['bouncer:4:2'], [[3, 30]]);
     s.press(1, { x: s.me.x + d, y: s.me.y - 1, z: s.me.z });
     s.wait(3.5);
     const mine = s.m.deploys[0];
-    assert.ok(mine && Math.abs(mine.x - s.me.x - d) < 4.5 && Math.abs(mine.z - s.me.z) < 2, `aimed at ${d} m, went off at ${mine && (mine.x - s.me.x).toFixed(1)} m`);
+    assert.ok(mine && Math.abs(mine.x - s.me.x - d) < 1.8 && Math.abs(mine.z - s.me.z) < 2, `aimed at ${d} m, went off at ${mine && (mine.x - s.me.x).toFixed(1)} m`);
   }
 });
 test('Nail Filling hits the enemy itself with three nails, Magnet Core drags first', () => {
@@ -107,15 +107,17 @@ test('Walking Frame sees as far as it shoots and stands still without an enemy',
   t.wait(3);
   assert.equal(t.m.deploys[0].x, x);
 });
-test('Taller Tripod lets even a walking mortar find an enemy 38 m away', () => {
-  const dealt = (...keys) => {
-    const s = S(['turret:3:1', 'turret:4:0', ...keys], [[42, 0]]);
-    s.press(3, s.at(3));
-    s.wait(8);
-    return s.sum();
-  };
-  assert.equal(dealt(), 0);
-  assert.ok(dealt('turret:1:0') > 2);
+test('Taller Tripod lets even a walking turret find an enemy 38 m away', () => {
+  for (const top of ['turret:4:0', 'turret:4:2']) {
+    const dealt = (...keys) => {
+      const s = S(['turret:3:1', top, ...keys], [[42, 0]]);
+      s.press(3, s.at(3));
+      s.wait(8);
+      return s.sum();
+    };
+    assert.equal(dealt(), 0);
+    assert.ok(dealt('turret:1:0') > 2);
+  }
 });
 test('Boiler Plate takes the shots meant for whoever stands behind it', () => {
   const s = S(['turret:1:1'], [[14, 0]]);
@@ -129,7 +131,7 @@ test('Boiler Plate takes the shots meant for whoever stands behind it', () => {
 });
 test('the drones shoot, more of them shoot more, and they dive when they are done', () => {
   const base = once('drones', 3, 12, 18).sum();
-  near('two drones', base, 2 * 16 * 2 * 0.3, 2.5);
+  near('two drones', base, 2 * 16 * 2 * 0.22, 0.6);
   assert.ok(once('drones:2:2', 3, 12, 18).sum() > base * 1.4, 'Third Wheel');
   assert.ok(once('drones:3:0', 3, 12, 20).sum() > base + 2.7, 'Crash Course');
 });

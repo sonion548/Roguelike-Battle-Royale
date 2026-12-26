@@ -1,0 +1,786 @@
+{
+ "batch": "models-items",
+ "round": 1,
+ "items": [
+  {
+   "id": "model/item_notched_whetstone",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.6,
+    "color": 8.5,
+    "detail": 8.6,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Knife above the stone: sharpening is understood at once.",
+   "improve": [
+    "The notches are dark staples lying on top; cut them 1.5cm into the stone."
+   ]
+  },
+  {
+   "id": "model/item_ember_vial",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.9,
+    "detail": 8.6,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Glowing bottle in an iron cage, the same from every side.",
+   "improve": [
+    "The four straps end in the air below the belly: join them in a small foot ring."
+   ]
+  },
+  {
+   "id": "model/item_trail_boots",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.6,
+    "detail": 8.7,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Winged boots, readable from every side and at 20m.",
+   "improve": [
+    "Give the wings a second row of feathers and 1cm of thickness; edge on they disappear."
+   ]
+  },
+  {
+   "id": "model/item_field_ration",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 8.5,
+    "detail": 8.6,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Tin with a haunch in it: food, no doubt.",
+   "improve": [
+    "The orange mass between tin and meat has no meaning; make it two potatoes or a folded cloth."
+   ]
+  },
+  {
+   "id": "model/item_gold_tooth",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.4,
+    "form": 8.4,
+    "color": 8.5,
+    "detail": 8.5,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "A golden molar with a glint.",
+   "improve": [
+    "The four roots end in needle points and the cusps are little pyramids, so at 20m it is close to a claw or a crown: blunt, slightly bent roots and four rounded cusps."
+   ]
+  },
+  {
+   "id": "model/item_iron_scale",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8,
+    "form": 8.2,
+    "color": 7.7,
+    "detail": 8.1,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Solid and cleanly bevelled.",
+   "improve": [
+    "It reads as a small dark shield, not as a scale, and at 20m it has nearly the outline of Bulwark Plate. Make it two or three overlapping dragon scales with a ridge, held by one rivet.",
+    "The dullest colours of all 37: a bright steel edge and one scratch showing copper."
+   ]
+  },
+  {
+   "id": "model/item_quick_band",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.4,
+    "form": 8.1,
+    "color": 8.4,
+    "detail": 8.3,
+    "technical": 8.2
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Light, fresh, the arrows say speed.",
+   "improve": [
+    "Ring and arrows do not belong together: seen from the side the arrow piece hangs in the air beside the ring, from the front the two make a \"reload\" symbol. Set the arrows on the band as its bezel, touching it, and give the band more depth (4cm wide, thicker at the top)."
+   ]
+  },
+  {
+   "id": "model/item_rime_bead",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.5,
+    "color": 8.7,
+    "detail": 8.5,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Ice bead with six crystals, clear at 20m.",
+   "improve": [
+    "A hole or a cord through the bead would tell it from a snowflake or a mine."
+   ]
+  },
+  {
+   "id": "model/item_cracked_lens",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.4,
+    "color": 8.6,
+    "detail": 8.3,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Magnifying glass with a bold crack.",
+   "improve": [
+    "The crack exists only in front; for half of every turn it is an intact lens. Repeat it on the back and chip a piece out of the rim."
+   ]
+  },
+  {
+   "id": "model/item_thistle_charm",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.5,
+    "form": 8.5,
+    "color": 8.8,
+    "detail": 8.1,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Pretty flower in two violets, unmistakable colours.",
+   "improve": [
+    "The item is about thorns and the bulb has none: 10 to 12 short spikes on it, and the whole thing 15% larger; it is the slimmest of all."
+   ]
+  },
+  {
+   "id": "model/item_scholars_quill",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.7,
+    "color": 8.6,
+    "detail": 8.6,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Quill in an inkwell, perfect outline.",
+   "improve": [
+    "A blue wet tip or one drop of ink on the pot."
+   ]
+  },
+  {
+   "id": "model/item_lucky_lockpick",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.4,
+    "form": 8.1,
+    "color": 8.7,
+    "detail": 8.8,
+    "technical": 8.6
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Two picks on a ring and a clover: says luck and locks.",
+   "improve": [
+    "Flat as paper (9cm): edge on only a stick is left. Turn the clover 60 degrees and let the picks fan out in depth; make them 50% thicker."
+   ]
+  },
+  {
+   "id": "model/item_stone_heart",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.6,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Heavy stone heart with a glowing crack and moss.",
+   "improve": [
+    "The glowing crack only exists in front; let it run over the top to the back."
+   ]
+  },
+  {
+   "id": "model/item_storm_conduit",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.9,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Coil, ball and bolts: the clearest of the lightning items.",
+   "improve": [
+    "Add a third bolt to the rear so that it does not go bare edge on."
+   ]
+  },
+  {
+   "id": "model/item_leech_fang",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.8,
+    "detail": 8.8,
+    "technical": 8.6
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Curved fang in gold with a drop of blood.",
+   "improve": [
+    "The bloody groove is on one side only; repeat it behind."
+   ]
+  },
+  {
+   "id": "model/item_coil_spring",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 8.6,
+    "detail": 8.5,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "A spring, from every side.",
+   "improve": [
+    "Compress the lower windings a little: it would look loaded instead of like a machine part."
+   ]
+  },
+  {
+   "id": "model/item_funeral_powder",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 8.7,
+    "detail": 8.9,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Powder keg, skull and lit fuse: tells the whole effect.",
+   "improve": [
+    "A second skull or a brand on the rear."
+   ]
+  },
+  {
+   "id": "model/item_second_wind",
+   "type": "model",
+   "criteria": {
+    "silhouette": 7.9,
+    "form": 8,
+    "color": 8.5,
+    "detail": 8.3,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Fresh colours, good movement in the ribbons.",
+   "improve": [
+    "The heart is hidden: the white ribbon crosses its middle and it reads as a green lump or a leaf, at 20m only a cyan and white swirl is left. Make the heart 40% larger, let one ribbon spiral below and one behind it, and none pass in front.",
+    "Both ribbons open to the same side, so it looks like a fragment from the side: one full turn round the heart."
+   ]
+  },
+  {
+   "id": "model/item_glass_compass",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.5,
+    "color": 8.7,
+    "detail": 8.3,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Compass with a big needle, clear at 20m.",
+   "improve": [
+    "The rear is a blank blue disc: a needle on both sides or an engraved star."
+   ]
+  },
+  {
+   "id": "model/item_frost_lantern",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.9,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Dark lantern with an ice flame: the same from every side.",
+   "improve": [
+    "Icicles on the lower rim as well; those under the roof are hardly seen."
+   ]
+  },
+  {
+   "id": "model/item_spare_coil",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.7,
+    "color": 8.4,
+    "detail": 8.6,
+    "technical": 8.6
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Copper spool with contacts, well told apart from the spring by lying down.",
+   "improve": [
+    "Spool and wire have nearly the same brown: brighter copper (or a red lacquered wire) against dark flanges."
+   ]
+  },
+  {
+   "id": "model/item_hunters_tally",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.4,
+    "form": 8.3,
+    "color": 8.4,
+    "detail": 8.3,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Four strokes and a red one across: the idea is excellent.",
+   "improve": [
+    "From behind it is a blank wooden tag, for half of every turn. Carve the marks on both sides.",
+    "The outline of a gravestone or a price tag: notch the edges, and let the feather hang free of the board, twice as large."
+   ]
+  },
+  {
+   "id": "model/item_red_ledger",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.7,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Book with a drop of blood; ribbon and pages are there.",
+   "improve": [
+    "The rear cover is empty and has no corners: at least the two gold corners."
+   ]
+  },
+  {
+   "id": "model/item_bulwark_plate",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 8.5,
+    "technical": 8.4
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Classic shield, strong colours, readable at 20m.",
+   "improve": [
+    "The two bars of the cross lie in exactly the same plane where they meet (black patch in the ray traced picture, visible behind where no gem covers it): lift one by 2mm or put a rivet there."
+   ]
+  },
+  {
+   "id": "model/item_mirror_mask",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 8.5,
+    "detail": 8.5,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Character in very few faces; the horns make the outline.",
+   "improve": [
+    "Nothing says mirror: a pale blue to white split down the middle or two bright glare stripes across the forehead and cheek."
+   ]
+  },
+  {
+   "id": "model/item_echo_bell",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.7,
+    "color": 8.7,
+    "detail": 8.7,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Bell with sound waves: name and effect in one picture.",
+   "improve": [
+    "Edge on the waves turn into a bar across the bell: a second pair at 90 degrees."
+   ]
+  },
+  {
+   "id": "model/item_seeker_hive",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.5,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Hive with a glowing entrance.",
+   "improve": [
+    "The three seekers are specks at 20m: twice as large."
+   ]
+  },
+  {
+   "id": "model/item_gravity_pearl",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.5,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Black sphere in a violet ring, strong at any distance.",
+   "improve": [
+    "The violet spot in front looks like an eye or a stain: replace it by a thin light rim round the sphere."
+   ]
+  },
+  {
+   "id": "model/item_overclock_core",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Hot core with a yellow ring, full of energy.",
+   "improve": [
+    "Nothing says faster: two arrow heads on the yellow ring."
+   ]
+  },
+  {
+   "id": "model/item_gilded_idol",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 8.6,
+    "detail": 8.8,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Funny little idol with green eyes.",
+   "improve": [
+    "At 20m all gold runs together: a darker bronze for belly, arms and base."
+   ]
+  },
+  {
+   "id": "model/item_static_mantle",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.5,
+    "color": 8.9,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "A cloak with bolts, also from behind.",
+   "improve": [
+    "The bolts at the sides float as flat cut-outs; bend them onto the cloth, and let the hem swing to one side."
+   ]
+  },
+  {
+   "id": "model/item_undying_ember",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 9,
+    "detail": 8.6,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Flame in a dark bowl, a beacon at 20m.",
+   "improve": [
+    "The yellow inner flame shows only in front as a ragged patch: a complete second flame that shows on every side."
+   ]
+  },
+  {
+   "id": "model/item_twin_moon",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.5,
+    "color": 8.6,
+    "detail": 8.5,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png z1.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Two moons, one the pale echo of the other: exactly the effect.",
+   "improve": [
+    "Both lie in one plane, edge on a stick remains: turn the small one 60 degrees. The stars are lost at 20m."
+   ]
+  },
+  {
+   "id": "model/item_titan_engine",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.8,
+    "color": 8.7,
+    "detail": 8.8,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Heavy gear with a glowing core, the same from both sides.",
+   "improve": [
+    "A piston or an exhaust to say engine instead of gear."
+   ]
+  },
+  {
+   "id": "model/item_void_crown",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 8.9,
+    "detail": 8.9,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g24.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "The best of the set: a black thorned crown, legendary at first sight.",
+   "improve": [
+    "The violet jewel hovers without a hold: two claws."
+   ]
+  },
+  {
+   "id": "model/item_broken_hourglass",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.5,
+    "technical": 8.6
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g0.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "An hourglass at once, glowing sand.",
+   "improve": [
+    "The break is hardly seen: a dark hole with two splinters where the sand runs out; the stream now looks like a yellow stick."
+   ]
+  },
+  {
+   "id": "model/item_oathbreaker_seal",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m, front and back",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g12.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/far.png (42 pixels, as at 20m)",
+    "tools/blender/props/items.py"
+   ],
+   "good": "Wax seal, broken by a red crack.",
+   "improve": [
+    "The two halves should be shifted 2cm against each other and the crack go right through: from behind the seal is whole."
+   ]
+  }
+ ]
+}

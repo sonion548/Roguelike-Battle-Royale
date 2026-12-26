@@ -166,7 +166,7 @@ def build():
     # ---- head ----------------------------------------------------------------
     add_neck(b, B, SKIN, shade=SK - 0.08, r=(0.056, 0.050, 0.052))
     rows = soft_rows(w=0.98, jaw=0.92, long=1.03)
-    hd = b.add(sculpted_head(rows, n=22, nose=0.95, cheek=1.1).move(*H), SKIN, "Head", name="head", angle=180, shade=SK, grad=("z", -0.04, 0.06))
+    hd = b.add(sculpted_head(rows, n=21, nose=0.95, cheek=1.1).move(*H), SKIN, "Head", name="head", angle=180, shade=SK, grad=("z", -0.04, 0.06))
     add_face(b, B, hd, iris="gold", brow="navy", skin=SKIN, size=(0.0350, 0.0300), tilt=9, lid=0.22, lash=1.4, eye=(0.0565, 0.110), brow_tilt=7, brow_h=0.0060, brow_w=0.037, brow_z=0.154, mouth=0.027, mouth_z=0.0200, smile=0.007,
              nose=None, lips="flesh", ears=False)
     ho = (H.x, H.y - 1, H.z)

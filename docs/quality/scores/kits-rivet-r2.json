@@ -1,0 +1,384 @@
+{
+ "batch": "kits-rivet",
+ "round": 2,
+ "items": [
+  {
+   "id": "upgrade/rivet_nailgun:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_nailgun:2.txt"
+   ],
+   "good": "3.15 damage per second at 4 and 6.5m (exactly 75% more than 1.80), 1.80 from 8m on. Beats The Big Rivet (2.66) inside its range and loses outside: a real choice. Duels 52%, siblings 58 and 50, none 50.",
+   "improve": [
+    "Show the bonus: a larger spark or a second hit tone for nails within 7m, so the player feels where the line is."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.8,
+    "clarity": 8.3,
+    "balance": 8.4,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_sparkcoil:1.txt"
+   ],
+   "good": "True as written: 16s of steady fire on a player pin 0.35s, then 0.15s, then 50% damage instead, again from 9s on. 1.69 against 1.56 per second.",
+   "improve": [
+    "The card is three sentences long. Shorten: \"Every 6th hit on the same enemy interrupts its dash and pins it for 0.4s. Repeated pins get shorter, then deal 50% damage instead.\"",
+    "Duels 46%, exactly as without; every 5th hit would let it be noticed."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_sparkcoil:2.txt"
+   ],
+   "good": "1.95 per second alone (siblings 1.83 and 1.96), 4.75 on three. A burning enemy 13m from the struck one gets the leap.",
+   "improve": [
+    "Duels 45% against 56 for Storm in a Jar: 40% per second would close half of that gap."
+   ]
+  },
+  {
+   "id": "ability/rivet_bouncer",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 8.2,
+    "balance": 8.6,
+    "works": 7.6
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k3.mjs"
+   ],
+   "good": "Direct hits always 2.10, up to 25m; the fuse now runs 0.65s after the first bounce as promised.",
+   "improve": [
+    "\"At the spot you aim at\" is not true near you: aimed at the ground at 3, 5, 8 and 10m it first lands at 6.8, 8.7, 11.0 and 12.5m and goes off at 8.8, 10.7, 13.0 and 14.5m. That is 4.5 to 5.8m too far, more than the blast radius: an enemy 2.5m beside the aim point at 5 or 8m takes nothing. Solve the throw so that the FIRST landing is the aim point (as 25 and 30m already do) and let it hop at most 1.5m."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_bouncer:1.txt"
+   ],
+   "good": "3.9m sideways, or 0m sideways and 2.3m up with Lamp Oil: both as written now.",
+   "improve": [
+    "Duels 51% against 58 for Cut Fuse; 50% against airborne targets would help the combination."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_bouncer:2.txt"
+   ],
+   "good": "The struck enemy now gets three nails: 3.30 instead of 2.10 every time; in a group nobody gets more than three.",
+   "improve": [
+    "In a group of four one enemy got no nail at all while three got three: hand the nails out round robin."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.3,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_bouncer:2.txt"
+   ],
+   "good": "Really drags first: enemies 4 and 5.5m away stand 1.0 to 1.6m from the middle when it goes off and all take 2.10; 2.42 with Kicking Charge as written.",
+   "improve": [
+    "The blast also grows by 1.5m and the card does not say so: \"...to its middle, and the blast is 1.5m wider\"."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.5,
+    "balance": 8.6,
+    "works": 8.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_bouncer:4.txt"
+   ],
+   "good": "A mine for 2.40 where the grenade ends; duels 54%, siblings 58 and 57.",
+   "improve": [
+    "The mine inherits the overshoot of the grenade: aimed at 5m it lies at 10.7m, at 8m at 13.0m. Set endAim for this upgrade, as By the Crate has it."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_jawtrap:3.txt"
+   ],
+   "good": "1.70 plus six nails of 0.30 for each of one, two or three caught: 3.50 every time. The name fits now.",
+   "improve": [
+    "Duels 51, 50 and 51% for the tier: well balanced. Let the teeth visibly fly out of the jaws, not out of the air."
+   ]
+  },
+  {
+   "id": "ability/rivet_turret",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.4,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/sp.mjs"
+   ],
+   "good": "49 hits of 0.40 in 20s, 2.5 a second as promised, also on a walking target (19.6 both times).",
+   "improve": [
+    "Still far behind Drone Wing: same duels, only the special differs, no upgrades, 2 x 400 seeds: 66 and 66% against 85 and 83%. The turret itself is healthy, the drones are too strong: lower them (0.24 damage or 14s), not the turret up.",
+    "Say how far it sees: \"...enemies within 26m\". Drone Wing says it."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_turret:1.txt",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g_rivet_turret:1.txt"
+   ],
+   "good": "2610 instead of 1305 health; a shot passing 1.5 or 2.3m beside it is caught, at 3.2m it is not. A wall that shoots: changes where you stand.",
+   "improve": [
+    "Duels 53 and 52%, siblings 47 to 41: 1.7 times the health would be enough. Draw the 2.5m as a faint ring."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_turret:2.txt",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g_rivet_turret:2.txt"
+   ],
+   "good": "7.0 extra damage in 10s at 5.4 and 5.9m, none at 6.3m: text and measurement agree.",
+   "improve": [
+    "The name does not say electricity: \"Live Fence\"."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_turret:3.txt",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g_rivet_turret:3.txt"
+   ],
+   "good": "Three in a line: 19.6 each instead of only the first. Alone 29.2 instead of 19.6, in a pair nothing extra: true both ways now.",
+   "improve": [
+    "\"An enemy with nobody else within 8m takes a second nail every other shot instead\" takes two readings: \"A lone enemy (nobody within 8m) takes 50% more.\""
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 7.6,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_turret:3.txt",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g_rivet_turret:3.txt"
+   ],
+   "good": "Stands on the ground, walks from 3 to 18m towards an enemy at 24m, waits with nobody in sight, 1566 health (20% more). The most charming option of the kit.",
+   "improve": [
+    "Too strong for its tier: duels 59 and 57%, siblings 46, 45, 42, 39, none 40 and 38. Drop the 20% health and walk at 3 instead of 4 m/s."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_turret:3.txt",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g_rivet_turret:3.txt"
+   ],
+   "good": "7 instead of 4 turrets in a minute, 1.39 instead of 1.04 per second when it can shoot all the time.",
+   "improve": [
+    "Worth nothing in a short fight: duels 42 and 39%, none 40 and 38. Let the first turret of a fight profit too: 0.35s per nail."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 7.6,
+    "works": 8.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_turret:4.txt",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g_rivet_turret:4.txt"
+   ],
+   "good": "One grenade every 1.1s, 1.30 to everybody in 4.5m: 23.4 to each of two enemies where a plain turret deals 19.6 to one.",
+   "improve": [
+    "A tier 4 option that weakens the turret against one moving enemy: 10.4 in 20s where the plain turret deals 19.6. Duels 47 and 42%, siblings 58, 59, 57, 55, none 45 and 44. With Taller Tripod (speed 82) all of them land: give the mortar itself 80 instead of 55."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_drones:1.txt",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g_rivet_drones:1.txt"
+   ],
+   "good": "The first three shots do nothing at all, later ones hurt; barrier 3%; after 6s it is over. Card exactly true.",
+   "improve": [
+    "Still ahead of its tier: duels 66 and 66%, siblings 56 to 61, none 57 and 60. Two projectiles, or 4s."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8,
+    "balance": 7.8,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/f_rivet_drones:3.txt",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic9/g_rivet_drones:3.txt"
+   ],
+   "good": "Hunt up to 28m: 19.6 on an enemy 27m away where the drones at your side deal 0.",
+   "improve": [
+    "The card says \"10% faster\" and hides that Bombers fire 44% more often with it (attack.every x 0.77 on top): 36.1 instead of 24.7 damage, 38 instead of 26 rockets. Write it on the card or, better, delete that `with`.",
+    "Already the strongest of its tier without it: duels 67 and 68%, siblings 57, 57, 61, 64, none 57. Drop the 10% as well."
+   ]
+  }
+ ]
+}

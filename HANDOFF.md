@@ -190,7 +190,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 **B. Finish the kits** (`docs/design/kits-next.md` is the brief)
 4. **Blackjack: done.** Round 3 (`blackjack-r3.json`): 9 of 11 passed; Loud Table and Craps Table redone since, not graded again.
 5. **Warden and Cinder: done.** Round 4 (`kits-warden-cinder-r4.json`): 11 of 14 passed; Flamestep 2:2 (now Hot Pursuit), Concussive Blast and Implosion redone since, not graded again.
-6. **Nyx's kit**: done, 103 of 105 passed (`kits-nyx-r1`, `kits-redo-r6`); Nest of Vipers and Round the Back passed in `kits-redo-r7`. 7. **Kestrel**: all 105 passed (`kits-kestrel-r2`). 8. **Rivet**: 87 of 105 passed (`kits-rivet-r1`), the other 18 redone since, not graded again. 9. **Maren**: done (`sim-<name>`, `sim-kits-<name>`), critic left. One critic at a time.
+6. **Nyx's kit**: done, 103 of 105 passed (`kits-nyx-r1`, `kits-redo-r6`); Nest of Vipers and Round the Back passed in `kits-redo-r7`. 7. **Kestrel**: all 105 passed (`kits-kestrel-r2`). 8. **Rivet**: 102 of 105 passed (`kits-rivet-r2`); Bouncer, Off the Leash and Mortar redone since, drones and Walking Frame weakened, not graded again. 9. **Maren**: done (`sim-<name>`, `sim-kits-<name>`), critic left. One critic at a time.
    Matches won by bots (`node tools/bench/duels.mjs <name> 24 <rival>`): Kestrel 63% Warden, 43% Cinder, 40% Nyx, 28% Blackjack; Rivet 88% Maren, 63% Blackjack, 42% Kestrel, 38% Cinder,
    38% Nyx, 21% Warden; Maren 63% Kestrel, 46% Warden, 46% Cinder, 38% Blackjack, 33% Rivet, 21% Nyx. Maren with alternates only is weaker, Rivet with alternates only stronger.
    The lab has two more scenes: `skirmish` (archery) and `siege` (turrets are shot at, she is slowed and under fire).
@@ -203,7 +203,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
     strides. No clip but Death goes more than 12 cm below the ground (Gloop's attack, Cinder's cape). Left: Rivet's red pouch and portrait (the glove covers his face),
     then a critic for all of them.
     Nyx has been graded (`characters-nyx-r3`): only her model failed (8.42, `characters-nyx-r4`: shoulder, blade tips, feathers), repaired since. The owner then found her face ugly and, after the
-    redo, her eyes too big: she has a new head, not graded yet. See section 6.
+    redo, her eyes too big: she has a new head, which passed with 8.66 (`characters-nyx-r5`). The new faces of Kestrel, Maren and Rivet are not graded yet. **Item models**: 33 of 37 passed (`models-items-r1`), the other four redone since. See section 6.
 13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Round 2 (`models-props-r2.json`): 8 of 14 passed; the other six passed in round 3.
 14. Icons for all items and upgrades are there, and a model for each of the 37 items on the ground (`tools/blender/props/items.py`, group `items`; critic left).
     Left: effects and sounds for Blackjack.

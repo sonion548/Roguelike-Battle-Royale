@@ -19,7 +19,7 @@ const FINE = {
 };
 // Sets in which an upgrade shows nothing on this stage, with the reason and the test that shows it instead.
 const UNSEEN = [
-  [/^rivet_turret 1:0 2:. 3:1 4:0: 1:0/, 'a walking mortar is always close here, no dummy stands beyond 24 m: see Taller Tripod in sim-rivet'],
+  [/^rivet_turret 1:0 2:. 3:1 4:[02]: 1:0/, 'a walking turret is always close here, no dummy stands beyond 24 m: see Taller Tripod in sim-rivet'],
 ];
 const ANY = [['duel', 7], ['finish', 7], ['far', 7], ['crowd', 7], ['lone', 7], ['duel', 8], ['tease', 7], ['flee', 7], ['skirmish', 7], ['siege', 7]]; // scenes and seeds for check 3, until one shows a difference
 

@@ -942,7 +942,8 @@ function volley(m, c) {
     if (P.gravity) {
       const d = Math.min(P.range, Math.hypot(c.ax - c.ox, c.az - c.oz));
       const flat = Math.hypot(c.dx, c.dz) || 1e-6;
-      const h = (c.dy / flat) * d;
+      // One with a fuse is meant for the ground below the aim point, even if the aim rests on a body or in the air.
+      const h = P.fuse && d < P.range ? m.world.groundAt(c.ax, c.az, c.ay) + 0.2 - c.oy : (c.dy / flat) * d;
       const v2 = P.speed * P.speed;
       const root = v2 * v2 - P.gravity * (P.gravity * d * d + 2 * h * v2);
       if (d > 0.5) loft += Math.min(1, root > 0 ? (v2 - Math.sqrt(root)) / (P.gravity * d) : 1) * flat - c.dy;
