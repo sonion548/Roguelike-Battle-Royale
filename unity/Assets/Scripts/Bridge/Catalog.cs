@@ -73,6 +73,8 @@ namespace Game
         public float muzzleHeight = 1.3f;
         public string[] slotNames = Array.Empty<string>();
         public string[] slotKeys = Array.Empty<string>();
+        // With a magazine R reloads and the special moves to F (Controls.Magazine).
+        public string SlotKey(int slot, bool magazine) => magazine && slot == 3 ? "F" : slot < slotKeys.Length ? slotKeys[slot] : "";
         public string[] tierNumerals = Array.Empty<string>();
         public string[] tierLabels = Array.Empty<string>();
         public string[] tierColors = Array.Empty<string>();

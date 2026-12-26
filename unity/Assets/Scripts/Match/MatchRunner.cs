@@ -274,6 +274,7 @@ namespace Game
 
             if (active) Camera.Turn(_controls.Look);
             if (active && !Alive && !Context.Mode.br) active = false;
+            _controls.Magazine = Hand != null;
             _player.Tick(dt, active && Alive, Camera, Aim);
             Context.Entities.Tick(_clock, dt, Alive ? Context.You : -1);
             ShuffleLeft = Mathf.Max(0f, ShuffleLeft - dt);

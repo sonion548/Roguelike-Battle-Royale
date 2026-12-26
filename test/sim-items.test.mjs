@@ -49,7 +49,7 @@ is('brass_knuckle', 1.15);
 is('long_feather', 1.15, (m, me, foe) => put(m, foe, 0, 30));
 is('last_bell', 1.45, (m, me, foe) => { foe.hp = foe.maxHp * 0.25; });
 is('vulture_king', 1.4, (m, me, foe) => { foe.hp = foe.maxHp * 0.5; });
-is('glass_cannon', 1.9);
+is('glass_cannon', 1.65);
 is('queens_gambit', 1.4, (m, me) => { me.hp = me.maxHp * 0.4; });
 is('bellows', 1.36, (m, me, foe) => applyStatus(m, foe, 'burn', 3, 0.2, me)); // 0.5 + 0.18
 

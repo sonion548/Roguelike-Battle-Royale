@@ -746,7 +746,7 @@ export const MORE_HOOKS = {
     second: (m, p, e, n) => m.time - p.lastHurt > 6 && shield(m, p, 0.05, 0.1),
   },
   clockmakers_eye: {
-    cast: (m, p, e, n) => e.slot !== 0 && m.rng.chance(Math.min(0.6, 0.25 * n)) && (back(m, p, e.slot, 1), fx(m, p, 'buff', p, 1)),
+    cast: (m, p, e, n) => e.slot !== 0 && m.rng.chance(Math.min(0.7, 0.35 * n)) && (back(m, p, e.slot, 1), fx(m, p, 'buff', p, 1)),
   },
   ocean_in_a_bottle: {
     cast: (m, p, e, n) => e.slot === 3 && (zone(m, p, p, 'tide', 9, 5, 1.2 * n, { onTick: [{ do: 'status', id: 'chill', dur: 1, power: 0.35 }] }), applyStatus(m, p, 'regen', 5, (p.maxHp * 0.03 * n) / p.dmg, p)),
@@ -760,7 +760,7 @@ export const MORE_HOOKS = {
     ...kb((m, p, e, n) => heal(m, p, 0.08 * n)),
   },
   singularity_stone: {
-    hit: (m, p, e, n) => nth(p, 'singularity_stone', 10) && zone(m, p, e.tgt, 'gravity', 9, 2, 1.5 * n, { pull: 13 }),
+    hit: (m, p, e, n) => nth(p, 'singularity_stone', 10) && zone(m, p, e.tgt, 'gravity', 9, 2, n, { pull: 13 }),
   },
   mountain_king: {
     hurt: (m, p, e, n) => !e.dot && nth(p, 'mountain_king', 4) && (bang(m, p, p, 8, 2.6 * n, 'slam'), shove(m, p, 8, 12)),
@@ -769,7 +769,7 @@ export const MORE_HOOKS = {
     hit: (m, p, e, n) => e.slot === 0 && e.proc > 0.2 && rdy(m, p, 'thousand_needles', 0.25) && fly(m, p, 'nail', 0.28 * n, null, 2),
   },
   everburning_crown: {
-    second: (m, p, e, n) => near(m, p, 10, (u) => st(m, p, u, 'burn', 1.6, 0.8 * n), 10),
+    second: (m, p, e, n) => near(m, p, 10, (u) => st(m, p, u, 'burn', 1.6, 0.5 * n), 10),
     mod: (m, p, u, n) => hasStatus(u, 'burn') ? 1 + 0.2 * n : 1,
   },
   absolute_zero: {
@@ -791,7 +791,7 @@ export const MORE_HOOKS = {
     overheal: (m, p, e, n) => shield(m, p, (e.dealt * n) / p.maxHp, 0.35),
   },
   infinity_knot: {
-    cast: (m, p, e, n) => e.slot !== 0 && [1, 2, 3].forEach((s) => s !== e.slot && refund(p, s, 1.2 * n)),
+    cast: (m, p, e, n) => e.slot !== 0 && [1, 2, 3].forEach((s) => s !== e.slot && refund(p, s, 1.8 * n)),
   },
   doomsday_clock: {
     second: (m, p, e, n) => rdyFoe(m, p, 'doomsday_clock', 20, 18, () => bang(m, p, p, 18, 3.5 * n, 'explode')),

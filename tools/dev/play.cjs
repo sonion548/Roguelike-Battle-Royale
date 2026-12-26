@@ -28,7 +28,7 @@ await p.evaluate(()=>{const g=window.GameBridge;const T=window.T={ents:new Map()
   const dist=Math.hypot(goal[0]-I.x,goal[2]-I.z);const dp=((fd<14?Math.atan2(goal[1]+.8-I.y-1.7,dist):-.12)-I.pitch)*57.3;
   if(n%3===0)mouse('mousemove',{movementX:Math.max(-240,Math.min(240,d/.085*.6)),movementY:-Math.max(-80,Math.min(80,dp/.085*.5))});
   const use=(why==='chest'&&cd<2.6)||(why==='loot'&&ld<2);press('KeyE',use);press('KeyW',!(use||why==='foe'&&fd<2.2));
-  button(0,fd<14);button(2,fd<14&&n%60<8);press('KeyR',fd<8&&n%120<10);press('ShiftLeft',why==='storm'&&n%90<8);press('Space',stuck>6);
+  button(0,fd<14);button(2,fd<14&&n%60<8);press(window.CHAR&&window.CHAR[0]==='blackjack'?'KeyF':'KeyR',fd<8&&n%120<10);press('ShiftLeft',why==='storm'&&n%90<8);press('Space',stuck>6);
   if(n%10===0){const moved=Math.hypot(I.x-lx,I.z-lz);lx=I.x;lz=I.z;if(moved<.6&&!use&&fd>3){if(++stuck>12){side=60;stuck=0;if(ch)avoid.set(ch.id,n+(T.tries=(T.tries||0)+1)%4===0?n+1500:0)}}else stuck=0}
   T.why=why;T.d=[fd,cd,ld].map(v=>Math.min(999,v|0));T.wet=I.y<0},60)});
 await p.waitForTimeout(4000);await p.mouse.click(163,340);await p.waitForTimeout(6000);

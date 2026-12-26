@@ -1,16 +1,17 @@
-// Every upgrade has its own icon, and every picture an icon uses exists (tools/icons/build.py writes the file).
+// Every upgrade and every item has its own icon, and every picture an icon uses exists (tools/icons/build.py writes the file).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ABILITIES } from '../shared/data/index.js';
+import { ABILITIES, ITEM_IDS } from '../shared/data/index.js';
 
 const [, motifText, iconText] = readFileSync(new URL('../unity/Assets/Scripts/UI/UpgradeGlyphs.cs', import.meta.url), 'utf8').split('new Dictionary<string, string>\n');
 const entries = (s) => new Map([...s.matchAll(/^ +\{ "([^"]+)", "([^"]+)" \},$/gm)].map((m) => [m[1], m[2]]));
 
-test('all upgrades have an icon of their own', () => {
+test('all upgrades and items have an icon of their own', () => {
   const icons = entries(iconText), motifs = entries(motifText);
   const ids = Object.values(ABILITIES).flatMap((a) => Object.entries(a.upgrades).flatMap(([tier, list]) => list.map((_, i) => `${a.id}:${tier}:${i}`)));
   assert.equal(ids.length, 672);
+  ids.push(...ITEM_IDS);
   assert.deepEqual([...icons.keys()].sort(), ids.sort());
   assert.equal(new Set(icons.values()).size, ids.length, 'no two are the same');
   for (const [id, text] of icons) {

@@ -37,7 +37,7 @@ namespace Game
             _name = Ui.Text(side, "", "text strong");
             var row = Ui.Box(side, "row between");
             _left = Ui.Text(row, "", "text small muted");
-            _hint = Ui.Text(row, "F", "key-cap inline");
+            _hint = Ui.Text(row, "R  Reload", "key-cap inline wide");
             _bar = Ui.Bar(side, "deck-bar");
             _luck = Ui.Text(side, "", "text small deck-luck");
             _view = Ui.Panel(over, "deck-view");

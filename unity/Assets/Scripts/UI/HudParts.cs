@@ -75,7 +75,7 @@ namespace Game
             public VisualElement Root;
             public Glyph Glyph;
             public Radial Radial;
-            public Label Time;
+            public Label Time, Key;
             public NumberLabel Charges;
             public VisualElement[] Tiers;
             public string AbilityId = "";
@@ -86,6 +86,7 @@ namespace Game
         readonly Catalog _catalog;
         readonly Tile[] _tiles = new Tile[4];
         BuildMsg _build;
+        bool _magazine;
 
         public AbilityBar(VisualElement parent, MatchRunner run, Catalog catalog)
         {
@@ -103,7 +104,7 @@ namespace Game
                 t.Time = Ui.Text(t.Root, "", "cooldown");
                 t.Charges = Ui.Number(t.Root, "charges");
                 var foot = Ui.Box(column, "row ability-foot");
-                Ui.Text(foot, catalog.slotKeys[i], "key-cap inline");
+                t.Key = Ui.Text(foot, catalog.SlotKey(i, false), "key-cap inline");
                 t.Tiers = new VisualElement[4];
                 for (int k = 0; k < 4; k++) t.Tiers[k] = Ui.Box(foot, "tier-pip");
                 _tiles[i] = t;
@@ -114,6 +115,8 @@ namespace Game
         {
             var me = _run.Shown;
             if (_build != _run.ShownBuild) ApplyBuild();
+            bool magazine = _run.Watching ? _run.Target.deckSize > 0 : _run.Hand != null;
+            if (magazine != _magazine) _tiles[3].Key.text = _catalog.SlotKey(3, _magazine = magazine);
             for (int i = 0; i < 4; i++)
             {
                 var t = _tiles[i];

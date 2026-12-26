@@ -124,7 +124,7 @@ namespace Game
             {
                 var column = Ui.Box(_slots, "slot");
                 Ui.Text(column, $"{Catalog.slotNames[slot]}", "text small muted");
-                Ui.Text(column, Catalog.slotKeys[slot], "slot-key");
+                Ui.Text(column, Catalog.SlotKey(slot, c.cards.Length > 0), "slot-key");
                 foreach (var a in c.abilities)
                 {
                     if (a.slot != slot) continue;

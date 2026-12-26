@@ -10,7 +10,7 @@ namespace Game
         const float MaxCounts = 250f; // browsers sometimes report one huge jump after locking the pointer
 
         readonly InputActionMap _map = new InputActionMap("Game");
-        readonly InputAction _move, _look, _jump, _primary, _secondary, _utility, _special, _reload, _interact, _scores, _menu;
+        readonly InputAction _move, _look, _jump, _primary, _secondary, _utility, _r, _f, _interact, _scores, _menu;
         readonly InputAction[] _cards = new InputAction[3];
         readonly GameSettings _settings;
         bool _held;
@@ -29,8 +29,8 @@ namespace Game
             _primary = Button("Primary", "<Mouse>/leftButton");
             _secondary = Button("Secondary", "<Mouse>/rightButton");
             _utility = Button("Utility", "<Keyboard>/leftShift");
-            _special = Button("Special", "<Keyboard>/r");
-            _reload = Button("Reload", "<Keyboard>/f"); // only for characters with a magazine
+            _r = Button("Special or reload", "<Keyboard>/r");
+            _f = Button("Special with a magazine", "<Keyboard>/f");
             _interact = Button("Interact", "<Keyboard>/e");
             _scores = Button("Scores", "<Keyboard>/tab");
             _menu = Button("Menu", "<Keyboard>/escape");
@@ -92,6 +92,9 @@ namespace Game
             }
         }
 
+        // Characters with a magazine reload with R, as everywhere; their special is on F.
+        public bool Magazine { get; set; }
+
         public int Buttons
         {
             get
@@ -100,8 +103,8 @@ namespace Game
                 if (_primary.IsPressed()) b |= Btn.Primary;
                 if (_secondary.IsPressed()) b |= Btn.Secondary;
                 if (_utility.IsPressed()) b |= Btn.Utility;
-                if (_special.IsPressed()) b |= Btn.Special;
-                if (_reload.IsPressed()) b |= Btn.Reload;
+                if ((Magazine ? _f : _r).IsPressed()) b |= Btn.Special;
+                if (Magazine && _r.IsPressed()) b |= Btn.Reload;
                 if (_interact.IsPressed()) b |= Btn.Interact;
                 return b;
             }
