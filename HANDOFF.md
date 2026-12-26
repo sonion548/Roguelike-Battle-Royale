@@ -136,6 +136,14 @@ The other five human faces still use `skull()` with a separate nose; they would 
 **No critic has graded the new faces yet.** The models and portraits of all seven changed, so they need new grades.
 Not possible yet: blinking and expressions (no face bones).
 
+### The look of the world (26 December, asked by the owner)
+
+The owner sent a list of effects to judge. Already there: procedural noise and sky, soft shadows, instanced grass, bloom, ACES. Added: ambient occlusion on the
+ground (`World/GroundShade.cs`), mist over low ground, sun shafts in sky and haze only, light through leaves (all in `Shaders/GameCommon.hlsl`), plants grown by
+rule (`World/Foliage.cs`: ferns, mushrooms, broad leaves, reeds, succulents, shrubs, heather), ridged fractal mountains on every island (`ridged()` in
+`shared/noise.js`, used in `genIsland`), rock layers on steep ground (`Terrain.shader`). Refused, with reasons given: normal mapping, PBR materials (they clash with the flat painted style).
+Unity's `MixFog` does nothing in this project (its keywords are never declared), so `GameFog` works out the haze itself.
+
 ## 7. Subagents of the first chat
 
 They can't be continued from another chat, and shouldn't be: each had a history of up to several hundred thousand tokens. Everything they

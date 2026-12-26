@@ -65,6 +65,18 @@ Shader "Game/Terrain"
                 half strokes = GameNoise(float2(along.x * 0.8, along.y * 2.1)) * 0.6 + GameNoise(along * 4.3) * 0.4 - 0.5;
                 half3 albedo = i.color.rgb * (1.0h + strokes * _Detail);
                 albedo *= lerp(half3(0.8h, 0.86h, 0.84h), half3(1.16h, 1.1h, 0.96h), smoothstep(0.25h, 0.75h, patches));
+                // Layers of rock where the ground is steep: bands of uneven thickness that dip and wander a little.
+                half steep = smoothstep(0.84h, 0.68h, normalize(i.normalWS).y);
+                if (steep > 0.0h)
+                {
+                    float layer = i.positionWS.y * 0.62 + (GameNoise(p * 0.028) - 0.5) * 5.0 + p.x * 0.012 + (GameNoise(p * 0.3) - 0.5) * 0.5;
+                    half thick = GameNoise(float2(layer, 3.7));
+                    half thin = GameNoise(float2(layer * 3.1, 17.3));
+                    half soft = clamp(fwidth(layer) * 0.7, 0.02, 0.3); // crisp up close, calm far away
+                    half3 rock = lerp(half3(0.74h, 0.70h, 0.72h), half3(1.22h, 1.12h, 0.98h), smoothstep(0.5h - soft, 0.5h + soft, thick));
+                    rock *= 1.0h - 0.22h * smoothstep(0.68h - soft, 0.68h + soft, thin) * saturate(1.0h - soft * 3.0h);
+                    albedo *= lerp(half3(1, 1, 1), rock, steep);
+                }
                 half3 color = GameLight(albedo * GameGroundLight(p), n, i.positionWS);
                 color = GameStorm(color, i.positionWS);
                 return half4(GameFog(color, i.positionWS), 1);
