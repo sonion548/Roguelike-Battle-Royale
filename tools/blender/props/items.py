@@ -1,4 +1,4 @@
-"""The 37 items as they lie on the ground (group `items`, ids as in shared/data/items.js). About 0.7 m, pivot in the
+"""The items with a hand-made model as they lie on the ground (group `items`, ids as in shared/data/items.js). About 0.7 m, pivot in the
 centre, front -Y; in the game they hang in the air and turn. One clear shape each, told apart at 10 m by outline and colour."""
 import math
 
@@ -434,3 +434,90 @@ def seal(k, add):
         add(C.extrude([(-0.06, 0.05), (-0.07, -0.3), (0.0, -0.24), (0.07, -0.3), (0.06, 0.05)], 0.025, 'cloth_black').rot(0, s * 16, 0).move(s * 0.09, 0.04, -0.1))
     z = [(0.07, 0.36), (-0.04, 0.17), (0.05, 0.08), (-0.05, -0.06), (0.03, -0.24)]  # torn right through
     add(C.tube([(x, -0.085, q) for x, q in z], [0.004, 0.022, 0.02, 0.02, 0.004], 4, 'e_red'))
+
+
+# ---- built by hand because a flat picture could not carry them ----------------------------------------------------------
+
+@item('sewing_kit', 900)
+def sewing_kit(k, add):
+    add(C.lathe([(0.27, -0.34), (0.29, -0.32), (0.29, -0.15), (0.26, -0.15), (0.25, -0.26)], 14, 'cloth_blue'))
+    add(C.torus(0.285, 0.018, 14, 4, 'gold').move(0, 0, -0.15))
+    for z0, z1, r, c in ((-0.26, -0.22, 0.105, 'wood_light'), (-0.22, 0.0, 0.08, 'cloth_red'), (0.0, 0.04, 0.105, 'wood_light')):
+        add(C.lathe([(r, z0), (r, z1)], 10, c).move(-0.1, 0, 0))
+    for z in (-0.16, -0.11, -0.06):
+        add(C.torus(0.082, 0.012, 10, 3, 'cloth_crimson').move(-0.1, 0, z))
+    add(C.tube([(0.08, 0, -0.26), (0.13, 0, -0.06), (0.215, 0, 0.26)], [0.004, 0.016, 0.02], 6, 'silver'))
+    add(face(C.torus(0.036, 0.013, 8, 4, 'silver')).scale(0.75, 1, 1.5).rot(0, 15, 0).move(0.23, 0, 0.31))
+    add(C.tube([(-0.02, -0.02, -0.04), (0.04, -0.06, 0.1), (0.14, -0.05, 0.22), (0.23, 0, 0.31), (0.3, 0.04, 0.24), (0.31, 0.04, 0.1)], 0.011, 5, 'cloth_red'))
+    add(disc(0.07, 0.03, 'gold', 10).move(0, -0.295, -0.24))
+    for x in (-0.02, 0.02):
+        add(disc(0.011, 0.012, 'coal', 5).move(x, -0.313, -0.24))
+
+
+@item('brass_beak', 900)
+def brass_beak(k, add):
+    add(C.tube([(-0.26, 0, 0.05), (-0.1, 0, 0.09), (0.07, 0, 0.08), (0.2, 0, 0.02), (0.29, 0, -0.08), (0.32, 0, -0.2)], [0.18, 0.185, 0.15, 0.1, 0.055, 0.005], 10, 'gold'))
+    add(C.tube([(-0.24, 0, -0.1), (-0.06, 0, -0.14), (0.1, 0, -0.18), (0.22, 0, -0.235)], [0.13, 0.115, 0.07, 0.004], 8, 'copper'))
+    for s in (-1, 1):
+        add(disc(0.075, 0.05, 'steel', 10).move(-0.2, s * 0.17, -0.04), disc(0.028, 0.07, 'coal', 6).move(-0.2, s * 0.17, -0.04))
+        add(C.ico(0.03, 1, 'coal').scale(1.7, 0.5, 0.45).rot(0, 14, 0).move(0.02, s * 0.142, 0.14))
+    add(C.torus(0.19, 0.022, 12, 5, 'leather').rot(0, 90, 0).move(-0.27, 0, 0.04))
+    add(C.tube([(-0.27, -0.19, 0.04), (-0.38, -0.12, 0.05), (-0.4, 0, 0.05), (-0.38, 0.12, 0.05), (-0.27, 0.19, 0.04)], 0.018, 4, 'leather'))
+
+
+@item('goose_feather', 600)
+def goose_feather(k, add):
+    half = [(0, -0.12), (0.05, -0.15), (0.12, -0.07), (0.09, -0.04), (0.15, 0.04), (0.16, 0.16), (0.13, 0.26), (0.105, 0.25), (0.1, 0.31), (0.05, 0.38), (0, 0.4)]
+    for s in (-1, 1):
+        pts = half if s > 0 else [(-x * 0.8, z) for x, z in half][::-1]
+        add(C.extrude(pts, 0.014, 'cloth_white', shade=0.6).rot(0, 0, s * 20).rot(0, 32, 0))
+        for z in (0.0, 0.1, 0.2):
+            add(C.tube([(0, -0.008, z), (s * 0.065, 0.014, z + 0.075)], [0.006, 0.003], 3, 'silver').rot(0, 32, 0))
+    add(C.tube([(0, 0, -0.42), (0.004, 0, -0.33), (0, 0, -0.1), (0, 0, 0.36)], [0.002, 0.019, 0.016, 0.005], 6, 'cloth_orange').rot(0, 32, 0))
+
+
+@item('river_stone', 900)
+def river_stone(k, add):
+    t = 14
+    add(C.lathe([(0.32, -0.15), (0.34, -0.135), (0.32, -0.12)], 16, 'water').rot(t, 0, 0))
+    for R, r in ((0.325, 0.014), (0.255, 0.009)):
+        add(C.torus(R, r, 16, 3, 'snow').move(0, 0, -0.12).rot(t, 0, 0))
+    add(C.ico(0.225, 2, 'stone').scale(1.05, 0.85, 0.72).move(0, 0, 0.03).rot(t, 0, 0))
+    add(C.torus(0.19, 0.012, 14, 3, 'stone_pale').scale(1.05, 0.85, 1).rot(12, 14, 0).move(0, 0, 0.1).rot(t, 0, 0))
+    for a, s in ((200, 1), (222, 0.7), (330, 0.9), (350, 0.6), (80, 0.8)):
+        add(C.ico(0.035 * s, 0, 'snow').scale(1.3, 1, 0.7).move(0.32 * math.cos(math.radians(a)), 0.32 * math.sin(math.radians(a)), -0.115).rot(t, 0, 0))
+
+
+@item('dull_razor', 500)
+def dull_razor(k, add):
+    blade = [(-0.02, -0.03), (0.07, -0.09), (0.15, -0.09), (0.17, -0.055), (0.195, -0.09), (0.27, -0.09), (0.3, -0.04), (0.325, -0.09), (0.43, -0.09), (0.45, -0.03), (0.43, 0.06),
+             (0.05, 0.05), (-0.02, 0.03)]
+    add(C.extrude(blade, 0.018, 'silver', shade=0.6).rot(0, -24, 0).move(-0.1, 0, 0.06))
+    add(C.tube([(0.02, 0, 0.045), (0.42, 0, 0.056)], 0.02, 6, 'steel').rot(0, -24, 0).move(-0.1, 0, 0.06))
+    for s in (-1, 1):
+        add(C.tube([(0.04, s * 0.03, 0.05), (-0.1, s * 0.032, -0.05), (-0.2, s * 0.032, -0.18), (-0.24, s * 0.03, -0.34)], [0.03, 0.042, 0.042, 0.03], 6, 'wood_dark', flat=0.5).move(-0.1, 0, 0.0))
+        add(disc(0.025, 0.02, 'gold', 8).move(-0.1, s * 0.055, 0.055), disc(0.02, 0.02, 'gold', 8).move(-0.33, s * 0.05, -0.3))
+
+
+@item('wolf_whistle', 900)
+def wolf_whistle(k, add):
+    add(C.ico(0.17, 2, 'steel').scale(1.05, 0.85, 1).move(-0.03, 0, 0.0))
+    add(C.tube([(-0.08, 0, -0.03), (-0.22, 0, -0.06), (-0.34, 0, -0.075)], [0.125, 0.085, 0.055], 8, 'steel'))
+    add(C.ico(0.036, 1, 'coal').move(-0.375, 0, -0.05))
+    for s in (-1, 1):
+        add(C.lathe([(0.07, 0), (0.0, 0.2)], 4, 'steel').scale(1, 0.6, 1).rot(s * -14, 8, 0).move(0.0, s * 0.085, 0.12))
+        add(C.lathe([(0.04, 0), (0.0, 0.13)], 4, 'petal_pink').scale(1, 0.6, 1).rot(s * -14, 8, 0).move(-0.03, s * 0.098, 0.135))
+        add(C.ico(0.027, 1, 'e_gold').scale(1.3, 0.7, 0.8).move(-0.12, s * 0.118, 0.055))
+        add(C.lathe([(0.016, 0), (0, -0.06)][::-1], 4, 'bone').move(-0.27, s * 0.05, -0.1))
+    add(C.tube([(0.08, 0, 0.0), (0.2, 0, 0.0), (0.38, 0, 0.0)], [0.105, 0.09, 0.05], 10, 'silver'))
+    add(C.box((0.075, 0.11, 0.03), 'coal').rot(0, 11, 0).move(0.2, 0, 0.076))
+    add(C.torus(0.107, 0.017, 10, 4, 'gold').rot(0, 90, 0).move(0.1, 0, 0))
+    add(ring(0.05, 0.012, 'gold', 8, 4).move(0.0, 0, -0.21))
+
+
+@item('relay_baton', 500)
+def relay_baton(k, add):
+    tilt = lambda p: p.rot(0, 45, 0)
+    add(tilt(C.lathe([(0, -0.44), (0.035, -0.432), (0.056, -0.405), (0.056, 0.405), (0.035, 0.432), (0, 0.44)], 12, 'cloth_red')))
+    for z, h, c in ((-0.34, 0.03, 'gold'), (0.34, 0.03, 'gold'), (-0.13, 0.022, 'cloth_white'), (0.13, 0.022, 'cloth_white')):
+        add(tilt(C.lathe([(0.0565, z - h), (0.062, z - h + 0.006), (0.062, z + h - 0.006), (0.0565, z + h)], 12, c)))

@@ -14,9 +14,9 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
   (Kestrel beats Warden 76%, Nyx beats Maren 75%, Warden beats Nyx 69%).
 - **R reloads for Blackjack, his special is on F** (owner's wish; `Controls.Magazine`); everybody else keeps R for the special.
 - The five modes were played in the browser build on 26 December without an error.
-- **Critic for icons and models:** 1,135 pictures graded, 282 were under 8.5, redrawn in five rounds; **14 are left** (7.6 to 8.3, exact wishes in
-  `docs/quality/scores/2026-12-26-items-icons-5.md`): models Sewing Kit, Brass Beak, Goose Feather, River Stone, Dull Razor, Wolf Whistle, Relay Baton; item icons Brass Beak,
-  Wolf Whistle, Relay Baton; upgrade icons Back into the Smoke, Shedding Fire, Unravel, Stumble. Several failed three rounds. Models were judged from one angle only.
+- **Critic for icons and models:** 1,135 pictures graded, 282 were under 8.5, redrawn in five rounds. The last 14 (7.6 to 8.3, wishes in
+  `docs/quality/scores/2026-12-26-items-icons-5.md`) were redone again after that: seven icons, and seven models now built by hand in `props/items.py`
+  instead of pressed from the icon. **Not graded again yet, and not in `public/unity` until the next Unity build.**
   These lists are plain text, so `gate.mjs` does not count them.
 
 ## 1. What the owner asked for
@@ -39,6 +39,7 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 - Melee main attacks: the owner left it to us. Decided: Warden and Nyx keep melee, each with a ranged alternate.
 - 26 December: "give nyx a remodel, her model looks terrible, make sure you use the 3d modelling skills", and when the jobs in section 8 are done, find
   more work to do.
+- 26 December: when the jobs in section 8 are finished, find more work, and send playtesters who play the game and give feedback on the experience.
 - 26 December: "I like the character models but the faces look really weird." The faces were rebuilt the same day (section 6).
 
 **Everything around it**
@@ -68,7 +69,7 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 | Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
 | Props, chests, deployables | made | 14 models to redo |
 | Unity client | all seven characters playable in the browser | polish |
-| Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | 14 pictures under 8.5 (section 0); critic for the 45 cards |
+| Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | a critic for the last 14 redrawn pictures (section 0) and the 45 cards; a Unity build with them |
 | Sounds | first set in `unity/Assets/Audio`, Blackjack's too | a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
 
@@ -216,8 +217,8 @@ Each line is about one chat. The order gets the owner a game to play with friend
 
 **C. Looks and sound**
 12. **Animations and models, 48 items** (`characters-r1.json`). All seven characters have new clips, Nyx a new model, Gloop, golem, spitter and warlord new colours or
-    strides. No clip but Death goes more than 12 cm below the ground (Gloop's attack, Cinder's cape). Left: Rivet's red pouch and portrait (the glove covers his face),
-    then a critic for all of them.
+    strides. No clip but Death goes more than 12 cm below the ground (Gloop's attack, Cinder's cape). Rivet's red pouch and portrait are fixed too.
+    Left: a critic for all of them.
     Nyx has been graded (`characters-nyx-r3`): only her model failed (8.42, `characters-nyx-r4`: shoulder, blade tips, feathers), repaired since. The owner then found her face ugly and, after the
     redo, her eyes too big: she has a new head, which passed with 8.66 (`characters-nyx-r5`). New faces: Kestrel 8.72 and Rivet 8.66 passed (`characters-faces-r2`); Maren 8.64 and robot Blackjack 8.88 too (`characters-r6`). **Item models**: all 37 passed (`models-items-r3`). See section 6.
 13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Round 2 (`models-props-r2.json`): 8 of 14 passed; the other six passed in round 3.

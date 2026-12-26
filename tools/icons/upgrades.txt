@@ -187,7 +187,7 @@ ghost -footprint | back -mask | door -down
 door | cloak -footprint | sack
 ## nyx_smoke
 smoke -up | itchpowder | hourglass -smoke
-clouds2 | healheart -smoke | fallman -smoke
+clouds2 | healheart -smoke | fallman
 darkknife | smokecloak | intosmoke
 smokehouse | smokeghosts | road
 ## nyx_vanish
