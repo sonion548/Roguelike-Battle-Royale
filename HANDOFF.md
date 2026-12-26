@@ -1,140 +1,360 @@
-# Handoff notes (read this first)
+# Handoff: everything the next chat needs
 
-Running log for whoever picks this repo up next. Updated with every commit.
-The repo was **empty** when this work started (the earlier session never pushed anything), so
-everything here was built from scratch on branch `claude/kind-albattani-gqqiuk`.
+Written 26 December 2026. Branch: `claude/youthful-rubin-20zal6` (no pull request; the owner hasn't asked for one).
+Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left**.
 
-## Status
+## 1. What the owner asked for
 
-| # | Piece | State |
-|---|-------|-------|
-| 1 | Blender installed in repo (`tools/blender/.venv`, bpy 5.3) + install script | done |
-| 2 | Shared core: rng, noise, world generation, movement controller (`shared/`) | done, `node test/world.test.mjs -v` |
-| 3 | Game data: characters, abilities, upgrade tiers, items, monsters, achievements | not started |
-| 4 | Server simulation (match loop, combat, ability engine, items, monsters, storm) | not started |
-| 5 | Bot AI | not started |
-| 6 | Matchmaking, parties, solo/duo/trio/squad, 1v1 duel | not started |
-| 7 | Accounts + Postgres persistence + achievements/mastery | not started |
-| 8 | Blender models (characters, monsters, props) exported to `public/assets/models` | not started |
-| 9 | 3D client (Unity WebGL) | not started |
-| 10 | Client UI (menus, loadouts, HUD, drafts, results) | not started |
-| 11 | End-to-end tests (headless sim soak, Postgres, Playwright) | not started |
-| 12 | `render.yaml` + README deploy guide (Render + Neon) | not started |
+**The game**
+- A roguelike battle royale in the browser, "almost a cross between Fortnite and Risk of Rain 2", finished and deployable.
+- About 50 players on a big map with chests and camps. Mostly bots, but other queuing players must land in the same match.
+- Solo, duo, trio and squad. The match ends when only the winner (or winning team) is left.
+- Camp monsters attack but don't do too much damage. They drop gold and XP. Gold opens chests, which give items of different
+  rarities with unique, powerful effects.
+- Each level-up offers 3 powerups that upgrade abilities. Many upgrades per ability in tiers, higher = stronger. **An ability holds
+  only one upgrade of each tier at once.** Several different upgrades per tier. Ability upgrades and items are separate things.
+- Characters are picked before loading in, each with a unique kit: a shoot ability, a secondary and two others.
+- Alternate abilities are unlocked by achievements. A mastery is unlocked by winning 10 games with that character:
+  **battle royale wins only, 1v1 never counts.**
+- 1v1: a much smaller map, no camps or chests, several rounds. Each round both players pick one powerup of three **and** one item of three.
+- **Blackjack**, a character purely about luck. He throws cards from a deck he builds during the match: 8 basic cards at the start,
+  upgrades add stronger, unique cards for good. A card he owns once comes once per magazine. Reloading shuffles. Every card has its own
+  effect. The rest of the kit is chance-based too. Full design: `docs/design/blackjack.md`.
+- Melee main attacks: the owner left it to us. Decided: Warden and Nyx keep melee, each with a ranged alternate.
+- 26 December: "I like the character models but the faces look really weird." The faces were rebuilt the same day (section 6).
 
-## What the user asked for (requirements checklist)
+**Everything around it**
+- Accounts, so that nobody loses progress, in a hosted database, with instructions for the hosting and the database.
+- Hosting: **Northflank**, Sydney (low ping for the owner and friends in Australia), Oracle Cloud as backup. Render has to keep working as a
+  second option, Neon as another database.
+- Unity 6 with Unity Personal. Blender for models of everything. Use relevant skills, plugins and repositories.
+- A critic grades each finished item **individually** from 1 to 10 against popular games, with feedback. Below 8.5 = redo that item.
+- Usage has to go down: the limit has run out several times.
 
-- Roguelike battle royale, "Fortnite x Risk of Rain 2". ~50 players per match on a big map.
-- Blender installed in the repo and used to make the models.
-- Characters picked before loading in; each has a unique kit.
-- Camps of monsters (they attack but hit softly) that drop gold + XP; chests cost gold and give
-  items of different rarities with strong, unique effects.
-- XP -> level up -> choose 1 of 3 upgrades for abilities in your kit. Upgrades have **tiers**
-  (rarities); an ability holds at most **one upgrade per tier**; several different upgrades per tier.
-- Alternate abilities per character, unlocked through **achievements**.
-- A **mastery passive** per character, unlocked by **winning 10 battle royale games** (solo, duo, trio or squad) with that character. 1v1 wins do not count (decided by the user).
-- Every character has a main attack ("shoot"), a secondary and two more abilities. Warden and Nyx keep **melee** main attacks
-  (the user left the choice to us, for balance): Warden already leads the bot matches in kills. Both must have a
-  ranged main attack as their alternate: Warden has Quakefist, Nyx still needs hers (thrown daggers, weaker per hit
-  than Twin Fang up close). Their default secondaries stay ranged.
-- **Blackjack**, a character built on luck and a growing deck of cards: `docs/design/blackjack.md`.
-- Match ends when one player/team is left. Mostly bots, but queued humans must land in the same match.
-- Solo, duo, trio, squad. Plus **1v1**: much smaller map, no camps/chests, multiple rounds, and each
-  round both players pick 1 of 3 powerups **and** 1 of 3 items.
-- Accounts so progress persists, stored in Render Postgres (or Neon). Explain the Render + DB setup.
+**How the owner likes to be answered**
+- Plain words, no jargon. Thorough, but no padding.
+- Text documents that aren't about code: a Word document, unless it fits in the reply.
+- Honest about what is not done or not checked. Say so when an item fails three critic rounds.
 
-## Architecture (decided)
+## 2. State in one table
 
-- **Node 20+, ES modules everywhere on the server.** `express` (static + REST auth), `ws`, `pg`.
-- **Client: Unity 6 exported to WebGL** (user's choice; Unreal has no official browser export). The
-  build is served by the Node server. Needs the Unity hosts allowed and the user's Unity sign-in.
-- `shared/` is imported by the server and also runs in the browser next to Unity (a `.jslib` bridge
-  hands terrain, props and movement results to C#), so world generation exists only once.
-- **World generation is deterministic from a seed.** The server sends just the seed.
-- **Server authoritative** except the local player's own kinematic movement: the client moves itself
-  with `shared/movement.js` and reports position; the server sanity-checks speed and drives dashes and
-  knockback with `move` messages. Bots and monsters use the same controller on the server.
-- Wire format: `shared/protocol.js` (single source of truth; must stay JsonUtility-friendly).
-- Controls: WASD, mouse aim, LMB primary, RMB secondary, Shift utility, R special, Space jump,
-  E interact, 1/2/3 pick card, Tab scoreboard.
-- Persistence: `DATABASE_URL` -> Postgres. Without it, a JSON file in `data/` for local dev.
+| Part | State | What is missing |
+|---|---|---|
+| Match rules, map, storm, chests, loot, camps, levelling, duel | works in full matches | second critic round for 38 redone items; a few system faults |
+| Warden, Cinder | 8 abilities and 96 upgrades each | 10 upgrades failed round 3, redo half done |
+| Blackjack | complete on the server | 5 items under 8.5; almost nothing in the client |
+| Nyx | 8 abilities, 96 upgrades and mastery written, `sim-nyx` passes | one upgrade pair, balance, critic |
+| Kestrel, Rivet, Maren | 4 default abilities each | all 96 upgrades each, 4 alternates, mastery |
+| Bots | play every mode, use abilities | smarter items and aim, new abilities, one failing test |
+| Accounts, database, matchmaking | works with Postgres | fixes from the critic (section 8) |
+| Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
+| Props, chests, deployables | made | 14 models to redo |
+| Unity client | six characters playable in the browser | Blackjack, new clips, polish |
+| Icons and models for items | none | all of them |
+| Sounds | first set in `unity/Assets/Audio` | Blackjack, a listening check |
+| Deployment | container tested with 0.2 core and 512 MB | the guide for the owner, README |
 
-## Interfaces between the pieces
+Estimate given to the owner: about 85% of the way to playable, 60% to finished.
 
-Characters: `warden` (hammer tank), `kestrel` (bow, mobility), `cinder` (fire mage), `rivet`
-(turrets/gadgets), `nyx` (stealth daggers), `maren` (water, healing/control).
-Monsters: `gloop`, `stalker`, `spitter`, `wisp`, `golem`, `warlord` (boss).
+## 3. Setting up a new chat
 
-Data (`shared/data/`, re-exported by `index.js`):
-- `characters/<id>.js` exports `{id, name, title, desc, hp, speed, damage, abilities: [[slot0 abilities], ...4], mastery}`.
-  Each slot has a default ability plus at least one alternate with `unlock: achievementId`.
-- An ability is `{id, name, desc, slot, cd, charges, kind, params, upgrades: {1:[3],2:[3],3:[3],4:[3]}}`.
-  An upgrade is `{id, name, desc, mods}`; the ability engine interprets `kind`, `params` and `mods`.
-- `items.js`, `monsters.js`, `achievements.js`, and id lists `CHAR_IDS`, `MONSTER_IDS`,
-  `PROJECTILE_IDS`, `ZONE_IDS`, `DEPLOY_IDS`.
+1. Open this repository on branch `claude/youthful-rubin-20zal6`.
+2. `tools/dev/setup.sh` for server work. Add `blender`, `audio`, `unity` or `postgres` **only** for a job that needs it.
+   The script collects commands that worked one by one in the first chat; it hasn't been run as a whole on a new machine.
+3. Unity needs the owner: `unity auth login` prints a link they open and sign in with, then
+   `unity license activate --personal --accept-eula`. The Unity addresses are already allowed in the owner's cloud environment.
+   Without Unity, everything except the client can be worked on.
+4. A cloud machine is thrown away when idle. **Only what is pushed survives.**
 
-Match (`server/game/match.js`), transport-agnostic, never touches sockets or the database:
+Blocked websites for fetching: render.com, neon.com, northflank.com, docs.oracle.com. Web search works. GitHub: only `gh api` (REST).
+
+### Installed in the repository
+- `.claude/skills` (106): gamedev-skills/awesome-gamedev-agent-skills (all 83), EL4CTEO and arjun988 Blender skills, find-skills,
+  earshot, and new for faces **blender-character-workflow** (icesixgod/awesome-astra-blender-characters, MIT, in Chinese).
+  52 skills for other engines and genres are hidden from the model in `.claude/settings.json` to save usage. They are still installed.
+- `.claude/agents` (15) from VoltAgent and wshobson, plus our own `game-critic`. `.claude/settings.json` also enables 10 wshobson plugins.
+- Licences: `.claude/licenses`.
+- Unity packages in `unity/Packages`: UniTask, LitMotion, NovaShader. Effekseer in `unity/Assets/Effekseer`, its web library is built by
+  `tools/effekseer/build_web.sh`.
+- npm: express, ws, pg, recast-navigation (bot routes), yuka (remove it if nothing uses it), Rapier (tests only).
+- Terrain3D is for Godot and doesn't work with Unity. The owner was told.
+
+### Skills worth loading, by job
+| Job | Skills |
+|---|---|
+| Unity client | `unity:using-unity` (index), `unity-animation`, `game-ui-ux`, `unity-build-size` |
+| Models, faces | `blender-character-workflow`, `character-artist`, `blender-animation`, `lowpoly-style` |
+| Kits, items | `roguelike`, `card-game` |
+| Sounds | `earshot` |
+| Playtest | `web-game-playtest` |
+| Database | `neon:neon-postgres`, `render:render-postgres` |
+
+## 4. How it is built
+
+- **Server** (`server/`): Node 20+, ES modules, express, ws, pg. It decides everything, 20 steps a second. The player's own movement runs in
+  the browser with the same code (`shared/movement.js`) and is checked by the server.
+- `server/game/`: `match.js` (loop), `abilities.js` (the engine; its header documents every field an ability can have), `combat.js`,
+  `mechanics.js`, `entities.js`, `items.js`, `offers.js` (level-up choices), `deck.js` and `luck.js` (Blackjack), `bots.js`, `botKit.js`, `botNav.js`,
+  `duel.js`, `storm.js`, `lab.js` (test scenes).
+- `server/`: `matchmaking.js`, `matches.js`, `net.js` (websocket), `http.js`, `auth.js`, `credentials.js`, `hasher.js` and `slowscrypt.js` (password hashing in small
+  slices, so that a login never freezes a match), `progress.js`, `leaderboard.js`, `clientip.js`, `prepare.js` (maps made while people queue), `db/`.
+- **Data** (`shared/data/`): `characters/<id>.js`, `items.js`, `monsters.js`, `achievements.js`, `ids.js` (append only: positions are sent over the network).
+- `shared/protocol.js`: the only definition of messages. `shared/worldgen.js`: the map from a seed, same on server and in the browser.
+- **Client**: Unity 6000.3.31f1, WebGL. C# in `unity/Assets/Scripts`, web side in `public/shell` (`bridge.js` connects both, `sandbox.js` shows effects without a server).
+  The finished build is `public/unity`, listed in `build.json`.
+- **Models**: Python scripts in `tools/blender` write GLB to `public/assets/models` and FBX to `unity/Assets/Models`. One shared palette texture;
+  only append colours. Characters have about 10,000 triangles (limit 10,500), 28 bones (Kestrel 29, Blackjack 35) and a far model `<id>_lod1`.
+- **Database**: `DATABASE_URL`. Without it the server refuses to start in production; locally it uses a file in `data/`.
+- Numbers: ability slots 0 primary (left mouse), 1 secondary (right mouse), 2 utility (Shift), 3 special (R); `BTN.RELOAD` = 32 needs its own key for
+  Blackjack, because R is taken. Damage is a share of the attacker's base damage. Metres, seconds, Y up.
+- Budget: a 50-player match has to run on **0.2 of a CPU core and 512 MB**. Check with `tools/bench/small-host.sh 4401 now 0.2 40`.
+
+## 5. Tests and tools
+
+- `npm test`, or one file with `node --test test/<file>`. On a busy machine timing tests can fail (match tick, Cinder's time limit): run them again alone.
+- Server tests with a real database: `tools/dev/setup.sh postgres`, then set the `TEST_DATABASE_URL` it prints.
+- `node unity/checks/bridge-check.mjs`: do client and server know the same abilities, effects and models?
+- `tools/dev/unity.sh Fast` to try, `Run` to ship. `PORT=3200 node tools/dev/play.cjs out/x 120 0 30`: plays the real browser build and takes pictures.
+- `tools/blender/characters/contact_sheet.py <model> Run Death` renders exported clips, `verify.py` checks exports, `tools/dev/faces.sh <dir>` shows the faces,
+  `tools/blender/portrait.py <name>` makes one menu portrait.
+- `node tools/quality/gate.mjs [batch]` lists every item under 8.5; `docs/quality/scores/*.json` hold score, reason and suggested fix per item.
+- The test for "a card comes once per magazine": 29,656 magazines with random builds, no repeat, none lost. Repeat it if `deck.js` changes.
+
+**Two test files fail right now**, both from the unfinished kit work:
+- `sim-bots`: bots never use Cinder's Flame Lash (alternate primary). It passed before the last edits of the kit engine or bot files.
+- `sim-kits-nyx`: Nyx's upgrade Nailed Shadow does nothing in one combination (see section 8, line 6).
+
+## 6. The faces (26 December)
+
+What was wrong: eyes like flat stickers with an even black ring, white all round a small iris (staring), no eyelids, a tiny mouth, a flat side view.
+All in shared code: `add_face()` and `skull()` in `tools/blender/characters/humanoid.py`. Now: curved eyeballs under eyelids with thickness, large irises
+that reach under the lids, a lash line only above, modelled lips, nose bridge, brow ridge, cheeks and chin. Settings per character are in the
+`add_face(...)` call of each character file (`size`, `lid`, `lash`, `pop`, `brow_*`, `mouth`, `smile`). Keep `pop` small: at 1 the eyes bulge.
+**No critic has graded the new faces yet.** The models and portraits of all seven changed, so they need new grades.
+Not possible yet: blinking and expressions (no face bones).
+
+## 7. Subagents of the first chat
+
+They can't be continued from another chat, and shouldn't be: each had a history of up to several hundred thousand tokens. Everything they
+knew that matters is in this file, the code and the score files. For a new job, brief a fresh one:
+
+| Role | Agent type | Files it owns |
+|---|---|---|
+| Kits and engine | game-developer | `server/game`, `shared/data`, `test/sim-*` |
+| Accounts and network | node-specialist | `server/*.js`, `server/db`, `test/server*` |
+| Unity client | unity-developer | `unity/`, `public/shell`, `public/unity` |
+| Models | general-purpose | `tools/blender`, models, portraits |
+| Critic | game-critic | only `docs/quality/scores/<batch>-r<n>.json` |
+
+A brief for the critic: the batch name, the item ids, the round, "score from your own evidence before reading earlier rounds", and
+`docs/quality/RUBRIC.md`. Reasonable sizes: 30 to 50 items at once. Two agents must never edit the same files or run two Unity Editors.
+
+## 8. What is left, in order
+
+Each line is about one chat. The order gets the owner a game to play with friends first, then completes it.
+
+**A. A game friends can play**
+1. **Deploy guide.** `Dockerfile` (Northflank, Oracle) and `render.yaml` (Render) exist and the container was tested. Write the owner's step-by-step
+   guide as a Word document: Northflank project, Postgres, `DATABASE_URL`, health check `/healthz`, first start, updates; Render + Neon as plan B. Also a `README.md`.
+   Open question: does Northflank's free plan allow the Sydney region? If not, Oracle Cloud Sydney. A free Render database is deleted after 30 days.
+2. **Client, solid six-character build.** Check in the running game: the new faces and clips, `Gait.cs` (its table of run speeds per model is empty: measure the
+   natural speed of every Run clip and fill it in; crawl is 1.8 m/s), camera never inside a model or another body (`CameraBlockers.cs` is new), 1v1 played to the end, effects that were
+   too short to see (`FxPlayer.cs`, last edit). The build of 26 December 05:36 UTC holds the new faces and clips; a short solo match ran without page errors and
+   `bridge-check.mjs` passes 14 of 14.
+3. **Blackjack in the client.** Reload key, hand and deck display (`deck`, `hand`, `target`, `hand.bonus` in the protocol; offers use `add` and `addN`),
+   projectiles card_spade, _heart, _club, _diamond, _crown, _joker, dice, coin, chip, crown, dove, deployable `bandit`. Cards fly flat, face up, top edge forward, spinning, with a
+   trail in the suit's colour; coin and chip face the flight; crown and dove stay upright. `Reload` clip as an upper-body clip. Card edge tint = 1 - vertex
+   colour alpha. Barrier value = card tier, 5 = golden. 35 bones.
+
+**B. Finish the kits** (`docs/design/kits-next.md` is the brief)
+4. **Blackjack's last 5 items and small faults** (none done yet; `blackjack-r2.json`):
+   Loud Table (7.30: one pull per press, stop in front of him, don't shorten the stun of an exact 21, weakest of its tier) · Top of the Deck (8.26: keep the effect for the
+   shuffle when the deck is empty; same for gold from the Queens of Crowns and Diamonds) · Deal (8.30: wins only 30 to 37% against Three-Card Draw at level 16; 0.05 instead of 0.02 growth
+   gave 42 to 44%) · Three-Card Draw (8.38: spread 4 instead of 7, mention the fan) · Loaded Reels (8.40: must not switch off Near Miss and Rolling Jackpot).
+   Small: Craps Table is 9 m wide, not 4.5; "more" has two meanings; One-Armed Bandit's first two spins must share the damage limit, and it can hardly be destroyed; three texts of 90 to 117 words.
+5. **Warden and Cinder, 10 upgrades** (`kits-warden-cinder-r3.json`). The engine rule "one press pulls or pushes an enemy only once" was being built. Moving Plates,
+   Stormpath, Marching Orders, Concussive Blast and Hot Landing failed three times (the owner knows): use a new idea. Also: Rallying Charge counts an enemy twice with
+   Breach, Phoenix Dive drops the enemy it carries with Talons, a quick second tap is lost with Two in Hand and Twin Suns, Called Out is too strong.
+6. **Nyx**: everything is written and nobody has reviewed it. Fix Nailed Shadow (`nyx_knives` 3:0), which does nothing together with 1:2, 2:0 and 4:0. Check that bots use
+   all her abilities, measure her against Warden, Cinder and Blackjack at level 1 and with full builds (the old Nyx lost 90% of level 1 duels against Blackjack), then a critic.
+7. **Kestrel**, 8. **Rivet**, 9. **Maren**: 8 abilities, 96 upgrades, mastery, tests, bots each. They average under 0.4 kills with bots; Warden 2.9, Cinder 1.2.
+   Their 16 achievements get their rewards then, and new grades.
+10. **Bots**: a different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
+11. Duel resets should clear `p.ward`, `p.twice`, `p.imbues` and `p.follows`.
+
+**C. Looks and sound**
+12. **Animations and models, 48 items** (`characters-r1.json`). New clips for the seven characters exist and are exported (planted running, crawl, real throws,
+    faster attacks), but nobody has graded them. Known faults: Cinder's Downed reaches 12 cm and Kestrel's Attack2 11 cm below the ground (limit 9). Not started: the monsters
+    (Run of golem, spitter, warlord with longer steps), gloop's colour against grass. Unknown: card_diamond's shape, Rivet's floating grip, red pouch, capes and
+    corpses on the ground: look before redoing. Then a critic for all of them and the new faces.
+13. **Props, 14 models** (`models-props-r1.json`): rocks, oak, palm, tent, watchtower, flower, grass, glider, rampart, four projectiles. The visible shape has to match the
+    collider; change the model, not the collider. Triangle limits: rocks 260, flower 110, grass 90.
+14. **Icons for all items and upgrades, models for item drops**, effects and sounds for Blackjack.
+
+**D. Accounts and server** (`server-accounts-r1.json`, `server-matchmaking-r1.json`)
+15. Sessions, login, a recovery code instead of e-mail, deleting an account, a list of sessions, guest progress joining an account, saving progress, leaderboard,
+    rate limits, achievements storage, websocket layer, matchmaking teams, parties, late joining. Parts are done but ungraded: check the code first. `render.yaml` was the lowest item (3.5).
+16. Mastery shows the count of battle royale wins; texts name Northflank.
+
+**E. Before it is finished**
+17. Critic round 2 for 38 loot, monster and system items. They were redone; no scores were written.
+18. Security review, frame rate on a weak laptop, download size (16 MB now), a full playtest of all five modes, balance over many matches.
+
+## 9. Things that went wrong before
+
+- Four subagents at once emptied the 5-hour limit twice, and work then stood still for hours.
+- Interrupted Unity builds leave `public/unity` half replaced. Check that every file in `build.json` exists before committing.
+- Only one Unity Editor per project. Blocked addresses such as cdp.cloud.unity3d.com are Unity's statistics and don't matter.
+- Balance changed whenever an engine field changed its meaning: read the header of `abilities.js` first.
+- `sim-bots`: "everyone levels up" counts only living players, on purpose.
+- The owner was asked whether the Ace of Spades may come before the Eight (now it never does). No answer yet; leave it.
+
+## 10. Every item under 8.5, by latest score
+
+From `node tools/quality/gate.mjs`. r = critic round. "Redone" work without a new grade is still listed with its old score.
+
 ```
-new Match({ id, mode, seed, players, send, onPlayerDone, onEnd })
-  players: [{ id, name, human, charId, loadout:[4 ids], mastery:bool, team }]
-  send(playerId, msg)            called for humans only
-  onPlayerDone(playerId, result) once per human: {place,total,won,kills,damage,level,seconds,charId,mode,stats:{}}
-  onEnd(match)
-match.start() / tick() (one 50 ms step) / handle(playerId, msg) / leave(playerId) / over
+3.50  r1  system/render-blueprint
+4.00  r1  item/echo_bell
+5.00  r1  system/leaderboard
+6.00  r1  achievement/warden_ach2
+6.13  r1  achievement/rivet_ach2
+6.13  r1  achievement/maren_ach3
+6.25  r1  achievement/kestrel_ach3
+6.50  r1  achievement/kestrel_ach0
+6.50  r1  achievement/kestrel_ach1
+6.50  r1  achievement/kestrel_ach2
+6.50  r1  achievement/rivet_ach0
+6.50  r1  achievement/rivet_ach1
+6.50  r1  achievement/rivet_ach3
+6.50  r1  achievement/nyx_ach0
+6.50  r1  achievement/nyx_ach1
+6.50  r1  achievement/nyx_ach2
+6.50  r1  achievement/nyx_ach3
+6.50  r1  achievement/maren_ach0
+6.50  r1  achievement/maren_ach1
+6.50  r1  achievement/maren_ach2
+6.50  r1  system/sessions
+6.50  r1  system/late-join
+6.63  r1  enemy/stalker
+6.75  r1  system/downed-revive
+6.88  r1  achievement/warden_ach0
+7.00  r1  clip/golem_Run
+7.00  r1  item/iron_scale
+7.00  r1  item/thistle_charm
+7.00  r1  system/movement-validation
+7.00  r1  system/match-loop
+7.28  r1  clip/rivet_Attack2
+7.30  r2  upgrade/blackjack_stand:1:1
+7.30  r1  clip/cinder_Run
+7.31  r1  system/registration-login
+7.42  r1  clip/kestrel_Run
+7.43  r1  clip/blackjack_Downed
+7.50  r1  clip/warden_Run
+7.50  r1  clip/kestrel_Attack2
+7.50  r1  clip/rivet_Run
+7.50  r1  clip/blackjack_Attack2
+7.50  r1  prop/rock_b
+7.50  r1  system/progress-saving
+7.50  r1  system/rate-limiting
+7.60  r1  clip/nyx_Run
+7.63  r1  achievement/cinder_ach0
+7.63  r1  system/camps
+7.63  r1  system/levelling
+7.67  r1  clip/maren_Run
+7.70  r1  clip/kestrel_Death
+7.70  r1  clip/rivet_Downed
+7.70  r3  upgrade/warden_quakefist:4:0
+7.70  r1  item/rime_bead
+7.74  r3  upgrade/cinder_fireball:3:1
+7.75  r1  achievement/cinder_ach3
+7.80  r1  prop/tree_oak
+7.80  r1  prop/tent
+7.84  r1  model/nyx
+7.88  r1  clip/nyx_Attack2
+7.88  r1  system/duel
+7.90  r1  clip/blackjack_Run
+7.90  r1  portrait/rivet
+7.94  r1  system/matchmaking-teams
+7.94  r1  deploy/rampart
+7.95  r1  clip/cinder_Attack2
+7.97  r1  clip/kestrel_Downed
+7.97  r1  clip/nyx_Downed
+8.00  r1  model/rivet
+8.00  r1  clip/warden_Attack2
+8.00  r1  item/ember_vial
+8.00  r1  item/funeral_powder
+8.00  r1  item/spare_coil
+8.00  r1  item/red_ledger
+8.00  r1  item/gravity_pearl
+8.00  r1  item/overclock_core
+8.00  r1  item/void_crown
+8.00  r1  item/broken_hourglass
+8.00  r1  enemy/gloop
+8.00  r1  prop/rock_a
+8.00  r1  system/achievements-persistence
+8.00  r1  system/websocket-layer
+8.02  r1  clip/spitter_Run
+8.03  r1  clip/nyx_Death
+8.03  r1  clip/maren_Downed
+8.05  r1  clip/rivet_Attack1
+8.06  r1  projectile/rock_shard
+8.06  r1  projectile/spit_glob
+8.07  r1  clip/cinder_Death
+8.10  r1  clip/maren_Attack2
+8.10  r3  upgrade/warden_hammer:2:0
+8.10  r1  prop/watchtower
+8.13  r1  clip/cinder_Downed
+8.13  r1  enemy/warlord
+8.13  r1  system/loot-drops
+8.13  r1  system/parties
+8.15  r1  clip/warden_Downed
+8.17  r1  clip/rivet_Fall
+8.18  r1  clip/maren_Death
+8.18  r1  projectile/dagger
+8.20  r1  clip/kestrel_Attack1
+8.20  r3  upgrade/cinder_firestorm:1:0
+8.20  r1  item/trail_boots
+8.20  r1  prop/flower
+8.22  r1  clip/rivet_Cast
+8.24  r3  upgrade/warden_bastion:1:0
+8.24  r3  upgrade/cinder_bolt:3:0
+8.25  r1  enemy/golem
+8.25  r1  system/chests
+8.25  r1  system/map-layout
+8.26  r2  upgrade/blackjack_sleight:2:2
+8.28  r1  prop/grass
+8.30  r2  ability/blackjack_deal
+8.30  r1  item/stone_heart
+8.30  r1  item/leech_fang
+8.32  r1  prop/drop_glider
+8.33  r1  clip/nyx_Idle
+8.35  r1  clip/nyx_Fall
+8.35  r1  portrait/nyx
+8.35  r1  clip/rivet_Dash
+8.36  r1  model/cinder
+8.36  r1  model/card_diamond
+8.38  r1  clip/blackjack_Death
+8.38  r1  enemy/spitter
+8.38  r1  achievement/warden_ach3
+8.38  r1  system/spectating
+8.38  r2  ability/blackjack_draw
+8.38  r3  upgrade/cinder_flamestep:2:2
+8.38  r1  prop/tree_palm
+8.38  r3  upgrade/warden_throw:4:0
+8.38  r1  projectile/bolt
+8.40  r3  upgrade/cinder_flamelash:4:2
+8.40  r2  upgrade/blackjack_jackpot:4:0
+8.40  r1  clip/kestrel_Fall
+8.40  r1  clip/nyx_Jump
+8.40  r1  item/notched_whetstone
+8.40  r1  item/quick_band
+8.40  r1  item/frost_lantern
+8.40  r1  item/mirror_mask
+8.42  r3  upgrade/cinder_fireball:1:2
+8.45  r1  clip/warden_Attack1
+8.45  r1  clip/warlord_Run
+8.45  r1  clip/kestrel_Jump
+8.46  r1  model/gloop
+8.47  r1  clip/cinder_Jump
 ```
-Bots live in `server/game/bots.js`: `new BotBrain(match, player).think(dt)` fills `player.input`, the
-same structure human `input` messages fill.
-
-Models: Blender scripts write `public/assets/models/<group>/<name>.glb` and
-`unity/Assets/Models/<group>/<name>.fbx`; groups `characters`, `monsters`, `props`, `chests`, `deploy`,
-`items`. Metres, feet at origin, facing glTF +Z, shared palette texture so everything can batch.
-
-## Conventions
-
-- Tick rate 20 Hz. Units are metres/seconds. Y is up. Map is centred on the origin.
-- Damage numbers are **coefficients of the attacker's base damage** (1.0 = 100%).
-- Ability slots: 0 primary, 1 secondary, 2 utility, 3 special.
-- Upgrade tiers 1-4 (I Common, II Rare, III Epic, IV Legendary), 3 options per tier per ability.
-- Item rarities: common, rare, epic, legendary.
-- Do **not** commit `tools/blender/.venv` (886 MB) or `node_modules`; the exported `.glb` files in
-  `public/assets/models` **are** committed so deploys never need Blender.
-
-## Blender
-
-- `bash tools/blender/install.sh` creates `tools/blender/.venv` (Python 3.13) and pip-installs the
-  official `bpy==5.3.0` wheel (Blender as a Python module).
-- Models are generated by Python scripts (`tools/blender/*.py`) and exported as GLB. Rebuild with
-  `npm run models`.
-
-## Next steps
-
-See the status table: work top to bottom.
-
-## Agents and skills
-
-`.claude/agents` and `.claude/skills` hold a vetted subset of these MIT / Apache-2.0 repositories
-(licences in `.claude/licenses`): VoltAgent/awesome-claude-code-subagents, wshobson/agents,
-vercel-labs/skills (find-skills), gamedev-skills/awesome-gamedev-agent-skills, EL4CTEO/blender-skills,
-arjun988/blender-skills, Leonxlnx/earshot. All 83 gamedev-skills skills are installed at the user's request; the
-ones for other engines (Godot, Unreal, Roblox...) don't apply here. `.claude/settings.json` also registers the full wshobson/agents marketplace
-(93 plugins) and enables the 10 relevant ones. The agents' `model:` line was changed to `inherit`.
-
-## Quality gate (user requirement)
-
-Every finished item is graded separately by an independent critic (`.claude/agents/game-critic.md`,
-`docs/quality/RUBRIC.md`). Under 8.5 means that item is redone. `node tools/quality/gate.mjs` shows the state.
-
-## Third-party game libraries
-
-Measured on the 1024 m island with `node tools/bench/libs.mjs`:
-- `recast-navigation` (MIT): navmesh in about 0.9 s, camp-to-camp path about 0.15 ms. Use for bot and monster routes.
-- `yuka` (MIT): steering and separation, 120 agents about 1 ms per tick. Optional for bots; remove if unused.
-- `@dimforge/rapier3d-compat` (Apache-2.0, dev only): reference to check our collision against. Our own raycast is
-  faster and agrees on all but about 0.1% of shots. 200 dynamic crates cost 13 ms of a 50 ms tick, so no server rigid bodies.
-- Unity, embedded in `unity/Packages` (all MIT): UniTask (async without garbage), LitMotion (tweens; needs
-  com.unity.burst, collections, mathematics), NovaShader (URP particle shaders). Client physics is Unity's built-in PhysX.
-
-## Sound
-
-`bash tools/audio/install.sh` installs earshot (MIT, pinned) into `tools/audio/.venv` (418 MB, not committed).
-Render sounds with `tools/audio/.venv/bin/earshot make "<words>" -o x.ogg --seed 1`; read `.claude/skills/earshot`.
-Rendered files belong in `unity/Assets/Audio`, with the exact commands kept in a script so any sound can be redone.

@@ -167,8 +167,8 @@ def build():
     add_neck(b, B, SKIN, shade=SK - 0.08, r=(0.056, 0.050, 0.052))
     rows = head_rows(w=0.96, jaw=0.80, chin=0.0)
     hd = b.add(skull(rows, n=16).move(*H), SKIN, "Head", name="head", angle=180, shade=SK, grad=("z", -0.04, 0.06))
-    add_face(b, B, hd, iris="gold", brow="navy", skin=SKIN, size=(0.035, 0.0250), tilt=9, brow_tilt=6, brow_h=0.0075, brow_z=0.170, lash=1.9, mouth=0.026, smile=0.007,
-             nose=(0.014, 0.022, 0.044), lips="flesh", lid=0.20, iris_r=0.0220, ears=False)
+    add_face(b, B, hd, iris="gold", brow="navy", skin=SKIN, size=(0.0410, 0.0340), tilt=8, lid=0.18, lash=1.35, brow_tilt=6, brow_h=0.0075, brow_z=0.174, mouth=0.032, smile=0.007,
+             nose=(0.016, 0.018, 0.042), lips="flesh", ears=False)
     ho = (H.x, H.y - 1, H.z)
     for s in (1, -1):  # tide marks on the cheeks and brow
         b.strip([hd], [(s * 0.052, 0.078), (s * 0.080, 0.070), (s * 0.104, 0.082)], [0.0015, 0.0040, 0.001], "e_cyan", origin=ho, eps=0.0025, shade=0.55)

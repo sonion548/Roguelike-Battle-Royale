@@ -280,8 +280,8 @@ def build():
     add_neck(b, B, "skin_tan", shade=0.40, r=(0.054, 0.048, 0.050))
     rows = head_rows(w=0.93, jaw=0.80, chin=0.012, long=1.02)
     hd = b.add(skull(rows, n=18).move(*H), "skin_tan", "Head", name="head", angle=180, shade=0.52, grad=("z", -0.05, 0.05))
-    add_face(b, B, hd, white="white", iris="e_gold", brow="hair_black", skin="skin_tan", size=(0.033, 0.0205), tilt=9, brow_tilt=15, brow_h=0.0095, brow_z=0.168, lash=1.7, mouth=0,
-             nose=(0.017, 0.040, 0.060), lid=0.30, iris_r=0.0165)
+    add_face(b, B, hd, iris="gold", brow="hair_black", skin="skin_tan", size=(0.0385, 0.0290), tilt=8, lid=0.32, lash=0.7, brow_tilt=13, brow_h=0.0100, brow_z=0.168, mouth=0,
+             nose=(0.018, 0.034, 0.060))
     ho = (H.x, H.y - 1, H.z)
     # one-sided grin under a waxed moustache
     b.strip([hd], [(-0.024, 0.010), (0.004, 0.006), (0.030, 0.013), (0.046, 0.030)], [0.001, 0.0032, 0.0034, 0.0010], "ink", sub=1, origin=ho, eps=0.003, shade=0.5)

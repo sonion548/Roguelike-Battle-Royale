@@ -140,8 +140,8 @@ def build():
           name="head", shade=0.4)
     rows = head_rows(w=1.05, jaw=1.12, chin=0.004)
     hd = b.add(skull(rows, n=16).move(*H), "skin_tan", "Head", name="head", angle=180, grad=("z", -0.05, 0.05))
-    add_face(b, B, hd, iris="e_cyan", brow="hair_grey", skin="skin_tan", mouth=0.0, tilt=4, brow_tilt=16, brow_h=0.016,
-             brow_z=0.150, lid=0.42, size=(0.031, 0.021), iris_r=0.0165, nose=(0.026, 0.036, 0.058), ears=False, brow_w=0.045)
+    add_face(b, B, hd, iris="crystal_blue", brow="hair_grey", skin="skin_tan", mouth=0.0, tilt=4, brow_tilt=16, brow_h=0.016,
+             brow_z=0.156, lid=0.36, lash=0.5, size=(0.0365, 0.0280), nose=(0.025, 0.036, 0.058), ears=False, brow_w=0.045)
     # beard: moustache plus braided lobes
     beard(b, B)
     helm(b, B, rows)

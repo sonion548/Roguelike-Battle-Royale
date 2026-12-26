@@ -175,8 +175,8 @@ def build():
     for x, y in ((0.030, 0.066), (0.050, 0.074), (0.066, 0.062), (0.044, 0.056), (0.016, 0.076)):  # freckles
         for s in (1, -1):
             b.decal([hd], [(s * x + 0.0036 * math.cos(q), y + 0.0032 * math.sin(q)) for q in (0, 1.57, 3.14, 4.71)], "terracotta", origin=ho, spread=(1.0,), eps=0.0018, shade=0.55)
-    add_face(b, B, hd, iris="leaf_lime", brow="hair_red", skin="skin_light", ears=False, size=(0.034, 0.029), tilt=4, brow_tilt=2, brow_z=0.176, brow_h=0.0105, lash=1.5, mouth=0.034,
-             smile=0.012, mouth_z=0.022, nose=(0.016, 0.024, 0.030), nose_z=0.056, lid=0.20, iris_r=0.0245, eye=(0.056, 0.118), lips="flesh")
+    add_face(b, B, hd, iris="leaf_lime", brow="hair_red", skin="skin_light", ears=False, size=(0.0415, 0.0350), tilt=3, lid=0.10, lash=1.0, brow_tilt=2, brow_z=0.179, brow_h=0.0100,
+             mouth=0.037, smile=0.010, mouth_z=0.015, nose=(0.017, 0.019, 0.028), nose_z=0.054, lips="flesh")
     # smudge on one cheek
     b.decal([hd], [(0.072, 0.050), (0.094, 0.056), (0.090, 0.040), (0.074, 0.034)], "cloth_black", origin=ho, eps=0.0015, shade=0.75, spread=(1.0,))
     hair(b, B, rows)

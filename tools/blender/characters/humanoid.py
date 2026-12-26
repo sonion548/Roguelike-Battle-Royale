@@ -158,21 +158,28 @@ def head_rows(w=1.0, jaw=1.0, chin=0.0, long=1.0, flat=0.0):
     return [(z * long, x * w, yf * (1 - flat), yb, p) for z, x, yf, yb, p in rows]
 
 
-def skull(rows, n=24, sub=1):
-    """Head mesh with sockets, cheeks and brow pushed into the lofted volume (Head-joint space)."""
+def skull(rows, n=24, sub=1, profile=1.0):
+    """Head mesh with brow ridge, sockets, cheeks, muzzle and chin pushed into the lofted volume (Head-joint space).
+    profile: how far mouth and chin stand out from the side (lower it under a mask or a beard)."""
     g = loft(rows, n=n, sub=sub, dome=0.4)
     lz = rows[6][0] / 0.160
+
+    def bell(d, w):
+        return math.exp(-(d / w) ** 2)
 
     def feat(p):
         if p.y > -0.02:
             return p
         z, x = p.z / lz, abs(p.x)
         bump = 0.0
-        bump += 0.013 * math.exp(-((x - 0.058) / 0.034) ** 2 - ((z - 0.118) / 0.028) ** 2)   # eye sockets
-        bump -= 0.007 * math.exp(-((x - 0.050) / 0.060) ** 2 - ((z - 0.168) / 0.018) ** 2)   # brow
-        bump -= 0.007 * math.exp(-((x - 0.072) / 0.030) ** 2 - ((z - 0.062) / 0.025) ** 2)   # cheeks
-        bump -= 0.007 * math.exp(-(x / 0.040) ** 2 - ((z - 0.018) / 0.018) ** 2)             # muzzle
-        bump -= 0.006 * math.exp(-(x / 0.035) ** 2 - ((z + 0.030) / 0.018) ** 2)             # chin
+        bump += 0.015 * bell(x - 0.058, 0.034) * bell(z - 0.116, 0.028)            # eye sockets
+        bump += 0.006 * bell(x, 0.026) * bell(z - 0.128, 0.024)                    # root of the nose
+        bump -= 0.009 * bell(x - 0.046, 0.060) * bell(z - 0.168, 0.019)            # brow ridge
+        bump -= 0.009 * bell(x - 0.078, 0.030) * bell(z - 0.072, 0.024)            # cheekbones
+        bump += 0.004 * bell(x - 0.074, 0.024) * bell(z - 0.026, 0.024)            # hollow under the cheek
+        bump -= 0.011 * profile * bell(x, 0.044) * bell(z - 0.014, 0.020)          # muzzle
+        bump += 0.005 * profile * bell(x, 0.040) * bell(z + 0.013, 0.010)          # under the lower lip
+        bump -= 0.011 * profile * bell(x, 0.036) * bell(z + 0.034, 0.017)          # chin
         return V((p.x, p.y + bump, p.z))
     return g.map(feat)
 
@@ -217,103 +224,222 @@ def cap(rows, off, hair, top=0.0, n=24, sub=1, thick=0.012, back=0.0, power=None
     return g
 
 
-def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan", eye=(0.054, 0.118), size=(0.034, 0.024),
-             tilt=6, brow_z=0.162, brow_w=0.040, brow_h=0.0095, brow_tilt=8, mouth=0.030, mouth_z=0.020, smile=0.004,
-             white="white", lash=1.3, nose=(0.020, 0.030, 0.052), nose_z=0.045, ears=True, pupil="ink",
-             iris_r=0.0150, lid=0.0, ear_color=None, lips=None):
-    """Eyes, brows, nose, mouth and ears on a skull part. Units are relative to the Head joint."""
-    o = body["Head"]
-    org = (o.x, o.y - 1, o.z)
-    tl = math.radians(tilt)
+def front(g):
+    """Turn an open surface so that it faces forward."""
+    s = 0.0
+    for q in g.f:
+        s += (g.v[q[1]] - g.v[q[0]]).cross(g.v[q[2]] - g.v[q[0]]).y
+    if s > 0:
+        g.f = [tuple(reversed(q)) for q in g.f]
+    return g
 
-    def almond(k=1.0, grow=0.0, n=14):
+
+def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan", eye=(0.055, 0.116), size=(0.036, 0.027),
+             tilt=6, brow_z=0.166, brow_w=0.040, brow_h=0.0095, brow_tilt=8, mouth=0.034, mouth_z=0.013, smile=0.004,
+             white="white", lash=1.0, nose=(0.020, 0.030, 0.052), nose_z=0.045, ears=True, pupil="ink",
+             iris_r=0.0, lid=0.2, ear_color=None, lips=None, tone=0.5, full=1.0, pop=0.12, lid_color=None, lid_tone=None):
+    """Eyes, brows, nose, mouth and ears on a skull part. Units are relative to the Head joint.
+
+    The eyes are curved surfaces under lids with real thickness. The iris always reaches under the upper lid and down to
+    the lower one: white above or below it makes a face stare. Only the upper lid has a dark lash line.
+    lid: 0 wide open .. 1 closed. pop: how far the eyes stand out. tone: shade of the skin around the eyes and lips. full: thickness of the lips."""
+    o = body["Head"]
+    P = [head_part]
+    tree, _ = b.bvh(P)
+    tl = math.radians(tilt)
+    ex, ez = eye
+
+    def surf(x, z):
+        hit = tree.ray_cast(V((x + o.x, o.y - 1, z + o.z)), V((0, 1, 0)))
+        return hit[0].y - o.y if hit[0] else -0.12
+
+    N = 16
+    top, low = size[1] * (1 - 0.75 * lid), size[1] * 0.80
+
+    def outline(grow=0.0, up=0.0):
+        """Almond: the inner corner sits lower and is more pointed, the upper lid peaks a little inside the middle."""
         pts = []
-        for i in range(n):
-            a = kit.TAU * i / n
-            x = (size[0] * k + grow) * kit.spow(math.cos(a), 0.9)
-            y = (size[1] * k + grow) * math.sin(a) * (1.0 if math.sin(a) > 0 else 0.86)
-            if math.sin(a) > 0:
-                y = min(y, (size[1] * k + grow) * (1 - lid))
-            pts.append((x * math.cos(tl) - y * math.sin(tl) + eye[0], x * math.sin(tl) + y * math.cos(tl) + eye[1]))
+        for i in range(N):
+            a = kit.TAU * i / N
+            c, s = math.cos(a), math.sin(a)
+            x = (size[0] + grow) * kit.spow(c, 0.92)
+            y = (top + grow + up) * abs(s) ** 0.85 * (1 - 0.10 * c) if s > 0 else -(low + grow) * abs(s) ** 1.15 * (1 + 0.12 * c)
+            pts.append((x * math.cos(tl) - y * math.sin(tl) + ex, x * math.sin(tl) + y * math.cos(tl) + ez))
         return pts
 
-    def clip_in(pts):
-        al = almond(0.97)
-        out = []
-        c = V((eye[0], eye[1], 0))
-        for x, y in pts:
-            d = V((x, y, 0)) - c
-            if d.length < 1e-6:
-                out.append((x, y))
-                continue
-            lim = 9.0
-            for i in range(len(al)):
-                p, q = V((*al[i], 0)) - c, V((*al[(i + 1) % len(al)], 0)) - c
-                e = q - p
-                den = d.x * e.y - d.y * e.x
-                if abs(den) < 1e-12:
-                    continue
-                t = (p.x * e.y - p.y * e.x) / den
-                s = (p.x * d.y - p.y * d.x) / den
-                if t > 0 and -1e-6 <= s <= 1 + 1e-6:
-                    lim = min(lim, t)
-            k = min(1.0, lim)
-            out.append((c.x + d.x * k, c.y + d.y * k))
-        return out
+    ring = outline()
+    # plane through the rim of the eye; the eyeball bulges out of it
+    m = [[0.0] * 4 for _ in range(3)]
+    for x, z in ring:
+        r_ = (1.0, x - ex, z - ez)
+        for i in range(3):
+            for j in range(3):
+                m[i][j] += r_[i] * r_[j]
+            m[i][3] += r_[i] * surf(x, z)
+    q = Matrix([r[:3] for r in m]).inverted() @ V([r[3] for r in m])
 
-    def disc(cx, cy, r, n=10):
-        return [(cx + r * math.cos(kit.TAU * i / n), cy + r * math.sin(kit.TAU * i / n)) for i in range(n)]
-    P = [head_part]
-    kw = dict(origin=org, mirror=True)
-    ex, ez = eye
-    # lash line: outline shifted up and thickened towards the outer corner
-    lash_pts = []
-    for x, y in almond(1.0, 0.0045 * lash):
-        lash_pts.append((x + (0.003 if x > ex else 0), y + 0.0025))
-    b.decal(P, lash_pts, "ink", eps=0.002, shade=0.45, **kw)
-    if white:
-        b.decal(P, almond(), white, eps=0.0036, shade=0.62, **kw)
+    # pop 1: the eyeball stands in front of every part of the skull; small values keep it deep under the brow
+    push = max(q[0] + q[1] * (lerp(ex, x, k) - ex) + q[2] * (lerp(ez, z, k) - ez) + 0.0045 - 0.0085 * (1 - k * k) + 0.0008 - surf(lerp(ex, x, k), lerp(ez, z, k))
+               for x, z in ring for k in (0.0, 0.3, 0.6, 0.8, 0.97))
+
+    def flat(x, z):
+        return q[0] + q[1] * (x - ex) + q[2] * (z - ez) - pop * max(0.0, push)
+
+    def reach(cx, cz, dx, dz, pts):
+        """Distance from (cx, cz) to the outline along a direction."""
+        best = 9.0
+        for i in range(len(pts)):
+            (ax, az), (bx, bz) = pts[i], pts[(i + 1) % len(pts)]
+            rx, rz = bx - ax, bz - az
+            den = dx * rz - dz * rx
+            if abs(den) < 1e-12:
+                continue
+            t = ((ax - cx) * rz - (az - cz) * rx) / den
+            s = ((ax - cx) * dz - (az - cz) * dx) / den
+            if t > 0 and -1e-6 <= s <= 1 + 1e-6:
+                best = min(best, t)
+        return best
+
+    def ball(x, z, eps=0.0):
+        d = V((x - ex, z - ez, 0))
+        k = min(1.0, d.length / reach(ex, ez, d.x / d.length, d.y / d.length, ring)) if d.length > 1e-6 else 0.0
+        return V((x, flat(x, z) + 0.0045 - 0.0085 * (1 - k * k) - eps, z)) + o
+
+    def disc(cx, cz, rings, n, eps, limit=0.98):
+        """Fan and rings around a point, cut off at the lids. rings: radii from the inside out."""
+        pts, faces, tags = [ball(cx, cz, eps)], [], []
+        for k, r in enumerate(rings):
+            for i in range(n):
+                a = kit.TAU * i / n
+                dx, dz = math.cos(a), math.sin(a)
+                far = reach(cx, cz, dx, dz, ring) * limit * (1 - 0.05 * (len(rings) - 1 - k))
+                r1 = min(r, far)
+                pts.append(ball(cx + dx * r1, cz + dz * r1, eps))
+        for i in range(n):
+            j = (i + 1) % n
+            faces.append((0, 1 + i, 1 + j))
+            tags.append("")
+            for k in range(1, len(rings)):
+                a, c = 1 + (k - 1) * n, 1 + k * n
+                faces.append((a + i, c + i, c + j, a + j))
+                tags.append("rim" if k == len(rings) - 1 else "")
+        g = Geo(pts, faces)
+        g.tag = tags
+        return front(g)
+
+    kw = dict(name="eye", angle=180, ao=0.0, occlude=False)
+    # eyeball: a fan of rings that is darker under the upper lid
+    pts, faces = [ball(ex, ez)], []
+    for k in (0.6, 1.0):
+        pts += [ball(lerp(ex, x, k), lerp(ez, z, k)) for x, z in ring]
+    for i in range(N):
+        j = (i + 1) % N
+        faces += [(0, 1 + i, 1 + j), (1 + i, 1 + N + i, 1 + N + j, 1 + j)]
+    b.add(front(Geo(pts, faces)), white, "Head", mirror=True, shade=0.52, grad=("z", 0.16, -0.30) if iris else ("z", 0.10, -0.05), **kw)
+    hi, lo = max(z for _, z in ring), min(z for _, z in ring)
     if iris:
-        ix = ex - 0.004
-        b.decal(P, clip_in(disc(ix, ez + 0.001, iris_r, 12)), iris, eps=0.0048, shade=0.5, **kw)
-        b.decal(P, clip_in(disc(ix, ez + 0.001, iris_r * 0.58)), pupil, eps=0.0058, shade=0.3, **kw)
-        b.decal(P, clip_in(disc(ix + 0.006, ez + 0.0075, 0.0042, 6)), "white", eps=0.0068, shade=1.0,
-                spread=(1.0,), origin=org)
-        b.decal(P, clip_in(disc(-ix + 0.006, ez + 0.0075, 0.0042, 6)) if False else
-                [(-(2 * ix - x) + 0.0, y) for x, y in clip_in(disc(ix + 0.006, ez + 0.0075, 0.0042, 6))],
-                "white", eps=0.0068, shade=1.0, spread=(1.0,), origin=org)
+        r = iris_r or 0.56 * (hi - lo)
+        ix, iz = ex - 0.0035, (hi + lo) / 2 + 0.05 * (hi - lo)
+        b.add(disc(ix, iz, (r * 0.62, r * 0.86, r), 12, 0.0008), {"": iris, "rim": iris}, "Head", mirror=True,
+              shade={"": 0.47, "rim": 0.10}, grad=("z", 0.30, -0.36), **kw)
+        b.add(disc(ix, iz, (r * 0.50,), 10, 0.0016), pupil, "Head", mirror=True, shade=0.15, **kw)
+        for s in (1, -1):  # both highlights sit on the same side, as if from one light
+            for dx, dz, k in ((0.34, 0.36, 0.25), (-0.34, -0.42, 0.13)):
+                g = disc(ix + s * dx * r, iz + dz * r, (k * r,), 6, 0.0024, 0.9)
+                if s < 0:
+                    g = front(Geo([V((2 * o.x - p.x, p.y, p.z)) for p in g.v], g.f))
+                b.add(g, "white", "Head", shade=1.0, **kw)
+
+    # lids: one closed ring of skin around the eye, thick above and thin below
+    def lids(i):
+        a = kit.TAU * i / N
+        u = max(0.0, math.sin(a))
+        return u, 0.0080 + 0.0070 * u, 0.0006 + 0.0050 * u
+    rows = [[], [], [], []]
+    crease = outline(0.0040, 0.0010)
+    for i in range(N):
+        u, w, h = lids(i)
+        x, z = ring[i]
+        d = V((x - ex, z - ez, 0)).normalized()
+        xo, zo = x + d.x * w, z + d.y * w
+        rows[0].append(V((xo, surf(xo, zo) + 0.0015, zo)) + o)
+        xc, zc = crease[i]
+        rows[1].append(V((xc, min(flat(xc, zc), surf(xc, zc)) - h, zc)) + o)
+        rows[2].append(V((x, flat(x, z) - h * 0.9, z)) + o)
+        xi, zi = x - d.x * 0.0012, z - d.y * 0.0012
+        rows[3].append(V((xi, flat(xi, zi) + 0.0050, zi)) + o)
+    pts = [p for r_ in rows for p in r_]
+    faces, tags = [], []
+    for k in range(3):
+        for i in range(N):
+            j = (i + 1) % N
+            faces.append((k * N + i, k * N + j, (k + 1) * N + j, (k + 1) * N + i))
+            tags.append("edge" if k == 2 else "" if i < N // 2 else "low")
+    g = Geo(pts, faces)
+    g.tag = tags
+    front(g)
+    lt = tone if lid_tone is None else lid_tone
+    b.add(g, lid_color or skin, "Head", mirror=True, name="eye", angle=75, ao=0.25, occlude=False,
+          shade={"": lt - 0.05, "low": tone + 0.01, "edge": max(0.05, lt - 0.32)})
+    # lash line along the edge of the upper lid, thicker towards the outer corner, with a short wing
+    n = N // 2
+    pts, faces = [], []
+    for i in range(n + 1):
+        x, z = ring[i]
+        d = V((x - ex, z - ez, 0)).normalized()
+        u = 1 - i / n  # 1 at the outer corner
+        w = 0.0030 * lash * (0.22 + 0.78 * smooth(0.0, 0.75, u))
+        _, _, h = lids(i)
+        wing = 0.0065 * lash if i == 0 else 0.0
+        x0, z0 = x - d.x * 0.0008, z - d.y * 0.0008
+        x1, z1 = x + d.x * w + wing * 0.8, z + d.y * w + wing * 0.75
+        pts += [V((x0, flat(x0, z0) - h - 0.0006, z0)) + o, V((x1, min(flat(x1, z1), surf(x1, z1)) - h - 0.0010, z1)) + o]
+        if i:
+            faces.append((2 * i - 2, 2 * i, 2 * i + 1, 2 * i - 1))
+    b.add(front(Geo(pts, faces)), "ink", "Head", mirror=True, shade=0.30, **kw)
+
     if brow:
         bt = math.radians(brow_tilt)
         pts = []
-        tree, _ = b.bvh(P)
-        for i, (u, h) in enumerate([(-1, 0.8), (-0.3, 1.0), (0.4, 0.85), (1.0, 0.25)]):
+        for u, h in ((-1, 0.75), (-0.45, 1.0), (0.25, 0.85), (0.75, 0.50), (1.1, 0.12)):
             x = ex + u * brow_w
-            z = brow_z + u * brow_w * math.sin(bt) - 0.006 * max(0, u) ** 2
-            hit = tree.ray_cast(V((x, -2, z)) + V((o.x, o.y, o.z)), V((0, 1, 0)))
-            p = hit[0] if hit[0] else V((x, -0.12, z)) + o
-            pts.append((p + V((0, -0.003, 0)), (brow_h * h, 0.0075 * max(0.5, h))))
-        g = sweep([p for p, _ in pts], [r for _, r in pts], sec=kit.section(6, 2.6), up=(0, -1, 0), sub=0)
+            z = brow_z + u * brow_w * math.sin(bt) - 0.010 * max(0, u - 0.2) ** 2
+            pts.append((V((x, surf(x, z) - 0.0015, z)) + o, (brow_h * h, 0.0068 * max(0.45, h))))
+        g = sweep([p for p, _ in pts], [r_ for _, r_ in pts], sec=kit.section(6, 2.6), up=(0, -1, 0), sub=0)
         b.add(g, brow, "Head", mirror=True, name="brow", angle=60, ao=0.3)
     if nose:
         nw, nd, nh = nose
-        nz = nose_z
-        ybase = -0.142
-        g = stitch([
-            [V((x * nw * 0.30, ybase + 0.012 - y * 0.010, nz + nh)) for x, y in NOSE],
-            [V((x * nw * 0.50, ybase + 0.004 - y * nd * 0.55, nz + nh * 0.55)) for x, y in NOSE],
-            [V((x * nw * 0.95, ybase + 0.004 - y * nd * 1.0, nz + nh * 0.12)) for x, y in NOSE],
-            [V((x * nw * 0.85, ybase + 0.004 - y * nd * 0.72, nz - 0.003)) for x, y in NOSE],
-        ]).move(o.x, o.y, o.z)
-        b.add(g, skin, "Head", name="nose", angle=60, ao=0.5, shade=0.56)
+        # half width, how far it stands out of the face, height: from between the brows down to the lip
+        prof = [(0.62, 0.00, nose_z + nh + 0.024), (0.50, 0.14, nose_z + nh * 0.78), (0.58, 0.50, nose_z + nh * 0.36),
+                (0.88, 1.00, nose_z + 0.004), (1.0, 0.84, nose_z - 0.005), (0.66, 0.12, nose_z - 0.0115)]
+        rings = []
+        for w, d, z in prof:
+            back = surf(0.0, z)
+            rings.append([V((x * nw * w, max(back, surf(abs(x * nw * w), z)) + 0.002 - y * (nd * d + 0.003), z)) + o for x, y in NOSE])
+        b.add(stitch(rings), skin, "Head", name="nose", angle=80, ao=0.35, shade=tone + 0.04)
     if mouth:
-        m = mouth
-        line = [(-m, mouth_z + smile), (-m * 0.5, mouth_z + smile * 0.15), (0, mouth_z), (m * 0.5, mouth_z + smile * 0.15),
-                (m, mouth_z + smile)]
-        b.strip(P, line, [0.0012, 0.0028, 0.0032, 0.0028, 0.0012], "ink", sub=1, eps=0.003, shade=0.55, origin=org)
-        lw = 0.6
-        b.strip(P, [(-m * lw, mouth_z - 0.009), (0, mouth_z - 0.0115), (m * lw, mouth_z - 0.009)],
-                [0.001, 0.0045 if lips else 0.0028, 0.001], lips or skin, sub=2, eps=0.0022, shade=0.42 if lips else 0.30,
-                origin=org)
+        cols = [(-1.0, 0.0), (-0.62, 0.72), (-0.22, 1.0), (0.0, 0.86), (0.22, 1.0), (0.62, 0.72), (1.0, 0.0)]
+        pts, faces, tags = [], [], []
+        for u, k in cols:
+            x, zc = u * mouth, mouth_z + smile * abs(u) ** 1.7
+            uh, lh = 0.0062 * full * k, 0.0088 * full * (1 - u * u) ** 0.7
+            for z, out in ((zc + uh + 0.0008, 0.0002), (zc + uh * 0.45 + 0.0008, 0.0036 * full * k + 0.0012), (zc + 0.0008, 0.0006),
+                           (zc - 0.0008, 0.0006), (zc - lh * 0.45 - 0.0008, 0.0052 * full * (1 - u * u) + 0.0012), (zc - lh - 0.0010, 0.0002)):
+                pts.append(V((x, surf(x, z) - out - 0.0008, z)) + o)
+        for i in range(len(cols) - 1):
+            for k in range(5):
+                a = i * 6 + k
+                faces.append((a, a + 1, a + 7, a + 6))
+                tags.append(("up", "up", "line", "low", "low")[k])
+        g = Geo(pts, faces)
+        g.tag = tags
+        front(g)
+        lc = lips or skin
+        b.add(g, {"": lc, "line": lc}, "Head", name="mouth", angle=75, ao=0.0, occlude=False,
+              shade={"up": (0.40 if lips else tone - 0.16), "low": (0.56 if lips else tone - 0.06), "line": 0.02})
+        x = mouth * 1.02  # the corners: a short dark tuck
+        b.strip(P, [(-x - 0.004, mouth_z + smile + 0.0025), (-x + 0.006, mouth_z + smile * 0.8)], [0.0006, 0.0014], lc, sub=0, eps=0.0022, shade=0.08, origin=(o.x, o.y - 1, o.z))
+        b.strip(P, [(x - 0.006, mouth_z + smile * 0.8), (x + 0.004, mouth_z + smile + 0.0025)], [0.0014, 0.0006], lc, sub=0, eps=0.0022, shade=0.08, origin=(o.x, o.y - 1, o.z))
     if ears:
         g = sweep([(0.126, 0.012, 0.080), (0.140, 0.020, 0.095), (0.150, 0.030, 0.128), (0.140, 0.034, 0.150)],
                   [(0.010, 0.008), (0.020, 0.012), (0.024, 0.012), (0.010, 0.008)], n=7, up=(1, 0, 0))

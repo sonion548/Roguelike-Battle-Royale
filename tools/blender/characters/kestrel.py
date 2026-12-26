@@ -224,10 +224,10 @@ def build():
     rows_h = head_rows(w=0.95, jaw=0.80, chin=0.000)
     hd = b.add(skull(rows_h, n=18).move(*H), "skin_brown", "Head", name="head", angle=180, grad=("z", -0.04, 0.05))
     # falcon cheek marks, painted before the eyes
-    b.strip([hd, hd], [(0.050, 0.098), (0.057, 0.060), (0.052, 0.022)], [0.012, 0.010, 0.002], "charcoal", origin=(H.x, H.y - 1, H.z), mirror=True,
-            eps=0.0015, shade=0.4)
-    add_face(b, B, hd, iris="gold", brow="charcoal", skin="skin_brown", size=(0.034, 0.0235), tilt=11, brow_tilt=14, brow_h=0.0085, lash=1.6,
-             mouth=0.026, smile=0.006, nose=(0.015, 0.024, 0.045), lips="wine", lid=0.30, iris_r=0.0215, brow_z=0.166)
+    b.strip([hd, hd], [(0.052, 0.080), (0.055, 0.066), (0.056, 0.052), (0.054, 0.036), (0.050, 0.018)], [0.011, 0.0105, 0.009, 0.006, 0.0012], "charcoal", origin=(H.x, H.y - 1, H.z), mirror=True,
+            eps=0.0028, shade=0.4)
+    add_face(b, B, hd, iris="gold", brow="charcoal", skin="skin_brown", size=(0.0400, 0.0325), tilt=9, lid=0.24, lash=1.1, brow_tilt=13, brow_h=0.0085, brow_z=0.171,
+             mouth=0.032, smile=0.006, nose=(0.017, 0.021, 0.044), lips="wine")
     hair(b, B, rows_h)
     bow(b, B)
     arrow(b, B)

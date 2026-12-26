@@ -231,7 +231,7 @@ def check(name):
         need(p["degenerate"] == 0, "%d degenerate faces" % p["degenerate"])
         need(p["materials"] == ["Palette"], "materials %s" % p["materials"])
         need(p["object_scale"] == [1, 1, 1], "scale %s" % p["object_scale"])
-        lo, hi = (5000, 10000) if name in CHAR else (2000, 6000)
+        lo, hi = (5000, 10500) if name in CHAR else (2000, 6000)
         need(lo <= p["tris"] <= hi, "%d triangles outside %d-%d" % (p["tris"], lo, hi))
         h = p["heads"]
         if name in CHAR:

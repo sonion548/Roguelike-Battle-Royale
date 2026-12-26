@@ -161,14 +161,14 @@ def build():
     # ---- head ------------------------------------------------------------
     add_neck(b, B, "charcoal", shade=0.5, r=(0.056, 0.050, 0.052))
     rows = head_rows(w=0.96, jaw=0.80, chin=0.002)
-    hd = b.add(skull(rows, n=20).move(*H), "skin_pale", "Head", name="head", angle=180, shade=0.44, grad=("z", -0.04, 0.05))
+    hd = b.add(skull(rows, n=20, profile=0.35).move(*H), "skin_pale", "Head", name="head", angle=180, shade=0.44, grad=("z", -0.04, 0.05))
     # half mask over nose and jaw
     mr = [(r[0], r[1] + 0.009, r[2] - 0.010, r[3] + 0.004, r[4]) for r in kit.refine(rows, 1) if r[0] < 0.092]
     mr[-1] = (0.086,) + mr[-1][1:]
     b.add(shell(mr, n=20, lip=0.008, depth=0.006).map(lambda p: V((p.x, p.y - 0.020 * math.exp(-(p.x / 0.028) ** 2 - ((p.z - 0.060) / 0.040) ** 2), p.z + 0.020 *
           math.exp(-(p.x / 0.030) ** 2) * smooth(0.05, 0.086, p.z)))).move(*H), {"": "ink", "in": "ink"}, "Head", name="head", angle=60, shade=0.72, grad=("z", -0.1, 0.12))
-    add_face(b, B, hd, white="white", iris="e_violet", brow="hair_black", skin="skin_pale", size=(0.035, 0.0225), tilt=13, brow_tilt=17, brow_h=0.009, brow_z=0.164, lash=2.1,
-             mouth=0, nose=None, ears=False, lid=0.34, iris_r=0.0205, eye=(0.054, 0.122))
+    add_face(b, B, hd, iris="crystal_violet", brow="hair_black", skin="skin_pale", size=(0.0405, 0.0320), tilt=12, lid=0.34, lash=1.35, brow_tilt=16, brow_h=0.009, brow_z=0.169,
+             mouth=0, nose=None, ears=False, eye=(0.054, 0.120), tone=0.44)
     b.strip([hd], [(0.030, 0.222), (0.044, 0.190), (0.050, 0.160)], [0.0008, 0.0030, 0.0012], "crystal_red", origin=(H.x, H.y - 1, H.z), eps=0.0025, shade=0.7)
     # hair under the hood
     b.add(cap(rows, 0.010, lambda a: 0.225 if math.degrees(a) < 55 else lerp(0.225, 0.02, smooth(55, 95, math.degrees(a))), n=18, thick=0.012).move(*H), {"": "hair_black", "in": "ink"},

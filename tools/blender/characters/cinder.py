@@ -191,8 +191,8 @@ def build():
     add_neck(b, B, "coal", shade=0.5)
     rows = head_rows(w=0.97, jaw=0.90, chin=0.006)
     hd = b.add(skull(rows, n=22).move(*H), "coal", "Head", name="head", angle=180, shade=0.62, grad=("z", -0.04, 0.08))
-    add_face(b, B, hd, white="e_yellow", iris=None, brow="ink", skin="coal", ear_color="coal", size=(0.034, 0.021), tilt=14, brow_tilt=22, brow_h=0.0105, brow_z=0.160,
-             lash=1.6, mouth=0.030, smile=0.005, nose=(0.016, 0.028, 0.050), lid=0.35)
+    add_face(b, B, hd, white="e_yellow", iris=None, brow="ink", skin="coal", ear_color="coal", size=(0.0390, 0.0270), tilt=13, lid=0.52, lash=0.9, pop=0.75, brow_tilt=20, brow_h=0.0105,
+             brow_z=0.162, mouth=0.033, smile=0.005, nose=(0.016, 0.028, 0.050), tone=0.62)
     ho = (H.x, H.y - 1, H.z)
     for line, wd in (([(0.030, 0.240), (0.046, 0.205), (0.036, 0.180), (0.052, 0.150)], [0.001, 0.0045, 0.005, 0.003]),
                      ([(0.060, 0.096), (0.068, 0.070), (0.056, 0.046), (0.064, 0.018), (0.052, -0.008)], [0.004, 0.0055, 0.0045, 0.004, 0.001]),
