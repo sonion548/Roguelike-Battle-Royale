@@ -233,7 +233,7 @@
 //                                     often the bonus adds up; flat 0 = extra damage for the first enemy it hits, once per cast
 //   imbue {slot, dur, onHit []}       hits of that slot also do this for a while
 //   double {slot, dur, mul 0.6}       that slot casts twice for a while
-//   extend {id, sec, max}             lengthens a friendly status you have     prolong {sec, max}  the running buff itself
+//   extend {id, sec, max}             lengthens a friendly status you have     prolong {sec, max, slot -1}  the running buff itself (slot: the one of that slot, from another ability's hit)
 //   ward {dur, r 2, n 0, reflect 0}   stops n enemy projectiles (0 = all) near you; reflect: thrown back at that multiple
 //   oath {dur, r 14, share}           you take that share of your allies' damage
 //   stride {dur, metres 4, onStep []}  runs onStep each time you have moved that far
@@ -362,7 +362,7 @@ export const EFFECTS = {
   imbue: { slot: 0, dur: 3, onHit: [] },
   double: { slot: 0, dur: 5, mul: 0.6 },
   extend: { id: 'power', sec: 0.5, max: 8 },
-  prolong: { sec: 0.2, max: 4 },
+  prolong: { sec: 0.2, max: 4, slot: -1 },
   ward: { dur: 2, r: 2, n: 0, reflect: 0 },
   oath: { dur: 4, r: 14, share: 0.35 },
   stride: { dur: 5, metres: 4, onStep: [] },
@@ -1589,6 +1589,16 @@ export function castBlink(m, c) {
 function castBuff(m, c) {
   const p = c.p;
   // Casting it again replaces the running one; an echo (Echo Bell) burns next to it.
+  if (c.echo && !c.P.dps && !c.P.endDmg && c.P.r === 0) {
+    // nothing that could burn twice: the echo makes the running one last longer
+    const a = p.auras.find((q) => !q.e && q.c.spec.id === c.spec.id);
+    if (a) {
+      const more = c.P.dur * c.mul;
+      a.left += more;
+      for (const id of ['swift', 'haste']) if (hasStatus(p, id) && p.st[STATUS_IDS.indexOf(id)].slot === c.slot) p.st[STATUS_IDS.indexOf(id)].t = Math.max(p.st[STATUS_IDS.indexOf(id)].t, a.left);
+      return;
+    }
+  }
   if (!c.echo) for (let i = 0; i < p.auras.length; i++) if (!p.auras[i].e && !p.auras[i].c.echo && p.auras[i].c.spec.id === c.spec.id) p.auras.splice(i--, 1);
   p.auras.push({ c, left: c.P.dur, tick: 0, t: 0, soak: 0, e: null });
 }
@@ -2127,12 +2137,14 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       break;
     }
     case 'prolong': {
-      const a = c.aura;
+      const a = c.aura || (p.isPlayer && e.slot >= 0 && p.auras.find((q) => !q.e && q.c.slot === e.slot));
       if (!a || !a.c || (a.more || 0) >= e.max) break;
       a.more = (a.more || 0) + e.sec;
       a.left += e.sec;
       for (const id of ['swift', 'haste', 'power', 'regen']) if (hasStatus(p, id) && p.st[STATUS_IDS.indexOf(id)].slot === a.c.slot) p.st[STATUS_IDS.indexOf(id)].t += e.sec;
       if (p.twice && p.twice.until > m.time) p.twice.until += e.sec;
+      if (e.slot >= 0) for (const q of p.imbues || []) if (q.until > m.time) q.until += e.sec;
+      if (e.slot >= 0 && p.ward && p.ward.until > m.time) p.ward.until += e.sec;
       break;
     }
     case 'ward':
@@ -2142,7 +2154,11 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       if (p.isPlayer) for (const u of m.teams[p.team].members) if (u !== p) u.oath = { by: p, until: m.time + lasting(e, c), r: e.r, share: e.share, slot: c.slot };
       break;
     case 'stride':
-      if (p.isPlayer) p.auras.push({ c: subCtx(c, e.P, x, y, z), left: lasting(e, c), tick: 0, e, on: null, from: p.travelled });
+      if (p.isPlayer) {
+        const old = p.auras.find((q) => q.e === e && !q.on); // a second one only lasts longer, it does not count twice
+        if (old) old.left = Math.max(old.left, lasting(e, c));
+        else p.auras.push({ c: subCtx(c, e.P, x, y, z), left: lasting(e, c), tick: 0, e, on: null, from: p.travelled });
+      }
       break;
     case 'step': {
       if (p.dash || p.sm & M_ROOT) break;

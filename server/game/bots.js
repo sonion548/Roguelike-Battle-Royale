@@ -1091,6 +1091,10 @@ export class BotBrain {
     if (u.isMonster && !kit.melee) ideal = Math.min(ideal, 14);
     // Hit or Stand goes off around him: walk in while it is ready or running
     if (p.luck && kit.slots[3].kind === 'stand' && u.isPlayer && (p.luck.stand || (d < 14 && p.charges[3] > 0 && p.hp > p.maxHp * 0.4))) ideal = Math.min(ideal, 4.5);
+    // A secondary that only reaches a few metres: go in while it is ready and health allows, then back out
+    const near = kit.slots[1];
+    this.dive = !kit.melee && near.offense && near.reach < 11 && ['cone', 'nova', 'melee'].includes(near.kind) && p.charges[1] > 0 && p.hp > p.maxHp * 0.4 && d < 20;
+    if (this.dive) ideal = Math.min(ideal, near.reach * 0.7);
     const gap = d - (u.radius - 0.5);
     this.sideT -= dt;
     if (this.sideT <= 0) {
@@ -1211,6 +1215,7 @@ export class BotBrain {
     const hp = p.hp / p.maxHp;
     const real = u.isPlayer;
     const hurtNow = t - p.lastHurt < 1.2;
+    const near = kit.slots[1];
     const tough = u.isMonster && (u.maxHp > 200 || (u.camp && u.camp.alive >= 3));
     for (let q = 3; q >= 0; q--) {
       const k = kit.slots[q];
@@ -1241,7 +1246,7 @@ export class BotBrain {
       if (k.move) {
         if (p.sm & M_ROOT) continue;
         // Close the gap, land on them, or side-step.
-        const chase = kit.melee && gap > main.reach + 2 && gap < k.move + main.reach + 1 && (real || tough);
+        const chase = this.dive ? real && gap > near.reach && gap < k.move + near.reach * 0.7 : kit.melee && gap > main.reach + 2 && gap < k.move + main.reach + 1 && (real || tough);
         const slamIt = k.offense && gap < k.reach && gap > 2 && (kit.melee || k.slot !== 2 || gap < 7) && (real || tough);
         if (c.vis && (chase || slamIt) && (k.dmg < 2 || on)) {
           i.mx = nx;
@@ -1249,7 +1254,7 @@ export class BotBrain {
           const over = kit.melee && !k.ground ? 1 : 0;
           return this.press(k, c.x + nx * over + (u.vx || 0) * k.delay * 0.5 * this.skill, c.y + 0.4, c.z + nz * over + (u.vz || 0) * k.delay * 0.5 * this.skill);
         }
-        const crowded = !kit.melee && gap < Math.min(6, this.ideal * 0.5);
+        const crowded = !kit.melee && !this.dive && gap < Math.min(6, this.ideal * 0.5);
         if ((hurtNow && real && rng.chance(0.05 + 0.1 * this.skill)) || (crowded && rng.chance(0.25))) {
           let x = nz * this.side - nx * (crowded ? 1.2 : 0.2);
           let z = -nx * this.side - nz * (crowded ? 1.2 : 0.2);

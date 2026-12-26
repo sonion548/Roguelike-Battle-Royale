@@ -21,6 +21,8 @@ Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What
   upgrades add stronger, unique cards for good. A card he owns once comes once per magazine. Reloading shuffles. Every card has its own
   effect. The rest of the kit is chance-based too. Full design: `docs/design/blackjack.md`.
 - Melee main attacks: the owner left it to us. Decided: Warden and Nyx keep melee, each with a ranged alternate.
+- 26 December: "give nyx a remodel, her model looks terrible, make sure you use the 3d modelling skills", and when the jobs in section 8 are done, find
+  more work to do.
 - 26 December: "I like the character models but the faces look really weird." The faces were rebuilt the same day (section 6).
 
 **Everything around it**

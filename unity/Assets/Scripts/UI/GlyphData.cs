@@ -60,6 +60,10 @@ namespace Game
             { "warden_oathbanner", "F M 5 2 L 7.4 2 L 7.4 22 L 5 22 Z|F M 8.6 3 L 21 3 L 17 8.5 L 21 14 L 8.6 14 Z" },
 
             // ---- Kestrel
+            { "kestrel_rattlebow", "S M 4 3 Q 15 5 16 20|S M 4 3 L 16 20|F M 22 5 L 15.4 6 L 19.6 10.4 Z|S M 10 15 L 18 8|F M 22 13 L 16.4 13.4 L 19.6 17.6 Z|S M 8 21 L 18 15.6" },
+            { "kestrel_headwind", "S M 2 8 L 13 8 Q 17 8 17 5 Q 17 2.6 14.6 2.6|S M 2 12.5 L 20 12.5|S M 2 17 L 12 17 Q 16 17 16 19.4 Q 16 21.6 13.8 21.6|F M 23 12.5 L 17.6 8.6 L 17.6 16.4 Z" },
+            { "kestrel_kitejump", "F M 14 2 L 21 9 L 12 14 L 8 6 Z|S M 12 14 Q 14 18 9 18 Q 5 18 5 22|K M 14 2 L 12 14|S M 2 12 L 6 9" },
+            { "kestrel_fullgale", "S M 12 12 Q 12 8 15 8 Q 19 8 19 12.4 Q 19 18 12.6 18 Q 5 18 5 11 Q 5 3 13 3 Q 18 3 21 6|F O 12 12 2.2|S M 8 22 L 17 22" },
             { "kestrel_longshot", "S M 5 2.6 Q 19 5 21.4 19|S M 5 2.6 L 21.4 19|F M 2 22 L 4 14.6 L 9.4 20 Z|S M 4 20 L 14.4 9.6" },
             { "kestrel_volley", "S M 4 20 L 9 7|S M 12 21 L 12 7|S M 20 20 L 15 7|F M 8 2 L 11.6 7.4 L 6.4 6.6 Z|F M 12 1.6 L 14.4 7 L 9.6 7 Z|F M 16 2 L 17.6 6.6 L 12.4 7.4 Z" },
             { "kestrel_windstep", "F M 8 3 Q 22 4 21 17 Q 17 9 8 9 Z|S M 2 13 L 9 13|S M 4 17 L 13 17|S M 8 21 L 17 21" },

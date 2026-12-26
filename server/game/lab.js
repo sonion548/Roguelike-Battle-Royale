@@ -32,7 +32,7 @@ import { recompute } from './stats.js';
 
 const LAB_MODE = { ...MODES.solo, id: 'solo', map: 'arena', players: 6 };
 const BUTTON = [BTN.PRIMARY, BTN.SECONDARY, BTN.UTILITY, BTN.SPECIAL];
-export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel', 'tease', 'flee'];
+export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel', 'tease', 'flee', 'skirmish'];
 
 export function charOf(abilityId) {
   return CHAR_IDS.find((c) => CHARACTERS[c].abilities.some((l) => l.some((a) => a.id === abilityId)));
@@ -112,7 +112,8 @@ export function runScene(lab, scene, slot, secs = 10) {
   const duel = scene === 'duel';
   const tease = scene === 'tease';
   const flee = scene === 'flee';
-  const lone = scene === 'lone' || duel || tease || flee;
+  const skirmish = scene === 'skirmish'; // an archer's fight: 28 m apart, sidestepping and jumping, with the primary all the time
+  const lone = scene === 'lone' || duel || tease || flee || skirmish;
   const foeX = scene === 'far' ? [12.5, 14.5, 18, 24] : [2.4, 2.9, 5, 7.8];
   const foeHp = scene === 'finish' ? [0.15, 0.2, 0.1, 0.3] : [1, 1, 1, 1];
   const roam = scene === 'roam';
@@ -126,7 +127,7 @@ export function runScene(lab, scene, slot, secs = 10) {
     foes.forEach((f, i) => {
       const hp = foeHp[(i + turn) % 4];
       f.respawnAt = hp;
-      if (lone) place(m, f, i ? 40 : -8, i ? 30 + i * 3 : 0, hp);
+      if (lone) place(m, f, i ? 40 : skirmish ? 16 : -8, i ? 30 + i * 3 : 0, hp);
       else place(m, f, -12 + foeX[i], [0, 1.7, -1.5, 1.2][i], hp);
     });
     turn++;
@@ -154,7 +155,7 @@ export function runScene(lab, scene, slot, secs = 10) {
       a.input.mx = Math.sin(inp.yaw);
       a.input.mz = Math.cos(inp.yaw);
     }
-    if (lone && !flee && Math.hypot(a.x - me.x, a.z - me.z) > 3) {
+    if (lone && !flee && !skirmish && Math.hypot(a.x - me.x, a.z - me.z) > 3) {
       inp.mx = Math.sin(inp.yaw);
       inp.mz = Math.cos(inp.yaw);
     }
@@ -168,6 +169,13 @@ export function runScene(lab, scene, slot, secs = 10) {
       inp.az -= Math.sin(inp.yaw) * (slot === 2 ? 14 : 3);
     }
     inp.btn = strike ? BTN.PRIMARY : slot < 0 || (tease && (i % 25 !== 24 || step === 1 || step === 2)) || (flee && i % 50 !== 3) ? 0 : typeof slot === 'number' ? BUTTON[slot] : slot.reduce((s, k) => s | BUTTON[k], 0);
+    if (skirmish) {
+      const side = Math.floor(i / 30) % 2 ? 1 : -1;
+      inp.mx = Math.cos(inp.yaw) * side;
+      inp.mz = -Math.sin(inp.yaw) * side;
+      inp.jump = i % 24 < 2;
+      inp.btn = BTN.PRIMARY | (slot === 0 ? (i % 60 === 30 ? BTN.UTILITY : 0) : i % 20 < 2 ? BUTTON[slot] : 0);
+    }
     const px = me.x;
     const pz = me.z;
     const fp = foes.map((f) => [f.x, f.z]);
@@ -192,7 +200,7 @@ export function runScene(lab, scene, slot, secs = 10) {
     if (duel && i % 12 === 0) hurt(m, a, me, 7, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (o.damage > 0 && !o.firstHit) o.firstHit = i * DT;
     // (never in the middle of a dash or leap: it would not land)
-    if (roam ? i === 120 : i % 50 === 0) due = true;
+    if (roam ? i === 120 : i % (skirmish ? 100 : 50) === 0) due = true;
     if (due && (roam || !me.dash)) {
       reset();
       due = false;

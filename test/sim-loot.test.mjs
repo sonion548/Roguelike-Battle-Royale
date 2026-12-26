@@ -1,7 +1,7 @@
 // What every reworked item promises in its text, measured in the simulation, and how loot and chests hand it out.
 import assert from 'node:assert/strict';
 import { CHARACTERS, CHAR_IDS, ITEMS, ITEM_IDS } from '../shared/data/index.js';
-import { applyStatus, hit, hurt, speedMul, statusPower } from '../server/game/combat.js';
+import { applyStatus, hasStatus, hit, hurt, speedMul, statusPower } from '../server/game/combat.js';
 import { runHooks } from '../server/game/items.js';
 import { spawnProjectile } from '../server/game/entities.js';
 import { spawnMonster } from '../server/game/monsters.js';
@@ -33,6 +33,7 @@ for (const char of CHAR_IDS) {
       let heal = 0;
       let hidden = 0;
       let barrier = 0;
+      let quick = 0; // a special that only makes you faster
       let pressed = false;
       foe.maxHp = mate.maxHp = 1e6;
       foe.hp = 1e6;
@@ -48,11 +49,12 @@ for (const char of CHAR_IDS) {
         aim(me, foe, !pressed ? BTN.SPECIAL : ability.params.mirror ? BTN.PRIMARY : 0); // a shadow only repeats what I do
         pressed = true;
         me.cds[3] = 99;
+        quick += hasStatus(me, 'swift') ? 0.05 : 0;
         hidden += me.sm & (1 << 13) ? 0.05 : 0;
         barrier = me.rec.barrier || 0;
       });
       heal = (me.rec.healing || 0) - before;
-      return { harm, heal, hidden, barrier };
+      return { harm, heal, hidden, barrier, quick: harm + heal + hidden + barrier > 0 ? 0 : quick };
     };
     const a = total(false);
     const b = total(true);

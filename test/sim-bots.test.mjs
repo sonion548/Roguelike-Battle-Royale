@@ -155,8 +155,8 @@ test('abilities that want a second press get one', () => {
 
 test('nobody shoots before they had time to react', () => {
   const times = [];
-  for (let k = 0; k < 12; k++) {
-    const m = scene([{ x: 0, z: -10, aggression: 1, skill: k / 11 }, { char: 'warden', x: 0, z: 8 }], { at: 400 });
+  for (let k = 0; k < 36; k++) {
+    const m = scene([{ x: 0, z: -10, aggression: 1, skill: (k % 12) / 11 }, { char: 'warden', x: 0, z: 8 }], { at: 400 });
     const [a, b] = m.players;
     weak(b);
     face(a, b);
@@ -164,7 +164,7 @@ test('nobody shoots before they had time to react', () => {
   }
   say('first shot after', times.map((t) => t.toFixed(2)).join(' '));
   assert.ok(Math.min(...times) >= 0.25, `fastest ${Math.min(...times)}`);
-  assert.ok(times.filter((t) => t < 3).length >= 8, 'but most do notice someone in front of them');
+  assert.ok(times.filter((t) => t < 3).length >= 24, 'but most do notice someone in front of them');
 });
 
 test('walls hide people', () => {
