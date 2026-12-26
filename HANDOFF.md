@@ -3,11 +3,17 @@
 Written 26 December 2026. Branch: `claude/charming-ritchie-m2gdu8`, which continues `claude/pensive-brahmagupta-02bii0` (no pull request; the owner hasn't asked for one).
 Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (next: line 2).
 
-## 0. Work in progress (26 December, evening)
+## 0. The 250 items (26 December)
 
-The owner wants far more than 100 items. Done: **250 items on the server** (texts `shared/data/items.js`, behaviour `server/game/itemsMore.js`, `test/sim-items.test.mjs`).
-Left, in this order: a picture per new item in `tools/icons/items.txt`, from which both the icon and the model are made; critic; Unity build with `tools/dev/unity.sh Run`
-(the build in `public/unity` is older than the 250 items and the upgrade icons); then the rest of job 18 (five modes, frame rate, download size, balance).
+The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 epic, 43 legendary).
+
+- Texts and flat stats `shared/data/items.js`; behaviour of the 213 new ones `server/game/itemsMore.js` (short forms explained at its top), shared helpers `itemTools.js`; tests `test/sim-items.test.mjs`.
+- **One picture per item** in `tools/icons/items.txt` gives the icon (`tools/icons/build.py`) and, for items without a hand-made model in `props/items.py`,
+  the 3D model (`tools/blender/props/drawn.py`, at most 900 triangles). A new item = a row in `items.js`, a hook, a picture, then `build.py`, `build_props.py <id>` and a Unity build.
+- Balance: measured in the lab, damage gained rises with the rarity. Characters: 200 bot duels per pair, every character wins 48 to 52% of its matches; single pairings still lean
+  (Kestrel beats Warden 76%, Nyx beats Maren 75%, Warden beats Nyx 69%).
+- **R reloads for Blackjack, his special is on F** (owner's wish; `Controls.Magazine`); everybody else keeps R for the special.
+- The five modes were played in the browser build on 26 December without an error.
 
 ## 1. What the owner asked for
 
@@ -58,7 +64,7 @@ Left, in this order: a picture per new item in `tools/icons/items.txt`, from whi
 | Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
 | Props, chests, deployables | made | 14 models to redo |
 | Unity client | all seven characters playable in the browser | polish |
-| Icons and models | all 37 items, all 672 upgrades (own full-colour icon each), all 45 cards | critic for upgrade icons and cards |
+| Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | critic for upgrade icons and cards |
 | Sounds | first set in `unity/Assets/Audio`, Blackjack's too | a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
 
@@ -228,7 +234,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 18. **Security review: done 26 December**, nothing to fix. Read: accounts, sessions, limits, connections, message checks, SQL, file serving. Tried against a running server: paths out of
     `public`, odd JSON, `__proto__` and unknown names in every message, oversized and binary messages, floods, another site's address: all refused, the server kept running. `npm audit` is clean.
     Not covered: a real attack with many addresses at once, and the settings of the host itself.
-    Left: frame rate on a weak laptop, download size (16 MB), a full playtest of all five modes, balance over many matches.
+    Left: frame rate on a weak laptop (needs a real one), download size (17 MB with 250 items), counters between single characters.
 
 ## 9. Things that went wrong before
 
