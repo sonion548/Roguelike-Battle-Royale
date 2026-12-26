@@ -36,12 +36,12 @@ export const CARDS = {
   crowns_J: card('Jack of Crowns', 'crowns', 'J', 10, 4, '160% damage and one of three pranks: 35% burning per second for 3s, a stun of 0.6s, or a throw into the air.', x(1.6, { onHit: [{ do: 'luck', what: 'prank' }] })),
   crowns_Q: card('Queen of Crowns', 'crowns', 'Q', 10, 4, '140% damage and turns your next card to gold: it is thrown twice.', x(1.4, { onHit: [{ do: 'luck', what: 'goldnext' }] })),
   crowns_K: card('King of Crowns', 'crowns', 'K', 10, 4, '160% damage, and 40% more for every Crown that has hit before it in this magazine.', x(1.6), 'king'),
-  crowns_A: card('Ace of Crowns', 'crowns', 'A', 11, 4, '160% damage and brings the next Crown to the top of your deck. If none is left, it deals 100% more.', x(1.6, { onHit: [{ do: 'luck', what: 'crown', dmg: 1 }] })),
+  crowns_A: card('Ace of Crowns', 'crowns', 'A', 11, 4, '160% damage and brings the next Crown to the top of your deck. If none is left, it deals 260% instead.', x(1.6, { onHit: [{ do: 'luck', what: 'crown', dmg: 1 }] })),
   clubs_A: card('Ace of Clubs', 'clubs', 'A', 11, 4, '220% damage, counts 1 or 11, whichever brings you closer to 21.', x(2.2), 'ace'),
 
   // ---- cards that come with the upgrades of everything else
   diamonds_2: card('Two of Diamonds', 'diamonds', '2', 2, 1, '120% damage, takes 0.8s off the cooldown of your secondary.', x(1.2, { onHit: [{ do: 'cd', slot: 1, sec: 0.8, icd: 0.05 }] })),
-  clubs_2: card('Two of Clubs', 'clubs', '2', 2, 1, '145% damage and pins the enemy to the spot for 0.4s. If it was stunned or pinned within the last 3s, 40% more damage instead.', x(1.45, { onHit: [{ do: 'luck', what: 'pin', n: 0.4, dmg: 0.4 }] })),
+  clubs_2: card('Two of Clubs', 'clubs', '2', 2, 1, '145% damage and pins the enemy to the spot for 0.4s, or 185% damage if it was stunned or pinned within the last 3s.', x(1.45, { onHit: [{ do: 'luck', what: 'pin', n: 0.4, dmg: 0.4 }] })),
   hearts_6: card('Six of Hearts', 'hearts', '6', 6, 1, '110% damage, heals you for 2.5% of your maximum health and gives 25% speed for 2s.', x(1.1, { onHit: [{ do: 'heal', pct: 0.025 }, { do: 'buff', id: 'haste', dur: 2, power: 0.25 }] })),
   spades_3: card('Three of Spades', 'spades', '3', 3, 1, 'splits into three slivers of 55% damage each.', x(0.55, { set: { count: 3, spread: 7 } })),
   diamonds_8: card('Eight of Diamonds', 'diamonds', '8', 8, 1, '125% damage with 30% more critical chance, and it swerves after enemies.', x(1.25, { set: { homing: 5 }, add: { critAdd: 0.3 } })),
@@ -113,7 +113,7 @@ export default {
       },
       {
         id: 'blackjack_draw', name: 'Three-Card Draw', slot: 0, cd: 1.65, charges: 1, kind: 'deal', unlock: 'blackjack_ach0',
-        desc: 'Throw three cards of your deck at once in a narrow fan, as a poker hand. A pair makes all three 20% stronger, a flush 35%, a straight 45%, three of a kind 70%, a straight flush 100%. If fewer than three cards are left, they follow sooner. The deck is shuffled anew when it is empty, which takes 1.8s. For every card you own above eight, all your cards deal 2% more damage and the bonus of every hand grows by 1%. No single card takes more than 75% of a player\'s maximum health.',
+        desc: 'Throw three cards of your deck at once in a narrow fan, as a poker hand. Pair +20% damage, flush 35%, straight 45%, three of a kind 70%, straight flush 100%. Every card you own above eight adds 2% to all your cards and 1% to every hand. Below three cards the rest follow sooner; an empty deck takes 1.8s to shuffle. A card takes 75% of a life at most.',
         params: { ...DEAL, grow: 0.02, hand: 3, spread: 4, range: 34, growHand: 0.01 },
         upgrades: {
           1: [
@@ -258,7 +258,7 @@ export default {
     [
       {
         id: 'blackjack_jackpot', name: 'Jackpot', slot: 3, cd: 22, charges: 1, kind: 'reels',
-        desc: 'Three reels spin and stop within 0.9s, then every symbol strikes where you aim. One of a kind deals 150% damage, a pair 360%, three the jackpot: 750%.\nBomb: an explosion in 4m.\nBolt: lightning that jumps on.\nCrown: seeking crowns, and 10% more damage for 4s (24%, 50%).\nHeart: a burst in 8m for half the damage that heals you for 5% of your maximum health (12%, 25%); what you cannot use becomes barrier.\nIt cannot crit, and no spin takes more than 75% of a player\'s maximum health.',
+        desc: 'Three reels spin for 0.9s, then every symbol strikes where you aim. One of a kind 150% damage, a pair 360%, three the jackpot: 750%.\nBomb: an explosion in 4m.\nBolt: lightning that jumps on.\nCrown: seeking crowns, and 10% more damage for 4s (24%, 50%).\nHeart: half damage in 8m, heals 5% of your maximum health (12%, 25%); the excess becomes barrier.\nNever crits; takes 75% of a life at most.',
         params: { range: 40, lock: 0.2, critAdd: -9, pay: 1.5 },
         upgrades: {
           1: [
@@ -285,7 +285,7 @@ export default {
       },
       {
         id: 'blackjack_stand', name: 'Hit or Stand', slot: 3, cd: 18, charges: 1, kind: 'stand', unlock: 'blackjack_ach3',
-        desc: 'Draw two number cards; press again for one more. You take 30% less damage while you play. Wait 1.3s and you stand: a blast around you that grows with the total, from 180% in 7m up to 500% in 9m for 20. Exactly 21 deals 650% and stuns for 0.8s. If the blast misses the enemy you aim at, up to 34m away, your cards fly at it for half as much. Over 21 you are bust: 180%, and a barrier of 14% of your maximum health. At the limit or above it the hand ends by itself. Enemies see the total. It cannot crit, and no hand takes more than 75% of a player\'s maximum health.',
+        desc: 'Draw two number cards; press again for another. After 1.3s you stand: a blast that grows with your total, from 180% in 7m to 500% in 9m at 20. Exactly 21: 650% and a stun of 0.8s. Over 21 you are bust: 180% and a barrier of 14% of your maximum health. A target out of the blast gets your cards thrown at it for half. While you play you take 30% less damage. Never crits; takes 75% of a life at most.',
         params: { dmg: 1.8, r: 7, lock: 0.15, critAdd: -9, knock: 5 },
         upgrades: {
           1: [

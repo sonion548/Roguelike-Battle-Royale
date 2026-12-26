@@ -1,6 +1,6 @@
 // Plays the real browser build by itself, only through mouse and keyboard events. Start the server first (PORT=3200 npm start).
 //   PORT=3200 node tools/dev/play.cjs <out prefix> [seconds] [mode 0 solo .. 4 duel] [screenshot every s]
-// Prints one line of state per screenshot, then all events, messages and page errors. STOP=1 ends after the result.
+// CHAR=blackjack plays another character. Prints one line of state per screenshot, then all events, messages and page errors. STOP=1 ends after the result.
 const {chromium}=require('playwright');const [,,out,secs='300',mode='0',every='20']=process.argv;
 (async()=>{
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
@@ -9,7 +9,7 @@ p.on('pageerror',e=>log('PAGEERR '+e.message.slice(0,500)));p.on('console',m=>{c
 await p.goto('http://127.0.0.1:'+(process.env.PORT||3200)+'/');await p.waitForFunction(()=>document.querySelector('#cover').classList.contains('done'),null,{timeout:180000});
 await p.evaluate(()=>{const g=window.GameBridge;const T=window.T={ents:new Map(),me:{},ev:{},msgs:{},in:null,last:{},open:new Set(),t0:Date.now()};
  const r=g.receive.bind(g);g.receive=m=>{if(m.t==='snap'){for(let i=0;i<m.ents.length;i+=16)T.ents.set(m.ents[i],m.ents.slice(i,i+16));for(const id of m.gone||[])T.ents.delete(id);T.me=m.me||T.me;for(const e of m.ev||[]){const k=e.k==='fx'?'fx:'+e.s:e.k;T.ev[k]=(T.ev[k]||0)+1;if(e.k==='chest')T.open.add(e.a)}}else{T.msgs[m.t]=(T.msgs[m.t]||0)+1;T.last[m.t]=m;if(m.t==='chests')for(const i of m.open)T.open.add(i)}return r(m)};
- const s=g.connection.send.bind(g.connection);g.connection.send=m=>{if(m.t==='input')T.in=m;else T.sent=[...(T.sent||[]),m.t+(m.op||'')];return s(m)};
+ const s=g.connection.send.bind(g.connection);g.connection.send=m=>{if(m.t==='queue'&&window.CHAR){m.charId=window.CHAR[0];m.loadout=window.CHAR.slice(1)}if(m.t==='input')T.in=m;else T.sent=[...(T.sent||[]),m.t+(m.op||'')];return s(m)};
  const c=document.querySelector('canvas');let btn=0;const down=new Set();
  const mouse=(type,o={})=>c.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,clientX:400,clientY:225,screenX:400,screenY:225,buttons:btn,...o}));
  const press=(code,on)=>{if(on===down.has(code))return;on?down.add(code):down.delete(code);const key=code.replace('Key','').replace('Digit','').toLowerCase();(document.activeElement||document).dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code,key:code==='Space'?' ':key,keyCode:code==='Space'?32:code.startsWith('Shift')?16:code.charCodeAt(code.length-1),bubbles:true}))};
@@ -33,7 +33,7 @@ await p.evaluate(()=>{const g=window.GameBridge;const T=window.T={ents:new Map()
   T.why=why;T.d=[fd,cd,ld].map(v=>Math.min(999,v|0));T.wet=I.y<0},60)});
 await p.waitForTimeout(4000);await p.mouse.click(163,340);await p.waitForTimeout(6000);
 if(+mode>0){await p.mouse.click(125,[0,120,161,202,246][+mode]);await p.waitForTimeout(1500)}
-if(process.env.CHAR){}await p.screenshot({path:out+'_menu.png'});await p.mouse.click(692,396);
+if(process.env.CHAR){const d=await import(require('path').resolve(__dirname,'../../shared/data/index.js'));await p.evaluate(c=>{window.CHAR=c},[process.env.CHAR,...d.defaultLoadout(process.env.CHAR)])}await p.screenshot({path:out+'_menu.png'});await p.mouse.click(692,396);
 await p.waitForFunction(()=>window.GameBridge.motor.ready&&window.T.in,null,{timeout:200000});await p.mouse.click(400,225);await p.waitForTimeout(500);await p.evaluate(()=>T.run());
 const t0=Date.now();let ended=0;while(Date.now()-t0<+secs*1000){await p.waitForTimeout(+every*1000);const t=(Date.now()-t0)/1000|0;await p.screenshot({path:`${out}_${String(t).padStart(3,'0')}.png`});
  const s=await p.evaluate(()=>({why:T.why,sw:T.ev["fx:swing"],hit:T.ev.hit,d:T.d,hp:T.me.hp,gold:T.me.gold,lv:T.me.level,alive:T.me.alive,left:T.me.left,items:T.me.items?.length,kills:T.me.kills,x:T.in.x|0,z:T.in.z|0,picks:T.picks,round:T.last.round&&[T.last.round.n,T.last.round.phase,T.last.round.scoreYou,T.last.round.scoreFoe],res:T.last.result&&T.last.result.place}));console.log(t,JSON.stringify(s));
