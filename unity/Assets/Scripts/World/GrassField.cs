@@ -4,12 +4,12 @@ using UnityEngine.Rendering;
 
 namespace Game
 {
-    // Grass, reeds and flowers around the camera. The ground is divided into squares; each frame at most one
+    // Grass and flowers around the camera. The ground is divided into squares; each frame at most one
     // square that came near is filled, and squares left behind are used again.
     public sealed class GrassField
     {
         const float SquareSize = 12f;
-        const int Blades = 6, VerticesPerTuft = Blades * 3, MaxTufts = 210;
+        const int Blades = 6, VerticesPerTuft = Blades * 3, MaxTufts = 210, MaxVertices = MaxTufts * VerticesPerTuft + Foliage.MaxVertices;
         const float Bare = 0.25f; // no grass where a camp has trampled it, up to this far beyond its radius
 
         sealed class Square
@@ -48,9 +48,10 @@ namespace Game
         readonly Dictionary<long, Square> _near = new Dictionary<long, Square>();
         readonly Stack<Square> _free = new Stack<Square>();
         readonly List<long> _gone = new List<long>();
-        readonly Vector3[] _v = new Vector3[MaxTufts * VerticesPerTuft], _n = new Vector3[MaxTufts * VerticesPerTuft], _root = new Vector3[MaxTufts * VerticesPerTuft];
-        readonly Color32[] _c = new Color32[MaxTufts * VerticesPerTuft];
-        readonly int[] _t = new int[MaxTufts * VerticesPerTuft];
+        readonly Vector3[] _v = new Vector3[MaxVertices], _n = new Vector3[MaxVertices], _root = new Vector3[MaxVertices];
+        readonly Color32[] _c = new Color32[MaxVertices];
+        readonly int[] _t = new int[MaxVertices];
+        readonly Foliage _plants;
         uint _random;
 
         // 0 switches the grass off.
@@ -63,6 +64,7 @@ namespace Game
             _terrain = terrain;
             _material = material;
             _parent = parent;
+            _plants = new Foliage(world, terrain, _v, _n, _c, _root);
             for (int i = 0; i < _t.Length; i++) _t[i] = i;
         }
 
@@ -147,7 +149,7 @@ namespace Game
                 if (normal.y < 0.86f) continue;
                 Tuft(count++ * VerticesPerTuft, new Vector3(x, y - 0.03f, z), normal, g, 0.6f + patch * 0.8f);
             }
-            int n = count * VerticesPerTuft;
+            int n = _plants.Fill(i * SquareSize, j * SquareSize, SquareSize, (uint)(i * 73856093 ^ j * 19349663), Density, count * VerticesPerTuft);
             s.Object.SetActive(n > 0);
             s.Mesh.Clear();
             if (n == 0) return;

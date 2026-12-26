@@ -107,11 +107,11 @@ half3 GameSunRays(float3 dir)
     float2 a = normalize(float2(dot(dir, u), dot(dir, cross(u, sun))) + 1e-5);
     half shafts = GameNoise(a * 5.0 + _Time.y * 0.03 + 7.0) * 0.65h + GameNoise(a * 13.0 - _Time.y * 0.05 + 3.0) * 0.35h;
     half fade = smoothstep(0.4h, 0.95h, s);
-    return _MainLightColor.rgb * fade * (0.05h + 0.26h * smoothstep(0.42h, 0.75h, shafts) * (1.0h - 0.5h * smoothstep(0.96h, 0.995h, s)));
+    return _MainLightColor.rgb * fade * (0.04h + 0.17h * smoothstep(0.42h, 0.75h, shafts) * (1.0h - 0.5h * smoothstep(0.96h, 0.995h, s)));
 }
 
 // Distance haze, thicker over low ground, lit by the sun. Clear within 30 m so that nobody hides in it.
-half3 GameFog(half3 color, float3 positionWS, float fogCoord)
+half3 GameFog(half3 color, float3 positionWS)
 {
     float3 ray = positionWS - _WorldSpaceCameraPos;
     float far = length(ray);
@@ -119,7 +119,8 @@ half3 GameFog(half3 color, float3 positionWS, float fogCoord)
     float a = max(_WorldSpaceCameraPos.y, 0.0) / H, b = max(positionWS.y, 0.0) / H;
     float density = abs(b - a) > 0.02 ? (exp(-a) - exp(-b)) / (b - a) : exp(-a);
     half mist = min(1.0 - exp(-density * max(far - 30.0, 0.0) * 0.011), 0.5);
-    half haze = 1.0h - ComputeFogIntensity(fogCoord);
+    half haze = 1.0 - saturate(far * unity_FogParams.z + unity_FogParams.w); // linear, see World/SkyAndSun.cs. Unity's own MixFog does nothing here
+    haze *= sqrt(haze);
     half k = 1.0h - (1.0h - haze) * (1.0h - mist);
     return lerp(color, unity_FogColor.rgb + GameSunRays(ray / far), k);
 }

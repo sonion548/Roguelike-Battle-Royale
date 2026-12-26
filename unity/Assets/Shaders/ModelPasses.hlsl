@@ -31,7 +31,6 @@ struct Varyings
     float2 uv : TEXCOORD0;
     float3 positionWS : TEXCOORD1;
     half3 normalWS : TEXCOORD2;
-    half fog : TEXCOORD3;
     half edge : TEXCOORD4;
 };
 
@@ -56,7 +55,6 @@ Varyings ForwardVert(Attributes v)
     o.normalWS = TransformObjectToWorldNormal(v.normalOS);
     o.uv = v.uv;
     o.edge = 1.0h - v.color.a;
-    o.fog = ComputeFogFactor(o.positionCS.z);
     return o;
 }
 
@@ -76,7 +74,7 @@ half4 ForwardFrag(Varyings i) : SV_Target
     color = lerp(color, _Edge.rgb, saturate(i.edge) * _Edge.a);
     color = GameStorm(color, i.positionWS);
     color = lerp(color, _Flash.rgb, _Flash.a);
-    return half4(GameFog(color, i.positionWS, i.fog), tex.a);
+    return half4(GameFog(color, i.positionWS), tex.a);
 }
 
 float3 _LightDirection;

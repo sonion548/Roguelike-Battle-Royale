@@ -13,7 +13,6 @@ Shader "Game/Debris"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
-            #pragma multi_compile_fog
             #pragma multi_compile_instancing
             #include "GameCommon.hlsl"
 
@@ -27,7 +26,6 @@ Shader "Game/Debris"
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
-                half fog : TEXCOORD2;
                 half4 color : COLOR;
             };
 
@@ -38,7 +36,6 @@ Shader "Game/Debris"
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 o.color = UNITY_ACCESS_INSTANCED_PROP(Props, _Color);
                 return o;
             }
@@ -46,7 +43,7 @@ Shader "Game/Debris"
             half4 frag(Varyings i) : SV_Target
             {
                 half3 color = GameLight(i.color.rgb, normalize(i.normalWS), i.positionWS);
-                return half4(GameFog(GameStorm(color, i.positionWS), i.positionWS, i.fog), 1);
+                return half4(GameFog(GameStorm(color, i.positionWS), i.positionWS), 1);
             }
             ENDHLSL
         }

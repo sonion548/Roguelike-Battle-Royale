@@ -31,7 +31,6 @@ Shader "Game/Model"
             #pragma multi_compile_fragment _ _SEE_THROUGH // only what can be near the camera: it costs early depth tests
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
-            #pragma multi_compile_fog
             #pragma multi_compile_instancing
             #include "ModelPasses.hlsl"
             ENDHLSL

@@ -27,7 +27,6 @@ Shader "Game/Terrain"
             #pragma fragment frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
-            #pragma multi_compile_fog
 
             struct Attributes
             {
@@ -41,7 +40,6 @@ Shader "Game/Terrain"
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
-                half fog : TEXCOORD2;
                 half4 color : COLOR;
             };
 
@@ -52,7 +50,6 @@ Shader "Game/Terrain"
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
                 o.color = half4(GameToLinear(v.color.rgb), 1);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -70,7 +67,7 @@ Shader "Game/Terrain"
                 albedo *= lerp(half3(0.8h, 0.86h, 0.84h), half3(1.16h, 1.1h, 0.96h), smoothstep(0.25h, 0.75h, patches));
                 half3 color = GameLight(albedo * GameGroundLight(p), n, i.positionWS);
                 color = GameStorm(color, i.positionWS);
-                return half4(GameFog(color, i.positionWS, i.fog), 1);
+                return half4(GameFog(color, i.positionWS), 1);
             }
             ENDHLSL
         }

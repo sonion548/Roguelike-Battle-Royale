@@ -32,3 +32,25 @@ export function fbm(x, z, seed, octaves) {
   }
   return sum / norm;
 }
+
+// Ridged fractal noise in [0, 1]: sharp crests where the noise crosses its middle. Each finer layer grows only on
+// the crests of the one before it, so side ridges branch off a main ridge while the valleys stay smooth to walk.
+export function ridged(x, z, seed, octaves) {
+  let amp = 0.5;
+  let sum = 0;
+  let norm = 0;
+  let weight = 1;
+  let fx = x;
+  let fz = z;
+  for (let i = 0; i < octaves; i++) {
+    let r = 1 - Math.abs(2 * vnoise(fx, fz, seed + i * 101) - 1);
+    r *= r * weight;
+    weight = r * 1.8 > 1 ? 1 : r * 1.8;
+    sum += amp * r;
+    norm += amp;
+    amp *= 0.42;
+    fx = fx * 2.1 + 17.3;
+    fz = fz * 2.1 - 9.1;
+  }
+  return sum / norm;
+}

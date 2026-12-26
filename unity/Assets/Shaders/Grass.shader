@@ -19,7 +19,6 @@ Shader "Game/Grass"
             #pragma fragment frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
-            #pragma multi_compile_fog
             #include "GameCommon.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
@@ -39,7 +38,6 @@ Shader "Game/Grass"
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
-                half fog : TEXCOORD2;
                 half3 color : COLOR;
             };
 
@@ -56,7 +54,6 @@ Shader "Game/Grass"
                 o.positionCS = TransformWorldToHClip(p);
                 o.normalWS = v.normalOS;
                 o.color = GameToLinear(v.color.rgb) * GameGroundLight(v.root.xz);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -64,7 +61,7 @@ Shader "Game/Grass"
             {
                 half3 color = GameLight(i.color, normalize(i.normalWS), i.positionWS) + GameThrough(i.color, normalize(i.normalWS), i.positionWS) * 0.5h;
                 color = GameStorm(color, i.positionWS);
-                return half4(GameFog(color, i.positionWS, i.fog), 1);
+                return half4(GameFog(color, i.positionWS), 1);
             }
             ENDHLSL
         }

@@ -3,7 +3,7 @@
 // chests and spawn points, so the server only ever has to send the seed.
 import { MAPS, WATER_LEVEL, SWIM_DEPTH, smoothstep } from './constants.js';
 import { RNG, hash2 } from './rng.js';
-import { fbm } from './noise.js';
+import { fbm, ridged } from './noise.js';
 
 export const BIOME = { BEACH: 0, PLAINS: 1, FOREST: 2, DESERT: 3, HIGHLAND: 4, SNOW: 5 };
 export const STEP_UP = 0.55;
@@ -273,7 +273,7 @@ export class World {
     const h = this.heightAt(x, z);
     if (this.mapId !== 'island') return h > 6 ? BIOME.HIGHLAND : BIOME.PLAINS;
     if (h < 2.4) return BIOME.BEACH;
-    if (h > 48) return BIOME.SNOW;
+    if (h > 58) return BIOME.SNOW;
     if (h > 33) return BIOME.HIGHLAND;
     const s = this.seed;
     const t = fbm(x * 0.0036 + 311.3, z * 0.0036 + 127.7, s + 7, 2);
@@ -512,6 +512,15 @@ function genIsland(w) {
   const half = w.half;
   const rng = new RNG(s ^ 0x9e3779b9);
 
+  // Every island gets a mountain range: the level above which the noise counts as mountain is chosen so that
+  // its foothills take up less than half of the inner island and its heart a few percent.
+  const range = (x, z) => fbm(x * 0.0021 + 31.2, z * 0.0021 + 77.9, s + 3, 2);
+  const samples = [];
+  for (let x = -384; x <= 384; x += 32) for (let z = -384; z <= 384; z += 32) if (x * x + z * z < 384 * 384) samples.push(range(x, z));
+  samples.sort((a, b) => a - b);
+  const foot = samples[Math.floor(samples.length * 0.56)];
+  const full = samples[Math.floor(samples.length * 0.96)];
+
   w._setHeights((x, z) => {
     const d = Math.sqrt(x * x + z * z) / half;
     const coast = 0.8 + 0.12 * (fbm(x * 0.0045 + 13.7, z * 0.0045 + 4.1, s + 1, 3) * 2 - 1);
@@ -519,16 +528,11 @@ function genIsland(w) {
     if (mask <= 0) return -7;
     const base = fbm(x * 0.0032, z * 0.0032, s + 2, 5);
     const hills = 5 + 30 * base * base;
-    const mMask = smoothstep(0.6, 0.74, fbm(x * 0.0021 + 31.2, z * 0.0021 + 77.9, s + 3, 2));
-    let ridge = 0;
-    if (mMask > 0) {
-      const rn = fbm(x * 0.007, z * 0.007, s + 4, 4);
-      ridge = 1 - Math.abs(2 * rn - 1);
-      ridge *= ridge;
-    }
+    const mMask = smoothstep(foot, full, range(x, z));
+    const ridge = mMask > 0 ? ridged(x * 0.0072, z * 0.0072, s + 4, 4) : 0;
     const detail = (fbm(x * 0.035, z * 0.035, s + 5, 2) - 0.5) * 1.8;
     const lake = smoothstep(0.31, 0.23, fbm(x * 0.006 + 91.4, z * 0.006 + 17.6, s + 6, 2)) * 11;
-    const land = hills + mMask * (13 + 46 * ridge) + detail - lake;
+    const land = hills + mMask * (11 + 78 * ridge) + detail - lake;
     return -7 + (land + 7) * mask;
   });
 
@@ -584,9 +588,10 @@ function genIsland(w) {
 
   // --- monster camps
   const camps = pickSites(rng, 54, 60, half * 0.74, landOk, sites);
-  // A hilly or lake-filled seed finds too few such places: fill up to MIN_CAMPS with somewhat closer ones.
+  // A hilly or lake-filled seed finds too few such places: fill up to MIN_CAMPS with somewhat closer ones, also high up in the mountains.
+  const highOk = (x, z) => w.heightAt(x, z) > 3.2 && w.slopeAt(x, z) < 0.7;
   const lack = MIN_CAMPS - w.camps.length - camps.length;
-  if (lack > 0) camps.push(...pickSites(rng, lack, 46, half * 0.8, landOk, sites.concat(camps.map((p) => ({ x: p.x, z: p.z, r: 19 })))));
+  if (lack > 0) camps.push(...pickSites(rng, lack * 4, 46, half * 0.8, highOk, sites.concat(camps.map((p) => ({ x: p.x, z: p.z, r: 19 })))).slice(0, lack));
   for (const p of camps) {
     w.flatten(p.x, p.z, 13);
     const dc = Math.sqrt(p.x * p.x + p.z * p.z) / half;

@@ -22,7 +22,6 @@ Shader "Game/Water"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_fog
             #include "GameCommon.hlsl"
 
             TEXTURE2D(_HeightMap); SAMPLER(sampler_HeightMap);
@@ -39,7 +38,6 @@ Shader "Game/Water"
             {
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
-                half fog : TEXCOORD1;
             };
 
             Varyings vert(float4 positionOS : POSITION)
@@ -47,7 +45,6 @@ Shader "Game/Water"
                 Varyings o;
                 o.positionWS = TransformObjectToWorld(positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -78,7 +75,7 @@ Shader "Game/Water"
 
                 half alpha = saturate(0.55 + depth * 0.22 + foam);
                 color = GameStorm(color, i.positionWS);
-                return half4(GameFog(color, i.positionWS, i.fog), alpha);
+                return half4(GameFog(color, i.positionWS), alpha);
             }
             ENDHLSL
         }
