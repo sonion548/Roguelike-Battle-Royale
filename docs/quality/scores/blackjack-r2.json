@@ -1,0 +1,880 @@
+{
+ "batch": "blackjack",
+ "round": 2,
+ "items": [
+  {
+   "id": "upgrade/blackjack_deal:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.4,
+    "clarity": 8.4,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/inv.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/slot0.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Pays out every magazine: 2.99 finales with 13 cards, 3.99 with a deck of 20 or more (60 seeds of 40 s). In a random full build +34% damage per second on one enemy and +50% on a group, the most of the three. The five Crowns play off each other.",
+   "improve": [
+    "The offer never states what a Crown deals; add the numbers in the deck view tooltip of the offer (110 to 230%, 160%, 140%, 160%, 160%).",
+    "At full builds it wins slightly fewer duels than its neighbours (script 41.7% against 45.5 and 47.1, bots 39.1 against 40.6 and 42.0, about 1.5 either way), because a duel ends before five more cards come round: let the first Crown of a magazine come up among the first five cards."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/draw.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/slot0.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/hum.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Exactly the highest card gets 60% more in every kind of hand (3.00 to 3.79 on a worthless one). +29% damage per second in a random full build, level win rates with its neighbours.",
+   "improve": [
+    "Mark the highest card in the hand display, so that the bonus is seen before the throw.",
+    "Past 16 m the boosted card is often a side card that misses: always put it in the middle of the throw."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/draw.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/pair.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/slot0.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Measured: 6% healed and 1 s off for a flush or better, 3% and 0.5 s for a pair, nothing for a worthless hand. Duels 55.8 to 58.9% (script), 54.4 to 56.6% (bots).",
+   "improve": [
+    "In a deck of 24 only about a quarter of the hands pay (74% are worthless without a rule-bending upgrade); let it also give a quarter of the effect for a worthless hand that hits with all three cards.",
+    "Show the healing at the hand banner, so that the player links the two."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/draw.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/slot0.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/hum.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "The blast lands for 260 and 130% as written, reaches out to 34 m, and is what still counts when the cards themselves miss at range. +23% on one enemy, +43% on a group.",
+   "improve": [
+    "Draw a short ring on the ground during the 0.35 s before the blast.",
+    "With a big deck three hands in four are worthless and pay no blast; let the banner show the chance of a hand, so that the wait makes sense."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/coin.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Heads finishes a Warden from 25% and a Cinder from 30% health at equal level, never above; tails gives 0.40 s of safety at the catch, also with an edge flip and with two coins (0.55 s when both are tails). Top of its tier in duels (62.5% script, 55.0% bots at level 9).",
+   "improve": [
+    "Say that the safety starts when the coin is caught, not when it is shot.",
+    "Mark enemies who are below the line for the next heads."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 8.4,
+    "balance": 8.4,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/util.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/last.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Two different tricks every time (2.0 of each in 20 s against 1.0), each 25% stronger; with The Whole Sleeve the cooldown is 7.2 s instead of 8.5 s, as the text says.",
+   "improve": [
+    "It is the weakest of its tier at full builds (script 61.9% against 68.6 and 67.8, bots 52.3 against 54.9 and 55.7): give the pair a small extra of its own, such as smoke that is not lost by the next card.",
+    "The line about The Whole Sleeve confuses whoever does not have it: show it only when that upgrade is owned."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.1,
+    "clarity": 7.9,
+    "balance": 8.6,
+    "works": 6.9
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/top.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/util.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "When there is a card to find, it finds the right one (Joker, Ace of Hearts, Eight of Clubs, Ten of Spades) and throws it twice; +38% damage per second for a deck of nine.",
+   "improve": [
+    "It does nothing at all when the deck is empty: 29% of the uses with a deck of nine and 15% with a full one, if used as soon as it is ready (280 uses each). During a shuffle let it wait: the strongest card of the new deck comes first and is golden.",
+    "Until then the text has to say that it needs cards in the deck."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/top.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/util.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "A chasing Warden in the cloud ran at 4.7 instead of 9.4 m/s and could not dash until 2 s after the slide. The only answer his kit has to divers; level with Paper Cuts in duels.",
+   "improve": [
+    "It only helps against someone within 4 m of the start; grow the cloud to 5 m or let it drift 2 m after him.",
+    "Two of Clubs: \"40% more damage\" is 40% of base damage (145 to 185%), write 185% instead."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 7.4
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/two.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/top.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "With Deal exactly one card more per throw for 3 s (16 instead of 8), +51 to 55% damage at every distance. Best of its tier in bot duels (45.1% against 40.9 and 40.9; 54.8 against 46.0 and 48.2).",
+   "improve": [
+    "With Three-Card Draw the fourth card widens the fan, so that both outer cards miss: a player gains 24% up to 11 m, 3% at 13 m and nothing at 16 m, a bot loses 14 to 16% at 11 to 13 m. Keep the fan as wide as it was when a card is added.",
+    "Two cards at a time empty the deck in half the time: say so, or shuffle for free at the end."
+   ]
+  },
+  {
+   "id": "ability/blackjack_jackpot",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.4,
+    "distinct": 9.3,
+    "clarity": 8.4,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jp.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jz.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Every spin pays: 3.3x at least, 4.7x on average, 11.25x at best on one enemy at 12 m; 6 to 7% jackpots, 52 to 56% pairs over 300 spins. Never above 75% of a healthy equal, in any of five full builds. As strong as Hit or Stand in duels.",
+   "improve": [
+    "90 words are too many in the heat of a match: show the four symbols as icons with one line each.",
+    "At 35 m, 28% of the spins missed someone who runs in one direction: let bombs lead a little or crowns turn harder."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jp.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jpp.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Jackpots go from 6% to 30% of the spins and damage up by 17%; the odd reel spins again visibly.",
+   "improve": [
+    "Slightly behind Free Drinks in every duel table (55.6 against 58.2% script, 49.9 against 53.5% bots at level 9): let the held pair glow and hit 10% harder when the reel does not join.",
+    "After Loaded Reels it adds only 5%; let the third reel spin again twice there too, and say so."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jp.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "All four drinks measured as written (30% armour, 10% health, 30% speed, 20% faster cards, 4 s each). Best of its tier in duels.",
+   "improve": [
+    "Show the drink as an icon over the health bar with its time.",
+    "Speed is worth little when he stands still to aim: add a second effect to the Bolt drink, such as a higher jump."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 6.9
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/last.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jpp.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jp.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "A jackpot on 74% of 300 spins (75% expected), never less than a pair, +41 to 47% damage per spin.",
+   "improve": [
+    "It switches off upgrades the player already owns. Near Miss needs three different symbols, which can no longer come up: paid on 33% of the spins without Loaded Reels, 0% with it (320 spins each). Rolling Jackpot adds 39% without it and nothing measurable with it. The checks miss this because the card that comes with each upgrade still changes the result. Add a `with` for both: for example Near Miss gives its 45% back whenever the third reel does not join, and Rolling Jackpot grows after a pair by twice as much."
+   ]
+  },
+  {
+   "id": "ability/blackjack_stand",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.4,
+    "clarity": 8,
+    "balance": 8.7,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/st.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/slow.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/loud.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Drawing up to 15 gives 3.95x at 5 m, 23% busts, 11% exact 21; standing at once 3.09x, up to 17 3.75x: a real choice. A press at 21 or above does nothing. Pressing at the last moment every time makes a hand last 2.4 s on average (90% under 4.1 s, 7.8 s at most in 500) and busts 83% of the time, so stretching it is no trick. Pressing as fast as possible busts 84% of the time but still gives 2.55x and a barrier of 12%, so it is never ruined. Beyond 9 m half the damage flies at the target, up to 34 m.",
+   "improve": [
+    "117 words: cut the text to draw, stand, 21, bust, and put the numbers in a details line.",
+    "Two quick presses draw a card before the total can be read; ignore presses for the first 0.2 s after a card."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/st.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Barrier per hand rises from 3.3 to 9.7% of maximum health. Best of its tier in every duel table.",
+   "improve": [
+    "Count it in the text by hand, not by point: \"about 6% per hand\".",
+    "Let the barrier that is left at the end of a perfect hand stay longer, so that good hands feel different from quick ones."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.6,
+    "distinct": 8.8,
+    "clarity": 7.8,
+    "balance": 7.2,
+    "works": 5.8
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/loud.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/last.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "The idea is right: bring them into the blast. At 10 m the blast now hits 94% of the time instead of 68%.",
+   "improve": [
+    "The tugs add up, and the first two come in the same tick. An enemy 5 m in front ends 6.7 m behind him on average, from 8 m 7.7 m behind; 98% end up on the other side and about half stand further away than before (200 hands each, Warden and Cinder). Tug once per press, and only as far as 2.5 m in front of him (the existing `drag` with stop 2.5 does this).",
+    "The pins eat the stun of an exact 21: 0.75 s becomes 0.30 s. Do not let the pin count as repeated crowd control, or slow instead.",
+    "Weakest of its tier with bots at levels 3, 9 and 16 (38.0, 46.7 and 46.5% against 44 to 52% for the others)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/st.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "+2.0x per hand at 5 m and at 12 m, so a hand is worth something before it ends. Best of its tier in duels.",
+   "improve": [
+    "It always takes the nearest enemy; let it prefer the one he aims at.",
+    "Let the flying card show its number."
+   ]
+  },
+  {
+   "id": "card/spades_9",
+   "type": "card",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "120%, and 168% above 90% health: a clean opener among the starting cards.",
+   "improve": [
+    "Give the hit a sharper sound when the bonus counts."
+   ]
+  },
+  {
+   "id": "card/crowns_10",
+   "type": "card",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "130 to 230% over 300 throws, 1.8x on average; +14% to the damage of the starting deck.",
+   "improve": [
+    "\"20% more per pip\" adds 20% of base damage, not of the card: write \"130 to 230%, by the roll of a die\".",
+    "Show the pip at the hit."
+   ]
+  },
+  {
+   "id": "card/crowns_J",
+   "type": "card",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "Three different pranks in equal parts; burning gives 105% more, the stun lasts its 0.6 s.",
+   "improve": [
+    "The three pranks differ in worth; make the throw as good as the others with a small landing hit of 40%."
+   ]
+  },
+  {
+   "id": "card/crowns_Q",
+   "type": "card",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 8.3
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/gap.mjs"
+   ],
+   "good": "The next card is thrown twice: worth +19% to the starting deck, second only to the Ace among the Crowns.",
+   "improve": [
+    "In 7.4% of 893 throws she was the last card and her gold went to nobody. Carry it over to the first card of the new deck.",
+    "Beyond about 25 m the next card is already gone when she hits; turn it to gold as she is thrown."
+   ]
+  },
+  {
+   "id": "card/crowns_K",
+   "type": "card",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "160, 224, 288, 352 and 416% after 0 to 4 other Crowns: a reason to keep the magazine going.",
+   "improve": [
+    "Show his current worth on the card while he waits on top."
+   ]
+  },
+  {
+   "id": "card/crowns_A",
+   "type": "card",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.3,
+    "clarity": 7.9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "Fetches the next Crown every time, 260% when none is left; +23% to the starting deck, the best single Crown.",
+   "improve": [
+    "\"It deals 100% more\" reads as double (320%), but it is 260%. The Nine of Spades and the King use the same words for a real multiplication. Write \"260% instead\"."
+   ]
+  },
+  {
+   "id": "card/clubs_2",
+   "type": "card",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 7.9,
+    "balance": 8.7,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "Pins for 0.40 s, and does damage instead (185%) after a stun or pin in the last 3 s, so it is never wasted.",
+   "improve": [
+    "\"40% more damage\" is 185%, not 203% as the same words mean on the Nine of Spades: write \"185% instead\".",
+    "If the last pin was 3 to 5 s ago the hold is halved to 0.2 s: use the same 5 s window as the rule it answers to."
+   ]
+  },
+  {
+   "id": "card/hearts_K",
+   "type": "card",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.1,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "Heals 4% without loss, 5, 10 and 15% after losing 10, 20 and 60% of his health within 3 s, for 220% damage.",
+   "improve": [
+    "Damage a barrier has taken counts as lost health too; say so or leave it out."
+   ]
+  },
+  {
+   "id": "card/hearts_A",
+   "type": "card",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cheat.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/last.mjs"
+   ],
+   "good": "330% and half of it as healing. A blow of 9999 leaves him at 1 health up to 2.8 s after the hit, not at 3.2 s; the next blow within 0.3 s does nothing. Two or three copies do not raise the win rate.",
+   "improve": [
+    "It comes with six different tier IV upgrades, so full builds look alike: give two of them another card."
+   ]
+  },
+  {
+   "id": "card/spades_10",
+   "type": "card",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cap.mjs"
+   ],
+   "good": "414% at 10 m, 522% at 30 m, straight through four enemies in a line (18x in all), and still never more than 75% of one player.",
+   "improve": [
+    "Give the flight a longer trail the further it goes, so that the bonus can be seen."
+   ]
+  },
+  {
+   "id": "card/clubs_4",
+   "type": "card",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cap.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "295 to 670% before crits, 4.25x on average over 400 throws, +44% to the starting deck: the gamble is exciting and the lowest result is still good. Capped at 75%.",
+   "improve": [
+    "Say what to expect: \"on average three bolts, six at most\"."
+   ]
+  },
+  {
+   "id": "achievement/blackjack_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.7,
+    "clarity": 8.8,
+    "works": 9.2,
+    "balance": 8.6
+   },
+   "benchmark": "Unlock goals of well-reviewed roguelikes: they teach a way to play and are reached in a few good runs.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/ach.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/br.mjs + bran.mjs (111 solo matches of 50 bots)"
+   ],
+   "good": "Sixteen cards take 6 to 8 upgrades (median 7 over 2000 random picks), so about level 8. 6.8% of the bots got there in 111 matches, 26% of those who reached the top ten. 15 cards do not count, 16 do. It teaches that every upgrade is a card.",
+   "improve": [
+    "Say that he starts with eight, and show the deck size against the goal during the match."
+   ]
+  },
+  {
+   "id": "ability/blackjack_deal",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.3,
+    "clarity": 8.6,
+    "balance": 6.8,
+    "works": 9.3
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/mir.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/mir2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/inv.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/ace.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/late.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/br.mjs + bran.mjs (111 solo matches of 50 bots)",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Just what was asked for: 2539 magazines with a new order each time, no card lost, none twice, the Ace of Spades never before the Eight. Every card adds damage to the starting deck (+5 to +44%) and to one of 16 (+4 to +20%); in a full deck a weak card changes nothing (-0.7 to +1.0%, within the error).",
+   "improve": [
+    "The default attack falls far behind the alternate as the deck grows. Same build on both sides, Deal beats Three-Card Draw in 60 / 43 / 30% of duels at levels 1 / 9 / 16 with scripted fighters and 44 / 43 / 37% with bots (500 each). In 111 bot matches: 0.49 against 0.99 kills and 3 wins in 982 against 17 in 1002. Raise `grow` from 0.02 to 0.05: tried in memory, it lifts level 16 to 44 and 42% and leaves level 1 as it is.",
+    "Show the bonus of the deck size next to the number of cards."
+   ]
+  },
+  {
+   "id": "ability/blackjack_draw",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.3,
+    "clarity": 7.3,
+    "balance": 7.6,
+    "works": 8.6
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/draw.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/hum.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/hum2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/mir.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Every hand pays what the text says (a pair 1.20x), and the odds change with the deck: 46% of the first hands are worth something, 26% with 24 cards. Unlike anything else in the genre.",
+   "improve": [
+    "The three cards fly in a fan, and nothing says so. For a player the damage is 1.94x per second up to 16 m, 0.91 at 18 m and 0.49 at 26 m, although its range is 34 m, and Deal keeps 1.70 all the way. Narrow the fan from 7 to 4 degrees (full damage up to 21 m, unchanged up close) and write \"in a narrow fan\".",
+    "It beats Deal in 57 to 70% of the duels from level 9 on: raise Deal rather than lower this one.",
+    "91 words: move the payout table to the deck view."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/draw.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/slot0.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "1.42 instead of 1.70 s between hands and a shuffle of 1 s; +42% damage per second in a random full build with the Ten of Spades. Level in duels.",
+   "improve": [
+    "Add something to see: the hands could cross in the air while the table is fast."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/slot0.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Two cards of 125% that move the enemy 1.0 m and catch others within 2.2 m. One copy adds 6.6% to the starting deck.",
+   "improve": [
+    "In duels it is level with or just behind the other two of its tier; push 1 m further, so that it is the card for getting rid of somebody."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/slot0.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "200% to everyone within 3 m and a clear pop into the air: 6.1x on a group of four, +15% to the starting deck.",
+   "improve": [
+    "Let the next card do a little more to somebody who is in the air, so that the throw leads to something."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 7.4,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/table.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/dice.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "The table burns for 45% per second over 5 s, and each card that hits on it adds 0.41x; dice and cards together go from 2.17 to 3.75x per second on someone who stays.",
+   "improve": [
+    "\"4.5m wide\" is wrong: it reaches 4.5 m from the middle, so it is 9 m wide. Write \"in 4.5m\".",
+    "\"40% more\" is a fixed 40% of base damage, whatever the card; write \"another 40% damage\"."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.3,
+    "clarity": 8.7,
+    "balance": 8.4,
+    "works": 8.7
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jp.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/last.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jz.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "Three more spins at 2.5 s intervals, about double the damage of one use (9.8 against 4.6x); stops at once when destroyed. At or near the top of its tier in every duel table.",
+   "improve": [
+    "\"It can be destroyed\" is hardly true: 896 health at level 10, 46 plain hits of a Warden, while it stands for 9 s. Give it 1.5 instead of 5."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jp.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/jz.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/fact.mjs + fan.mjs (duels of random builds against Warden, Cinder and another Blackjack: scripted fighters 5136 at level 16, 17669 at level 9, 5000 at level 3; game bots 5473, 17485 and 5000)"
+   ],
+   "good": "+60% on every spin 0.7 s later, aimed anew, and both payouts together stay under the 75%.",
+   "improve": [
+    "Let the reels ring again for the second payout, so that it does not look like the first one arriving late."
+   ]
+  },
+  {
+   "id": "card/clubs_10",
+   "type": "card",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "125% in 2.2 m and a shove of 1.0 m.",
+   "improve": [
+    "Write how far it shoves, and make it 2 m: one metre is hard to notice."
+   ]
+  },
+  {
+   "id": "card/clubs_K",
+   "type": "card",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "200% to all within 3 m, 6.1x on four enemies, everyone leaves the ground.",
+   "improve": [
+    "Say for how long they are in the air."
+   ]
+  },
+  {
+   "id": "card/diamonds_Q",
+   "type": "card",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades and abilities of leading action roguelikes, deck builders and hero games: every option does exactly what its line says, matters in every build, and never quietly switches another one off.",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/cards.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/c2.mjs",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_bj2/marg.mjs"
+   ],
+   "good": "Always a critical hit (2.10x, no spread), and one time in three another golden card: +19% to the starting deck.",
+   "improve": [
+    "As the last card of the magazine her gold is lost, like that of the Queen of Crowns; keep it for the next deck."
+   ]
+  }
+ ]
+}
