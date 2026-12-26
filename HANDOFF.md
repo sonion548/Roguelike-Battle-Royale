@@ -14,6 +14,10 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
   (Kestrel beats Warden 76%, Nyx beats Maren 75%, Warden beats Nyx 69%).
 - **R reloads for Blackjack, his special is on F** (owner's wish; `Controls.Magazine`); everybody else keeps R for the special.
 - The five modes were played in the browser build on 26 December without an error.
+- **Critic for icons and models:** 1,135 pictures graded, 282 were under 8.5, redrawn in five rounds; **14 are left** (7.6 to 8.3, exact wishes in
+  `docs/quality/scores/2026-12-26-items-icons-5.md`): models Sewing Kit, Brass Beak, Goose Feather, River Stone, Dull Razor, Wolf Whistle, Relay Baton; item icons Brass Beak,
+  Wolf Whistle, Relay Baton; upgrade icons Back into the Smoke, Shedding Fire, Unravel, Stumble. Several failed three rounds. Models were judged from one angle only.
+  These lists are plain text, so `gate.mjs` does not count them.
 
 ## 1. What the owner asked for
 
@@ -64,7 +68,7 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 | Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
 | Props, chests, deployables | made | 14 models to redo |
 | Unity client | all seven characters playable in the browser | polish |
-| Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | critic for upgrade icons and cards |
+| Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | 14 pictures under 8.5 (section 0); critic for the 45 cards |
 | Sounds | first set in `unity/Assets/Audio`, Blackjack's too | a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
 
