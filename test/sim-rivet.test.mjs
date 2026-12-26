@@ -67,7 +67,7 @@ test('the flights and skates are as long as they say', () => {
 test('the turret fires as often as it says, and its scrap explodes', () => {
   const s = once('turret', 3, 12, 22);
   near('damage of one turret', s.sum(), 20 * 2.5 * 0.32, 2.2);
-  const scrap = S(['turret:1:2'], [[12, 0]]);
+  const scrap = S(['turret:1:2'], [[8, 0]]);
   scrap.press(3, scrap.at(8));
   scrap.wait(1);
   scrap.clear();

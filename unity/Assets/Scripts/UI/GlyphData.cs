@@ -84,6 +84,10 @@ namespace Game
             { "rivet_bouncer", "F O 17 6 4.4|S M 2 9 Q 5 20 8.6 20 Q 12 20 14 12" },
             { "rivet_boosters", "F M 6 2 L 11 2 L 11 14 L 6 14 Z|F M 13 2 L 18 2 L 18 14 L 13 14 Z|F M 6.6 16 L 10.4 16 L 8.5 22 Z|F M 13.6 16 L 17.4 16 L 15.5 22 Z" },
             { "rivet_turret", "F M 3 7 L 13 7 L 13 4.6 L 22 4.6 L 22 7.4 L 15 7.4 L 15 9.4 L 22 9.4 L 22 12.2 L 13 12.2 L 13 14 L 3 14 Z|S M 8 14 L 4 22|S M 8 14 L 12 22" },
+            { "rivet_sparkcoil", "S M 4 22 L 4 12|S M 1.6 12 L 6.4 12|F O 4 8 3|F M 10 9 L 16 3 L 14.6 8 L 22 6 L 15 14 L 16.4 9.6 Z|S M 9 20 L 13 16 L 15 20 L 20 16" },
+            { "rivet_jawtrap", "S M 2 14 Q 4 4 12 4 Q 20 4 22 14|F M 5 12 L 7 7 L 9 11.6 Z|F M 10 11 L 12 5.6 L 14 11 Z|F M 15 11.6 L 17 7 L 19 12 Z|F M 2 16 L 22 16 L 20 20 L 4 20 Z" },
+            { "rivet_steamskates", "F M 6 4 L 12 4 L 12 11 L 20 13 L 20 17 L 6 17 Z|F O 8.6 20 2|F O 17 20 2|S M 1 8 Q 3 6 4 8|S M 0.8 14 Q 2.6 12 4 14" },
+            { "rivet_drones", "F M 8 9 L 16 9 L 18 14 L 12 18 L 6 14 Z|S M 1 6 L 9 6|S M 15 6 L 23 6|S M 5 6 L 8 10|S M 19 6 L 16 10|K O 12 13 1.7" },
 
             // ---- Blackjack
             { "blackjack_deal", "F M 5 3 L 15 3 L 15 17 L 5 17 Z|K M 10 5.6 L 13 10 L 10 14.4 L 7 10 Z|S M 18.5 7 L 18.5 21 L 9 21" },
@@ -100,12 +104,20 @@ namespace Game
             { "nyx_needles", "F M 20 2 L 22 4 L 6 14 Z|F M 22 9 L 22.6 11.8 L 4 18 Z|F M 12 2 L 14.6 2 L 5 9.6 Z" },
             { "nyx_shadowstep", "F M 14 3 Q 23 7 20 15 Q 18 21 10 21 Q 15 18 15 13 Q 15 8 14 3 Z|S M 2 8 L 9 8|S M 4 13 L 10 13" },
             { "nyx_vanish", "F M 12 2 Q 20 2 20 11 L 20 21 L 16 18.6 L 12 21.4 L 8 18.6 L 4 21 L 4 11 Q 4 2 12 2 Z|K M 7 9 L 11 11 L 7 12.4 Z|K M 17 9 L 13 11 L 17 12.4 Z" },
+            { "nyx_knives", "F M 12 1.6 L 14 9 L 12 12 L 10 9 Z|F M 4 5 L 9.4 10.4 L 9 13.4 L 6 12 Z|F M 20 5 L 14.6 10.4 L 15 13.4 L 18 12 Z|S M 12 15 L 12 21|S M 7.4 15.6 L 4 19.6|S M 16.6 15.6 L 20 19.6" },
+            { "nyx_thread", "F M 21 2 L 23 6 L 15 11 L 13 8.6 Z|S M 13.6 10 Q 4 10 6 15 Q 8 19 13 16 Q 17 13 12 12 Q 5 12 2 22" },
+            { "nyx_smoke", "F O 8 15 5|F O 15.6 14 5.6|F O 11.6 9 4.6|S M 2 21.6 L 20 21.6|K O 14.6 13 2" },
+            { "nyx_double", "F O 8 6 3.4|F M 3 21 Q 3 11 8 11 Q 13 11 13 21 Z|S O 17 6 3|S M 15.4 11 Q 21 11 21 21 L 16 21" },
 
             // ---- Maren
             { "maren_waterbolt", "F M 12 2 Q 20 11 19 15.6 Q 17.6 21.8 12 21.8 Q 6.4 21.8 5 15.6 Q 4 11 12 2 Z|K M 8.4 14 Q 8.8 18.6 13 19 Q 9 21 7.4 16.6 Z" },
             { "maren_bubble", "S O 12 12 9.4|S M 7 10 Q 8 7 11 6.4|F O 16.6 15.6 1.6" },
             { "maren_riptide", "F M 2 13 Q 8 2 17 6 Q 23 9 21 15 Q 18 9 13.4 12 Q 11 14 13.6 17 Q 6 19 2 13 Z|S M 4 21 L 20 21" },
             { "maren_spring", "S M 12 18 L 12 9 Q 12 3 7 3 Q 3 3 3 8|S M 12 9 Q 12 3 17 3 Q 21 3 21 8|F M 4 18 L 20 18 L 17.6 22.4 L 6.4 22.4 Z" },
+            { "maren_ebbwave", "F M 2 14 Q 4 5 12 5 Q 18 5 18 10 Q 14 7.6 11.6 11 Q 10 14 13 16 L 2 16 Z|S M 21 20 L 5 20|F M 2 20 L 7 16.8 L 7 23.2 Z" },
+            { "maren_whirlpool", "S M 21 9 Q 20 3 12 3 Q 3 3 3 11 Q 3 20 12 20 Q 19 20 19 14 Q 19 8 13 8 Q 8 8 8 12.4 Q 8 16 12 15.6|F O 13 12 1.8" },
+            { "maren_tideshell", "F M 12 3 Q 22 5 21.6 13 L 14.6 20 L 9.4 20 L 2.4 13 Q 2 5 12 3 Z|K M 11.3 5 L 12.7 5 L 12.5 18 L 11.5 18 Z|K M 6 7 L 7.4 6.4 L 10.4 18 L 9.6 18 Z|K M 18 7 L 16.6 6.4 L 13.6 18 L 14.4 18 Z" },
+            { "maren_greatwave", "F M 1 22 Q 2 3 14 2 Q 23 2.6 22 10 Q 18.6 5.6 14.6 8 Q 10.6 11.6 15 16 Q 18 18.6 23 18.6 L 23 22 Z|F O 21 14 1.4" },
 
             // ---- stat boosts
             { "boost_vigor", Heart },

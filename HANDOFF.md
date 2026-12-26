@@ -43,15 +43,15 @@ Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What
 | Part | State | What is missing |
 |---|---|---|
 | Match rules, map, storm, chests, loot, camps, levelling, duel | works in full matches | second critic round for 38 redone items; a few system faults |
-| Warden, Cinder | 8 abilities and 96 upgrades each | 10 upgrades failed round 3, redo half done |
-| Blackjack | complete on the server | 5 items under 8.5; almost nothing in the client |
-| Nyx | 8 abilities, 96 upgrades and mastery written, `sim-nyx` passes | one upgrade pair, balance, critic |
-| Kestrel, Rivet, Maren | 4 default abilities each | all 96 upgrades each, 4 alternates, mastery |
-| Bots | play every mode, use abilities | smarter items and aim, new abilities, one failing test |
+| Warden, Cinder | 8 abilities and 96 upgrades each | graded; the last three redone after round 4, one more look by a critic |
+| Blackjack | complete on the server and in the client | two redone items to grade; effects and sounds |
+| Nyx | complete, new model (26 December) | critic for kit and model |
+| Kestrel, Rivet, Maren | complete: 8 abilities, 96 upgrades, mastery, tests, bots | critic |
+| Bots | play every mode, use all abilities | smarter items and aim |
 | Accounts, database, matchmaking | works with Postgres | fixes from the critic (section 8) |
 | Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
 | Props, chests, deployables | made | 14 models to redo |
-| Unity client | six characters playable in the browser | Blackjack, new clips, polish |
+| Unity client | all seven characters playable in the browser | polish |
 | Icons and models for items | none | all of them |
 | Sounds | first set in `unity/Assets/Audio` | Blackjack, a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
@@ -175,25 +175,16 @@ Each line is about one chat. The order gets the owner a game to play with friend
 2. **Client, solid six-character build: done 26 December.** Built and looked at in the browser: run speeds in `Gait.cs` (measure with `node tools/dev/gait.mjs`), Nyx's
    shadow (was a white box, now her own model in dark violet), the 1v1 draft panel (ran off the screen), camera outside tent and hut, effects, faces. A 1v1 played to its
    end. `bridge-check.mjs` now also fails on a missing model. Pictures of effects (`?debug=fx:<id>:@0.1`) need about 11 s on a machine without a graphics card.
-3. **Blackjack in the client.** Reload key, hand and deck display (`deck`, `hand`, `target`, `hand.bonus` in the protocol; offers use `add` and `addN`),
-   projectiles card_spade, _heart, _club, _diamond, _crown, _joker, dice, coin, chip, crown, dove, deployable `bandit`. Cards fly flat, face up, top edge forward, spinning, with a
-   trail in the suit's colour; coin and chip face the flight; crown and dove stay upright. `Reload` clip as an upper-body clip. Card edge tint = 1 - vertex
-   colour alpha. Barrier value = card tier, 5 = golden. 35 bones.
+3. **Blackjack in the client: done 26 December** (deck panel, hand, cards, coin, dice, bandit, icons). `CHAR=blackjack node tools/dev/play.cjs` plays him.
 
 **B. Finish the kits** (`docs/design/kits-next.md` is the brief)
-4. **Blackjack's last 5 items and small faults** (none done yet; `blackjack-r2.json`):
-   Loud Table (7.30: one pull per press, stop in front of him, don't shorten the stun of an exact 21, weakest of its tier) · Top of the Deck (8.26: keep the effect for the
-   shuffle when the deck is empty; same for gold from the Queens of Crowns and Diamonds) · Deal (8.30: wins only 30 to 37% against Three-Card Draw at level 16; 0.05 instead of 0.02 growth
-   gave 42 to 44%) · Three-Card Draw (8.38: spread 4 instead of 7, mention the fan) · Loaded Reels (8.40: must not switch off Near Miss and Rolling Jackpot).
-   Small: Craps Table is 9 m wide, not 4.5; "more" has two meanings; One-Armed Bandit's first two spins must share the damage limit, and it can hardly be destroyed; three texts of 90 to 117 words.
-5. **Warden and Cinder, 10 upgrades** (`kits-warden-cinder-r3.json`). The engine rule "one press pulls or pushes an enemy only once" was being built. Moving Plates,
-   Stormpath, Marching Orders, Concussive Blast and Hot Landing failed three times (the owner knows): use a new idea. Also: Rallying Charge counts an enemy twice with
-   Breach, Phoenix Dive drops the enemy it carries with Talons, a quick second tap is lost with Two in Hand and Twin Suns, Called Out is too strong.
-6. **Nyx**: tests pass, bots use all her abilities. Health 145 > 185 and base damage 12.5 > 15, because she won 0 to 17% of bot duels. Now (80 matches each) 58% against
-   Cinder, 41% Blackjack, 15% Warden. `node tools/bench/duels.mjs nyx 40 warden` measures it, `SET=nyx.hp=190` tries a number. Warden himself wins only 25 to 29% against
-   Cinder and Blackjack. Fixed on the way: a crash of the whole match when a poison with leech or toll hit a turret. Left: a critic.
-7. **Kestrel**, 8. **Rivet**, 9. **Maren**: 8 abilities, 96 upgrades, mastery, tests, bots each. They average under 0.4 kills with bots; Warden 2.9, Cinder 1.2.
-   Their 16 achievements get their rewards then, and new grades.
+4. **Blackjack: done.** Round 3 (`blackjack-r3.json`): 9 of 11 passed; Loud Table and Craps Table redone since, not graded again. Left: presses in the first 0.2 s after a card.
+5. **Warden and Cinder: done.** Round 4 (`kits-warden-cinder-r4.json`): 11 of 14 passed; Flamestep 2:2 (now Hot Pursuit), Concussive Blast and Implosion redone since, not graded again.
+6. **Nyx's kit**: done, critic left. 7. **Kestrel**, 8. **Rivet**, 9. **Maren**: done (`sim-<name>`, `sim-kits-<name>`), critic left. One critic at a time.
+   Matches won by bots (`node tools/bench/duels.mjs <name> 24 <rival>`): Kestrel 63% Warden, 43% Cinder, 40% Nyx, 28% Blackjack; Rivet 88% Maren, 63% Blackjack, 42% Kestrel, 38% Cinder,
+   38% Nyx, 21% Warden; Maren 63% Kestrel, 46% Warden, 46% Cinder, 38% Blackjack, 33% Rivet, 21% Nyx. Maren with alternates only is weaker, Rivet with alternates only stronger.
+   The lab has two more scenes: `skirmish` (archery) and `siege` (turrets are shot at, she is slowed and under fire).
+   **Nyx's model** is new: `tools/blender/characters/nyx.py` (`tools/dev/setup.sh blender` makes the tools). In the game dark colours come out much darker than in the preview.
 10. **Bots**: a different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
 11. Duel resets: done, with a check in `sim-rules`.
 

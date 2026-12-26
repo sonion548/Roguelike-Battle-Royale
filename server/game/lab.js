@@ -23,7 +23,7 @@
 import { fileURLToPath } from 'node:url';
 import { BTN, DT, LIFE, MODES } from '../../shared/constants.js';
 import { ABILITIES, CHARACTERS, CHAR_IDS, ITEMS, ITEM_IDS, MONSTER_IDS, defaultLoadout } from '../../shared/data/index.js';
-import { clearStatuses, hurt, payToll, STATUS_IDS } from './combat.js';
+import { applyStatus, clearStatuses, hurt, payToll, STATUS_IDS } from './combat.js';
 import { runHooks } from './items.js';
 import { Match } from './match.js';
 import { spawnMonster } from './monsters.js';
@@ -197,6 +197,8 @@ export function runScene(lab, scene, slot, secs = 10) {
     });
     for (const f of foes) if (f.hushT > m.time) o.foeStatus.hush = (o.foeStatus.hush || 0) + DT;
     if (duel && i % 40 === 0) payToll(m, a); // the enemy uses an ability
+    if (siege) Object.assign(a.input, { ax: me.x, ay: me.y + 1, az: me.z, yaw: Math.atan2(me.x - a.x, me.z - a.z), btn: BTN.PRIMARY }); // and he is under fire
+    if (siege && i % 25 === 0) applyStatus(m, me, 'chill', 1.2, 0.3, foes[0], 1);
     if (siege && i % 10 === 0) for (const d of m.deploys) if (d.owner === me && !d.trap && !d.dead) hurt(m, foes[0], d, 270, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (scene === 'brawl' && i % 12 === 0) hurt(m, foes[(i / 12) % 4], me, 9, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (duel && i % 12 === 0) hurt(m, a, me, 7, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });

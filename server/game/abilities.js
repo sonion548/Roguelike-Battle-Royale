@@ -200,7 +200,7 @@
 //          leech 0: that share of its damage over time heals you; toll 0: each ability it uses costs it that much damage
 //          orDmg 0: damage instead, if the target was stunned or rooted so recently that it would last under 0.2 s
 //   knock {v 8, up 3, wallDmg 0}  push away: 8 = 1.3 m, 12 = 2.5 m, 16 with up 5 = 4.5 m (pushLength); wallDmg if a wall is
-//                               within 3 m behind it    pull {v 10}            a tug towards you
+//                               within 3 m behind it    pull {v 10, stop 0}    a tug towards you, not if it is nearer than `stop`
 //   drag {stop 2.5, onArrive}   really brings it to you   halt {}              stops its dash or leap
 //   hush {dur 1.5}              no secondary and no special (monsters: stunned a third as long)
 //   flank {gap 1.2, through}    puts YOU right behind it (through: on the other side of it from where you stand)
@@ -336,7 +336,7 @@ export const EFFECTS = {
   ready: { slot: 0 },
   dmg: { dmg: 0.3 },
   knock: { v: 8, up: 3, wallDmg: 0 },
-  pull: { v: 10 },
+  pull: { v: 10, stop: 0 },
   drag: { stop: 2.5, onArrive: [] },
   halt: {},
   ground: { dur: 2 },
@@ -1983,7 +1983,7 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       if (tgt && info && info.dealt > 1 && !tgt.isDeploy) hit(m, subCtx(c, e.P, x, y, z), tgt, (info.dealt * e.share) / p.dmg, tgt.x, tgt.y + 1, tgt.z, 0);
       break;
     case 'pull':
-      if (tgt) {
+      if (tgt && !(e.stop && Math.hypot(tgt.x - p.x, tgt.z - p.z) < e.stop)) {
         const f = force(m, c, tgt, true, e.v, 0);
         if (f) pullTo(m, tgt, p.x, p.z, f.v);
       }

@@ -8,7 +8,7 @@ const STEAM = { zone: 'smoke', r: 2.2, dur: 3, dps: 0.6 };
 
 export default {
   id: 'rivet', name: 'Rivet', title: 'The Tinkerer', desc: 'If it can be bolted down, it can be weaponised.',
-  hp: 170, speed: 6.9, damage: 12,
+  hp: 182, speed: 6.9, damage: 14.5,
   abilities: [
     [
       {
@@ -80,7 +80,7 @@ export default {
           2: [
             up('nails', 'Nail Filling', 'The blast throws out 10 nails: 40% damage each, at most 3 into the same enemy.', { onEnd: [{ do: 'shards', projectile: 'nail', count: 10, dmg: 0.4, speed: 34, range: 11, cap: 3 }] }),
             up('second', 'One for the Road', 'Press again within 3s to throw a second grenade at 55% damage.', { set: { follow: { window: 3, mul: { dmg: 0.55 } } } }),
-            up('magnet', 'Magnet Core', 'A moment before it goes off, the grenade drags everyone within 6m to its middle.', { set: { knock: -11, knockUp: 2 }, add: { splash: 1.5 }, with: { kick: {}, fire: { set: { knock: -11, knockUp: 2 } } } }),
+            up('magnet', 'Magnet Core', 'A moment before it goes off, the grenade drags everyone within 6m to its middle. Together with Kicking Charge it deals 15% more damage instead of throwing them away.', { set: { knock: -11, knockUp: 2 }, add: { splash: 1.5 }, with: { kick: { mul: { dmg: 1.15 } }, fire: { set: { knock: -11, knockUp: 2 } } } }),
           ],
           3: [
             up('daze', 'Bell Ringer', 'Enemies in the blast are stunned for 0.7s.', { onHit: [{ do: 'status', id: 'stun', dur: 0.7, perCast: 1, per: 'target' }] }),
@@ -88,7 +88,7 @@ export default {
             up('fire', 'Lamp Oil', 'The spot burns for 4s: 75% damage per second within 4m.', { onEnd: [{ do: 'zone', zone: 'fire', r: 4, dur: 4, dps: 0.75 }] }),
           ],
           4: [
-            up('crate', 'By the Crate', 'Throw three grenades at once in a fan, each at 60% damage.', { set: { count: 3, spread: 10 }, mul: { dmg: 0.6 } }),
+            up('crate', 'By the Crate', 'Throw three grenades at once in a narrow fan, each at 60% damage. They go off at your aim point.', { set: { count: 3, spread: 10, endAim: true, bounce: 0 }, mul: { dmg: 0.6 } }),
             up('bertha', 'Big Betty', 'One huge charge: 95% more damage in 7m. It takes 2s longer to come back.', { mul: { dmg: 1.95 }, add: { splash: 2.5, cd: 2 }, set: { r: 0.6 } }),
             up('parcel', 'Left Luggage', 'Where the grenade goes off it leaves a hidden mine for 20s: 240% damage in 4.5m to whoever steps near. Up to 3 at once.', { onEnd: [mine(2.4, 4.5, 20)] }),
           ],
