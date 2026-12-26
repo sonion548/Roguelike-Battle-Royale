@@ -16,7 +16,7 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 - The five modes were played in the browser build on 26 December without an error.
 - **Critic for icons and models:** 1,135 pictures graded, 282 were under 8.5, redrawn in five rounds. The last 14 (7.6 to 8.3, wishes in
   `docs/quality/scores/2026-12-26-items-icons-5.md`) were redone again after that: seven icons, and seven models now built by hand in `props/items.py`
-  instead of pressed from the icon. **Not graded again yet, and not in `public/unity` until the next Unity build.**
+  instead of pressed from the icon. They are in the build of 26 December, 22:29 UTC. **Not graded again yet.**
   These lists are plain text, so `gate.mjs` does not count them.
 
 ## 1. What the owner asked for
@@ -69,7 +69,7 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 | Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
 | Props, chests, deployables | made | 14 models to redo |
 | Unity client | all seven characters playable in the browser | polish |
-| Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | a critic for the last 14 redrawn pictures (section 0) and the 45 cards; a Unity build with them |
+| Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | a critic for the last 14 redrawn pictures (section 0) and the 45 cards |
 | Sounds | first set in `unity/Assets/Audio`, Blackjack's too | a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
 
