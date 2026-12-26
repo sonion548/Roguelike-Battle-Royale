@@ -149,6 +149,19 @@ knew that matters is in this file, the code and the score files. For a new job, 
 A brief for the critic: the batch name, the item ids, the round, "score from your own evidence before reading earlier rounds", and
 `docs/quality/RUBRIC.md`. Reasonable sizes: 30 to 50 items at once. Two agents must never edit the same files or run two Unity Editors.
 
+### The critic process, step by step (owner's rule, applies to everything that gets finished)
+
+1. Finish a batch, run its tests, commit it.
+2. Start one **fresh** `game-critic`. Never let the builder grade its own work. The critic changes nothing except its score file.
+3. It grades **every item separately** from 1 to 10 against popular games of the genre, with evidence (measured, played or rendered), a reason and
+   the one change that would improve the item most. Never one grade for a group: a good item must not be redone, a bad one must not slip through.
+4. It writes `docs/quality/scores/<batch>-r<round>.json`. Copy the shape of an earlier file. Item ids stay the same in every round.
+5. `node tools/quality/gate.mjs <batch>` lists what is under 8.5. Check one or two surprising claims yourself before acting on them.
+6. Redo **only** those items. If a fix changes a passed item, that item is graded again too.
+7. A fresh critic grades the redone items in the next round. Repeat until the gate is clean.
+8. An item that fails three rounds gets a new idea instead of another patch, and the owner is told.
+9. Commit the scores and tell the owner in plain words: how many passed, what is being redone and why.
+
 ## 8. What is left, in order
 
 Each line is about one chat. The order gets the owner a game to play with friends first, then completes it.
