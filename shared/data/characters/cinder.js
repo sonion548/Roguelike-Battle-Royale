@@ -137,7 +137,7 @@ export default {
           2: [
             { id: 'two', name: 'Two Steps', desc: 'Press again within 3s to step back to where you started. The fire you left there erupts for 110% damage in 4.5m.', mods: { set: { follow: { window: 3, set: { back: true }, onEnd: [{ do: 'explode', r: 4.5, dmg: 1.1, knock: 6, fx: 'fire_burst' }] } } } },
             { id: 'smoke', name: 'Up in Smoke', desc: 'Reappear invisible for 2s, until you attack. An attack from the smoke deals 70% more damage.', mods: { onEnd: [{ do: 'buff', id: 'stealth', dur: 2, ambush: 0.7 }] } },
-            { id: 'land', name: 'Hot Landing', desc: 'The spot where you arrive stays primed for 6s. The first enemy within 3m of it sets it off: 200% damage in 5m and dazed for 0.5s.', mods: { onEnd: [{ do: 'deploy', kind: 'trap', deploy: 'mine', arm: 0.3, triggerR: 3, r: 5, dmg: 2, dur: 6, onHit: [{ do: 'status', id: 'stun', dur: 0.5 }] }] } },
+            { id: 'land', name: 'Fever Pitch', desc: 'For 3s after you arrive, your primary attacks 30% faster, and its hits bring your next Flamestep 0.5s closer, up to twice a second.', mods: { onEnd: [{ do: 'buff', id: 'swift', dur: 3, power: 0.3 }, { do: 'imbue', slot: 0, dur: 3, onHit: [{ do: 'cd', slot: 2, sec: 0.5, icd: 0.5 }] }] } },
           ],
           3: [
             { id: 'effigy', name: 'Burning Effigy', desc: 'Leave a decoy for 4s that monsters attack. It explodes for 230% damage in 5m when it breaks or fades.', mods: { onCast: [{ do: 'deploy', deploy: 'decoy', hp: 5, dur: 4, height: 1.8, taunt: true, onEnd: [{ do: 'explode', r: 5, dmg: 2.3, fx: 'fire_burst' }] }] } },

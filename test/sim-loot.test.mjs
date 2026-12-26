@@ -45,7 +45,7 @@ for (const char of CHAR_IDS) {
         foe.hp = 1e6;
         put(m, foe, 5, 0);
         if (!me.dash) put(m, me, me.x, me.z, me.y);
-        aim(me, foe, pressed ? 0 : BTN.SPECIAL);
+        aim(me, foe, !pressed ? BTN.SPECIAL : ability.params.mirror ? BTN.PRIMARY : 0); // a shadow only repeats what I do
         pressed = true;
         me.cds[3] = 99;
         hidden += me.sm & (1 << 13) ? 0.05 : 0;

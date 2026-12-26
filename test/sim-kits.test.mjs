@@ -298,7 +298,7 @@ test('every upgrade is worth something with a single enemy around', () => {
     'warden_hammer:1:0': 'reach', 'warden_hammer:4:2': 'finishes the wounded',
     'warden_chainhook:1:1': 'reach', 'cinder_flamelash:1:0': 'reach', 'cinder_bolt:2:0': 'homing', 'cinder_fireball:1:0': 'speed',
     'cinder_fireball:3:1': 'width, and pulls instead of pushing', 'cinder_firestorm:1:0': 'pulls towards the middle',
-    'cinder_flamestep:2:2': 'strikes where you arrive, and this bench steps past the enemy',
+    'cinder_flamestep:2:2': 'speeds up another ability',
   };
   const dead = [];
   for (const c of ['warden', 'cinder']) {
@@ -490,7 +490,7 @@ test('stuns and roots last as long as the text says', () => {
   for (const [key, slot, at, secs] of [
     ['warden_titanfall', 3, 8, 0.7], ['warden_titanfall:3:1', 3, 8, 1.4], ['warden_charge:1:1', 2, 5, 0.3], ['warden_chainhook:2:2', 1, 8, 1.1], ['warden_throw:1:2', 1, 8, 0.9],
     ['warden_oathbanner:1:1', 3, 4, 0.5], ['warden_oathbanner:2:0', 3, 4, 0.6], ['cinder_sunlance:2:2', 1, 2, 0.5], ['cinder_sunlance:2:2', 1, 40, 1], ['cinder_phoenix:2:1', 2, 5, 1.1],
-    ['cinder_phoenix:2:1', 2, 12, 0.4], ['cinder_flamestep:2:2', 2, 11, 0.5],
+    ['cinder_phoenix:2:1', 2, 12, 0.4],
   ]) {
     const s = scene([key], [[at, 0.05, 'warden']]);
     let held = 0;
@@ -725,13 +725,20 @@ test('Rising Draught holds a runner twice as long', () => {
   assert.ok(with_ > without * 2, `${with_.toFixed(2)}s against ${without.toFixed(2)}s`);
 });
 
-test('Hot Landing lies exactly where you arrive, whichever way you look', () => {
-  const s = scene(['cinder_flamestep:2:2'], [[-15, 0, 'warden']]);
-  s.me.input.mx = 1;
-  s.press(2, { x: -20, y: s.me.y, z: 0 });
-  s.me.input.mx = 0;
-  const mine = s.m.deploys.find((d) => d.trap);
-  assert.ok(dist(mine, s.me) < 0.3, `${dist(mine, s.me).toFixed(1)}m away`);
+test('Fever Pitch speeds up the primary and brings Flamestep back, with a limit for the breath', () => {
+  for (const primary of ['cinder_bolt', 'cinder_flamelash']) {
+    const go = (step) => {
+      const s = scene([primary, step], [[14, 0, 'warden']], { hp: 99999 });
+      s.press(2, { x: 22, y: s.me.y, z: 0 });
+      s.wait(0.3);
+      const before = s.hits().length;
+      s.press(0, s.foes[0], 2.6);
+      return { hits: s.hits().length - before, cd: s.me.cds[2] };
+    };
+    const [plain, fever] = [go('cinder_flamestep'), go('cinder_flamestep:2:2')];
+    assert.ok(fever.hits > plain.hits * 1.12, `${primary}: ${fever.hits} hits against ${plain.hits}`);
+    assert.ok(plain.cd - fever.cd > 1.4 && plain.cd - fever.cd < 3.1, `${primary}: ${(plain.cd - fever.cd).toFixed(1)}s sooner`);
+  }
 });
 
 test('what counts "each enemy hit" of a charge counts nobody twice with Breach', () => {

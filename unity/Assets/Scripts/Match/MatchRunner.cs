@@ -115,6 +115,12 @@ namespace Game
             Loaded = true;
         }
 
+        // An ability that puts you behind somebody turns you to face them.
+        public void OnMove(MoveMsg m)
+        {
+            if (Loaded && m.turn) Camera.Yaw = Mathf.Repeat(m.yaw * Mathf.Rad2Deg, 360f);
+        }
+
         void ApplySettings()
         {
             Context.Shake.Scale = _s.Settings.Shake;

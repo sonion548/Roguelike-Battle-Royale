@@ -57,7 +57,8 @@ namespace Game
         public int id;
         public string kind;
         public float x, y, z, dur;
-        public bool fly;
+        public bool fly, turn;
+        public float yaw; // only with turn, radians
     }
 
     [Serializable]

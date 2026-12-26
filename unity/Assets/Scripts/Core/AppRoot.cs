@@ -121,6 +121,7 @@ namespace Game
             e.Offer += m => { if (Playing) _run.OnOffer(m); else _pendingOffer = m; };
             e.Round += m => { if (Playing) _run.OnRound(m); else _pendingRound = m; };
             e.Build += m => { if (Playing) _run.OnBuild(m); else _pendingBuild = m; };
+            e.Move += m => { if (Playing) _run.OnMove(m); };
             e.Target += m => { if (Playing) _run.OnTarget(m); };
             e.Deck += m => { if (Playing) _run.OnDeck(m); else _pendingDeck = m; };
             e.Hand += m => { if (Playing) _run.OnHand(m); else _pendingHand = m; };

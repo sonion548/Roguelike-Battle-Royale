@@ -849,7 +849,7 @@ export class Match {
     const id = ++p.moveSeq;
     if (kind === 'teleport') p.tpId = id;
     const r = (v) => Math.round(v * 1000) / 1000;
-    this.sendTo(p, { t: 'move', id, kind, x: r(x), y: r(y), z: r(z), dur: r(dur), fly: !!fly, ...(yaw === undefined ? null : { yaw: r(yaw) }) });
+    this.sendTo(p, { t: 'move', id, kind, x: r(x), y: r(y), z: r(z), dur: r(dur), fly: !!fly, turn: yaw !== undefined, yaw: r(yaw || 0) });
     return id;
   }
   forceDash(p, vx, vy, vz, dur, fly) {

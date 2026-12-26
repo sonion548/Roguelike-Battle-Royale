@@ -39,9 +39,9 @@ export const PROTOCOL_VERSION = 1;
 // {t:'storm', x,z,r, nx,nz,nr, phase, state:'wait'|'shrink', left}
 // 'snap' is a delta: an entity that is missing has not changed; it is removed only when its id appears in `gone`.
 // {t:'chests', open:[chest ids already opened]}
-// {t:'move', id, kind:'dash'|'impulse'|'teleport'|'root', x,y,z, dur, fly, yaw?}
+// {t:'move', id, kind:'dash'|'impulse'|'teleport'|'root', x,y,z, dur, fly, turn, yaw}
 //    dash: x,y,z = velocity held for dur (fly: no gravity). impulse: x,y,z = velocity added once.
-//    teleport: x,y,z = position; yaw, if it is there: the direction to look from now on (Nyx arrives behind somebody). root: no movement for dur.
+//    teleport: x,y,z = position; turn: look along yaw from now on (Nyx arrives behind somebody). root: no movement for dur.
 // {t:'offer', offerId, kind:'upgrade'|'powerup'|'item', cards:[CARD x3], left}
 //    left = seconds until the server picks for you, -1 = no limit
 // {t:'round', n, scoreYou, scoreFoe, phase:'pick'|'countdown'|'fight'|'end', left, last, foeItems:[item ids],

@@ -748,7 +748,7 @@ function mirrored(m, c) {
   const { p } = c;
   for (const d of m.deploys) {
     if (d.dead || d.owner !== p || !d.P.mirror || (c.slot === 1 && !d.P.mirrorAll)) continue;
-    const c2 = { ...c, from: d, mul: c.mul * d.P.mirror, depth: 1, cast: {}, ox: d.x, oy: d.y + MUZZLE_HEIGHT, oz: d.z };
+    const c2 = { ...c, from: d, mul: c.mul * d.P.mirror * d.c.mul, depth: 1, cast: {}, ox: d.x, oy: d.y + MUZZLE_HEIGHT, oz: d.z };
     let ex = c.ax - c2.ox;
     let ey = c.ay - c2.oy;
     let ez = c.az - c2.oz;
