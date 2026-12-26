@@ -178,16 +178,17 @@ export class BotBrain {
 
   // ---- drafting ------------------------------------------------------------------------------
 
-  // Which of the three cards to take. Better players choose more consistently.
+  // [which of the three cards to take, which upgrade to give up for it]. Better players choose more consistently.
   choose(offer) {
     if (this.p.specs !== this.specs) this.study();
-    let best = 0;
+    let best = [0, 0];
     let bv = -1e9;
     offer.cards.forEach((c, i) => {
-      const v = cardValue(this.p, this.kit, c, !this.m.mode.br) * (1 + (this.rng.next() - 0.5) * (0.6 - 0.4 * this.skill));
+      const [value, out] = cardValue(this.p, this.kit, c, !this.m.mode.br);
+      const v = value * (1 + (this.rng.next() - 0.5) * (0.6 - 0.4 * this.skill));
       if (v > bv) {
         bv = v;
-        best = i;
+        best = [i, out];
       }
     });
     return best;

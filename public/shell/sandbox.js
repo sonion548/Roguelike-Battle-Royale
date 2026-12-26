@@ -484,17 +484,17 @@ export class Sandbox {
 
   offers() {
     const kit = this.kit;
-    const up = (slot, tier, i) => {
+    const up = (slot, tier, i, over = []) => {
       const u = Object.values(kit[slot].upgrades[tier])[i];
-      return { id: `${kit[slot].id}:${tier}:${i}`, name: u.name, desc: u.desc, tier, rarity: '', slot, icon: kit[slot].id };
+      return { id: `${kit[slot].id}:${tier}:${i}`, name: u.name, desc: u.desc, tier, rarity: '', slot, icon: kit[slot].id, over: over.map((o) => `${kit[slot].id}:${o}`) };
     };
     const item = (id) => {
       const it = this.data.ITEMS[id];
-      return { id, name: it.name, desc: it.desc, tier: 1, rarity: it.rarity, slot: -1, icon: id };
+      return { id, name: it.name, desc: it.desc, tier: 1, rarity: it.rarity, slot: -1, icon: id, over: [] };
     };
     const offer = (kind, cards, left) => ({ t: 'offer', offerId: 9, kind, cards, left });
     return {
-      UPGRADE: offer('upgrade', [up(0, 1, 2), up(1, 2, 0), up(3, 4, 0)], -1),
+      UPGRADE: offer('upgrade', [up(0, 1, 2), up(1, 3, 0, ['1:0', '1:2', '2:1']), up(3, 4, 0, ['4:1'])], -1),
       POWERUP: offer('powerup', [up(0, 2, 0), up(2, 3, 1), up(3, 1, 0)], 24),
       ITEM: offer('item', [item('iron_scale'), item('mirror_mask'), item('twin_moon')], 24),
     };

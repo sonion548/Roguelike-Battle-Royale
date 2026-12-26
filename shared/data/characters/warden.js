@@ -15,7 +15,7 @@ export default {
         desc: 'Swing in a wide arc for 135% damage. Every third swing is an overhead blow: a step forward, 215% damage and double knockback.',
         params: {
           dmg: 1.35, range: 3.6, arc: 130, knock: 3, lock: 0.3, moveMul: 0.85,
-          finisher: { every: 3, mul: { dmg: 1.6, knock: 2 }, add: { range: 1 }, min: { arc: 90 }, set: { anim: 'Attack2' }, onCast: [{ do: 'step', dist: 1.5, dur: 0.1, dir: 'aim' }] },
+          finisher: { every: 3, mul: { dmg: 1.6, knock: 2 }, add: { range: 1 }, min: { arc: 90 }, set: { anim: 'Slam' }, onCast: [{ do: 'step', dist: 1.5, dur: 0.1, dir: 'aim' }] },
         },
         upgrades: {
           1: [
@@ -99,7 +99,7 @@ export default {
       {
         id: 'warden_chainhook', name: 'Chain Hook', slot: 1, cd: 12, charges: 1, kind: 'pull', unlock: 'warden_ach1',
         desc: 'Lash a chain 10m ahead for 80% damage and drag whoever it catches right to your feet, out of any dash or leap.',
-        params: { dmg: 0.8, range: 10, arc: 14, stop: 2, lock: 0.35, anim: 'Attack2' },
+        params: { dmg: 0.8, range: 10, arc: 14, stop: 2, lock: 0.35, anim: 'Slam' },
         upgrades: {
           1: [
             { id: 'barbs', name: 'Barbed Links', desc: 'Barbs stay in hooked enemies for 4s: 12% damage per second, or 45% while they move away from you.', mods: { onHit: [{ do: 'attach', dur: 4, tick: 0.5, dps: 0.12, flee: 0.33 }] } },

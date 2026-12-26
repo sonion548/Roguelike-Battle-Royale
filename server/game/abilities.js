@@ -503,13 +503,22 @@ export function buildSpec(ability, upgrades = []) {
   if (kind !== ability.kind) for (const k in own) if (!(k in COMMON) && !(k in K.def)) delete own[k];
   const root = { cd: ability.cd, charges: ability.charges || 1, params: { ...clone(COMMON), ...clone(K.def), ...own } };
   const where = (path) => (path === 'cd' || path === 'charges' ? root : root.params);
-  for (const u of upgrades) for (const p in u.mods.set || {}) if (p !== 'kind') setPath(where(p), p, clone(u.mods.set[p]));
+  // `with` may change an effect that the other upgrade is only about to add ('onHit.2.after'): that waits.
+  const late = [];
+  for (const u of upgrades) {
+    for (const p in u.mods.set || {}) {
+      const [list, i, field] = p.split('.');
+      if (field && Array.isArray(root.params[list]) && !root.params[list][i]) late.push([p, u.mods.set[p]]);
+      else if (p !== 'kind') setPath(where(p), p, clone(u.mods.set[p]));
+    }
+  }
   for (const u of upgrades) for (const p in u.mods.add || {}) setPath(where(p), p, (getPath(where(p), p) || 0) + u.mods.add[p]);
   for (const u of upgrades) for (const p in u.mods.mul || {}) setPath(where(p), p, (getPath(where(p), p) || 0) * u.mods.mul[p]);
   for (const u of upgrades) {
     for (const k in u.mods) if (SHORT.has(k)) root.params[k].push(...clone(u.mods[k]));
     for (const p in u.mods.push || {}) setPath(root.params, p, (getPath(root.params, p) || []).concat(clone(u.mods.push[p])));
   }
+  for (const [p, v] of late) setPath(root.params, p, clone(v));
   const P = root.params;
   for (const k of LISTS) P[k] = compileEffects(P[k]);
   if (P.attack) P.attack = compileAttack(P.attack);
@@ -528,13 +537,15 @@ export function upgradeById(ability, tier, option) {
   return list && list[option];
 }
 
+// p.upgrades[slot]: up to UPGRADE_SLOTS of {t, o} (tier, option), always in the order of the tiers, because the numbers
+// of an ability must not depend on the order in which its upgrades were picked.
+export const upgradesOf = (p, s) => p.upgrades[s].map((u) => upgradeById(p.abilities[s], u.t, u.o));
+export const upgradeCode = (p, s, u) => `${p.abilities[s].id}:${u.t}:${u.o}`;
+export const upgradeCodes = (p) => p.upgrades.flatMap((list, s) => list.map((u) => upgradeCode(p, s, u)));
+
 // Rebuilds the four specs of a player after a loadout or upgrade change.
 export function rebuildSpecs(p) {
-  const chosen = p.abilities.map((ab, s) => {
-    const out = [];
-    for (let t = 1; t <= 4; t++) if (p.upgrades[s][t] >= 0) out.push(upgradeById(ab, t, p.upgrades[s][t]));
-    return out;
-  });
+  const chosen = p.abilities.map((ab, s) => upgradesOf(p, s));
   p.specs = p.abilities.map((ab, s) => buildSpec(ab, chosen[s]));
   for (const list of chosen) {
     for (const u of list) {
@@ -722,15 +733,14 @@ function pressAgain(m, p, slot) {
     return !!a;
   }
   if (spec.P.swaps > 0) return tradePlaces(m, p, slot);
-  if (spec.P.break) { // ends the oldest one now
-    const d = m.deploys.find((q) => !q.dead && q.owner === p && q.c.slot === slot && q.P === spec.P && q.age > 0.4);
+  let d = null;
+  for (const q of m.deploys) if (spec.P.calls > 0 && !q.dead && q.owner === p && q.c.slot === slot && q.P === spec.P && q.age > 0.4 && (q.called || 0) < spec.P.calls) d = q;
+  if (!d) {
+    // nothing left to call: `break` ends the oldest one now
+    if (spec.P.break) d = m.deploys.find((q) => !q.dead && q.owner === p && q.c.slot === slot && q.P === spec.P && q.age > 0.4);
     if (d) expireDeploy(m, d);
     return !!d;
   }
-  if (!(spec.P.calls > 0)) return false;
-  let d = null;
-  for (const q of m.deploys) if (!q.dead && q.owner === p && q.c.slot === slot && q.P === spec.P && q.age > 0.4 && (q.called || 0) < spec.P.calls) d = q;
-  if (!d) return false;
   d.called = (d.called || 0) + 1;
   if (d.P.onEnd.length) runEffects(m, d.P.onEnd, { ...d.c, held: Math.min(1, d.age / d.P.dur) }, null, d.x, d.y, d.z, null);
   m.fx('pull', p.id, d.x, d.y + 1, d.z, p.x, p.y + 1, p.z, 1);

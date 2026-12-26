@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { arena, direct, put, run } from './arena.mjs';
 import { LIFE } from '../shared/constants.js';
+import { rebuildSpecs, upgradeCodes } from '../server/game/abilities.js';
+import { syncDeck } from '../server/game/deck.js';
+import { openUpgrades, pick, takeUpgrade } from '../server/game/offers.js';
 import { hurt } from '../server/game/combat.js';
 import { dropLoot } from '../server/game/interact.js';
 import { spawnMonster, updateCamps } from '../server/game/monsters.js';
@@ -161,4 +164,37 @@ test('running into a push with a gap between reports is judged by their real spe
   p.fresh = false;
   m.tick(); // no report in this tick
   assert.deepEqual([p.push.from.vx, p.push.from.vz, p.vx], [6, -2, 0], 'judged by the speed they really had');
+});
+
+test('an ability holds four upgrades of any tier, one of them Legendary, and a full one swaps', () => {
+  const m = arena(['warden', 'blackjack']);
+  const [p, b] = m.players;
+  const take = (...a) => takeUpgrade(m, p, 0, ...a);
+  const have = () => upgradeCodes(p).map((c) => c.split(':').slice(1).join(':')).join(' ');
+  assert.ok(take(4, 0) && take(1, 2) && take(1, 0), 'two of one tier');
+  assert.ok(!take(1, 0), 'nothing twice');
+  assert.ok(!take(4, 1), 'a second Legendary');
+  assert.ok(take(1, 1) && have() === '1:0 1:1 1:2 4:0', 'sorted, whatever the order');
+  assert.ok(!take(3, 0), 'full');
+  assert.ok(take(3, 0, { t: 1, o: 1 }) && take(4, 1, { t: 4, o: 0 }));
+  assert.ok(!take(2, 0, { t: 1, o: 1 }), 'it can only give up what it has');
+  assert.equal(have(), '1:0 1:2 3:0 4:1');
+  p.level = 20;
+  const open = openUpgrades(p).filter((o) => o.slot === 0);
+  assert.ok(!open.some((o) => o.tier === 1), 'a Common does not replace a Common');
+  assert.deepEqual(open.find((o) => o.tier === 4).over, [{ t: 4, o: 1 }], 'a Legendary replaces the Legendary');
+  // the choice of what goes
+  const say = (over) => pick(m, p, 7, 0, over);
+  p.offer = { id: 7, cards: [{ slot: 0, tier: 3, option: 1, over: [{ t: 1, o: 0 }, { t: 1, o: 2 }] }] };
+  assert.ok(!say(2) && p.offer, 'no such choice');
+  assert.ok(say(1) && have() === '1:0 3:0 3:1 4:1');
+  // playing cards leave the deck with the upgrade that brought them
+  const n = b.deck.all.length;
+  const [t, o] = [1, 2, 3].flatMap((x) => [0, 1, 2].map((y) => [x, y])).find(([x, y]) => b.abilities[0].upgrades[x][y].mods.cards);
+  takeUpgrade(m, b, 0, t, o);
+  assert.ok(b.deck.all.length > n);
+  b.upgrades[0] = [];
+  rebuildSpecs(b);
+  syncDeck(m, b);
+  assert.equal(b.deck.all.length, n);
 });

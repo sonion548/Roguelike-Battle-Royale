@@ -27,8 +27,9 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 - Solo, duo, trio and squad. The match ends when only the winner (or winning team) is left.
 - Camp monsters attack but don't do too much damage. They drop gold and XP. Gold opens chests, which give items of different
   rarities with unique, powerful effects.
-- Each level-up offers 3 powerups that upgrade abilities. Many upgrades per ability in tiers, higher = stronger. **An ability holds
-  only one upgrade of each tier at once.** Several different upgrades per tier. Ability upgrades and items are separate things.
+- Each level-up offers 3 powerups that upgrade abilities. Many upgrades per ability in tiers, higher = stronger. **An ability holds four
+  upgrades of any tier, but only one Legendary (owner's decision of 26 December; before, one of each tier).** A full ability swaps: the card's
+  `over` lists what can go (`replaces()` in `offers.js`). Several different upgrades per tier. Ability upgrades and items are separate things.
 - Characters are picked before loading in, each with a unique kit: a shoot ability, a secondary and two others.
 - Alternate abilities are unlocked by achievements. A mastery is unlocked by winning 10 games with that character:
   **battle royale wins only, 1v1 never counts.**
@@ -216,6 +217,8 @@ Each line is about one chat. The order gets the owner a game to play with friend
 11. Duel resets: done, with a check in `sim-rules`.
 
 **C. Looks and sound**
+12. Round 7 (`characters-r7`): 34 of 38 passed. Redone since, not graded again: Warlord's Run, Warden's overhead blow (new clip `Slam`, the last entry of
+    `ANIM`, only in his model), the resting pose of Cinder's and Blackjack's Death. Known: capes dip into the ground for 0.3 s while somebody falls. Older notes:
 12. **Animations and models, 48 items** (`characters-r1.json`). All seven characters have new clips, Nyx a new model, Gloop, golem, spitter and warlord new colours or
     strides. No clip but Death goes more than 12 cm below the ground (Gloop's attack, Cinder's cape). Rivet's red pouch and portrait are fixed too.
     Left: a critic for all of them.

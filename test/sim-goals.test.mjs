@@ -210,9 +210,10 @@ for (const a of ACHIEVEMENTS) {
   const [p] = m.players;
   for (let s = 0; s < 4; s++) for (let t = 1; t <= 4; t++) assert.ok(takeUpgrade(m, p, s, t, 0));
   queueOffer(m, p, 'upgrade');
-  assert.ok(p.offer.cards.every((c) => c.boost && c.desc.endsWith('Counts twice.')), 'all abilities finished: boosts count double');
-  const id = p.offer.cards[0].boost;
-  pick(m, p, p.offer.id, 0);
+  const at = p.offer.cards.findIndex((c) => c.boost);
+  assert.ok(at >= 0 && p.offer.cards.every((c) => (c.boost ? c.desc.endsWith('Counts twice.') : c.over.length)), 'all abilities full: swaps, and boosts that count double');
+  const id = p.offer.cards[at].boost;
+  pick(m, p, p.offer.id, at);
   assert.equal(p.boosts.get(id), 2);
 }
 

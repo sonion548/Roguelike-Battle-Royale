@@ -23,6 +23,13 @@ const UNSEEN = [
   [/^rivet_turret 1:0 2:1 3:2 4:1: 1:0/, 'the same: only distance would show it'],
   [/^kestrel_arrowfall 1:1 2:1 3:2 4:1: 2:1/, 'the rain walks with the archer here and no dummy comes within 2.4 m; with every other set it shows'],
 ];
+// Pairs of one tier of which the first shows nothing on this stage next to the second.
+const ALIKE = {
+  'kestrel_headwind 3:1 3:2': 'it widens the ring from 8 to 12 m, and no dummy stands between',
+  'nyx_thread 1:0 1:1': 'the dummies are always followed: see Cut the Line in sim-nyx',
+  'rivet_turret 1:0 1:1': 'only distance shows it: see Taller Tripod in sim-rivet',
+  'rivet_turret 1:0 1:2': 'the same',
+};
 const ANY = [['duel', 7], ['finish', 7], ['far', 7], ['crowd', 7], ['lone', 7], ['duel', 8], ['tease', 7], ['flee', 7], ['skirmish', 7], ['siege', 7]]; // scenes and seeds for check 3, until one shows a difference
 
 // Two settings of one path are fine if they agree, or if one of the two upgrades says what they do together (`with`).
@@ -69,9 +76,11 @@ function worth(res) {
   return w;
 }
 
-export function checkCombos(char, prefix = '', log = null) {
+// only: 'twins' = just pairs of one tier
+export function checkCombos(char, prefix = '', log = null, only = '') {
   const bad = [];
   let sets = 0;
+  let twins = 0;
   for (const slot of CHARACTERS[char].abilities) {
     for (const { id } of slot) {
       if (!id.startsWith(prefix)) continue;
@@ -88,10 +97,17 @@ export function checkCombos(char, prefix = '', log = null) {
       const base = worth(run([]));
       for (const x of all) {
         for (const y of all) {
-          if (y.t <= x.t) continue;
+          if (y.t < x.t || (y.t === x.t && (x.t === 4 || y.key <= x.key))) continue; // one Legendary per ability
+          if (y.t === x.t) twins++;
+          else if (only === 'twins') continue;
           const name = `${id} ${x.key} ${x.u.name} + ${y.key} ${y.u.name}`;
           for (const c of clashes(a, x.u, y.u)) bad.push(`${name}: ${c}`);
           const both = worth(run([x.key, y.key]));
+          if (y.t === x.t && !(`${id} ${x.key} ${y.key}` in ALIKE)) {
+            for (const [one, u] of [[y.key, x], [x.key, y]]) {
+              if (!ANY.some(([s, seed]) => !same(scene([one], s, seed), scene([x.key, y.key], s, seed)))) bad.push(`${name}: ${u.u.name} does nothing next to the other`);
+            }
+          }
           if (`${id} ${x.key} ${y.key}` in FINE) continue;
           const one = worth(run([x.key]));
           const two = worth(run([y.key]));
@@ -105,7 +121,7 @@ export function checkCombos(char, prefix = '', log = null) {
           }
         }
       }
-      const opt = [0, 1, 2];
+      const opt = only ? [] : [0, 1, 2];
       for (const i of opt) for (const j of opt) for (const k of opt) for (const l of opt) {
         const set = [`1:${i}`, `2:${j}`, `3:${k}`, `4:${l}`];
         sets++;
@@ -118,7 +134,7 @@ export function checkCombos(char, prefix = '', log = null) {
       if (log) log(`${id} done, ${bad.length} findings so far`);
     }
   }
-  return { bad, sets };
+  return { bad, sets, twins };
 }
 
 export function assertCombos(char, prefix) {

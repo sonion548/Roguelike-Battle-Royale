@@ -10,7 +10,7 @@ namespace Game
         static readonly string[] Tips =
         {
             "Camps with a red rim hold the best gold, and something big guarding it.",
-            "An ability takes one upgrade of each tier. Tier IV opens at the highest levels.",
+            "An ability holds four upgrades of any tier, but only one Legendary. A full one can swap.",
             "Gold is only worth something in a chest. Spend it before a fight, not after.",
             "The storm hurts more with every circle. Leave early with a full pack.",
             "Barrier soaks up damage before your health does, but it fades.",

@@ -13,7 +13,7 @@ export function arena(chars, o = {}) {
   const mode = o.mode || { ...MODES.solo, id: 'solo', map: o.map || 'arena', players: chars.length, teamSize: 1 };
   const players = chars.map((charId, i) => ({ id: i + 1, name: `P${i + 1}`, human: !!(o.human && o.human[i]), charId, loadout: (o.loadouts && o.loadouts[i]) || defaultLoadout(charId), mastery: false, team: o.teams ? o.teams[i] : i }));
   const m = new Match({ id: 'arena', mode, seed: 7, players, send: o.send || (() => {}), onPlayerDone: o.onPlayerDone });
-  for (const p of m.players) if (!p.human) p.brain = { think() {}, choose: (offer) => (o.choose ? o.choose(offer) : 0) };
+  for (const p of m.players) if (!p.human) p.brain = { think() {}, choose: (offer) => [o.choose ? o.choose(offer) : 0, 0] };
   m.rng = new RNG(o.seed || 5);
   m.start();
   m.log = [];

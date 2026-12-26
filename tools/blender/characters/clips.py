@@ -70,9 +70,9 @@ def ankle(ball, pitch, foot=1.0):
 
 
 def run(I, carry, speed, dur=16 / 30, stance=0.2, land=-0.40, leg=1.0, lean=13, lift=1.0, bounce=0.030, low=-0.075, twist=12, swing="", swing_amp=1.0,
-        narrow=0.05, head_up=9, extra=None, roll=3.0, wind=9.0, foot=1.0, wide=0.0):
+        narrow=0.05, head_up=9, extra=None, roll=3.0, wind=9.0, foot=1.0, wide=0.0, tip=98):
     """In-place run that covers `speed` metres per second at playback 1.0. The left foot strikes at t = 0 and its ball then travels
-    back exactly as fast as the ground, from `land` metres in front of the hips. `swing`: which hands ('L', 'R', 'LR') pump freely."""
+    back exactly as fast as the ground, from `land` metres in front of the hips. `tip`: how far the swinging foot may point down (degrees). `swing`: which hands ('L', 'R', 'LR') pump freely."""
     travel = speed * dur * stance
 
     def planted(u):
@@ -93,6 +93,7 @@ def run(I, carry, speed, dur=16 / 30, stance=0.2, land=-0.40, leg=1.0, lean=13, 
             return planted(ph / stance)
         u = (ph - stance) / (1 - stance)
         y, z, pitch = hermite(keys, m0, m1, u)
+        pitch = min(pitch, lerp(p0, tip, smooth(0, 0.12, u))) if tip < 98 else pitch
         return y, max(z, 0.0), pitch, lerp(-46, 0, smooth(0, 0.22, u)) + 14 * smooth(0.6, 0.95, u) * (1 - smooth(0.95, 1.0, u))
 
     def fn(t, p):
@@ -352,6 +353,17 @@ def warden():
                     fL=(0.07, -0.18, 0.02))),
         (0.95, mix(I, Ww=0.0, Ws=1.0, Ron=1.0)),
     ], lag={"head": 0.015})
+    over = Clip("Slam", 0.75, [  # overhead with both hands, the hammer never leaves them: starts raised, lands at 0.1 s
+        (0.0, mix(I, hips=(0.0, 0.06, -0.04), hipsR=(-6, -10, 0), spine=(-8, -4, 0), chest=(-12, -6, 0), head=(6, 16, 0), Wp=(-0.14, -0.10, 1.62), Wu=(-0.10, 0.80, 0.60),
+                  Wf=(0, -0.6, 0.8), Lon=1.0, Ld=-0.30, Rd=0.02, Re=(-0.9, 0.3, 0.3), Le=(0.9, 0.3, 0.3), fL=(0.06, -0.26, 0.08), fLr=(-10, 6, 0), fR=(-0.06, 0.16, 0), Ww=0.0)),
+        (0.05, dict(hips=(0.0, -0.05, -0.10), hipsR=(6, -2, 0), spine=(6, 0, 0), chest=(6, 0, 0), head=(-4, 6, 0), Wp=(-0.10, -0.42, 1.58), Wu=(-0.05, -0.45, 0.90), fL=(0.06, -0.38, 0.02), fLr=(0, 6, 0))),
+        (0.10, dict(hips=(0.0, -0.14, -0.24), hipsR=(18, 4, 0), spine=(16, 2, 0), chest=(16, 2, 0), head=(-26, -6, 0), Wp=(-0.05, -0.66, 0.82), Wu=(0.0, -0.96, -0.28), Wf=(0, -0.3, -0.95),
+                    fL=(0.06, -0.42, 0), fR=(-0.05, 0.20, 0.03), fRr=(34, -14, 0), toeR=(-26, 0, 0))),
+        (0.17, dict(hips=(0.0, -0.13, -0.21), Wp=(-0.05, -0.64, 0.87), Wu=(0.0, -0.98, -0.20))),
+        (0.26, dict(hips=(0.0, -0.14, -0.24), hipsR=(19, 4, 0), Wp=(-0.05, -0.66, 0.82), Wu=(0.0, -0.96, -0.28))),
+        (0.40, dict(hips=(0.0, -0.10, -0.18), hipsR=(12, 0, 0), spine=(10, 0, 0), chest=(8, 0, 0), head=(-16, 0, 0), Wp=(-0.12, -0.56, 0.92), Wu=(-0.10, -0.80, 0.30))),
+        (0.75, mix(I, Ww=0.0)),
+    ], lag={"head": 0.015})
     cast = Clip("Cast", 0.9, [
         (0.0, I),
         (0.20, dict(hips=(0, 0.03, -0.02), chest=(-10, -6, 0), spine=(-6, 0, 0), head=(8, 6, 0), Wp=(-0.36, -0.22, 1.32),
@@ -394,7 +406,7 @@ def warden():
         (2.6, dict(hips=(0, 0, -0.05), chest=(-3, 0, 0), spine=(-2, 0, 0), head=(-6, 4, 0), Wp=(-0.36, -0.36, 0.76), Ww=1.0)),
     ], lag={"head": 0.03})
     return [idle(I), run(I, carry, 6.8, dur=18 / 30, land=-0.44, leg=0.97, foot=1.22, lean=13, twist=11, bounce=0.036, narrow=0.055), jump(I, up),
-            fall(I, air), swing, slam, cast, dash(I, dsh), hit(I, ht), downed(I, "W", *dn), death(I, die0, gone, lie=0.09), vic.settle()]
+            fall(I, air), swing, slam, over, cast, dash(I, dsh), hit(I, ht), downed(I, "W", *dn), death(I, die0, gone, lie=0.09), vic.settle()]
 
 
 # ------------------------------------------------------------------ kestrel
@@ -543,7 +555,7 @@ def cinder():
                    Lp=(0.26, -0.40, 1.28), crown=1.0, crownz=0.02)),
     ], lag={"head": 0.03})
     out = [idle(I, dur=2.8, extra=idle_x), run(I, carry, 7.0, foot=1.02, lean=15, lift=0.78, swing="L", twist=12), jump(I, up, reach=hi), fall(I, air), a1, a2, cast,
-           dash(I, dsh), hit(I, ht), downed(I, "W", *dn, sink=-0.07), death(I, die0, gone, lie=0.05, prop=14), vic.settle()]
+           dash(I, dsh), hit(I, ht), downed(I, "W", *dn, sink=-0.07), death(I, die0, gone, lie=-0.01, prop=14), vic.settle()]
     step = 360 / 7  # the crown has seven equal shards, so any multiple of this is seamless
     for c in out:
         old, turn = c.fn, step * max(1, round(70 * c.dur / step))
@@ -893,7 +905,7 @@ def blackjack():
     gone = dict(knuckle=0.0, coin=0.0, Rp=(-0.56, 0.52, 0.065), Ru=(0.15, -0.95, 0.10), Rf=(-0.95, -0.15, 0.0), Rw=1.0, Re=(-0.6, 0.4, 0.5), Lp=(0.50, 0.42, 0.075), Lu=(0.95, 0.35, 0.05),
                 Lf=(0.35, -0.95, 0.0), Lw=1.0, Le=(0.7, 0.2, 0.5))
     die0 = dict(knuckle=0.0, coin=0.0, Rp=(-0.12, -0.24, 1.20), Rf=(0.7, 0.2, 0.2), Ru=(0.2, -0.3, 0.9), Lp=(0.42, -0.26, 1.00))
-    die = death(I, die0, gone, lie=0.05, prop=2)
+    die = death(I, die0, gone, lie=-0.05, prop=-8)
     for k, v in dict(hatw=[(0.0, (0.0,)), (0.44, (0.0,)), (0.56, (1.0,)), (1.35, (1.0,))],  # the hat stays behind in the air, turns over once and lands behind him
                      hatp=[(0.0, (-0.02, 0.50, 1.38)), (0.50, (-0.02, 0.50, 1.38)), (0.70, (-0.10, 1.05, 1.02)), (0.86, (-0.17, 1.36, 0.06)), (0.95, (-0.19, 1.45, 0.13)),
                            (1.04, (-0.20, 1.50, 0.040)), (1.35, (-0.20, 1.50, 0.040))],

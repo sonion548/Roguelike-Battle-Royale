@@ -154,7 +154,7 @@ namespace Game
             _upgrades.Clear();
             if (open)
             {
-                Ui.Text(_upgrades, $"{a.upgrades.Length} upgrades to find in a match, one of each tier at a time.", "text small muted");
+                Ui.Text(_upgrades, $"{a.upgrades.Length} upgrades to find in a match. It holds four of them, one of them Legendary.", "text small muted");
                 return;
             }
             var need = Catalog.Achievement(a.unlock);

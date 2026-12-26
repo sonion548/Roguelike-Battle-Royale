@@ -11,7 +11,7 @@ namespace Game
 
         readonly InputActionMap _map = new InputActionMap("Game");
         readonly InputAction _move, _look, _jump, _primary, _secondary, _utility, _r, _f, _interact, _scores, _menu;
-        readonly InputAction[] _cards = new InputAction[3];
+        readonly InputAction[] _cards = new InputAction[4]; // three cards, and 4 for back
         readonly GameSettings _settings;
         bool _held;
         int _capturedFrames;
@@ -80,6 +80,7 @@ namespace Game
         public bool PrimaryPressed => _primary.WasPressedThisFrame();
         public bool SecondaryPressed => _secondary.WasPressedThisFrame();
         public bool CardPressed(int i) => _cards[i].WasPressedThisFrame();
+        public bool CardBack => _cards[3].WasPressedThisFrame();
 
         // Yaw and pitch change in degrees; positive pitch looks up.
         public Vector2 Look

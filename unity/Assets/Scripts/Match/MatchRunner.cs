@@ -248,10 +248,11 @@ namespace Game
 
         // ---- actions
 
-        public void Pick(int index)
+        // over: which of the card's `over` goes for it
+        public void Pick(int index, int over = 0)
         {
             if (Offer == null || index < 0 || index >= Offer.cards.Length) return;
-            _s.Bridge.Send(new PickOut { offerId = Offer.offerId, index = index });
+            _s.Bridge.Send(new PickOut { offerId = Offer.offerId, index = index, over = over });
             _s.Audio.Play(Sfx.CardPick);
             CloseOffer();
         }

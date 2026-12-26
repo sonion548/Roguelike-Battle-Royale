@@ -95,13 +95,13 @@ namespace Game
 
         public override void LateTick(float dt)
         {
-            if (Entity.Kind == Kind.Player && Entity.AnimId < Anim.Downed)
+            if (Entity.Kind == Kind.Player && !Anim.Still(Entity.AnimId))
             {
                 float pitch = -Mathf.Clamp(Entity.Pitch * Mathf.Rad2Deg, -50f, 50f) * 0.6f;
                 _rig.TwistSpine(_twist, pitch);
             }
             // The hands are busy with the cards during a shuffle; beyond 42 m nobody can read it.
-            _deck?.Tick(Entity.Yaw * Mathf.Rad2Deg, _opacity, Entity.AnimId < Anim.Downed && _reload <= 0f && (Match.Eye - Entity.Position).sqrMagnitude < 42f * 42f, dt);
+            _deck?.Tick(Entity.Yaw * Mathf.Rad2Deg, _opacity, !Anim.Still(Entity.AnimId) && _reload <= 0f && (Match.Eye - Entity.Position).sqrMagnitude < 42f * 42f, dt);
         }
 
         // Legs point where the body goes, the chest where it aims. Moving away from the aim runs backwards.
@@ -127,14 +127,14 @@ namespace Game
             if (e.AnimSeq != _seq)
             {
                 _seq = e.AnimSeq;
-                if (e.AnimId >= Anim.Attack1 && e.AnimId <= Anim.Cast)
+                if (e.AnimId >= Anim.Attack1 && e.AnimId <= Anim.Cast || e.AnimId == Anim.Slam)
                 {
                     Begin(e.AnimId);
                 }
             }
             _actionLeft -= dt;
             _reload -= dt;
-            if (e.AnimId >= Anim.Downed)
+            if (Anim.Still(e.AnimId))
             {
                 _rig.Loop(e.AnimId, e.AnimId == Anim.Downed ? Gait.Crawling(speed) : 1f);
                 _rig.SetUpperWeight(0f, dt);
@@ -253,7 +253,7 @@ namespace Game
             bool air = e.Has(Flag.Air) || e.Has(Flag.Dropping);
             if (_wasAir && !air && e.Kind == Kind.Player) Match.Audio.Play(Sfx.Land, e.Position, 0.5f);
             _wasAir = air;
-            if (air || speed < 2f || e.AnimId >= Anim.Downed) return;
+            if (air || speed < 2f || Anim.Still(e.AnimId)) return;
             _stepped += speed * dt;
             if (_stepped < StepLength) return;
             _stepped = 0f;

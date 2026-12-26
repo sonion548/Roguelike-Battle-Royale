@@ -95,7 +95,7 @@ for (const loadout of [defaultLoadout('blackjack'), ALT]) {
   assert.equal(d.all.length, 10);
   assert.equal(d.left.length, left.length + 2, 'both Jacks are among the cards left');
   assert.deepEqual(uids(d.left.filter((c) => c.id !== 'spades_J')), uids(left), 'the others keep their order');
-  assert.ok(!takeUpgrade(m, me, 0, 1, 1), 'one upgrade per tier');
+  assert.ok(!takeUpgrade(m, me, 0, 1, 0), 'nothing twice');
   assert.equal(d.all.length, 10, 'and no cards for the second one');
   // the place is random
   const places = new Set();
@@ -140,7 +140,7 @@ for (const loadout of [defaultLoadout('blackjack'), ALT]) {
 // ---- through a whole 1v1: cards of round one are still there in the last, and every round starts with a full deck --------------
 {
   const m = new Match({ id: 'bj', mode: 'duel', seed: 5, players: ['blackjack', 'warden'].map((charId, i) => ({ id: i + 1, name: `P${i}`, human: false, charId, loadout: [], team: i })) });
-  for (const p of m.players) p.brain = { think() {}, choose: (o) => Math.max(0, o.cards.findIndex((c) => c.slot >= 0)) };
+  for (const p of m.players) p.brain = { think() {}, choose: (o) => [Math.max(0, o.cards.findIndex((c) => c.slot >= 0)), 0] };
   m.start();
   const [me, foe] = m.players;
   let had = {};
@@ -293,7 +293,7 @@ for (const loadout of [defaultLoadout('blackjack'), ALT]) {
 }
 {
   const m = new Match({ id: 'late', mode: 'solo', seed: 9, players: Array.from({ length: 50 }, (_, i) => ({ id: i + 1, name: `B${i}`, human: false, charId: 'blackjack', loadout: [] })) });
-  for (const p of m.players) p.brain = { think() {}, choose: () => 0 };
+  for (const p of m.players) p.brain = { think() {}, choose: () => [0, 0] };
   m.start();
   for (const p of m.players) for (let k = 0; k < 6; k++) m.giveXp(p, 200);
   run(m, 4);

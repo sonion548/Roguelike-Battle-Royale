@@ -5,7 +5,7 @@
 // Both see what the other one drafted as soon as both have picked. Whoever is behind drafts from better odds (offers.js).
 import { LIFE, MAX_LEVEL } from '../../shared/constants.js';
 import { clearStatuses } from './combat.js';
-import { maxCharges } from './abilities.js';
+import { maxCharges, upgradeCodes } from './abilities.js';
 import { resetDeck } from './deck.js';
 import { clearOffers, queueOffer } from './offers.js';
 import { recompute } from './stats.js';
@@ -74,11 +74,9 @@ function refresh(p) {
 
 // What the other side can be told about a player's cards: a copy from the moment both had picked.
 function showCards(p) {
-  const upgrades = [];
-  for (let s = 0; s < 4; s++) for (let t = 1; t <= 4; t++) if (p.upgrades[s][t] >= 0) upgrades.push(`${p.abilities[s].id}:${t}:${p.upgrades[s][t]}`);
   const boosts = [];
   for (const [id, n] of p.boosts) for (let i = 0; i < n; i++) boosts.push(id);
-  p.shown = { items: [...p.items.keys()], itemCount: [...p.items.values()], upgrades, boosts };
+  p.shown = { items: [...p.items.keys()], itemCount: [...p.items.values()], upgrades: upgradeCodes(p), boosts };
 }
 const NOTHING = { items: [], itemCount: [], upgrades: [], boosts: [] };
 

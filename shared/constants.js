@@ -22,6 +22,7 @@ export const TIER_UNLOCK_LEVEL = [0, 2, 4, 7, 9]; // level needed before tier N 
 export const SLOT_NAMES = ['Primary', 'Secondary', 'Utility', 'Special'];
 export const SLOT_KEYS = ['LMB', 'RMB', 'SHIFT', 'R'];
 
+export const UPGRADE_SLOTS = 4; // upgrades an ability holds, of any tier, but only one of them Legendary (tier 4)
 export const TIER_NUMERALS = ['', 'I', 'II', 'III', 'IV'];
 export const TIER_LABELS = ['', 'Common', 'Rare', 'Epic', 'Legendary'];
 export const TIER_COLORS = ['', '#b8c2cc', '#4aa3ff', '#b65cff', '#ffb53d'];

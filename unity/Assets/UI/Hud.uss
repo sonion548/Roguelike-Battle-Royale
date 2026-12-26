@@ -135,6 +135,8 @@
 .card-glyph.upgrade { width: 60px; height: 60px; }
 .card-name { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 24px; white-space: normal; }
 .card-desc { font-size: 18px; white-space: normal; flex-shrink: 0; }
+.card-swap { font-size: 18px; color: #FFB53D; margin-top: 4px; white-space: normal; flex-shrink: 0; }
+.draft .card-swap { font-size: 21px; margin-top: 12px; }
 .offer-time { width: 760px; margin-top: 12px; }
 .gambler .offer { bottom: 170px; }
 .offer.draft { left: 0; right: 0; top: 0; bottom: 0; width: auto; align-items: center; translate: 0 26px; justify-content: center; background-color: rgba(10, 18, 23, 0.6); }

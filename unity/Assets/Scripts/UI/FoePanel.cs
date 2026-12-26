@@ -63,9 +63,8 @@ namespace Game
         {
             var parts = code.Split(':');
             var ability = _catalog.Ability(parts[0]);
-            if (ability == null || parts.Length < 3 || !int.TryParse(parts[1], out int tier) || !int.TryParse(parts[2], out int option)) return;
-            var up = System.Array.Find(ability.upgrades, u => u.tier == tier && u.option == option);
-            if (up != null) Add(UpgradeGlyphs.Icons.ContainsKey(code) ? code : GlyphData.ForAbility(ability), up.name, ability.name, _catalog.TierColor(tier), 1);
+            var up = _catalog.Upgrade(code);
+            if (up != null) Add(UpgradeGlyphs.Icons.ContainsKey(code) ? code : GlyphData.ForAbility(ability), up.name, ability.name, _catalog.TierColor(up.tier), 1);
         }
 
         void Add(string glyph, string name, string note, UnityEngine.Color color, int count)

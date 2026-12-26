@@ -328,16 +328,16 @@ test('cards that fit the build are preferred', () => {
   const m = scene([{ char: 'cinder', x: 0, z: 0 }, { x: 20, z: 0 }]);
   const p = m.players[0];
   const kit = studyKit(p);
-  const v = (id) => cardValue(p, kit, { item: id }, false);
+  const v = (id) => cardValue(p, kit, { item: id }, false)[0];
   assert.ok(v('undying_ember') > v('leech_fang') && v('leech_fang') > v('gold_tooth'), 'rarity counts');
   const melee = studyKit(scene([{ char: 'warden' }, {}]).players[0]);
   assert.ok(melee.melee && !kit.melee);
-  assert.ok(cardValue(p, melee, { item: 'frost_lantern' }, false) > v('frost_lantern'), 'an aura suits a brawler');
+  assert.ok(cardValue(p, melee, { item: 'frost_lantern' }, false)[0] > v('frost_lantern'), 'an aura suits a brawler');
   // Better tiers win nearly always, and picks are legal cards.
   let high = 0;
   for (let i = 0; i < 60; i++) {
-    const offer = { cards: [1, 1, 3].map((tier, q) => ({ slot: q % 4, tier, option: i % 3 })) };
-    const c = p.brain.choose(offer);
+    const offer = { cards: [1, 1, 3].map((tier, q) => ({ slot: q % 4, tier, option: i % 3, over: [] })) };
+    const [c] = p.brain.choose(offer);
     assert.ok(c >= 0 && c < 3);
     if (c === 2) high++;
   }

@@ -283,7 +283,7 @@ def clips():
     def stomp(t, a, p):
         b = C(2 * a - 1.0)
         add3(p, "head", (3 * b, 0, 0))
-    run = K.run(I, carry, 2.4, dur=0.80, stance=0.36, land=-0.34, leg=0.62, lean=17, twist=13, bounce=0.045, low=-0.085, narrow=0.02, swing="L", swing_amp=0.95, roll=5, lift=0.62, head_up=20, extra=stomp, wind=8)
+    run = K.run(I, carry, 2.4, dur=0.80, stance=0.36, land=-0.34, leg=0.62, lean=17, twist=13, bounce=0.045, low=-0.085, narrow=0.02, swing="L", swing_amp=0.95, roll=5, lift=1.0, tip=30, head_up=20, extra=stomp, wind=8)
     # Attack1: hauls the cleaver back over the shoulder, then a wide diagonal chop
     chop = Clip("Attack1", 1.25, [
         (0.0, I),

@@ -73,6 +73,7 @@ namespace Game
         public string icon;
         public string[] add = Array.Empty<string>(); // playing cards that go into Blackjack's deck
         public int[] addN = Array.Empty<int>();
+        public string[] over = Array.Empty<string>(); // 'ability:tier:option': one of these has to go for it, [] = there is room
     }
 
     [Serializable]
@@ -170,6 +171,6 @@ namespace Game
     [Serializable] public class QueueOut { public string t = "queue"; public string mode; public string charId; public string[] loadout; public string party = ""; }
     [Serializable] public class SimpleOut { public string t; }
     [Serializable] public class PartyOut { public string t = "party"; public string op; public string code = ""; public int member; }
-    [Serializable] public class PickOut { public string t = "pick"; public int offerId; public int index; }
+    [Serializable] public class PickOut { public string t = "pick"; public int offerId; public int index; public int over; }
     [Serializable] public class SpectateOut { public string t = "spectate"; public int dir; }
 }

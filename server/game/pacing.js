@@ -93,7 +93,7 @@ export function playMatch(mode, seed, { onTick, maxSeconds = 1500 } = {}) {
   const w = m.players.filter((p) => p.team === m.winner);
   out.winner = { chars: w.map((p) => p.charId), level: Math.max(0, ...w.map((p) => p.level)), kills: w.reduce((a, p) => a + p.kills, 0) };
   out.levels = m.players.map((p) => p.level).sort((a, b) => b - a);
-  out.tier4 = m.players.filter((p) => p.upgrades.some((u) => u[4] >= 0)).length;
+  out.tier4 = m.players.filter((p) => p.upgrades.some((l) => l.some((u) => u.t === 4))).length;
   return out;
 }
 

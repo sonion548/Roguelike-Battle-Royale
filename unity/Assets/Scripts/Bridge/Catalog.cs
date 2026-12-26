@@ -125,6 +125,14 @@ namespace Game
 
         public CharacterInfo Character(string id) => Get(_characters, id);
         public AbilityInfo Ability(string id) => Get(_abilities, id);
+        // 'ability:tier:option', as the server names an upgrade.
+        public UpgradeInfo Upgrade(string code)
+        {
+            var parts = code.Split(':');
+            var ability = Ability(parts[0]);
+            if (ability == null || parts.Length < 3 || !int.TryParse(parts[1], out int tier) || !int.TryParse(parts[2], out int option)) return null;
+            return Array.Find(ability.upgrades, u => u.tier == tier && u.option == option);
+        }
         // Snapshots count cards from 1; 0 = none.
         public string CardId(int number) => number > 0 && number <= cardIds.Length ? cardIds[number - 1] : "";
         public PlayingCard Card(string id) => Get(_cards, id);

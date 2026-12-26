@@ -1,7 +1,7 @@
 // What a computer player knows about its own abilities, worked out from the data: no ability or character is named
 // here, so new kits work as soon as they are authored. Also: how it judges level-up cards and items.
 import { ITEMS } from '../../shared/data/index.js';
-import { buildSpec, maxCharges, upgradeById } from './abilities.js';
+import { buildSpec, maxCharges, upgradeById, upgradesOf } from './abilities.js';
 import { deckGain } from './deck.js';
 
 const GUARD_BUFFS = { armor: 0.6, invuln: 1.5, regen: 0.8 };
@@ -289,12 +289,24 @@ export function itemValue(kit, id, duel) {
   return RARITY_VALUE[it.rarity] * (fn ? fn(kit, duel) : 1);
 }
 
+// [value, which of card.over to give up]
 export function cardValue(p, kit, card, duel) {
-  if (card.item) return itemValue(kit, card.item, duel);
-  if (card.boost) return (BOOST_VALUE[card.boost] || (() => 0.7))(kit);
+  if (card.item) return [itemValue(kit, card.item, duel), 0];
+  if (card.boost) return [(BOOST_VALUE[card.boost] || (() => 0.7))(kit), 0];
+  if (!card.over.length) return [upgradeValue(p, kit, card, null), 0];
+  let best = [-1e9, 0];
+  card.over.forEach((out, i) => {
+    // The new one counts for what it is worth more than the old one.
+    const v = upgradeValue(p, kit, card, out) - 0.8 * upgradeValue(p, kit, { slot: card.slot, tier: out.t, option: out.o }, out);
+    if (v > best[0]) best = [v, i];
+  });
+  return best;
+}
+
+function upgradeValue(p, kit, card, out) {
   const ab = p.abilities[card.slot];
-  const have = [];
-  for (let t = 1; t <= 4; t++) if (p.upgrades[card.slot][t] >= 0) have.push(upgradeById(ab, t, p.upgrades[card.slot][t]));
+  const gone = out && upgradeById(ab, out.t, out.o);
+  const have = upgradesOf(p, card.slot).filter((u) => u !== gone);
   const u = upgradeById(ab, card.tier, card.option);
   const before = studyAbility(buildSpec(ab, have)).value;
   const after = studyAbility(buildSpec(ab, [...have, u])).value;

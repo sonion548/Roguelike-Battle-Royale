@@ -89,12 +89,15 @@ namespace Game
     public static class Anim
     {
         public const int Idle = 0, Run = 1, Jump = 2, Fall = 3, Attack1 = 4, Attack2 = 5, Cast = 6, Dash = 7, Hit = 8,
-            Downed = 9, Death = 10, Victory = 11;
+            Downed = 9, Death = 10, Victory = 11, Slam = 12;
+
+        // Whole-body states that neither walk nor attack.
+        public static bool Still(int id) => id >= Downed && id <= Victory;
 
         // Also the clip names inside every character and monster model.
         public static readonly string[] AnimNames =
         {
-            "Idle", "Run", "Jump", "Fall", "Attack1", "Attack2", "Cast", "Dash", "Hit", "Downed", "Death", "Victory",
+            "Idle", "Run", "Jump", "Fall", "Attack1", "Attack2", "Cast", "Dash", "Hit", "Downed", "Death", "Victory", "Slam",
         };
     }
 }

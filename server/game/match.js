@@ -448,7 +448,7 @@ export class Match {
         if (Number.isInteger(msg.id) && msg.id > p.ackedMove && msg.id <= p.moveSeq) p.ackedMove = msg.id;
         break;
       case 'pick':
-        pick(this, p, msg.offerId, msg.index);
+        pick(this, p, msg.offerId, msg.index, msg.over);
         break;
       case 'spectate':
         if (p.life === LIFE.DEAD && (msg.dir === 1 || msg.dir === -1)) this.cycleView(p, msg.dir);

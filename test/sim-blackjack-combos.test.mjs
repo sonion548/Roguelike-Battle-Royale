@@ -47,7 +47,7 @@ for (const slot of CHARACTERS.blackjack.abilities) {
       if (verbose) console.log(id, x.key, x.u.name.padEnd(20), gain.toFixed(2));
       if (gain < 1) bad.push(`${id} ${x.key} ${x.u.name}: ${gain.toFixed(2)} of the ability without it`);
       for (const y of all) {
-        if (y.t <= x.t) continue;
+        if (y.t < x.t || (y.t === x.t && (x.t === 4 || y.key <= x.key))) continue; // one Legendary per ability
         pairs++;
         const name = `${id} ${x.key} ${x.u.name} + ${y.key} ${y.u.name}`;
         const [a, b] = [x.u.mods.set || {}, y.u.mods.set || {}];

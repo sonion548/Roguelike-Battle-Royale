@@ -153,13 +153,12 @@ namespace Game
                     t.AbilityId = a.id;
                     t.Glyph.Set(GlyphData.ForAbility(a));
                 }
-                for (int k = 0; k < 4; k++)
-                {
-                    bool has = false;
-                    foreach (var u in _build.upgrades)
-                        if (a != null && u.StartsWith(a.id + ":" + (k + 1), System.StringComparison.Ordinal)) has = true;
-                    t.Tiers[k].style.backgroundColor = has ? _catalog.TierColor(k + 1) : Palette.SlateLight;
-                }
+                // One mark per upgrade it holds, in the colour of its tier; the server sends them sorted.
+                int n = 0;
+                foreach (var u in _build.upgrades)
+                    if (a != null && n < 4 && u.StartsWith(a.id + ":", System.StringComparison.Ordinal))
+                        t.Tiers[n++].style.backgroundColor = _catalog.TierColor(u[a.id.Length + 1] - '0');
+                for (; n < 4; n++) t.Tiers[n].style.backgroundColor = Palette.SlateLight;
             }
         }
     }

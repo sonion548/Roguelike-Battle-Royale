@@ -1,7 +1,8 @@
 // The deck of cards that is Blackjack's magazine. The cards themselves are data: shared/data/characters/blackjack.js.
 //
 //   p.deck   null for everybody else
-//     all    every card he owns: { uid, id, gold }. Only ever grows; what is in it follows from his upgrades.
+//     all    every card he owns: { uid, id, gold }. What is in it follows from his upgrades, so it shrinks only
+//            when he swaps an upgrade that brought cards for another.
 //     left   the cards of this magazine that have not been dealt yet, next one first. Never leaves the server.
 //     reload seconds of shuffling left at normal attack speed, 0 = ready to deal
 //
@@ -11,7 +12,7 @@
 // Nothing stops a shuffle but falling; whoever is revived, and every 1v1 round, starts with a fresh one.
 import { CHARACTERS } from '../../shared/data/index.js';
 import { DT, LIFE, clamp } from '../../shared/constants.js';
-import { burst, castProjectile, chainFrom, compileEffects, groundTarget, runEffects, subCtx, variant } from './abilities.js';
+import { burst, castProjectile, chainFrom, compileEffects, groundTarget, runEffects, subCtx, upgradesOf, variant } from './abilities.js';
 import { M_STUN, addBarrier, applyStatus, hasStatus, healUnit, hit, houseLimit, knock, statusPower } from './combat.js';
 import { spawnProjectile } from './entities.js';
 import { coinSide, freshLuck, syncLuck, tickStand } from './luck.js';
@@ -35,9 +36,8 @@ export function newDeck(m, p) {
 export function deckList(p) {
   const want = { ...CHARACTERS[p.charId].deck };
   for (let s = 0; s < 4; s++) {
-    for (let t = 1; t <= 4; t++) {
-      const u = p.upgrades[s][t] >= 0 ? p.abilities[s].upgrades[t][p.upgrades[s][t]] : null;
-      if (u && u.mods.cards) for (const id in u.mods.cards) want[id] = (want[id] || 0) + u.mods.cards[id];
+    for (const u of upgradesOf(p, s)) {
+      if (u.mods.cards) for (const id in u.mods.cards) want[id] = (want[id] || 0) + u.mods.cards[id];
     }
   }
   return want;
@@ -53,6 +53,15 @@ export function syncDeck(m, p) {
   d.card = {};
   let dmg = 0;
   let n = 0;
+  for (const id of new Set(d.all.map((c) => c.id))) {
+    let extra = d.all.reduce((a, c) => a + (c.id === id), 0) - (want[id] || 0);
+    for (; extra > 0; extra--) {
+      const card = d.all.findLast((c) => c.id === id);
+      d.all.splice(d.all.indexOf(card), 1);
+      const at = d.left.indexOf(card);
+      if (at >= 0) d.left.splice(at, 1);
+    }
+  }
   for (const id in want) {
     const q = cards[id];
     d.card[id] = variant(base, { ...q.mods, set: { projectile: LOOKS[q.suit], ...q.mods.set } });

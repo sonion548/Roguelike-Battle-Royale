@@ -1,0 +1,800 @@
+{
+ "batch": "characters",
+ "round": 7,
+ "items": [
+  {
+   "id": "clip/golem_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 9
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/golem_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_golem.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)"
+   ],
+   "good": "Heavy roll: hips travel 0.21 m sideways, fists swing 1.2 m, planted feet match 3.2 m/s within 0.4, seam 0.",
+   "improve": [
+    "Hold the contact pose one frame longer and drop the hips 3 cm more on each landing, so 3 m of stone hits harder."
+   ]
+  },
+  {
+   "id": "clip/kestrel_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/kestrel_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_kestrel.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)"
+   ],
+   "good": "Long light stride with real flight (14 cm), free arm pumps 0.66 m, planted foot slips only 0.14 m/s at 7.5 m/s.",
+   "improve": [
+    "Let the bow lag the hand by a frame or two (it moves 0.16 m as one stiff piece with the arm)."
+   ]
+  },
+  {
+   "id": "clip/rivet_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.5,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/rivet_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_rivet.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)"
+   ],
+   "good": "Short quick stride under a heavy pack, 0.12 m/s slip at 6.9 m/s, both hands stay on the gun.",
+   "improve": [
+    "The upper body is stiff: the gun hand travels 5 cm in the whole cycle. Swing the gun 8 to 10 cm side to side against the hips.",
+    "Bounce the backpack 2 cm late."
+   ]
+  },
+  {
+   "id": "clip/cinder_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cinder_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_cinder.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/play_cinder_021.png"
+   ],
+   "good": "Coat streams, staff is carried low and level so the outline differs from everybody else; slip 0.19 m/s; the ember crown closes its loop exactly (it turns by one symmetry step).",
+   "improve": [
+    "The staff hand travels 9 cm: let the staff see-saw about 8 degrees with the stride."
+   ]
+  },
+  {
+   "id": "clip/warden_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 8.5,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/warden_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_warden.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)"
+   ],
+   "good": "Hammer on the shoulder, 0.6 s cycle and 3.6 cm bounce read as armour; heel slip 0.23 m/s at 6.8.",
+   "improve": [
+    "Toes slip up to 3.3 m/s in the last frame before lift-off: raise the ankle 1 cm in planted() at u above 0.9.",
+    "Let the hammer head dip 6 cm after each landing."
+   ]
+  },
+  {
+   "id": "clip/maren_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/maren_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_maren.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)"
+   ],
+   "good": "Hair and skirt trail well, the level trident gives a clear outline, slip 0.18 m/s, seam 0.",
+   "improve": [
+    "The trident hand travels 8 cm; add a small see-saw of the shaft as for a real carried pole."
+   ]
+  },
+  {
+   "id": "clip/blackjack_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/blackjack_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_blackjack.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/play_blackjack_032.png"
+   ],
+   "good": "Showy long stride with a pumping free arm and coat tails; deck held steady in front; slip 0.13 m/s at 7.2.",
+   "improve": [
+    "Tilt the hat 3 degrees late on each landing."
+   ]
+  },
+  {
+   "id": "clip/spitter_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/spitter_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_spitter.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_sp.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m4.py"
+   ],
+   "good": "A real toad hop: body rises 0.33 m, hands reach, hind legs trail, stalks and throat follow late.",
+   "improve": [
+    "The hind feet land at 0.57 s and then stand still in the clip for 3 frames, so on the ground they skate 0.3 m forward: start their backward travel on the frame they touch down.",
+    "The toes dig 5 cm in at 0.13 to 0.20 s: lift the ankle with the foot pitch."
+   ]
+  },
+  {
+   "id": "clip/warlord_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.5,
+    "timing": 8.5,
+    "polish": 7.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/warlord_Run.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_warlord.txt (length, seam, ground, travel, limbs inside the body)",
+    "node tools/dev/gait.mjs and critic6/m3.py (slip per foot against Gait.cs)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_warlord.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_wl3.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m4.py"
+   ],
+   "good": "Heavy bent-knee march with cape and horns, planted heel holds 5.2 m/s within 0.1.",
+   "improve": [
+    "The swinging foot ploughs through the ground: its toes are 6 to 14 cm under it from 0.33 to 0.63 s (10 of 24 frames) while the foot hangs almost vertical. Give the run() call the real foot length (foot=) so ankle() lifts enough, raise lift from 0.62 to about 0.85, and cap the swing pitch at about 60 degrees."
+   ]
+  },
+  {
+   "id": "clip/rivet_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.5,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/rivet_Attack1.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_rivet.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_rivet.jpg"
+   ],
+   "good": "Kick at 0.03 s, 23 cm of muzzle travel, settles by 0.18 s, so it stands up to a shot every 0.2 s.",
+   "improve": [
+    "The ponytail flies to the top of the head after a 4 cm kick: halve the cloth gain in this clip."
+   ]
+  },
+  {
+   "id": "clip/rivet_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 8.5,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/rivet_Attack2.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_rivet.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_rivet.jpg"
+   ],
+   "good": "The launcher kicks up at 0.07 s and throws her a step back (hips 0.2 m, 40 cm rear foot); clearly bigger than the nail shot.",
+   "improve": [
+    "From the front the raised muzzle covers the hand and grenade leaves without a pose of its own: point the barrel along the lob for the first 2 frames before the kick."
+   ]
+  },
+  {
+   "id": "clip/rivet_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/rivet_Cast.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_rivet.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_rivet.jpg"
+   ],
+   "good": "Reaches back and slaps the gadget down on one knee by 0.20 s; the crouch (head drops 0.67 m) reads from any distance.",
+   "improve": [
+    "Hold the palm on the ground 2 frames and let the pack drop onto her back late."
+   ]
+  },
+  {
+   "id": "clip/rivet_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/rivet_Dash.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_rivet.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_rivet.jpg",
+    "server/game/abilities.js: Dash is set for at least 0.25 s, then Jump/Fall take over"
+   ],
+   "good": "Full lunge at 0.03 s, held to 0.24 s, exactly as long as the server shows it; braced stop.",
+   "improve": [
+    "The left hand sinks 5 cm into the pack at 0.33 s: move the Lp path 6 cm outward."
+   ]
+  },
+  {
+   "id": "clip/rivet_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/rivet_Fall.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_rivet.txt (length, seam, ground, travel, limbs inside the body)"
+   ],
+   "good": "Knees up, one arm out for balance, ponytail lifted by the air: cannot be mistaken for the run. Loop closes.",
+   "improve": [
+    "Pedal the feet about 8 cm more, the legs barely move for 0.8 s."
+   ]
+  },
+  {
+   "id": "clip/kestrel_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/kestrel_Attack1.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_kestrel.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_kestrel.jpg"
+   ],
+   "good": "Starts at full draw, looses at 0.07 s, the string hand flies back and the bow tips forward; 0.53 s fits the 0.6 s cadence.",
+   "improve": [
+    "Flex the bow limbs forward for 2 frames after the release."
+   ]
+  },
+  {
+   "id": "clip/kestrel_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/kestrel_Attack2.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_kestrel.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_kestrel.jpg"
+   ],
+   "good": "Low lunge with the bow canted and several arrows nocked: differs from the single shot at a glance.",
+   "improve": [
+    "Keep the low pose 0.1 s shorter: she is still kneeling at 0.5 s although the lock ends at 0.3 s."
+   ]
+  },
+  {
+   "id": "clip/kestrel_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/kestrel_Jump.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_kestrel.txt (length, seam, ground, travel, limbs inside the body)"
+   ],
+   "good": "Dip, stretch with the bow arm overhead, then a tucked knee; cape follows late.",
+   "improve": [
+    "The 0.07 s dip plays when she is already in the air: shorten it to one frame."
+   ]
+  },
+  {
+   "id": "clip/kestrel_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 9
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/kestrel_Fall.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_kestrel.txt (length, seam, ground, travel, limbs inside the body)"
+   ],
+   "good": "The feather cape spreads like wings behind her; a unique outline in the air. Seam 0.",
+   "improve": [
+    "Let the bow arm drift 5 cm more so the pose does not look frozen."
+   ]
+  },
+  {
+   "id": "clip/kestrel_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/kestrel_Downed.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_kestrel.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_kestrel.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m6 output: hand planted 35% of the cycle, foot 50%"
+   ],
+   "good": "Pulls herself along with one arm and one leg while the other leg drags; planted foot slips 0.15 m/s at 1.8.",
+   "improve": [
+    "The front boot steps through the bow at 0.2 s: turn the bow 25 degrees outward."
+   ]
+  },
+  {
+   "id": "clip/kestrel_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/kestrel_Death.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_kestrel.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_kestrel.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_kd.jpg",
+    "critic6/m7.py"
+   ],
+   "good": "Knees give, she topples back, legs bounce, bow falls beside her; readable from any side.",
+   "improve": [
+    "The cape dives up to 30 cm into the ground at 0.60 to 0.83 s and is gone for two frames at 0.77: apply the ground stop of the cloth to the last two joints on every frame."
+   ]
+  },
+  {
+   "id": "clip/cinder_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cinder_Attack2.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_cinder.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_cinder.jpg"
+   ],
+   "good": "Whole body turns through the throw: head travels 0.65 m, free hand leads at 0.05 s, coat swirls after.",
+   "improve": [
+    "The staff head stays up beside the face; dip it 15 degrees at the release so the throwing hand is the only strong shape."
+   ]
+  },
+  {
+   "id": "clip/cinder_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cinder_Jump.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_cinder.txt (length, seam, ground, travel, limbs inside the body)"
+   ],
+   "good": "Dip, stretch with a raised hand, tucked knee; coat opens.",
+   "improve": [
+    "Let the staff tilt back 10 degrees while rising; it stays upright beside the body."
+   ]
+  },
+  {
+   "id": "clip/cinder_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cinder_Downed.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_cinder.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_cinder.jpg",
+    "critic6/m6.py"
+   ],
+   "good": "Leans on the grounded staff and drags one leg; hand is planted 30% of the cycle.",
+   "improve": [
+    "The dragged shin sinks 9 cm at 0.9 s: lift the hips 3 cm there."
+   ]
+  },
+  {
+   "id": "clip/cinder_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cinder_Death.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_cinder.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_cinder.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_zcinder.jpg",
+    "critic6/m7.py"
+   ],
+   "good": "Kneels, topples, staff rolls away beside him; reads at once.",
+   "improve": [
+    "He comes to rest on heels and shoulders' cloth with the chest 9 cm and the hips 6 cm above the ground, and light shows under the belt in the pose that stays: lower lie in his death() call by 0.06.",
+    "Coat hem is 7 to 16 cm under the ground from 0.33 to 0.65 s; stop it at the ground.",
+    "Dim the ember crown: nothing tells his fire going out."
+   ]
+  },
+  {
+   "id": "clip/warden_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/warden_Attack1.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_warden.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_warden.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_warden2.jpg"
+   ],
+   "good": "Starts wound up, hammer crosses the front at 0.07 s at 36 m/s, shield swings out as a counterweight; the widest sweep in the game (1.6 by 1.7 m).",
+   "improve": [
+    "The right forearm sinks 14 cm into the breastplate at 0.33 s: move Wp 6 cm forward in the follow-through."
+   ]
+  },
+  {
+   "id": "clip/warden_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 7.5,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/warden_Attack2.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_warden.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_warden.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_warden2.jpg",
+    "shared/data/characters/warden.js: finisher sets anim Attack2"
+   ],
+   "good": "Strong step and hurl, contact at 0.10 s, the catch at 0.57 s closes the story for Hammer Throw.",
+   "improve": [
+    "The same clip is the finisher of Hammer Swing, described as an overhead blow: every third swing the hammer leaves his hand at 0.13 s, vanishes for 0.35 s and pops back while he is still in melee; also wrong for Chain Hook. Give the finisher and the hook a clip in which the hammer stays in the hand (the existing Cast, an overhead slam, sped up, is nearly there).",
+    "Hammer shrinks to nothing within one frame 2 m ahead: fade it over 3 frames."
+   ]
+  },
+  {
+   "id": "clip/warden_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/warden_Downed.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_warden.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_warden2.jpg",
+    "critic6/m6.py"
+   ],
+   "good": "Drags the hammer behind him by the end of the shaft; armour weight is clear; foot planted 52%.",
+   "improve": [
+    "The hammer head is 9 cm under the ground for 0.2 s of every pull (about a third of its size): raise the Wp height of the crawl by 6 cm.",
+    "Dragged shin sinks 4 cm."
+   ]
+  },
+  {
+   "id": "clip/blackjack_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 9
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/blackjack_Attack2.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_blackjack.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_blackjack.jpg"
+   ],
+   "good": "Underhand toss at 0.05 s with a full turn of the body, then he flips a coin and catches it: character in half a second.",
+   "improve": [
+    "Raise the coin 10 cm higher so that it shows from 20 m."
+   ]
+  },
+  {
+   "id": "clip/blackjack_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/blackjack_Downed.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_blackjack.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_blackjack.jpg"
+   ],
+   "good": "One arm, one leg, broken-toy drag; never lets go of the deck; planted foot slips 0.09 m/s.",
+   "improve": [
+    "The propping hand stays 3 to 4 cm above the ground: lower it until the fingers touch."
+   ]
+  },
+  {
+   "id": "clip/blackjack_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.5,
+    "readability": 9.5,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/blackjack_Death.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_blackjack.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_blackjack.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_zblackjack.jpg",
+    "critic6/m7.py"
+   ],
+   "good": "The hat flies off, tumbles and lands beside him: the most memorable of the falls.",
+   "improve": [
+    "In the pose that stays he hovers: hips and chest 11 cm, head 17 cm above the ground, only heels, hands and one coat tail touch, and his shadow is separate. Lower lie in his death() call by about 0.10 and drop the head until it touches."
+   ]
+  },
+  {
+   "id": "clip/rivet_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/rivet_Downed.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_rivet.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_rv.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_rivet.jpg",
+    "critic6/m3.py and m6.py"
+   ],
+   "good": "Crawls on one arm and one leg with the heavy pack swaying over her; planted foot slips 0.15 m/s at 1.8, dragged leg stays on the ground.",
+   "improve": [
+    "The propping fist stays 3 cm above the ground: lower Wp by 3 cm.",
+    "The head dips into the pack straps at 0.3 s; lift it 8 degrees."
+   ]
+  },
+  {
+   "id": "clip/maren_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 9
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/maren_Attack2.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_maren.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_maren.jpg"
+   ],
+   "good": "Wind-up over the shoulder, bubble leaves the hand at 0.07 s and grows again in the palm; hair whips over the top.",
+   "improve": [
+    "Hold the reach one frame longer."
+   ]
+  },
+  {
+   "id": "clip/maren_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/maren_Downed.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_maren.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_maren.jpg"
+   ],
+   "good": "Pulls herself forward on the trident; hair and layered skirt drag with it; foot slip 0.13 m/s.",
+   "improve": [
+    "The shaft sinks 4 cm for a third of the cycle: raise it to the ground."
+   ]
+  },
+  {
+   "id": "clip/maren_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "Leading stylised hero shooters and hero battle royales: third-person clips with clear key poses and no visible foot slip",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/maren_Death.png (10 frames, two views)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/m_maren.txt (length, seam, ground, travel, limbs inside the body)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_maren.jpg",
+    "critic6/m7.py"
+   ],
+   "good": "Hair rises as she falls and settles last; trident lies beside her.",
+   "improve": [
+    "The skirt stays 10 cm under the ground in the last pose: stop it at the ground."
+   ]
+  },
+  {
+   "id": "model/cinder",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.5,
+    "color": 9,
+    "detail": 9,
+    "technical": 7.5
+   },
+   "benchmark": "Leading stylised hero games at browser budget: one readable silhouette idea, two or three colour blocks, clean surfaces from the third-person camera",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cinder_model.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cinder_distance.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_mod.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cb.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/play_cinder_021.png"
+   ],
+   "good": "Ember crown, claw staff and flared coat read at 60 m; dark skin against burning cracks, one hot palette; 9950 triangles, far model 3474, one material.",
+   "improve": [
+    "Dark skin breaks through the back of the coat as jagged patches at both shoulder blades and two slits beside the spine, and the player looks at this back all match: push the coat back 1.5 cm there or delete the covered skin.",
+    "The staff goes through the coat hem in Idle and its butt stands on the boot: move the staff hand 6 cm outward."
+   ]
+  },
+  {
+   "id": "model/gloop",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.5,
+    "color": 8.5,
+    "detail": 9,
+    "technical": 9
+   },
+   "benchmark": "Leading stylised hero games at browser budget: one readable silhouette idea, two or three colour blocks, clean surfaces from the third-person camera",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/gloop_model.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/gloop_distance.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/c_mod.jpg"
+   ],
+   "good": "A stolen sword in the head, coins and a bone inside, mismatched eyes and a crooked grin; readable at 60 m; 3258 triangles, 1138 far.",
+   "improve": [
+    "The body is one plain teal: add a lighter band at the thin skirt so it looks wet and see-through.",
+    "Coins sit on the surface like buttons; sink half of them."
+   ]
+  },
+  {
+   "id": "model/card_diamond",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.5,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "Leading stylised hero games at browser budget: one readable silhouette idea, two or three colour blocks, clean surfaces from the third-person camera",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/card_diamond_model.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/cards.jpg (next to spade and heart)"
+   ],
+   "good": "Cut corners, raised diamond on both faces, one saturated blue per suit; told apart from the other suits at 10 m; 204 triangles.",
+   "improve": [
+    "At 20 m seen flat it is a 1 to 2 pixel line: widen the rim by a third."
+   ]
+  },
+  {
+   "id": "portrait/rivet",
+   "type": "portrait",
+   "criteria": {
+    "silhouette": 9,
+    "color": 9,
+    "detail": 9,
+    "clarity": 8.5
+   },
+   "benchmark": "Character-select portraits of leading stylised hero games",
+   "evidence": [
+    "public/assets/portraits/rivet.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/pr.jpg",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic6/port.jpg (all seven side by side)"
+   ],
+   "good": "Goggles, lamp arm, tank and gun name the job at once; green eyes, freckles and an oil smudge give a face; clean edges.",
+   "improve": [
+    "The top fifth of the picture is empty and she sits left of the middle: move the frame 6% down and to the left.",
+    "Widen the grin a little; at 64 px the mouth is lost."
+   ]
+  }
+ ]
+}

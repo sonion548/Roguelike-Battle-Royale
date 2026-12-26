@@ -110,7 +110,7 @@ export default {
           3: [
             up('cut', 'Cutting Wind', 'The gust leaves cuts that bleed for 35% damage per second over 4s.', { onHit: [{ do: 'status', id: 'bleed', dur: 4, power: 0.35 }] }),
             up('breath', 'Long Breath', 'The gust reaches 16m in a narrower cone. In the last third of its reach it deals 60% more.', { set: { range: 16, arc: 42, tip: 0.6 } }),
-            up('ring', 'Ring of Wind', 'The gust blows in every direction, 8m far, and deals 20% more damage. You stay where you are.', { set: { kind: 'nova', r: 8, fx: 'cone', onCast: [] }, mul: { dmg: 1.2 }, with: { breath: {} } }),
+            up('ring', 'Ring of Wind', 'The gust blows in every direction, 8m far (12m with Long Breath), and deals 20% more damage. You stay where you are.', { set: { kind: 'nova', r: 8, fx: 'cone', onCast: [] }, mul: { dmg: 1.2 }, with: { breath: { set: { r: 12 } } } }),
           ],
           4: [
             up('tempest', 'Tempest', 'Two more gusts follow at 60% damage. Only the last one throws enemies away.', { set: { echo: 2, echoMul: 0.6, echoDelay: 0.35, knock: 0, knockUp: 0, echoWith: { add: { range: 4 } } }, onHit: [{ do: 'knock', v: 15, up: 5, if: 'last' }] }),

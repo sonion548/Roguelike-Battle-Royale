@@ -23,9 +23,9 @@ function checkState(m) {
     assert.ok(p.gold >= 0, 'gold is never negative');
     assert.ok(Math.abs(p.x) <= m.world.half && Math.abs(p.z) <= m.world.half, 'inside the map');
     p.upgrades.forEach((tiers, s) => {
-      const taken = [1, 2, 3, 4].filter((t) => tiers[t] >= 0);
-      assert.ok(Object.keys(tiers).length <= 4 && taken.length === Object.keys(tiers).length, 'one upgrade per tier');
-      for (const t of taken) assert.ok(p.level >= TIER_UNLOCK_LEVEL[t], `tier ${t} at level ${p.level}`);
+      assert.ok(tiers.length <= 4 && tiers.filter((u) => u.t === 4).length <= 1, 'four upgrades, one of them Legendary');
+      assert.equal(new Set(tiers.map((u) => `${u.t}:${u.o}`)).size, tiers.length, 'nothing twice');
+      for (const { t } of tiers) assert.ok(p.level >= TIER_UNLOCK_LEVEL[t], `tier ${t} at level ${p.level}`);
       assert.ok(p.abilities[s].slot === s);
     });
     if (p.offer) {
@@ -33,7 +33,9 @@ function checkState(m) {
       assert.equal(new Set(p.offer.cards.map((c) => c.id)).size, 3, 'three different cards');
       for (const c of p.offer.cards) {
         if (c.slot < 0) continue;
-        assert.ok(!(p.upgrades[c.slot][c.tier] >= 0), 'never offers a tier that is already filled');
+        const held = p.upgrades[c.slot];
+        assert.ok(!held.some((u) => u.t === c.tier && u.o === c.option), 'never offers what they have');
+        assert.equal(c.over.length > 0, held.length === 4 || (c.tier === 4 && held.some((u) => u.t === 4)), 'says what has to go');
         assert.ok(p.level >= TIER_UNLOCK_LEVEL[c.tier]);
       }
     }
@@ -74,7 +76,7 @@ for (const [mode, seed] of [['solo', 5], ['solo', 21], ['duo', 6], ['trio', 7], 
   const sum = (k) => m.players.reduce((a, p) => a + (p.rec[k] || 0), 0);
   assert.ok(sum('chests') > 20, 'chests are opened');
   assert.ok(sum('monsterKills') > 50, 'camps are fought');
-  assert.ok(m.players.some((p) => p.upgrades.some((u) => u.some((x) => x >= 0))), 'upgrades are taken');
+  assert.ok(m.players.some((p) => p.upgrades.some((u) => u.length)), 'upgrades are taken');
   if (MODES[mode].teamSize > 1) assert.ok(sum('downs') > 0, 'players are downed before they die');
 }
 
@@ -91,7 +93,7 @@ for (const seed of [8, 9]) {
     const n = items.reduce((a, [, k]) => a + k, 0);
     assert.ok(n <= m.round && n >= m.round - 2, `one item per round (${n} of ${m.round})`);
     for (const [id] of items) assert.ok(!ITEMS[id].br, `${id} is not for duels`);
-    const ups = p.upgrades.reduce((a, u) => a + u.filter((x) => x >= 0).length, 0) + [...p.boosts.values()].reduce((a, k) => a + k, 0);
+    const ups = p.upgrades.reduce((a, u) => a + u.length, 0) + [...p.boosts.values()].reduce((a, k) => a + k, 0);
     assert.equal(ups, m.round, 'one powerup per round');
     assert.ok(p.life !== LIFE.DOWNED);
   }

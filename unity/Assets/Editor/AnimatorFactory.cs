@@ -9,7 +9,7 @@ namespace Game.EditorTools
     // name, so there are no transitions. The second layer plays attacks on the upper body only.
     public static class AnimatorFactory
     {
-        static readonly string[] UpperClips = { "Attack1", "Attack2", "Cast", "Hit", "Reload" };
+        static readonly string[] UpperClips = { "Attack1", "Attack2", "Cast", "Hit", "Reload", "Slam" };
 
         public static RuntimeAnimatorController Build(string id, string modelPath, GameObject model, out bool upper)
         {

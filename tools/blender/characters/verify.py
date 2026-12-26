@@ -27,6 +27,8 @@ HEIGHT = {"gloop": 1.0, "stalker": 1.2, "spitter": 1.4, "wisp": 1.0, "golem": 3.
 def expected(name):
     if name == "blackjack":
         return CLIPS | {"Reload"}
+    if name == "warden":
+        return CLIPS | {"Slam"}
     return CLIPS if name in CHAR else MCLIPS | ({"Attack2"} if name == "warlord" else set())
 
 
@@ -100,7 +102,7 @@ def probe(path):
     out["object_scale"] = [round(x, 5) for x in arm.matrix_world.to_scale()]
     acts = {}
     for a in bpy.data.actions:
-        acts[next((t for t in a.name.split("|") if t in CLIPS | {"Reload"}), a.name.split("_")[0])] = a
+        acts[next((t for t in a.name.split("|") if t in CLIPS | {"Reload", "Slam"}), a.name.split("_")[0])] = a
     clips = {}
 
     from mathutils.kdtree import KDTree

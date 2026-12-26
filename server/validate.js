@@ -38,7 +38,7 @@ const CHECKS = {
     return out;
   },
   moveAck: (m) => ref(m.id) && { id: m.id },
-  pick: (m) => ref(m.offerId) && int(m.index, 0, 2) && { offerId: m.offerId, index: m.index },
+  pick: (m) => ref(m.offerId) && int(m.index, 0, 2) && int(m.over ?? 0, 0, 2) && { offerId: m.offerId, index: m.index, over: m.over ?? 0 },
   ping: (m) => num(m.c, Number.MAX_SAFE_INTEGER) && { c: m.c },
   spectate: (m) => (m.dir === 1 || m.dir === -1) && { dir: m.dir },
   leave: () => ({}),

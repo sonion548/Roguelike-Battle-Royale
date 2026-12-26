@@ -17,7 +17,7 @@ export const PROTOCOL_VERSION = 1;
 // {t:'input', seq, x,y,z, vx,vy,vz, yaw,pitch, btn, ax,ay,az}   20/s; btn = BTN bitmask, a* = aim point. BTN.RELOAD
 //                                                     (32) shuffles Blackjack's deck early; it counts when pressed
 // {t:'moveAck', id}                                   client applied forced move `id` (see 'move')
-// {t:'pick', offerId, index}                          choose a card from an offer
+// {t:'pick', offerId, index, over}                    choose a card from an offer; over = index into its `over`, 0 if empty
 // {t:'ping', c}
 // {t:'spectate', dir}                                 -1 | 1, once dead
 // {t:'leave'}
@@ -123,7 +123,8 @@ export const FLAG = {
 
 // Animation ids (SNAP.ANIM). ANIMSEQ increases every time the animation should restart.
 // The names are also the clip names inside the character / monster models.
-export const ANIM = ['Idle', 'Run', 'Jump', 'Fall', 'Attack1', 'Attack2', 'Cast', 'Dash', 'Hit', 'Downed', 'Death', 'Victory'];
+export const ANIM = ['Idle', 'Run', 'Jump', 'Fall', 'Attack1', 'Attack2', 'Cast', 'Dash', 'Hit', 'Downed', 'Death', 'Victory',
+  'Slam']; // Slam: only Warden's model has it
 
 // `me` in a snapshot: private state of the local player.
 // {hp,maxHp,barrier,gold,level,xp,xpNext,alive,kills,
@@ -163,4 +164,6 @@ export function makeEvent(k, a = 0, b = 0, x = 0, y = 0, z = 0, x2 = 0, y2 = 0, 
 }
 
 // CARD in an offer: {id, name, desc, tier (1-4), rarity ('' or item rarity), slot (-1 if none), icon,
-//    add:[playing card ids], addN:[copies of each]}   add = what the upgrade puts into Blackjack's deck, [] for the rest
+//    add:[playing card ids], addN:[copies of each],   add = what the upgrade puts into Blackjack's deck, [] for the rest
+//    over:['abilityId:tier:option', ...]}  the upgrades of which one has to go for it, at most 3, lowest tier
+//    first; [] = there is room

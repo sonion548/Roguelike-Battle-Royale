@@ -6,7 +6,7 @@
 // client has nothing to reveal.
 import { FLAG, GOLD_CARD, SNAP_STRIDE } from '../../shared/protocol.js';
 import { KIND, LIFE, MAX_LEVEL, xpForLevel } from '../../shared/constants.js';
-import { effectiveCd, followUp, maxCharges } from './abilities.js';
+import { effectiveCd, followUp, maxCharges, upgradeCodes } from './abilities.js';
 import { statusFlags } from './combat.js';
 import { openProgress } from './interact.js';
 import { canMove, currentSpeed } from './players.js';
@@ -174,8 +174,6 @@ function kitOf(p, time) {
     items.push(id);
     itemCount.push(n);
   }
-  const upgrades = [];
-  for (let s = 0; s < 4; s++) for (let t = 1; t <= 4; t++) if (p.upgrades[s][t] >= 0) upgrades.push(`${p.abilities[s].id}:${t}:${p.upgrades[s][t]}`);
   const cd = [];
   const cdMax = [];
   const charges = [];
@@ -184,7 +182,7 @@ function kitOf(p, time) {
     cdMax.push(r2(effectiveCd(p, s)));
     charges.push(p.charges[s] + (followUp(p, s, time) ? 1 : 0)); // a free second use counts as one
   }
-  return { cd, cdMax, charges, items, itemCount, upgrades };
+  return { cd, cdMax, charges, items, itemCount, upgrades: upgradeCodes(p) };
 }
 
 function buildMe(m, p, v) {
