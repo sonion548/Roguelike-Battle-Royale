@@ -255,9 +255,14 @@ def build():
     add_legs(b, B, "iron", thigh=0.050, knee=0.036, calf=0.036, ankle=0.028, n=8, shade=0.45)
     k, f, u = B["LeftLowerLeg"], B["LeftFoot"], B["LeftUpperLeg"]
     d = k - u
-    b.add(sweep([u + d * t for t in (0.04, 0.09, 0.40, 0.74, 0.78)], [0.052, 0.076, 0.073, 0.057, 0.044], sec=kit.section(10, 2.8), up=(0, -1, 0)), "cloth_cream", "LeftUpperLeg", mirror=True,
+    thigh = b.add(sweep([u + d * t for t in (0.04, 0.09, 0.40, 0.74, 0.78)], [0.052, 0.076, 0.073, 0.057, 0.044], sec=kit.section(10, 2.8), up=(0, -1, 0)), "cloth_cream", "LeftUpperLeg", mirror=True,
           name="legs", angle=40, shade=0.70, grad=("z", -0.14, 0.06))
     b.add(lathe([(0.060, -0.009), (0.068, -0.005), (0.068, 0.005), (0.060, 0.009)], 10, closed=True).move(*(u + d * 0.70)), "gold", "LeftUpperLeg", mirror=True, name="legs", angle=30, shade=0.55)
+    c = u + d * 0.40  # dark panel with a red diamond on the thigh
+    kw = dict(origin=(c.x, c.y - 1, c.z), mirror=True)
+    b.decal([thigh], rounded(0.116, 0.170, 0.030, 3), "gold", fan=(0, 0), eps=0.004, shade=0.5, **kw)
+    b.decal([thigh], rounded(0.102, 0.156, 0.026, 3), "charcoal", fan=(0, 0), eps=0.007, shade=0.5, **kw)
+    b.decal([thigh], cards.scaled(cards.DIAMOND, 0.070), "crimson", fan=(0, 0), eps=0.010, shade=0.7, **kw)
     # hip joints: a brass disc on the outside with an iron bolt
     b.add(lathe([(0.052, -0.030), (0.052, 0.010), (0.044, 0.018), (0.024, 0.018), (0.022, 0.026), (0.0, 0.026)], 12).rot("Y", 90).move(u.x + 0.062, u.y, u.z - 0.030), "gold", {"Hips": 0.4, "LeftUpperLeg": 0.6},
           mirror=True, name="legs", angle=30, shade=0.56)
@@ -364,7 +369,7 @@ def face(b, B):
               angle=50, shade=0.60)
         # moustache
         m = [(0.002, 0.046, 0.012), (0.026, 0.040, 0.020), (0.054, 0.036, 0.017), (0.082, 0.046, 0.010), (0.094, 0.066, 0.002)]
-        b.add(sweep([(s * x, front(x, z) - 0.010, z) for x, z, _ in m], [(r * 0.62, r) for _, _, r in m], n=6, up=(0, 0, 1)).move(*H), "gold", "Head", name="face", angle=50, shade=0.62)
+        b.add(sweep([(s * x, front(x, z) - 0.010, z) for x, z, _ in m], [(r * 0.62, r) for _, _, r in m], n=6, up=(0, 0, 1)).move(*H), "ink", "Head", name="face", angle=50, shade=0.62)
         # poker chips for ears
         ear = Matrix.Translation(V((s * 0.128, -0.004, 0.118)) + H) @ Matrix.Rotation(math.radians(90 * s), 4, "Y")
         chip = lathe([(0.046, 0.0), (0.046, 0.024), (0.040, 0.030), (0.028, 0.030), (0.026, 0.025), (0.0, 0.025)], 16)

@@ -1,0 +1,30 @@
+{
+  "batch": "models-items",
+  "round": 3,
+  "items": [
+    {
+      "id": "model/item_hunters_tally",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.5,
+        "form": 8.2,
+        "color": 8.8,
+        "detail": 8.6,
+        "technical": 9.1
+      },
+      "benchmark": "Item pickups in well-reviewed roguelikes: recognised at a glance while turning, and the shape hints at the effect.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/tally.png",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/T.png (six angles, and 45 and 22 pixels high)",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/cmp2.png (beside five items that passed, 40 pixels high)",
+        "246 of 420 triangles"
+      ],
+      "good": "Four strokes and a red one across them say \"every 5th hit\" better than any text, on both sides, and still at 40 pixels. Notches and feather give an outline no other item has.",
+      "improve": [
+        "The feather looks like a fishing float: give it a visible quill, one or two cuts in the vane as on the Scholar's Quill, and a slight bend.",
+        "The cord stands up like a wire; let it sag from a hole in the wood.",
+        "Seen from the edge it is a thin stick for a moment of each turn: turn the feather 60 degrees against the board."
+      ]
+    }
+  ]
+}

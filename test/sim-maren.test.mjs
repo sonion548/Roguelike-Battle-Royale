@@ -2,6 +2,7 @@
 import { scene, dist, test, runTests, assert } from './kit-scene.mjs';
 import { hasStatus } from '../server/game/combat.js';
 import { BTN, LIFE, MODES } from '../shared/constants.js';
+import { BotBrain } from '../server/game/bots.js';
 import { goDown } from '../server/game/interact.js';
 import { takeUpgrade } from '../server/game/offers.js';
 import { arena, put, run, aim } from './arena.mjs';
@@ -47,11 +48,11 @@ test('Nobody Drowns brings a fallen ally back to their feet', () => {
   const ally = m.players.find((p) => p !== me && p.team === me.team);
   takeUpgrade(m, me, 3, 4, 2);
   put(m, me, 0, 0);
-  put(m, ally, 3, 1);
+  put(m, ally, 13, 1);
   m.players.filter((p) => p.team !== me.team).forEach((p, i) => put(m, p, 30 + i * 3, 40));
   m.rebuildHash();
   goDown(m, ally);
-  aim(me, { x: 3, y: me.y, z: 0 }, BTN.SPECIAL);
+  aim(me, { x: 10, y: me.y - 1, z: 0 }, BTN.SPECIAL);
   run(m, 0.5);
   me.input.btn = 0;
   assert.equal(ally.life, LIFE.ALIVE);
@@ -65,8 +66,24 @@ test('Last Gush goes off when the button is pressed again', () => {
   assert.equal(s.sum(s.foe), 0);
   s.press(3);
   s.wait(0.3);
-  assert.ok(s.sum(s.foe) > 2);
+  assert.ok(Math.abs(s.sum(s.foe) - 3) < 0.05);
   assert.equal(s.m.deploys.filter((d) => !d.dead).length, 0);
+});
+test('a bot with Last Gush that has lost sight of its enemy keeps playing', () => {
+  const m = arena(['maren', 'warden'], {});
+  const me = m.players[0];
+  takeUpgrade(m, me, 3, 3, 2);
+  put(m, me, 0, 0);
+  put(m, m.players[1], 6, 0);
+  m.rebuildHash();
+  aim(me, { x: 5, y: me.y - 1, z: 0 }, BTN.SPECIAL);
+  run(m, 5);
+  assert.equal(m.deploys.length, 1);
+  const bot = new BotBrain(m, me);
+  for (const foe of [null, { u: null }, { u: m.players[1] }]) {
+    bot.foe = foe;
+    assert.equal(bot.again(3, 6), !!(foe && foe.u));
+  }
 });
 test('Snare Bubble holds, drowns, gathers and floats', () => {
   const b = once('bubble', 1, 12);

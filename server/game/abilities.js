@@ -247,7 +247,7 @@
 //   stride {dur, metres 4, onStep []}  runs onStep each time you have moved that far
 //   ready {slot 0}                    its next cast counts as `patient`
 //   step {dist 5, dur, dir 'move'}    a short dash (dir 'move' | 'aim' | 'back' = away from your aim)            launch {r, v, up}  throws YOU away from the point
-//   lift {r 4, frac 0.5}              downed allies nearby are that far revived
+//   lift {r 4, frac 0.5}              downed allies nearby (round the deployable, if it puts one down) are that far revived; 1 = on their feet
 //   recast {mul 0.5, delay 0.2, slot 'self'}            fire the ability again for free
 //   gold {n}                          hop {v 9} small jump
 //
@@ -2221,13 +2221,16 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       if (d <= e.r && Math.abs(p.y - y) < e.r) m.impulse(p, ((p.x - x) / Math.max(0.5, d)) * e.v, e.up, ((p.z - z) / Math.max(0.5, d)) * e.v);
       break;
     }
-    case 'lift':
-      if (p.isPlayer) for (const u of m.teams[p.team].members) {
-        if (u.life !== LIFE.DOWNED || Math.hypot(u.x - p.x, u.z - p.z) > e.r) continue;
+    case 'lift': {
+      if (!p.isPlayer) break;
+      const at = c.spec && c.spec.kind === 'deploy' ? groundTarget(m, c, c.P.range) : p; // it runs just before the thing is put down
+      for (const u of m.teams[p.team].members) {
+        if (u.life !== LIFE.DOWNED || Math.hypot(u.x - at.x, u.z - at.z) > e.r) continue;
         if (e.frac >= 1) revive(m, u, p);
         else u.reviveP = Math.max(u.reviveP, e.frac);
       }
       break;
+    }
     case 'luck':
       if (p.isPlayer) luckEffect(m, e, c, x, y, z, tgt);
       break;

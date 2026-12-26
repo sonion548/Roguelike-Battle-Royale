@@ -1,0 +1,307 @@
+{
+  "batch": "kits-maren",
+  "round": 2,
+  "items": [
+    {
+      "id": "ability/maren_waterbolt",
+      "type": "ability",
+      "criteria": {
+        "fun": 8.4,
+        "distinct": 8.5,
+        "clarity": 9.1,
+        "balance": 8.6,
+        "works": 9.2
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/a.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/g.mjs",
+        "critic5/fight.mjs maren_waterbolt:1 200 (paired bot duels)"
+      ],
+      "good": "At 20m it hits the enemy aimed at in 5 of 5 set-ups with somebody else 1 to 3m beside the line, and forgives an aim up to 3m off (4m misses). 100% per bolt, 1.70 per second, lifesteal 0.09 of the damage measured against 0.08 on the card.",
+      "improve": [
+        "Reward good aim as well as forgiving it: for example a slightly larger splash or 10% more damage when the bolt did not have to turn.",
+        "Show which enemy the bolt will take with a faint mark, because the aim decides it now."
+      ]
+    },
+    {
+      "id": "ability/maren_ebbwave",
+      "type": "ability",
+      "criteria": {
+        "fun": 8.8,
+        "distinct": 8.9,
+        "clarity": 9.1,
+        "balance": 8.3,
+        "works": 9.1
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/a.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/g.mjs",
+        "critic5/fight.mjs maren_ebbwave:1 200 (paired bot duels)",
+        "critic5/fight.mjs maren_ebbwave:3 200 (paired bot duels)"
+      ],
+      "good": "110% each way at every distance from 4 to 17m, through three enemies in a line (2.20 each), wide enough for an aim 2m aside. In bot duels level with Water Bolt.",
+      "improve": [
+        "2.64 of base damage per second on one target is above the 1.6 to 2.2 the ability guide gives a primary and 55% above Water Bolt; take each way to about 100% or make the wave slimmer on the way out."
+      ]
+    },
+    {
+      "id": "upgrade/maren_ebbwave:1:2",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.4,
+        "distinct": 8.6,
+        "clarity": 9.2,
+        "balance": 7.9,
+        "works": 9.2
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/a.mjs",
+        "critic5/fight.mjs maren_ebbwave:1 200 (paired bot duels), twice with other seeds"
+      ],
+      "good": "The mark comes with exactly the 4th, 8th and 12th wave on the same enemy, lasts 3.0s and adds 15% (1.10 becomes 1.26). Counting waves is something a player can follow.",
+      "improve": [
+        "Bot duels 39 and 33%, without any upgrade 37 and 34: the first mark takes 2.65s of hits. Mark at the 3rd wave.",
+        "Show the count on the enemy (drops that fill)."
+      ]
+    },
+    {
+      "id": "upgrade/maren_ebbwave:3:1",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.7,
+        "distinct": 8.7,
+        "clarity": 8.8,
+        "balance": 8.6,
+        "works": 8.7
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/a.mjs",
+        "critic5/fight.mjs maren_ebbwave:3 200 (paired bot duels)"
+      ],
+      "good": "Roots with exactly the 3rd, 6th and 9th wave; the first holds 0.6s. Bot duels 39%, 32 without, siblings 45 and 42.",
+      "improve": [
+        "The second and third root in a row last only 0.3 and 0.15s through the diminishing returns; space them (every 4th wave after the first) or let the slow grow instead."
+      ]
+    },
+    {
+      "id": "upgrade/maren_bubble:1:1",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.7,
+        "distinct": 8.7,
+        "clarity": 9.2,
+        "balance": 8.6,
+        "works": 9.1
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/a.mjs",
+        "critic5/fight.mjs maren_bubble:1 200 (paired bot duels)"
+      ],
+      "good": "20m in 0.45 instead of 0.85s, hits with the aim 4m off where the plain bubble misses at 2m, passes others at 10 and 14m to reach the enemy aimed at. Bot duels 45%, siblings 41 and 37.",
+      "improve": [
+        "A small wake behind the faster bubble would show that it is hunting."
+      ]
+    },
+    {
+      "id": "ability/maren_whirlpool",
+      "type": "ability",
+      "criteria": {
+        "fun": 8.4,
+        "distinct": 8.9,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 8.9
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/b.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/c.mjs",
+        "critic5/fight.mjs maren_whirlpool:1 200 (paired bot duels)",
+        "critic5/fight.mjs maren_whirlpool:4 200 (paired bot duels)"
+      ],
+      "good": "70% per second to the letter (2.80 in 4s), an enemy standing 4m out is in the middle after 2s. Level with or better than Snare Bubble in bot duels.",
+      "improve": [
+        "A runner still leaves from the middle in 0.65s and takes 0.70 of 2.80; let the pull bite harder in the outer 2m, so that the rim is the obstacle."
+      ]
+    },
+    {
+      "id": "upgrade/maren_whirlpool:2:0",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 8.6,
+        "clarity": 9.1,
+        "balance": 8,
+        "works": 9.1
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/b.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/c.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/g.mjs",
+        "critic5/fight.mjs maren_whirlpool:2 200 (paired bot duels), twice"
+      ],
+      "good": "Doubles at 2.8m and not at 3.2m, as the card says. A walker who starts in the middle takes 1.40 instead of 0.70, so aim counts.",
+      "improve": [
+        "Bot duels 34 and 35% against 46 and 42 for Heavy Skirts (none 35 and 29): add a tick as it opens in the eye, or 130% extra.",
+        "With Wider Rings the eye grows to 4m; the card still says 3m."
+      ]
+    },
+    {
+      "id": "upgrade/maren_whirlpool:4:0",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 8.4,
+        "clarity": 8.8,
+        "balance": 8.9,
+        "works": 9.1
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/b.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/c.mjs",
+        "critic5/fight.mjs maren_whirlpool:4 200 (paired bot duels), twice"
+      ],
+      "good": "6s, 112% per second, 6.72 in all. The pull is felt now: from 4m out to under 1m in one second, and a runner needs 1.85 instead of 1.25s to leave (1.68 instead of 0.70 damage). Best of its tier in duels, not by much (49, 46, 42).",
+      "improve": [
+        "Say how much harder: \"pulls twice as hard\"."
+      ]
+    },
+    {
+      "id": "upgrade/maren_whirlpool:4:2",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9.1,
+        "clarity": 9.1,
+        "balance": 8.6,
+        "works": 9.1
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/b.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/c.mjs",
+        "critic5/fight.mjs maren_whirlpool:4 200 (paired bot duels), twice"
+      ],
+      "good": "A real trap: the runner is thrown back through the middle at the rim, leaves after 2.15 instead of 1.05s and takes 2.20 instead of 0.70. The 80% comes only at the rim, at most once in 1.5s.",
+      "improve": [
+        "Light up the rim while it is ready for an enemy and dim it while it is not, so that both sides can play around it."
+      ]
+    },
+    {
+      "id": "upgrade/maren_riptide:3:2",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 8.6,
+        "clarity": 8.9,
+        "balance": 8.5,
+        "works": 8.9
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/c.mjs",
+        "critic5/fight.mjs maren_riptide:3 200 (paired bot duels), twice"
+      ],
+      "good": "1.30 at the first touch, then 0.40 every half second; whoever walks out at once still takes 2.10. Bot duels 36 and 41%, none 31 and 32.",
+      "improve": [
+        "With Flood Plain the big sting comes a second time after 4s; make it once per wave, or say so.",
+        "A jellyfish glow in the water would warn enemies and sell the name."
+      ]
+    },
+    {
+      "id": "upgrade/maren_tideshell:3:1",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.4,
+        "distinct": 8.7,
+        "clarity": 9.2,
+        "balance": 8.5,
+        "works": 9.1
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/e.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/g.mjs",
+        "critic5/fight.mjs maren_tideshell:3 200 (paired bot duels)"
+      ],
+      "good": "Exactly 0.25 of the damage comes back from melee and from arrows, nothing after the shell has gone. Bot duels 47% against 42 and 44: siblings are real choices again.",
+      "improve": [
+        "It asks nothing of the player. Let the last spike burst when the water falls, for a part of what was soaked."
+      ]
+    },
+    {
+      "id": "upgrade/maren_spring:3:2",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.8,
+        "distinct": 8.9,
+        "clarity": 9.1,
+        "balance": 7.9,
+        "works": 5
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/d.mjs",
+        "OFF=5000 critic5/fight.mjs maren_spring:3 200 (throws)",
+        "server/game/bots.js:1003-1005",
+        "server/matches.js:_tick",
+        "critic5/fight.mjs maren_spring:3 200 (paired bot duels), four sets of seeds"
+      ],
+      "good": "For a human it does what it says: the second press erupts for 2.40 in 7m and heals 10%, holding the button does not set it off by accident, it also goes off when it dries up, and it works with Twin Springs.",
+      "improve": [
+        "The bot rule for the second press reads this.foe.u without a check (bots.js:1005) and throws \"Cannot read properties of null (reading x)\" as soon as a bot Maren with this upgrade has forgotten its enemy while a spring older than 4s stands. match.tick throws; after 3 errors in a row the server aborts the match for everybody. Use `P.break && this.foe && this.foe.u`, and add a test with a forgotten enemy.",
+        "Bot duels 33 to 36%, no better than without (31 to 38), siblings 39 to 48: let bots set it off earlier when hurt, or give the eruption a short stun."
+      ]
+    },
+    {
+      "id": "upgrade/maren_spring:4:2",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9.1,
+        "clarity": 7.4,
+        "balance": 8.7,
+        "works": 7
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/d.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/e.mjs",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/h.mjs",
+        "server/game/abilities.js:2224 (case lift)",
+        "critic5/fight.mjs maren_spring:4 200 (paired bot duels)"
+      ],
+      "good": "It really stands a fallen ally up at once (3 and 7m from Maren), and damage near the spring falls from 24.0 to 16.8, exactly 30%. A headline upgrade for teams.",
+      "improve": [
+        "The 8m are measured from Maren, not from the spring. \"It lifts fallen allies within 8m\" is false: spring raised 10m away right beside the ally (0.5m and 1.6m) and he stays down; spring 13m from him but Maren at 7m and he gets up. Measure from the spring (use x, z of the deployable in `lift`), and test it with the ally 10m away."
+      ]
+    },
+    {
+      "id": "upgrade/maren_greatwave:2:1",
+      "type": "upgrade",
+      "criteria": {
+        "fun": 8.6,
+        "distinct": 8.8,
+        "clarity": 9.2,
+        "balance": 8.4,
+        "works": 9.2
+      },
+      "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/d.mjs",
+        "critic5/fight.mjs maren_greatwave:2 200 (paired bot duels), twice"
+      ],
+      "good": "Grows evenly: x1.07 at 4m, 1.18 at 10, 1.35 at 20, 1.52 at 30, 1.70 at 40, and it reaches 50m. Makes the wave an opener from afar, against two siblings for close fights. Duels 38 and 36%, siblings 35 to 41.",
+      "improve": [
+        "Let the wave visibly swell as it rolls, so that the enemy understands why the far one hurts more."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "batch": "characters",
+  "round": 6,
+  "items": [
+    {
+      "id": "model/blackjack",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9.2,
+        "form": 8.6,
+        "color": 8.8,
+        "detail": 9,
+        "technical": 8.8
+      },
+      "benchmark": "Launch heroes of well-reviewed stylised hero shooters: one idea that reads as a shape, and a face that has a character from ten metres away.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/head_blackjack.png",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/body_blackjack.png",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/BJ.png (run, throw, dice, cast, dash, jump, victory, close)",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/Z.png (hands, back, 150 pixels high)",
+        "public/assets/portraits/blackjack.png",
+        "verify.py blackjack: ok, 10151 triangles"
+      ],
+      "good": "One clear idea carried through: a casino machine as a gentleman. Tilted top hat, slot-machine lever with a red knob, chips for ears, and yellow eyes with a spade and a diamond on black glass that still read when he is 150 pixels high. Reels in the chest, spade on the back, ball joints and enamel limbs make him unmistakably a robot; nothing breaks in any of the 13 moments looked at. The face is likeable and sly, a large step from a human one.",
+      "improve": [
+        "The thighs and hips are large plain cream surfaces and look like bare long johns under the coat: add a panel line and a dark or red stripe down the outside of each thigh, or make the hips dark like the waist.",
+        "The moustache has the same gold as the visor frame just above it and melts into it beyond 5m: make it dark or red, or leave 2cm of cream between them.",
+        "The fan of cards hides the chest reels, his best detail, in Idle: hold it about 10cm further out and lower.",
+        "The cream wrist shells swallow half of the fists; shorten them to the red ring."
+      ]
+    },
+    {
+      "id": "model/maren",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9.1,
+        "form": 8.6,
+        "color": 8.7,
+        "detail": 9,
+        "technical": 7.8
+      },
+      "benchmark": "Launch heroes of well-reviewed stylised hero shooters.",
+      "evidence": [
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/head_maren.png",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/body_maren.png",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/SK.png (ten moments of the run, attacks, jump, dash)",
+        "/tmp/claude-0/s/679250144093/scratchpad/critic11/Y.png (skirt close up)",
+        "public/assets/portraits/maren.png",
+        "verify.py maren: ok, 10452 triangles"
+      ],
+      "good": "Trident, coral crown and long glowing hair give her a shape of her own; a calm, clean face. From behind and from the side, as the player mostly sees her, the tiered skirt now covers the thighs through the whole run and swings well.",
+      "improve": [
+        "From the front the skirt is not solid yet: at Run 0.03, 0.27 and 0.33s the thigh pushes through the teal and the blue front panel as a dark wedge. It is hard to see beyond 5m because both are teal. Move the front panels 2 to 3cm outwards or let them follow the thigh bone more.",
+        "At Run 0.09 and 0.36s white splinters of the hem poke through the navy lining behind the raised knee: pull the lining 1cm away from the hem.",
+        "The upper skirt layer has nearly the colour of her skin and looks like bare hips: make it a deeper sea green or navy."
+      ]
+    }
+  ]
+}

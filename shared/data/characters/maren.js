@@ -196,12 +196,12 @@ export default {
           3: [
             up('carry', 'Come Along', 'Press again to call the spring to you, twice.', { set: { calls: 2 } }),
             up('spit', 'Spitting Spring', 'The spring spits water at enemies within 20m: 55% damage every 0.8s.', { set: { attack: { dmg: 0.55, every: 0.8, range: 20, projectile: 'waterbolt', speed: 38, homing: 3 } } }),
-            up('last', 'Last Gush', 'Press again to make it erupt; it also does when it dries up or is broken: 240% damage in 7m, and you and allies within 12m heal 10% of maximum health.', { set: { break: true }, onEnd: [{ do: 'explode', r: 7, dmg: 2.4, knock: 6, knockUp: 6, fx: 'water_burst' }, { do: 'heal', pct: 0.1, r: 12 }] }),
+            up('last', 'Last Gush', 'Press again to make it erupt; it also does when it dries up or is broken: 300% damage in 7m, and you and allies within 12m heal 14% of maximum health.', { set: { break: true }, onEnd: [{ do: 'explode', r: 7, dmg: 3, knock: 6, knockUp: 6, fx: 'water_burst' }, { do: 'heal', pct: 0.14, r: 12 }] }),
           ],
           4: [
             up('pull', 'Maelstrom', 'The spring draws enemies towards it and deals 110% damage per second.', { set: { 'aura.pull': 3.2 }, add: { 'aura.dps': 1.1 } }),
             up('twins', 'Twin Springs', 'Carry a second spring. Both can stand at once.', { add: { charges: 1, max: 1 } }),
-            up('nobody', 'Nobody Drowns', 'It lifts fallen allies within 8m to their feet as it rises. You and allies near it take 30% less damage.', { onCast: [{ do: 'lift', r: 8, frac: 1 }], push: { 'aura.onAlly': [{ do: 'buff', id: 'armor', dur: 0.8, power: 0.3 }] } }),
+            up('nobody', 'Nobody Drowns', 'It lifts fallen allies within 8m of it to their feet as it rises. You and allies near it take 30% less damage.', { onCast: [{ do: 'lift', r: 8, frac: 1 }], push: { 'aura.onAlly': [{ do: 'buff', id: 'armor', dur: 0.8, power: 0.3 }] } }),
           ],
         },
       },

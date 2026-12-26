@@ -121,7 +121,7 @@ def build():
             hem = z1 + 0.16 * (1 - back) * (1 if tier == 0 else 0.6) * smooth(0.6, -0.2, -math.cos(a) + 0.2)
             z = lerp(z0, hem, v) + 0.026 * math.sin(ph) * smooth(0.6, 1, v)
             k = 1 + 0.050 * math.sin(ph + 1.2) * v + 0.14 * smooth(0.88, 1.0, v)
-            return (r * k * math.sin(a), 0.010 - r * 0.76 * k * math.cos(a) + 0.055 * back * v * (1.4 - 0.4 * tier) + 0.034 * back * smooth(0, 0.55, v), z)  # room for the thigh of a running leg
+            return (r * k * math.sin(a), 0.010 - r * 0.76 * k * math.cos(a) + 0.055 * back * v * (1.4 - 0.4 * tier) + 0.034 * back * smooth(0, 0.55, v) - 0.026 * smooth(-0.1, 0.8, math.cos(a)) * smooth(0, 0.5, v), z)  # room for the thigh of a running leg
         b.add(patch(wave, waves * 2 - 4, 3, 0.010, "b", bv=0.12, away=(0, 0.01, 0.65)), {"": col, "trim": tip, "side": tip, "back": "navy"}, sk, name="skirt", angle=50,
               shade={"": sh, "trim": 0.55, "back": 0.40}, grad=("z", -0.02, 0.10))
     # ---- legs: shell greaves over bare skin -----------------------------------
