@@ -144,6 +144,7 @@ namespace Game
         void Effect(in Pending p, string id)
         {
             _match.Fx.Play(id, p.From, p.To, p.V, p.Seconds > 0f ? p.Seconds : 0.8f);
+            if (id == "shuffle") (_match.Entities.Find(p.A)?.View as ActorView)?.Reload(p.V);
             if (id == "interrupt" && p.A == _match.You) _signals.Interrupted?.Invoke(p.V);
         }
 

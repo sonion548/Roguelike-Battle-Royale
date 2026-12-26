@@ -17,6 +17,7 @@ namespace Game
 
         Rig _rig;
         int _seq, _flags;
+        float _reload; // seconds of shuffling left to show
         Gait _gait;
         float _actionLeft, _bodyYaw, _twist, _height, _stepped, _emit, _opacity;
         bool _backwards, _wasAir;
@@ -40,7 +41,7 @@ namespace Game
             Root.localScale = Vector3.one * Scale;
             _seq = e.AnimSeq;
             _bodyYaw = e.Yaw * Mathf.Rad2Deg;
-            _actionLeft = _twist = _stepped = 0f;
+            _actionLeft = _twist = _stepped = _reload = 0f;
             _flags = -1;
             _opacity = 1f;
             _wasAir = false;
@@ -62,6 +63,12 @@ namespace Game
         {
             _rig.Hit(Color.white, crit ? 0.85f : 0.6f);
             if (_actionLeft <= 0f && _rig.HasUpperLayer) Begin(Anim.Hit);
+        }
+
+        // Blackjack shuffles his deck. An attack takes the hands over.
+        public void Reload(float seconds)
+        {
+            if (_rig.Reload(seconds)) _reload = seconds;
         }
 
         public override void Tick(float dt)
@@ -115,6 +122,7 @@ namespace Game
                 }
             }
             _actionLeft -= dt;
+            _reload -= dt;
             if (e.AnimId >= Anim.Downed)
             {
                 _rig.Loop(e.AnimId, e.AnimId == Anim.Downed ? Gait.Crawling(speed) : 1f);
@@ -122,7 +130,7 @@ namespace Game
                 return;
             }
             bool moving = speed > 1f || e.Has(Flag.Air);
-            bool upper = _rig.HasUpperLayer && moving && _actionLeft > 0f;
+            bool upper = _rig.HasUpperLayer && (moving && _actionLeft > 0f || _reload > 0f);
             _rig.SetUpperWeight(upper ? 1f : 0f, dt);
             if (_actionLeft > 0f && (!moving || !_rig.HasUpperLayer)) return; // the action owns the whole body
             _rig.Loop(Locomotion(speed), _gait.Run(speed) * (_backwards ? -1f : 1f));
@@ -142,6 +150,7 @@ namespace Game
         {
             float length = _rig.ClipLength(anim);
             if (length <= 0f) return;
+            _reload = 0f;
             _actionLeft = length * 0.92f;
             _rig.UpperAction(anim);
             var v = Entity.Velocity;

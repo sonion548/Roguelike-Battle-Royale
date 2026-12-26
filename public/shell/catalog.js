@@ -28,6 +28,7 @@ function character(c) {
     id: str(c.id), name: str(c.name), title: str(c.title), desc: str(c.desc),
     hp: num(c.hp), speed: num(c.speed), damage: num(c.damage),
     abilities: (c.abilities || []).flatMap((slot, s) => values(slot).map((a, i) => ability(a, s, i))),
+    cards: Object.entries(c.cards || {}).map(([id, q]) => ({ id, name: str(q.name), suit: str(q.suit), rank: str(q.rank), tier: num(q.tier, 1), desc: str(q.desc) })),
     masteryName: str(c.mastery?.name), masteryDesc: str(c.mastery?.desc),
   };
 }

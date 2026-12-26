@@ -18,6 +18,8 @@ namespace Game
         static readonly int ZWrite = Shader.PropertyToID("_ZWrite");
         static readonly int MoveSpeed = Animator.StringToHash("MoveSpeed"); // multiplies the Run state's speed
         static readonly int[] States = Hashes();
+        static readonly int Edge = Shader.PropertyToID("_Edge");
+        static readonly int ReloadState = Animator.StringToHash("Reload"); // not in the protocol: only Blackjack has it
         static readonly Color DefaultRim = new Color(1f, 0.92f, 0.78f, 0.18f);
 
         public readonly string PoolKey;
@@ -120,6 +122,7 @@ namespace Game
             SetTint(Color.white);
             SetOpacity(1f);
             SetRim(DefaultRim);
+            SetEdge(Color.clear);
             foreach (var m in _materials) m.SetColor(Flash, Color.clear);
             if (HasUpperLayer) _animator.SetLayerWeight(1, 0f);
         }
@@ -139,6 +142,12 @@ namespace Game
         {
             _tint = tint;
             foreach (var m in _materials) m.SetColor(BaseColor, Palette.Alpha(tint, _opacity));
+        }
+
+        // The rim of a playing card.
+        public void SetEdge(Color edge)
+        {
+            foreach (var m in _materials) m.SetColor(Edge, edge);
         }
 
         // Below 1 the material switches to alpha blending (stealth, camera inside the player).
@@ -207,6 +216,23 @@ namespace Game
         {
             if (!HasUpperLayer) return;
             Cross(anim, 1, _upper > 0.1f ? 0.05f : 0f);
+        }
+
+        // Shuffles the deck with both hands while the legs go on, in exactly `seconds`. False if the model cannot.
+        public bool Reload(float seconds)
+        {
+            if (!HasUpperLayer || !_animator.isActiveAndEnabled || !_animator.HasState(1, ReloadState)) return false;
+            _animator.SetFloat(ReloadSpeed, ReloadLength() / Mathf.Max(0.1f, seconds));
+            _animator.CrossFadeInFixedTime(ReloadState, 0.08f, 1, 0f);
+            return true;
+        }
+        static readonly int ReloadSpeed = Animator.StringToHash("ReloadSpeed");
+
+        float ReloadLength()
+        {
+            foreach (var clip in _animator.runtimeAnimatorController.animationClips)
+                if (clip.name.EndsWith("Reload", StringComparison.Ordinal)) return clip.length;
+            return 1.4f;
         }
 
         public void SetUpperWeight(float goal, float dt)

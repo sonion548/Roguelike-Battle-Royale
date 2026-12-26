@@ -9,6 +9,7 @@ Shader "Game/Model"
         _EmissionStrength("Emission strength", Range(0, 4)) = 1.4
         _Flash("Flash (rgb, amount)", Color) = (1, 1, 1, 0)
         _Rim("Rim (rgb, amount)", Color) = (1, 0.92, 0.78, 0.18)
+        _Edge("Edge of a playing card (rgb, amount)", Color) = (1, 1, 1, 0)
         _Sway("Wind sway", Range(0, 2)) = 0
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend("Source blend", Float) = 1
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend("Destination blend", Float) = 0

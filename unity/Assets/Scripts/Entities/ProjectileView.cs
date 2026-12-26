@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 namespace Game
 {
-    public enum ProjectileShape { Ball, Dart, Hammer }
+    public enum ProjectileShape { Ball, Dart, Hammer, Card, Upright }
 
     // How one projectile id looks. The size also scales its model, if it has one.
     public readonly struct ProjectileLook
@@ -27,6 +27,8 @@ namespace Game
             Shed = shed;
             Spin = spin;
         }
+
+        static ProjectileLook Card(Color suit) => new ProjectileLook(ProjectileShape.Card, 0.55f, suit, 0.16f, Puff.Glow, 8f, 1100f);
 
         static readonly ProjectileLook Default = new ProjectileLook(ProjectileShape.Ball, 0.35f, Palette.Bone, 0.2f, Puff.Glow, 10f);
 
@@ -53,6 +55,18 @@ namespace Game
             { "wisp_flame", new ProjectileLook(ProjectileShape.Ball, 0.32f, Palette.Tide, 0.22f, Puff.Wisp, 28f) },
             { "seeker", new ProjectileLook(ProjectileShape.Dart, 0.6f, Palette.Gold, 0.16f, Puff.Spark, 18f) },
             { "spark", new ProjectileLook(ProjectileShape.Ball, 0.2f, Palette.Shock, 0.12f, Puff.Spark, 25f) },
+            // Blackjack. Cards fly flat and turn like a disc; crown and dove stay upright; coin and chip tumble towards the target.
+            { "card_spade", Card(Palette.Bone) },
+            { "card_heart", Card(Palette.Blood) },
+            { "card_club", Card(Palette.Leaf) },
+            { "card_diamond", Card(Palette.Tide) },
+            { "card_crown", Card(Palette.Gold) },
+            { "card_joker", Card(Palette.Shadow) },
+            { "dice", new ProjectileLook(ProjectileShape.Dart, 0.6f, Palette.Bone, 0.14f, Puff.Glow, 8f, 620f) },
+            { "coin", new ProjectileLook(ProjectileShape.Ball, 0.34f, Palette.Gold, 0.16f, Puff.Spark, 16f) },
+            { "chip", new ProjectileLook(ProjectileShape.Ball, 0.34f, Palette.Blood, 0.14f, Puff.Glow, 8f) },
+            { "crown", new ProjectileLook(ProjectileShape.Upright, 0.5f, Palette.Gold, 0.2f, Puff.Spark, 20f, 200f) },
+            { "dove", new ProjectileLook(ProjectileShape.Upright, 0.7f, Palette.Bone, 0.1f, Puff.Glow, 10f) },
             { "frost_shard", new ProjectileLook(ProjectileShape.Dart, 0.8f, Palette.Frost, 0.16f, Puff.Glow, 16f) },
         };
 
@@ -74,6 +88,7 @@ namespace Game
         ProjectileLook _look;
         Rig _rig;
         float _shed, _size;
+        bool _golden;
 
         public ProjectileView(MatchContext match) : base(match, "Projectile")
         {
@@ -111,18 +126,23 @@ namespace Game
             _rig = RentModel(id);
             _renderer.enabled = _rig == null;
             bool ball = _look.Shape == ProjectileShape.Ball;
-            _filter.sharedMesh = ball ? _ball : _look.Shape == ProjectileShape.Dart ? _dart : _hammer;
+            _filter.sharedMesh = ball ? _ball : _look.Shape == ProjectileShape.Hammer ? _hammer : _dart;
             _size = ball ? Mathf.Max(_look.Size, Entity.Size * 2f) : _look.Size;
             _shape.localScale = Vector3.one * (ball ? _size * 0.5f : _size);
             // A ball fills its width, a dart its length.
             if (_rig != null) _rig.Transform.localScale = Vector3.one * (_size / (ball ? Mathf.Max(_rig.Size.x, _rig.Size.y) : Mathf.Max(_rig.Size.x, _rig.Size.z)));
+            // The server sends the tier of a card as its barrier; 5 is golden.
+            _golden = _look.Shape == ProjectileShape.Card && Entity.Barrier >= 5f;
+            if (_rig != null && _look.Shape == ProjectileShape.Card)
+                _rig.SetEdge(Palette.Alpha(_golden ? Palette.Gold : Match.Catalog.TierColor(Mathf.Clamp((int)Entity.Barrier, 1, 4)), 1f));
             _material.SetColor(ColorId, _look.Color);
             Root.position = Entity.Position;
             _trail.Clear();
             _trail.widthMultiplier = _look.Trail;
             // A trail in ember and twice as wide: this shooter's primary attack is faster right now.
-            var trail = Swift() ? Palette.Ember : _look.Color;
-            if (Swift()) _trail.widthMultiplier *= 2f;
+            bool swift = Swift();
+            var trail = _golden ? Palette.Gold : swift ? Palette.Ember : _look.Color;
+            if (swift || _golden) _trail.widthMultiplier *= 2f;
             _trail.startColor = trail;
             _trail.endColor = Palette.Alpha(trail, 0f);
             _shed = 0f;
@@ -154,7 +174,10 @@ namespace Game
         {
             var e = Entity;
             var facing = Quaternion.Euler(-e.Pitch * Mathf.Rad2Deg, e.Yaw * Mathf.Rad2Deg, 0f);
-            if (_look.Spin > 0f) facing *= Quaternion.Euler(Time.time * _look.Spin, 0f, 0f);
+            float turn = Time.time * _look.Spin % 360f;
+            if (_look.Shape == ProjectileShape.Upright) facing = Quaternion.Euler(0f, e.Yaw * Mathf.Rad2Deg + turn, 0f);
+            else if (_look.Shape == ProjectileShape.Card) facing *= Quaternion.Euler(0f, turn + e.Id * 47f, 0f);
+            else if (_look.Spin > 0f) facing *= Quaternion.Euler(turn, 0f, 0f);
             Root.SetPositionAndRotation(e.Position, facing);
             if (_look.Shed <= 0f) return;
             _shed += dt * _look.Shed * Match.Fx.Particles.Density;

@@ -122,6 +122,8 @@ namespace Game
             e.Round += m => { if (Playing) _run.OnRound(m); else _pendingRound = m; };
             e.Build += m => { if (Playing) _run.OnBuild(m); else _pendingBuild = m; };
             e.Target += m => { if (Playing) _run.OnTarget(m); };
+            e.Deck += m => { if (Playing) _run.OnDeck(m); else _pendingDeck = m; };
+            e.Hand += m => { if (Playing) _run.OnHand(m); else _pendingHand = m; };
             e.Result += OnResult;
             e.View += m => ApplyView(m).Forget();
         }
@@ -138,6 +140,8 @@ namespace Game
         OfferMsg _pendingOffer;
         RoundMsg _pendingRound;
         BuildMsg _pendingBuild;
+        DeckMsg _pendingDeck;
+        HandMsg _pendingHand;
         ResultMsg _pendingResult;
 
         bool Playing => _run != null && _run.Loaded && !_loading;
@@ -294,6 +298,8 @@ namespace Game
         void FlushPending()
         {
             if (_pendingBuild != null) _run.OnBuild(_pendingBuild);
+            if (_pendingDeck != null) _run.OnDeck(_pendingDeck);
+            if (_pendingHand != null) _run.OnHand(_pendingHand);
             if (_pendingStorm != null) _run.OnStorm(_pendingStorm);
             if (_pendingChests != null) _run.OnChests(_pendingChests);
             if (_pendingRound != null) _run.OnRound(_pendingRound);

@@ -11,6 +11,7 @@ CBUFFER_START(UnityPerMaterial)
     half4 _BaseColor;
     half4 _Flash;
     half4 _Rim;
+    half4 _Edge;
     half _EmissionStrength;
     half _Sway;
 CBUFFER_END
@@ -20,6 +21,7 @@ struct Attributes
     float4 positionOS : POSITION;
     float3 normalOS : NORMAL;
     float2 uv : TEXCOORD0;
+    half4 color : COLOR; // alpha 0 on the edge of a playing card; white where a mesh has none
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -30,6 +32,7 @@ struct Varyings
     float3 positionWS : TEXCOORD1;
     half3 normalWS : TEXCOORD2;
     half fog : TEXCOORD3;
+    half edge : TEXCOORD4;
 };
 
 // Wind for foliage: the higher above its root, the further a vertex leans.
@@ -52,6 +55,7 @@ Varyings ForwardVert(Attributes v)
     o.positionCS = TransformWorldToHClip(o.positionWS);
     o.normalWS = TransformObjectToWorldNormal(v.normalOS);
     o.uv = v.uv;
+    o.edge = 1.0h - v.color.a;
     o.fog = ComputeFogFactor(o.positionCS.z);
     return o;
 }
@@ -68,6 +72,7 @@ half4 ForwardFrag(Varyings i) : SV_Target
     half rim = pow(1.0h - saturate(dot(n, view)), 3.0h);
     color += _Rim.rgb * rim * _Rim.a;
     color += SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, i.uv).rgb * _EmissionStrength;
+    color = lerp(color, _Edge.rgb, saturate(i.edge) * _Edge.a);
     color = GameStorm(color, i.positionWS);
     color = lerp(color, _Flash.rgb, _Flash.a);
     return half4(MixFog(color, i.fog), tex.a);

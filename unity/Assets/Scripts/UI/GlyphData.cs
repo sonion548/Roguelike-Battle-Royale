@@ -26,6 +26,14 @@ namespace Game
             { "foe", "F M 12 1 L 23 12 L 12 23 L 1 12 Z|K M 10.4 5.6 L 13.6 5.6 L 13 13.4 L 11 13.4 Z|K O 12 16.6 1.7" },
             { "arrow", "F M 12 2 L 20 21 L 12 16.6 L 4 21 Z" },
 
+            // ---- suits of playing cards
+            { "suit_spades", "F M 12 1.6 Q 13.4 5 18 8.8 Q 22 12.4 20 15.8 Q 17.6 19 13.4 16.4 L 16 22 L 8 22 L 10.6 16.4 Q 6.4 19 4 15.8 Q 2 12.4 6 8.8 Q 10.6 5 12 1.6 Z" },
+            { "suit_hearts", Heart },
+            { "suit_clubs", "F O 12 6.8 4.6|F O 6.6 13.6 4.6|F O 17.4 13.6 4.6|F M 10.6 11 L 13.4 11 L 16 22 L 8 22 Z" },
+            { "suit_diamonds", "F M 12 1.6 L 20 12 L 12 22.4 L 4 12 Z" },
+            { "suit_crowns", "F M 3 19 L 2 7 L 7.4 11 L 12 3.5 L 16.6 11 L 22 7 L 21 19 Z" },
+            { "suit_joker", "F M 12 1.6 L 14.8 8.6 L 22.4 9.2 L 16.6 14 L 18.4 21.4 L 12 17.4 L 5.6 21.4 L 7.4 14 L 1.6 9.2 L 9.2 8.6 Z" },
+
             // ---- ability kinds, used when an ability has no icon of its own
             { "melee", "F M 21 3 L 20 8 L 10.5 17 L 7 13.5 L 16 4 Z|F M 5.6 12.4 L 11.6 18.4 L 9.8 20 L 7.8 18.4 L 4.6 21.6 L 2.4 19.4 L 5.6 16.2 L 4 14.2 Z" },
             { "projectile", "F M 22 2 L 15 22 L 11 13 L 2 9 Z" },

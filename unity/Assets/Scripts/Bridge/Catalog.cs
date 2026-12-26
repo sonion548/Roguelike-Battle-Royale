@@ -23,6 +23,9 @@ namespace Game
         public UpgradeInfo[] upgrades;
     }
 
+    // A playing card of Blackjack.
+    [Serializable] public class PlayingCard { public string id; public string name; public string suit; public string rank; public int tier; public string desc; }
+
     [Serializable]
     public class CharacterInfo
     {
@@ -34,6 +37,7 @@ namespace Game
         public float speed;
         public float damage;
         public AbilityInfo[] abilities;
+        public PlayingCard[] cards = Array.Empty<PlayingCard>();
         public string masteryName;
         public string masteryDesc;
     }
@@ -89,6 +93,7 @@ namespace Game
         [NonSerialized] Dictionary<string, CharacterInfo> _characters;
         [NonSerialized] Dictionary<string, AbilityInfo> _abilities;
         [NonSerialized] Dictionary<string, ItemInfo> _items;
+        [NonSerialized] Dictionary<string, PlayingCard> _cards;
         [NonSerialized] Dictionary<string, AchievementInfo> _achievements;
 
         public static Catalog Parse(string json)
@@ -103,10 +108,12 @@ namespace Game
             _characters = new Dictionary<string, CharacterInfo>();
             _abilities = new Dictionary<string, AbilityInfo>();
             _items = new Dictionary<string, ItemInfo>();
+            _cards = new Dictionary<string, PlayingCard>();
             _achievements = new Dictionary<string, AchievementInfo>();
             foreach (var c in characters)
             {
                 _characters[c.id] = c;
+                foreach (var q in c.cards) _cards[q.id] = q;
                 foreach (var a in c.abilities) _abilities[a.id] = a;
             }
             foreach (var i in items) _items[i.id] = i;
@@ -115,6 +122,7 @@ namespace Game
 
         public CharacterInfo Character(string id) => Get(_characters, id);
         public AbilityInfo Ability(string id) => Get(_abilities, id);
+        public PlayingCard Card(string id) => Get(_cards, id);
         public ItemInfo Item(string id) => Get(_items, id);
         public AchievementInfo Achievement(string id) => Get(_achievements, id);
 

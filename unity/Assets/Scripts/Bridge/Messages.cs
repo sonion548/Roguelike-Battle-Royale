@@ -70,6 +70,8 @@ namespace Game
         public string rarity;
         public int slot = -1;
         public string icon;
+        public string[] add = Array.Empty<string>(); // playing cards that go into Blackjack's deck
+        public int[] addN = Array.Empty<int>();
     }
 
     [Serializable]
@@ -111,6 +113,33 @@ namespace Game
         public string[] items;
         public int[] itemCount;
         public string[] upgrades;
+        public int cards, deckSize;    // a Blackjack's deck, 0 for everybody else
+        public bool shuffling;
+        public string nextCard = "";
+    }
+
+    // Every card a Blackjack owns.
+    [Serializable] public class DeckMsg { public string[] ids; public int[] copies; public string added = ""; }
+
+    // His magazine and his luck; see shared/protocol.js.
+    [Serializable]
+    public class HandMsg
+    {
+        public string next = "";
+        public bool gold;
+        public int left, size;
+        public float reload, reloadMax;
+        public int[] remain = Array.Empty<int>();
+        public int hand;
+        public string rank = "";
+        public int run;
+        public float bonus;
+        public int count, crowns;
+        public float hot;
+        public int[] dice = Array.Empty<int>(), coin = Array.Empty<int>(), reels = Array.Empty<int>();
+        public float pot, rolling;
+        public string trick = "";
+        public int stand, standCards, limit;
     }
 
     [Serializable]

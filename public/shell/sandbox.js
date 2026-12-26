@@ -17,7 +17,7 @@ export const SCREENS = [
 export const HUDS = [
   'full', 'low', 'barrier', 'downed', 'spectate', 'storm', 'team', 'upgrade', 'draft-powerup', 'draft-item', 'duel',
   'countdown', 'round-end', 'scoreboard', 'chest', 'open', 'interrupt', 'need', 'loot', 'choice', 'signs', 'revive', 'item', 'announce', 'feed', 'hurt',
-  'numbers', 'drop', 'last-mate',
+  'numbers', 'drop', 'last-mate', 'deck', 'deck-shuffle', 'deck-open',
 ];
 
 // The Sfx enum in unity/Assets/Scripts/Audio/SoundBank.cs.
@@ -137,7 +137,7 @@ export class Sandbox {
     const c = this.data.CHAR_IDS;
     const roster = Array.from({ length: this.mode.players }, (_, i) => ({
       id: i + 1, name: i ? NAMES[i % NAMES.length] + (i >= NAMES.length ? ` ${Math.floor(i / NAMES.length) + 1}` : '') : 'Sandbox',
-      charId: this.kind === 'char' && i === 0 ? this.id : c[i % c.length], team: Math.floor(i / this.mode.teamSize) + 1, human: i < 2,
+      charId: this.kind === 'char' && i === 0 ? this.id : this.id.startsWith('deck') && i === 0 ? 'blackjack' : c[i % c.length], team: Math.floor(i / this.mode.teamSize) + 1, human: i < 2,
     }));
     const [x, z] = this.place();
     this.home = { x, z };
@@ -373,7 +373,16 @@ export class Sandbox {
       return;
     }
     const foes = this.crowd();
-    if (id === 'full') {
+    if (id.startsWith('deck')) {
+      const ids = Object.keys(this.data.CHARACTERS.blackjack.cards).slice(0, 12);
+      const busy = id === 'deck-shuffle';
+      this.send({ t: 'deck', ids, copies: ids.map((_, i) => (i ? 1 : 2)), added: ids[11] });
+      const hand = { t: 'hand', next: busy ? '' : ids[9], gold: id === 'deck-open', left: busy ? 0 : 6, size: 13, reload: busy ? 2 : 0, reloadMax: 2, remain: ids.map((_, i) => (busy ? 0 : i % 2)), hand: 1, rank: '',
+        run: 2, bonus: 0.03, count: 14, crowns: 0, hot: 0.08, dice: [], coin: [1], pot: 0, trick: '', reels: [], rolling: 0, stand: 0, standCards: 0, limit: 0 };
+      this.send(hand);
+      if (busy) this.repeat(2.5, () => { this.send({ ...hand, count: Math.random() }); this.event('fx', { a: YOU, x: this.you.x, y: this.you.y + 1, z: this.you.z, v: 2, s: 'shuffle' }); });
+      if (id === 'deck-open') setTimeout(() => this.view({ held: 'scores' }), 600);
+    } else if (id === 'full') {
       m.cd = [0, 3.2, 0, 14];
       m.charges = [1, 0, 2, 0];
     } else if (id === 'low') m.hp = m.maxHp * 0.17;

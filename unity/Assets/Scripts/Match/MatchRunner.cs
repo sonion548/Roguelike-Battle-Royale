@@ -185,6 +185,19 @@ namespace Game
             if (!Watching) Signals.Build?.Invoke(m);
         }
 
+        // Blackjack only; null for everybody else.
+        public DeckMsg Deck { get; private set; }
+        public HandMsg Hand { get; private set; }
+        public float ShuffleLeft { get; private set; } // seconds; the server says it once, then it is counted down here
+
+        public void OnDeck(DeckMsg m) => Deck = m;
+
+        public void OnHand(HandMsg m)
+        {
+            Hand = m;
+            ShuffleLeft = m.reload;
+        }
+
         public void OnTarget(TargetMsg m)
         {
             bool sameBuild = Target != null && Target.id == m.id && _targetBuild != null && Same(_targetBuild, m);
@@ -257,6 +270,7 @@ namespace Game
             if (active && !Alive && !Context.Mode.br) active = false;
             _player.Tick(dt, active && Alive, Camera, Aim);
             Context.Entities.Tick(_clock, dt, Alive ? Context.You : -1);
+            ShuffleLeft = Mathf.Max(0f, ShuffleLeft - dt);
             _events.Tick(_clock.Tick, dt);
             UpdateView(active);
             Storm.Tick(dt);

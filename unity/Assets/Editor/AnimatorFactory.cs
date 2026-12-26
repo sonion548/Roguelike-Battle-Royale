@@ -9,7 +9,7 @@ namespace Game.EditorTools
     // name, so there are no transitions. The second layer plays attacks on the upper body only.
     public static class AnimatorFactory
     {
-        static readonly string[] UpperClips = { "Attack1", "Attack2", "Cast", "Hit" };
+        static readonly string[] UpperClips = { "Attack1", "Attack2", "Cast", "Hit", "Reload" };
 
         public static RuntimeAnimatorController Build(string id, string modelPath, GameObject model, out bool upper)
         {
@@ -25,6 +25,7 @@ namespace Game.EditorTools
             if (!controller) controller = AnimatorController.CreateAnimatorControllerAtPath(path);
             Clear(controller);
             controller.AddParameter(new AnimatorControllerParameter { name = "MoveSpeed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
+            controller.AddParameter(new AnimatorControllerParameter { name = "ReloadSpeed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
 
             var machine = controller.layers[0].stateMachine;
             foreach (var clip in clips)
@@ -82,7 +83,13 @@ namespace Game.EditorTools
             var machine = c.layers[1].stateMachine;
             machine.defaultState = machine.AddState("Empty");
             foreach (var clip in clips)
-                if (System.Array.IndexOf(UpperClips, clip.name) >= 0) AddState(machine, clip);
+            {
+                if (System.Array.IndexOf(UpperClips, clip.name) < 0) continue;
+                var state = AddState(machine, clip);
+                if (clip.name != "Reload") continue; // as long as the shuffle takes
+                state.speedParameterActive = true;
+                state.speedParameter = "ReloadSpeed";
+            }
         }
 
         static AvatarMask Mask(string id, Transform root, Transform spine)

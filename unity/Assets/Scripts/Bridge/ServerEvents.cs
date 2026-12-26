@@ -18,6 +18,8 @@ namespace Game
         public event Action<OfferMsg> Offer;
         public event Action<RoundMsg> Round;
         public event Action<TargetMsg> Target;
+        public event Action<DeckMsg> Deck;
+        public event Action<HandMsg> Hand;
         public event Action<ResultMsg> Result;
         public event Action<NetMsg> Net;
         public event Action<BuildMsg> Build;
@@ -48,6 +50,8 @@ namespace Game
                 case "offer": Raise(Offer, json); break;
                 case "round": Raise(Round, json); break;
                 case "target": Raise(Target, json); break;
+                case "deck": Raise(Deck, json); break;
+                case "hand": Raise(Hand, json); break;
                 case "result": Raise(Result, json); break;
                 case "_net": Raise(Net, json); break;
                 case "_view": Raise(View, json); break;

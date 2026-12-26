@@ -14,6 +14,7 @@ namespace Game
         readonly Label _spectateName, _spectateNote, _spectateHint, _click;
         readonly Vitals _vitals;
         readonly AbilityBar _abilities;
+        readonly DeckPanel _deck;
         readonly ItemStrip _items;
         readonly TopRight _corner;
         readonly TeamPanel _team;
@@ -42,6 +43,7 @@ namespace Game
             _crosshair = new Crosshair(_live, run);
             _vitals = new Vitals(_live, run);
             _abilities = new AbilityBar(_live, run, context.Catalog);
+            _deck = new DeckPanel(_live, _root, run, context.Catalog);
             _items = new ItemStrip(_live, context.Catalog);
             _prompt = new Prompt(_live, run, context.Catalog);
             _corner = new TopRight(_root, run, context.Catalog);
@@ -97,6 +99,7 @@ namespace Game
             _crosshair.Tick(dt);
             _vitals.Tick();
             _abilities.Tick(dt);
+            _deck.Tick(scores);
             _corner.Tick(dt);
             _team.Tick();
             _prompt.Tick(dt);
