@@ -5,7 +5,7 @@
 //   p.luck   null for everybody else
 //     coin   the flips waiting in his hand: [{ a, b }]; 1 heads, 2 tails, 3 on its edge. b = the second flip of the Mastery
 //     dice   faces of the last throw      trick   last trick      reels   symbols of the last spin, -1 = still spinning
-//     stand  a hand of Hit or Stand in progress, or null
+//     stand  a hand of Hit or Stand in progress, or null. done = at the limit or beyond: no more cards, it ends by itself
 //
 // An echo (Echo Bell and the like) never rolls again: it repeats what came up.
 import { LIFE } from '../../shared/constants.js';
@@ -190,24 +190,25 @@ function trickScore(p, t) {
 }
 export function trick(m, c, t) {
   const p = c.p;
+  const k = c.P.strong || 1;
   p.luck.trick = t;
   m.fx('trick', p.id, p.x, p.y + 1, p.z, p.x, p.y + 1, p.z, TRICKS.indexOf(t) + 1);
   switch (t) {
-    case 'smoke': return applyStatus(m, p, 'stealth', 1.8, 0, p, 2);
-    case 'barrier': return addBarrier(m, p, p.maxHp * 0.16, p);
-    case 'speed': return applyStatus(m, p, 'haste', 3.5, 0.4, p, 2);
+    case 'smoke': return applyStatus(m, p, 'stealth', 1.8 * k, 0, p, 2);
+    case 'barrier': return addBarrier(m, p, p.maxHp * 0.16 * k, p);
+    case 'speed': return applyStatus(m, p, 'haste', 3.5 * k, 0.4, p, 2);
     case 'ready':
       p.charges[1] = Math.min(maxCharges(p, 1), p.charges[1] + 1);
       return;
     case 'doves':
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * 6.283;
-        const pr = spawnProjectile(m, plain(c, p.x, p.y, p.z), { projectile: 'dove', speed: 20, range: 34, r: 0.45, homing: 8 }, p.x, p.y + 1.6, p.z, Math.sin(a), 0.6, Math.cos(a), 0.45);
+        const pr = spawnProjectile(m, plain(c, p.x, p.y, p.z), { projectile: 'dove', speed: 20, range: 34, r: 0.45, homing: 8 }, p.x, p.y + 1.6, p.z, Math.sin(a), 0.6, Math.cos(a), 0.45 * k);
         pr.arm = 0.15;
       }
       return;
     default:
-      p.ward = { until: m.time + 2.5, r: 2, n: 0, reflect: 0.8 };
+      p.ward = { until: m.time + 2.5 * k, r: 2, n: 0, reflect: 0.8 };
   }
 }
 // The enemy closest to his crosshair, within reach and in sight.
@@ -274,13 +275,19 @@ const reelScore = (syms) => {
 function spin(m, P) {
   const one = () => (m.rng.chance(P.star) ? 4 : m.rng.int(0, 3));
   const syms = Array.from({ length: P.reels }, one);
-  if (P.loaded) syms[1] = syms[0];
-  if (P.held && readReels(syms).best === 2) {
-    // the odd reel once more
-    const { n } = readReels(syms);
-    const pair = n.indexOf(2);
-    const odd = syms.findIndex((s) => s !== pair && s !== 4);
-    if (odd >= 0) syms[odd] = one();
+  if (P.loaded) {
+    syms[1] = syms[0];
+    if (m.rng.chance(2 / 3)) syms[2] = syms[0];
+  }
+  if (P.held) {
+    // all different: the last reel once more. Two alike: the odd one up to twice, until it joins them.
+    if (readReels(syms).best === 1) syms[syms.length - 1] = one();
+    else {
+      for (let i = 0; i < 2 && readReels(syms).best === 2; i++) {
+        const pair = readReels(syms).n.indexOf(2);
+        syms[syms.findLastIndex((s) => s !== pair && s !== 4)] = one();
+      }
+    }
   }
   return syms;
 }
@@ -305,6 +312,7 @@ export function castReels(m, c) {
       }
       if (i < syms.length - 1) return;
       const jackpot = readReels(syms).best >= 3;
+      if (P.drinks) drink(m, p, s === 4 ? topSymbol(syms) : s, P.drinks);
       if (P.rolling) L.rolling = jackpot ? 0 : Math.min(0.5, L.rolling + P.rolling);
       if (P.near && Math.max(...readReels(syms).n) === 1) cut(p, 3, effectiveCd(p, 3) * P.near);
       if (jackpot) m.stats(p, 'jackpots', 1);
@@ -352,6 +360,17 @@ export function payReels(m, c, syms) {
   if (best >= 3) m.fx('jackpot', p.id, at.x, at.y + 1, at.z, at.x, at.y + 1, at.z, 12);
   for (let s = 0; s < 4; s++) if (n[s]) symbol(m, c, s, n[s], PAY[n[s]] * P.pay);
 }
+const topSymbol = (syms) => {
+  const { n, best } = readReels(syms);
+  return n.indexOf(best);
+};
+// Free Drinks: what the last reel shows is what he gets, for 4 s.
+function drink(m, p, s, v) {
+  if (s === 0) applyStatus(m, p, 'armor', 4, 0.3, p, 3);
+  else if (s === 1) applyStatus(m, p, 'regen', 4, (p.maxHp * v) / 4 / p.dmg, p, 3);
+  else if (s === 2) applyStatus(m, p, 'haste', 4, 0.3, p, 3);
+  else applyStatus(m, p, 'swift', 4, 0.2, p, 3);
+}
 function symbol(m, c, s, n, k) {
   const { p, P, spec } = c;
   const at = c.from || p;
@@ -364,9 +383,12 @@ function symbol(m, c, s, n, k) {
     const h = plain(c, at.x, at.y, at.z);
     h.mul = c.mul;
     h.P = { ...h.P, critAdd: P.critAdd };
-    m.fx('heal', p.id, at.x, at.y, at.z, at.x, at.y, at.z, 8);
-    burst(m, h, at.x, at.y, at.z, 8, k * 0.5);
-    healUnit(m, p, p.maxHp * (0.05 * k / P.pay) * c.mul, p, 3);
+    const g = c.from ? { x: c.ax, y: c.ay - 1, z: c.az } : { ...groundTarget(m, c, P.range) };
+    m.fx('heal', p.id, g.x, g.y, g.z, g.x, g.y, g.z, 8);
+    burst(m, h, g.x, g.y, g.z, 8, k * 0.5);
+    // health he has no room for is kept as barrier, so that Hearts are never worth nothing
+    const heal = p.maxHp * (0.05 * k / P.pay) * c.mul;
+    addBarrier(m, p, heal - healUnit(m, p, heal, p, 3), p);
     if (P.paint) cleanse(p);
   } else if (s === 2) {
     const u = m.nearestHostile(p, c.ax, c.ay, c.az, 9, [], false, true) || m.nearestHostile(p, at.x, at.y + 1, at.z, 30, [], true, true);
@@ -397,14 +419,14 @@ export function castStand(m, c) {
     else if (L.lastStand) blast(m, { ...c, use: houseLimit() }, L.lastStand, 1);
     return;
   }
-  L.stand = { total: 0, n: 0, aces: 0, soft: c.P.soft, limit: c.P.limit, until: 0, c: { ...c, use: houseLimit() }, echo: [] };
+  L.stand = { total: 0, n: 0, aces: 0, done: false, soft: c.P.soft, limit: c.P.limit, until: 0, c: { ...c, use: houseLimit() }, echo: [] };
   hitMe(m, p);
   hitMe(m, p);
 }
 // Draws one more card. Returns false if no hand is being played.
 export function hitMe(m, p) {
   const s = p.luck && p.luck.stand;
-  if (!s) return false;
+  if (!s || s.done) return false;
   const { P } = s.c;
   const score = (v) => {
     const t = s.total + v;
@@ -423,22 +445,24 @@ export function hitMe(m, p) {
     s.soft = false;
     s.total += 1 - v;
   }
-  s.until = m.time + WAIT;
-  applyStatus(m, p, 'armor', WAIT, 0.3, p, 3);
+  // At the limit, or beyond it, the hand is over: another press must neither spoil it nor keep it going.
+  s.done = s.total >= s.limit || (P.charlie > 0 && s.n >= 5);
+  s.until = m.time + (s.done ? 0.25 : WAIT);
+  applyStatus(m, p, 'armor', s.until - m.time, 0.3, p, 3);
   m.playAnim(p, 'Cast', 0.25);
   m.fx('count', p.id, p.x, p.y + 2.4, p.z, v, s.n, s.limit, s.total);
-  if (P.cushion) addBarrier(m, p, p.maxHp * P.cushion, p);
+  if (P.cushion) addBarrier(m, p, p.maxHp * P.cushion * v, p);
   if (P.loud) {
     each(m, p, P.loud, (u) => {
       pullTo(m, u, p.x, p.z, 11);
-      applyStatus(m, u, 'chill', 1.5, 0.3, p, 3);
+      applyStatus(m, u, 'chill', 1.5, 0.4, p, 3);
+      if (v >= 10) applyStatus(m, u, 'root', 0.4, 0, p, 3);
     });
   }
   if (P.shower) {
     const u = m.nearestHostile(p, p.x, p.y + 1, p.z, 26, [], true, true);
     if (u) spawnProjectile(m, plain(s.c, p.x, p.y, p.z), { projectile: 'card_heart', speed: 40, range: 30, r: 0.35, homing: 8 }, p.x, p.y + 1.6, p.z, u.x - p.x, u.y - p.y, u.z - p.z, P.shower * v, u);
   }
-  if (s.total >= s.limit || (P.charlie && s.n >= 5)) s.until = m.time + 0.25;
   return true;
 }
 export function tickStand(m, p) {
@@ -508,7 +532,7 @@ function blast(m, c, hand, k) {
 // ---- effects ---------------------------------------------------------------------------------
 
 // The effect `luck`: { what, n, v, r, dmg }. What belongs to the deck is in deck.js.
-export function luckEffect(m, e, c, x, y, z) {
+export function luckEffect(m, e, c, x, y, z, tgt = null) {
   const p = c.p;
   if (!p.luck) return;
   switch (e.what) {
@@ -532,8 +556,7 @@ export function luckEffect(m, e, c, x, y, z) {
       }
       break;
     case 'doubled': if (c.depth === 0) m.stats(p, 'doublesHit', 1); break;
-    case 'drinks': applyStatus(m, p, 'regen', e.n, (p.maxHp * e.v) / e.n / p.dmg, p, 3); break;
-    default: deckEffect(m, e, c);
+    default: deckEffect(m, e, c, tgt);
   }
 }
 

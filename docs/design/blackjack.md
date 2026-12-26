@@ -25,7 +25,7 @@ he/him. Everything about him is a roll, a draw or a spin, but the player can alw
 ## Slot 0, primary: Deal
 
 Throws the top card of the deck: a fast, straight projectile, about 0.4 s per card, range 45 m. When the deck is empty he
-reloads by himself (about 1.4 s, attack speed shortens it); a reload key does it early. Moving, jumping, the other
+reloads by himself (about 1.8 s, attack speed shortens it); a reload key does it early. Moving, jumping, the other
 abilities and being hit do not cancel a reload. He starts a match and every 1v1 round with a fresh shuffled deck.
 A card gained in the middle of a magazine is slipped into a random place among the cards that are left.
 Effects of items that repeat or refund an attack repeat the same card; they never deal a card twice from the deck.

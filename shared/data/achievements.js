@@ -84,7 +84,7 @@ export const ACHIEVEMENTS = [
 
   A('blackjack', 0, 'Full Deck', 'As Blackjack, hit an enemy with every single card of one magazine.', { scope: 'match', stat: 'fullDecks', min: 1 }),
   A('blackjack', 1, 'Seeing Double', 'As Blackjack, hit 15 enemies with doubles from your Loaded Dice.', { scope: 'char', stat: 'doublesHit', min: 15 }),
-  A('blackjack', 2, 'Card Collector', 'As Blackjack, grow your deck to 20 cards in one match.', { scope: 'match', stat: 'deckSize', min: 20 }),
+  A('blackjack', 2, 'Card Collector', 'As Blackjack, grow your deck to 16 cards in one match.', { scope: 'match', stat: 'deckSize', min: 16 }),
   A('blackjack', 3, 'Three of a Kind', 'As Blackjack, hit the jackpot of your slot machine twice.', { scope: 'char', stat: 'jackpots', min: 2 }),
 ];
 

@@ -8,6 +8,7 @@ import { Match } from '../server/game/match.js';
 import { BTN, DT, LIFE, MODES, aim, arena, put, run } from './arena.mjs';
 
 const START = { spades_7: 2, spades_9: 1, hearts_4: 2, clubs_5: 2, diamonds_6: 1 };
+const RELOAD = CHARACTERS.blackjack.abilities[0][0].params.reload; // s
 const ALT = CHARACTERS.blackjack.abilities.map((l) => l[1].id);
 const count = (list) => list.reduce((o, c) => ((o[c.id || c] = (o[c.id || c] || 0) + 1), o), {});
 const uids = (list) => list.map((c) => c.uid);
@@ -106,7 +107,7 @@ for (const loadout of [defaultLoadout('blackjack'), ALT]) {
   assert.ok(takeUpgrade(m, me, 1, 1, 0));
   assert.equal(d.left.length, 0);
   me.input.btn = 0;
-  run(m, 1.6);
+  run(m, RELOAD + 0.2);
   assert.equal(d.left.length, 11);
 }
 {
@@ -195,9 +196,9 @@ for (const loadout of [defaultLoadout('blackjack'), ALT]) {
     return t;
   };
   const plain = time();
-  assert.ok(Math.abs(plain - 1.45) < 0.08, `takes 1.4 s (${plain.toFixed(2)})`);
+  assert.ok(Math.abs(plain - RELOAD - 0.05) < 0.08, `takes ${RELOAD} s (${plain.toFixed(2)})`);
   me.stats.haste = 1.5;
-  assert.ok(Math.abs(time() - 1.4 / 1.5) < 0.12, 'attack speed shortens it');
+  assert.ok(Math.abs(time() - RELOAD / 1.5) < 0.12, 'attack speed shortens it');
   me.stats.haste = 1;
   // a stunned hand cannot start one; the next press after the stun does
   resetDeck(m, me);
@@ -223,7 +224,7 @@ for (const loadout of [defaultLoadout('blackjack'), ALT]) {
   applyStatus(m, me, 'root', 1, 0, foe);
   let t = 0;
   while (d.reload > 0 && t < 5) (m.tick(), (t += DT));
-  assert.ok(Math.abs(t - 1.4) < 0.08, `stunned and rooted: still 1.4 s (${t.toFixed(2)})`);
+  assert.ok(Math.abs(t - RELOAD) < 0.08, `stunned and rooted: still ${RELOAD} s (${t.toFixed(2)})`);
   // a full deck has nothing to reload
   assert.equal(startReload(m, me), false);
   // the button alone throws nothing, and does nothing for anybody else

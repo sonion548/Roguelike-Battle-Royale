@@ -135,17 +135,19 @@
 // `projectile` too (dice, coin, deal, reels), of `blink` (sleight) or of `dash` (slide).
 // deal        hand 1 (cards per throw; 2+ = poker hands), reload 1.4 (s), finale 0 (Crowns), blackjack 0 (Twenty-One),
 //             poker: gap 0, colours false, deuces false (looser rules), pay 1 (x bonus of a hand), floor 0 (least bonus),
-//             pocket 0 (barrier from a pair up), kicker 0, bluff 0, raise 0, sweep 0 (heal), showdown 0 (blast)
+//             pocket 0 (barrier from a pair up), kicker 0, bluff 0, raise 0, sweep 0 (heal), showdown 0 (blast);
+//             grow 0 (+damage of every card per card owned beyond the starting deck), growHand 0 (the same for hands)
 // dice        dice 2, dmg + pip 0.2 x total, splash + pipR 0.2 x total, again 0.6 (doubles), shaved, parity, ride, rides,
 //             hot 0 (s of cooldown per pip above six), pips 0 (s a mark of the total lasts), insure 0 (total rolled again),
 //             giant 0 (x damage, falls from the sky), rain 0, natural (7 and 11 win as well)
 // coin        heads {} / tails {} (changes to the shot, like `finisher`; upgrades reach them with 'heads.onHit'), edge 0
 //             (chance), coins 1, toss 1 (in a row), streak 0, stakes 0, pot 0
-// sleight     tricks 1, more false (doves, mirror), all false, swap 0 (m, trades places), swapDmg 2
+// sleight     tricks 1, strong 1 (x what a trick gives), more false (doves, mirror), all false, swap 0 (m, trades places), swapDmg 2
 // slide       hotGold 0, hotHand 0, stakes 0, glitter 0: rules for the cards of the new magazine
-// reels       reels 3, pay 1 (x damage), held, star 0 (chance), chip 0, near 0, paint, rolling 0, loaded, bandit 0, twice 0
-// stand       r 6, limit 21, rimDmg 0, cushion 0, loud 0 (m), soft, down 0, shower 0, charlie 0, sore 0, natural, open 0 (m)
-// Effect: luck { what: 'reload'|'gild'|'top'|'copies'|'toss'|'twohands'|'dice'|'doubled'|'rain'|'drinks', n, v, r, dmg }
+// reels       reels 3, pay 1 (x damage), held, star 0 (chance), chip 0, near 0, paint, drinks 0 (heal), rolling 0, loaded, bandit 0, twice 0
+// stand       r 6, limit 21, rimDmg 0, cushion 0 (barrier per point), loud 0 (m), soft, down 0, shower 0, charlie 0, sore 0, natural, open 0 (m)
+// Effect: luck { what: 'reload'|'gild'|'top'|'copies'|'toss'|'twohands'|'dice'|'doubled'|'rain', n, v, r, dmg }
+//         on a card: 'bolts'|'pin'|'prank'|'goldnext'|'crown'|'mend'|'cheat', see cardEffect in deck.js
 //
 // ZONE object (trail and effect 'zone'): { zone, r 3, delay 0, dur 3, tick 0.5, dps 0, dmg 0, heal 0, pull 0, onTick, onAlly,
 //   withYou, grow, blocks, rim, knock, knockUp }. Patches of one upgrade burn an enemy once per tick, however many overlap.
@@ -282,12 +284,12 @@ export const KINDS = {
   deploy: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: DEPLOY },
   summon: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, speed: 8, deploy: 'drone', attack: {} } },
   // Blackjack: see deck.js and luck.js
-  deal: { anim: 'Attack1', fx: 'none', cast: castDeal, def: { ...SHOT, projectile: 'card_spade', hand: 1, reload: 1.4, finale: 0, blackjack: 0, gap: 0, colours: false, pocket: 0, kicker: 0, bluff: 0, deuces: false, raise: 0, sweep: 0, showdown: 0, pay: 1, floor: 0 } },
+  deal: { anim: 'Attack1', fx: 'none', cast: castDeal, def: { ...SHOT, projectile: 'card_spade', hand: 1, reload: 1.4, finale: 0, blackjack: 0, gap: 0, colours: false, pocket: 0, kicker: 0, bluff: 0, deuces: false, raise: 0, sweep: 0, showdown: 0, pay: 1, floor: 0, grow: 0, growHand: 0 } },
   dice: { anim: 'Attack2', fx: 'none', cast: castDice, def: { ...SHOT, projectile: 'dice', dice: 2, pip: 0.2, pipR: 0.2, again: 0.6, shaved: false, parity: false, ride: false, rides: false, hot: 0, pips: 0, insure: 0, giant: 0, rain: 0, natural: false } },
   coin: { anim: 'Attack2', fx: 'none', cast: castCoin, def: { ...SHOT, projectile: 'coin', focus: 0, heads: {}, tails: {}, edge: 0, coins: 1, toss: 1, streak: 0, stakes: 0, pot: 0 } },
-  sleight: { anim: 'Dash', fx: 'none', cast: castSleight, def: { ...BLINK, tricks: 1, more: false, all: false, swap: 0, swapDmg: 2 } },
+  sleight: { anim: 'Dash', fx: 'none', cast: castSleight, def: { ...BLINK, tricks: 1, strong: 1, more: false, all: false, swap: 0, swapDmg: 2 } },
   slide: { anim: 'Dash', fx: 'dash', cast: castDash, def: { ...STEP, hotGold: 0, hotHand: 0, stakes: 0, glitter: 0 } },
-  reels: { anim: 'Cast', fx: 'none', cast: castReels, def: { ...SHOT, range: 40, reels: 3, pay: 1, held: false, star: 0, chip: 0, near: 0, paint: false, rolling: 0, loaded: false, bandit: 0, twice: 0 } },
+  reels: { anim: 'Cast', fx: 'none', cast: castReels, def: { ...SHOT, range: 40, reels: 3, pay: 1, held: false, star: 0, chip: 0, near: 0, paint: false, drinks: 0, rolling: 0, loaded: false, bandit: 0, twice: 0 } },
   stand: { anim: 'Cast', fx: 'none', cast: castStand, def: { r: 6, range: 6, rimDmg: 0, limit: 21, cushion: 0, loud: 0, soft: false, down: 0, shower: 0, charlie: 0, sore: 0, natural: false, open: 0 } },
   trap: { anim: 'Cast', fx: 'trap', cast: castDeploy, def: { ...DEPLOY, trap: true, deploy: 'mine', range: 8, arm: 0.7, triggerR: 2.4, r: 4, max: 3, dur: 45 } },
 };
@@ -1836,7 +1838,7 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       if (p.isPlayer) for (const u of m.teams[p.team].members) if (u.life === LIFE.DOWNED && Math.hypot(u.x - p.x, u.z - p.z) <= e.r) u.reviveP = Math.max(u.reviveP, e.frac);
       break;
     case 'luck':
-      if (p.isPlayer) luckEffect(m, e, c, x, y, z);
+      if (p.isPlayer) luckEffect(m, e, c, x, y, z, tgt);
       break;
     default:
       throw new Error(`unknown effect ${e.do}`);

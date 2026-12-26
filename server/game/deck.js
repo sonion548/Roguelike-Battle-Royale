@@ -10,21 +10,22 @@
 // shuffle). Whatever repeats an attack (Twin Moon, the Mastery, golden cards) throws a copy and takes nothing from the deck.
 // Nothing stops a shuffle but falling; whoever is revived, and every 1v1 round, starts with a fresh one.
 import { CHARACTERS } from '../../shared/data/index.js';
-import { LIFE, clamp } from '../../shared/constants.js';
+import { DT, LIFE, clamp } from '../../shared/constants.js';
 import { burst, castProjectile, chainFrom, compileEffects, groundTarget, runEffects, subCtx, variant } from './abilities.js';
-import { M_STUN, addBarrier, applyStatus, healUnit, houseLimit, statusPower } from './combat.js';
+import { M_STUN, addBarrier, applyStatus, hasStatus, healUnit, hit, houseLimit, knock, statusPower } from './combat.js';
 import { spawnProjectile } from './entities.js';
 import { coinSide, freshLuck, syncLuck, tickStand } from './luck.js';
 import { marksOn } from './mechanics.js';
 
 const LOOKS = { spades: 'card_spade', hearts: 'card_heart', clubs: 'card_club', diamonds: 'card_diamond', crowns: 'card_crown', joker: 'card_joker' };
 const RED = { hearts: 1, diamonds: 1 };
-const FINALE_AT = 3;
+// Royal Flush: with a big deck two Crowns are as hard to come by as three were.
+export const finaleAt = (d) => (d.all.length >= 20 ? 2 : 3);
 
 export function newDeck(m, p) {
   const ch = CHARACTERS[p.charId];
   if (!ch.deck) return;
-  p.deck = { all: [], left: [], order: '', reload: 0, uid: 0, specs: null, card: {}, prev: '', thrown: [], fresh: true, count: 0, crowns: 0, landed: new Set(), hot: 0, rank: 0, lastRank: 99, run: 0, twoUntil: -1, sent: '', sentDeck: '', added: '' };
+  p.deck = { all: [], left: [], order: '', reload: 0, uid: 0, specs: null, card: {}, prev: '', thrown: [], fresh: true, count: 0, crowns: 0, landed: new Set(), hot: 0, rank: 0, lastRank: 99, run: 0, twoUntil: -1, cheat: -1, hurts: new Float32Array(Math.round(3 / DT)), sent: '', sentDeck: '', added: '' };
   p.luck = freshLuck();
   syncDeck(m, p);
   shuffleDeck(m, p);
@@ -65,7 +66,7 @@ export function syncDeck(m, p) {
     dmg += cardWorth(q) * want[id];
     n += want[id];
   }
-  base.worth = dmg / n; // for bots: what the average card is good for
+  base.worth = (dmg / n) * (1 + deckBonus(p)); // for bots: what the average card is good for
   settleTop(m, d);
   m.statMax(p, 'deckSize', d.all.length);
   syncLuck(m, p);
@@ -73,6 +74,7 @@ export function syncDeck(m, p) {
 
 // Rough value of a card in damage coefficients, for bots and for "the strongest card".
 const worths = new Map();
+const LUCKY = { bolts: (e) => e.dmg * 2.7, pin: () => 0.3, prank: () => 0.6, gild: () => 2, goldnext: () => 2, crown: () => 0.5, mend: () => 0.8, cheat: () => 0.6 };
 export function cardWorth(q) {
   let v = worths.get(q);
   if (v !== undefined) return v;
@@ -89,6 +91,10 @@ export function cardWorth(q) {
   };
   more(q.mods.onHit, 1);
   more(q.mods.onEnd, 0.8);
+  for (const e of [...(q.mods.onHit || []), ...(q.mods.onEnd || [])]) if (e.do === 'luck') v += (LUCKY[e.what] || (() => 0))(e) * (e.chance || 1);
+  v *= 1 + (set.bonusFull || 0) * 0.3 + (set.bonusFar || 0) * 0.3;
+  if (q.act === 'die') v += 0.7;
+  if (q.act === 'king') v *= 1.6;
   if (q.act === 'wild') v = 3;
   if (q.act === 'marked') v += 1.5;
   worths.set(q, v);
@@ -109,7 +115,16 @@ export function deckGain(p, added) {
     sum += cardWorth(cards[id]) * added[id];
     n += added[id];
   }
-  return sum / n / before - 1;
+  const g = p.specs[0].P.grow;
+  const extra = p.deck.all.length - deckStart(p);
+  const more = Object.values(added).reduce((a, b) => a + b, 0);
+  return (sum / n / before) * ((1 + g * (extra + more)) / (1 + g * extra)) - 1;
+}
+
+// The bigger the deck, the more each card in it is worth: `per` for every card beyond those he starts with.
+const deckStart = (p) => Object.values(CHARACTERS[p.charId].deck).reduce((a, b) => a + b, 0);
+export function deckBonus(p, per = p.specs[0].P.grow) {
+  return per * Math.max(0, p.deck.all.length - deckStart(p));
 }
 
 // ---- shuffling -------------------------------------------------------------------------------
@@ -139,7 +154,8 @@ export function resetDeck(m, p) {
   if (!d) return;
   d.count = d.rank = d.run = 0;
   d.lastRank = 99;
-  d.twoUntil = -1;
+  d.twoUntil = d.cheat = -1;
+  d.hurts.fill(p.rec.damageTaken || 0);
   d.prev = '';
   d.thrown = [];
   p.luck = freshLuck();
@@ -176,6 +192,7 @@ export function tickDeck(m, p, dt) {
     if (d.reload <= 1e-6) shuffleDeck(m, p);
   }
   tickStand(m, p);
+  d.hurts[m.tickNo % d.hurts.length] = p.rec.damageTaken || 0; // for the King of Hearts
 }
 
 // ---- dealing ---------------------------------------------------------------------------------
@@ -199,14 +216,16 @@ export function castDeal(m, c) {
   // An echo throws copies of the same cards again.
   if (c.echo) return throwHand(m, c, (c.again || d.thrown).map((q) => ({ ...q, copy: true })));
   const hand = [];
-  const n = P.hand + (d.twoUntil >= m.time ? 1 : 0);
+  const extra = d.twoUntil >= m.time;
+  const n = P.hand + (extra ? 1 : 0);
   while (hand.length < n && d.left.length) hand.push(draw(m, d));
   // Marked cards take the next one along, which may be marked itself.
   for (let i = 0; i < hand.length; i++) {
     if (hand[i].id !== 'marked') continue;
     if (d.left.length) hand.push(draw(m, d));
   }
-  const thrown = hand.map((q) => ({ id: q.id, uid: q.uid, gold: q.gold, copy: false, next: '', prev: '' }));
+  const thrown = hand.map((q) => ({ id: q.id, uid: q.uid, gold: q.gold, copy: false, half: false, next: '', prev: '' }));
+  if (extra && thrown.length > P.hand) thrown[P.hand].half = true; // Two-Handed Deal: the other hand is weaker
   for (const q of thrown) {
     q.prev = d.prev;
     if (q.id === 'wild') q.next = d.left.length ? d.left[0].id : '';
@@ -229,7 +248,7 @@ function throwHand(m, c, list) {
   const fan = Math.max(P.hand > 1 ? P.spread : 0, 5);
   list.forEach((q, i) => {
     const a = n > 1 ? ((i / (n - 1) - 0.5) * Math.min(fan + 2 * (n - 3), 16) * Math.PI) / 180 : 0;
-    const mul = c.mul * (q.best ? 1 + P.kicker : 1) * (1 + c.p.deck.hot);
+    const mul = c.mul * (q.best ? 1 + P.kicker : 1) * (q.half ? 0.5 : 1) * (1 + c.p.deck.hot) * (1 + deckBonus(c.p));
     // a golden copy shares the limit of its card, an echo has one of its own
     const k = { ...c, mul, use: (q.copy && c.use) || houseLimit(), dx: c.dx * Math.cos(a) - c.dz * Math.sin(a), dz: c.dx * Math.sin(a) + c.dz * Math.cos(a) };
     throwCard(m, k, q);
@@ -259,6 +278,8 @@ function throwCard(m, c, q, id = q.id) {
   const k = { ...c, spec: s, P: s.P, use: c.use || houseLimit(), card: { id, uid: q.uid, tier: q.gold ? 5 : CHARACTERS[c.p.charId].cards[id].tier, gold: q.gold && !q.copy, golden: q.gold, copy: q.copy, done: false } };
   if (act === 'joker') return joke(m, k);
   if (act === 'seven' && m.rng.chance(1 / 3)) k.mul *= 5 / 3;
+  else if (act === 'die') k.mul *= 1 + (0.2 * m.rng.int(1, 6)) / spec.P.dmg;
+  else if (act === 'king') k.mul *= 1 + 0.4 * Math.min(4, d.crowns);
   castProjectile(m, k);
 }
 
@@ -313,11 +334,11 @@ export function cardHit(m, c, u, x, y, z, info) {
     if (P2.glitter) gild(m, p, 1);
     if (P2.stakes) for (let s = 1; s < 4; s++) if (p.cds[s] > 0) p.cds[s] = Math.max(0.01, p.cds[s] - P2.stakes);
   }
-  if (P0.finale && q.suit === 'crowns' && !k.copy && ++d.crowns >= FINALE_AT) {
+  if (q.suit === 'crowns' && !k.copy && ++d.crowns >= finaleAt(d) && P0.finale) {
     m.fx('finale', p.id, x, y, z, x, y, z, 5);
     burst(m, plain(c, x, y, z), x, y, z, 5, P0.finale);
   }
-  if (P0.blackjack) countCard(m, c, q.id === 'clubs_A' ? 0 : q.value, x, y, z);
+  if (P0.blackjack) countCard(m, c, q.act === 'ace' ? 0 : q.value, x, y, z);
 }
 // Same owner and slot, but none of the card's own effects.
 let bare = null;
@@ -355,13 +376,14 @@ export const HANDS = ['', 'pair', 'flush', 'straight', 'three', 'straightflush']
 const HAND_PAY = [0, 0.2, 0.35, 0.45, 0.7, 1];
 const ORDER = { A: 14, K: 13, Q: 12, J: 11 };
 
+const height = (q) => ORDER[q.rank] || +q.rank || q.value;
 // The best hand among up to four cards. P holds the rules that upgrades bend.
 export function rankHand(list, P) {
   if (list.length < 2) return 0;
   if (list.length > 3) return Math.max(...list.map((_, i) => rankHand(list.filter((q, k) => k !== i), P)));
   const wild = P.deuces ? list.filter((q) => q.rank === '2').length : 0;
   const rest = P.deuces ? list.filter((q) => q.rank !== '2') : list;
-  const num = rest.map((q) => ORDER[q.rank] || +q.rank || q.value).sort((a, b) => a - b);
+  const num = rest.map(height).sort((a, b) => a - b);
   const same = Math.max(0, ...num.map((v) => num.filter((w) => w === v).length)) + wild;
   if (list.length < 3) return same >= 2 ? 1 : 0;
   const flush = rest.every((q) => (P.colours ? !!RED[q.suit] === !!RED[rest[0].suit] : q.suit === rest[0].suit));
@@ -377,14 +399,14 @@ function playHand(m, c, thrown) {
   const cards = CHARACTERS[p.charId].cards;
   const list = thrown.map((q) => cards[q.id]);
   const rank = rankHand(list, P);
-  let mul = 1 + Math.max(P.floor, HAND_PAY[rank] * P.pay);
+  let mul = 1 + Math.max(P.floor, rank ? (HAND_PAY[rank] + deckBonus(p, P.growHand)) * P.pay : 0);
   if (P.raise) {
     d.run = rank >= d.lastRank ? Math.min(3, d.run + 1) : 0;
     mul *= 1 + P.raise * d.run;
   }
   d.lastRank = rank;
   d.rank = rank;
-  if (P.kicker) thrown.reduce((a, b) => (cardWorth(cards[b.id]) > cardWorth(cards[a.id]) ? b : a)).best = true;
+  if (P.kicker) thrown.reduce((a, b) => (height(cards[b.id]) > height(cards[a.id]) ? b : a)).best = true;
   if (rank) {
     m.fx('hand', p.id, p.x, p.y + 2.2, p.z, p.x, p.y + 2.2, p.z, rank);
     if (P.pocket) addBarrier(m, p, p.maxHp * P.pocket, p);
@@ -392,15 +414,17 @@ function playHand(m, c, thrown) {
     p.cds[0] *= 0.7;
     p.lock = Math.min(p.lock, 0.05);
   }
-  if (rank >= 2 && P.sweep) {
-    healUnit(m, p, p.maxHp * P.sweep, p, 0);
-    for (let s = 1; s < 4; s++) if (p.cds[s] > 0) p.cds[s] = Math.max(0.01, p.cds[s] - 1);
+  // a mere pair pays half
+  const share = rank >= 2 ? 1 : 0.5;
+  if (rank && P.sweep) {
+    healUnit(m, p, p.maxHp * P.sweep * share, p, 0);
+    for (let s = 1; s < 4; s++) if (p.cds[s] > 0) p.cds[s] = Math.max(0.01, p.cds[s] - share);
   }
-  if (rank >= 2 && P.showdown) {
+  if (rank && P.showdown) {
     const g = { ...groundTarget(m, c, 34) };
     m.after(0.35, () => {
       m.fx('finale', p.id, g.x, g.y, g.z, g.x, g.y, g.z, 5);
-      burst(m, plain(c, g.x, g.y, g.z), g.x, g.y, g.z, 5, P.showdown);
+      burst(m, plain(c, g.x, g.y, g.z), g.x, g.y, g.z, 5, P.showdown * share);
     });
   }
   return { ...c, mul: c.mul * mul, bluff: rank ? 0 : P.bluff };
@@ -408,7 +432,7 @@ function playHand(m, c, thrown) {
 
 // ---- the `luck` effects that touch the deck -----------------------------------------------------
 
-export function deckEffect(m, e, c) {
+export function deckEffect(m, e, c, tgt = null) {
   const p = c.p;
   const d = p.deck;
   if (!d) return;
@@ -424,7 +448,10 @@ export function deckEffect(m, e, c) {
     case 'top': { // the strongest card left comes next, golden
       if (!d.left.length) break;
       const cards = CHARACTERS[p.charId].cards;
-      const best = d.left.reduce((a, b) => (cardWorth(cards[b.id]) > cardWorth(cards[a.id]) ? b : a));
+      // the Ace of Spades has to wait for its Eight, so it is no choice while that is still in the deck
+      const wait = d.left.some((q) => q.id === 'spades_8');
+      const pool = d.left.filter((q) => !(wait && q.id === 'spades_A'));
+      const best = pool.reduce((a, b) => (cardWorth(cards[b.id]) > cardWorth(cards[a.id]) ? b : a));
       d.left.splice(d.left.indexOf(best), 1);
       d.left.unshift(best);
       best.gold = true;
@@ -454,7 +481,7 @@ export function deckEffect(m, e, c) {
       }
       break;
     }
-    default:
+    default: if (tgt) cardEffect(m, e, c, tgt);
   }
 }
 export function towards(c, u) {
@@ -464,6 +491,63 @@ export function towards(c, u) {
   const dz = u.z - p.z;
   const l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
   return { ...c, ox: p.x, oy: p.y + 1.3, oz: p.z, dx: dx / l, dy: dy / l, dz: dz / l, ax: u.x, ay: u.y + 1, az: u.z, depth: 1 };
+}
+
+// Effects that only cards have, on the enemy they hit.
+const bareCtx = (c, u) => ({ ...plain(c, u.x, u.y, u.z), mul: c.mul });
+const gone = (u) => u.dead || (u.isPlayer && u.life !== LIFE.ALIVE);
+function cardEffect(m, e, c, u) {
+  const p = c.p;
+  const d = p.deck;
+  const chest = () => u.y + u.height * 0.6;
+  switch (e.what) {
+    case 'bolts': { // Four of Clubs: lightning, and again as long as luck holds (chance v), n bolts at most
+      let i = 0;
+      const bolt = () => {
+        if (gone(u) || p.life !== LIFE.ALIVE) return;
+        m.fx('chain', p.id, u.x, u.y + 9, u.z, u.x, chest(), u.z, 0.2);
+        hit(m, bareCtx(c, u), u, e.dmg, u.x, chest(), u.z, 0);
+        if (++i < e.n && m.rng.chance(e.v)) m.after(0.15, bolt);
+      };
+      m.after(0.15, bolt);
+      break;
+    }
+    case 'pin': // Two of Clubs
+      if (hasStatus(u, 'root') || hasStatus(u, 'stun') || m.time - (u.ccTime ?? -99) <= 3) hit(m, bareCtx(c, u), u, e.dmg, u.x, chest(), u.z, 0);
+      else applyStatus(m, u, 'root', e.n, 0, p, 0);
+      break;
+    case 'prank': { // Jack of Crowns
+      const k = m.rng.int(1, 3);
+      if (k === 1) applyStatus(m, u, 'burn', 3, 0.35, p, 0, c.mul);
+      else if (k === 2) applyStatus(m, u, 'stun', 0.6, 0, p, 0);
+      else knock(m, u, p.x, p.z, 3, 11);
+      break;
+    }
+    case 'goldnext': gildNext(m, p, 1); break; // Queen of Crowns
+    case 'crown': { // Ace of Crowns: fetches the next Crown
+      const i = d.left.findIndex((q) => q.id.startsWith('crowns_'));
+      if (i >= 0) d.left.unshift(...d.left.splice(i, 1));
+      else hit(m, bareCtx(c, u), u, e.dmg, u.x, chest(), u.z, 0);
+      break;
+    }
+    case 'mend': { // King of Hearts: part of what he lost in the last 3 s
+      const lost = (p.rec.damageTaken || 0) - Math.min(...d.hurts);
+      healUnit(m, p, clamp(lost * e.v, p.maxHp * 0.04, p.maxHp * 0.15), p, 0);
+      break;
+    }
+    case 'cheat': d.cheat = m.time + e.n; break; // Ace of Hearts
+    default:
+  }
+}
+// The Ace of Hearts: the first killing blow within its time leaves him at 1 health.
+export function cheatDeath(m, u) {
+  const d = u.deck;
+  if (!d || d.cheat < m.time) return false;
+  d.cheat = -1;
+  u.hp = 1;
+  applyStatus(m, u, 'invuln', 0.5, 0, u, 0);
+  m.fx('revive', u.id, u.x, u.y, u.z, u.x, u.y, u.z, 2);
+  return true;
 }
 
 // ---- messages --------------------------------------------------------------------------------
@@ -481,7 +565,7 @@ export function handMsg(p) {
   const remain = ids.map((id) => d.left.reduce((a, c) => a + (c.id === id), 0));
   return {
     t: 'hand', next: next ? next.id : '', gold: !!(next && next.gold), left: d.left.length, size: d.all.length, reload: d.reload > 0 ? r2(d.reload / speed(p)) : 0, reloadMax: r2(reloadTime(p)),
-    remain, hand: P.hand, rank: P.hand > 1 ? HANDS[d.rank] : '', run: d.run,
+    remain, hand: P.hand, rank: P.hand > 1 ? HANDS[d.rank] : '', run: d.run, bonus: r2(deckBonus(p)),
     count: d.count, crowns: d.crowns, hot: r2(d.hot), dice: L.dice.slice(), coin: L.coin.map((q) => coinSide(p, q)), pot: r2(L.pot), trick: L.trick, reels: L.reels.slice(), rolling: L.rolling,
     stand: L.stand ? L.stand.total : 0, standCards: L.stand ? L.stand.n : 0, limit: p.specs[3].P.limit || 0,
   };

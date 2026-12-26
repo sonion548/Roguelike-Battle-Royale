@@ -6,6 +6,7 @@ import { runEffects } from './abilities.js';
 import { runHooks } from './items.js';
 import { disturb } from './interact.js';
 import { afterHit, auraHurt, auraSave, extraMul, shareOath } from './mechanics.js';
+import { cheatDeath } from './deck.js';
 
 // Order matters: the first HOSTILE_COUNT are negative, the rest friendly.
 export const STATUS_IDS = ['burn', 'poison', 'bleed', 'chill', 'stun', 'root', 'vuln', 'weak', 'haste', 'power', 'swift', 'armor', 'regen', 'stealth', 'invuln'];
@@ -372,7 +373,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   if (u.hp <= 0) {
     if (u.isMonster) m.killMonster(u, src, slot, depth, deploy);
     else if (u.isDeploy) m.destroyDeploy(u, src);
-    else if (u.life === LIFE.ALIVE && auraSave(m, u)) return dealt; // a buff with `saves` ended instead
+    else if (u.life === LIFE.ALIVE && (auraSave(m, u) || cheatDeath(m, u))) return dealt; // a buff with `saves` ended instead, or the Ace of Hearts
     else if (m.settling) {
       // Everyone who falls in the same tick falls together, after all of them have acted: see Match.settleFalls
       u.falling = { src, slot, depth, deploy, over: u.hp / u.maxHp };

@@ -57,7 +57,7 @@ export const PROTOCOL_VERSION = 1;
 // {t:'deck', ids:[card ids], copies:[n per id], added}
 //    only to a Blackjack: every card he owns, for the deck view. Sent at the start, after each upgrade and after a
 //    reconnect. added = the card he got last ('' = none). Names, suits and texts: CHARACTERS.blackjack.cards.
-// {t:'hand', next, gold, left, size, reload, reloadMax, remain:[n], hand, rank, run, count, crowns, hot, dice:[n],
+// {t:'hand', next, gold, left, size, reload, reloadMax, remain:[n], hand, rank, run, bonus, count, crowns, hot, dice:[n],
 //    coin:[n], pot, trick, reels:[n], rolling, stand, standCards, limit}
 //    only to a Blackjack, whenever something in it changes and after a reconnect; `reload` alone is not sent again
 //    while it runs, so count it down.
@@ -69,7 +69,9 @@ export const PROTOCOL_VERSION = 1;
 //    hand     cards per attack: 1, or more with Three-Card Draw
 //    rank     the poker hand dealt last: '' | 'pair' | 'flush' | 'straight' | 'three' | 'straightflush'
 //    run      Raise: steps in a row, 0-3        count   Twenty-One: the count, 0-20
-//    crowns   Royal Flush: Crowns that hit in this magazine        hot   Hot Hand: bonus, 0.1 = 10%
+//    bonus    what the size of his deck adds to every card: 0.03 = 3%
+//    crowns   Royal Flush: Crowns that hit in this magazine; the finale comes with the 3rd, from 20 cards on with the 2nd
+//                   hot   Hot Hand: bonus, 0.1 = 10%
 //    dice     faces of the last throw (one number each)
 //    coin     the coins in his hand, each 1 heads, 2 tails, 3 on its edge; shown before he shoots
 //    pot      Double Up: heads in the pot, 0-3        trick   last trick: smoke barrier speed ready doves mirror

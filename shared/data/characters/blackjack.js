@@ -15,7 +15,7 @@ const x = (dmg, more = {}) => ({ mul: { dmg }, ...more });
 export const CARDS = {
   // ---- the eight he starts with
   spades_7: card('Seven of Spades', 'spades', '7', 7, 0, '100% damage.', {}),
-  spades_9: card('Nine of Spades', 'spades', '9', 9, 0, '145% damage.', x(1.45)),
+  spades_9: card('Nine of Spades', 'spades', '9', 9, 0, '120% damage, and 40% more against an enemy above 90% health.', x(1.2, { set: { bonusFull: 0.4 } })),
   hearts_4: card('Four of Hearts', 'hearts', '4', 4, 0, '80% damage, heals you for 2.5% of your maximum health.', x(0.8, { onHit: [{ do: 'heal', pct: 0.025 }] })),
   clubs_5: card('Five of Clubs', 'clubs', '5', 5, 0, '85% damage, slows by 25% for 1.2s.', x(0.85, { onHit: [{ do: 'status', id: 'chill', dur: 1.2, power: 0.25 }] })),
   diamonds_6: card('Six of Diamonds', 'diamonds', '6', 6, 0, '70% damage with 55% more critical chance.', x(0.7, { add: { critAdd: 0.55 } })),
@@ -23,25 +23,25 @@ export const CARDS = {
   // ---- Deal
   spades_J: card('Jack of Spades', 'spades', 'J', 10, 1, '160% damage, passes through 2 enemies.', x(1.6, { set: { pierce: 2 } })),
   hearts_8: card('Eight of Hearts', 'hearts', '8', 8, 1, '115% damage and heals you for 60% of it. At full health that becomes barrier, up to 12% of your maximum health.', x(1.15, { add: { lifesteal: 0.6 }, set: { overheal: 0.12 } })),
-  clubs_10: card('Ten of Clubs', 'clubs', '10', 10, 1, '125% damage in 2.2m, shoves enemies back.', x(1.25, { set: { splash: 2.2, knock: 8, knockUp: 2 } })),
+  clubs_10: card('Ten of Clubs', 'clubs', '10', 10, 1, '125% damage in 2.2m, shoves enemies back.', x(1.25, { set: { splash: 2.2, knock: 8 } })),
   hearts_Q: card('Queen of Hearts', 'hearts', 'Q', 10, 2, '190% damage. The enemy is smitten for 5s: every hit of yours on it heals you for 20% of the damage.', x(1.9, { onHit: [{ do: 'mark', id: 'smitten', max: 1, dur: 5 }] })),
-  clubs_K: card('King of Clubs', 'clubs', 'K', 10, 2, '200% damage in 3m, throws enemies into the air.', x(2, { set: { splash: 3, knock: 2, knockUp: 10 } })),
+  clubs_K: card('King of Clubs', 'clubs', 'K', 10, 2, '200% damage in 3m, throws enemies into the air.', x(2, { set: { splash: 3, knockUp: 10 } })),
   diamonds_A: card('Ace of Diamonds', 'diamonds', 'A', 11, 2, '125% damage, jumps on to 3 more enemies. With nobody to jump to it turns round and strikes the same enemy again.', x(1.25, { set: { ricochet: 3, pierce: 1, homing: 6, rehit: 1 } })),
   wild: card('Wild Card', 'joker', '*', 8, 3, 'becomes the card you threw last and your next one at once, 70% stronger.', {}, 'wild'),
   spades_8: card('Eight of Spades', 'spades', '8', 8, 3, '170% damage, puts the dead man\'s mark on an enemy for 12s.', x(1.7, { onHit: [{ do: 'mark', id: 'dead', max: 1, dur: 12 }] })),
   spades_A: card('Ace of Spades', 'spades', 'A', 11, 3, '170% damage. On a marked enemy the mark goes off: 220% more in 4m. It never comes up before the Eight.', x(1.7, { onHit: [{ do: 'explode', r: 4, dmg: 2.2, use: 'dead', fx: 'shadow_burst' }] })),
   marked: card('Marked Card', 'spades', '3', 3, 3, '140% damage and takes the next card along with it.', x(1.4), 'marked'),
   joker: card('The Joker', 'joker', 'JK', 10, 4, 'one of six surprises: a giant card, a swarm, a lightning bolt, a feast, a cage of ice, or gold for your next cards.', x(5), 'joker'),
-  crowns_10: card('Ten of Crowns', 'crowns', '10', 10, 4, '160% damage.', x(1.6)),
-  crowns_J: card('Jack of Crowns', 'crowns', 'J', 10, 4, '160% damage.', x(1.6)),
-  crowns_Q: card('Queen of Crowns', 'crowns', 'Q', 10, 4, '160% damage.', x(1.6)),
-  crowns_K: card('King of Crowns', 'crowns', 'K', 10, 4, '160% damage.', x(1.6)),
-  crowns_A: card('Ace of Crowns', 'crowns', 'A', 11, 4, '160% damage.', x(1.6)),
-  clubs_A: card('Ace of Clubs', 'clubs', 'A', 11, 4, '220% damage, counts 1 or 11, whichever brings you closer to 21.', x(2.2)),
+  crowns_10: card('Ten of Crowns', 'crowns', '10', 10, 4, 'rolls a die as it flies: 110% damage and 20% more per pip.', x(1.1), 'die'),
+  crowns_J: card('Jack of Crowns', 'crowns', 'J', 10, 4, '160% damage and one of three pranks: 35% burning per second for 3s, a stun of 0.6s, or a throw into the air.', x(1.6, { onHit: [{ do: 'luck', what: 'prank' }] })),
+  crowns_Q: card('Queen of Crowns', 'crowns', 'Q', 10, 4, '140% damage and turns your next card to gold: it is thrown twice.', x(1.4, { onHit: [{ do: 'luck', what: 'goldnext' }] })),
+  crowns_K: card('King of Crowns', 'crowns', 'K', 10, 4, '160% damage, and 40% more for every Crown that has hit before it in this magazine.', x(1.6), 'king'),
+  crowns_A: card('Ace of Crowns', 'crowns', 'A', 11, 4, '160% damage and brings the next Crown to the top of your deck. If none is left, it deals 100% more.', x(1.6, { onHit: [{ do: 'luck', what: 'crown', dmg: 1 }] })),
+  clubs_A: card('Ace of Clubs', 'clubs', 'A', 11, 4, '220% damage, counts 1 or 11, whichever brings you closer to 21.', x(2.2), 'ace'),
 
   // ---- cards that come with the upgrades of everything else
   diamonds_2: card('Two of Diamonds', 'diamonds', '2', 2, 1, '120% damage, takes 0.8s off the cooldown of your secondary.', x(1.2, { onHit: [{ do: 'cd', slot: 1, sec: 0.8, icd: 0.05 }] })),
-  clubs_2: card('Two of Clubs', 'clubs', '2', 2, 1, '145% damage and pins the enemy to the spot for 0.4s, or 40% more damage if it was held only just now.', x(1.45, { onHit: [{ do: 'status', id: 'root', dur: 0.4, orDmg: 0.4 }] })),
+  clubs_2: card('Two of Clubs', 'clubs', '2', 2, 1, '145% damage and pins the enemy to the spot for 0.4s. If it was stunned or pinned within the last 3s, 40% more damage instead.', x(1.45, { onHit: [{ do: 'luck', what: 'pin', n: 0.4, dmg: 0.4 }] })),
   hearts_6: card('Six of Hearts', 'hearts', '6', 6, 1, '110% damage, heals you for 2.5% of your maximum health and gives 25% speed for 2s.', x(1.1, { onHit: [{ do: 'heal', pct: 0.025 }, { do: 'buff', id: 'haste', dur: 2, power: 0.25 }] })),
   spades_3: card('Three of Spades', 'spades', '3', 3, 1, 'splits into three slivers of 55% damage each.', x(0.55, { set: { count: 3, spread: 7 } })),
   diamonds_8: card('Eight of Diamonds', 'diamonds', '8', 8, 1, '125% damage with 30% more critical chance, and it swerves after enemies.', x(1.25, { set: { homing: 5 }, add: { critAdd: 0.3 } })),
@@ -52,20 +52,20 @@ export const CARDS = {
   clubs_J: card('Jack of Clubs', 'clubs', 'J', 10, 2, '130% damage, then lightning for 80% that jumps to 2 other enemies, or back into this one.', x(1.3, { onHit: [{ do: 'chain', dmg: 0.8, jumps: 2 }] })),
   diamonds_J: card('Jack of Diamonds', 'diamonds', 'J', 10, 2, '165% damage, your next card deals 50% more.', x(1.65, { onHit: [{ do: 'empower', slot: 0, mul: 1.5, n: 1, dur: 5 }] })),
   clubs_Q: card('Queen of Clubs', 'clubs', 'Q', 10, 2, '170% damage, the enemy deals 25% less damage for 3s.', x(1.7, { onHit: [{ do: 'status', id: 'weak', dur: 3, power: 0.25 }] })),
-  diamonds_Q: card('Queen of Diamonds', 'diamonds', 'Q', 10, 2, '105% damage and always a critical hit.', x(1.05, { add: { critAdd: 1 } })),
+  diamonds_Q: card('Queen of Diamonds', 'diamonds', 'Q', 10, 2, '105% damage and always a critical hit. One time in three it turns a card left in your deck to gold: it is thrown twice.', x(1.05, { add: { critAdd: 1 }, onHit: [{ do: 'luck', what: 'gild', n: 1, chance: 1 / 3 }] })),
 
   spades_K: card('King of Spades', 'spades', 'K', 10, 3, '230% damage, twice that below 35% health.', x(2.3, { set: { execute: 1 } })),
-  hearts_K: card('King of Hearts', 'hearts', 'K', 10, 3, '220% damage, heals you for 8% of your maximum health.', x(2.2, { onHit: [{ do: 'heal', pct: 0.08 }] })),
+  hearts_K: card('King of Hearts', 'hearts', 'K', 10, 3, '220% damage and gives back half of the health you lost in the last 3s: at least 4%, at most 15% of your maximum health.', x(2.2, { onHit: [{ do: 'luck', what: 'mend', v: 0.5 }] })),
   clubs_7: card('Seven of Clubs', 'clubs', '7', 7, 3, '200% damage and opens a pit that drags enemies within 4.5m together for 1.5s and deals 60% per second.', x(2, { onEnd: [{ do: 'zone', zone: 'gravity', r: 4.5, dur: 1.5, dps: 0.6, pull: 8 }] })),
   diamonds_K: card('King of Diamonds', 'diamonds', 'K', 10, 3, '130% damage and bursts into 4 chips that seek enemies for 50% each.', x(1.3, { onEnd: [{ do: 'shards', projectile: 'chip', count: 4, dmg: 0.5, speed: 24, range: 16, homing: 9, arm: 0.12, cap: 3 }] })),
   diamonds_10: card('Ten of Diamonds', 'diamonds', '10', 10, 3, 'flies back to you and hits twice, for 140% damage each time.', x(1.4, { set: { returns: true } })),
   spades_5: card('Five of Spades', 'spades', '5', 5, 3, '130% damage, sticks and goes off after 0.8s for another 170% in 3m.', x(1.3, { onHit: [{ do: 'later', after: 0.8, then: [{ do: 'explode', r: 3, dmg: 1.7, cap: 2 }] }] })),
 
-  hearts_A: card('Ace of Hearts', 'hearts', 'A', 11, 4, '330% damage and heals you for 50% of it. At full health that becomes barrier, up to 20% of your maximum health.', x(3.3, { add: { lifesteal: 0.5 }, set: { overheal: 0.2 } })),
-  spades_10: card('Ten of Spades', 'spades', '10', 10, 4, '420% damage, passes through everything.', x(4.2, { set: { pierce: 20, r: 0.6 } })),
+  hearts_A: card('Ace of Hearts', 'hearts', 'A', 11, 4, '330% damage and heals you for half of it. If a blow would finish you within 3s of the hit, you stay at 1 health and cannot be hurt for 0.5s.', x(3.3, { add: { lifesteal: 0.5 }, onHit: [{ do: 'luck', what: 'cheat', n: 3 }] })),
+  spades_10: card('Ten of Spades', 'spades', '10', 10, 4, '360% damage, passes through everything, and deals more the further it flies: up to 60% at 40m.', x(3.6, { set: { pierce: 20, r: 0.6, bonusFar: 0.6 } })),
   clubs_8: card('Eight of Clubs', 'clubs', '8', 8, 4, '330% damage in 4m, and roots everyone hit for 0.8s.', x(3.3, { set: { splash: 4 }, onHit: [{ do: 'status', id: 'root', dur: 0.8 }] })),
   diamonds_7: card('Seven of Diamonds', 'diamonds', '7', 7, 4, '300% damage, and one time in three it is the lucky seven: 500%.', x(3), 'seven'),
-  clubs_4: card('Four of Clubs', 'clubs', '4', 4, 4, '220% damage and calls lightning for 180% that jumps to 3 other enemies, or back into this one.', x(2.2, { onHit: [{ do: 'chain', dmg: 1.8, jumps: 3 }] })),
+  clubs_4: card('Four of Clubs', 'clubs', '4', 4, 4, '220% damage, then lightning strikes the enemy for 75%, and again each time with a chance of 2 in 3, up to 6 times.', x(2.2, { onHit: [{ do: 'luck', what: 'bolts', n: 6, v: 2 / 3, dmg: 0.75 }] })),
 };
 for (const id in CARDS) CARDS[id].id = id;
 
@@ -75,18 +75,18 @@ function up(id, name, desc, cards, mods = {}, say = '') {
   return { id, name, desc: `${desc}${desc ? ' ' : ''}${say || `New in your deck: ${added.join(' ')}`}`, mods: { ...mods, cards } };
 }
 
-const DEAL = { projectile: 'card_spade', dmg: 1, speed: 62, range: 45, r: 0.35, lock: 0.12, reload: 1.4 };
+const DEAL = { projectile: 'card_spade', dmg: 1, speed: 62, range: 45, r: 0.35, lock: 0.12, reload: 1.8, grow: 0.02 };
 
 export default {
   id: 'blackjack', name: 'Blackjack', title: 'The Long Odds', desc: 'He never promised a fair game. Only an interesting one.',
-  hp: 152, speed: 7.2, damage: 12,
+  hp: 140, speed: 7.2, damage: 11,
   cards: CARDS,
   deck: { spades_7: 2, spades_9: 1, hearts_4: 2, clubs_5: 2, diamonds_6: 1 },
   abilities: [
     [
       {
         id: 'blackjack_deal', name: 'Deal', slot: 0, cd: 0.4, charges: 1, kind: 'deal',
-        desc: 'Throw the top card of your deck, one every 0.4s. Every card has its own effect, and each one you own comes up once. Then the deck is shuffled anew, which takes 1.4s. You can reload early. No single card takes more than 75% of a player\'s maximum health.',
+        desc: 'Throw the top card of your deck, one every 0.4s. Every card has its own effect, and each one you own comes up once. Then the deck is shuffled anew, which takes 1.8s. You can reload early. For every card you own above eight, all your cards deal 2% more damage. No single card takes more than 75% of a player\'s maximum health.',
         params: { ...DEAL },
         upgrades: {
           1: [
@@ -106,15 +106,15 @@ export default {
           ],
           4: [
             up('joker', 'The Joker', '', { joker: 1 }),
-            up('royal', 'Royal Flush', 'The third Crown that hits within one magazine sets off a finale for 160% damage in 5m, and so does every one after it.', { crowns_10: 1, crowns_J: 1, crowns_Q: 1, crowns_K: 1, crowns_A: 1 }, { set: { finale: 1.6 } }, 'New in your deck: the Ten, Jack, Queen, King and Ace of Crowns, 160% damage each.'),
+            up('royal', 'Royal Flush', 'The third Crown that hits within one magazine sets off a finale for 160% damage in 5m, and so does every one after it. With 20 cards or more the second one does it.', { crowns_10: 1, crowns_J: 1, crowns_Q: 1, crowns_K: 1, crowns_A: 1 }, { set: { finale: 1.6 } }, 'New in your deck, the five Crowns: the Ten rolls a die for its damage, the Jack plays a prank, the Queen turns the next card to gold, the King grows with every Crown before him, the Ace fetches the next one.'),
             up('twentyone', 'Twenty-One', 'Cards that hit add up their value. Exactly 21 pays out: 500% damage in 6m around the target. Go over, and the count starts again with the card that broke it.', { clubs_A: 1 }, { set: { blackjack: 5 } }),
           ],
         },
       },
       {
         id: 'blackjack_draw', name: 'Three-Card Draw', slot: 0, cd: 1.65, charges: 1, kind: 'deal', unlock: 'blackjack_ach0',
-        desc: 'Throw three cards of your deck at once, as a poker hand. A pair makes all three 20% stronger, a flush 35%, a straight 45%, three of a kind 70%, a straight flush 100%. If fewer than three cards are left, they follow sooner. The deck is shuffled anew when it is empty, which takes 1.4s. No single card takes more than 75% of a player\'s maximum health.',
-        params: { ...DEAL, hand: 3, spread: 7, range: 34 },
+        desc: 'Throw three cards of your deck at once, as a poker hand. A pair makes all three 20% stronger, a flush 35%, a straight 45%, three of a kind 70%, a straight flush 100%. If fewer than three cards are left, they follow sooner. The deck is shuffled anew when it is empty, which takes 1.8s. For every card you own above eight, all your cards deal 2% more damage and the bonus of every hand grows by 1%. No single card takes more than 75% of a player\'s maximum health.',
+        params: { ...DEAL, hand: 3, spread: 7, range: 34, growHand: 0.01 },
         upgrades: {
           1: [
             up('gutshot', 'Gutshot', 'A straight may have one gap in it, such as 5-6-8.', { diamonds_8: 1 }, { set: { gap: 1 } }),
@@ -123,17 +123,17 @@ export default {
           ],
           2: [
             up('street', 'Fourth Street', 'Throw four cards at once. The best three make the hand.', { diamonds_J: 1 }, { set: { hand: 4, spread: 9 }, mul: { cd: 1.15 } }),
-            up('kicker', 'Kicker', 'The highest card of every hand deals 40% more damage.', { spades_Q: 1 }, { set: { kicker: 0.4 } }),
+            up('kicker', 'Kicker', 'The highest card of every hand deals 60% more damage.', { spades_Q: 1 }, { set: { kicker: 0.6 } }),
             up('bluff', 'Bluff', 'A hand worth nothing is a bluff: the next one follows 30% sooner, and enemies it hits are slowed by 35% for 1.5s.', { clubs_Q: 1 }, { set: { bluff: 0.35 } }),
           ],
           3: [
             up('deuces', 'Deuces Wild', 'Your twos count as any card you need, so they always make a pair at least.', { clubs_2: 1, diamonds_2: 1 }, { set: { deuces: true } }),
             up('raise', 'Raise', 'Each hand that is worth at least as much as the one before deals 10% more damage, up to 30%. A worse hand ends the run.', { spades_K: 1 }, { set: { raise: 0.1 } }),
-            up('pot', 'Sweep the Pot', 'A flush or better heals you for 6% of your maximum health and takes 1s off your other cooldowns.', { hearts_K: 1 }, { set: { sweep: 0.06 } }),
+            up('pot', 'Sweep the Pot', 'A flush or better heals you for 6% of your maximum health and takes 1s off your other cooldowns, a pair gives half of both.', { hearts_K: 1 }, { set: { sweep: 0.06 } }),
           ],
           4: [
-            up('showdown', 'Showdown', 'A flush or better ends in a blast where you aim, up to 34m away: 220% damage in 5m.', { hearts_A: 1 }, { set: { showdown: 2.2 } }),
-            up('fast', 'Fast Table', 'You deal 20% faster and shuffle in 0.8s instead of 1.4s.', { spades_10: 1 }, { mul: { cd: 0.833 }, set: { reload: 0.8 } }),
+            up('showdown', 'Showdown', 'Every hand worth something ends in a blast in 5m where you aim, up to 34m away: 260% damage for a flush or better, 130% for a pair.', { hearts_A: 1 }, { set: { showdown: 2.6 } }),
+            up('fast', 'Fast Table', 'You deal 20% faster and shuffle in 1s instead of 1.8s.', { spades_10: 1 }, { mul: { cd: 0.833 }, set: { reload: 1 } }),
             up('limit', 'No Limit', 'The bonus of every hand is 70% bigger, and even a worthless one deals 10% more.', { diamonds_7: 1 }, { set: { pay: 1.7, floor: 0.1 } }),
           ],
         },
@@ -192,7 +192,7 @@ export default {
             up('debt', 'Collect the Debt', 'Enemies struck owe you. After 2s the debt is collected: 120% damage in 3m, half of it as healing for you.', { spades_K: 1 }, { onHit: [{ do: 'later', after: 2, tcd: 1, then: [{ do: 'explode', r: 3, dmg: 1.2, cap: 1 }, { do: 'heal', heal: 0.6 }] }] }),
           ],
           4: [
-            up('ferryman', "Ferryman's Fare", 'Heads finishes off anyone it leaves below 18% health. Tails heals twice as much and makes you untouchable for 1s.', { hearts_A: 1 }, { push: { 'heads.onHit': [{ do: 'cull', below: 0.18 }], 'tails.onCatch': [{ do: 'heal', pct: 0.09 }, { do: 'buff', id: 'invuln', dur: 1 }] } }),
+            up('ferryman', "Ferryman's Fare", 'Heads finishes off anyone it leaves below 15% health. Tails makes you untouchable for 0.4s.', { hearts_A: 1 }, { push: { 'heads.onHit': [{ do: 'cull', below: 0.15 }], 'tails.onCatch': [{ do: 'buff', id: 'invuln', dur: 0.4 }] } }),
             up('cascade', 'Coin Cascade', 'Shoot five coins in half a second, each with its own side, at 32% strength.', { spades_10: 1 }, { set: { toss: 5 } }),
             up('pot', 'Double Up', 'Every heads puts 170% damage into the pot, up to 510%. Tails pays it out: a blast in 5m where the coin strikes.', { clubs_8: 1 }, { set: { pot: 1.7 } }),
           ],
@@ -211,7 +211,7 @@ export default {
             up('sand', 'Pocket Sand', 'Leave a handful of sand behind: 70% damage in 5m, and those hit deal 25% less damage for 3s.', { hearts_6: 1 }, { onCast: [{ do: 'explode', r: 5, dmg: 0.7, onHit: [{ do: 'status', id: 'weak', dur: 3, power: 0.25 }] }] }),
           ],
           2: [
-            up('double', 'Double Act', 'Two different tricks fall out instead of one.', { diamonds_J: 1 }, { set: { tricks: 2 } }),
+            up('double', 'Double Act', 'Two different tricks fall out instead of one, and smoke, barrier, speed, doves and mirror are 25% stronger. With The Whole Sleeve, which drops them all, the cooldown is 15% shorter instead of the second trick.', { diamonds_J: 1 }, { set: { tricks: 2, strong: 1.25 } }),
             up('sleeves', 'Up Both Sleeves', 'Holds two charges.', { hearts_J: 1 }, { add: { charges: 1 } }),
             up('cooler', 'Top of the Deck', 'The strongest card left in your deck becomes your next one, and turns to gold: it is thrown twice.', { diamonds_Q: 1 }, { onEnd: [{ do: 'luck', what: 'top' }] }),
           ],
@@ -235,7 +235,7 @@ export default {
           1: [
             up('slick', 'Slick Shoes', 'Slide 3m further, and deal cards 30% faster for 3s.', { hearts_6: 1 }, { add: { dist: 3 }, onEnd: [{ do: 'buff', id: 'swift', dur: 3, power: 0.3 }] }),
             up('cuts', 'Paper Cuts', 'Enemies you slide past take 90% damage and bleed for 30% per second over 3s.', { spades_3: 1 }, { add: { dmg: 0.9 }, onHit: [{ do: 'status', id: 'bleed', dur: 3, power: 0.3 }] }),
-            up('dust', 'Chalk Dust', 'Leave a cloud where you started for 3s: enemies in it are slowed by 40% and cannot dash, leap or blink.', { clubs_2: 1 }, { onCast: [{ do: 'zone', zone: 'smoke', r: 4, dur: 3, onTick: [{ do: 'status', id: 'chill', dur: 0.8, power: 0.4 }, { do: 'ground', dur: 0.7 }] }] }),
+            up('dust', 'Chalk Dust', 'Leave a cloud where you started for 3s: enemies in it are slowed by 50% and cannot dash, leap or blink.', { clubs_2: 1 }, { onCast: [{ do: 'zone', zone: 'smoke', r: 4, dur: 3, onTick: [{ do: 'status', id: 'chill', dur: 0.8, power: 0.5 }, { do: 'ground', dur: 0.7 }] }] }),
           ],
           2: [
             up('gilt', 'Gilt Edges', 'Two more cards turn to gold.', { clubs_J: 1 }, { onCast: [{ do: 'luck', what: 'gild', n: 2 }] }),
@@ -250,7 +250,7 @@ export default {
           4: [
             up('glitter', 'All That Glitters', 'Gold rubs off: every golden card that hits turns another one left in your deck to gold.', { diamonds_7: 1 }, { set: { glitter: 1 } }),
             up('pickup', 'Fifty-Two Pickup', 'The deck flies apart around you as you go: 16 cards for 40% damage each, up to 5 per enemy, that throw enemies back.', { spades_10: 1 }, { onCast: [{ do: 'shards', projectile: 'card_spade', count: 16, dmg: 0.4, speed: 34, range: 11, r: 0.7, homing: 7, arm: 0.05, cap: 5, onHit: [{ do: 'knock', v: 5, up: 2 }] }] }),
-            up('twohands', 'Two-Handed Deal', 'For 4s after the slide you throw two cards at a time.', { hearts_A: 1 }, { onEnd: [{ do: 'luck', what: 'twohands', n: 4 }] }),
+            up('twohands', 'Two-Handed Deal', 'For 3s after the slide you throw one card more at a time, with the other hand: that one deals 50% damage.', { hearts_A: 1 }, { onEnd: [{ do: 'luck', what: 'twohands', n: 3 }] }),
           ],
         },
       },
@@ -258,13 +258,13 @@ export default {
     [
       {
         id: 'blackjack_jackpot', name: 'Jackpot', slot: 3, cd: 22, charges: 1, kind: 'reels',
-        desc: 'Three reels spin and stop within 0.9s, then each symbol attacks where you aim. Bomb: 150% damage in 4m. Bolt: lightning for 150% that jumps on. Crown: seeking crowns for 150% and 10% more damage for 4s. Heart: 75% in 8m and heals 5% of your maximum health. A pair counts 2.4 times, three of a kind is the jackpot: 5 times. It cannot crit, and no spin takes more than 75% of a player\'s maximum health.',
+        desc: 'Three reels spin and stop within 0.9s, then every symbol strikes where you aim. One of a kind deals 150% damage, a pair 360%, three the jackpot: 750%.\nBomb: an explosion in 4m.\nBolt: lightning that jumps on.\nCrown: seeking crowns, and 10% more damage for 4s (24%, 50%).\nHeart: a burst in 8m for half the damage that heals you for 5% of your maximum health (12%, 25%); what you cannot use becomes barrier.\nIt cannot crit, and no spin takes more than 75% of a player\'s maximum health.',
         params: { range: 40, lock: 0.2, critAdd: -9, pay: 1.5 },
         upgrades: {
           1: [
-            up('held', 'Held Reel', 'With a pair, the odd reel spins once more.', { diamonds_8: 1 }, { set: { held: true } }),
+            up('held', 'Held Reel', 'With a pair, the odd reel spins again, up to twice, until it joins. With three different symbols the last reel spins once more.', { diamonds_8: 1 }, { set: { held: true } }),
             up('chips', 'Loose Chips', 'Each reel that stops throws a chip at the nearest enemy within 26m for 45% damage.', { spades_3: 1 }, { set: { chip: 0.45 } }),
-            up('drinks', 'Free Drinks', 'From the first spin you take 25% less damage for 4s and heal 8% of your maximum health over that time.', { hearts_6: 1 }, { onCast: [{ do: 'buff', id: 'armor', dur: 4, power: 0.25 }, { do: 'luck', what: 'drinks', v: 0.08, n: 4 }] }),
+            up('drinks', 'Free Drinks', 'The last reel pours you a drink for 4s. Bomb: 30% less damage taken. Heart: heals 10% of your maximum health. Bolt: 30% speed. Crown: you deal cards 20% faster.', { hearts_6: 1 }, { set: { drinks: 0.1 } }),
           ],
           2: [
             up('star', 'Shooting Stars', 'One stop in five shows a Star, which counts as whatever helps most.', { diamonds_Q: 1 }, { set: { star: 0.2 } }),
@@ -277,7 +277,7 @@ export default {
             up('build', 'Rolling Jackpot', 'Every spin without a jackpot makes the next one 25% stronger, up to 50%. A jackpot empties the pot.', { spades_K: 1 }, { set: { rolling: 0.25 } }),
           ],
           4: [
-            up('loaded', 'Loaded Reels', 'The first two reels always show the same symbol.', { hearts_A: 1 }, { set: { loaded: true } }),
+            up('loaded', 'Loaded Reels', 'The first two reels always show the same symbol, and two times in three the third one joins them.', { hearts_A: 1 }, { set: { loaded: true } }),
             up('bandit', 'One-Armed Bandit', 'Leaves the machine standing where you spun it. It spins three more times by itself, every 2.5s, at 35% strength, aiming at the enemy nearest to it. It can be destroyed.', { clubs_8: 1 }, { set: { bandit: 0.35 } }),
             up('double', 'Double Pay', 'Whatever comes up is paid out a second time after 0.7s, at 60% strength.', { diamonds_7: 1 }, { set: { twice: 0.6 } }),
           ],
@@ -285,12 +285,12 @@ export default {
       },
       {
         id: 'blackjack_stand', name: 'Hit or Stand', slot: 3, cd: 18, charges: 1, kind: 'stand', unlock: 'blackjack_ach3',
-        desc: 'Draw two number cards; press again for one more. You take 30% less damage while you play. Wait 1.3s and you stand: a blast around you that grows with the total, from 180% in 7m up to 500% in 9m for 20. Exactly 21 deals 650% and stuns for 0.8s. If the blast misses the enemy you aim at, up to 34m away, your cards fly at it for half as much. Over 21 you are bust: 180%, and a barrier of 14% of your maximum health. Enemies see the total. It cannot crit, and no hand takes more than 75% of a player\'s maximum health.',
+        desc: 'Draw two number cards; press again for one more. You take 30% less damage while you play. Wait 1.3s and you stand: a blast around you that grows with the total, from 180% in 7m up to 500% in 9m for 20. Exactly 21 deals 650% and stuns for 0.8s. If the blast misses the enemy you aim at, up to 34m away, your cards fly at it for half as much. Over 21 you are bust: 180%, and a barrier of 14% of your maximum health. At the limit or above it the hand ends by itself. Enemies see the total. It cannot crit, and no hand takes more than 75% of a player\'s maximum health.',
         params: { dmg: 1.8, r: 7, lock: 0.15, critAdd: -9, knock: 5 },
         upgrades: {
           1: [
-            up('cushion', 'Soft Seat', 'Every card you draw gives a barrier of 3% of your maximum health.', { hearts_6: 1 }, { set: { cushion: 0.03 } }),
-            up('table', 'Loud Table', 'Every card you draw tugs enemies within 11m towards you and slows them by 30% for 1.5s.', { clubs_9: 1 }, { set: { loud: 11 } }),
+            up('cushion', 'Soft Seat', 'Every card you draw gives a barrier of 0.3% of your maximum health for each of its points: 3% for a ten.', { hearts_6: 1 }, { set: { cushion: 0.003 } }),
+            up('table', 'Loud Table', 'Every card you draw tugs enemies within 11m towards you and slows them by 40% for 1.5s. Tens and aces also pin them for 0.4s.', { clubs_9: 1 }, { set: { loud: 11 } }),
             up('reach', 'Long Arms', 'The blast reaches 2m further, and enemies in its outer third are hit 25% harder.', { clubs_2: 1 }, { add: { r: 2, rimDmg: 0.25 } }),
           ],
           2: [
