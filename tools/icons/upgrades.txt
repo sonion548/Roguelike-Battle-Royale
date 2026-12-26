@@ -186,7 +186,7 @@ cycle -footprint | hand -dizzy | moongoblet
 ghost -footprint | back -mask | door -down
 door | cloak -footprint | sack
 ## nyx_smoke
-puffs | itchpowder | hourglass -smoke
+smoke -up | itchpowder | hourglass -smoke
 clouds2 | healheart -smoke | fallman -smoke
 darkknife | smokecloak | intosmoke
 smokehouse | smokeghosts | road
