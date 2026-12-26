@@ -22,9 +22,12 @@ namespace Game
             _root.Show(false);
         }
 
+        // True for the whole draft, also while you wait for the rival to pick.
+        public bool Drafting { get; private set; }
+
         public void Apply(RoundMsg m)
         {
-            bool draft = m.phase == "pick";
+            bool draft = Drafting = m.phase == "pick";
             _root.Show(draft);
             if (!draft) return;
             foreach (var r in _run.Context.Roster)

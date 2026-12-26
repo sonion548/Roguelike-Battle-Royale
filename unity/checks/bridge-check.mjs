@@ -441,6 +441,20 @@ if (existsSync(layoutsCs)) {
     const table = new Set(ids('Fx/FxTable.cs', /^\s*{ "(\w+)", new FxDef/gm));
     for (const id of D.FX_IDS) assert.ok(table.has(id), `FxTable.cs has no effect "${id}"`);
   });
+  // Every id the server can send must lead to a model file, otherwise players see a white box.
+  await check('every deployable, projectile, character and monster has a model', () => {
+    const renamed = new Map([...readFileSync(join(here, '../Assets/Scripts/Models/ModelNames.cs'), 'utf8').matchAll(/{ "([\w/]+)", "([\w/]+)" }/g)].map((m) => [m[1], m[2]]));
+    const views = readFileSync(join(here, '../Assets/Scripts/Entities/ProjectileView.cs'), 'utf8') + readFileSync(join(here, '../Assets/Scripts/Entities/DeployView.cs'), 'utf8');
+    const missing = [];
+    for (const [group, list] of [['deploy', D.DEPLOY_IDS], ['projectiles', D.PROJECTILE_IDS], ['characters', D.CHAR_IDS], ['monsters', D.MONSTER_IDS]]) {
+      assert.ok(list?.length, `no ids for ${group}`);
+      for (const id of list) {
+        const key = renamed.get(`${group}/${id}`) || `${group}/${id}`;
+        if (!existsSync(join(root, 'public/assets/models', `${key}.glb`)) && !views.includes(`"${id}"`)) missing.push(key);
+      }
+    }
+    assert.deepEqual(missing, []);
+  });
 } else console.log('skip C# parity: Layouts.cs does not exist yet');
 
 console.log(`${passed} checks passed, ${failed} failed`);

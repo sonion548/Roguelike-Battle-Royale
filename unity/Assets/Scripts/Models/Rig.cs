@@ -36,6 +36,7 @@ namespace Game
         float _flash;
         Color _flashColor;
         float _opacity = 1f;
+        Color _tint = Color.white;
         bool _hasFar, _far, _visible = true;
 
         public Rig(string poolKey, GameObject root, bool upperLayer)
@@ -116,6 +117,7 @@ namespace Game
             _state = -1;
             _upper = 0f;
             _flash = 0f;
+            SetTint(Color.white);
             SetOpacity(1f);
             SetRim(DefaultRim);
             foreach (var m in _materials) m.SetColor(Flash, Color.clear);
@@ -133,6 +135,12 @@ namespace Game
             foreach (var m in _materials) m.SetColor(Rim, rim);
         }
 
+        public void SetTint(Color tint)
+        {
+            _tint = tint;
+            foreach (var m in _materials) m.SetColor(BaseColor, Palette.Alpha(tint, _opacity));
+        }
+
         // Below 1 the material switches to alpha blending (stealth, camera inside the player).
         public void SetOpacity(float a)
         {
@@ -142,7 +150,7 @@ namespace Game
             _opacity = blend ? a : 1f;
             foreach (var m in _materials)
             {
-                m.SetColor(BaseColor, new Color(1f, 1f, 1f, _opacity));
+                m.SetColor(BaseColor, Palette.Alpha(_tint, _opacity));
                 if (blend == was) continue;
                 m.SetFloat(SrcBlend, (float)(blend ? BlendMode.SrcAlpha : BlendMode.One));
                 m.SetFloat(DstBlend, (float)(blend ? BlendMode.OneMinusSrcAlpha : BlendMode.Zero));

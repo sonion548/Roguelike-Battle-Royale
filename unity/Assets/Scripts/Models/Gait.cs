@@ -10,9 +10,12 @@ namespace Game
         // The Downed clip is a crawl made for this speed.
         const float Crawl = 1.8f;
 
-        // Metres per second, measured by the model builder.
+        // Metres per second: `node tools/dev/gait.mjs` measures the exported clips. Characters are built for the
+        // speed in tools/blender/characters/clips.py. Gloop hops and Wisp floats, so they have no entry.
         static readonly Dictionary<string, float> Measured = new Dictionary<string, float>
         {
+            { "warden", 6.8f }, { "cinder", 7f }, { "kestrel", 7.5f }, { "rivet", 6.9f }, { "nyx", 7.7f }, { "maren", 7f }, { "blackjack", 7.2f },
+            { "stalker", 3.8f }, { "spitter", 2.5f }, { "golem", 1.8f }, { "warlord", 6.5f },
         };
 
         readonly float _speed, _fastest;

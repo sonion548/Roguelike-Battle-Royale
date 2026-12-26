@@ -111,8 +111,8 @@
 .duel-middle { align-items: center; justify-content: center; }
 .duel-score { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 48px; margin-top: -4px; }
 
-.foe { position: absolute; left: 50%; bottom: 40px; translate: -50% 0; max-width: 1500px; padding: 14px 26px 16px; align-items: center; }
-.foe-cards { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.foe { position: absolute; left: 50%; bottom: 30px; width: 1320px; margin-left: -660px; padding: 10px 26px 14px; align-items: center; }
+.foe-cards { flex-direction: row; flex-wrap: wrap; justify-content: center; align-self: stretch; }
 .foe-card { flex-direction: row; align-items: center; padding: 6px 16px 6px 14px; margin: 8px 4px 0; --cut: 9; --accent-width: 5; --fill: #22353E; }
 .foe-glyph { width: 32px; height: 32px; margin-right: 12px; }
 .foe-name { font-size: 20px; }
@@ -136,7 +136,7 @@
 .card-desc { font-size: 18px; white-space: normal; flex-shrink: 0; }
 .offer-time { width: 760px; margin-top: 12px; }
 .offer.draft { left: 0; right: 0; top: 0; bottom: 0; width: auto; align-items: center; translate: 0 26px; justify-content: center; background-color: rgba(10, 18, 23, 0.6); }
-.offer.draft { padding-bottom: 90px; }
+.offer.draft { padding-bottom: 130px; }
 .drafting .vitals, .drafting .abilities, .drafting .item-toast { opacity: 0; }
 .offer.draft.shown { translate: 0 0; }
 .draft .offer-row { flex-direction: row; }

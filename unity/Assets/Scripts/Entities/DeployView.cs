@@ -10,15 +10,27 @@ namespace Game
         Quaternion _headRest;
         int _seq;
         float _recoil, _grow, _pulse, _yaw, _headYaw, _scale, _height;
+        bool _shadow;              // Nyx's dark double: her own model and clips
+        float _actionLeft;
+
+        static readonly Color Gloom = new Color(0.16f, 0.09f, 0.3f);
 
         public DeployView(MatchContext match) : base(match, "Deploy") { }
 
         protected override void OnBind()
         {
             string id = Match.Catalog.DefId(Kind.Deploy, Entity.Def);
-            _rig = Match.Services.Models.Rent("deploy", id, Root);
+            _shadow = id == "shadow";
+            _rig = Match.Services.Models.Rent(_shadow ? "characters" : "deploy", _shadow ? "nyx" : id, Root);
             _scale = id == "banner" ? 0.65f : 1f; // the camp's tall banner, planted by hand
-            _height = _rig.Size.y * _scale;
+            _height = _shadow ? 1.8f : _rig.Size.y * _scale;
+            _actionLeft = 0f;
+            if (_shadow)
+            {
+                _rig.SetTint(Gloom);
+                _rig.SetRim(Palette.Alpha(Palette.Shadow, 1f));
+                _rig.SetOpacity(0.72f);
+            }
             _head = Rig.FindDeep(_rig.Transform, "Head");
             _yaw = _headYaw = Entity.Yaw * Mathf.Rad2Deg;
             if (_head) _headRest = Quaternion.Inverse(_rig.Transform.rotation) * _head.rotation;
@@ -45,15 +57,17 @@ namespace Game
             {
                 _seq = e.AnimSeq;
                 _recoil = 1f;
+                if (_shadow) Strike();
             }
             _recoil = Mathf.MoveTowards(_recoil, 0f, dt * 6f);
             _grow = Mathf.MoveTowards(_grow, 1f, dt * 4f);
             float aim = e.Yaw * Mathf.Rad2Deg;
             _headYaw = Mathf.LerpAngle(_headYaw, aim, Ease.Damp(14f, dt));
             // With a head the body stays as it was placed and only the head turns.
-            Root.SetPositionAndRotation(e.Position, _head ? Quaternion.Euler(0f, _yaw, 0f) : Quaternion.Euler(-_recoil * 9f, aim, 0f));
+            Root.SetPositionAndRotation(e.Position, _head ? Quaternion.Euler(0f, _yaw, 0f) : Quaternion.Euler(_shadow ? 0f : -_recoil * 9f, _shadow ? _headYaw : aim, 0f));
             Root.localScale = Vector3.one * (_scale * Mathf.Max(0.01f, Ease.OutBack(_grow)));
             if (_head) _head.rotation = Quaternion.Euler(-_recoil * 9f, _headYaw, 0f) * _headRest;
+            if (_shadow) Move(dt);
             _rig.Tick(dt);
 
             _pulse += dt;
@@ -61,6 +75,22 @@ namespace Game
             _pulse = 0f;
             Match.Fx.Ring(e.Position + Vector3.up * 0.08f, 0.3f, 1.2f, Palette.Alpha(e.Team == Match.Team ? Palette.Tide : Palette.Blood, 0.45f), 1f);
         }
+
+        void Strike()
+        {
+            _actionLeft = _rig.ClipLength(Anim.Attack1) * 0.92f;
+            _rig.Action(Anim.Attack1);
+        }
+
+        void Move(float dt)
+        {
+            _rig.SetDistance((Match.Eye - Entity.Position).magnitude);
+            _actionLeft -= dt;
+            if (_actionLeft > 0f) return;
+            float speed = new Vector2(Entity.Velocity.x, Entity.Velocity.z).magnitude;
+            _rig.Loop(speed > 0.8f ? Anim.Run : Anim.Idle, ShadowGait.Run(speed));
+        }
+        static readonly Gait ShadowGait = new Gait("nyx", 7.7f, 1f);
     }
 
     // An item lying on the ground: a turning gem in the colour of its rarity, bigger and with a light above it when
