@@ -856,6 +856,10 @@ MonoBehaviour:
   - sfx: Buff
     takes:
     - {fileID: 8300000, guid: 8732c79b528c37184bc77dd02ed6d133, type: 3}
+  - sfx: Bust
+    takes:
+    - {fileID: 8300000, guid: f308c5c1eb6fa735581c0e84c2fa2953, type: 3}
+    - {fileID: 8300000, guid: 9dc873dc7cc5c7944845ad70c107197a, type: 3}
   - sfx: CardOffer
     takes:
     - {fileID: 8300000, guid: a1fe22b6bb03f047296dd82cc51c72a1, type: 3}
@@ -864,10 +868,21 @@ MonoBehaviour:
     takes:
     - {fileID: 8300000, guid: 484c9488a97afd5d08d9e4f8bbdee19b, type: 3}
     - {fileID: 8300000, guid: 8f375bf73e8ee77519fd52cab5c8812e, type: 3}
+  - sfx: CardThrow
+    takes:
+    - {fileID: 8300000, guid: 37171b6d605908d76849f28af4002148, type: 3}
+    - {fileID: 8300000, guid: 753c579dad55420acbc6974740a0d706, type: 3}
+    - {fileID: 8300000, guid: 7221567149f1d65998d9eca2e7f9b62a, type: 3}
+    - {fileID: 8300000, guid: e3550ad91a86cc064a794be33af6ad0c, type: 3}
   - sfx: ChestOpen
     takes:
     - {fileID: 8300000, guid: 35906e63c96cf76959c52241ed07e723, type: 3}
     - {fileID: 8300000, guid: 35b44d4337027fc5c8f113a545c680b9, type: 3}
+  - sfx: Coin
+    takes:
+    - {fileID: 8300000, guid: 32bdc4f5b0936cc508a8356ce5247e5d, type: 3}
+    - {fileID: 8300000, guid: 20e0b4ce1ec78218e87e37bdc8bb9643, type: 3}
+    - {fileID: 8300000, guid: d1896e084933be24097e4e60bd9882f7, type: 3}
   - sfx: Countdown
     takes:
     - {fileID: 8300000, guid: 5b2201d0cdf6108efa6c81a34376aa2e, type: 3}
@@ -888,6 +903,12 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 3db1b0b4d4974e0679fbe38d1448c9ea, type: 3}
     - {fileID: 8300000, guid: 2c7ca5db53fe73ef3a13cd3d55918299, type: 3}
     - {fileID: 8300000, guid: 569b722f35ea823bcb2c941813182785, type: 3}
+  - sfx: Dice
+    takes:
+    - {fileID: 8300000, guid: 350dabbc32d26d0de8e8921f1a7a47ac, type: 3}
+    - {fileID: 8300000, guid: 4fec157d80e5f86b9afeb6b0a480d446, type: 3}
+    - {fileID: 8300000, guid: 95c423d39ea2181f79187c5adf2c4c9a, type: 3}
+    - {fileID: 8300000, guid: 8130b360457b51ef8bc514767c9ad18e, type: 3}
   - sfx: Explode
     takes:
     - {fileID: 8300000, guid: bc7f15794498df165a9fc6ea05e9bd26, type: 3}
@@ -942,6 +963,9 @@ MonoBehaviour:
   - sfx: Item
     takes:
     - {fileID: 8300000, guid: b0dd1e27e7e504f398825108814db74a, type: 3}
+  - sfx: Jackpot
+    takes:
+    - {fileID: 8300000, guid: f1450e6308aec15678cd7d80b0f118d0, type: 3}
   - sfx: Jump
     takes:
     - {fileID: 8300000, guid: 91c4e08d8ca4085e19768fcc201b956b, type: 3}
@@ -964,6 +988,11 @@ MonoBehaviour:
     - {fileID: 8300000, guid: e83c8406f7c16b3d5b2cd6f51142efea, type: 3}
     - {fileID: 8300000, guid: 3f6dc8889767abbe19d77fad2b416758, type: 3}
     - {fileID: 8300000, guid: 1a173ab621bc29354892ee23fa878070, type: 3}
+  - sfx: Reel
+    takes:
+    - {fileID: 8300000, guid: 802f5f93c575f3bb8919cbd036ea0c80, type: 3}
+    - {fileID: 8300000, guid: 1c8733e9ce957ffdb932e263bc0209b3, type: 3}
+    - {fileID: 8300000, guid: 802a06e3114ad3b56946a4c1c698666a, type: 3}
   - sfx: Revive
     takes:
     - {fileID: 8300000, guid: 69f26577530b952b3bf0ab1fb2cd335b, type: 3}
@@ -977,6 +1006,11 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 4d31eceb0036f6d7fa3dbeed8d7e6b73, type: 3}
     - {fileID: 8300000, guid: 9420829ff09095ff0a9cdaf7aa965aff, type: 3}
     - {fileID: 8300000, guid: d56062647ee60017ea941f063249dc4b, type: 3}
+  - sfx: Shuffle
+    takes:
+    - {fileID: 8300000, guid: a4f0d2d92dd268b20a491a4613c5e16f, type: 3}
+    - {fileID: 8300000, guid: 7ea4cb30fff1e4912a8862173adadd57, type: 3}
+    - {fileID: 8300000, guid: d8a37d49f0e7f0df49c9f28b74e87002, type: 3}
   - sfx: Slam
     takes:
     - {fileID: 8300000, guid: 9087fa2cde14aa0bfa2dcfa5f9938428, type: 3}
