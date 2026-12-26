@@ -216,7 +216,10 @@ Each line is about one chat. The order gets the owner a game to play with friend
 
 **E. Before it is finished**
 17. Critic round 2 for 38 loot, monster and system items. They were redone; no scores were written.
-18. Security review, frame rate on a weak laptop, download size (16 MB now), a full playtest of all five modes, balance over many matches.
+18. **Security review: done 26 December**, nothing to fix. Read: accounts, sessions, limits, connections, message checks, SQL, file serving. Tried against a running server: paths out of
+    `public`, odd JSON, `__proto__` and unknown names in every message, oversized and binary messages, floods, another site's address: all refused, the server kept running. `npm audit` is clean.
+    Not covered: a real attack with many addresses at once, and the settings of the host itself.
+    Left: frame rate on a weak laptop, download size (16 MB), a full playtest of all five modes, balance over many matches.
 
 ## 9. Things that went wrong before
 
