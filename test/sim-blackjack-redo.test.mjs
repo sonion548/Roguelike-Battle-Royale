@@ -92,6 +92,13 @@ test('tapping on and on ends the hand', () => {
     assert.ok(t.count('stand') + t.count('bust') >= 1, 'and it goes off');
   }
 });
+test('a double tap draws one hand, not a third card', () => {
+  const t = table({ alt: '0001', foes: [[5, 0]], rolls: { '1,13': [5, 6, 10, 10] } });
+  t.play(1, (i) => (i === 0 || i === 3) && (t.me.input.btn = BTN.SPECIAL)); // the second tap comes after 0.15 s
+  assert.equal(t.me.luck.stand.n, 2);
+  t.play(0.2, (i) => i === 0 && (t.me.input.btn = BTN.SPECIAL));
+  assert.equal(t.me.luck.stand.n, 3, 'a tap after looking does draw');
+});
 test('a tap after 21 does not spoil it', () => {
   const t = table({ alt: '0001', foes: [[5, 0]], rolls: { '1,13': [1, 13, 10, 10] } });
   t.play(3, (i) => i % 2 === 0 && i < 12 && (t.me.input.btn = BTN.SPECIAL));

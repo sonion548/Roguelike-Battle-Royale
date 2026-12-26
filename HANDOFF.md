@@ -178,7 +178,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 3. **Blackjack in the client: done 26 December** (deck panel, hand, cards, coin, dice, bandit, icons). `CHAR=blackjack node tools/dev/play.cjs` plays him.
 
 **B. Finish the kits** (`docs/design/kits-next.md` is the brief)
-4. **Blackjack: done.** Round 3 (`blackjack-r3.json`): 9 of 11 passed; Loud Table and Craps Table redone since, not graded again. Left: presses in the first 0.2 s after a card.
+4. **Blackjack: done.** Round 3 (`blackjack-r3.json`): 9 of 11 passed; Loud Table and Craps Table redone since, not graded again.
 5. **Warden and Cinder: done.** Round 4 (`kits-warden-cinder-r4.json`): 11 of 14 passed; Flamestep 2:2 (now Hot Pursuit), Concussive Blast and Implosion redone since, not graded again.
 6. **Nyx's kit**: done, 103 of 105 passed (`kits-nyx-r1`, `kits-redo-r6`); Nest of Vipers and Round the Back redone since, not graded again. 7. **Kestrel**, 8. **Rivet**, 9. **Maren**: done (`sim-<name>`, `sim-kits-<name>`), critic left. One critic at a time.
    Matches won by bots (`node tools/bench/duels.mjs <name> 24 <rival>`): Kestrel 63% Warden, 43% Cinder, 40% Nyx, 28% Blackjack; Rivet 88% Maren, 63% Blackjack, 42% Kestrel, 38% Cinder,

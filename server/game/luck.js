@@ -421,7 +421,7 @@ export function castStand(m, c) {
     else if (L.lastStand) blast(m, { ...c, use: houseLimit() }, L.lastStand, 1);
     return;
   }
-  L.stand = { total: 0, n: 0, aces: 0, done: false, soft: c.P.soft, limit: c.P.limit, until: 0, c: { ...c, use: houseLimit() }, echo: [] };
+  L.stand = { total: 0, n: 0, aces: 0, done: false, soft: c.P.soft, limit: c.P.limit, until: 0, seen: 0, c: { ...c, use: houseLimit() }, echo: [] };
   hitMe(m, p, false);
   hitMe(m, p); // one press, one tug
 }
@@ -429,6 +429,7 @@ export function castStand(m, c) {
 export function hitMe(m, p, tug = true) { // tug false: the first card of the press, which only strikes
   const s = p.luck && p.luck.stand;
   if (!s || s.done) return false;
+  if (m.time < s.seen - 1e-6) return true; // a hasty second press must not draw before you could read the last card
   const { P } = s.c;
   const score = (v) => {
     const t = s.total + v;
@@ -451,6 +452,7 @@ export function hitMe(m, p, tug = true) { // tug false: the first card of the pr
   s.done = s.total >= s.limit || (P.charlie > 0 && s.n >= 5);
   s.until = m.time + (s.done ? 0.25 : WAIT);
   applyStatus(m, p, 'armor', s.until - m.time, 0.3, p, 3);
+  if (s.n > 1) s.seen = m.time + 0.2;
   m.playAnim(p, 'Cast', 0.25);
   m.fx('count', p.id, p.x, p.y + 2.4, p.z, v, s.n, s.limit, s.total);
   if (P.cushion) addBarrier(m, p, p.maxHp * P.cushion * v, p);
