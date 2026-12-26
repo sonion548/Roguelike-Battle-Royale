@@ -15,7 +15,7 @@ namespace Game
         static readonly Dictionary<string, float> Measured = new Dictionary<string, float>
         {
             { "warden", 6.8f }, { "cinder", 7f }, { "kestrel", 7.5f }, { "rivet", 6.9f }, { "nyx", 7.7f }, { "maren", 7f }, { "blackjack", 7.2f },
-            { "stalker", 3.8f }, { "spitter", 2.5f }, { "golem", 1.8f }, { "warlord", 6.5f },
+            { "stalker", 3.8f }, { "spitter", 3f }, { "golem", 3.2f }, { "warlord", 5.2f },
         };
 
         readonly float _speed, _fastest;

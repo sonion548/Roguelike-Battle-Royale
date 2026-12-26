@@ -242,7 +242,7 @@ def simulate(skel, solved_frames, clip, substeps=4):
     n = len(solved_frames)
     loose = getattr(clip, "loose", 1.0)  # below 1 the cloth answers later and swings further
     stiff, grav, damp = c.get("stiff", 60) * loose, c.get("grav", 9), c.get("damp", 7) * loose
-    ground = c.get("ground", 0.03)
+    ground = c.get("fall", c.get("ground", 0.03)) if clip.name == "Death" else c.get("ground", 0.03)
     dt = 1 / FPS / substeps
 
     def anch(fr):

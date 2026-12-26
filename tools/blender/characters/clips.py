@@ -543,7 +543,7 @@ def cinder():
                    Lp=(0.26, -0.40, 1.28), crown=1.0, crownz=0.02)),
     ], lag={"head": 0.03})
     out = [idle(I, dur=2.8, extra=idle_x), run(I, carry, 7.0, foot=1.02, lean=15, lift=0.78, swing="L", twist=12), jump(I, up, reach=hi), fall(I, air), a1, a2, cast,
-           dash(I, dsh), hit(I, ht), downed(I, "W", *dn), death(I, die0, gone, lie=0.05, prop=14), vic.settle()]
+           dash(I, dsh), hit(I, ht), downed(I, "W", *dn, sink=-0.07), death(I, die0, gone, lie=0.05, prop=14), vic.settle()]
     step = 360 / 7  # the crown has seven equal shards, so any multiple of this is seamless
     for c in out:
         old, turn = c.fn, step * max(1, round(70 * c.dur / step))

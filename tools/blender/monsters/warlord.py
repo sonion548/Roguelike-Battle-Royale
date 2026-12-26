@@ -283,10 +283,11 @@ def clips():
     def stomp(t, a, p):
         b = C(2 * a - 1.0)
         add3(p, "head", (3 * b, 0, 0))
-    run = K.run(I, carry, dur=0.78, stride=0.44, lean=17, twist=13, bounce=0.045, low=-0.085, narrow=0.02, swing="L", swing_amp=0.95, roll=5, lift=0.24, head_up=20, extra=stomp, wind=8)
+    run = K.run(I, carry, 2.4, dur=0.80, stance=0.36, land=-0.34, leg=0.62, lean=17, twist=13, bounce=0.045, low=-0.085, narrow=0.02, swing="L", swing_amp=0.95, roll=5, lift=0.62, head_up=20, extra=stomp, wind=8)
     # Attack1: hauls the cleaver back over the shoulder, then a wide diagonal chop
     chop = Clip("Attack1", 1.25, [
         (0.0, I),
+        (0.09, dict(hips=(-0.02, 0.02, -0.06), chest=(6, -6, 1), Wp=(-0.60, -0.24, 0.98), Wu=(-0.62, -0.20, -0.30), Wf=(-0.55, -0.70, 0.30))),  # lifts the blade clear of the ground first
         (0.22, dict(hips=(-0.04, 0.06, -0.10), hipsR=(2, -26, 0), spine=(2, -14, 0), chest=(2, -18, 4), head=(-4, 40, 0), Wp=(-0.56, 0.06, 1.12), Wu=(-0.60, 0.70, 0.25), Wf=(-0.8, -0.6, 0), Lp=(0.50, -0.46, 1.02), Lf=(-0.4, -0.7, 0.3))),
         (0.46, dict(hips=(-0.05, 0.10, -0.05), hipsR=(-8, -34, 0), spine=(-8, -18, 0), chest=(-10, -22, 6), head=(6, 52, 0), Wp=(-0.44, 0.02, 1.52), Wu=(-0.45, 0.80, 0.40), Wf=(-0.4, -0.5, 0.8), Lon=0.0, Lp=(0.44, -0.50, 1.16),
                     fL=(0.10, -0.20, 0.09), fLr=(-10, 14, 0))),

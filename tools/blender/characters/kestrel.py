@@ -232,7 +232,7 @@ def build():
     bow(b, B)
     arrow(b, B)
     volley(b, B)
-    skel = Human(B, cloth=dict(stiff=48, grav=9, damp=7, back=0.04, top=0.05, ground=0.13), hooks={"Aux": aux_hook, "WeaponRight": arrow_hook, "Volley": volley_hook})
+    skel = Human(B, cloth=dict(stiff=48, grav=9, damp=7, back=0.04, top=0.05, ground=0.24, fall=-0.12), hooks={"Aux": aux_hook, "WeaponRight": arrow_hook, "Volley": volley_hook})
     return b, skel, clips.kestrel()
 
 
