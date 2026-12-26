@@ -153,6 +153,265 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 0
     upperLayer: 0
+  - group: items
+    id: broken_hourglass
+    prefab: {fileID: 4701638773316323132, guid: 54abc093b86ce3c43a4888c44f6c399f, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: bulwark_plate
+    prefab: {fileID: 1339744346129376698, guid: aa09851011c9426be8ab3a4f21233b66, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: coil_spring
+    prefab: {fileID: 2801354519157861218, guid: eb71654c408b2ebe4b46cb5a8d97248d, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: cracked_lens
+    prefab: {fileID: 7338934042648730095, guid: 6844b5605592d6cd4a9113ab7ba4fb21, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: echo_bell
+    prefab: {fileID: 3274916145444267883, guid: 4e72c925be987160781c1c9f3f46983e, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: ember_vial
+    prefab: {fileID: 2046552508582813823, guid: 011dcac4a79661895bd9836f80e673dd, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: field_ration
+    prefab: {fileID: 3545415265521643792, guid: ee21f8f0877d2df709ffffb63ed2aa96, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: frost_lantern
+    prefab: {fileID: 2355042847507178231, guid: 6450d0d0dcd54a831a8bd8e0cbe0d6e0, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: funeral_powder
+    prefab: {fileID: 4664969951551683095, guid: ba69f81cb3c79bdbe93ffe8ee22ae4c7, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: gilded_idol
+    prefab: {fileID: 1623274270514089717, guid: d94f10339c482898d9a0c658d49d0ec7, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: glass_compass
+    prefab: {fileID: 1083757898411377332, guid: 84fbe22c52c6a8ccdb2d97ac3a103d43, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: gold_tooth
+    prefab: {fileID: 1389424477710744901, guid: db3f877cd6efa855899e8c86cf76b0a0, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: gravity_pearl
+    prefab: {fileID: 6291734102766344656, guid: fa1f87586bd3c1cf59605f4c6c40d9f0, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: hunters_tally
+    prefab: {fileID: 13088163969437649, guid: 6657c1455c52cb1d0a05023921766011, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: iron_scale
+    prefab: {fileID: 1928740909918192425, guid: 99348da3ea14404cb94573ebcf8fa30b, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: leech_fang
+    prefab: {fileID: 8454084658956939306, guid: ab759c3e3fa3946ccbfde74500d84d4d, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: lucky_lockpick
+    prefab: {fileID: 3448582543095488858, guid: 5516c71d959b3360cbfaf6baa85802ce, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: mirror_mask
+    prefab: {fileID: 7983084580762539109, guid: 3e312f113f80e44fe84af3b65e1752c6, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: notched_whetstone
+    prefab: {fileID: 8039321674107883844, guid: a8e4d33da5bc03877b0808544155e4db, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: oathbreaker_seal
+    prefab: {fileID: 4021028818416269588, guid: 5263503363fa2f8dcbbcab5920a93b99, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: overclock_core
+    prefab: {fileID: 1064549225379375242, guid: 2e4a133a23809266793dc3b0295d4fa7, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: quick_band
+    prefab: {fileID: 2390425516221073218, guid: 4224c666af98b627cb55ceb4c45ed3b2, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: red_ledger
+    prefab: {fileID: 7881356687072351161, guid: ac101e7f79e3d2b31b214b3d9cbd0d03, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: rime_bead
+    prefab: {fileID: 1802296353044459046, guid: 18bd8b8fbac8fdb09aca437365892d7c, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: scholars_quill
+    prefab: {fileID: 3102891994158571156, guid: c7e41fff59393108d801e7113896fe54, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: second_wind
+    prefab: {fileID: 4529198129046427884, guid: 2cf6df13b57270dc286e493ecfdde7ef, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: seeker_hive
+    prefab: {fileID: 347122090327642698, guid: 39065e1aae57b74398ad7cfe7ef0d9fb, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: spare_coil
+    prefab: {fileID: 7419401242424085626, guid: 20ad6e62ecc8fb811a8a896465a7db9e, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: static_mantle
+    prefab: {fileID: 7264462675380800560, guid: 79aa6fa8fefead37eb558ad549fbd681, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: stone_heart
+    prefab: {fileID: 190375391289676260, guid: 5464935a54a6122cbbc241ed838263c7, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: storm_conduit
+    prefab: {fileID: 7758671077764338136, guid: e5759a0f40a256f7b90e8dbdaecf0718, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: thistle_charm
+    prefab: {fileID: 5669065845475413610, guid: 02d78d7ac933bce34ae8d0cd24b08ba0, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: titan_engine
+    prefab: {fileID: 6259470141045720969, guid: fbdbed515abb6a26ba15233b00563449, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: trail_boots
+    prefab: {fileID: 3800529342599108334, guid: f3222f5387c34a388ace53fedd3357d8, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: twin_moon
+    prefab: {fileID: 3077009854891375598, guid: 63e3425f2c4266aa1b80ef535fd05490, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: undying_ember
+    prefab: {fileID: 2781324569639102917, guid: 849c48bb3a6a4d9c5a1edbdcac4f52e4, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: void_crown
+    prefab: {fileID: 3465902650129681524, guid: 62e08364115268e11ba0cbb75c00f2a8, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
   - group: monsters
     id: gloop
     prefab: {fileID: 3167240772390179799, guid: 1dccf7dd3407a5cd1b7c38a74618434d, type: 3}

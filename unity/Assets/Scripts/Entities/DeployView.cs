@@ -93,7 +93,7 @@ namespace Game
         static readonly Gait ShadowGait = new Gait("nyx", 7.7f, 1f);
     }
 
-    // An item lying on the ground: a turning gem in the colour of its rarity, bigger and with a light above it when
+    // An item lying on the ground: its own turning model in a halo of its rarity's colour (a gem if it has no model), bigger and with a light above it when
     // it is worth stopping for. Its name is shown by UI/WorldTags.cs.
     public sealed class PickupView : EntityView
     {
@@ -112,9 +112,7 @@ namespace Game
             go.AddComponent<MeshFilter>().sharedMesh = FxMeshes.Ball(2, 6);
             _material = new Material(match.Services.Assets.fxAdditive);
             _material.SetFloat("_Shape", 5f);
-            _material.SetFloat("_Boost", 1.05f);
             go.AddComponent<MeshRenderer>().sharedMaterial = _material;
-            _gem.localScale = new Vector3(0.28f, 0.4f, 0.28f);
         }
 
         protected override void OnBind()
@@ -125,7 +123,9 @@ namespace Game
             _material.SetColor(ColorId, _color);
             bool model = item != null && Match.Services.Models.Has("items", item.id);
             _rig = model ? Match.Services.Models.Rent("items", item.id, Root) : null;
-            _gem.gameObject.SetActive(!model);
+            // behind a model the gem is only a soft halo that tells the rarity
+            _gem.localScale = model ? Vector3.one * 0.52f : new Vector3(0.28f, 0.4f, 0.28f);
+            _material.SetFloat("_Boost", model ? 0.32f : 1.05f);
             _shaft = 0f;
         }
 
@@ -142,7 +142,7 @@ namespace Game
             float t = Time.time + Entity.Id;
             // Blinks before it disappears.
             bool visible = Entity.Hp > 6f || Entity.MaxHp <= 0f || t * 3f % 1f < 0.7f;
-            Root.localScale = Vector3.one * (!visible ? 0.01f : Entity.AnimSeq > 0 ? 1.5f : 1f);
+            Root.localScale = Vector3.one * (!visible ? 0.01f : Entity.AnimSeq > 0 ? 1.5f : 1.3f);
             Root.SetPositionAndRotation(Entity.Position + Vector3.up * (0.8f + 0.12f * Mathf.Sin(t * 2.2f)), Quaternion.Euler(0f, t * 70f, 0f));
             _shaft -= dt;
             if (_shaft <= 0f && (Entity.AnimSeq > 0 || Entity.AnimId == 1))
