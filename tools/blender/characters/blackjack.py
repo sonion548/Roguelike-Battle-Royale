@@ -8,27 +8,36 @@ import kit
 from rig import euler
 from humanoid import *  # noqa: F401,F403
 from kit import Builder, box, hull, lathe, lerp, loft, patch, prism, shell, smooth, sweep
-from mathutils import Matrix, Vector as V
+from mathutils import Matrix, Quaternion, Vector as V
 
 BONES = 35
 FAN = ("club", "diamond", "crown", "heart", "spade")
 COIN_R = 0.050
 
 
-CARD = (0.158, 0.232, 0.005)
-STEP = 31.0
-RIGHT = (1, 3)  # cards that go to the right hand for the riffle
+CARD = (0.134, 0.196, 0.0112)  # one of the five packets that make up the deck
+PITCH = 0.0118
+RIGHT = (3, 4)  # the top packets go to the right hand for the riffle
+TOP = 4
 
 
-def slot(B, i, fan=1.0):
-    """Rest-space frame (centre, face on local -Y, top on +Z) of card i in the left hand; fan 0 = squared deck."""
-    k = i - 2
-    m = B.weapon_matrix("Left") @ Matrix.Rotation(math.radians(90), 4, "Z") @ Matrix.Translation((0, 0.0075 * k, 0))
-    return m @ Matrix.Rotation(math.radians(k * STEP * fan), 4, "Y") @ Matrix.Translation((0, 0, 0.182 + (0.012 * fan if i == 2 else 0)))
+def slot(B, i, rise=0.0):
+    """Rest-space frame (centre, face on local -Y, top on +Z) of packet i of the deck in the left palm, backs away from the palm; rise > 0 = the packets hover apart."""
+    s = B.hand_s
+    o = B["LeftHand"]
+    z = -0.030 * s - PITCH * (0.5 + i * (1 + 3.0 * rise))
+    # face against the palm, long side across the fingers
+    return Matrix.Translation(o + V((0.054 * s, 0.006 * s, z))) @ Matrix.Rotation(math.radians(-90), 4, "X")
 
 
 def pinched(B):
-    """Rest-space frame of a card held between thumb and fingers of the right hand."""
+    """Rest-space frame of a card between the first two fingers of the right hand: flat when the thumb points up, back on top."""
+    s = B.hand_s
+    return Matrix.Translation(B["RightHand"] + V((-0.222 * s, -0.0247 * s, -0.004 * s))) @ Matrix.Rotation(math.radians(90), 4, "Y") @ Matrix.Rotation(math.radians(180), 4, "Z")
+
+
+def cupped(B):
+    """Rest-space frame of the packets that the right hand holds while shuffling."""
     g = B.grip["Right"]
     return Matrix.Translation(V((g.x - 0.112, g.y - 0.022, g.z + 0.002))) @ Matrix.Rotation(math.radians(90), 4, "Z") @ Matrix.Rotation(math.radians(90), 4, "X")
 
@@ -39,39 +48,59 @@ def carried(sk, out, hand, m):
     return (r @ m.to_3x3()).to_quaternion(), h + r @ (m.translation - sk.body[hand])
 
 
-def card_hook(i):
-    """fan: 1 open, 0 squared | split: some cards move to the right hand | drop: 0..5, cards fall one by one onto the pile
-    between the hands | gather: 1 = the pile is back in the left hand."""
-    order = (4, 1, 2, 3, 0)[i]
+def near(q, to, w):
+    return q.slerp(to if q.dot(to) > 0 else -to, w)
 
+
+def packet(sk, out, p, i):
+    """World frame of packet i. rise: the deck hovers apart | split: the top packets move to the right hand | drop: 0..5, packets
+    fall one by one onto the pile between the hands | gather: 1 = the pile is back in the left hand."""
+    order = (0, 2, 4, 1, 3)[i]
+    B = sk.body
+    get = lambda k: p.get(k, (0.0,))[0]
+    home = carried(sk, out, "LeftHand", slot(B, i, get("rise")))
+    q, pos = home
+    sp, ga = get("split"), get("gather")
+    if sp > 0.001 and i in RIGHT:
+        q2, p2 = carried(sk, out, "RightHand", cupped(B) @ Matrix.Translation((0, PITCH * (RIGHT.index(i) - 0.5), -0.02)))
+        q = near(q, q2, sp)
+        pos = pos.lerp(p2, sp) + V((0, -0.05, 0.05)) * math.sin(math.pi * sp)
+    w = min(1.0, max(0.0, get("drop") - order))
+    if w > 0.0:
+        cr, _, _ = out["Chest"]
+        mid = (out["LeftHand"][1] + out["RightHand"][1]) / 2 + cr @ V((0.0, -0.085, 0.035 + PITCH * order + 0.07 * get("bridge")))
+        q3 = (cr @ (Matrix.Rotation(math.radians(-90), 3, "X") @ Matrix.Rotation(math.radians(90 + 3 * (order - 2)), 3, "Y"))).to_quaternion()
+        w = smooth(0, 1, w)
+        q = near(q, q3, w)
+        pos = pos.lerp(mid, w) + V((0, 0, 0.07)) * math.sin(math.pi * w)
+    if ga > 0.0:
+        q, pos = near(q, home[0], ga), pos.lerp(home[1], ga)
+    return q, pos
+
+
+def card_hook(i):
     def hook(sk, out, p):
-        B = sk.body
-        get = lambda k, d=0.0: p.get(k, (d,))[0]
-        home = carried(sk, out, "LeftHand", slot(B, i, get("fan", 1.0)))
-        q, pos = home
-        sp, ga = get("split"), get("gather")
-        if sp > 0.001 and i in RIGHT:
-            q2, p2 = carried(sk, out, "RightHand", pinched(B) @ Matrix.Translation((0, 0.008 * (RIGHT.index(i) - 0.5), -0.02)))
-            q = q.slerp(q2 if q.dot(q2) > 0 else -q2, sp)
-            pos = pos.lerp(p2, sp) + V((0, -0.05, 0.05)) * math.sin(math.pi * sp)
-        w = min(1.0, max(0.0, get("drop") - order))
-        if w > 0.0:
-            cr, _, _ = out["Chest"]
-            mid = (out["LeftHand"][1] + out["RightHand"][1]) / 2 + cr @ V((0.0, -0.085, 0.035 + 0.008 * order + 0.07 * get("bridge")))
-            q3 = (cr @ (Matrix.Rotation(math.radians(-52), 3, "X") @ Matrix.Rotation(math.radians(90 + 3 * (order - 2)), 3, "Y"))).to_quaternion()
-            w = smooth(0, 1, w)
-            q = q.slerp(q3 if q.dot(q3) > 0 else -q3, w)
-            pos = pos.lerp(mid, w) + V((0, 0, 0.07)) * math.sin(math.pi * w)
-        if ga > 0.0:
-            q, pos = q.slerp(home[0] if q.dot(home[0]) > 0 else -home[0], ga), pos.lerp(home[1], ga)
-        return q.to_matrix() @ slot(B, i).to_3x3().transposed(), pos, V((1, 1, 1))
+        q, pos = packet(sk, out, p, i)
+        return q.to_matrix() @ slot(sk.body, i).to_3x3().transposed(), pos, V((1, 1, 1))
     return hook
 
 
 def throw_hook(sk, out, p):
-    s = max(0.01, p.get("card", (0,))[0])
-    q, pos = carried(sk, out, "RightHand", pinched(sk.body))
-    return q.to_matrix() @ pinched(sk.body).to_3x3().transposed(), pos, V((s, s, s))
+    """The card he throws lies hidden inside the top packet, so that it can slide off the deck. lift: 0 on the deck, 1 between
+    the two fingers | fly: metres it has left the fingers by | card: size."""
+    s = max(0.01, p.get("card", (1,))[0])
+    B = sk.body
+    q, pos = packet(sk, out, p, TOP)
+    up = p.get("lift", (0,))[0]
+    if up > 0.0:
+        q2, p2 = carried(sk, out, "RightHand", pinched(B))
+        pos = pos.lerp(p2, up) + V((0, 0, 0.035)) * math.sin(math.pi * up)
+        q = near(q, q2, up)
+    fly = p.get("fly", (0,))[0]
+    if fly > 0.0:
+        q = Quaternion((0, 0, 1), 9.0 * fly) @ q
+        pos = pos + V((0.10 * fly, -fly, 0.05 * fly))
+    return q.to_matrix() @ pinched(B).to_3x3().transposed(), pos, V((s, s, s))
 
 
 def coin_hook(sk, out, p):
@@ -287,8 +316,9 @@ def build():
           angle=40, shade=0.74)
     b.add(lathe([(0.044, -0.008), (0.051, -0.005), (0.051, 0.005), (0.044, 0.008)], 10, closed=True).rot("Y", 90).move(lerp(e.x, w.x, 0.80), 0, w.z), "crimson", "LeftLowerArm", mirror=True,
           name="arms", angle=30, shade=0.6)
-    add_hand(b, B, "left", palm="cloth_cream", finger="steel", curl=0.92, shade=0.62)
-    add_hand(b, B, "right", palm="cloth_cream", finger="steel", curl=0.42, shade=0.62)
+    add_hand(b, B, "left", palm="cloth_cream", finger="steel", curl=(0.60, 0.60, 0.64, 0.74), shade=0.62,
+             thumb=[(0.020, -0.030, -0.006), (-0.012, -0.052, -0.034), (-0.010, -0.058, -0.080), (0.036, -0.052, -0.092)])  # round the deck, thumb on top
+    add_hand(b, B, "right", palm="cloth_cream", finger="steel", curl=(0.04, 0.10, 1.0, 1.0), thumb=0.75, shade=0.62)  # two fingers out, the way he flicks a card
     # ---- head ------------------------------------------------------------
     for i in range(3):
         b.add(lathe([(0.042, -0.012), (0.056, 0.0), (0.042, 0.012)], 12, closed=True).move(0, 0.0, lerp(B["Neck"].z, H.z, 0.15 + 0.42 * i)), "iron", B.w_neck, name="head", angle=20, shade=0.55)
@@ -296,10 +326,11 @@ def build():
     hat(b, B)
     # ---- props in the hands ----------------------------------------------
     for i, suit in enumerate(FAN):
-        for g_, col, sh in cards.hand_card(suit, *CARD, off=(-0.016, 0.026)):
-            b.add(g_.xf(slot(B, i)), col, "Card%d" % (i + 1), name="cards", angle=0, shade=sh, ao=0.25)
+        for k, (g_, col, sh) in enumerate(cards.hand_card(suit, *CARD)):
+            if k < 3 or i == 0:  # corner marks only on the bottom card
+                b.add(g_.xf(slot(B, i)), col, "Card%d" % (i + 1), name="cards", angle=0, shade=dict(sh, side=0.42 + 0.28 * (i % 2)) if k == 0 else sh, ao=0.25)
     G = V(B.grip["Right"])
-    for g_, col, sh in cards.hand_card("spade", 0.125, 0.186, 0.005, glow=True):
+    for g_, col, sh in cards.hand_card("spade", 0.130, 0.190, 0.005, glow=True):
         b.add(g_.xf(pinched(B)), col, "WeaponRight", name="cards", angle=0, shade=sh, ao=0)
     for g_, col, sh in cards.coin(COIN_R, 0.013, n=12, light=True):
         b.add(g_.move(*G), col, "Coin", name="coin", angle=30, shade=sh, ao=0)

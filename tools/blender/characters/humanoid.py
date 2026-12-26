@@ -518,8 +518,11 @@ def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan"
 NOSE = [(-1, 0), (-0.62, 0.75), (0, 1.0), (0.62, 0.75), (1, 0), (0, -0.35)]
 
 
-def add_hand(b, body, side="both", palm="skin_tan", finger=None, curl=1.0, spread=0.0, shade=0.5, back=None):
-    """Chunky glove or hand. curl 1 = fist closed round the grip axis, 0 = open."""
+def add_hand(b, body, side="both", palm="skin_tan", finger=None, curl=1.0, spread=0.0, shade=0.5, back=None, thumb=None):
+    """Chunky glove or hand. curl 1 = fist closed round the grip axis, 0 = open; or four values, first finger to last.
+    thumb: its own curl, or its four points."""
+    curls = curl if isinstance(curl, (tuple, list)) else (curl,) * 4
+    thumb = curls[0] if thumb is None else thumb
     s = body.hand_s
     o = body["LeftHand"]
     finger = finger or palm
@@ -535,14 +538,14 @@ def add_hand(b, body, side="both", palm="skin_tan", finger=None, curl=1.0, sprea
         c = [(0.080, 0.002), (0.112, 0.001), (0.140, -0.004), (0.165, -0.014), (0.186, -0.027)]
         pts = []
         for k in range(5):
-            x = lerp(c[k][0], a[k][0], curl)
-            z = lerp(c[k][1], a[k][1], curl)
+            x = lerp(c[k][0], a[k][0], curls[i])
+            z = lerp(c[k][1], a[k][1], curls[i])
             x = 0.08 + (x - 0.08) * ln
             pts.append((x, y * (1 + spread * k * 0.35), z))
         parts.append((sweep(pts, [r * 0.95, r * 1.08, r * 1.05, r, r * 0.80], n=5, up=(0, 0, 1), dome=0.8), finger))
     th = [(0.022, -0.030, -0.004), (0.050, -0.058, -0.018), (0.082, -0.060, -0.044), (0.106, -0.040, -0.068)]
     to = [(0.022, -0.030, -0.004), (0.048, -0.062, -0.012), (0.080, -0.082, -0.020), (0.110, -0.092, -0.028)]
-    pts = [tuple(lerp(q, p, curl) for p, q in zip(a, c)) for a, c in zip(th, to)]
+    pts = thumb if isinstance(thumb, (tuple, list)) else [tuple(lerp(q, p, thumb) for p, q in zip(a, c)) for a, c in zip(th, to)]
     parts.append((sweep(pts, [0.017, 0.0185, 0.0165, 0.011], n=5, up=(0, 0, 1), dome=0.8), finger))
     for i, (g, c) in enumerate(parts):
         g = g.scale(s).move(o.x, o.y, o.z)

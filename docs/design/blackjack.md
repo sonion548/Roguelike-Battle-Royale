@@ -88,7 +88,7 @@ Dice, coins, reels and sleeve are rolled twice and the better result counts. The
 
 ## Look and sound
 
-Lean, elegant, always moving: a coin over the knuckles while idle, cards fanned in the left hand, thrown from the right.
+Lean, elegant, always moving: a coin over the knuckles while idle, the whole deck in the left palm. Two fingers of the right hand slide the top card off and flick it.
 Black tailcoat with a deep red lining, ivory shirt, gold trim, dealer's visor or low top hat with a card in the band.
 An original person: no likeness to card-throwing characters from other games, comics or series.
 Cards read by suit at a distance through colour AND shape: Spades violet, Hearts red, Clubs green, Diamonds blue; upgraded cards
