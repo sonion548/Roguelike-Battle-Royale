@@ -203,7 +203,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
     strides. No clip but Death goes more than 12 cm below the ground (Gloop's attack, Cinder's cape). Left: Rivet's red pouch and portrait (the glove covers his face),
     then a critic for all of them.
     Nyx has been graded (`characters-nyx-r3`): only her model failed (8.42, `characters-nyx-r4`: shoulder, blade tips, feathers), repaired since. The owner then found her face ugly and, after the
-    redo, her eyes too big: she has a new head, which passed with 8.66 (`characters-nyx-r5`). New faces: Kestrel 8.72 and Rivet 8.66 passed (`characters-faces-r2`); Maren 8.64 and robot Blackjack 8.88 too (`characters-r6`). His dark moustache and thigh panels and her front skirt panels are newer than the build in `public/unity`. **Item models**: all 37 passed (`models-items-r3`). See section 6.
+    redo, her eyes too big: she has a new head, which passed with 8.66 (`characters-nyx-r5`). New faces: Kestrel 8.72 and Rivet 8.66 passed (`characters-faces-r2`); Maren 8.64 and robot Blackjack 8.88 too (`characters-r6`). **Item models**: all 37 passed (`models-items-r3`). See section 6.
 13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Round 2 (`models-props-r2.json`): 8 of 14 passed; the other six passed in round 3.
 14. Icons for all items and upgrades are there, and a model for each of the 37 items on the ground (`tools/blender/props/items.py`, group `items`; critic left).
     **Blackjack's effects and sounds: done** (seven own sounds in `tools/audio/render.sh`, cards that fly up at a shuffle, effect id `deal` for a thrown card). Nobody has listened to them yet.
