@@ -78,7 +78,7 @@ function up(id, name, desc, cards, mods = {}, say = '') {
 const DEAL = { projectile: 'card_spade', dmg: 1, speed: 62, range: 45, r: 0.35, lock: 0.12, reload: 1.8, grow: 0.05 };
 
 export default {
-  id: 'blackjack', name: 'Blackjack', title: 'The Long Odds', desc: 'He never promised a fair game. Only an interesting one.',
+  id: 'blackjack', name: 'Blackjack', title: 'The Long Odds', desc: 'A casino machine that walked off the floor. He never promised a fair game, only an interesting one.',
   hp: 140, speed: 7.2, damage: 9.7,
   cards: CARDS,
   deck: { spades_7: 2, spades_9: 1, hearts_4: 2, clubs_5: 2, diamonds_6: 1 },

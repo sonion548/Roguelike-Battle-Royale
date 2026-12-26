@@ -1,0 +1,72 @@
+{
+ "batch": "kits-rivet",
+ "round": 3,
+ "items": [
+  {
+   "id": "ability/rivet_bouncer",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/fight.mjs"
+   ],
+   "good": "2.10 every time. Aimed at the ground at 3, 5, 8, 10, 14 and 20m it goes off 0.2 to 1.1m behind that point, and an enemy up to 4m beside it is caught. Led by 2 to 4m too much or too little it still hits a runner at 10 and 26m.",
+   "improve": [
+    "One of fifteen led throws at a runner missed (18m, 2m behind him): give the hop at most 0.5m from 15m on."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8,
+    "works": 8.5
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/fight.mjs"
+   ],
+   "good": "1.30 every 1.1s: 23.4 to each of three enemies standing together, where a plain turret deals 19.6 to one. Against one strafing at 10m now 1.14 per second, plain 0.95.",
+   "improve": [
+    "Still the weakest of its tier against one enemy: 48, 47 and 54% of the duels (300 each), siblings 54 to 63, none 44, 43 and 49; at 20m a strafing enemy is never hit. Let it aim ahead of a moving enemy."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/fight.mjs"
+   ],
+   "good": "The card is now the whole truth: 14.1 at 12m, 14.1 at 25 and 13.2 at 34m, where the drones at her side deal 0. Duels 61 and 62%, siblings 55 to 62.",
+   "improve": [
+    "A small mark at the edge of the screen for a drone that is out of sight."
+   ]
+  }
+ ]
+}

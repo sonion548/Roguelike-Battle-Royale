@@ -1,7 +1,8 @@
 # Blackjack - "The Long Odds"
 
 A gambler who fights with a deck of cards he builds during the match. Seventh playable character, id `blackjack`,
-he/him. Everything about him is a roll, a draw or a spin, but the player can always see the odds and react to them.
+he/him. He is a casino automaton (the owner's wish, 26 December 2026): enamel shell, dark glass face with glowing eyes,
+slot machine reels in his chest and its lever on his head. Everything about him is a roll, a draw or a spin, but the player can always see the odds and react to them.
 
 ## Rules set by the owner (do not change)
 

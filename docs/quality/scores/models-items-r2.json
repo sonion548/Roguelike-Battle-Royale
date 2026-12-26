@@ -1,0 +1,92 @@
+{
+ "batch": "models-items",
+ "round": 2,
+ "items": [
+  {
+   "id": "model/item_iron_scale",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.6,
+    "color": 8.4,
+    "detail": 8.6,
+    "technical": 8.6
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/items.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/items4.png (five angles)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/small.png (as small as at 15 to 20m)"
+   ],
+   "good": "Four overlapping scales with bright edges, one copper rivet: scale mail at first sight, from both sides and at 20m. 420 triangles.",
+   "improve": [
+    "Still steel on black only: a streak of copper or rust on the lower scales.",
+    "From the side the plates hang one behind the other with gaps: put a strip of leather behind them."
+   ]
+  },
+  {
+   "id": "model/item_quick_band",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.5,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/items.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/items4.png (five angles)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/small.png (as small as at 15 to 20m)"
+   ],
+   "good": "One solid object now: a wide steel band with gold rims, the three arrows sit on it and say \"speed\".",
+   "improve": [
+    "From behind, for a third of the turn, it is a plain ring: carry the arrows all the way round (two more)."
+   ]
+  },
+  {
+   "id": "model/item_second_wind",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.4,
+    "color": 8.7,
+    "detail": 8.4,
+    "technical": 8.7
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/items.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/items4.png (five angles)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/small.png (as small as at 15 to 20m)"
+   ],
+   "good": "The heart is clear from nearly everywhere, also at 20m, and nothing crosses it.",
+   "improve": [
+    "Two bent horns rather than wind: let the ribbon ends curl.",
+    "From the side the heart is a slab 10cm thick with a flat back: round it on both faces."
+   ]
+  },
+  {
+   "id": "model/item_hunters_tally",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.1,
+    "form": 8.2,
+    "color": 8.4,
+    "detail": 8.2,
+    "technical": 8.8
+   },
+   "benchmark": "Pickups and item models of well-reviewed stylised roguelikes (Risk of Rain 2, Torchlight III): recognised by outline at 20m",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/items.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/items4.png (five angles)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/small.png (as small as at 15 to 20m)"
+   ],
+   "good": "The marks are on both sides now, so it says \"tally\" from everywhere but the edge.",
+   "improve": [
+    "The outline is still a gravestone or price tag and the feather is lost: pale grey, thin, half hidden behind the board, gone at 15m (small.png). Make the feather red and white, twice as long and hanging free below the board, and cut three notches into its edge. Only 190 of 420 triangles are used."
+   ]
+  }
+ ]
+}

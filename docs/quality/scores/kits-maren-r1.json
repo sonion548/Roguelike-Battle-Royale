@@ -1,0 +1,2317 @@
+{
+ "batch": "kits-maren",
+ "round": 1,
+ "items": [
+  {
+   "id": "ability/maren_waterbolt",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.3,
+    "clarity": 7.8,
+    "balance": 8.2,
+    "works": 5.5
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m13.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m14.mjs"
+   ],
+   "good": "Alone against one enemy it is right: 1.67 per second out to 42m, 8% of it healed.",
+   "improve": [
+    "Broken as soon as a second enemy is near the flight path. Aimed exactly at an enemy 20m away, with another one 2 to 10m beside the line: the aimed enemy takes nothing in 18 of 30 positions and in 16 of those nobody is hit at all, because the bolt turns towards the nearest enemy and passes between the two (30m: 27 of 40; m13.mjs, m14.mjs). Pick the enemy nearest to the line of aim: the engine already has that as `seek`."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "22% slower for 1.5s, always on while she hits; switches on Salt in the Wound. Bot duels 40%, 40 without.",
+   "improve": [
+    "Alone it does nothing for a duel: let the slow grow to 30% at the third hit."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Healing goes from 0.17 to 0.37 of base damage per second; at full health a barrier that stops at exactly 12%. Bot duels 42%, 40 without.",
+   "improve": [
+    "Show the overflow barrier as a different colour on the bar."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "The second enemy 11m beside the first takes the full 1.67 per second as well. Bot duels 40%, 40 without.",
+   "improve": [
+    "Nothing for a lone enemy: let the bolt skip back at 25% then."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2.40 and a root of 0.60s after 1.5s of rest. Waiting for each one gives 1.66 per second, holding the button 1.67: a pure opener, no trap. Bot duels 39%, 31 without.",
+   "improve": [
+    "The glint is the only sign: add a sound when it is ready."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.30 on slowed enemies, measured in the water of the spring. Bot duels 35%, 31 without.",
+   "improve": [
+    "Depends wholly on another slow: say which of her abilities slow, in brackets on the card."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.00, 1.00, 1.50; 1.92 per second on one enemy and more in groups. Bot duels 38%, 31 without.",
+   "improve": [
+    "Give the third bolt a crest of foam so that enemies see it coming."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2 x 0.63, 2.10 per second. Bot duels 46%, 33 without.",
+   "improve": [
+    "Mostly a number: let the two streams start 1m apart so that they reach round cover."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.2,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m15.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Pool after five casts that hit, 2.12 per second on whoever stays in it, and she heals in it. Bot duels 43%, 33 without.",
+   "improve": [
+    "\"Every 5th hit\" is every 5th cast: with Three Drops the first pool came after 14 hits. Write \"Every 5th cast that hits\"."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.90 and a stun of 0.5s at the sixth hit, once per six. Bot duels 48%, 33 without.",
+   "improve": [
+    "Show the water rising over the enemy in six visible steps."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.2,
+    "balance": 8.2,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "3 x 0.48, 2.40 per second, also the best against a strafing enemy (1.92 at 9m).",
+   "improve": [
+    "Strongest of its tier in duels: 45% each."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.00, 1.08, 1.16 up to 1.56, lost after three seconds. Bot duels 52%, 41 without.",
+   "improve": [
+    "A small counter under the crosshair."
+   ]
+  },
+  {
+   "id": "upgrade/maren_waterbolt:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_waterbolt:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Four spirits of 0.50 on every fifth cast, 2.33 per second on one enemy. Bot duels 50%, 41 without.",
+   "improve": [
+    "A short flute note as the spirits leave."
+   ]
+  },
+  {
+   "id": "ability/maren_ebbwave",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 6.7,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/eb.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m10.mjs"
+   ],
+   "good": "0.85 out and 0.85 back, reach of 14m exactly, passes through everybody.",
+   "improve": [
+    "Much weaker than the bolt it replaces. Same bots, no upgrades, 180 duels: 27% won against 52% with Water Bolt. On a strafing enemy 1.27 per second at 5m and 0.96 at 9m, Water Bolt 1.75 and 1.25, and that one also reaches 48m. Widen the wave from 1.1 to 1.6m and give it 100% each way."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Hits at 17.5m where the plain wave stops at 14; 1.06 per second at 16m instead of 0. Bot duels 23%, 18 without.",
+   "improve": [
+    "Let the crest grow on the way out, so that distance is a choice."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Healing from 0.20 to 0.45 of base damage per second, also when nothing is hit. Bot duels 20%, 18 without.",
+   "improve": [
+    "Tie it to catching: 2.5% if the wave hit somebody."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.7,
+    "clarity": 7,
+    "balance": 7.9,
+    "works": 7.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "15% more damage taken for 3s, does come. Bot duels 18%, 18 without.",
+   "improve": [
+    "The card says every 4th hit; it comes at hits 7, 15 and 23, which is every 4th WAVE, because both ways of a wave count once. Write \"Every 4th wave that hits the same enemy\" or count both ways."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "0.85 out, 1.36 back: 2.76 per second, and a reason to stand so that the way back hits. Bot duels 25%, 17 without.",
+   "improve": [
+    "Make the returning wave darker than the outgoing one."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "One metre per wave, stops 3m from her: a standing enemy came 7.5m in eight seconds.",
+   "improve": [
+    "Brings brawlers to her as well and wins no more duels than no upgrade (18 and 17%): slow those hauled by 20% for 1s."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.2,
+    "clarity": 9.3,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2.55 per second, 22% faster. Bot duels 22%, 17 without.",
+   "improve": [
+    "Only a number: let every third wave follow without a pause."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Both waves in the same enemy: 2.18 a cast instead of 1.70. Bot duels 29%, 19 without.",
+   "improve": [
+    "Let the two cross at the turning point."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 7,
+    "balance": 8,
+    "works": 7.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "25% slower for 1.5s, and a root of 0.6s. Bot duels 20%, 19 without.",
+   "improve": [
+    "The card says every 5th hit; the root comes at hits 9 and 19, every 5th WAVE: once in 4.2s instead of every 2s. Write \"every 5th wave that hits the same enemy\", or make it the 3rd."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.62 each way and twice as wide on every fourth wave. The line about counting is a real joke. Bot duels 25%, 19 without.",
+   "improve": [
+    "A deeper sound one wave before."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Four hits a cast, 3.29 per second. Bot duels 33%, 24 without.",
+   "improve": [
+    "Show the second roll as a paler wave."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "0.80 where the wave turns, even at 13m and for whoever stands beside it. Bot duels 25%, 24 without.",
+   "improve": [
+    "Mark the turning point on the ground while aiming."
+   ]
+  },
+  {
+   "id": "upgrade/maren_ebbwave:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_ebbwave:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "0.85, 0.91, 0.97 to 1.27 and on, both ways count; 3m more reach. Bot duels 29%, 24 without.",
+   "improve": [
+    "A counter on the enemy."
+   ]
+  },
+  {
+   "id": "ability/maren_bubble",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs"
+   ],
+   "good": "1.30 and a root of 1.10s, exactly.",
+   "improve": [
+    "The bubble is slow (22m per second): a faint line of its path while aiming."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Catches enemies 4.8m to the side that the plain bubble misses. Bot duels 32%, 29 without.",
+   "improve": [
+    "Let the bubble visibly grow in flight."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.3,
+    "clarity": 8.1,
+    "balance": 7.8,
+    "works": 5.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m14.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Fast, and hits a lone enemy more easily. Bot duels 30%, 29 without.",
+   "improve": [
+    "Same fault as Water Bolt, and here the upgrade brings it in: aimed at an enemy 20m away with another one beside the line, the aimed enemy goes free in 16 of 30 positions and in 13 nobody is caught (m14.mjs). Home on the enemy nearest to the aim."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "6% barrier per enemy caught. Bot duels 31%, 29 without.",
+   "improve": [
+    "Also give 3% for a bubble that catches nobody."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.40 more over 2s, 2.70 in all. Bot duels 33%, 31 without.",
+   "improve": [
+    "Show bubbles rising from the drowning enemy."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 7.9,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Drags 2.7m to the middle, then holds; gathers a group for whatever comes next.",
+   "improve": [
+    "In duels no better than nothing (28 and 24%, none 31 and 25): add 25% damage when only one is caught."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "30% less damage dealt (measured 0.70) and 30% slower, both for 3.0s. The best answer to brawlers. Bot duels 37%, 31 without.",
+   "improve": [
+    "A drooping, wet look on whoever has it."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2.40 over 4s within 5.5m and nobody can dash out. Bot duels 38%, 31 without.",
+   "improve": [
+    "The foam looks like her healing water: give it white bubbles."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.6,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.00 more on one enemy; three standing together take 3.30 each. Bot duels 34%, 31 without.",
+   "improve": [
+    "The cap reads heavily: \"at most twice into the same enemy\"."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "6% healed per enemy caught, also for allies. Bot duels 33%, 31 without.",
+   "improve": [
+    "A visible drop that flies from enemy to friend."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "All three burst at the aim point: 2.55 on one enemy, or a wide net. Bot duels 41%, 29 without.",
+   "improve": [
+    "Say on the card that all three can hit the same enemy."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.82 and 1.20s afloat and stunned instead of rooted. Bot duels 34%, 29 without.",
+   "improve": [
+    "Draw the bubble round each floating enemy."
+   ]
+  },
+  {
+   "id": "upgrade/maren_bubble:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_bubble:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Two bubbles, back after 6.4s. Bot duels 38%, 29 without.",
+   "improve": [
+    "The second within 2s could join the first into a bigger one."
+   ]
+  },
+  {
+   "id": "ability/maren_whirlpool",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.1,
+    "distinct": 8.5,
+    "clarity": 7.6,
+    "balance": 8.1,
+    "works": 6.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs"
+   ],
+   "good": "2.80 over 4s to everybody in it, opens after 0.5s.",
+   "improve": [
+    "It does not draw anybody who moves. An enemy who walks from the middle is out after 0.60s with the whirlpool and 0.60s without (m7.mjs) and takes 0.70 of the promised 2.80; one who stands still slides 0.5m per second. Pull continuously, so that walking out takes about twice as long, not with one tug every half second."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.3,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "6.8m; an enemy near the rim takes a tick more before he is out. Bot duels 31%, 28 without.",
+   "improve": [
+    "Let the outer ring also slow by 15%."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Opens at once for 0.70: 3.50 in all, and the hit cannot be walked out of. Bot duels 29%, 28 without.",
+   "improve": [
+    "A crack of water at the opening."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "4.8 times base damage healed over 4s, 28% of an ally's health: a reason to fight in the middle of it. Bot duels 30%, 28 without.",
+   "improve": [
+    "Show a green ring for friends."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 7.9,
+    "works": 8.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "0.70 a tick in the middle, 5.60 on a dummy that never moves.",
+   "improve": [
+    "The pull does not bring anybody to the inner 2m: from 3m a motionless enemy needs two seconds, a walking one never arrives. Duels 28%, none 26. Double damage in the inner 3m, or fix the pull of the ability."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "35% slower and no dash: walking out from the middle takes 0.85s instead of 0.60. The option that makes the whirlpool hold. Bot duels 35%, 26 without.",
+   "improve": [
+    "Show chained boots on whoever is in it."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "18% more from everyone, her own ticks included (3.24). Bot duels 28%, 26 without.",
+   "improve": [
+    "Let it last 1.5s after leaving, so that chasing pays."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "5m per second behind the crosshair, 10m in 2s: now it can stay on a moving enemy. Bot duels 32%, 27 without.",
+   "improve": [
+    "A faint arrow from its middle to the aim."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.80 and 2.3m into the air as it closes. Bot duels 30%, 27 without.",
+   "improve": [
+    "A rising tone in the last second."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 8.6,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2s off utility and special for one enemy held four seconds. Bot duels 28%, 27 without.",
+   "improve": [
+    "Three enemies give no more than one: say so, or count up to two."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.3,
+    "clarity": 8.7,
+    "balance": 8.7,
+    "works": 8.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "6.72 over 6s on somebody who stays. Bot duels 34%, 27 without.",
+   "improve": [
+    "\"Pulls harder\" cannot be noticed: walking out from the middle takes 0.65s instead of 0.60. A tier 4 choice that is only a bigger number: let the pull grow every second until nobody walks out in the last two."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.3,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Two at once, side by side or overlapping. Bot duels 32%, 27 without.",
+   "improve": [
+    "Where two overlap, pull towards the point between them."
+   ]
+  },
+  {
+   "id": "upgrade/maren_whirlpool:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.1,
+    "clarity": 6.8,
+    "balance": 8.4,
+    "works": 7.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_whirlpool:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "The best idea of the ability: a walker needs 1.2s instead of 0.6 and is thrown back once. Bot duels 34%, 27 without.",
+   "improve": [
+    "The card ties the 80% to reaching the rim. Everybody inside takes it every 1.5s: a dummy that stood still in the middle took 5.20 instead of 2.80 and never touched the rim. Deal the hit when somebody is thrown back, or write \"Everyone in it takes 80% damage every 1.5s\"."
+   ]
+  },
+  {
+   "id": "ability/maren_riptide",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.4,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs"
+   ],
+   "good": "10.4m, 35% slower for whoever follows, heals allies and herself.",
+   "improve": [
+    "The card gives no number for the healing and does not say that she is healed too: \"heals you and allies for 50% of your base damage per second\"."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "55% slower and 15% weaker, for as long as they stand in it. Bot duels 22%, 21 without.",
+   "improve": [
+    "Ice on the edge of the water."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.4,
+    "clarity": 8.3,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "10 to 22% of an ally's health. Bot duels 26%, 21 without.",
+   "improve": [
+    "\"Two and a half times as much\" of a number no card names: write 125% of base damage per second."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.3,
+    "clarity": 9.3,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "15.8m instead of 10.4. Bot duels 27%, 21 without.",
+   "improve": [
+    "Let her steer the longer ride."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Slow and burn gone at once, 6% healed. Bot duels 30%, 22 without.",
+   "improve": [
+    "A clean white splash when something was washed off."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "13.0m per second instead of 9.7, allies too. Bot duels 23%, 22 without.",
+   "improve": [
+    "Footprints of foam while it lasts."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.20 and thrown 2.0m.",
+   "improve": [
+    "In duels no better than nothing: 21, none 22. Raise it to 150%."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "7.3m more on a second press within 3s. Bot duels 27%, 17 without.",
+   "improve": [
+    "Show the time left on the icon."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "10% barrier and two casts at 1.60. Bot duels 28%, 17 without.",
+   "improve": [
+    "Light up the trident for the two casts."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 6.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2.40 to somebody who stands in the water for three seconds.",
+   "improve": [
+    "Nobody stands in it: she surfs away and the enemy walks out. Three runs of 200 duels: 18, 22 and 18% won, with no upgrade at all 17, 18 and 17, siblings 26 to 31. Let the sting hold for 2s after touching the water, or hit at once for 80% on the first touch."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "4m to each side for 7s; more than twice the healing. Bot duels 27%, 24 without.",
+   "improve": [
+    "Let it fill in the direction of travel, so that the player sees it grow."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.3,
+    "clarity": 8.9,
+    "balance": 8.2,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Takes the enemy 7m along, 1.70 and a stun of 0.55s.",
+   "improve": [
+    "23% in duels, none 24: 160% where it breaks."
+   ]
+  },
+  {
+   "id": "upgrade/maren_riptide:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_riptide:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "0 of 4 shots came through, 4 of 4 without; 1.10 at first touch. Bot duels 28%, 24 without.",
+   "improve": [
+    "Make the wall taller than her and show the hits on it."
+   ]
+  },
+  {
+   "id": "ability/maren_tideshell",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs"
+   ],
+   "good": "18% barrier and 30% speed for 3s.",
+   "improve": [
+    "Let her walk on water while it lasts: a small bonus with character."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "27% barrier, 4s. Bot duels 36%, 30 without.",
+   "improve": [
+    "Only a number: give the remaining barrier back as 1s of cooldown per 5%."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Exactly four stopped: 10 of 14 nails came through, 1 of 5 arrows. Bot duels 36%, 30 without.",
+   "improve": [
+    "Four small pearls round her that go out one by one."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "6.8m and then the shell.",
+   "improve": [
+    "29% in duels against 36 for its siblings: 9m."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Allies within 10m get 18% and the speed; alone she heals 8%. Bot duels 35%, 31 without.",
+   "improve": [
+    "A thread of water to the ally who was reached."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Washes at once, and a new slow lasted 0.35s instead of 3s. Bot duels 37%, 31 without.",
+   "improve": [
+    "A ripple each time something is washed off."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.3,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "40% slower and 2.10 within 6m: turns the shell into an attack.",
+   "improve": [
+    "28% in duels, none 31: 80% per second."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.60 in 5m, thrown 2.0m. Bot duels 29%, 25 without.",
+   "improve": [
+    "Let her burst it early by pressing again."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 6.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "60% of 74 damage came back to a Warden, 60% of 117 to a Nyx.",
+   "improve": [
+    "Not a choice between equals: 54 and 47% of the duels won, its siblings 28 to 30, none 25 and 26. It gives back what the barrier has already absorbed, up to 6.6 times base damage from one press. 30%, or at most 200% per shell; and lift the other two."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.5,
+    "clarity": 9.3,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "9% when the water falls. Bot duels 30%, 25 without.",
+   "improve": [
+    "Heal 3% more for each second she was not hit."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "50 times base damage into her: alive with 1 health, the shell gone; the next one kills. Bot duels 36%, 34 without.",
+   "improve": [
+    "The shell should shatter loudly: the player must know what saved her."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2.75 per second for 5s instead of 1.60.",
+   "improve": [
+    "46 and 44% in duels, siblings 29 to 37: 25% faster and 20% stronger."
+   ]
+  },
+  {
+   "id": "upgrade/maren_tideshell:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.6,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_tideshell:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "6.6 times base damage healed and 4.20 dealt over 6s. Bot duels 37%, 34 without.",
+   "improve": [
+    "A long line with three numbers: put the damage in a second sentence."
+   ]
+  },
+  {
+   "id": "ability/maren_spring",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 8.6,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs"
+   ],
+   "good": "11.0 times base damage over 10s as promised, 79% of her health, and 30% slower.",
+   "improve": [
+    "\"Heals allies\" also means her: \"heals you and allies\"."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 9.3,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "16s, 17.6 times base damage healed. Bot duels 29%, 28 without.",
+   "improve": [
+    "Let the ring shrink in the last three seconds, so that its end is seen."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "50% slower, 15% weaker (measured 0.85). Bot duels 31%, 28 without.",
+   "improve": [
+    "A rim of ice on the basin."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 9.3,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "9.5m, and 13.2 instead of 11.0 healed. Bot duels 37%, 28 without.",
+   "improve": [
+    "Only numbers: let it also water allies who shoot from the rim."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "9.00 over ten seconds to everybody near. Bot duels 31%, 26 without.",
+   "improve": [
+    "White crust on the ground to set it apart from Meltwater."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "20% more damage for her and allies near it. Bot duels 30%, 26 without.",
+   "improve": [
+    "A small flag on the spring."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "14% barrier for her and the ally at once. Bot duels 32%, 26 without.",
+   "improve": [
+    "Let the barrier last as long as they stay near."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Comes to 1.5m from her, twice, without costing the special. Bot duels 38%, 28 without.",
+   "improve": [
+    "Show the two calls left on the icon."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "0.55 every 0.8s, 6.60 over its life, also at 20m. Bot duels 35%, 28 without.",
+   "improve": [
+    "It uses the bolt of her primary: a smaller drop would be easier to tell apart."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 6.8,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2.40 in 7m and 10% healed.",
+   "improve": [
+    "It comes ten seconds later and the enemy sees it: 25 and 29% of the duels, none 28 and 29, Come Along 38 and 39. Let her set it off by pressing again."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 8.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.10 per second; walking away takes about 20% longer. Bot duels 35%, 30 without.",
+   "improve": [
+    "A standing enemy slides only 0.3m per second: pull at least 1m per second."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.3,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Two stand at once. Bot duels 37%, 30 without.",
+   "improve": [
+    "A line of water between the two that heals whoever crosses it."
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.1,
+    "clarity": 5.2,
+    "balance": 8.2,
+    "works": 4.5
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m16.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_spring:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "30% less damage taken near it, measured 0.70. Bot duels 36%, 30 without.",
+   "improve": [
+    "It does not lift anybody. A fallen ally 3m away was still down 0.6s after the spring rose: the effect only fills the revive bar to 1.0, which then runs down by 5% a second, and nothing gets him up until somebody also holds the revive button (m16.mjs; `lift` in abilities.js, `help` in interact.js). Call revive() at once when the bar is full."
+   ]
+  },
+  {
+   "id": "ability/maren_greatwave",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs"
+   ],
+   "good": "3.40 to everybody on 32m, washed 2.7m away, 14% healed.",
+   "improve": [
+    "A longer rumble before it starts: 18 m per second deserves a warning."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "50% slower for exactly 3s. Bot duels 32%, 30 without.",
+   "improve": [
+    "Ice floes in the wave."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.3,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "14.0 instead of 9.7m per second for 4s. Bot duels 34%, 30 without.",
+   "improve": [
+    "Let her ride on the crest if she catches up."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:1.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "18% barrier from three enemies, also for allies in 14m. Bot duels 31%, 30 without.",
+   "improve": [
+    "A thread of water from each enemy."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.3,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "0.70s once per enemy, not again on the way home. Bot duels 31%, 31 without.",
+   "improve": [
+    "Let them lie on the ground, not stand."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 6.8,
+    "balance": 8.5,
+    "works": 8.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "50m of reach, and distance pays. Bot duels 32%, 31 without.",
+   "improve": [
+    "The number on the card is wrong: 18% more at 10m, 44 at 25m and 70 from 40m on, not 35. Write \"up to 70% more damage at 40m\" (or halve it)."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:2.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "Half of the barrier gone before the damage, then 20% more from everyone for 4s. Bot duels 34%, 31 without.",
+   "improve": [
+    "Show the barrier flying off in splinters."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "3.00 more over 4s and as much healing: the path of the wave becomes ground to hold. Bot duels 34%, 28 without.",
+   "improve": [
+    "Waves lapping at its edges."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 8.7,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.70 after 0.8s. Bot duels 34%, 28 without.",
+   "improve": [
+    "It also heals half as much again (7%): that is good, write it down."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:3.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "1.60 round the first one hit. Bot duels 33%, 28 without.",
+   "improve": [
+    "\"Dashed to pieces\" hides that this first enemy takes it as well: say so."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 9.3,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "5.78 and 9m wide. Bot duels 36%, 31 without.",
+   "improve": [
+    "A second row of foam on top, so that it looks as much bigger as it is."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "5.61 in all and the enemy ends nearly 9m nearer. Bot duels 36%, 31 without.",
+   "improve": [
+    "A backwash sound before it turns."
+   ]
+  },
+  {
+   "id": "upgrade/maren_greatwave:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 8.4
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/f/maren_greatwave:4.txt (bot duels, 200 paired seeds per option)"
+   ],
+   "good": "2.55 all round. Bot duels 38%, 31 without.",
+   "improve": [
+    "At 14m only 20 of 36 directions are hit, at 10m 29: widen the waves as they roll."
+   ]
+  },
+  {
+   "id": "mastery/maren_mastery",
+   "type": "mastery",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/m8.mjs"
+   ],
+   "good": "The next primary cast does 1.40 after the bubble and after Riptide, only once; 25% more healing, 20% more barrier. Rewards playing the whole kit.",
+   "improve": [
+    "Show the charged primary on its icon."
+   ]
+  }
+ ]
+}

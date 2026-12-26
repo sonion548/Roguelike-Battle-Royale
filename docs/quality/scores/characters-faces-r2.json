@@ -1,0 +1,87 @@
+{
+ "batch": "characters",
+ "round": 2,
+ "items": [
+  {
+   "id": "model/kestrel",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 9,
+    "detail": 8.9,
+    "technical": 7.9
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/face_kestrel.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/z_kestrel.png (eyes, 2500 pixels per metre)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/p_kestrel.png (side and back)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/body_kestrel.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/q_kestrel.png (Run, Attack1)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/t.png (skirts and collar)",
+    "public/assets/portraits/kestrel.png"
+   ],
+   "good": "The face is her best part now: strong slanted brows, a real nose and a half smile, amber eyes of a believable size, war paint that follows the cheeks. Determined from the front, three quarters and side, and in the portrait. 10454 triangles.",
+   "improve": [
+    "The gem of the circlet floats: in profile there is open sky of about 1cm between it and the band. Move it back.",
+    "Running, the black thigh still breaks out of the front of the skirt along a jagged edge (t.png): cut a clean slit there with a dark hem, or weight the front panel to the thighs.",
+    "The iris is an octagon in the portrait and the ear one plain wedge: 12 sides, and an inner fold."
+   ]
+  },
+  {
+   "id": "model/maren",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.7,
+    "color": 8.9,
+    "detail": 8.8,
+    "technical": 6.8
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/face_maren.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/z_maren.png (eyes, 2500 pixels per metre)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/p_maren.png (side and back)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/body_maren.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/q_maren.png (Run, Attack1)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/t.png (skirts and collar)",
+    "public/assets/portraits/maren.png"
+   ],
+   "good": "A calm, handsome face with a character of its own: long level brows, amber eyes against teal, glowing cheek lines, small coral smile. Crown, fins and hair frame it well. 10452 triangles.",
+   "improve": [
+    "Dark blue lining comes through the teal seat of the skirt in Run, a patch of about 10 by 8cm at 0.12s, smaller ones at 0.35 and 0.5s (t.png, middle row). It is what the player looks at whenever she runs. Move the lining 2cm in, or delete it under the seat; also the teal spot on the red bracer.",
+    "The edge of the lid colour is a jagged row of steps and the lower lid a separate ridge (z_maren.png): an even curve.",
+    "The glowing strands cut through the blue hair in ragged edges: give them their own thickness."
+   ]
+  },
+  {
+   "id": "model/rivet",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.9,
+    "technical": 8.2
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/face_rivet.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/z_rivet.png (eyes, 2500 pixels per metre)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/p_rivet.png (side and back)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/body_rivet.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/q_rivet.png (Run, Attack1)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic10/t.png (skirts and collar)",
+    "public/assets/portraits/rivet.png"
+   ],
+   "good": "The most likeable of the three: round face, wide green eyes, soft red brows, freckles, a smudge and a crooked smile under the goggles. Cheerful from every side; the lamp arm and pipes read at once. The front grip of the gun and the red pouch hold in every pose looked at. 10468 triangles.",
+   "improve": [
+    "Skin and collar meet in a jagged pink edge under her chin (z_rivet.png): sink the neck 1cm into the shirt.",
+    "Running, the long hair goes through the boiler and has nearly its colour, so splinters of hair stick out of the copper: shorten it by 10cm or make the boiler darker.",
+    "The freckles are eight equal squares in rows: three sizes, turned at random."
+   ]
+  }
+ ]
+}
