@@ -55,7 +55,7 @@ export class Sandbox {
   reply(path) {
     const body = (o, status = 200) => ({ status, text: async () => JSON.stringify(o) });
     if (path.startsWith('/api/leaderboard')) {
-      return body({ by: 'wins', you: 4, rows: NAMES.map((name, i) => ({ rank: i + 1, name: i === 3 ? 'Sandbox' : name, wins: 61 - i * 5, matches: 240 - i * 13, kills: 1310 - i * 97, xp: 184000 - i * 14100, bestPlace: 1 })) });
+      return body({ by: 'wins', you: 4, youRow: { rank: 4, name: 'Sandbox', wins: 46, matches: 201, kills: 1019, bestPlace: 1, xp: 141700 }, rows: NAMES.map((name, i) => ({ rank: i + 1, name: i === 3 ? 'Sandbox' : name, wins: 61 - i * 5, matches: 240 - i * 13, kills: 1310 - i * 97, xp: 184000 - i * 14100, bestPlace: 1 })) });
     }
     if (path.startsWith('/api/status')) return body({ online: 23, queuing: 4, matches: 3 });
     if (path === '/api/auth/sessions') {

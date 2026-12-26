@@ -193,7 +193,7 @@
 //       (no ally / an ally near) | 'wall' | 'open' (a carried enemy hit a wall / did not) | 'carried' | 'loose' (grabbed by
 //       this leap / not) | 'behind' | 'front' (struck from behind / not) | 'patient' | 'ambush' (this attack came out of
 //       hiding) | 'fresh' (nobody hurt it for 3 s) | 'hurt' (you were hurt in the last 0.6 s) | 'alone' (no enemy within 6 m of
-//       you, but for one you brought along) | 'laced' (five doses of poison) | 'calm' (you have not attacked for 1 s) | 'miss' (nothing this press threw has hit anybody) | 'unspent' (you have not come out of hiding
+//       you, but for one you brought along) | 'laced' (five doses of poison) | 'calm' (you have not attacked for 1 s) | 'miss' (it hit nobody) | 'missAll' (nor did anything else this press threw) | 'unspent' (you have not come out of hiding
 //       to attack since this began) | 'mark:<name>' (target has your mark) | 'self:<status>' (you have it)
 //   and: a second condition that must hold as well
 //   at: 'self' to place area effects on the caster instead of the point where it happened
@@ -378,7 +378,7 @@ export const EFFECTS = {
   luck: { what: '', n: 0, v: 0, r: 0, dmg: 0 },
 };
 let condSet = null; // built on first use: combat.js and this file import each other
-const conds = () => (condSet ??= new Set(['', 'low', 'half', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', 'back', 'finisher', 'last', 'close', 'far', 'still', 'direct', 'solo', 'company', 'spot', 'wall', 'open', 'carried', 'loose', 'behind', 'front', 'patient', 'ambush', 'fresh', 'hurt', 'alone', 'calm', 'miss', 'unspent', 'laced', ...STATUS_IDS]));
+const conds = () => (condSet ??= new Set(['', 'low', 'half', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', 'back', 'finisher', 'last', 'close', 'far', 'still', 'direct', 'solo', 'company', 'spot', 'wall', 'open', 'carried', 'loose', 'behind', 'front', 'patient', 'ambush', 'fresh', 'hurt', 'alone', 'calm', 'miss', 'missAll', 'unspent', 'laced', ...STATUS_IDS]));
 const SCALES = ['', 'soak', 'held', 'barrier', 'missing', 'far', 'hits', 'burning'];
 
 // ---- building a spec from an ability and its upgrades ----------------------------------------
@@ -1747,7 +1747,8 @@ function condOk(m, e, c, tgt, info, cond = e.if) {
     case 'alone': return !m.nearestHostile(p, p.x, p.y + 1, p.z, 6, m.players.concat(m.monsters).filter((u) => u.id === c.carried));
     case 'calm': return m.time - p.lastAttack >= 1;
     case 'laced': return !!tgt && hasStatus(tgt, 'poison') && tgt.st[STATUS_IDS.indexOf('poison')].n >= 5;
-    case 'miss': return !tgt && !(c.cast && c.cast.struck);
+    case 'miss': return !tgt;
+    case 'missAll': return !tgt && !(c.cast && c.cast.struck);
     case 'unspent': return (p.revealT ?? -99) < ((c.cast && c.cast.born) || 0);
     case 'far': return !!tgt && Math.hypot(tgt.x - p.x, tgt.z - p.z) >= 25;
     case 'still': return p.vx * p.vx + p.vz * p.vz < 1;

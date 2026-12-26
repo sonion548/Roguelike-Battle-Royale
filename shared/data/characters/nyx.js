@@ -45,7 +45,7 @@ export default {
           1: [
             { id: 'held', name: 'Held Breath', desc: 'A knife you held back flies nearly twice as fast, passes through everyone in its way and deals 20% more.', mods: { set: { 'patient.set.pierce': 9, 'patient.mul.speed': 1.8 }, mul: { 'patient.mul.dmg': 1.2 } } },
             { id: 'driven', name: 'Driven In', desc: 'A knife you held back sticks in the wound for 4s. The next one that hits drives it in for 70% extra damage.', mods: { onHit: [{ do: 'dmg', dmg: 0.7, use: 'stuck' }], push: { 'patient.onHit': [{ do: 'mark', id: 'stuck', max: 1, dur: 4 }] } } },
-            { id: 'thread', name: 'On a Thread', desc: 'A throw that hits nobody is jerked back on its thread: the next one counts as held back for a second.', mods: { onEnd: [{ do: 'ready', slot: 0, if: 'miss', perCast: 1 }] } },
+            { id: 'thread', name: 'On a Thread', desc: 'A throw that hits nobody is jerked back on its thread: the next one counts as held back for a second.', mods: { onEnd: [{ do: 'ready', slot: 0, if: 'missAll', perCast: 1 }] } },
           ],
           2: [
             { id: 'fan', name: 'Open Fan', desc: 'When you hold back you throw five knives in a wide fan, each at half damage. Deadly up close.', mods: { set: { 'patient.set.count': 5, 'patient.set.spread': 34 }, mul: { 'patient.mul.dmg': 0.5 } } },
