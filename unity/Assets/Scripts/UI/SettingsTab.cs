@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -75,11 +76,12 @@ namespace Game
 
     public sealed class SettingsTab : MenuTab
     {
-        readonly Label _account;
-        readonly CutButton _upgrade;
-        readonly VisualElement _password;
+        readonly Label _account, _message, _secret;
+        readonly CutButton _upgrade, _signOut, _others, _delete;
+        readonly VisualElement _named, _devices, _secretBox;
         readonly TextField _old, _new;
-        readonly Label _message;
+        CutButton _asked; // waits for a second press
+        string _askedCaption;
 
         public SettingsTab(UiContext context) : base(context, "records")
         {
@@ -90,23 +92,40 @@ namespace Game
             Ui.Text(scroll, "Account", "h3 spaced");
             _account = Ui.Text(scroll, "", "text muted");
 
-            _password = Ui.Box(scroll, "row password-row");
-            var a = Ui.Box(_password, "column grow");
+            _named = Ui.Box(scroll, "column");
+            var row = Ui.Box(_named, "row password-row");
+            var a = Ui.Box(row, "column grow");
             _old = Ui.Field(a, "Current password", 128, true);
-            var b = Ui.Box(_password, "column grow");
+            var b = Ui.Box(row, "column grow");
             _new = Ui.Field(b, "New password", 128, true);
-            Ui.Button(_password, "Change", ChangePassword, "small");
+            Ui.Button(row, "Change", ChangePassword, "small");
             _message = Ui.Text(scroll, "", "text small");
+            _secretBox = Ui.Box(scroll, "row account-actions");
+            _secret = Ui.Text(_secretBox, "", "secret-code");
+            Ui.Button(_secretBox, "Copy", () => context.Services.Bridge.Copy(_secret.text), "small");
 
-            var row = Ui.Box(scroll, "row account-actions");
+            row = Ui.Box(scroll, "row account-actions");
             _upgrade = Ui.Button(row, "Create an account", () => context.Root.Get<AuthScreen>("auth").AskUpgrade(), "primary small");
-            Ui.Button(row, "Sign out", () => context.Actions.SignOut(), "small");
+            _signOut = Ui.Button(row, "Sign out", SignOut, "small");
+            _delete = Ui.Button(row, "", DeleteAccount, "small");
+
+            var safety = Ui.Box(_named, "column");
+            Ui.Text(safety, "Recovery code", "h3 spaced");
+            Ui.Text(safety, "The code sets a new password if you forget yours. Enter your current password above to get a new one; the old code then stops working.",
+                "text small muted");
+            row = Ui.Box(safety, "row account-actions");
+            Ui.Button(row, "Make a new code", NewCode, "small");
+            Ui.Text(safety, "Signed in on", "h3 spaced");
+            _devices = Ui.Box(safety, "column");
+            _others = Ui.Button(safety, "Sign out everywhere else", EndOthers, "small end");
         }
 
         public override void OnOpen()
         {
             Context.Stage.Frame(1.9f, 5f);
-            _message.text = "";
+            _old.value = _new.value = "";
+            Say("");
+            LoadDevices();
         }
 
         public override void Refresh()
@@ -116,18 +135,126 @@ namespace Game
                 ? $"You play as {p.name}. A guest's progress is lost when this browser forgets it. An account keeps it."
                 : $"Signed in as {p.name}.";
             _upgrade.Show(p.guest);
-            _password.Show(!p.guest);
+            _named.Show(!p.guest);
+            Calm();
+            _delete.Caption.text = p.guest ? "Delete this guest" : "Delete account";
+        }
+
+        void Say(string text, string code = "")
+        {
+            Calm();
+            _message.text = text;
+            _secret.text = code;
+            _secretBox.Show(code.Length > 0);
+        }
+
+        // The first press asks, the second one does it.
+        bool Sure(CutButton button, string question, string warning)
+        {
+            if (_asked == button)
+            {
+                Calm();
+                return true;
+            }
+            Say(warning);
+            _asked = button;
+            _askedCaption = button.Caption.text;
+            button.Caption.text = question;
+            return false;
+        }
+
+        void Calm()
+        {
+            if (_asked != null) _asked.Caption.text = _askedCaption;
+            _asked = null;
+        }
+
+        void SignOut()
+        {
+            if (Session.Profile.guest && !Sure(_signOut, "Sign out and lose it?", "Nobody can sign in to a guest again. Create an account first to keep your progress.")) return;
+            Context.Actions.SignOut();
+        }
+
+        void DeleteAccount()
+        {
+            bool guest = Session.Profile.guest;
+            if (!guest && _old.value.Length == 0)
+            {
+                Say("Enter your current password first, then press Delete account again.");
+                return;
+            }
+            if (!Sure(_delete, "Delete for good?", "This deletes your name, wins, unlocks and match history. It cannot be undone.")) return;
+            Context.Api.DeleteAccount(_old.value, (reply, error) =>
+            {
+                if (reply == null) Say(error);
+                else Context.Actions.SignOut();
+            });
         }
 
         void ChangePassword()
         {
             Context.Api.ChangePassword(_old.value, _new.value, (reply, error) =>
             {
-                _message.text = reply != null ? "Password changed. Other devices have been signed out." : error;
+                Say(reply != null ? "Password changed. Other devices have been signed out." : error);
                 if (reply == null) return;
                 _old.value = _new.value = "";
                 Session.Accept(reply);
+                LoadDevices();
             });
         }
+
+        void NewCode()
+        {
+            if (_old.value.Length == 0)
+            {
+                Say("Enter your current password first.");
+                return;
+            }
+            Context.Api.NewRecoveryCode(_old.value, (reply, error) =>
+            {
+                if (reply == null)
+                {
+                    Say(error);
+                    return;
+                }
+                _old.value = "";
+                Say("Your new recovery code. Save it now, it is not shown again.", reply.recoveryCode);
+            });
+        }
+
+        void LoadDevices()
+        {
+            _devices.Clear();
+            _others.Show(false);
+            if (Session.Profile.guest) return;
+            Context.Api.Devices((reply, error) =>
+            {
+                _devices.Clear();
+                if (reply == null)
+                {
+                    Ui.Text(_devices, error, "text small muted");
+                    return;
+                }
+                foreach (var d in reply.sessions)
+                {
+                    var row = Ui.Box(_devices, "row between setting device-row");
+                    Ui.Text(row, d.current ? $"{d.device}, this device" : $"{d.device}, last used {Day(d.lastUsedAt)}", "text");
+                    if (!d.current) Ui.Button(row, "Sign out", () => Context.Api.EndDevice(d.id, Ended), "small");
+                }
+                _others.Show(reply.sessions.Length > 1);
+            });
+        }
+
+        void EndOthers() => Context.Api.EndOtherDevices(Ended);
+
+        void Ended(ErrorReply reply, string error)
+        {
+            if (reply == null) Say(error);
+            LoadDevices();
+        }
+
+        static string Day(string iso) =>
+            DateTime.TryParse(iso, CultureInfo.InvariantCulture, DateTimeStyles.None, out var at)
+                ? at.ToString("d MMMM yyyy", CultureInfo.InvariantCulture) : "some time ago";
     }
 }

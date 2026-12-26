@@ -21,14 +21,21 @@ namespace Game
         public StatRecord[] stats = Array.Empty<StatRecord>();
     }
 
-    [Serializable] public class AuthReply { public string token; public Profile user; }
+    [Serializable] public class GuestFound { public bool found; public string name = ""; public int wins, matches, kills; public double xp; }
+    // `recoveryCode` is only sent when a new one was made; it is the one way back in without the password.
+    [Serializable] public class AuthReply { public string token; public string recoveryCode = ""; public GuestFound guest = new GuestFound(); public Profile user; }
+    [Serializable] public class DeviceRecord { public string id, device, createdAt, lastUsedAt; public bool current; }
+    [Serializable] public class DevicesReply { public DeviceRecord[] sessions = Array.Empty<DeviceRecord>(); }
     [Serializable] public class MeReply { public Profile user; public bool inMatch; }
     [Serializable] public class ErrorReply { public string error; public string msg; }
     [Serializable] public class LeaderRow { public int rank; public string name; public int wins, matches, kills, bestPlace; public double xp; }
-    [Serializable] public class LeaderReply { public string by; public int you = -1; public LeaderRow[] rows = Array.Empty<LeaderRow>(); }
+    [Serializable] public class LeaderReply { public string by; public int you = -1; public LeaderRow youRow = new LeaderRow(); public LeaderRow[] rows = Array.Empty<LeaderRow>(); }
     [Serializable] public class StatusReply { public int online, queuing, matches; }
     [Serializable] class Credentials { public string username; public string password; }
     [Serializable] class PasswordChange { public string password; public string newPassword; }
+    [Serializable] class Recovery { public string username; public string code; public string newPassword; }
+    [Serializable] class Confirmation { public string password = ""; public bool confirm = true; }
+    [Serializable] class DeviceId { public string id; }
 
     // Every REST path the client uses is in this file.
     public sealed class Api
@@ -42,8 +49,20 @@ namespace Game
         public void Guest(Action<AuthReply, string> done) => Call("POST", "/api/auth/guest", null, done);
         public void Logout() => Call<ErrorReply>("POST", "/api/auth/logout", null, (_, __) => { });
         public void Me(Action<MeReply, string> done) => Call("GET", "/api/me", null, done);
-        public void Leaderboard(string by, Action<LeaderReply, string> done) => Call("GET", $"/api/leaderboard?by={by}&limit=50", null, done);
+        public void Leaderboard(string by, string mode, string period, Action<LeaderReply, string> done) =>
+            Call("GET", $"/api/leaderboard?by={by}&mode={mode}&period={period}&limit=50", null, done);
         public void Status(Action<StatusReply, string> done) => Call("GET", "/api/status", null, done);
+
+        public void Recover(string name, string code, string fresh, Action<AuthReply, string> done) =>
+            Call("POST", "/api/auth/recover", new Recovery { username = name, code = code, newPassword = fresh }, done);
+        public void NewRecoveryCode(string password, Action<AuthReply, string> done) =>
+            Call("POST", "/api/auth/recovery-code", new Confirmation { password = password }, done);
+        public void Merge(Action<MeReply, string> done) => Call("POST", "/api/auth/merge", null, done); // the page adds the guest's token
+        public void Devices(Action<DevicesReply, string> done) => Call("GET", "/api/auth/sessions", null, done);
+        public void EndDevice(string id, Action<ErrorReply, string> done) => Call("POST", "/api/auth/sessions/end", new DeviceId { id = id }, done);
+        public void EndOtherDevices(Action<ErrorReply, string> done) => Call("POST", "/api/auth/logout-all", null, done);
+        public void DeleteAccount(string password, Action<ErrorReply, string> done) =>
+            Call("POST", "/api/auth/delete", new Confirmation { password = password }, done);
 
         public void ChangePassword(string old, string fresh, Action<AuthReply, string> done)
         {

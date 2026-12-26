@@ -70,53 +70,46 @@ def barrel(k, lod):
 
 @model('props', 'tent', 1200)
 def tent(k, lod):
-    """Hide tepee of the monster camps. Circle collider r = 1.7, h = 2.3."""
+    """Hide yurt of the monster camps: an upright wall and a low roof fill the circle collider (r = 1.7, h = 2.3)."""
     r = k.r
     n = 9
     ang = lambda i: -math.pi / 2 + 2 * math.pi * (i + 0.5) / n
-    rows = [(1.62, 0.0), (1.18, 0.72), (0.66, 1.42), (0.2, 2.02)]
-    cols = ('leather', 'fur_brown', 'leather', 'cloth_brown', 'fur_brown', 'leather', 'cloth_brown', 'leather')
-    k.add(C.lathe([(1.5, 0.0), (1.06, 0.72), (0.12, 2.0)], n, 'cloth_black', shade=0.25, phase=ang(0)))   # dark inside
-    for i in range(n - 1):                                       # the ninth panel is the doorway (-Y)
-        a0, a1 = ang(i), ang(i + 1)
+    rows = [(1.70, 0.0), (1.66, 1.15), (0.98, 1.78), (0.2, 2.22)]
+    cols = ('leather', 'fur_brown', 'leather', 'cloth_brown', 'fur_brown', 'leather', 'cloth_brown', 'leather', 'fur_brown')
+    at = lambda a, rad, z: Vector((rad * math.cos(a), rad * math.sin(a), z))
+    k.add(C.lathe([(1.56, 0.0), (1.52, 1.12), (0.9, 1.7), (0.1, 2.1)], n, 'cloth_black', shade=0.25, phase=ang(0)))   # dark inside
+    for i in range(n):
+        a0, a1, door = ang(i), ang(i + 1), i == n - 1            # the ninth panel has the doorway (-Y): roof only
 
-        def fn(u, v, a0=a0, a1=a1):
-            q = v * 3
+        def fn(u, v, a0=a0, a1=a1, door=door):
+            q = 1 + 2 * v if door else 3 * v
             j = min(2, int(q + 1e-6))
-            rad = C.lerp(rows[j][0], rows[j + 1][0], q - j)
-            z = C.lerp(rows[j][1], rows[j + 1][1], q - j)
-            a = C.lerp(a0, a1, u)
-            mid = 0.2 < u < 0.8
-            return Vector((rad * (0.93 if mid else 1) * math.cos(a), rad * (0.93 if mid else 1) * math.sin(a), z + (0.10 if v == 0 and mid else 0)))
-        p = C.sheet(fn, 2, 3, 0.05, cols[i]).jshade(r, 0.05).grad(0, 2, 0.0, 0.16)
-        for j, f in enumerate(p.f[:6]):                          # painted war band with fangs
-            if j in (0, 1):
-                p.c[j] = 'cloth_crimson'
-        k.add(p)
-        mid = (ang(i) + ang(i + 1)) / 2
-        for s in (-1, 1):
-            k.add(C.Part([(-0.13, 0, 0.30), (0.13, 0, 0.30), (0, 0, 0), (0, 0.05, 0.25)], [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)], 'bone', 0.62).scale(1.15).rot(-33, 0, 0).move(s * 0.21, -1.335, 0.50).rot(0, 0, math.degrees(mid) + 90))
-    for s, a in ((1, ang(0)), (-1, ang(n - 1))):                # folded-back door flaps
-        b = Vector((math.cos(a), math.sin(a), 0))
-        pts = [b * 1.66, b * 1.2 + Vector((0, 0, .72)), b * 0.5 + Vector((0, 0, 1.62))]
-        k.add(C.Part([pts[0], pts[0] + Vector((s * 0.42, -0.34, 0.0)), pts[1] + Vector((s * 0.2, -0.2, 0)), pts[2], pts[1], pts[0] + Vector((0, 0.06, 0)), pts[1] + Vector((0, 0.06, 0))],
-                     [f if s > 0 else f[::-1] for f in ((0, 1, 2), (0, 2, 4), (4, 2, 3), (1, 5, 2), (5, 6, 2), (2, 6, 3))], 'cloth_red', 0.55).jshade(r, 0.05))
-    cloth = list(k.parts)
-    for i in range(0, n, 2):                                   # poles cross at the top
+            m = 0.965 if 0.2 < u < 0.8 else 1
+            return at(C.lerp(a0, a1, u), m * C.lerp(rows[j][0], rows[j + 1][0], q - j), C.lerp(rows[j][1], rows[j + 1][1], q - j) + (0.07 if v == 0 and m < 1 and not door else 0))
+        k.add(C.sheet(fn, 2, 2 if door else 3, 0.05, cols[i]).jshade(r, 0.05).grad(0, 2.2, -0.04, 0.16))
+        mid = math.degrees((a0 + a1) / 2) + 90
+        # crimson valance with fangs hides the seam between wall and roof
+        k.add(C.brick(1.17, 0.07, 0.20, 'cloth_crimson', 0.02).move(0, -1.60, 0.98).rot(0, 0, mid))
+        for s in (-1, 0, 1):
+            k.add(C.Part([(-0.12, 0, 0), (0.12, 0, 0), (0, 0, -0.30), (0, 0.05, -0.06)], [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)], 'bone', 0.62).move(s * 0.36, -1.645, 0.99).rot(0, 0, mid))
+    for s in (-1, 1):                                            # two hides hang two thirds closed over the doorway
+        lo = lambda u, v, s=s: Vector((s * C.lerp(0.60, 0.16 + 0.10 * v, u), -1.66 - 0.10 * math.sin(u * 3.1) * v - 0.05 * u, 1.02 * (1 - v)))
+        q = C.sheet((lambda u, v: lo(1 - u, 1 - v)) if s > 0 else (lambda u, v: lo(u, 1 - v)), 2, 2, 0.04, 'cloth_red', back='cloth_crimson')
+        k.add(q.jshade(r, 0.05).grad(0, 1.1, -0.14, 0.08))
+    for i in range(0, n, 2):                                     # poles cross at the top
         a = ang(i) + 0.1
-        lo = Vector((math.cos(a), math.sin(a), 0)) * 1.5
-        hi = Vector((-math.cos(a) * 0.42, -math.sin(a) * 0.42, 2.72 + r.uniform(-0.15, 0.2)))
-        k.add(C.tube([lo.lerp(hi, 0.68), hi], [0.055, 0.04], 5, 'wood_light').jshade(r, 0.05))
-    k.add(C.lathe([(0.24, 1.90), (0.29, 1.98), (0.29, 2.05), (0.24, 2.12)], 7, 'rope'))
+        k.add(C.tube([at(a, 0.42, 2.02), at(a + math.pi, 0.34, 2.78 + r.uniform(-0.15, 0.2))], [0.055, 0.04], 4, 'wood_light').jshade(r, 0.05))
+    k.add(C.lathe([(0.25, 2.12), (0.31, 2.19), (0.31, 2.26), (0.25, 2.33)], 7, 'rope'))
     for s in (-1, 1):                                            # great tusks guard the doorway
-        k.add(C.tube([(s * 0.78, -1.46, -0.02), (s * 0.98, -1.62, 0.55), (s * 0.86, -1.62, 1.15), (s * 0.42, -1.42, 1.62)], [0.17, 0.15, 0.10, 0], 6, 'bone').grad(0, 1.6, -0.12, 0.2).jshade(r, 0.03))
-        k.add(C.cyl(0.19, 0.18, 0.16, 6, 'rope').rot(-8, 8 * s, 0).move(s * 0.82, -1.49, 0.16))
+        k.add(C.tube([(s * 0.80, -1.58, -0.02), (s * 0.98, -1.74, 0.55), (s * 0.86, -1.76, 1.15), (s * 0.42, -1.70, 1.62)], [0.17, 0.15, 0.10, 0], 6, 'bone').grad(0, 1.6, -0.12, 0.2).jshade(r, 0.03))
+        k.add(C.cyl(0.19, 0.18, 0.16, 6, 'rope').rot(-8, 8 * s, 0).move(s * 0.84, -1.61, 0.16))
     for i in range(1, n - 1):                                    # pegs
-        k.add(C.cyl(0.05, 0.035, 0.22, 4, 'bone').rot(0, 14, math.degrees(ang(i))).move(1.66 * math.cos(ang(i)), 1.66 * math.sin(ang(i)), 0))
+        a = ang(i)
+        k.add(C.cyl(0.05, 0.035, 0.22, 4, 'bone').rot(0, 14, math.degrees(a)).move(1.74 * math.cos(a), 1.74 * math.sin(a), 0))
     sk = [C.lathe([(0.05, -0.16), (0.1, -0.13), (0.15, 0.02), (0.11, 0.13), (0, 0.17)], 6, 'bone', phase=0.52, shade=0.6).scale(1, 0.85, 1)]   # skull over the door
     for s in (-1, 1):
         sk += [C.box((0.07, 0.06, 0.07), 'coal', shade=0.2).drop('+y').move(s * 0.06, -0.095, 0.02), C.tube([(s * 0.1, 0, 0.08), (s * 0.28, -0.02, 0.16), (s * 0.32, -0.04, 0.34)], [0.05, 0.035, 0], 4, 'horn')]
-    k.add(*[p.scale(1.5).move(0, -0.66, 1.72) for p in sk])
+    k.add(*[p.scale(1.5).move(0, -1.56, 1.36) for p in sk])
     return dict(ao=0.5, ao_dist=0.8)
 
 

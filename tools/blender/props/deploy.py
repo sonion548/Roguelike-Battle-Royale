@@ -292,28 +292,28 @@ def snare(k, lod):
 
 @model('deploy', 'rampart', 900)
 def rampart(k, lod):
-    """Raised war barricade, about 3 m wide and 1.9 m high, front to -Y."""
+    """Rough hewn stone slabs broken out of the ground, front to -Y. Fills the shot blocker: 3.6 m wide, 2.6 m high."""
     r = k.r
-    xs = (-1.18, -0.6, 0.0, 0.6, 1.18)
-    hs = (1.32, 1.62, 1.86, 1.62, 1.32)
-    for i, (x, h) in enumerate(zip(xs, hs)):
-        w = 0.56
-        poly = [(-w / 2, 0.02), (w / 2, 0.02), (w / 2, h - 0.2), (0, h + 0.04), (-w / 2, h - 0.2)]
-        p = C.extrude(poly, 0.2, 'steel' if i == 2 else 'cloth_blue', bevel=0.09, shade=0.5).light(0.1, (0, -1, 0.5))
-        k.add(p.rot(0, 0, (x) * 14).move(x, abs(x) * 0.16, 0))
-        q = []
-        if i != 2:                                               # cream chevrons, riveted band, spiked tip
-            q += [C.extrude([(-0.2, z), (0, z - 0.16), (0.2, z), (0.2, z + 0.1), (0, z - 0.06), (-0.2, z + 0.1)], 0.05, 'cloth_cream', shade=0.6).drop('+y') for z in (0.42, 0.62)]
-        k.add(*[t.move(0, -0.115, 0).rot(0, 0, x * 14).move(x, abs(x) * 0.16, 0) for t in q],
-              C.lathe([(0.12, 0), (0, 0.3)], 4, 'brass' if i != 2 else 'gold', cap0=False, shade=0.6).scale(1, 0.75, 1).rot(0, 0, x * 14).move(x, abs(x) * 0.16, h - 0.06))
-        if i != 2:
-            k.add(C.brick(0.52, 0.06, 0.12, 'brass', 0.02).move(0, -0.12, h * 0.62).rot(0, 0, x * 14).move(x, abs(x) * 0.16, 0))
-            rivets(k, [(x + s * 0.17, abs(x) * 0.16 - 0.16, h * 0.62) for s in (-1, 1)], 'gold', 0.03)
-    k.add(C.extrude([(-0.17, 0.06), (0.0, -0.32), (0.17, 0.06), (0.1, 0.3), (-0.1, 0.3)], 0.12, 'gold', bevel=0.12).move(0, -0.14, 1.15))
-    k.add(C.lathe([(0.1, 0), (0.085, 0.05), (0, 0.08)], 6, 'e_blue', cap0=False).rot(90, 0, 0).move(0, -0.18, 1.18))
-    for x in (-0.89, -0.3, 0.3, 0.89):                          # posts behind and rubble in front
-        k.add(C.tube([(x, 0.75, 0.0), (x, 0.2, 0.95)], 0.07, 5, 'wood_dark'), C.beam(0.12, 0.12, 1.25, 'iron', 0.03, True).move(x, abs(x) * 0.16 + 0.12, 0))
-    for i in range(8):
-        s = r.uniform(0.24, 0.42)
-        k.add(C.crag(r, s, s * 0.8, s * 0.62, 5, 0.15, 'rock').rot(r.uniform(-8, 8), r.uniform(-8, 8), 0).move(-1.35 + i * 0.385, -0.24 - r.uniform(0, 0.12) + 0.1 * abs(i - 3.5) / 3.5, -0.03))
+    slabs = ((-1.42, 2.12, 0.80, -4), (-0.72, 2.36, 0.78, 2), (0.0, 2.58, 0.84, 0), (0.72, 2.30, 0.78, -2), (1.42, 2.16, 0.80, 4))
+    for i, (x, h, w, tilt) in enumerate(slabs):
+        a, b = w / 2, r.uniform(0.10, 0.22)
+        e = lambda: r.uniform(-0.03, 0.03)
+        poly = [(-a, -0.05), (a, -0.05), (a + e(), h * 0.36), (a - 0.05 + e(), h * 0.70), (a - b, h - 0.12 + e()), (0.06 + e(), h),
+                (-a + b * 0.8, h - 0.20 + e()), (-a + 0.03 + e(), h * 0.62), (-a + e(), h * 0.30)]
+        put = lambda p, x=x, tilt=tilt: p.rot(0, tilt, x * 14).move(x, abs(x) * 0.16, 0)
+        k.add(put(C.extrude(poly, 0.40, 'stone_pale' if i == 2 else 'stone' if i % 2 else 'rock', bevel=0.10, shade=0.46).jshade(r, 0.05).light(0.12, (-0.3, -0.7, 0.6)).grad(0, h, -0.10, 0.12)))
+        k.add(put(C.brick(w * 0.99, 0.07, 0.15, 'gold', 0.025, both=True).move(0, -0.22, h * 0.70)), put(C.brick(w * 0.99, 0.07, 0.11, 'brass', 0.02, both=True).move(0, -0.22, 0.42)))
+        if i != 2:                                               # a teal rune, cut deep and glowing
+            z = h * 0.47
+            k.add(put(C.extrude([(-0.15, z), (0, z - 0.24), (0.15, z), (0, z + 0.24)], 0.05, 'cloth_teal', shade=0.5).drop('+y').move(0, -0.215, 0)),
+                  put(C.extrude([(-0.07, z), (0, z - 0.12), (0.07, z), (0, z + 0.12)], 0.05, 'e_teal', shade=0.6).drop('+y').move(0, -0.235, 0)))
+    k.add(C.extrude([(-0.30, 0.10), (-0.20, -0.22), (0.0, -0.40), (0.20, -0.22), (0.30, 0.10), (0.18, 0.34), (0, 0.27), (-0.18, 0.34)], 0.13, 'gold', bevel=0.12).move(0, -0.25, 1.24))
+    k.add(C.extrude([(-0.19, 0.08), (-0.12, -0.14), (0.0, -0.25), (0.12, -0.14), (0.19, 0.08), (0, 0.17)], 0.06, 'cloth_teal', bevel=0.1).move(0, -0.32, 1.24))
+    k.add(C.lathe([(0.10, 0), (0.085, 0.05), (0, 0.08)], 6, 'e_teal', cap0=False).rot(90, 0, 0).move(0, -0.34, 1.22))
+    for x in (-1.07, -0.36, 0.36, 1.07):                         # shorter slabs lean against the back
+        k.add(C.crag(r, 0.62, 0.42, r.uniform(1.0, 1.35), 5, 0.08, 'stone_dark').rot(12, 0, x * 14).move(x, abs(x) * 0.16 + 0.34, -0.04))
+    for i in range(9):                                           # the ground it broke through
+        s = r.uniform(0.26, 0.44)
+        x = -1.6 + i * 0.4
+        k.add(C.crag(r, s, s * 0.8, s * 0.62, 5, 0.15, 'rock').rot(r.uniform(-10, 10), r.uniform(-10, 10), 0).move(x, abs(x) * 0.16 - 0.36 - r.uniform(0, 0.10), -0.03))
     return dict(ao=0.5, ao_dist=0.5)

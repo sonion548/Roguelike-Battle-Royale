@@ -1,6 +1,9 @@
 /* ---- sign in */
 .auth { padding: 0 0 0 110px; justify-content: center; }
 .auth-card { width: 560px; padding: 44px 48px; }
+.auth-heading { margin-bottom: 6px; }
+.auth-after { margin-top: 24px; }
+.secret-code { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 26px; letter-spacing: 1px; color: #F6C04D; margin: 14px 14px 14px 0; }
 
 /* ---- shell */
 .topbar { flex-direction: row; align-items: center; height: 92px; padding: 0 56px; background-color: rgba(15, 26, 32, 0.86); }
@@ -79,6 +82,8 @@
 .progress-line { margin-top: 6px; }
 .progress { width: 320px; margin-right: 14px; }
 .reward { width: 230px; align-items: flex-end; }
+.board-filters { margin: 0 14px 8px 0; }
+.device-row { margin-right: 44px; }
 .leader-row { height: 48px; padding: 0 20px; margin-right: 14px; border-bottom-width: 1px; border-color: rgba(157, 179, 181, 0.14); }
 .leader-head { color: #9DB3B5; font-size: 18px; height: 40px; }
 .leader-row.top { color: #F6C04D; }

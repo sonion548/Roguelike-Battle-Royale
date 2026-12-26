@@ -1,0 +1,116 @@
+{
+ "batch": "kits-redo",
+ "round": 5,
+ "items": [
+  {
+   "id": "upgrade/cinder_flamestep:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs cinder_flamestep:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs cinder_flamestep:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Five hits take 2.5s off, so a step every 4 to 5s instead of 7.5; 2.46 damage per second against 2.06 for the siblings. All three options win 59% of duels, 54% without.",
+   "improve": [
+    "The pause of 0.33s falls on 0.35s in the simulation, so it is 2.9 times a second; 0.3 would make 'three times' exact."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.6,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs cinder_fireball:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs cinder_fireball:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Throws enemies 2.3m up, Barrage gains 22% and the second fireball follows them up; at her own feet it carries her 5.6m without harm. Duels 63% like Slag.",
+   "improve": [
+    "With Implosion and Meteor an enemy in the middle is not lifted at all (0m, 1.5m if it stands to the side): keep the lift when the pull has nothing to pull."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 7.2,
+    "balance": 8.2,
+    "works": 6.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs cinder_fireball:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs cinder_fireball:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "2m wider, and enemies 2 to 4.5m away are drawn 2m closer; those close by take 2.63 instead of 2.1.",
+   "improve": [
+    "The enemy the ball strikes gets no bonus: 2.1 with and without it, also with Barrage (4 x 1.05) and Line Drive. That is the usual case in a duel and the one closest to the centre, so the median gain on a lone enemy is x1.00 (Combustion x1.22). Pass the centre of the blast to the direct hit too, so that bonusCore counts. Meteor is right (4.75)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 7,
+    "balance": 8.7,
+    "works": 7.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs blackjack_stand:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs blackjack_stand:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Fetches a runner from 10.5m to 1.5m, 3.29 against 1.18 damage there; finally makes the short blast land.",
+   "improve": [
+    "'Every card deals 35%': the press draws two cards, but the first deals nothing: three cards gave two hits of 0.35 in four of four hands. A ten as first card does not slow by 70% either. Let the press deal both cards' damage (one tug), or write 'The press and each further draw deal 35%'."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.1,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs blackjack_dice:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs blackjack_dice:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "A table of 4.5m radius for 5s, 0.45 per second and 0.4 more per card: 25.2 against 16.2 damage in 7s, near and far. Duels 62%, siblings 64 and 65, 58 without.",
+   "improve": [
+    "Alone in its tier it needs the enemy to stay: slow enemies on the felt by 15%."
+   ]
+  }
+ ]
+}

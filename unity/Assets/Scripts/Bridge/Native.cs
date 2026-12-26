@@ -12,6 +12,7 @@ namespace Game
         const string Lib = "__Internal";
         [DllImport(Lib)] internal static extern void GB_PageReady();
         [DllImport(Lib)] internal static extern void GB_PageStatus(string text);
+        [DllImport(Lib)] internal static extern void GB_Copy(string text);
         [DllImport(Lib)] internal static extern void GB_Reload();
         [DllImport(Lib)] internal static extern string GB_Catalog();
         [DllImport(Lib)] internal static extern int GB_HasMessage();
@@ -39,6 +40,7 @@ namespace Game
 #else
         internal static void GB_PageReady() { }
         internal static void GB_PageStatus(string text) { }
+        internal static void GB_Copy(string text) { }
         internal static void GB_Reload() { }
         internal static string GB_Catalog() => "{}";
         internal static int GB_HasMessage() => 0;

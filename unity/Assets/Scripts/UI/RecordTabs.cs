@@ -76,26 +76,43 @@ namespace Game
         static readonly string[] Keys = { "wins", "kills", "xp" };
         static readonly string[] Titles = { "Wins", "Eliminations", "Experience" };
 
-        readonly CutButton[] _buttons = new CutButton[3];
+        static readonly string[] Modes = { "all", "br", "duel" };
+        static readonly string[] ModeTitles = { "All modes", "Battle royale", "1v1" };
+        static readonly string[] Periods = { "all", "month", "week" };
+        static readonly string[] PeriodTitles = { "All time", "30 days", "7 days" };
+
+        readonly CutButton[] _buttons = new CutButton[3], _modes = new CutButton[3], _periods = new CutButton[3];
         readonly ScrollView _list;
         readonly Label _note;
-        int _by;
+        int _by, _mode, _period;
         int _request;
 
         public LeaderboardTab(UiContext context) : base(context, "records")
         {
             var panel = Ui.Panel(Root, "record-panel");
             Ui.Text(panel, "Leaderboard", "h1");
-            var tabs = Ui.Box(panel, "row tabs");
-            for (int i = 0; i < Keys.Length; i++)
-            {
-                int index = i;
-                _buttons[i] = Ui.Button(tabs, Titles[i], () => { _by = index; Load(); }, "tab");
-            }
+            Tabs(Ui.Box(panel, "row tabs"), _buttons, Titles, "tab", i => _by = i);
+            var filters = Ui.Box(panel, "row between board-filters");
+            Tabs(Ui.Box(filters, "row"), _modes, ModeTitles, "tab small", i => _mode = i);
+            Tabs(Ui.Box(filters, "row"), _periods, PeriodTitles, "tab small", i => _period = i);
             var head = Ui.Box(panel, "row leader-row leader-head");
             Cells(head, "", "Player", "Wins", "Matches", "Elim.", "XP");
             _list = Ui.Scroll(panel, "record-list");
             _note = Ui.Text(panel, "", "text muted");
+        }
+
+        void Tabs(VisualElement row, CutButton[] buttons, string[] titles, string classes, System.Action<int> choose)
+        {
+            for (int i = 0; i < titles.Length; i++)
+            {
+                int index = i;
+                buttons[i] = Ui.Button(row, titles[i], () => { choose(index); Load(); }, classes);
+            }
+        }
+
+        static void Mark(CutButton[] buttons, int active)
+        {
+            for (int i = 0; i < buttons.Length; i++) buttons[i].Toggle("active", i == active);
         }
 
         static void Cells(VisualElement row, string rank, string name, string wins, string matches, string kills, string xp)
@@ -118,10 +135,12 @@ namespace Game
 
         void Load()
         {
-            for (int i = 0; i < _buttons.Length; i++) _buttons[i].Toggle("active", i == _by);
+            Mark(_buttons, _by);
+            Mark(_modes, _mode);
+            Mark(_periods, _period);
             _note.text = "Loading";
             int request = ++_request;
-            Context.Api.Leaderboard(Keys[_by], (reply, error) =>
+            Context.Api.Leaderboard(Keys[_by], Modes[_mode], Periods[_period], (reply, error) =>
             {
                 if (request != _request) return; // another tab was opened meanwhile
                 _list.Clear();
@@ -135,8 +154,8 @@ namespace Game
                     var row = Ui.Box(_list, "row leader-row" + (r.name == Session.Profile.name ? " you" : r.rank <= 3 ? " top" : ""));
                     Cells(row, IntText.Get(r.rank), r.name, r.wins.ToString("N0"), r.matches.ToString("N0"), r.kills.ToString("N0"), r.xp.ToString("N0"));
                 }
-                _note.text = reply.rows.Length == 0 ? "Nobody is on the board yet. Win a match and be the first." :
-                    reply.you > 0 ? $"You are number {reply.you}." :
+                _note.text = reply.rows.Length == 0 ? "Nobody is on this board yet. Win a match and be the first." :
+                    reply.you > 0 ? $"You are number {reply.you}, with {reply.youRow.wins:N0} wins, {reply.youRow.kills:N0} eliminations and {reply.youRow.xp:N0} experience." :
                     Session.Profile.guest ? "Guests are not listed. Create an account in Settings to take part." : "Play a match to get on the board.";
             });
         }

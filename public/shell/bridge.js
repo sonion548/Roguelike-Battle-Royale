@@ -84,6 +84,11 @@ export class Bridge {
   async request(id, method, path, body) {
     const headers = { Accept: 'application/json' };
     const token = this.token();
+    // Signing in replaces a guest's token. It is kept for this visit, only to add the guest's progress to the account.
+    if (path === '/api/auth/login') this.guestToken = token;
+    if (path === '/api/auth/merge') {
+      body = JSON.stringify({ guestToken: this.guestToken || '' });
+    }
     if (token) headers.Authorization = `Bearer ${token}`;
     if (body) headers['Content-Type'] = 'application/json';
     let status = 0;
@@ -114,6 +119,10 @@ export class Bridge {
     } catch {
       console.warn('This browser blocks storage; you will have to sign in again next time.');
     }
+  }
+
+  copy(text) {
+    navigator.clipboard?.writeText(text).catch((err) => console.warn(`Copying failed: ${err.message}`));
   }
 
   connect() {

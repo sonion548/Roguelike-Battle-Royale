@@ -1,0 +1,2358 @@
+{
+ "batch": "kits-nyx",
+ "round": 1,
+ "items": [
+  {
+   "id": "ability/nyx_twinfang",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "Two cuts of 0.65, 0.91 from behind; 2.44 damage per second to the face, 3.41 to the back.",
+   "improve": [
+    "Against somebody who turns after 0.3s only 2 to 10% of her cuts land from behind: widen the rear arc from a third to about 40% of the circle, and draw it on the ground."
+   ]
+  },
+  {
+   "id": "ability/nyx_knives",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "0.58 and 1.5 after a second, the glint comes on time, 24m range.",
+   "improve": [
+    "Holding back all the time gives 1.37 to 1.5 damage per second, spamming 1.38 to 1.48: raise the held knife to 165% so that patience pays by itself."
+   ]
+  },
+  {
+   "id": "ability/nyx_needles",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "Three needles and three doses up to about 8m (5.1 in total), one at 12m or more (1.7): a clear reason to get close.",
+   "improve": [
+    "Say in the text that the fan is narrow enough for all three only within about 8m."
+   ]
+  },
+  {
+   "id": "ability/nyx_thread",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "The dagger sticks, the second press lands her 1.4m behind the enemy, or on the spot where the dagger fell (24m).",
+   "improve": [
+    "Show the seconds left on the thread itself, for instance by letting it fray and turn from silver to red."
+   ]
+  },
+  {
+   "id": "ability/nyx_shadowstep",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9.3,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "Lands 1.4m behind the enemy aimed at, otherwise on the aim point up to 12m away.",
+   "improve": [
+    "A foe that turns within 0.3s leaves room for one cut from behind (0.91, then 0.65): show the turn of the camera a little faster so that both cuts land."
+   ]
+  },
+  {
+   "id": "ability/nyx_smoke",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "8.1m of roll, 4.2s hidden when she waits, first attack 0.91 instead of 0.65.",
+   "improve": [
+    "Beyond 5.5m she is invisible, nearer she is not: put that into the text or the tooltip of the status."
+   ]
+  },
+  {
+   "id": "ability/nyx_vanish",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "Both cuts of the opening attack deal 1.43, only on the first enemy; 5s hidden.",
+   "improve": [
+    "The 5.5m within which enemies still see her are not mentioned anywhere: add 'Enemies within 5m still see a shimmer'."
+   ]
+  },
+  {
+   "id": "ability/nyx_double",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "59.4 instead of 46.7 damage over 14s; repeats knives from its own place, trades places once.",
+   "improve": [
+    "Against a strafing enemy its 3m blades miss half of the time: let the shadow step up to 2m towards the enemy when it cuts."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 7.1,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.87 extra damage per second on a turned back, up to 8 wounds.",
+   "improve": [
+    "Worth +1% against an enemy that turns after 0.3s (2.39 to 2.37 per second) and +3% in the median build, duels 23% against 22% without it. Give each wound 20% over 4s, or let cuts into slowed, rooted and stunned enemies bleed too."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Leaps from up to 7.4m and lands both cuts where the plain attack hits nothing.",
+   "improve": [
+    "Mark the enemy in leap range with a small ring while the leap is ready."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Works on somebody who faces her: 6.8 of 8s with 25% slow on the enemy and 25% speed on her.",
+   "improve": [
+    "Show the stolen steps as a thread running from the enemy to her feet."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "The hit after six cuts deals 0.9 extra, or 2.0 from behind; +18% in front, +29% behind.",
+   "improve": [
+    "Show the open gap on the enemy as a visible crack, so that she can wait for the moment and step behind it."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 7.1,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "46% of maximum health in 8s of cuts into a turned back.",
+   "improve": [
+    "Against an enemy that turns after 0.3s it heals 2% of maximum health in 16s: all or nothing. Heal 0.4% for cuts from the front and 1.2% from behind."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "The fourth attack silences for 1.5s, then a pause of 5s; works from the front.",
+   "improve": [
+    "The count goes on during the pause, so that the next silence comes after 6.6s, not 5s: hold the counter at three until it is ready."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "12% health and the utility are back the moment the enemy falls below half; duels 25% against 19%.",
+   "improve": [
+    "Give it a signal: a red ring on enemies between 50 and 60% health."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 6.8,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "The first frontal cut carries her behind the enemy, the second deals 1.07.",
+   "improve": [
+    "Against an enemy that turns after 0.3s it adds 3% (2.44 to 2.37 per second); Bitter Edge adds 40%. Duels 20% to 30%. Carry her behind every 2.5s and let the enemy's turn slow down for 0.5s, or make the bonus 45%."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "3.33 against 2.37 damage per second from any side, and it feeds every poison upgrade of the needles.",
+   "improve": [
+    "Make its 8% doses look different from needle doses: with five of those it only refreshes them."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.3,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Two cuts grow to five, lost after 2s; clear build up.",
+   "improve": [
+    "5.44 damage per second against 4.03 (The Other Side) and 3.48 (Flicker): the best sustained choice in all 27 builds. Stop at four cuts, or let every missed attack cost one."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "The shadow repeats at 0.45 a cut, always from behind; the best partner for wounds and Stolen Breath. Duels 37% against 21%.",
+   "improve": [
+    "Let the shadow's cuts at the target's far side also hit somebody standing there; now they are measured from her own place."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_twinfang:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_twinfang:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Every fourth attack deals 1.69 a cut, and it starts the hiding effects of her other abilities.",
+   "improve": [
+    "She is really hidden for 0.4 of the 1.5s when the button is held. Let her cuts wait for a new press when Flicker has just hidden her."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Pierces, 80% faster, 1.8 damage; +50% against somebody running away.",
+   "improve": [
+    "Add a line of wind along the whole path, because the point is hitting two in a row."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.7 extra from the next knife, +43% when she alternates.",
+   "improve": [
+    "With Open Fan up close the five knives drive each other in (4.29 against 2.25 per second): mark the enemy only once per throw."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 9,
+    "clarity": 7.4,
+    "balance": 4.8,
+    "works": 6.6
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "A miss is made good at once; pleasant when learning to aim.",
+   "improve": [
+    "Two faults. The knife that is 'ready' also passes the 3s stage of The Long Wait: 6.58 damage per second by throwing every other knife at the floor, against 1.38. And with Open Fan one of five knives always misses, so holding the button throws a held fan every 0.42s: 5.06 against 1.44, or 16.45 with all three. Set the timer to 'just held back' (patient.after, not 30s) and count a miss only if no knife of the throw hit anybody."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.6,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "2.25 against 1.5 damage per second within 3m.",
+   "improve": [
+    "At 8m it halves the held knife (0.75 instead of 1.5), which the text only hints at: write 'At range only one or two of them hit', or narrow the fan from 34 to 24 degrees."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.5s without secondary and special, from 24m, once every 5s for each enemy.",
+   "improve": [
+    "Show the five seconds as a crossed-out tongue above the enemy that fades."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Speed and a small barrier at the glint, once per wait; the best of its tier in duels (52%, others 48 and 45).",
+   "improve": [
+    "The barrier of 3% is about 6 points: make it 4% so that it can be seen in the bar."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "A runner got 4.9m from where he stood when the knife left, 4.0m from the spot where it struck.",
+   "improve": [
+    "Draw the ring of 4m on the ground for both sides."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "One held knife, then two seconds of throwing: 2.0 against 1.48 damage per second, a real rhythm.",
+   "improve": [
+    "Count down the two seconds at the crosshair."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "50% more on a turned back and 0.6s off the utility for each throw; +11% in the median duel scene.",
+   "improve": [
+    "An enemy that faces her gives nothing at all: also count enemies struck within 1s after she used her utility."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Two stages that can be felt; the third second pays 6.1 in one knife through everyone.",
+   "improve": [
+    "Duels 70% against 48 and 63 for the siblings: 2.7 times for the last stage is enough. (The loop with On a Thread is the thread's fault, see there.)"
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.2,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Eight knives, 4.8 damage on the press of the utility, wherever she goes.",
+   "improve": [
+    "Show the number of knives in the enemy next to the utility button."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 6.8,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_knives:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_knives:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Each held knife hides her again and the next deals 2.85.",
+   "improve": [
+    "It feeds itself without a pause: at 8m she is invisible for 90% of a whole fight and deals 2.74 per second, twice the plain knives and more than The Long Wait held for one second (2.36). Her other hiding effects rest 10s (Encore) or need three hits (Flicker). Add a pause of 4s."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "All three on one enemy root it for 0.8s, at 6m and at 8m; not at 12m.",
+   "improve": [
+    "A needle that is still missing could be shown as three dots over the enemy."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "7s of poison overlap with the next throw: 1.49 against 1.06 damage per second.",
+   "improve": [
+    "It does nothing in a duel in which primary hits already refresh the poison (Keep It Flowing): let doses beyond the fifth add 1s."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "5.6m away from the aim; best of its tier in duels (43%, others 36).",
+   "improve": [
+    "Allow holding a movement key to choose the side she jumps to."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1s stun on anybody unhurt for 3s, the poison afterwards does not repeat it.",
+   "improve": [
+    "Mark enemies that have not been hurt for 3s, now she has to guess."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Heals for 60% of the poison: about 0.3 per second from three doses, 1.1 lifes in 20s of a whole fight.",
+   "improve": [
+    "Let small drops run from the enemy to her so that both see where the health comes from."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Missed needles lie about 1.7m apart and prick for the same 0.7 and a dose.",
+   "improve": [
+    "At 12m and more two of three always miss; let the ground needles lean towards the nearest enemy path by lying 1m apart."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.8 on the second press and a tug of 2.8m, right into reach of the blades.",
+   "improve": [
+    "With Nest of Vipers twelve barbs come out at once for 7.2: limit it to six barbs."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.2,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.8 for each secondary, utility and special of a poisoned enemy; the enemy has to think.",
+   "improve": [
+    "Duels 39% against 40 and 43: tell the enemy with an icon on his buttons, otherwise he never learns why he pays."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "4.92 against 3.39 damage per second with blades and needles together.",
+   "improve": [
+    "Show five dots of poison over the enemy, because the effect changes at the fifth."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 5.4,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Vipers that turn back four times look and feel great, and the text is exact.",
+   "improve": [
+    "Twelve bites land at 6m, at 20m and on a strafing runner alike: 11.4 damage a throw against 5.1, no aim needed. Duels 69% against 39 and 43 for the siblings (34 without), crowds +5.1 per second against Walking Plague's +1.6, which is meant for crowds. With Barbed Thread one press adds another 7.2. Two bites each at 60% of the last, or speed 13 so that they can be outrun."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Eight ticks of 0.35 on the carrier and on everybody within 3.5m, a lone enemy too (7.9 a throw).",
+   "improve": [
+    "Duels 39% against 34 without it: give 45% to enemies next to the carrier, so that it is the crowd choice."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_needles:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_needles:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "4.55 against 3.39 damage per second and reach for the blades: 2.19 at 9m.",
+   "improve": [
+    "A weak dose refreshes five strong ones: say so, or it looks like an error."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.3 after 3s if she stays; also 5.9s with a longer thread.",
+   "improve": [
+    "It asks her not to do what tiers 2 and 4 pay for. Let the dagger do 65% as well when she does follow."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Hit and followed at 33m, 5.6s after the throw.",
+   "improve": [
+    "Show the longer range at the crosshair."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "10% of maximum health as barrier with each flight; the best of its tier in duels (34% against 29).",
+   "improve": [
+    "Let the silk be seen around her for as long as the barrier holds."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.65 of 0.8s of root measured on arrival, long enough for one attack from behind.",
+   "improve": [
+    "Works on the enemy only: let it also stop his dash if he is in one."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.3 on arrival, plain and reliable.",
+   "improve": [
+    "Say that it also counts for Unravel's target, or give it a stab of its own."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Back at the start from 34m; works together with Stitching.",
+   "improve": [
+    "Show the place she would return to on the ground."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.4s hidden after arrival and 80% on the first attack.",
+   "improve": [
+    "Behind the enemy she stands within 5.5m and can be seen: let her fade fully for the first 0.5s."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Leash of 3m, 1.2 damage and silence for 2s.",
+   "improve": [
+    "Give the victim a way out: a dash breaks the thread at the cost of 40% damage."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.4s left of 8 after 3s of cuts from behind; a kill readies both.",
+   "improve": [
+    "Duels 29%, as without it: also count the first primary hit after each arrival, from whatever side."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.4,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Three passes of 1.1 from side to side while nothing can touch her.",
+   "improve": [
+    "She ends in front of the enemy; end the last pass behind it."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "2.6 out of everyone, three enemies in a line took it.",
+   "improve": [
+    "Duels 36% against 39 and 44: keep the 2.6, and let every enemy pierced shorten the cooldown by 1s."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_thread:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_thread:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_thread:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "3.5s instead of 8, 1.46 a cut after each arrival; best of its tier in duels (44%).",
+   "improve": [
+    "Show the empowered cut on her blades."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "3s instead of 6 when stepping within 0.6s of being hurt, tested with a real hit.",
+   "improve": [
+    "A short glint on the button while the 0.6s run."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "50% more on both cuts after a step, +6% over a whole fight.",
+   "improve": [
+    "Light the blades for the two seconds."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.9 on both enemies between start and end.",
+   "improve": [
+    "Draw the line of the cut while aiming."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "2s off for the first cut after each step, so about 4s between steps.",
+   "improve": [
+    "Show the two seconds jumping off the button."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.6s of stun on arrival, once in 8s per enemy; does not stack with Taken.",
+   "improve": [
+    "The pause per enemy is invisible: a small bell over those who can be stunned again."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "5% plus 4% each; four poisoned enemies count as three (17%).",
+   "improve": [
+    "Show the count of bitten enemies in range at the button."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.9 where she arrived, 0.8s later; also after Taken, where the enemy is stunned in it.",
+   "improve": [
+    "Alone it is easy to walk out of: draw her outline there for the 0.8s so that she can plan it."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "68% of all cuts count as from behind against somebody who turns, +36% damage; the key to all her back upgrades.",
+   "improve": [
+    "'20% extra primary damage' is 0.2 per cut: write '20% damage more per hit'."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "12% barrier and 1.5s hidden with nobody near; best of its tier in duels (42%).",
+   "improve": [
+    "Show the 6m ring at the aim point while it is held."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.2,
+    "clarity": 7.8,
+    "balance": 7.2,
+    "works": 8.6
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Stepping to and fro four times works and is unlike anything else in her kit.",
+   "improve": [
+    "'Every arrival cuts' is not true: the first arrival, the one next to the enemy, cuts nobody. Five presses at 10m gave 1.8 in all; Taken gives 1.8 and a stun with one. Duels 34 and 36% against 48/45 and 39/46, level with no upgrade at all (33/41). Run the same cut in onEnd of the first step."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Four cuts of 1.46 instead of 0.91, still hidden after the first two.",
+   "improve": [
+    "With Clean Exit it covers the same moment: let that one add its time to the 2.5s."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.4,
+    "distinct": 9.3,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/n9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tr.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_shadowstep:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_shadowstep:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Dragged the enemy 10m, 1.8 damage, 0.85s of stun with its back to her.",
+   "improve": [
+    "Show which enemy would come along before she presses."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "6.4 instead of 4.4s, 6m of radius, wider on the Ghost Road too.",
+   "improve": [
+    "Fights show no gain when she attacks at once; let the edge of the cloud hide shots coming from inside."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "2.75 damage to somebody who stays in the cloud, +70% for the crowd scene.",
+   "improve": [
+    "Tint the cloud green, so that enemies know which one it is."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "4s more off the cooldown when she waits in the cloud.",
+   "improve": [
+    "Waiting four seconds is a high price in a fight: also give it for the first second after she has attacked."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 7.8,
+    "balance": 8,
+    "works": 6.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Two clouds, two places to hide, both hide her.",
+   "improve": [
+    "The start cloud knows none of her other upgrades. With Knife in the Dark an attack out of it deals 0.91, not 1.49 a cut; with House of Smoke it reveals her; with Make Ready it recharges nothing; with Billowing it stands 4s, not 6s. Push every onEnd.0 change to onCast.0 as well."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "20% of maximum health over a cloud.",
+   "improve": [
+    "Show the healing on her silhouette."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.7s of root for whoever enters, again with the next cloud.",
+   "improve": [
+    "The pause is 8s per enemy, not per cloud: tie it to the zone, for the case of a shortened cooldown."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 8.7
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.49 instead of 0.91 a cut.",
+   "improve": [
+    "Only out of the cloud at the end of the roll: see Two Clouds and Ghost Road."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "The cloud follows her for its whole life; best of its tier in duels (39%).",
+   "improve": [
+    "A cloud that follows gives her place away: let a faint second one stay behind."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Back where the roll ended, 6% health.",
+   "improve": [
+    "Show that place with a wisp that only she sees."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "7.15s hidden while attacking, every cut 0.91; best of its tier in duels (49%).",
+   "improve": [
+    "With Everything at Once each attack also throws two free needle volleys (8.2 per second): solve it there with a pause."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "16 knives, 7.4 damage in 5s, with or without her.",
+   "improve": [
+    "Make the shadows leave the cloud on different sides."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8,
+    "balance": 8.5,
+    "works": 7.6
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_smoke:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_smoke:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "16.7m, 2.0 through everybody, hides her along the whole way.",
+   "improve": [
+    "The smoke along the way knows only Billowing: with Knife in the Dark a cut out of it deals 0.91, not 1.49; Itching Powder poisons nobody there, Catch Your Breath heals nothing. Copy onEnd.0.onAlly and onTick into the trail with `with`."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.93 a cut after 3s, 2.54 after 7s.",
+   "improve": [
+    "Let the blades glow brighter with each second."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "About 4% a second while hidden, 15% after 3s.",
+   "improve": [
+    "Heal 6% for the last second, a reason to stay."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Three doses within 4m, 3.3 damage, and it does not use up her ambush.",
+   "improve": [
+    "The burst also deals 30% damage, which the text does not mention."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9.1,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "5.5s left instead of 14 after 8s if she did not attack.",
+   "improve": [
+    "Duels 33%, as without it, against 39 and 40: also give 8% health at the end."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "2.0 over 5s after an attack out of hiding, by any of her attacks.",
+   "improve": [
+    "Show the deep wound as larger than ordinary bleeding."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "11 instead of 23 damage taken while hidden, slows fall off within half a second.",
+   "improve": [
+    "Show a ripple when something is taken off."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Hidden again a second later, 1.3 a cut, once in 10s.",
+   "improve": [
+    "Let the second be heard, she attacks out of it by mistake otherwise."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.35s of stun from the front, 1.3s from behind.",
+   "improve": [
+    "Mark the rear arc on the enemy while she is hidden."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 7,
+    "balance": 8.7,
+    "works": 7.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Secondary and utility are ready at once, 28 cuts instead of 22 in 6s.",
+   "improve": [
+    "'The attack that ends it' is only true for the primary: if she ends Vanish with the needles, which this very upgrade has just readied, she gets no attack speed at all. Add the same onHit to slot 1, as Twist, Encore and Blindside do."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 8.9,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Six cuts of 1.43, hidden for the first two attacks; best in duels (52%).",
+   "improve": [
+    "Show the two attacks left as two eyes over the button."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "9s off and 1.82 a cut; kills ready it.",
+   "improve": [
+    "Duels 41% against 52 and 48: 80% instead of 60%."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 6.7,
+    "works": 8.4
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_vanish:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_vanish:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Two volleys with the opening cut: 10.2 damage, a real finisher.",
+   "improve": [
+    "No pause, unlike Encore (10s) and Paid in Full (5s), so every other way to hide feeds it: with House of Smoke 8.2 damage per second for 7s from the primary button alone (3.3 without), with vipers 12.4, with Flicker 6.7 against 3.6. The three together win 72% of duels, House of Smoke alone 45%. Add icd 5 to both throws."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Four trades, 3% each.",
+   "improve": [
+    "Show the trades left as marks on the shadow."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "4.0 more damage over 8s and a slow of 25% within 3.5m.",
+   "improve": [
+    "Draw the cold as frost on the ground up to the exact edge."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:1 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:1 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Monsters turn to it, 10% health at the end.",
+   "improve": [
+    "Players ignore it: let enemy shots stop at it as well."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "4 to 6 more damage in 14s, vipers as well.",
+   "improve": [
+    "With slow secondaries it comes once: let the shadow's one arrive 0.3s later from the other side."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "1.7 at both ends, four times with Revolving Door.",
+   "improve": [
+    "Show both circles while the trade is possible."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:2 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:2 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "12% barrier and everything harmful off.",
+   "improve": [
+    "Leave the ailments visibly on the shadow, for the joke of it."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.4,
+    "balance": 8.7,
+    "works": 8.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Makes up for the main weakness: 29.6 against 20.5 on a strafing enemy; duels 44% against 30.",
+   "improve": [
+    "'Stays right behind it' fails against somebody who sprints: 9.7m/s against its 8, 7m behind after 4s. Speed 10."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9.3,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "40.5 against 30.3 on somebody who stands.",
+   "improve": [
+    "Only 23.5 against 20.5 on a strafing enemy: also give its blades 1m more reach."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:3 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:3 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "0.91 a cut for 6s after the shadow is gone.",
+   "improve": [
+    "Duels 31% against 30 without it: let a third press call it home early."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Three at 35%; 39.2 against 30.3 damage on a still enemy, trades go round. Duels 47% against 35.",
+   "improve": [
+    "Let the triangle turn towards the enemy so that two of three reach it."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "28.2 against 20.5 on a strafing enemy, the best of its tier there; 1.1 per second up to 16m.",
+   "improve": [
+    "Duels 35%, as without it: lead moving targets with its throws."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_double:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/w1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/tier.mjs nyx_double:4 (27 builds of the other tiers)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/fight.mjs nyx_double:4 600 (bot duels, paired seeds, random full builds)"
+   ],
+   "good": "Two trades, each with 2s hidden and 150% on the next attack.",
+   "improve": [
+    "Break a mirror at the place she left, for enemies to look at."
+   ]
+  },
+  {
+   "id": "mastery/nyx",
+   "type": "mastery",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic5/p8.mjs",
+    "node tools/bench/duels.mjs nyx 16"
+   ],
+   "good": "1.27 instead of 0.91 on the next attack, again after 5s; 3s off the utility and 40% speed for a kill.",
+   "improve": [
+    "Three effects in one: tie the critical chance to hits from behind (12%), so that it tells one story."
+   ]
+  }
+ ]
+}

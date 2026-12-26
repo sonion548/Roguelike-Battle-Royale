@@ -449,7 +449,7 @@ def leaflet(a, ln, w, rise, color='leaf'):
     return p.rot(0, 0, math.degrees(a))
 
 
-@model('props', 'flower', 110)
+@model('props', 'flower', 130)
 def flower(k, lod):
     """Two double star flowers and a bud from one root in a rosette of leaves; all petals closed."""
     r = k.r
@@ -472,7 +472,7 @@ def flower(k, lod):
             a = math.radians(i * 90 + 36)
             e, t = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
             q = [e * s * 0.10 - t * s * 0.26 + Vector((0, 0, 0.045)), e * s * 0.10 + t * s * 0.26 + Vector((0, 0, 0.045)), e * s * 0.60 + Vector((0, 0, 0.115))]
-            g = C.Part(q + q, [(0, 2, 1), (3, 4, 5)], c)
+            g = C.Part(q + [v + e * 0.004 - Vector((0, 0, 0.004)) for v in q], [(0, 2, 1), (3, 4, 5)], c)   # the back lies just behind
             g.s = [[0.62, 0.95, 0.62], [0.35, 0.5, 0.35]]
             p.join(g)
         p.join(C.lathe([(s * 0.27, 0.04), (0, 0.125)], 3, cc, cap0=False, shade=0.68))

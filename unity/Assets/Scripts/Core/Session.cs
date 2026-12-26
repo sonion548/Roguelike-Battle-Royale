@@ -43,6 +43,12 @@ namespace Game
             Changed?.Invoke();
         }
 
+        public void Update(Profile profile)
+        {
+            Profile = profile;
+            Changed?.Invoke();
+        }
+
         // Tries the token from the last visit.
         public void Resume(Action<bool, string> done)
         {

@@ -29,10 +29,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 757716965006803976}
+  - {fileID: 1858388313782092246}
   m_Father: {fileID: 2359776387776317805}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &738157846898894792
+--- !u!1 &2762759753271578291
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -40,8 +40,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 757716965006803976}
-  - component: {fileID: 5978067364717845545}
+  - component: {fileID: 1858388313782092246}
+  - component: {fileID: 6713062925080367145}
   m_Layer: 0
   m_Name: Far
   m_TagString: Untagged
@@ -49,13 +49,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &757716965006803976
+--- !u!4 &1858388313782092246
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 738157846898894792}
+  m_GameObject: {fileID: 2762759753271578291}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: 0}
@@ -64,13 +64,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5660342164167371656}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!137 &5978067364717845545
+--- !u!137 &6713062925080367145
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 738157846898894792}
+  m_GameObject: {fileID: 2762759753271578291}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -130,8 +130,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 1347217370570590447}
   m_AABB:
-    m_Center: {x: -0.00021702051, y: -0.015412033, z: 0.54589593}
-    m_Extent: {x: 0.5744292, y: 0.5383732, z: 0.54593825}
+    m_Center: {x: -0.00021702051, y: -0.015412033, z: 0.5907501}
+    m_Extent: {x: 0.5744292, y: 0.5383732, z: 0.59079254}
   m_DirtyAABB: 0
 --- !u!1001 &2825205445163904646
 PrefabInstance:

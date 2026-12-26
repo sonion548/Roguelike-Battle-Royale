@@ -58,6 +58,12 @@ export class Sandbox {
       return body({ by: 'wins', you: 4, rows: NAMES.map((name, i) => ({ rank: i + 1, name: i === 3 ? 'Sandbox' : name, wins: 61 - i * 5, matches: 240 - i * 13, kills: 1310 - i * 97, xp: 184000 - i * 14100, bestPlace: 1 })) });
     }
     if (path.startsWith('/api/status')) return body({ online: 23, queuing: 4, matches: 3 });
+    if (path === '/api/auth/sessions') {
+      const at = new Date().toISOString();
+      return body({ sessions: ['Chrome on Windows', 'Safari on iPhone', 'Firefox on Linux'].map((device, i) => ({ id: `s${i}`, device, current: !i, createdAt: at, lastUsedAt: at })) });
+    }
+    if (path === '/api/auth/recovery-code') return body({ recoveryCode: 'QK4T7-9XWMB-2HCRE-V8NAP' });
+    if (/register|upgrade|recover$/.test(path)) return body({ token: 'sandbox', recoveryCode: 'QK4T7-9XWMB-2HCRE-V8NAP', guest: { found: false }, user: this.profile() });
     if (path.startsWith('/api/me')) return body({ user: this.profile(), inMatch: false });
     return body({ error: 'sandbox', msg: 'This name and password do not match an account.' }, 401);
   }
