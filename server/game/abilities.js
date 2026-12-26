@@ -171,6 +171,8 @@
 //
 // ZONE object (trail and effect 'zone'): { zone, r 3, delay 0, dur 3, tick 0.5, dps 0, dmg 0, heal 0, pull 0, onTick, onAlly,
 //   withYou, grow, blocks, rim, knock, knockUp }. Patches of one upgrade burn an enemy once per tick, however many overlap.
+//   both (in onEnd of a dash: the same zone goes up where the dash starts), like (in trail: it works like the zone in onEnd, only r
+//   and dur are its own). Whatever changes the zone in onEnd then changes these too, and overlapping ones count once.
 //
 // ---- EFFECTS (objects in the effect lists) -----------------------------------------------------
 // A name in this list means the same everywhere: an effect or kind must not use it for something of its own (checked).
@@ -191,7 +193,7 @@
 //       (no ally / an ally near) | 'wall' | 'open' (a carried enemy hit a wall / did not) | 'carried' | 'loose' (grabbed by
 //       this leap / not) | 'behind' | 'front' (struck from behind / not) | 'patient' | 'ambush' (this attack came out of
 //       hiding) | 'fresh' (nobody hurt it for 3 s) | 'hurt' (you were hurt in the last 0.6 s) | 'alone' (no enemy within 6 m of
-//       you, but for one you brought along) | 'laced' (five doses of poison) | 'calm' (you have not attacked for 1 s) | 'miss' (it hit nobody) | 'unspent' (you have not come out of hiding
+//       you, but for one you brought along) | 'laced' (five doses of poison) | 'calm' (you have not attacked for 1 s) | 'miss' (nothing this press threw has hit anybody) | 'unspent' (you have not come out of hiding
 //       to attack since this began) | 'mark:<name>' (target has your mark) | 'self:<status>' (you have it)
 //   and: a second condition that must hold as well
 //   at: 'self' to place area effects on the caster instead of the point where it happened
@@ -279,7 +281,7 @@ export const COMMON = {
   bonusBack: 0, flip: false, patient: null,
 };
 
-export const ZONE_DEF = { zone: 'fire', r: 3, delay: 0, dur: 3, tick: 0.5, dps: 0, dmg: 0, heal: 0, pull: 0, withYou: false, grow: 0, blocks: false, rim: 0, knock: 0, knockUp: 0, onTick: [], onAlly: [], onHit: [], onEnd: [] };
+export const ZONE_DEF = { zone: 'fire', r: 3, delay: 0, dur: 3, tick: 0.5, dps: 0, dmg: 0, heal: 0, pull: 0, withYou: false, grow: 0, blocks: false, rim: 0, knock: 0, knockUp: 0, both: false, like: false, onTick: [], onAlly: [], onHit: [], onEnd: [] };
 export const ATTACK_DEF = { dmg: 0.5, every: 0.6, range: 22, projectile: 'nail', speed: 45, splash: 0, count: 1, spread: 8, pierce: 0, homing: 0, ricochet: 0, onHit: [] };
 export const AURA_DEF = { r: 6, every: 0.5, dps: 0, heal: 0, pull: 0, onTick: [], onAlly: [] };
 
@@ -506,7 +508,11 @@ export function buildSpec(ability, upgrades = []) {
   for (const k of LISTS) P[k] = compileEffects(P[k]);
   if (P.attack) P.attack = compileAttack(P.attack);
   if (P.aura) P.aura = compileAura(P.aura);
-  if (P.trail) P.trail = compileZone(P.trail);
+  if (P.trail) {
+    P.trail = compileZone(P.trail);
+    const z = P.trail.like && P.onEnd.find((e) => e.do === 'zone');
+    if (z) P.trail = { ...z, r: P.trail.r, dur: P.trail.dur, key: z };
+  }
   if (P.count !== undefined) P.count = Math.max(1, Math.round(P.count));
   return dress({ id: ability.id, slot: ability.slot, kind, cd: Math.max(0.1, root.cd), charges: Math.max(1, Math.round(root.charges)), P, K });
 }
@@ -1376,6 +1382,7 @@ function castDash(m, c) {
   if (c.echo && c.p.dash) return echoLanding(m, c);
   const d = moveDir(c, P.dir);
   const v = P.dist / P.dur;
+  for (const e of P.onEnd) if (e.both) runEffects(m, [{ ...e, withYou: false, key: e }], c, null, c.p.x, c.p.y, c.p.z, null);
   startMove(m, c, d.x * v, P.up, d.z * v, P.dur, P.up > 0 ? true : false, false);
 }
 function castLeap(m, c) {
@@ -1740,7 +1747,7 @@ function condOk(m, e, c, tgt, info, cond = e.if) {
     case 'alone': return !m.nearestHostile(p, p.x, p.y + 1, p.z, 6, m.players.concat(m.monsters).filter((u) => u.id === c.carried));
     case 'calm': return m.time - p.lastAttack >= 1;
     case 'laced': return !!tgt && hasStatus(tgt, 'poison') && tgt.st[STATUS_IDS.indexOf('poison')].n >= 5;
-    case 'miss': return !tgt;
+    case 'miss': return !tgt && !(c.cast && c.cast.struck);
     case 'unspent': return (p.revealT ?? -99) < ((c.cast && c.cast.born) || 0);
     case 'far': return !!tgt && Math.hypot(tgt.x - p.x, tgt.z - p.z) >= 25;
     case 'still': return p.vx * p.vx + p.vz * p.vz < 1;
@@ -1956,7 +1963,7 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       break;
     }
     case 'ready':
-      if (p.castAt) p.castAt[e.slot] = Math.min(p.castAt[e.slot], m.time - 30);
+      if (p.castAt) p.castAt[e.slot] = Math.min(p.castAt[e.slot], m.time - (p.specs[e.slot]?.P.patient?.after ?? 0)); // no more than that: `late` has to be waited for
       break;
     case 'ground':
       if (tgt) tgt.heavyT = Math.max(tgt.heavyT || 0, m.time + e.dur);

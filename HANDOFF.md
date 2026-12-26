@@ -189,18 +189,17 @@ Each line is about one chat. The order gets the owner a game to play with friend
 11. Duel resets: done, with a check in `sim-rules`.
 
 **C. Looks and sound**
-12. **Animations and models, 48 items** (`characters-r1.json`). New clips for the seven characters exist and are exported (planted running, crawl, real throws,
-    faster attacks), but nobody has graded them. Known faults: Cinder's Downed reaches 12 cm and Kestrel's Attack2 11 cm below the ground (limit 9). Not started: the monsters
-    (Run of golem, spitter, warlord with longer steps), gloop's colour against grass. Unknown: card_diamond's shape, Rivet's floating grip, red pouch, capes and
-    corpses on the ground: look before redoing. Then a critic for all of them and the new faces.
-13. **Props, 14 models** (`models-props-r1.json`): rocks, oak, palm, tent, watchtower, flower, grass, glider, rampart, four projectiles. The visible shape has to match the
-    collider; change the model, not the collider. Triangle limits: rocks 260, flower 110, grass 90.
-14. **Icons for all items and upgrades, models for item drops**, effects and sounds for Blackjack.
+12. **Animations and models, 48 items** (`characters-r1.json`). All seven characters have new clips, Nyx a new model, Gloop, golem, spitter and warlord new colours or
+    strides. No clip but Death goes more than 12 cm below the ground (Gloop's attack, Cinder's cape). Left: Rivet's red pouch and portrait (the glove covers his face),
+    then a critic for all of them.
+13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Waiting for the critic's second round.
+14. Icons for all items and upgrades are there. Left: **models for item drops**, effects and sounds for Blackjack.
 
 **D. Accounts and server** (`server-accounts-r1.json`, `server-matchmaking-r1.json`)
-15. Sessions, login, a recovery code instead of e-mail, deleting an account, a list of sessions, guest progress joining an account, saving progress, leaderboard,
-    rate limits, achievements storage, websocket layer, matchmaking teams, parties, late joining. Parts are done but ungraded: check the code first. `render.yaml` was the lowest item (3.5).
-16. Mastery shows the count of battle royale wins; texts name Northflank.
+15. The server side of every point in those files is written (recovery code, sessions, delete, merging a guest, boards by mode and period, late joining, load limits).
+    The client now shows it: `AuthScreen.cs` (recovery code once after signing up, "Forgot your password?", adding a guest's progress), `SettingsTab.cs` (devices, new code,
+    delete, a warning before a guest signs out), `RecordTabs.cs` (board filters). Left: critic round 2.
+16. Mastery count and Northflank texts: done.
 
 **E. Before it is finished**
 17. Critic round 2 for 38 loot, monster and system items. They were redone; no scores were written.

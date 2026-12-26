@@ -791,3 +791,14 @@ for (const [name, fn] of tests) {
 }
 if (failed) process.exit(1);
 console.log(`sim-kits: ${tests.length} behaviours ok`);
+test('Implosion: the enemy the ball strikes stands in the middle of the blast', () => {
+  const dealt = (ups) => {
+    const s = scene(ups, [[8, 0, 'warden']]);
+    const hp = s.foes[0].hp;
+    s.press(1);
+    s.wait(1);
+    return hp - s.foes[0].hp;
+  };
+  const ratio = dealt(['cinder_fireball:3:1']) / dealt(['cinder_fireball']);
+  assert.ok(ratio > 1.2 && ratio < 1.3, ratio.toFixed(2));
+});

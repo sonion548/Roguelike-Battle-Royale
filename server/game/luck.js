@@ -426,7 +426,7 @@ export function castStand(m, c) {
   hitMe(m, p); // one press, one tug
 }
 // Draws one more card. Returns false if no hand is being played.
-export function hitMe(m, p, tug = true) {
+export function hitMe(m, p, tug = true) { // tug false: the first card of the press, which only strikes
   const s = p.luck && p.luck.stand;
   if (!s || s.done) return false;
   const { P } = s.c;
@@ -454,11 +454,12 @@ export function hitMe(m, p, tug = true) {
   m.playAnim(p, 'Cast', 0.25);
   m.fx('count', p.id, p.x, p.y + 2.4, p.z, v, s.n, s.limit, s.total);
   if (P.cushion) addBarrier(m, p, p.maxHp * P.cushion * v, p);
-  if (P.loud && tug) {
+  if (P.loud) {
     each(m, p, P.loud, (u) => {
       const d = Math.hypot(u.x - p.x, u.z - p.z) || 1;
-      if (s.n <= 2) dragTo(m, u, p.x, p.z, 3); // the two cards of the press
-      else if (d > 2) pullTo(m, u, p.x + ((u.x - p.x) / d) * 1.8, p.z + ((u.z - p.z) / d) * 1.8, 11);
+      if (s.n <= 2) {
+        if (tug) dragTo(m, u, p.x, p.z, 3); // one tug for the two cards of the press
+      } else if (d > 2) pullTo(m, u, p.x + ((u.x - p.x) / d) * 1.8, p.z + ((u.z - p.z) / d) * 1.8, 11);
       applyStatus(m, u, 'chill', 1.5, v >= 10 ? 0.7 : 0.4, p, 3); // no root: it would shorten the stun of an exact 21
       hit(m, plain(s.c, p.x, p.y + 1, p.z), u, 0.35, u.x, u.y + 1, u.z, 0);
     });

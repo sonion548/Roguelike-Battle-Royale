@@ -55,13 +55,13 @@ test('Find the Gap: the 7th cut', () => {
     assert.ok(h.filter((v) => Math.abs(v - cut) < 0.02).length >= 7);
   }
 });
-test('Stolen Breath heals from behind', () => {
+test('Stolen Breath heals, and three times as much from behind', () => {
   for (const back of [false, true]) {
     const s = scene(['nyx_twinfang:2:1'], [[2, 0]], { back, hp: FAT });
     const from = rise(s);
     s.press(0);
     s.wait(0.3);
-    near((s.me.hp - from) / s.me.maxHp, back ? 0.03 : 0, 0.004);
+    near((s.me.hp - from) / s.me.maxHp, back ? 0.024 : 0.008, 0.002);
   }
 });
 test('Cut Short silences an enemy, but not for ever', () => {
@@ -185,6 +185,25 @@ test('On a Thread: a miss readies the next knife, a hit does not', () => {
   s.press(0);
   s.wait(0.4);
   near(s.sum(), 2.08);
+});
+test('On a Thread: no charge for The Long Wait, and a fan that hits with one knife has not missed', () => {
+  const s = scene(['nyx_knives:1:2', 'nyx_knives:4:0'], [[6, 0]], { hp: FAT });
+  s.press(0, s.at(0, 10));
+  s.wait(0.6);
+  s.clear();
+  s.press(0);
+  s.wait(0.4);
+  near(s.sum(), 1.5 * 1.35, 0.1);
+  const f = scene(['nyx_knives:1:2', 'nyx_knives:2:0'], [[7, 0]], { hp: FAT });
+  f.wait(1.2);
+  f.press(0);
+  f.wait(0.6);
+  const n = f.hits().length;
+  assert.ok(n >= 1 && n < 5, `${n} of 5 hit`);
+  f.clear();
+  f.press(0);
+  f.wait(0.4);
+  near(f.sum(), 0.58);
 });
 test('Open Fan: all five up close', () => {
   const s = knives('2:0', [[1.6, 0]]);
@@ -355,12 +374,12 @@ test('Keep It Flowing adds one dose per attack', () => {
   s.wait(0.4);
   assert.equal(s.foe.st[1].n, 4);
 });
-test('Nest of Vipers: four bites at most each', () => {
+test('Nest of Vipers: two bites at most each', () => {
   const s = needles('4:0', [[8, 0]]);
   s.press(1);
   s.wait(5);
-  assert.ok(s.hits().length >= 9 && s.hits().length <= 12, `${s.hits().length} bites`);
-  near(s.sum(s.foe, false), 5.74, 0.25);
+  assert.ok(s.hits().length >= 5 && s.hits().length <= 6, `${s.hits().length} bites`);
+  near(s.sum(s.foe, false), 6 * 0.35, 0.3);
 });
 test('Walking Plague: a lone enemy too, and never twice', () => {
   const s = needles('4:1', [[5, 0], [5, 2.5]]);
@@ -573,7 +592,7 @@ test('Open Door: back and forth, four times', () => {
   }
   assert.equal(n, 4);
   assert.ok(Math.abs(s.me.x - there.x) < 1.5);
-  near(s.sum(), 0.9 * 2, 0.3);
+  near(s.sum(), 0.9 * 3, 0.3); // the first arrival cuts as well
 });
 test('Nobody There: the first attack does not reveal her', () => {
   const s = step('4:1');
@@ -655,6 +674,21 @@ test('Two Clouds, Catch Your Breath, Stumble', () => {
   roll(c);
   c.wait(0.2);
   assert.ok(hasStatus(c.foe, 'root'));
+});
+test('every cloud shares the upgrades: the one at the start, and the trail', () => {
+  for (const up of [['2:0', '3:0', '1:0'], ['4:2', '3:0', '1:0']]) {
+    const s = smoke(up);
+    roll(s);
+    for (const z of s.m.zones) near(z.P.onAlly[0].ambush, 1.3);
+    assert.ok(s.m.zones.every((z) => z.dur >= 5.9), s.m.zones.map((z) => z.dur).join(' '));
+  }
+  // overlapping clouds heal only once
+  const h = smoke(['4:2', '2:1']);
+  rise(h);
+  roll(h);
+  h.calm(3);
+  const got = h.me.hp / h.me.maxHp;
+  assert.ok(got > 0.60 && got < 0.72, got.toFixed(3));
 });
 test('Knife in the Dark, Clinging Smoke, Back into the Smoke', () => {
   const a = smoke('3:0');

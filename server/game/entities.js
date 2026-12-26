@@ -398,7 +398,10 @@ function strike(m, pr, u, x, y, z, dx, dz) {
     pr.volley.by.set(u.id, n + 1);
   }
   pr.c.back = pr.back;
-  hit(m, pr.c, u, pr.dmg * (1 + (pr.P.pierceRamp || 0) * pr.passed), x, y, z, 1, x - dx * 3, z - dz * 3);
+  // whoever the ball itself strikes is in the middle of its blast (seen from 3 m back along a flat shot, hit() cannot tell)
+  const core = pr.P.splash > 0 && pr.P.bonusCore && Math.hypot(dx, dz) * 3 >= 2.5 ? 1 + pr.P.bonusCore : 1;
+  hit(m, pr.c, u, pr.dmg * core * (1 + (pr.P.pierceRamp || 0) * pr.passed), x, y, z, 1, x - dx * 3, z - dz * 3);
+  if (pr.c.cast) pr.c.cast.struck = true;
   pr.c.back = false;
   pr.passed++;
   if (pr.recall && !pr.back && !u.isDeploy) pr.recall.push(u);
@@ -501,7 +504,7 @@ export function spawnZone(m, c, P, x, y, z) {
   if (n >= MAX_ZONES_PER_OWNER) oldest.dead = true;
   const zone = {
     id: m.newId(), def: Math.max(0, ZONE_IDS.indexOf(P.zone)), x, y, z, r: P.r, delay: P.delay || 0, left: P.dur || 0, dur: Math.max(0.01, (P.dur || 0) + (P.delay || 0)),
-    tk: DT, t: 0, key: P, main: false, // tk: the first tick comes at once, the next one a whole interval later
+    tk: DT, t: 0, key: P.key || P, main: false, // tk: the first tick comes at once, the next one a whole interval later
     gx: 0, gz: 0, c, P, team: c.p.team, active: false, dead: false,
   };
   m.zones.push(zone);

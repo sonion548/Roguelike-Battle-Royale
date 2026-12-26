@@ -143,6 +143,9 @@ const WARDEN = 1 - (CHARACTERS.warden.armor || 0);
     t.dealt = t.use(3, 5, (i) => i > 0 && i <= hits * 4 && i % 4 === 0 && (t.me.input.btn = BTN.SPECIAL));
     return t;
   };
+  // Loud Table: each of the two cards of the press strikes for 35%, on top of the blast
+  const loud = play([5, 6], 0, ['table']).dealt - play([5, 6], 0).dealt;
+  assert.ok(loud > 0.7 * 0.85 && loud < 0.7 * 1.15, `Loud Table deals ${loud.toFixed(2)} more with two cards`);
   const stand = play([10, 9], 0);
   assert.equal(stand.fx('stand')[0].x2, 19, 'waits, then stands on 19');
   const blackjack = play([1, 13], 0);
