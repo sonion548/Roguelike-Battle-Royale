@@ -102,7 +102,7 @@ blast -sun | dagger -crackheart | 2xsun
 pillar | beam -sun | moon -sun
 ## cinder_flamestep
 gift | haze | bandage -flame
-2xfootprint -flame | smoke -flame | angry -footprint
+2xfootprint -flame | fumes | angry -footprint
 effigy | lens -spark | mountain -boots
 fireflies | comet | clock -spark
 ## cinder_phoenix
@@ -186,9 +186,9 @@ cycle -footprint | hand -dizzy | moongoblet
 ghost -footprint | back -mask | door -down
 door | cloak -footprint | sack
 ## nyx_smoke
-smoke -up | itchpowder | hourglass -smoke
-clouds2 | healheart -smoke | tripped -smoke
-knife =smoke | smokecloak | intosmoke
+puffs | itchpowder | hourglass -smoke
+clouds2 | healheart -smoke | fallman -smoke
+darkknife | smokecloak | intosmoke
 smokehouse | smokeghosts | road
 ## nyx_vanish
 hourglass -mask | bandage -moon | coat
