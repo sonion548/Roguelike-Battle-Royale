@@ -99,6 +99,11 @@ test('Round the Back carries her behind, the second cut lands there', () => {
   s.wait(0.3);
   assert.ok(isBehind(s.m, { p: s.me, P: {} }, s.foe), 'behind');
   near(s.sum(), 0.65 + 0.65 * 1.65);
+  s.foe.yaw += Math.PI;
+  assert.ok(isBehind(s.m, { p: s.me, P: {} }, s.foe), 'turning round does not help at once');
+  s.wait(1.1);
+  s.foe.yaw = Math.atan2(s.me.x - s.foe.x, s.me.z - s.foe.z);
+  assert.ok(!isBehind(s.m, { p: s.me, P: {} }, s.foe), 'but it does after a second');
 });
 test('Bitter Edge: five doses at most', () => {
   const s = scene(['nyx_twinfang:3:2'], [[2, 0]], { hp: FAT });

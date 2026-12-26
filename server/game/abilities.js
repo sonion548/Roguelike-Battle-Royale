@@ -205,7 +205,8 @@
 //                               within 3 m behind it    pull {v 10, stop 0}    a tug towards you, not if it is nearer than `stop`
 //   drag {stop 2.5, onArrive}   really brings it to you   halt {}              stops its dash or leap
 //   hush {dur 1.5}              no secondary and no special (monsters: stunned a third as long)
-//   flank {gap 1.2, through}    puts YOU right behind it (through: on the other side of it from where you stand)
+//   flank {gap 1.2, through, open 0}  puts YOU right behind it (through: on the other side of it from where you stand; open: for so many
+//                               seconds all your hits on it count as from behind, even if it turns round)
 //   ground {dur 2}              no dash, leap or blink    strip {frac 0.5, keep 0}  tears off barrier, keep = share for you
 //   mark {id, n 1, max 5, dur 6, full []}   your counter on this enemy; at max it is spent and `full` runs
 //   later {after 1, then []}    runs `then` on it (or at the place) after a while
@@ -333,7 +334,7 @@ const EFFECT_COMMON = { do: '', chance: 1, icd: 0, all: false, every: 0, per: ''
 export const EFFECTS = {
   status: { id: 'burn', dur: 3, power: -1, orDmg: 0, leech: 0, toll: 0 },
   hush: { dur: 1.5 },
-  flank: { gap: 1.2, through: false },
+  flank: { gap: 1.2, through: false, open: 0 },
   tear: { id: '', dmg: 0.4, pull: 0, r: 40 },
   ready: { slot: 0 },
   dmg: { dmg: 0.3 },
@@ -1946,6 +1947,7 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       const from = { x: p.x, y: p.y, z: p.z };
       m.teleport(p, q.x, q.y + 0.05, q.z, Math.atan2(tgt.x - q.x, tgt.z - q.z));
       m.fx('blink', p.id, from.x, from.y, from.z, p.x, p.y, p.z, 1);
+      if (e.open && !marksOn(m, p, tgt, 'openback')) addMarks(m, p, tgt, 'openback', 1, 1, e.open);
       break;
     }
     case 'tear': {

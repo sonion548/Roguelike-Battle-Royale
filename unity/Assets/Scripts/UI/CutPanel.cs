@@ -155,14 +155,16 @@ namespace Game
     public class CutButton : Button
     {
         readonly CutShape _shape;
-        public readonly Label Caption;
+        Label _caption;
+        /// Made when somebody first needs it, so a button that started without a text can still get one.
+        public Label Caption => _caption ??= Ui.Text(this, "", "button-text");
 
         public CutButton(string text, Action onClick)
         {
             RemoveFromClassList(ussClassName);
             AddToClassList("button");
             _shape = new CutShape(this);
-            if (!string.IsNullOrEmpty(text)) Caption = Ui.Text(this, text, "button-text");
+            if (!string.IsNullOrEmpty(text)) Caption.text = text;
             clicked += () =>
             {
                 Ui.Audio?.Play(Sfx.UiClick, 0.6f);

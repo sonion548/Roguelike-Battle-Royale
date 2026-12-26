@@ -86,16 +86,17 @@ class Body:
         t = smooth(self["LeftToes"].y + 0.03, self["LeftToes"].y - 0.03, p.y)
         return {"LeftFoot": 1 - t, "LeftToes": t}
 
-    def w_skirt(self, top, bottom, follow=0.8, knee=0.0, hug=0.0):
+    def w_skirt(self, top, bottom, follow=0.8, knee=0.0, hug=0.0, behind=0.0):
         """Cloth hanging from the waist that follows the thighs (and optionally the knees).
-        hug > 0: in front it bends at the hip exactly like the leg under it, so a raised thigh lifts the cloth instead of cutting through."""
+        hug > 0: in front it bends at the hip exactly like the leg under it, so a raised thigh lifts the cloth instead of cutting through.
+        behind: how much of that also holds for the cloth at the back."""
         h = self["LeftUpperLeg"].z
 
         def f(p):
             d = smooth(top, bottom, p.z) * follow
             r = smooth(-0.07, 0.07, p.x)
             if hug:
-                k = hug * smooth(0.08, -0.02, p.y)
+                k = max(behind, hug * smooth(0.08, -0.02, p.y))
                 d = lerp(d, smooth(h + 0.07, h - 0.045, p.z), k)
                 r = lerp(r, smooth(-0.035, 0.035, p.x), k)
             q = {"Hips": 1 - d}
@@ -521,19 +522,35 @@ def leg_rows(body, thigh=0.085, knee=0.058, calf=0.062, ankle=0.042, top=None, b
     return [p for p, _ in pts], [r for _, r in pts]
 
 
-def add_legs(b, body, color, n=10, shade=0.5, **kw):
+def under(g, color, shade, coat, lo, hi):
+    """Gives the back of a body part the colour of the coat over it, between two heights."""
+    def mid(q, k):
+        return sum(g.v[i][k] for i in q) / len(q)
+    g.tag = ["seat" if mid(q, 1) > 0.012 and lo < mid(q, 2) < hi else "" for q in g.f]
+    return {"": color, "seat": coat}, {"": shade, "seat": 0.40}
+
+
+def add_legs(b, body, color, n=10, shade=0.5, seat=None, **kw):
+    """seat: (colour, height) for the back of the thighs under a coat, so that a stride that pushes through it does not show."""
     p, r = leg_rows(body, **kw)
-    b.add(sweep(p, r, sec=kit.section(n, 2.3), up=(0, -1, 0)), color, body.w_leg, shade=shade, mirror=True,
+    g = sweep(p, r, sec=kit.section(n, 2.3), up=(0, -1, 0))
+    if seat:
+        color, shade = under(g, color, shade, seat[0], seat[1], 9)
+    b.add(g, color, body.w_leg, shade=shade, mirror=True,
           name="legs", angle=60, grad=("z", -0.08, 0.04))
 
 
 def add_arms(b, body, color, r0=0.062, r1=0.050, r2=0.046, r3=0.034, n=10, shade=0.5, start=-0.05, end=0.0, fore=None,
-             split=None):
-    """Sleeve or bare arm from inside the torso to the wrist. `fore` colours the part past the elbow."""
+             split=None, stop=None):
+    """Sleeve or bare arm from inside the torso to the wrist. `fore` colours the part past the elbow, `stop` ends it where a glove begins."""
     s, e, w = body["LeftUpperArm"], body["LeftLowerArm"], body["LeftHand"]
     xs = [(s.x + start, r0 * 0.9), (s.x + 0.005, r0), (lerp(s.x, e.x, 0.35), lerp(r0, r1, 0.35) * 1.03),
           (lerp(s.x, e.x, 0.72), r1), (e.x - 0.028, r1 * 0.97), (e.x, r1), (e.x + 0.028, r1 * 0.98),
           (lerp(e.x, w.x, 0.38), r2 * 1.04), (lerp(e.x, w.x, 0.75), lerp(r2, r3, 0.7)), (w.x + end, r3)]
+    if stop is not None:
+        i = next(i for i, q in enumerate(xs) if q[0] > stop)
+        (x0, a), (x1, c) = xs[i - 1], xs[i]
+        xs = xs[:i] + [(stop, lerp(a, c, (stop - x0) / (x1 - x0)))]
     pts = [(x, 0.012 * (1 - min(1, abs(x - e.x) / 0.2)), s.z) for x, _ in xs]
     g = sweep(pts, [r for _, r in xs], n=n, up=(0, 0, 1))
     if fore:

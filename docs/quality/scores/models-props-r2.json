@@ -1,0 +1,299 @@
+{
+ "batch": "models-props",
+ "round": 2,
+ "items": [
+  {
+   "id": "prop/tree_oak",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 4
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_tree_oak.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/exp.py + col2.mjs (measures of the source, exported to a scratch folder)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/low.png"
+   ],
+   "good": "In the source the limbs now end inside the leaves, also in the LOD, and the underside has shape when you stand below.",
+   "improve": [
+    "The game does not contain this model. The exported .glb and .fbx are still the first version (774 triangles, bare limb stumps); the source builds 864 triangles. Run build_props.py for it and rebuild the client."
+   ]
+  },
+  {
+   "id": "prop/tree_palm",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 4
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_tree_palm.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/exp.py + col2.mjs (measures of the source, exported to a scratch folder)"
+   ],
+   "good": "In the source the trunk is upright to 2.5m: its surface is within 0.17m of the collider all round (median 0.02m at 2m).",
+   "improve": [
+    "The game does not contain this model. The exported .glb and .fbx are still the first version (716 triangles, at 2m the trunk has left the collider in 57 of 72 directions); the source builds 754 triangles. Run build_props.py for it and rebuild the client."
+   ]
+  },
+  {
+   "id": "prop/rock_a",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 4
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_rock_a.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/exp.py + col2.mjs (measures of the source, exported to a scratch folder)"
+   ],
+   "good": "In the source the stone fills its collider: median gap 0.08m at 0.9m height (was 0.38m), 80% of the top within 0.25m of standing height (was 36%).",
+   "improve": [
+    "The game does not contain this model. The exported .glb and .fbx are still the first version (140 triangles, gap 0.38m median and 0.65m at most); the source builds 199 triangles. Run build_props.py for it and rebuild the client."
+   ]
+  },
+  {
+   "id": "prop/rock_b",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.7,
+    "technical": 4
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_rock_b.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/exp.py + col2.mjs (measures of the source, exported to a scratch folder)"
+   ],
+   "good": "In the source the crag fills its collider: median gap 0.04m at chest height (was 0.56m) and 0.14m at 2m (was 0.84m); 59% of the top is near standing height (was 24%).",
+   "improve": [
+    "The game does not contain this model. The exported .glb and .fbx are still the first version (168 triangles, gap 1.04m at chest height); the source builds 232 triangles. Run build_props.py for it and rebuild the client.",
+    "After that: one corner is still 0.76m inside the collider at 2m; raise the front stone by 0.4m."
+   ]
+  },
+  {
+   "id": "prop/grass",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.7,
+    "color": 8.7,
+    "detail": 8.6,
+    "technical": 4
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_grass.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/exp.py + col2.mjs (measures of the source, exported to a scratch folder)"
+   ],
+   "good": "In the source a dense tuft with three heights, softly bent blades and darker roots.",
+   "improve": [
+    "The game does not contain this model. The exported .glb and .fbx are still the first version (57 triangles); the source builds 90 triangles. Run build_props.py for it and rebuild the client."
+   ]
+  },
+  {
+   "id": "prop/flower",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 9,
+    "detail": 8.7,
+    "technical": 8.5
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_flower.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/low.png"
+   ],
+   "good": "Leaves at the root, inner petals, a green calyx and heads tipped in two directions; exported with 127 triangles.",
+   "improve": [
+    "The inner cup of petals shows its open back along the rim (magenta line in the sheet), so in the game a thin gap appears there: close it with a second side or move the cup 1cm lower into the outer petals."
+   ]
+  },
+  {
+   "id": "prop/watchtower",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 9,
+    "technical": 6.6
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_watchtower.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/low.png"
+   ],
+   "good": "Superb landmark with a faithful LOD.",
+   "improve": [
+    "Nothing has changed since the first round, neither source nor export: the ladder still runs the full height to the deck, but the tower is a solid box of 3.4 x 3.4 x 9m on which nobody can stand. Break the ladder off at 2.5m with two hanging rungs.",
+    "Close the dark slit between the planks and the roof."
+   ]
+  },
+  {
+   "id": "prop/tent",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.9,
+    "color": 8.7,
+    "detail": 9,
+    "technical": 8.2
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_tent.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)"
+   ],
+   "good": "Reads as a hostile yurt; the wall now lies 0.03m from the collider at 0.9m height (was 0.7m) and the flaps are nearly closed.",
+   "improve": [
+    "At 1.5m height the roof is still 0.42m inside the collider and at 2m 1.08m: raise the wall from 1.15 to 1.4m, or lower the collider from 2.3 to 1.9m."
+   ]
+  },
+  {
+   "id": "prop/drop_glider",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.8,
+    "color": 9,
+    "detail": 8.6,
+    "technical": 8.7
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_drop_glider.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/low.png"
+   ],
+   "good": "From behind and above the striped wing fills the view, and the stripes go through to the underside; the tail is a clear shape.",
+   "improve": [
+    "From exactly behind and below the wing is still a thin arc: pitch it 5 degrees more nose-up.",
+    "Under the wing cream turns olive in the shade: use a lighter cream there."
+   ]
+  },
+  {
+   "id": "deploy/rampart",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.8,
+    "color": 8.9,
+    "detail": 8.9,
+    "technical": 8
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_rampart.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)"
+   ],
+   "good": "A real stone rampart with gold bands and the teal of the Warden; 3.9m wide and 2.6m high, so it now covers the collider (r 1.8m, h 2.6m) from the front.",
+   "improve": [
+    "The wall is only 1.2m deep in a round collider 3.6m deep, so shots from the front stop 1.3m before the stone: bring the outer slabs 0.6m further back and move the whole wall 0.5m forward."
+   ]
+  },
+  {
+   "id": "projectile/bolt",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.7,
+    "color": 8.9,
+    "detail": 8.6,
+    "technical": 8.9
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_bolt.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)"
+   ],
+   "good": "A square-headed spike, 0.62m long and 0.16m thick with a cyan point: no longer to be confused with a rocket.",
+   "improve": [
+    "The dark head is what the shooter sees from behind: a cyan ring on it would keep the shot visible in the shade."
+   ]
+  },
+  {
+   "id": "projectile/dagger",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.7,
+    "color": 8.9,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_dagger.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/low.png"
+   ],
+   "good": "Four-edged blade with a glowing violet edge and a cross guard: it now has a body from every side.",
+   "improve": [
+    "From straight behind only the guard shows; let the violet pommel glow 50% larger."
+   ]
+  },
+  {
+   "id": "projectile/rock_shard",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.6,
+    "technical": 8.8
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_rock_shard.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)"
+   ],
+   "good": "A solid boulder of 1.0 x 1.1 x 1.3m, which fits the hit radius of 0.6m, with glowing cracks between slabs of different size.",
+   "improve": [
+    "One slab at the back stands out like an open lid when seen from the side: turn it 25 degrees inwards."
+   ]
+  },
+  {
+   "id": "projectile/spit_glob",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.7,
+    "color": 9,
+    "detail": 8.6,
+    "technical": 8.7
+   },
+   "benchmark": "Props of well-reviewed stylised low-poly action games (browser budget): shape reads at 40m, what you see is what stops a bullet",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/p_spit_glob.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/col.mjs (measures of the exported file)"
+   ],
+   "good": "The violet shell separates it from grass at once; 0.66m wide against a hit area of 0.8m; round pale bubbles.",
+   "improve": [
+    "The seam between shell and glow is one hard edge: two drips of violet running forward would make it slime instead of an egg."
+   ]
+  }
+ ]
+}

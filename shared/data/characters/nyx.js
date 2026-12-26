@@ -27,7 +27,7 @@ export default {
           ],
           3: [
             { id: 'blood', name: 'Smell of Blood', desc: 'When an enemy you strike falls below half health, heal 12% of maximum health and your utility is ready again. Once every 2s.', mods: { onHit: [{ do: 'heal', pct: 0.12, if: 'half', icd: 2 }, { do: 'charge', slot: 2, if: 'half', icd: 2 }] } },
-            { id: 'round', name: 'Round the Back', desc: 'Your first cut into an enemy\'s front carries you behind it, once every 2.5s. Cuts from behind deal another 35% more.', mods: { add: { bonusBack: 0.35 }, onHit: [{ do: 'flank', if: 'front', icd: 2.5 }] } },
+            { id: 'round', name: 'Round the Back', desc: 'Your first cut into an enemy\'s front carries you behind it, once every 2.3s. For 1s it cannot guard its back, even if it turns round. Cuts from behind deal another 35% more.', mods: { add: { bonusBack: 0.35 }, onHit: [{ do: 'flank', if: 'front', icd: 2.3, open: 1 }] } },
             { id: 'bitter', name: 'Bitter Edge', desc: 'Cuts poison for 8% damage per second over 3s, up to 5 doses, and deal 25% more to poisoned enemies.', mods: { set: { 'bonus.poison': 0.25 }, onHit: [{ do: 'status', id: 'poison', dur: 3, power: 0.08 }] } },
           ],
           4: [
@@ -87,7 +87,7 @@ export default {
             { id: 'flow', name: 'Keep It Flowing', desc: 'Each primary attack that hits a poisoned enemy adds another dose. If it already has all 5, the attack deals 50% extra damage instead.', mods: { other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.5, if: 'laced', perCast: 1, per: 'target' }, { do: 'status', id: 'poison', dur: 4, power: 0.25, if: 'poison', perCast: 1, per: 'target' }] } } },
           ],
           4: [
-            { id: 'vipers', name: 'Nest of Vipers', desc: 'The needles turn into shadow vipers that hunt your enemies. Each bites up to twice, at half a needle\'s damage, and poisons both times. A fast enemy can outrun them.', mods: { set: { projectile: 'shadow_bolt', speed: 13, homing: 6, range: 26, pierce: 20, rehit: 1, spread: 50 }, mul: { dmg: 0.5 } } },
+            { id: 'vipers', name: 'Nest of Vipers', desc: 'The needles turn into shadow vipers that hunt your enemies. Each bites every enemy up to twice, at half a needle\'s damage, and poisons it both times. They are slower than needles.', mods: { set: { projectile: 'shadow_bolt', speed: 16, homing: 6, range: 32, pierce: 20, rehit: 1, spread: 50 }, mul: { dmg: 0.5 } } },
             { id: 'plague', name: 'Walking Plague', desc: 'Every enemy hit carries the plague for 4s: twice a second it deals 35% damage to it and everyone within 3.5m.', mods: { onHit: [{ do: 'attach', dur: 4, tick: 0.5, free: true, perCast: 1, per: 'target', onTick: [{ do: 'explode', r: 3.5, dmg: 0.35, fx: 'poison_burst' }] }] } },
             { id: 'sleeve', name: 'Up Her Sleeve', desc: 'Every primary attack also flicks a needle at your aim point: 35% damage and 10% poison damage per second over 4s.', mods: { other: { slot: 0, onCast: [{ do: 'shards', projectile: 'dagger', count: 1, dmg: 0.35, speed: 55, range: 20, r: 0.3, aim: 'forward', onHit: [{ do: 'status', id: 'poison', dur: 4, power: 0.1 }] }] } } },
           ],

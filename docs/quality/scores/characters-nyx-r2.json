@@ -1,0 +1,291 @@
+{
+ "batch": "characters-nyx",
+ "round": 2,
+ "items": [
+  {
+   "id": "model/nyx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 7.2,
+    "color": 8.7,
+    "detail": 8.8,
+    "technical": 6.2
+   },
+   "benchmark": "Hero models of Torchlight III and other stylised hero games (about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/hands.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/zoom.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/z4.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/cam.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/n1.png"
+   ],
+   "good": "A great step: attractive angular face with large violet eyes, one long fringe, five separate fingers that close round the grip, and from behind the long braid, silver hairpin and split coat tell her apart at once, even small. 10480 triangles, 28 bones.",
+   "improve": [
+    "The pale arm breaks through the black glove at both elbows, in jagged patches about as large as her hand: Idle, Run and Attack1, clearly visible from the game camera behind her. Delete the skin inside the glove (end the arm of add_arms at the silver cuff, gx), or give both the same weights and the glove 8mm more radius at the elbow.",
+    "The black hips come through the coat: small dark specks under the belt in every pose and holes the size of a fist on the right tail in Run (z4.png). Move the top of the tails 2cm out and remove the leg faces they cover.",
+    "The two silver bands on the chest stand up to 5cm off the body in Run and Attack2: weight them like the cloth under them.",
+    "The dagger tip and the needle of the braid flicker with a dotted pattern: two faces in the same place; let the tip end in one point."
+   ]
+  },
+  {
+   "id": "portrait/nyx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.2,
+    "color": 8.6,
+    "detail": 8.7,
+    "clarity": 7.9
+   },
+   "benchmark": "The portraits of Kestrel and Cinder in this game",
+   "evidence": [
+    "/home/user/Roguelike-Battle-Royale/public/assets/portraits/nyx.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/port.png"
+   ],
+   "good": "The face is good: stern look, violet eyes, red lips, clean fringe.",
+   "improve": [
+    "She is the only one of the four compared without a weapon in the outline: both daggers point down and are cut off at the lower edge, and the middle of the picture is the dark crouch. Raise the right dagger beside the face, blade up, turn her 25 degrees and frame from the belt up, so that the face becomes about 30% larger.",
+    "Top 19% of the picture is empty; charcoal hair and gloves sink into a dark menu: stronger violet rim light from behind."
+   ]
+  },
+  {
+   "id": "clip/nyx_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.9,
+    "timing": 8.6,
+    "polish": 8
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_C.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/zoom.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Low, ready stance; she turns the left dagger over; loops without a jump.",
+   "improve": [
+    "Bare skin breaks through the glove at the elbow (see model/nyx). From behind it shows on the right arm the whole time."
+   ]
+  },
+  {
+   "id": "clip/nyx_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 7
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_C.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/z4.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/n2.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Long low stride with daggers swept back; the planted foot moves at about 7.5 m/s, which fits her 7.7.",
+   "improve": [
+    "The thigh tears two dark holes into the coat tail on every step and skin breaks through both gloves; this is the clip players see most, from behind. Swing the tail with the thigh (more thigh weight in w_skirt at the upper third) and fix the glove."
+   ]
+  },
+  {
+   "id": "clip/nyx_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.5
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_C.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Arms fling up, knee follows, braid lags behind.",
+   "improve": [
+    "The last 0.2s hardly move: let the raised knee open a little."
+   ]
+  },
+  {
+   "id": "clip/nyx_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.9,
+    "timing": 8.5,
+    "polish": 8.2
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_B.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Arms out for balance, legs tread, the braid stands up in the wind.",
+   "improve": [
+    "Braid and arms move by a few centimetres only: let the forearms circle once per loop."
+   ]
+  },
+  {
+   "id": "clip/nyx_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9.1,
+    "timing": 8.8,
+    "polish": 8.3
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_A.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Deep lunge, one straight line from heel to head.",
+   "improve": [
+    "The braid is still level at the end when the body already stands: let it drop in the last 4 frames."
+   ]
+  },
+  {
+   "id": "clip/nyx_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.6,
+    "polish": 8.1
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_A.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/hands.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/z2.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "High raise, then a wide cut across the body with a turn of the shoulders.",
+   "improve": [
+    "Bare skin breaks through the glove at the elbow (see model/nyx). It lies in the middle of the picture when the left arm comes forward."
+   ]
+  },
+  {
+   "id": "clip/nyx_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.6,
+    "timing": 8.5,
+    "polish": 8.1
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_A.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/zoom.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Coils, then throws the whole body forward, the arm follows through.",
+   "improve": [
+    "The hand stays closed round the dagger while three needles fly: open the fingers at the release."
+   ]
+  },
+  {
+   "id": "clip/nyx_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.7,
+    "polish": 8.4
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_A.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/z2.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Crosses the blades, then drops into a crouch: unmistakable.",
+   "improve": [
+    "The left blade touches the floor and goes 2cm in: raise the hand 3cm."
+   ]
+  },
+  {
+   "id": "clip/nyx_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 8.5
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_B.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Snaps back and settles, the braid whips after.",
+   "improve": [
+    "The blades cross in front of the face: keep them 10cm lower."
+   ]
+  },
+  {
+   "id": "clip/nyx_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.6,
+    "polish": 8
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_B.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/z3.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "A real crawl on one hand and one knee, reads as badly hurt; loops without a jump.",
+   "improve": [
+    "Bare skin breaks through the glove at the elbow (see model/nyx). The supporting arm shows it most."
+   ]
+  },
+  {
+   "id": "clip/nyx_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.8,
+    "readability": 8.6,
+    "timing": 8.5,
+    "polish": 7
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_B.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/z3.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Staggers, sinks and falls on her back; the dagger slips from her hand.",
+   "improve": [
+    "She comes to rest in the air: hips 9cm, chest 15cm and head 20cm above the ground, with a visible gap below. Lower the hips by 9cm and lay the chest and head back until they touch.",
+    "At 0.67s the left dagger is 13.6cm in the ground: let it land flat at 0.7s."
+   ]
+  },
+  {
+   "id": "clip/nyx_Victory",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.4,
+    "timing": 8.7,
+    "polish": 8.5
+   },
+   "benchmark": "Hero animations of Hades and Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/an_C.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/z2.png",
+    "tools/blender/characters/preview.py nyx (clips as stills), critic6/anim.py (lowest point and foot path per frame)"
+   ],
+   "good": "Raises the dagger, then holds it before her face with a hand on the hip: fits her.",
+   "improve": [
+    "For the second half the blade and fist cover her mouth from the front: hold them 12cm lower, under the chin."
+   ]
+  }
+ ]
+}

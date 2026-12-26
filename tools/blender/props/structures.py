@@ -378,14 +378,15 @@ def watchtower(k, lod):
         k.add(C.lathe([(0.2, 0), (0.24, 0.1), (0.08, 0.2), (0.12, 0.3), (0, 0.62)], 5, 'gold').move(0, 0, 9.2))
         k.add(C.tube([(0, 0, 7.8), (0, 0, 7.45)], 0.025, 4, 'iron'), C.lathe([(0.1, 0), (0.2, 0.08), (0.2, 0.1)], 6, 'iron').move(0, 0, 7.0),
               C.cyl(0.16, 0.16, 0.26, 6, 'e_window', shade=0.6).move(0, 0, 7.1), C.lathe([(0.22, 0), (0, 0.16)], 6, 'iron').move(0, 0, 7.36))
+    k.add(slab(4.0, 4.4, 7.5, 7.85).drop('+z'))  # boards under the eaves
     # war banner on the front and a ladder on the right side
     ban = C.sheet(lambda u, v: (-0.5 + u, -2.03 - 0.04 * math.sin(v * 5), 5.0 + (0.36 * (1 - abs(2 * u - 1)) if v == 0 else 0) + v * 1.75 - (0.0 if v else 0)), 2, 1 if lod else 3, 0.04, 'cloth_red')
     k.add(ban.grad(5, 6.8, 0.06, -0.06))
     if not lod:
         k.add(C.extrude([(-0.24, 0), (0, -0.3), (0.24, 0), (0, 0.3)], 0.05, 'cloth_yellow').move(0, -2.08, 6.0))
-        for s in (-0.27, 0.27):
-            k.add(post((1.9, s, 0.0), (1.62, s, 6.9), 0.1, 'wood_light', 0))
-        for i in range(6):
+        for s, top in ((-0.27, 3.3), (0.27, 2.75)):  # the lower half has been torn off: nobody can climb up here
+            k.add(post((C.lerp(1.9, 1.62, top / 6.9), s, top), (1.62, s, 6.9), 0.1, 'wood_light', 0))
+        for i in range(3, 6):
             z = 0.6 + i * 1.02
             k.add(C.box((0.07, 0.6, 0.08), 'wood_light', shade=0.62).drop('+y', '-y').move(C.lerp(1.9, 1.62, z / 6.9), 0, z))
         k.add(moss(r, 0.8, 0.4).move(-0.9, -1.5, 2.17), ivy(r, 0.8, 0.9, 4).move(-0.8, -1.72, 2.15))

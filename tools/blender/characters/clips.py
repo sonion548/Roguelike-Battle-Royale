@@ -711,9 +711,11 @@ def nyx():
         add3(p, "head", (3 * w + 1.6 * S(a - 1.35), 7 * w, -3 * w))
         add3(p, "hips", (0.014 * S(a), 0, 0))
         add3(p, "chest", (0, 0, -1.5 * S(a - 0.2)))
-    die = death(I, dict(die0, Lqw=0.0, Rqw=0.0), gone, lie=0.05, prop=16)
+    die = death(I, dict(die0, Lqw=0.0, Rqw=0.0), gone, lie=-0.035, prop=5)
     for k, t0 in (("Lqw", 0.52), ("Rqw", 0.46)):
         die.tracks[k] = Track([(0.0, (0.0,)), (t0, (0.0,)), (t0 + 0.20, (0.7,)), (t0 + 0.32, (1.0,)), (1.35, (1.0,))], False, die.dur)
+    # the left dagger turns over in the air before it lands, otherwise its point goes through the ground
+    die.tracks["Lq"] = Track([(0.0, (0.70, 0.75, 0.30)), (0.68, (0.74, 0.82, 0.26)), (0.88, gone["Lq"]), (1.35, gone["Lq"])], False, die.dur)
     return [idle(I, dur=2.6, amp=1.2, extra=idle_x), run(I, carry, 7.7, dur=14 / 30, stance=0.21, land=-0.44, foot=0.98, lean=27, twist=9, bounce=0.020, low=-0.12, head_up=26, roll=2, wide=0.03), jump(I, up, reach=hi), fall(I, air),
             a1, a2, cast, dash(I, dsh, dur=0.36), hit(I, ht), downed(I, "R", *dn), die, vic.settle()]
 

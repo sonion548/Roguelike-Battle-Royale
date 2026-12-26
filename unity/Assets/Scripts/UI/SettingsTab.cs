@@ -107,7 +107,7 @@ namespace Game
             row = Ui.Box(scroll, "row account-actions");
             _upgrade = Ui.Button(row, "Create an account", () => context.Root.Get<AuthScreen>("auth").AskUpgrade(), "primary small");
             _signOut = Ui.Button(row, "Sign out", SignOut, "small");
-            _delete = Ui.Button(row, "", DeleteAccount, "small");
+            _delete = Ui.Button(row, "Delete account", DeleteAccount, "small");
 
             var safety = Ui.Box(_named, "column");
             Ui.Text(safety, "Recovery code", "h3 spaced");

@@ -67,14 +67,23 @@ def build():
     b = Builder("nyx")
     H = B["Head"]
     # ---- suit: narrow waist, clear hips ----------------------------------------
-    b.add(loft([(0.805, 0.092, -0.078, 0.096), (0.870, 0.136, -0.092, 0.120), (0.930, 0.130, -0.088, 0.108), (1.010, 0.094, -0.072, 0.070), (1.075, 0.098, -0.084, 0.072),
-                (1.160, 0.126, -0.124, 0.090), (1.225, 0.134, -0.112, 0.096), (1.292, 0.108, -0.068, 0.078), (1.340, 0.054, -0.048, 0.050)], n=16, sub=1), "charcoal",
-          B.w_torso, name="torso", shade=0.40, grad=("z", -0.06, 0.05))
+    g = loft([(0.805, 0.092, -0.078, 0.096), (0.870, 0.136, -0.092, 0.120), (0.930, 0.130, -0.088, 0.108), (1.010, 0.094, -0.072, 0.070), (1.075, 0.098, -0.084, 0.072),
+                (1.160, 0.126, -0.124, 0.090), (1.225, 0.134, -0.112, 0.096), (1.292, 0.108, -0.068, 0.078), (1.340, 0.054, -0.048, 0.050)], n=16, sub=1)
+    col, sh = under(g, "charcoal", 0.40, "purple", 0.0, 0.965)
+    b.add(g, col, B.w_torso, name="torso", shade=sh, grad=("z", -0.06, 0.05))
     # coat bodice, cut to a point at the front
-    b.add(shell([(1.000, 0.104, -0.082, 0.082), (1.070, 0.109, -0.096, 0.084), (1.155, 0.137, -0.138, 0.102), (1.212, 0.143, -0.126, 0.107), (1.270, 0.126, -0.086, 0.096)],
+    coat = [(1.000, 0.104, -0.082, 0.082), (1.070, 0.109, -0.096, 0.084), (1.155, 0.137, -0.138, 0.102), (1.212, 0.143, -0.126, 0.107), (1.270, 0.126, -0.086, 0.096)]
+    fine = kit.refine(coat, 1)
+
+    def bodice(x, z):  # the point of the coat's front at (x, z)
+        i = next((i for i in range(len(fine) - 2) if z < fine[i + 1][0]), len(fine) - 2)
+        q = [lerp(m, n_, (z - fine[i][0]) / (fine[i + 1][0] - fine[i][0])) for m, n_ in zip(fine[i], fine[i + 1])]
+        mid, ry = (q[2] + q[3]) / 2, (q[3] - q[2]) / 2
+        return V((x, mid - ry * max(0, 1 - abs(x / q[1]) ** 2.2) ** (1 / 2.2) - 0.001, z))
+    b.add(shell(coat,
                 n=18, sub=1, lip=0.009, depth=0.010), {"": "purple", "in": "charcoal"}, B.w_torso, name="torso", shade=0.35, grad=("z", -0.08, 0.12))
     for s in (1, -1):  # silver seams run from the collarbone to the waist
-        line = [V((s * lerp(0.088, 0.012, smooth(0, 1, t)), -0.098 - 0.044 * math.sin(math.pi * min(1, 0.22 + 0.72 * t)), lerp(1.262, 1.010, t))) for t in [i / 7 for i in range(8)]]
+        line = [bodice(s * lerp(0.088, 0.012, smooth(0, 1, t)), lerp(1.262, 1.010, t)) for t in [i / 7 for i in range(8)]]
         b.add(sweep(line, [(0.0085, 0.0055)] * 8, sec=kit.section(4, 8, math.pi / 4), up=(0, -1, 0)), "silver", B.w_torso, name="torso", angle=40, shade=0.52)
     b.add(kit.rock(6, 0.013, 0.009, 0.020, n=10, bevel=0.0).move(0, -0.146, 1.158), "e_violet", B.w_torso, name="torso", angle=0, shade=0.5)
     # ---- belt with a moon clasp, two sheaths on the back ----------
@@ -91,12 +100,12 @@ def build():
         for q, c, sh in ((g, "charcoal", 0.55), (cuff, "silver", 0.5)):
             b.add(q.rot("Y", s * 58).move(0, 0.122 + 0.014 * (s > 0), 0.985), c, {"Hips": .6, "Spine": .4}, name="belt", angle=40, shade=sh)
     # ---- coat tails: two long sickles behind, short points on the hips -----------------
-    sk = B.w_skirt(0.96, 0.60, 0.85, knee=0.30, hug=1.0)
+    sk = B.w_skirt(0.96, 0.60, 0.85, knee=0.30, hug=1.0, behind=0.65)
     for (a0, a1, L, lean, back) in ((48, 183, 0.590, 0.085, True), (312, 177, 0.590, -0.085, True)):
         def tab(u, v, a0=a0, a1=a1, L=L, lean=lean, back=back):
             w = lerp(0.0, 0.455, smooth(0.25, 1.0, v) ** 1.4)  # both edges close in on the point
             a = math.radians(lerp(a0, a1, lerp(u, 0.58, 2 * w)))
-            r = lerp(-0.030, 0.016, smooth(0, 0.14, v)) + (0.105 if back else 0.045) * v
+            r = lerp(-0.022, 0.036, smooth(0, 0.11, v)) + (0.085 if back else 0.045) * v
             return ((0.134 + r) * math.sin(a) + lean * v * v, 0.010 - (0.104 + r) * math.cos(a), lerp(0.988, 0.955 - L, v ** (1.0 + 0.55 * (1 - u) * (1 - v))))
         tails = b.add(patch(tab, 7, 7, 0.008, "l r", bw=0.055, away=(0, 0.008, 0.75), back=True), {"": "purple", "trim": "silver", "side": "silver", "back": "crystal_violet"}, sk,
               name="skirt", angle=60, shade={"": 0.40, "back": 0.30, "trim": 0.5, "side": 0.5}, grad=("z", -0.10, 0.10))
@@ -104,7 +113,7 @@ def build():
         sg = 1 if lean > 0 else -1
         b.decal([tails], [(x * sg, z) for x, z in arc], "silver", faces=fc if sg < 0 else [q[::-1] for q in fc], origin=(sg * 0.40, 0.90, 0.655), look=(-sg * 0.30, -0.95, 0.0), right=(-0.95 * 1, sg * 0.30, 0), eps=0.004, shade=0.6)
     # ---- legs: thigh boots -----------------------------------------------------------
-    add_legs(b, B, "charcoal", thigh=0.082, knee=0.052, calf=0.057, ankle=0.034, shade=0.62, n=8)
+    add_legs(b, B, "charcoal", thigh=0.082, knee=0.052, calf=0.057, ankle=0.034, shade=0.62, n=8, seat=("purple", 0.70))
     k, f, u = B["LeftLowerLeg"], B["LeftFoot"], B["LeftUpperLeg"]
 
     def at(z):  # centre of the leg at a height
@@ -133,9 +142,9 @@ def build():
           {"LeftLowerLeg": .5, "LeftUpperLeg": .5}, mirror=True, name="legs", angle=20, shade=0.5)
     add_boot(b, B, "charcoal", "iron", w=0.76, point=0.55, toe_up=0.012, shade=0.74)
     # ---- arms: bare shoulders, long gloves ------------------------------------------
-    add_arms(b, B, "skin_pale", r0=0.046, r1=0.037, r2=0.036, r3=0.028, shade=0.46)
     e, w, s0 = B["LeftLowerArm"], B["LeftHand"], B["LeftUpperArm"]
     gx = lerp(s0.x, e.x, 0.42)
+    add_arms(b, B, "skin_pale", r0=0.046, r1=0.037, r2=0.036, r3=0.028, shade=0.46, stop=gx + 0.014)
     b.add(sweep([(gx, 0.002, s0.z), (gx + 0.010, 0.002, s0.z), (e.x, 0.008, e.z), (lerp(e.x, w.x, .35), 0.006, e.z), (w.x - 0.012, 0, e.z), (w.x + 0.006, 0, e.z)],
                 [0.036, 0.047, 0.043, 0.045, 0.034, 0.030], n=9, up=(0, 0, 1)), "charcoal", B.w_arm, mirror=True, name="arms", angle=50, shade=0.77)
     b.add(lathe([(0.046, -0.010), (0.053, 0.0), (0.046, 0.010)], 10, closed=True).rot("Y", 90).move(gx + 0.012, 0.002, s0.z), "silver", B.w_arm, mirror=True, name="arms", angle=30, shade=0.5)

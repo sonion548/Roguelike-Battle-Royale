@@ -1,0 +1,255 @@
+{
+ "batch": "kits-redo",
+ "round": 6,
+ "items": [
+  {
+   "id": "upgrade/cinder_fireball:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 8.5
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k5.mjs",
+    "critic5/fight.mjs cinder_fireball:3 200 (bot duels, paired seeds)"
+   ],
+   "good": "The enemy the ball strikes now takes 2.63 instead of 2.1, also with Barrage (4 x 1.31) and Meteor (4.75); enemies at 3 to 5.5m end 2m closer. Duels 65 and 68% against 69/67 and 68/68, 63/60 without.",
+   "improve": [
+    "From 4m above an enemy 4m away (about 45 degrees) the direct hit still deals 2.1 without the bonus: whenever splash and bonusCore are set and the struck enemy is the target, always give the core bonus instead of testing the slope."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k1.mjs",
+    "critic5/fight.mjs blackjack_stand:1 200 (bot duels, paired seeds)"
+   ],
+   "good": "Two cards of the press and one draw give three hits of 0.35 in four of four hands, both enemies end 1.6m away. Duels 56 and 63% against 62/64 and 58/65.",
+   "improve": [
+    "Put the numbers in the order they happen: 35% damage and slow for every card, then the drag; the card now has three sentences of equal weight."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 9,
+    "clarity": 8.3,
+    "balance": 8.3,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k2.mjs",
+    "critic5/fight.mjs nyx_knives:1 200 (bot duels, paired seeds)"
+   ],
+   "good": "Both exploits are closed: throwing every other knife at the floor gives 1.46 damage per second against 1.48 without missing, and The Long Wait has to be waited for (1.82 against 1.94).",
+   "improve": [
+    "\"For a second\" says little, because after a second every knife counts as held back anyway: write \"the next one counts as held back at once\".",
+    "With Open Fan, turning away for every other throw still pays at 3m: 2.59 per second against 2.02 for holding back. Let the jerk back work only once every 2s."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_needles:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.9,
+    "clarity": 7.2,
+    "balance": 8,
+    "works": 7.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k5.mjs",
+    "critic5/fight.mjs nyx_needles:4 200 (bot duels, paired seeds)"
+   ],
+   "good": "No longer the only choice: duels 47 and 41% against 41/44 and 44/42 for the siblings (33 without). On one enemy exactly six bites of 0.35.",
+   "improve": [
+    "\"Each bites up to twice\" is not true with several enemies: it is twice per enemy. Three vipers bit 9 times with two enemies and 12 times with five, up to 6 of them on a single one; 11.4 poison damage against 5. Write \"Each bites every enemy up to twice\", or limit the viper to two bites in all.",
+    "\"A fast enemy can outrun them\" is every enemy: running away at 7.0 m/s from 8m takes no bite at all, at 7.7 m/s not even from 5m, where plain needles hit three times. Speed 16 and range 32, so that only a dash or haste escapes."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k3.mjs",
+    "critic5/fight.mjs nyx_smoke:2 200 (bot duels, paired seeds)"
+   ],
+   "good": "The first cloud now has everything the other has: Knife in the Dark 1.49 a cut, Make Ready 3.1s instead of 1.6s recharged in 1.6s, Itching Powder poisons, Billowing 6m and 6s. Duels 37 and 35% against 41/29 and 39/28.",
+   "improve": [
+    "The two clouds look alike to her as well: a thin violet rim on the one she stands in, visible only to her."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k3.mjs",
+    "critic5/fight.mjs nyx_vanish:3 200 (bot duels, paired seeds)"
+   ],
+   "good": "Secondary and utility ready at once; 20 cuts instead of 14 in 4s after a cut, and now 21 instead of 15 after the needles as well. Duels 43% against 39 and 38.",
+   "improve": [
+    "Say it in two sentences; the card joins two unrelated gifts with \"and\"."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_vanish:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k3.mjs",
+    "critic5/fight.mjs nyx_vanish:4 200 (bot duels, paired seeds)"
+   ],
+   "good": "8.31 damage with the opening cut against 2.86, and the pause of 5s holds: with House of Smoke 3.8 per second over 7s (was 8.2). Duels 50% against 52 and 43.",
+   "improve": [
+    "With Flicker it still reaches 5.2 per second against 3.6: a pause of 6s would put it level with the other two."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 7,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k4.mjs",
+    "critic5/fight.mjs nyx_twinfang:3 500 (bot duels, paired seeds)"
+   ],
+   "good": "Strong against somebody who stands still: 4.13 per second against 2.38. The jump behind the enemy feels great.",
+   "improve": [
+    "Still the weak one of the three. Against an enemy that turns after 0.3s it adds 9% (2.59 against 2.38), after 0.9s 26%, only after 1.5s 40%, while Bitter Edge adds 41% always. Duels 22 and 25% against 29/28 and 34/34; 21 without any. After the jump let every cut count as from behind for 1s, however the enemy turns.",
+    "The jump comes every 2.75s, not every 2.5s, because it waits for the next cut: a pause of 2.3s makes the text exact."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_knives:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k4.mjs",
+    "critic5/fight.mjs nyx_knives:4 200 (bot duels, paired seeds)"
+   ],
+   "good": "Every fourth held knife deals 2.85 and she is hidden 25% of a long fight instead of 90%. Duels 49 and 51% against 57/57 and 45/45, 38 to 43 without.",
+   "improve": [
+    "A short sound or a glint on the knife when the 4s are over; now the player has to count."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_shadowstep:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.2,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k2.mjs",
+    "critic5/fight.mjs nyx_shadowstep:4 200 (bot duels, paired seeds)"
+   ],
+   "good": "The first arrival cuts too: five presses at 8, 10 and 12m gave 0.9 at each of the three arrivals beside the enemy, 2.7 in all (was 1.8). Duels 37 and 41% against 46/48 and 35/35, 28/31 without.",
+   "improve": [
+    "Show the far end of the door as a violet outline on the ground for the 5s, so that the enemy can wait there and she can plan."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_smoke:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k3.mjs",
+    "critic5/fight.mjs nyx_smoke:4 200 (bot duels, paired seeds)"
+   ],
+   "good": "The five patches along the way carry every upgrade: a cut out of them deals 1.49 with Knife in the Dark, Catch Your Breath heals 10% in 1.6s although three patches overlap, Itching Powder poisons. Duels 43% against 49 and 46, 38 without.",
+   "improve": [
+    "With Two Clouds seven zones are drawn for one roll; draw the patches as one ribbon of smoke."
+   ]
+  },
+  {
+   "id": "upgrade/nyx_twinfang:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic6/k3.mjs",
+    "critic5/fight.mjs nyx_twinfang:2 200 (bot duels, paired seeds)"
+   ],
+   "good": "No longer all or nothing: 20% of maximum health in 12s against an enemy that always faces her, 55% into the back (2% without). Duels 23% like the siblings (23 and 22).",
+   "improve": [
+    "A stronger green flash for the cut from behind, so that the player learns that it heals three times as much."
+   ]
+  }
+ ]
+}

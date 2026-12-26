@@ -180,19 +180,19 @@ Each line is about one chat. The order gets the owner a game to play with friend
 **B. Finish the kits** (`docs/design/kits-next.md` is the brief)
 4. **Blackjack: done.** Round 3 (`blackjack-r3.json`): 9 of 11 passed; Loud Table and Craps Table redone since, not graded again. Left: presses in the first 0.2 s after a card.
 5. **Warden and Cinder: done.** Round 4 (`kits-warden-cinder-r4.json`): 11 of 14 passed; Flamestep 2:2 (now Hot Pursuit), Concussive Blast and Implosion redone since, not graded again.
-6. **Nyx's kit**: done, critic left. 7. **Kestrel**, 8. **Rivet**, 9. **Maren**: done (`sim-<name>`, `sim-kits-<name>`), critic left. One critic at a time.
+6. **Nyx's kit**: done, 103 of 105 passed (`kits-nyx-r1`, `kits-redo-r6`); Nest of Vipers and Round the Back redone since, not graded again. 7. **Kestrel**, 8. **Rivet**, 9. **Maren**: done (`sim-<name>`, `sim-kits-<name>`), critic left. One critic at a time.
    Matches won by bots (`node tools/bench/duels.mjs <name> 24 <rival>`): Kestrel 63% Warden, 43% Cinder, 40% Nyx, 28% Blackjack; Rivet 88% Maren, 63% Blackjack, 42% Kestrel, 38% Cinder,
    38% Nyx, 21% Warden; Maren 63% Kestrel, 46% Warden, 46% Cinder, 38% Blackjack, 33% Rivet, 21% Nyx. Maren with alternates only is weaker, Rivet with alternates only stronger.
    The lab has two more scenes: `skirmish` (archery) and `siege` (turrets are shot at, she is slowed and under fire).
    **Nyx's model** is new: `tools/blender/characters/nyx.py` (`tools/dev/setup.sh blender` makes the tools). In the game dark colours come out much darker than in the preview.
-10. **Bots**: a different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
+10. **Bots**: done, they use all 56 abilities about as often as the cooldowns allow. A different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
 11. Duel resets: done, with a check in `sim-rules`.
 
 **C. Looks and sound**
 12. **Animations and models, 48 items** (`characters-r1.json`). All seven characters have new clips, Nyx a new model, Gloop, golem, spitter and warlord new colours or
     strides. No clip but Death goes more than 12 cm below the ground (Gloop's attack, Cinder's cape). Left: Rivet's red pouch and portrait (the glove covers his face),
     then a critic for all of them.
-13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Waiting for the critic's second round.
+13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Round 2 (`models-props-r2.json`): 8 of 14 passed; five had only not been exported and the watchtower was redone, not graded again.
 14. Icons for all items and upgrades are there. Left: **models for item drops**, effects and sounds for Blackjack.
 
 **D. Accounts and server** (`server-accounts-r1.json`, `server-matchmaking-r1.json`)
@@ -206,6 +206,10 @@ Each line is about one chat. The order gets the owner a game to play with friend
 18. Security review, frame rate on a weak laptop, download size (16 MB now), a full playtest of all five modes, balance over many matches.
 
 ## 9. Things that went wrong before
+
+- A crash in the browser build shows no names. `tools/dev/unity.sh Fast` now makes a test build that prints the C# function; never commit that build (bigger files).
+- `Ui.Button(x, "")` had no label, so setting its text later stopped the whole game. `CutButton.Caption` now makes the label itself.
+- Changing a prop in `tools/blender/props` does nothing until `build_props.py <name>` has exported it.
 
 - Four subagents at once emptied the 5-hour limit twice, and work then stood still for hours.
 - Interrupted Unity builds leave `public/unity` half replaced. Check that every file in `build.json` exists before committing.

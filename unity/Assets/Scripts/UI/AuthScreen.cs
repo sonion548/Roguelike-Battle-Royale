@@ -49,7 +49,7 @@ namespace Game
             _secret = Ui.Text(_secretBox, "", "secret-code");
             Ui.Button(_secretBox, "Copy the code", () => context.Services.Bridge.Copy(_secret.text), "wide small");
             _merge = Ui.Button(_after, "Add it to this account", MergeGuest, "primary wide");
-            _done = Ui.Button(_after, "", () => context.Root.ShowPage("menu"), "wide");
+            _done = Ui.Button(_after, "Continue", () => context.Root.ShowPage("menu"), "wide");
         }
 
         // Turns the running guest account into a real one.
