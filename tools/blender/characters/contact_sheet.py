@@ -153,7 +153,9 @@ def main():
         path = os.path.join(out, "%s_%s.png" % (name, w))
         if w == "model":
             r, h = bounds(ob, arm, acts["Idle"], [0])
-            r = min(r, h * 0.62)
+            tall = os.path.exists(os.path.join(C.WEB, "characters", name + ".glb"))
+            r = min(r, h * 0.62) if tall else r * 1.15  # a staff may reach out of the frame, a monster may not
+            h = h if tall else h * 1.08
             stage.sheet(ob, arm, acts, [("Idle", 0, a) for a in (0, 40, 90, 180, 220)], path, 5, (r * 1.7, h * 1.12), 420, samples=32)
         elif w == "distance":
             distance(ob, arm, acts, path)

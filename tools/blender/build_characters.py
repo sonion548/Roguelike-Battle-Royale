@@ -47,6 +47,8 @@ def one(name, portraits):
     if name in SHOTS and portraits:
         clip, t, turn, z, size, rim = SHOTS[name]
         stage.portrait(ob, arm, acts, os.path.join(PORTRAITS, name + ".png"), clip, t, turn, z if isinstance(z, tuple) else (0, 0, z), size, rim=rim)
+        # rendering leaves rounding differences in the scene: start again, so that the files do not depend on --no-portraits
+        ob, arm, acts, b, skel = stage.assemble(name, sys.modules[name])
     group = "characters" if name in CHARACTERS else "monsters"
     # one process per file set: exporting turns the rig, so the far model is assembled again
     for p in stage.export(name, group, ob, arm, acts):
