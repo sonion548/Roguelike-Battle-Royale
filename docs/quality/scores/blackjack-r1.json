@@ -1,0 +1,3124 @@
+{
+ "batch": "blackjack",
+ "round": 1,
+ "items": [
+  {
+   "id": "ability/blackjack_deal",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.4,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.3
+   },
+   "benchmark": "Hades and Overwatch: ability design",
+   "evidence": [
+    "cards.mjs, slot0.mjs: 1.95x per second on one target, eight different cards then a 1.4s shuffle. burst.mjs: no card took more than the 75% limit.",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: loadouts with it win 43.1% (game's bots, 7858 fights), 49.6% (scripted fighters)"
+   ],
+   "good": "Every shot is a small event: you see the next card and the cards left, so luck becomes a plan. Exactly the idea the owner asked for.",
+   "improve": [
+    "Late tier I cards are below his average card: with 15 other upgrades Heavy Clubs costs 5% of his damage. Let every card of the deck gain about 3% damage for each card he owns above eight, so that no new card ever costs damage.",
+    "He wins 68 to 100% of level 1 fights against every other kit in the scripted fights; take the Nine of Spades from 145% to 130%."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.3,
+    "clarity": 9.3,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +4% (standard error 2) damage on one enemy, +4% on three, healing -0.1 and barrier +0.1 (% of maximum health a second). With 15: +0% (standard error 2) damage on one enemy, +5% on three, healing -0.2 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.1 points for the game's bots, +0.3 scripted fighters (about 2639 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.3 bots, -0.9 scripted fighters"
+   ],
+   "good": "Two plain good cards: felt from the first magazine.",
+   "improve": [
+    "Let the Jack deal 15% more for each enemy it has passed through, so lining enemies up becomes the point."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +6% (standard error 2) damage on one enemy, +4% on three, healing +2.0 and barrier +0.0 (% of maximum health a second). With 15: -2% (standard error 3) damage on one enemy, -0% on three, healing +0.8 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.7 points for the game's bots, +0.0 scripted fighters (about 2657 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.1 bots, +1.1 scripted fighters"
+   ],
+   "good": "Triples his healing and never wastes it, because the rest becomes barrier.",
+   "improve": [
+    "Name the barrier in the title line of the card; it is the reason to take it at full health."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +2% (standard error 1) damage on one enemy, +11% on three, healing +0.0 and barrier +0.0 (% of maximum health a second). With 15: -5% (standard error 2) damage on one enemy, +0% on three, healing +0.8 and barrier -0.3 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.6 points for the game's bots, -0.3 scripted fighters (about 2562 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -0.4 bots, -0.2 scripted fighters"
+   ],
+   "good": "The first card that wants a crowd.",
+   "improve": [
+    "Taken last it lowers damage against one enemy by 5%: raise the Ten of Clubs from 125% to 140%."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +3% (standard error 2) damage on one enemy, +7% on three, healing +3.7 and barrier -0.1 (% of maximum health a second). With 15: +1% (standard error 1) damage on one enemy, +3% on three, healing +7.3 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.5 points for the game's bots, +1.0 scripted fighters (about 2583 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.6 bots, +0.6 scripted fighters"
+   ],
+   "good": "Turns the following cards into healing: a window worth playing around.",
+   "improve": [
+    "Show how long the enemy stays smitten with a shrinking heart over it."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +3% (standard error 2) damage on one enemy, +13% on three, healing -0.0 and barrier -0.0 (% of maximum health a second). With 15: +2% (standard error 3) damage on one enemy, +4% on three, healing -0.7 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.0 points for the game's bots, +0.6 scripted fighters (about 2662 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.4 bots, -0.3 scripted fighters"
+   ],
+   "good": "A crowd in the air at once: big, simple and useful.",
+   "improve": [
+    "Set it apart from Heavy Clubs: let enemies take 25% more from cards while they are in the air."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +5% (standard error 2) damage on one enemy, +15% on three, healing -0.1 and barrier -0.0 (% of maximum health a second). With 15: +1% (standard error 2) damage on one enemy, +2% on three, healing -0.3 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.4 points for the game's bots, -1.6 scripted fighters (about 2613 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.7 bots, -0.2 scripted fighters"
+   ],
+   "good": "The answer for the lone enemy (it turns round) is built in.",
+   "improve": [
+    "Taken late it adds only 1 to 2% damage: let the last jump be a sure critical hit."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.3,
+    "clarity": 8.6,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +14% (standard error 2) damage on one enemy, +13% on three, healing +0.1 and barrier +0.0 (% of maximum health a second). With 15: +11% (standard error 3) damage on one enemy, +5% on three, healing +1.3 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.0 points for the game's bots, +1.8 scripted fighters (about 2602 bot fights with it, error about 1 point)"
+   ],
+   "good": "The best use of a deck in the kit: it makes you care about the order.",
+   "improve": [
+    "Show on the Wild Card itself which two cards it will become while it is next in hand."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +15% (standard error 1) damage on one enemy, +22% on three, healing +0.0 and barrier -0.1 (% of maximum health a second). With 15: -1% (standard error 3) damage on one enemy, +4% on three, healing -1.0 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.3 points for the game's bots, -2.3 scripted fighters (about 2657 bot fights with it, error about 1 point)"
+   ],
+   "good": "Setup and pay-off in two cards, and the order is guaranteed.",
+   "improve": [
+    "In a deck of 28 both rarely come up in one fight (win rate 1 to 2 points below its siblings). Put the Ace no more than six cards behind the Eight."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +10% (standard error 2) damage on one enemy, +9% on three, healing +0.3 and barrier -0.0 (% of maximum health a second). With 15: +2% (standard error 2) damage on one enemy, +2% on three, healing +0.1 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.4 points for the game's bots, +0.5 scripted fighters (about 2599 bot fights with it, error about 1 point)"
+   ],
+   "good": "Two cards in one throw speeds the whole deck up.",
+   "improve": [
+    "Let two Marked Cards in a row take a third along with 20% more damage, so there is a combination to hope for."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.4,
+    "distinct": 9.4,
+    "clarity": 8.8,
+    "balance": 8.3,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +13% (standard error 2) damage on one enemy, +17% on three, healing +0.7 and barrier +0.1 (% of maximum health a second). With 15: +3% (standard error 3) damage on one enemy, +2% on three, healing -0.1 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.2 points for the game's bots, +0.1 scripted fighters (about 2600 bot fights with it, error about 1 point)"
+   ],
+   "good": "Six truly different outcomes, all good: this is what the owner asked for.",
+   "improve": [
+    "One card among 28 comes up after 5.7s (median) while fights last about 3 to 4s. Shuffle it into the first half of every magazine.",
+    "Name the outcome in one word over the target (\"Feast\", \"Cage\")."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8,
+    "clarity": 8.9,
+    "balance": 7.6,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p2.mjs: first finale after 2.6s with the starting deck, after 5.4s (median) in a full kit.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +20% (standard error 2) damage on one enemy, +33% on three, healing -0.4 and barrier +0.1 (% of maximum health a second). With 15: +3% (standard error 3) damage on one enemy, +8% on three, healing -1.4 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -2.9 points for the game's bots, -2.3 scripted fighters (about 2623 bot fights with it, error about 1 point)"
+   ],
+   "good": "The finale is a proper pay-off.",
+   "improve": [
+    "The five cards are all the same plain 160% card and thin out a grown deck: +20% damage with 5 other upgrades, +3% with 15, 2 to 3 points below its siblings in full fights. Give each Crown an effect of its own (Ten passes through, Jack chains, Queen heals 4%, King throws up, Ace always crits) and start the finale with the second Crown once the deck has 20 cards."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_deal:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.4,
+    "distinct": 9.5,
+    "clarity": 8.7,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p2.mjs: 7.5 pay-outs a minute with the starting deck, 11 in a full kit, first after 2.6s (median).",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +20% (standard error 2) damage on one enemy, +34% on three, healing +0.0 and barrier -0.1 (% of maximum health a second). With 15: +19% (standard error 2) damage on one enemy, +23% on three, healing -0.3 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.7 points for the game's bots, +2.3 scripted fighters (about 2635 bot fights with it, error about 1 point)"
+   ],
+   "good": "A second game inside the primary, with a running count the player can see and steer.",
+   "improve": [
+    "Print the value in the corner of every card and make the count glow when the next card gives 21."
+   ]
+  },
+  {
+   "id": "ability/blackjack_draw",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.3,
+    "clarity": 8.2,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "Hades and Overwatch: ability design",
+   "evidence": [
+    "p1.mjs range table; p2.mjs hands in 14 runs of 40s.",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: loadouts with it win 55.5% (game's bots, 7827 fights), 55.6% (scripted fighters)"
+   ],
+   "good": "Poker hands as a shotgun: the only primary where the combination matters more than the single shot.",
+   "improve": [
+    "Say in the text that the three cards fan out: from about 12m on only the middle one hits a single enemy (3.27x at 6m, 1.06x at 15m), although the range is 34m. Or narrow the fan from 7 to 4 degrees.",
+    "Hands get rarer as the deck grows: 47% of hands are worth something with 8 cards, 20% in a full kit. Add 1% to every hand bonus for each card he owns above eight."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +5% (standard error 2) damage on one enemy, +6% on three, healing -0.0 and barrier -0.1 (% of maximum health a second). With 15: +7% (standard error 3) damage on one enemy, +2% on three, healing +0.3 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.2 points for the game's bots, -0.4 scripted fighters (about 2587 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -0.6 bots, -1.1 scripted fighters"
+   ],
+   "good": "Straights go from 14% to 34% of hands, felt at once.",
+   "improve": [
+    "Flash the missing number when a gap is filled, so the player sees why the hand counted."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +5% (standard error 2) damage on one enemy, +6% on three, healing +0.0 and barrier -0.0 (% of maximum health a second). With 15: +9% (standard error 4) damage on one enemy, +10% on three, healing +0.5 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.9 points for the game's bots, -0.1 scripted fighters (about 2637 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -0.2 bots, +0.6 scripted fighters"
+   ],
+   "good": "A colour is easy to read at a glance and flushes go from 1% to 25%.",
+   "improve": [
+    "Let a hand of one real suit still count for more than one of the same colour (45% instead of 35%)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +4% (standard error 2) damage on one enemy, +8% on three, healing -0.1 and barrier +0.6 (% of maximum health a second). With 15: -0% (standard error 3) damage on one enemy, -1% on three, healing -0.4 and barrier +0.8 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.7 points for the game's bots, +0.5 scripted fighters (about 2603 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.7 bots, +0.5 scripted fighters"
+   ],
+   "good": "Makes the hands a source of safety as well.",
+   "improve": [
+    "3% is about 5 health and arrives once in 3s: make it 4%, and 8% for a straight or better."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +31% (standard error 3) damage on one enemy, +27% on three, healing +0.1 and barrier +0.2 (% of maximum health a second). With 15: +36% (standard error 3) damage on one enemy, +24% on three, healing +0.4 and barrier +0.4 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.4 points for the game's bots, +0.8 scripted fighters (about 2559 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.5 bots, -3.2 scripted fighters"
+   ],
+   "good": "One more card also means better hands: 71% of hands are worth something.",
+   "improve": [
+    "It is the strongest tier II on paper (+31 to 36% damage): widen the pause from 15 to 20%."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.4,
+    "clarity": 7,
+    "balance": 8.7,
+    "works": 7.6
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p2.mjs, 285 hands each.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +31% (standard error 3) damage on one enemy, +22% on three, healing -0.1 and barrier -0.2 (% of maximum health a second). With 15: +23% (standard error 2) damage on one enemy, +17% on three, healing +1.0 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.4 points for the game's bots, -2.3 scripted fighters (about 2658 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.2 bots, +0.5 scripted fighters"
+   ],
+   "good": "Easy to like: the best card gets better.",
+   "improve": [
+    "The bonus goes to the card the game rates as strongest, not to the highest card: the two differ in 23% of hands with the starting deck and 35% in a full kit. Give it to the highest rank as the text says, or write \"the strongest card\" and mark it with a gold rim."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.2,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +18% (standard error 2) damage on one enemy, +15% on three, healing +0.4 and barrier +0.1 (% of maximum health a second). With 15: +17% (standard error 2) damage on one enemy, +12% on three, healing +1.2 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.0 points for the game's bots, +1.5 scripted fighters (about 2610 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.7 bots, +2.7 scripted fighters"
+   ],
+   "good": "The worst hands turn into a tool: exactly how a luck kit should treat bad luck.",
+   "improve": [
+    "Give the bluff its own sound and a turned card, so that the enemy sees it too."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +17% (standard error 3) damage on one enemy, +19% on three, healing -0.1 and barrier -0.1 (% of maximum health a second). With 15: +6% (standard error 3) damage on one enemy, +11% on three, healing -0.6 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.1 points for the game's bots, +1.1 scripted fighters (about 2638 bot fights with it, error about 1 point)"
+   ],
+   "good": "Wild cards in a poker hand: known rule, big effect (74% of hands count).",
+   "improve": [
+    "Say in the text how many twos the deck has now."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +16% (standard error 2) damage on one enemy, +12% on three, healing -0.2 and barrier +0.0 (% of maximum health a second). With 15: +14% (standard error 2) damage on one enemy, +12% on three, healing +0.2 and barrier +0.3 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.1 points for the game's bots, -0.8 scripted fighters (about 2612 bot fights with it, error about 1 point)"
+   ],
+   "good": "Rewards a streak and makes a bad hand hurt a little.",
+   "improve": [
+    "Show the running bonus next to the hand, since it decides whether to use other abilities first."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 7.4,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p2.mjs, p9.mjs: 2.7 flushes or better a minute in a full kit without helpers.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +7% (standard error 2) damage on one enemy, +4% on three, healing +1.7 and barrier -0.0 (% of maximum health a second). With 15: +4% (standard error 3) damage on one enemy, +7% on three, healing +1.7 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.0 points for the game's bots, -0.4 scripted fighters (about 2577 bot fights with it, error about 1 point)"
+   ],
+   "good": "The right reward: health and tempo for a good hand.",
+   "improve": [
+    "A flush or better comes up in only 9% of hands in a full kit, under 3 times a minute. Let a pair or three of a kind count as well for half (3% health, 0.5s)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 7.3,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p9.mjs, 15 runs of 60s each.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +13% (standard error 3) damage on one enemy, +15% on three, healing +2.2 and barrier -0.0 (% of maximum health a second). With 15: +8% (standard error 2) damage on one enemy, +20% on three, healing +1.9 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.0 points for the game's bots, -2.8 scripted fighters (about 2607 bot fights with it, error about 1 point)"
+   ],
+   "good": "A blast where you aim is a strong picture for a big hand.",
+   "improve": [
+    "For a tier IV it stays silent too long: 2.7 blasts a minute in a full kit without helpers (19.7 with three of them), and it loses 1 to 3 points against its siblings. Let every hand worth something set it off, a pair at half strength."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +32% (standard error 3) damage on one enemy, +24% on three, healing +0.2 and barrier +0.1 (% of maximum health a second). With 15: +21% (standard error 2) damage on one enemy, +13% on three, healing +0.6 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.1 points for the game's bots, +1.4 scripted fighters (about 2619 bot fights with it, error about 1 point)"
+   ],
+   "good": "Pure tempo, felt in the first second.",
+   "improve": [
+    "Only a number: let a hand played within 0.1s of being ready count one rank higher."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_draw:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +22% (standard error 3) damage on one enemy, +14% on three, healing -0.3 and barrier -0.1 (% of maximum health a second). With 15: +20% (standard error 4) damage on one enemy, +12% on three, healing +0.7 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.9 points for the game's bots, +1.4 scripted fighters (about 2601 bot fights with it, error about 1 point)"
+   ],
+   "good": "Every good hand is really good, and no hand is wasted any more.",
+   "improve": [
+    "Show the new bonus of each hand in the text (pair 34%, straight 77%, and so on)."
+   ]
+  },
+  {
+   "id": "ability/blackjack_dice",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades and Overwatch: ability design",
+   "evidence": [
+    "p9.mjs, 300 throws at one enemy: lowest 1.75x, p10 2.0x, median 2.75x, p90 3.75x, highest 7.6x. p1.mjs: hits a strafing target 88% at 10m, 58% at 20m.",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: loadouts with it win 49.6% (game's bots, 7756 fights), 46.2% (scripted fighters)"
+   ],
+   "good": "Even snake eyes are worth 1.75x, and the total can be read at the burst.",
+   "improve": [
+    "Give the player one thing to react to: show the first die (its face on the ability icon) before the throw, the second stays unknown."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +4% (standard error 2) damage on one enemy, +11% on three, healing -0.0 and barrier -0.1 (% of maximum health a second). With 15: -2% (standard error 2) damage on one enemy, +4% on three, healing -0.6 and barrier -0.3 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +2.5 points for the game's bots, +0.7 scripted fighters (about 2635 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +1.8 bots, +0.3 scripted fighters"
+   ],
+   "good": "Loaded dice that are really loaded: funny and strong.",
+   "improve": [
+    "Show the filed corner on the die, so the player sees which six was a one."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +9% (standard error 2) damage on one enemy, +4% on three, healing -0.0 and barrier +0.2 (% of maximum health a second). With 15: +2% (standard error 3) damage on one enemy, -1% on three, healing -0.5 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.1 points for the game's bots, -0.0 scripted fighters (about 2581 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -0.2 bots, -0.0 scripted fighters"
+   ],
+   "good": "The dice go on living after the burst and help against a single runner.",
+   "improve": [
+    "Let the two dice hop for the pips they show (45% plus 5% a pip), so that they belong to the roll."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: -0% (standard error 2) damage on one enemy, +2% on three, healing +0.0 and barrier -0.0 (% of maximum health a second). With 15: -4% (standard error 5) damage on one enemy, -1% on three, healing -0.2 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -2.5 points for the game's bots, -0.7 scripted fighters (about 2540 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.7 bots, -0.3 scripted fighters"
+   ],
+   "good": "Two opposite kinds of control on one roll: both useful.",
+   "improve": [
+    "Even has no lasting effect while odd slows by 40%: let even slow by 20% for 1s, it is the weakest tier I in fights (2.5 points down for the bots)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +13% (standard error 1) damage on one enemy, +16% on three, healing +0.0 and barrier +0.0 (% of maximum health a second). With 15: +6% (standard error 3) damage on one enemy, +10% on three, healing -0.1 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +2.2 points for the game's bots, +0.4 scripted fighters (about 2610 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +1.3 bots, +0.1 scripted fighters"
+   ],
+   "good": "More dice, more doubles, more to look at.",
+   "improve": [
+    "Give three alike a look of its own (all three dice glow), as it is now shown like a double six."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.3,
+    "clarity": 8.7,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +7% (standard error 2) damage on one enemy, +24% on three, healing +0.0 and barrier +0.1 (% of maximum health a second). With 15: +4% (standard error 4) damage on one enemy, +15% on three, healing -0.5 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.5 points for the game's bots, +1.8 scripted fighters (about 2543 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -0.2 bots, +1.6 scripted fighters"
+   ],
+   "good": "A real gambler's decision and never a loss.",
+   "improve": [
+    "Keep the first total on the crosshair during the 3s, so the player knows what to beat."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +6% (standard error 2) damage on one enemy, +18% on three, healing -0.1 and barrier +0.0 (% of maximum health a second). With 15: +4% (standard error 2) damage on one enemy, +10% on three, healing -1.3 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.7 points for the game's bots, -2.1 scripted fighters (about 2603 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.2 bots, -1.7 scripted fighters"
+   ],
+   "good": "High rolls pay in tempo instead of damage.",
+   "improve": [
+    "Totals of 6 or less do nothing: count every pip above five instead (0.5s each)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +30% (standard error 2) damage on one enemy, +27% on three, healing -0.1 and barrier -0.0 (% of maximum health a second). With 15: +9% (standard error 2) damage on one enemy, +11% on three, healing +0.5 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.3 points for the game's bots, -2.3 scripted fighters (about 2604 bot fights with it, error about 1 point)"
+   ],
+   "good": "The table makes the primary stronger: the two buttons finally talk to each other.",
+   "improve": [
+    "Zones tick at 0s and then only after 0.95s; let the first gap be 0.5s as well, so the card bonus never drops out."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.2,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +13% (standard error 2) damage on one enemy, +21% on three, healing +0.0 and barrier +0.1 (% of maximum health a second). With 15: +4% (standard error 2) damage on one enemy, +4% on three, healing -0.7 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.0 points for the game's bots, +0.5 scripted fighters (about 2542 bot fights with it, error about 1 point)"
+   ],
+   "good": "Turns the roll into a countdown that the cards use up.",
+   "improve": [
+    "Show the pips left as a number over the enemy."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +9% (standard error 2) damage on one enemy, +17% on three, healing +1.2 and barrier +0.5 (% of maximum health a second). With 15: +5% (standard error 2) damage on one enemy, +6% on three, healing +1.6 and barrier +0.8 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.3 points for the game's bots, +1.8 scripted fighters (about 2610 bot fights with it, error about 1 point)"
+   ],
+   "good": "Bad rolls become the good ones: safety and a second throw.",
+   "improve": [
+    "Write \"insured\" over the total, so that the second throw is not taken for a bug, and give the barrier before the burst."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +15% (standard error 3) damage on one enemy, +19% on three, healing -0.2 and barrier +0.1 (% of maximum health a second). With 15: +7% (standard error 2) damage on one enemy, +17% on three, healing -0.7 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -2.2 points for the game's bots, +0.3 scripted fighters (about 2580 bot fights with it, error about 1 point)"
+   ],
+   "good": "Two dice the size of a hut: the picture alone sells it.",
+   "improve": [
+    "The dice take 0.7s to fall: let them land with their faces up so that the total can be read from outside."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +25% (standard error 2) damage on one enemy, +32% on three, healing -0.1 and barrier +0.2 (% of maximum health a second). With 15: +13% (standard error 2) damage on one enemy, +19% on three, healing -0.2 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.8 points for the game's bots, -1.1 scripted fighters (about 2548 bot fights with it, error about 1 point)"
+   ],
+   "good": "The roll decides how long the rain lasts: easy to follow.",
+   "improve": [
+    "Win rate is 1 to 2 points below its siblings because half the dice fall wide: aim two of three at enemies."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +25% (standard error 4) damage on one enemy, +22% on three, healing +0.2 and barrier -0.1 (% of maximum health a second). With 15: +20% (standard error 4) damage on one enemy, +17% on three, healing -0.1 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +3.8 points for the game's bots, +0.8 scripted fighters (about 2628 bot fights with it, error about 1 point)"
+   ],
+   "good": "Seven and eleven are known to everybody; now 9 of 36 throws are a jackpot instead of 1.",
+   "improve": [
+    "Keep the three golden cards visible in hand even before the dice land."
+   ]
+  },
+  {
+   "id": "ability/blackjack_coin",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.1,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades and Overwatch: ability design",
+   "evidence": [
+    "p9.mjs, 300 shots: 1.8x or 2.5x. Tails: heal 9%, 6.0s cooldown at 2.39s one second later. p1.mjs: 100% on a still target at 40m.",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: loadouts with it win 49.0% (game's bots, 7929 fights), 58.9% (scripted fighters)"
+   ],
+   "good": "You see the side before you shoot, so the coin asks \"now or later?\" every time.",
+   "improve": [
+    "Tails is a projectile and heads is instant: colour the crosshair by side so the player knows when to lead."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +7% (standard error 2) damage on one enemy, +4% on three, healing +0.3 and barrier +0.1 (% of maximum health a second). With 15: +4% (standard error 2) damage on one enemy, +2% on three, healing +0.6 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.5 points for the game's bots, +0.7 scripted fighters (about 2633 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.9 bots, -0.2 scripted fighters"
+   ],
+   "good": "The third side is a small jackpot of its own and you see it coming.",
+   "improve": [
+    "With Coin Cascade every coin has the same 25%: let the edge also count for both sides of the pot and of a streak, and say so."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +5% (standard error 1) damage on one enemy, +6% on three, healing -0.0 and barrier -0.1 (% of maximum health a second). With 15: -1% (standard error 2) damage on one enemy, +3% on three, healing -0.2 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.6 points for the game's bots, +0.0 scripted fighters (about 2595 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +1.0 bots, +1.3 scripted fighters"
+   ],
+   "good": "Reliable small change on every shot.",
+   "improve": [
+    "Let heads throw the pennies as one tight stack (one hit of 75%) and tails scatter them, so the side matters here too."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +8% (standard error 1) damage on one enemy, +5% on three, healing -0.2 and barrier -0.1 (% of maximum health a second). With 15: +2% (standard error 2) damage on one enemy, -2% on three, healing +0.3 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.9 points for the game's bots, -0.7 scripted fighters (about 2701 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.9 bots, -1.0 scripted fighters"
+   ],
+   "good": "Makes a boring repeat exciting.",
+   "improve": [
+    "Let the player call the next side by holding the button: a right call counts as one more in the row."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 8.4,
+    "balance": 8.6,
+    "works": 8.9
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +5% (standard error 1) damage on one enemy, +4% on three, healing -0.1 and barrier -0.1 (% of maximum health a second). With 15: +1% (standard error 3) damage on one enemy, +4% on three, healing +0.4 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.4 points for the game's bots, -1.0 scripted fighters (about 2566 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -2.5 bots, -0.1 scripted fighters"
+   ],
+   "good": "Two sides, two kinds of control.",
+   "improve": [
+    "The text leaves out that heads deals 50% more to somebody who was held twice in the last 5s. Write it down or remove it."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +6% (standard error 2) damage on one enemy, +5% on three, healing +0.4 and barrier +0.8 (% of maximum health a second). With 15: -2% (standard error 2) damage on one enemy, +2% on three, healing +0.9 and barrier +0.5 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.3 points for the game's bots, +1.6 scripted fighters (about 2622 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +1.1 bots, +1.3 scripted fighters"
+   ],
+   "good": "Pulls the two sides apart: attack when healthy, heal when hurt.",
+   "improve": [
+    "Show the current bonus of both sides on the coin."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.4,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +11% (standard error 2) damage on one enemy, +12% on three, healing -0.2 and barrier +0.1 (% of maximum health a second). With 15: +6% (standard error 2) damage on one enemy, +5% on three, healing -0.8 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.1 points for the game's bots, -0.6 scripted fighters (about 2741 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +1.5 bots, -1.3 scripted fighters"
+   ],
+   "good": "Works against one enemy as well as against four.",
+   "improve": [
+    "Two rules with an exception each in two long sentences. Make it one rule for both sides: \"The coin jumps on to one more enemy, or strikes a lone one 40% harder\"."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +15% (standard error 1) damage on one enemy, +5% on three, healing +0.3 and barrier -0.2 (% of maximum health a second). With 15: -0% (standard error 3) damage on one enemy, +9% on three, healing +0.6 and barrier -0.3 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +2.4 points for the game's bots, +1.6 scripted fighters (about 2666 bot fights with it, error about 1 point)"
+   ],
+   "good": "Two coins means mixed results almost every other time: heal and beam together.",
+   "improve": [
+    "Let two equal sides add a small prize (15% more), so the pair is noticed."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +17% (standard error 2) damage on one enemy, +36% on three, healing +0.0 and barrier -0.0 (% of maximum health a second). With 15: +12% (standard error 2) damage on one enemy, +10% on three, healing -0.4 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.4 points for the game's bots, +0.8 scripted fighters (about 2643 bot fights with it, error about 1 point)"
+   ],
+   "good": "Leaves something on the ground that forces a move.",
+   "improve": [
+    "Not tied to the flip: heads leaves the damage pool, tails a pool that heals him for 2% per second."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +8% (standard error 2) damage on one enemy, +20% on three, healing +0.9 and barrier +0.2 (% of maximum health a second). With 15: +4% (standard error 2) damage on one enemy, +3% on three, healing +2.1 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -2.0 points for the game's bots, -2.5 scripted fighters (about 2620 bot fights with it, error about 1 point)"
+   ],
+   "good": "A delayed bill that everybody around it helps to pay.",
+   "improve": [
+    "2s is a long wait when fights last 3 to 4s (2 to 2.5 points below its siblings): collect after 1.4s, or at once when the debtor is struck again."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 6.5,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p3.mjs: finishes 20 of 20 just under 18%, 0 of 20 just above.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +8% (standard error 2) damage on one enemy, +7% on three, healing +3.8 and barrier -0.1 (% of maximum health a second). With 15: +5% (standard error 2) damage on one enemy, +4% on three, healing +3.1 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +5.1 points for the game's bots, +14.1 scripted fighters (about 2734 bot fights with it, error about 1 point)"
+   ],
+   "good": "Paying the ferryman is a great image, and the finisher makes heads tense.",
+   "improve": [
+    "Far ahead of its siblings: +5.1 points for the bots and +14.1 in scripted fights, against -5.9 and -8.9 for the others. Take 1s untouchable down to 0.4s and keep the normal 9% heal."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +26% (standard error 2) damage on one enemy, +21% on three, healing +0.5 and barrier -0.0 (% of maximum health a second). With 15: +11% (standard error 2) damage on one enemy, +2% on three, healing +0.7 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.0 points for the game's bots, -5.9 scripted fighters (about 2584 bot fights with it, error about 1 point)"
+   ],
+   "good": "Five flips in half a second: the spread narrows and the show grows.",
+   "improve": [
+    "Raise each coin from 32% to 36%; it is 1 to 6 points behind in fights."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_coin:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 7.6,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p3.mjs: three heads, then tails deals 6.9x, pot empty again.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +11% (standard error 2) damage on one enemy, +36% on three, healing +0.5 and barrier +0.1 (% of maximum health a second). With 15: +3% (standard error 2) damage on one enemy, +10% on three, healing -0.7 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -4.4 points for the game's bots, -8.9 scripted fighters (about 2611 bot fights with it, error about 1 point)"
+   ],
+   "good": "Saving up heads and cashing in with tails is a real gamble.",
+   "improve": [
+    "In a fight of 3 to 4s there is often no heads before the tails (4 to 9 points below its siblings). Let the pot start at 170% whenever it is empty for 10s."
+   ]
+  },
+  {
+   "id": "ability/blackjack_sleight",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.6,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades and Overwatch: ability design",
+   "evidence": [
+    "p6.mjs: steps 10.0m. slot0.mjs: 16% barrier, 1.8s stealth, 3.5s speed in even shares.",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: loadouts with it win 53.1% (game's bots, 7872 fights), 55.2% (scripted fighters)"
+   ],
+   "good": "A reliable step with an unreliable bonus is the right split: luck never gets you killed.",
+   "improve": [
+    "Say that \"your secondary ready again\" can only come up while the secondary is on cooldown, and show the pool of tricks that may come next on the icon."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.3,
+    "clarity": 9.3,
+    "balance": 8.4,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p6.mjs: 15.0m instead of 10.0m.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +2% (standard error 2) damage on one enemy, +3% on three, healing -0.0 and barrier +0.2 (% of maximum health a second). With 15: +1% (standard error 3) damage on one enemy, +4% on three, healing -0.0 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -3.5 points for the game's bots, -1.9 scripted fighters (about 2630 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.7 bots, -2.2 scripted fighters"
+   ],
+   "good": "Fifteen metres through a wall is freedom, no explanation needed.",
+   "improve": [
+    "2 to 3.5 points below its siblings in open fights and without any luck in it: a step through a wall lets one extra trick fall out."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.3,
+    "clarity": 9.3,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +10% (standard error 2) damage on one enemy, +10% on three, healing -0.1 and barrier +0.1 (% of maximum health a second). With 15: +11% (standard error 2) damage on one enemy, +5% on three, healing +0.2 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.6 points for the game's bots, +2.2 scripted fighters (about 2603 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +2.9 bots, +3.0 scripted fighters"
+   ],
+   "good": "Step in, three strong cards: a clear rhythm (+10% damage in every kind of build).",
+   "improve": [
+    "Let him palm the card that is next now and throw it first after the step, so the bonus belongs to the deck."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: -3% (standard error 2) damage on one enemy, +4% on three, healing -0.1 and barrier -0.1 (% of maximum health a second). With 15: +0% (standard error 3) damage on one enemy, -3% on three, healing +0.1 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +4.1 points for the game's bots, -0.3 scripted fighters (about 2639 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.2 bots, -0.7 scripted fighters"
+   ],
+   "good": "A dirty trick that suits him and covers the escape.",
+   "improve": [
+    "Tie it to chance: one time in four the sand also blinds (the enemy cannot see further than 8m for 1.5s)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.2,
+    "balance": 7.3,
+    "works": 8.9
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +1% (standard error 1) damage on one enemy, +8% on three, healing -0.1 and barrier +0.5 (% of maximum health a second). With 15: +2% (standard error 2) damage on one enemy, +2% on three, healing -0.4 and barrier +0.3 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -4.6 points for the game's bots, -5.1 scripted fighters (about 2605 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -3.0 bots, -1.1 scripted fighters"
+   ],
+   "good": "Twice the surprise per step.",
+   "improve": [
+    "Weakest choice of the kit's utility: 4.6 (bots) and 5.1 points (scripted) below average, 8 to 9 behind Up Both Sleeves. Make both tricks 25% stronger.",
+    "Together with The Whole Sleeve it only shortens the cooldown by 15%, and no text says so. Write it into the offer."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8,
+    "clarity": 9.4,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +3% (standard error 1) damage on one enemy, +4% on three, healing -0.1 and barrier +0.8 (% of maximum health a second). With 15: +5% (standard error 3) damage on one enemy, +4% on three, healing -0.4 and barrier +0.6 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +3.8 points for the game's bots, +3.7 scripted fighters (about 2625 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +4.0 bots, +1.6 scripted fighters"
+   ],
+   "good": "Always welcome, instantly understood.",
+   "improve": [
+    "A plain second charge: let the second step within 3s always bring the trick that did not come up."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 6.8
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p2.mjs, 200 seeds.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +10% (standard error 2) damage on one enemy, +11% on three, healing +0.1 and barrier +0.2 (% of maximum health a second). With 15: +9% (standard error 2) damage on one enemy, +10% on three, healing +0.9 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.7 points for the game's bots, +1.3 scripted fighters (about 2642 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -0.9 bots, -0.5 scripted fighters"
+   ],
+   "good": "You choose the moment of your best card: luck you can hold.",
+   "improve": [
+    "With Dead Man's Hand it fails: in 200 of 200 tries with a fresh deck it picked the Ace of Spades, which was then put back behind the Eight, so the next card was not the golden one. Skip the Ace while the Eight is still in the deck."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +7% (standard error 2) damage on one enemy, +10% on three, healing +0.0 and barrier -0.4 (% of maximum health a second). With 15: +5% (standard error 4) damage on one enemy, +4% on three, healing -0.2 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.1 points for the game's bots, +3.6 scripted fighters (about 2642 bot fights with it, error about 1 point)"
+   ],
+   "good": "Doves and a mirror: six tricks make each step a small surprise.",
+   "improve": [
+    "Let the doves come out in the direction of the step, so their first second is visible to the player."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +13% (standard error 2) damage on one enemy, +18% on three, healing -0.0 and barrier -0.1 (% of maximum health a second). With 15: +2% (standard error 3) damage on one enemy, +3% on three, healing -0.4 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.8 points for the game's bots, -8.1 scripted fighters (about 2620 bot fights with it, error about 1 point)"
+   ],
+   "good": "Stealing a barrier is a cheeky counter to tanks.",
+   "improve": [
+    "He has to land within 4m and stays there: 8 points down in scripted fights. Add 40% speed for 1.5s if anybody was robbed."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +3% (standard error 1) damage on one enemy, +4% on three, healing +1.6 and barrier -0.1 (% of maximum health a second). With 15: -0% (standard error 2) damage on one enemy, +4% on three, healing +1.5 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.7 points for the game's bots, +4.5 scripted fighters (about 2610 bot fights with it, error about 1 point)"
+   ],
+   "good": "The more trouble he is in, the more he gets out of it.",
+   "improve": [
+    "Name the effects that were shaken off in the combat text."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.4,
+    "clarity": 8.6,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +10% (standard error 2) damage on one enemy, +6% on three, healing +1.9 and barrier +1.4 (% of maximum health a second). With 15: +8% (standard error 3) damage on one enemy, +6% on three, healing +1.9 and barrier +1.3 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.6 points for the game's bots, +6.3 scripted fighters (about 2605 bot fights with it, error about 1 point)"
+   ],
+   "good": "Everything at once is a satisfying end of the line.",
+   "improve": [
+    "It takes the chance out of a kit that is built on it. Keep one roll: all tricks fall out, and a random one of them counts double."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.5,
+    "distinct": 9.3,
+    "clarity": 9.1,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p3.mjs: places traded at 15m, 2.0x damage, 0.8s stun, against Warden and Cinder.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +7% (standard error 1) damage on one enemy, +20% on three, healing -0.2 and barrier +0.2 (% of maximum health a second). With 15: +3% (standard error 2) damage on one enemy, +2% on three, healing -0.0 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.7 points for the game's bots, -4.6 scripted fighters (about 2675 bot fights with it, error about 1 point)"
+   ],
+   "good": "The most memorable moment of the kit: you stand where he stood and he is stunned.",
+   "improve": [
+    "It takes him next to the other enemies (2 to 5 points down): give 1s of 30% less damage after the trade."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +24% (standard error 2) damage on one enemy, +25% on three, healing +0.1 and barrier +0.1 (% of maximum health a second). With 15: +17% (standard error 2) damage on one enemy, +10% on three, healing +0.9 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.2 points for the game's bots, -1.6 scripted fighters (about 2592 bot fights with it, error about 1 point)"
+   ],
+   "good": "Copies of your own cards: the deck you built comes back at you in one burst.",
+   "improve": [
+    "Let the three copies be different cards; today the same one may come up three times."
+   ]
+  },
+  {
+   "id": "ability/blackjack_shuffle",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.3,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades and Overwatch: ability design",
+   "evidence": [
+    "marg.mjs, slot0.mjs: 0.13 casts a second, 30% of the deck golden, golden cards thrown twice.",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: loadouts with it win 45.5% (game's bots, 7813 fights), 50.0% (scripted fighters)"
+   ],
+   "good": "Turns the reload into a dodge and hands out gold on top: the best reason to look at the deck counter.",
+   "improve": [
+    "Show how many cards will turn to gold (3 of 8, 8 of 28) on the icon, so growing the deck is felt here too."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +9% (standard error 2) damage on one enemy, +7% on three, healing +0.4 and barrier +0.1 (% of maximum health a second). With 15: +9% (standard error 4) damage on one enemy, +16% on three, healing +1.4 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.7 points for the game's bots, +6.5 scripted fighters (about 2603 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +4.4 bots, +4.4 scripted fighters"
+   ],
+   "good": "Longer slide, faster hands: good in every fight.",
+   "improve": [
+    "Two plain numbers. Let the speed last as long as there are golden cards in hand instead of 3s."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8,
+    "clarity": 9.2,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +5% (standard error 2) damage on one enemy, +7% on three, healing +0.1 and barrier +0.1 (% of maximum health a second). With 15: -3% (standard error 3) damage on one enemy, +0% on three, healing -0.4 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -2.3 points for the game's bots, -4.3 scripted fighters (about 2579 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -3.9 bots, -1.7 scripted fighters"
+   ],
+   "good": "Makes the slide an attack.",
+   "improve": [
+    "2 to 4 points down and unrelated to luck. Every enemy cut turns one card in the new magazine to gold."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 7.8
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p7.mjs, p8.mjs: ban until 0.75s, next tick at 1.00s.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +3% (standard error 1) damage on one enemy, +3% on three, healing -0.0 and barrier -0.0 (% of maximum health a second). With 15: +2% (standard error 3) damage on one enemy, +4% on three, healing -0.4 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.6 points for the game's bots, -2.1 scripted fighters (about 2631 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -0.3 bots, -2.6 scripted fighters"
+   ],
+   "good": "Stops the enemy from following: a real tool against dashers.",
+   "improve": [
+    "The cloud works at 0s and then only after 0.95s, while the ban lasts 0.7s. For 0.25s an enemy standing in it can blink out: Cinder got away in 2 of 4 timings. Let it last 1s per tick."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.2,
+    "clarity": 9.3,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +15% (standard error 2) damage on one enemy, +10% on three, healing +0.1 and barrier +0.0 (% of maximum health a second). With 15: +5% (standard error 2) damage on one enemy, +4% on three, healing -0.5 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.9 points for the game's bots, -1.8 scripted fighters (about 2691 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -2.0 bots, -2.2 scripted fighters"
+   ],
+   "good": "More gold, no small print.",
+   "improve": [
+    "Nearly the same as the base: let the two extra ones be the strongest cards of the deck."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 7.9,
+    "clarity": 9.4,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +11% (standard error 2) damage on one enemy, +6% on three, healing -0.0 and barrier -0.0 (% of maximum health a second). With 15: +1% (standard error 3) damage on one enemy, +1% on three, healing -0.4 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.3 points for the game's bots, +2.0 scripted fighters (about 2599 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +1.2 bots, +2.4 scripted fighters"
+   ],
+   "good": "Two slides in a row are both defence and offence.",
+   "improve": [
+    "The same choice as Up Both Sleeves: a second slide within 3s keeps the gold already in hand and adds the new."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +13% (standard error 2) damage on one enemy, +15% on three, healing -0.1 and barrier -0.0 (% of maximum health a second). With 15: +2% (standard error 2) damage on one enemy, +4% on three, healing -0.7 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.2 points for the game's bots, -0.1 scripted fighters (about 2523 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +0.9 bots, -0.3 scripted fighters"
+   ],
+   "good": "Nothing is lost by reloading early any more: a smart fix for a real worry.",
+   "improve": [
+    "Throw the real cards that were left (at 35%) with their colours, not six blank ones."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +15% (standard error 2) damage on one enemy, +30% on three, healing -0.0 and barrier -0.1 (% of maximum health a second). With 15: +13% (standard error 3) damage on one enemy, +19% on three, healing +0.1 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.2 points for the game's bots, -0.1 scripted fighters (about 2554 bot fights with it, error about 1 point)"
+   ],
+   "good": "Gold you can hear: two blasts per golden card.",
+   "improve": [
+    "Show the 3m circle for a moment so the splash can be learned."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +37% (standard error 3) damage on one enemy, +25% on three, healing +0.2 and barrier -0.0 (% of maximum health a second). With 15: +29% (standard error 4) damage on one enemy, +24% on three, healing +0.3 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.0 points for the game's bots, +0.5 scripted fighters (about 2638 bot fights with it, error about 1 point)"
+   ],
+   "good": "A streak that makes a large deck an advantage.",
+   "improve": [
+    "Show the current bonus on the deck counter, and say that a miss does not end it."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 7.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p3.mjs: 40s runs, 8 seeds.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +41% (standard error 5) damage on one enemy, +54% on three, healing +0.8 and barrier +0.1 (% of maximum health a second). With 15: +21% (standard error 4) damage on one enemy, +22% on three, healing +2.3 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.2 points for the game's bots, -0.4 scripted fighters (about 2621 bot fights with it, error about 1 point)"
+   ],
+   "good": "Every golden hit speeds everything up: a small slot machine in your hands.",
+   "improve": [
+    "Doubles all casts of a full kit (9 to 18.6 a minute), and 30 a minute with Two-Handed Deal, which then never ends. Cap it at 6s per magazine."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +27% (standard error 2) damage on one enemy, +19% on three, healing +0.5 and barrier +0.0 (% of maximum health a second). With 15: +23% (standard error 4) damage on one enemy, +14% on three, healing +1.1 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -3.6 points for the game's bots, -4.3 scripted fighters (about 2656 bot fights with it, error about 1 point)"
+   ],
+   "good": "Gold that spreads: a good roll that keeps rolling.",
+   "improve": [
+    "4 points below its siblings since the chain needs a long fight: start with half of the deck golden instead of 30%."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +15% (standard error 3) damage on one enemy, +22% on three, healing -0.0 and barrier -0.1 (% of maximum health a second). With 15: +6% (standard error 3) damage on one enemy, +5% on three, healing -1.4 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.3 points for the game's bots, -4.5 scripted fighters (about 2560 bot fights with it, error about 1 point)"
+   ],
+   "good": "The joke everybody knows, as an escape: great.",
+   "improve": [
+    "1 to 5 points down: raise each card from 40% to 50%, and let the deck return with one more golden card per enemy hit."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_shuffle:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 6.6,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +37% (standard error 3) damage on one enemy, +26% on three, healing +3.6 and barrier +0.0 (% of maximum health a second). With 15: +39% (standard error 7) damage on one enemy, +47% on three, healing +6.0 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +5.0 points for the game's bots, +8.9 scripted fighters (about 2597 bot fights with it, error about 1 point)"
+   ],
+   "good": "Two cards at a time feels like cheating, in the good way.",
+   "improve": [
+    "Too strong: +37 to 39% damage in any build, 5 to 9 points above average and 9 to 13 above its siblings, and 23x instead of 10.5x per second in a tuned full kit. The second card should deal 60%, or the time drop from 4s to 2.5s."
+   ]
+  },
+  {
+   "id": "ability/blackjack_jackpot",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.2,
+    "clarity": 7.8,
+    "balance": 8.2,
+    "works": 7.9
+   },
+   "benchmark": "Hades and Overwatch: ability design",
+   "evidence": [
+    "p6.mjs: forced three Hearts at 15m = 0 damage, 0 barrier; 300 spins at 15m: 3 without damage, 41 under 2x. p9.mjs at 7m: lowest 3.3x, median 4.35x, highest 11.25x.",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: loadouts with it win 49.4% (game's bots, 7860 fights), 55.2% (scripted fighters)"
+   ],
+   "good": "Three stops, three attacks, and the pair and triple are understood at once.",
+   "improve": [
+    "The text says every symbol attacks where you aim, but Heart bursts 8m around you. Three Hearts, a jackpot, against an enemy 15m away at full health do nothing at all: 0 damage, 0 barrier. Let Heart burst where you aim and turn healing above full health into barrier.",
+    "Write the four symbols as four short lines instead of one block with nine numbers."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +2% (standard error 2) damage on one enemy, +2% on three, healing -0.0 and barrier -0.1 (% of maximum health a second). With 15: +4% (standard error 4) damage on one enemy, +1% on three, healing -0.5 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -3.2 points for the game's bots, -4.8 scripted fighters (about 2584 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -5.9 bots, -5.5 scripted fighters"
+   ],
+   "good": "Fits the machine and is easy to follow.",
+   "improve": [
+    "Not felt: it changes 9 of 16 spins, a quarter of those for the better, 7% more per spin; 3 to 6 points below average. Spin the odd reel again also when all three differ, and twice after a pair."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +3% (standard error 2) damage on one enemy, +3% on three, healing -0.2 and barrier +0.1 (% of maximum health a second). With 15: -2% (standard error 2) damage on one enemy, -3% on three, healing -0.7 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.7 points for the game's bots, -3.0 scripted fighters (about 2645 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -3.4 bots, -3.9 scripted fighters"
+   ],
+   "good": "Fills the 0.9s wait with something useful.",
+   "improve": [
+    "Let the chip carry the symbol that has just stopped (a small burn, a 0.2s stun, 1% healing)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.1,
+    "clarity": 9,
+    "balance": 6.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: -0% (standard error 1) damage on one enemy, +4% on three, healing +0.7 and barrier +0.1 (% of maximum health a second). With 15: +2% (standard error 2) damage on one enemy, -1% on three, healing +0.6 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +4.9 points for the game's bots, +7.8 scripted fighters (about 2631 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +9.1 bots, +9.2 scripted fighters"
+   ],
+   "good": "A drink on the house while the reels turn: good flavour.",
+   "improve": [
+    "No chance in it at all and too good for tier I: +9 points with tier II builds, 13 to 15 ahead of the two others. Take 25% to 15% less damage, and let the third reel decide the drink (healing, armour or speed)."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +3% (standard error 1) damage on one enemy, +4% on three, healing -0.2 and barrier +0.0 (% of maximum health a second). With 15: -2% (standard error 2) damage on one enemy, +4% on three, healing +0.3 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +0.1 points for the game's bots, -1.8 scripted fighters (about 2684 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.6 bots, -1.7 scripted fighters"
+   ],
+   "good": "A fifth symbol that always helps: hope on every stop.",
+   "improve": [
+    "Only about 10% more per spin: raise the chance from one in five to one in four."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9.3,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +7% (standard error 2) damage on one enemy, +9% on three, healing +0.2 and barrier +0.0 (% of maximum health a second). With 15: -0% (standard error 2) damage on one enemy, +2% on three, healing +0.1 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -2.7 points for the game's bots, -2.8 scripted fighters (about 2610 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.7 bots, -2.1 scripted fighters"
+   ],
+   "good": "The worst spin comes back fastest: a perfect answer to bad luck.",
+   "improve": [
+    "3 points below average since a second spin seldom fits into one fight: give 55% back."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +7% (standard error 2) damage on one enemy, +6% on three, healing +0.1 and barrier +1.0 (% of maximum health a second). With 15: +15% (standard error 6) damage on one enemy, +6% on three, healing +0.6 and barrier +0.6 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +2.7 points for the game's bots, +4.7 scripted fighters (about 2566 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +3.2 bots, +3.8 scripted fighters"
+   ],
+   "good": "Each symbol gets a second meaning worth learning.",
+   "improve": [
+    "Show the extra effect as a small icon under the symbol when the reel stops."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +10% (standard error 1) damage on one enemy, +10% on three, healing +0.2 and barrier +0.1 (% of maximum health a second). With 15: +8% (standard error 2) damage on one enemy, +2% on three, healing +0.4 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.5 points for the game's bots, +2.9 scripted fighters (about 2685 bot fights with it, error about 1 point)"
+   ],
+   "good": "One more reel: more of everything and a new top prize.",
+   "improve": [
+    "Give two pairs a prize of their own (3 times each), since only four reels can show them."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9.3,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +14% (standard error 2) damage on one enemy, +10% on three, healing +0.2 and barrier -0.1 (% of maximum health a second). With 15: +9% (standard error 4) damage on one enemy, +9% on three, healing -0.3 and barrier +0.3 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.4 points for the game's bots, -1.4 scripted fighters (about 2598 bot fights with it, error about 1 point)"
+   ],
+   "good": "Every card brings the next spin closer: the primary feeds the special.",
+   "improve": [
+    "Let cards of the suit that came up last count twice."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +8% (standard error 2) damage on one enemy, +1% on three, healing -0.0 and barrier -0.1 (% of maximum health a second). With 15: -1% (standard error 2) damage on one enemy, +1% on three, healing -0.8 and barrier +0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.2 points for the game's bots, -1.6 scripted fighters (about 2577 bot fights with it, error about 1 point)"
+   ],
+   "good": "The pot grows until somebody wins it: classic and clear.",
+   "improve": [
+    "The first spin of a fight often has an empty pot: let it also grow by 5% per enemy defeated."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 6.4,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "Expected pay: 3.35 without, 3.8 with it; measured 4.58 to 5.15x per spin.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +4% (standard error 1) damage on one enemy, +5% on three, healing +2.3 and barrier +0.0 (% of maximum health a second). With 15: +2% (standard error 3) damage on one enemy, +6% on three, healing +2.1 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -1.7 points for the game's bots, -0.5 scripted fighters (about 2625 bot fights with it, error about 1 point)"
+   ],
+   "good": "A pair for sure and a jackpot one time in four.",
+   "improve": [
+    "Too little for tier IV: 12% more per spin, less than the tier I chips (+25%) and far behind Double Pay (+61%) and the Bandit (+75 to 114%). Let all pays count half as much again as well, or load the third reel to join in half of the spins."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.3,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +21% (standard error 3) damage on one enemy, +49% on three, healing +0.4 and barrier +0.0 (% of maximum health a second). With 15: +16% (standard error 3) damage on one enemy, +22% on three, healing +0.2 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +2.2 points for the game's bots, +1.1 scripted fighters (about 2647 bot fights with it, error about 1 point)"
+   ],
+   "good": "Leaves a gambler behind that keeps playing for you: the star of the special.",
+   "improve": [
+    "Draw its health bar and the spins left on the machine."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.3,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +18% (standard error 1) damage on one enemy, +17% on three, healing -0.2 and barrier -0.1 (% of maximum health a second). With 15: +9% (standard error 2) damage on one enemy, +7% on three, healing +0.1 and barrier -0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.6 points for the game's bots, -0.6 scripted fighters (about 2588 bot fights with it, error about 1 point)"
+   ],
+   "good": "The echo of a jackpot is a great 0.7s.",
+   "improve": [
+    "Only a repeat: let a double pay spin one reel anew before the second payment."
+   ]
+  },
+  {
+   "id": "ability/blackjack_stand",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.3,
+    "clarity": 8,
+    "balance": 5,
+    "works": 4
+   },
+   "benchmark": "Hades and Overwatch: ability design",
+   "evidence": [
+    "stall.mjs, p3.mjs, p6.mjs. Played as meant (hands.mjs, 400 hands, draw up to 14): 9% exactly 21, 53% 17 to 20, 13% bust, 3.9x on average.",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: loadouts with it win 49.2% (game's bots, 7825 fights), 50.1% (scripted fighters)"
+   ],
+   "good": "Pushing your luck in the open, with enemies reading your total, is the most original special in the game.",
+   "improve": [
+    "Ignore the button once the total has reached the limit or gone over. Today every press restarts the wait: tapping five times a second never ends the hand (total 989 after 30s, no blast) and keeps the 30% damage reduction on 100% of the time while he goes on throwing cards.",
+    "The same fix saves the best result: in 68 hands that reached 21, one more tap within 0.15s ruined 58 of them and made 27 a bust."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 5,
+    "works": 5
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "stall.mjs: 30s runs.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +1% (standard error 1) damage on one enemy, +4% on three, healing +0.3 and barrier +0.5 (% of maximum health a second). With 15: -1% (standard error 3) damage on one enemy, +0% on three, healing +0.4 and barrier +0.5 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +3.3 points for the game's bots, +3.1 scripted fighters (about 2547 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +3.0 bots, +4.2 scripted fighters"
+   ],
+   "good": "Playing on becomes a defence: the right idea for a gambler.",
+   "improve": [
+    "With the endless hand it is an endless shield: tapping five times a second kept a barrier of up to 75% of maximum health. End the hand at the limit (see Hit or Stand) and stop at four cards."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 7,
+    "works": 6.8
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: -0% (standard error 1) damage on one enemy, -1% on three, healing -0.0 and barrier +0.1 (% of maximum health a second). With 15: +2% (standard error 2) damage on one enemy, +0% on three, healing +0.3 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -2.9 points for the game's bots, -0.7 scripted fighters (about 2646 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -2.2 bots, -2.7 scripted fighters"
+   ],
+   "good": "Pulls the crowd into the blast he is preparing: a real plan.",
+   "improve": [
+    "The endless hand slows and drags everybody within 11m for as long as he taps. End the hand at the limit; it can then grow from 30% to 40% slow, as it is 3 points down when played as meant."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +4% (standard error 1) damage on one enemy, +7% on three, healing +0.1 and barrier -0.0 (% of maximum health a second). With 15: -1% (standard error 2) damage on one enemy, +2% on three, healing -0.3 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.3 points for the game's bots, -2.3 scripted fighters (about 2632 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -0.7 bots, -1.4 scripted fighters"
+   ],
+   "good": "Solves the special's one problem: getting close enough.",
+   "improve": [
+    "Let the reach grow with the cards (1m per card) instead of a flat 2m, so the gamble decides."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +3% (standard error 1) damage on one enemy, +2% on three, healing -0.2 and barrier +0.1 (% of maximum health a second). With 15: +0% (standard error 3) damage on one enemy, -2% on three, healing -0.7 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.9 points for the game's bots, +0.3 scripted fighters (about 2574 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.6 bots, -1.7 scripted fighters"
+   ],
+   "good": "One free mistake: invites you to draw once more.",
+   "improve": [
+    "Mark the total in gold as long as the mistake is still free."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +13% (standard error 2) damage on one enemy, +11% on three, healing -0.1 and barrier +0.2 (% of maximum health a second). With 15: +14% (standard error 4) damage on one enemy, +7% on three, healing -0.1 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.7 points for the game's bots, -0.3 scripted fighters (about 2705 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: -1.2 bots, +0.9 scripted fighters"
+   ],
+   "good": "The special pays for the next four cards.",
+   "improve": [
+    "Scale it with the total: 25% on 17 up to 50% on 20."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 4.8,
+    "works": 5
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "stall.mjs, p6.mjs.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +12% (standard error 2) damage on one enemy, +6% on three, healing -0.2 and barrier +0.1 (% of maximum health a second). With 15: -1% (standard error 3) damage on one enemy, -0% on three, healing -0.0 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.7 points for the game's bots, -0.0 scripted fighters (about 2546 bot fights with it, error about 1 point)",
+    "the same with tier I and II upgrades only, level 5: +2.9 bots, +0.9 scripted fighters"
+   ],
+   "good": "Each number flies at somebody: every draw counts.",
+   "improve": [
+    "The endless hand turns it into a machine gun: 3.4x damage per second on top of the primary, more than the primary itself (5.56x instead of 2.64x together). End the hand at the limit."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +9% (standard error 3) damage on one enemy, +18% on three, healing -0.1 and barrier -0.1 (% of maximum health a second). With 15: +2% (standard error 1) damage on one enemy, +8% on three, healing -0.1 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.4 points for the game's bots, -2.2 scripted fighters (about 2594 bot fights with it, error about 1 point)"
+   ],
+   "good": "A second way to win: many small cards instead of one good sum.",
+   "improve": [
+    "Show five empty card places over his head, so both players see how far he is."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +6% (standard error 2) damage on one enemy, +8% on three, healing -0.1 and barrier +0.2 (% of maximum health a second). With 15: -1% (standard error 2) damage on one enemy, +2% on three, healing -0.1 and barrier -0.0 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.7 points for the game's bots, -2.1 scripted fighters (about 2611 bot fights with it, error about 1 point)"
+   ],
+   "good": "Makes busting a plan: the best consolation prize in the kit.",
+   "improve": [
+    "Let the push grow with how far he went over the limit."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +11% (standard error 2) damage on one enemy, +10% on three, healing +1.5 and barrier -0.1 (% of maximum health a second). With 15: +8% (standard error 2) damage on one enemy, +12% on three, healing +0.8 and barrier +0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.7 points for the game's bots, +4.4 scripted fighters (about 2620 bot fights with it, error about 1 point)"
+   ],
+   "good": "A reason to play into a crowd.",
+   "improve": [
+    "On exactly 21 let everybody pay double."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +11% (standard error 1) damage on one enemy, +8% on three, healing +2.4 and barrier +0.1 (% of maximum health a second). With 15: +0% (standard error 2) damage on one enemy, +4% on three, healing +0.8 and barrier +0.2 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.8 points for the game's bots, +1.1 scripted fighters (about 2586 bot fights with it, error about 1 point)"
+   ],
+   "good": "Hitting 21 twice in a row is the story players will tell.",
+   "improve": [
+    "Only 9% of hands reach 21: pay 20% of the cooldown back from 17 up, and 45% on 20."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "p6.mjs: 2.85x at 20m instead of 1.52x.",
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +13% (standard error 1) damage on one enemy, +11% on three, healing +0.1 and barrier -0.1 (% of maximum health a second). With 15: +5% (standard error 2) damage on one enemy, +3% on three, healing -0.3 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability -0.2 points for the game's bots, -0.6 scripted fighters (about 2625 bot fights with it, error about 1 point)"
+   ],
+   "good": "Closes the range gap and hits a second group.",
+   "improve": [
+    "No chance in it: let the second table draw a hand of its own."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_stand:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons and Slay the Spire card rewards: choices that change how you play",
+   "evidence": [
+    "marg.mjs, 14 random builds of 40s with and without it. With 5 other upgrades: +9% (standard error 1) damage on one enemy, +6% on three, healing -0.1 and barrier -0.1 (% of maximum health a second). With 15: +6% (standard error 2) damage on one enemy, +0% on three, healing +0.3 and barrier -0.1 (% of maximum health a second)",
+    "duel.mjs, 1v1 random full builds against Warden and Cinder: win rate against the average of this ability +1.0 points for the game's bots, -0.5 scripted fighters (about 2614 bot fights with it, error about 1 point)"
+   ],
+   "good": "A higher table changes how you count: a new game, not a bonus.",
+   "improve": [
+    "80% more damage while busting almost disappears (drawing up to 22): start at 5% less per card drawn, or only pay 800% from 30 on."
+   ]
+  },
+  {
+   "id": "card/spades_7",
+   "type": "card",
+   "criteria": {
+    "fun": 7.8,
+    "distinct": 8,
+    "clarity": 9.6,
+    "balance": 9,
+    "works": 9.5
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.10x (spread 0.30, highest 2.0x) on one enemy, 1.05x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "The plain card every deck needs: the measure for all others.",
+   "improve": [
+    "Let the pair of Sevens belong together: 20% more if the card before was also a Seven."
+   ]
+  },
+  {
+   "id": "card/spades_9",
+   "type": "card",
+   "criteria": {
+    "fun": 7.6,
+    "distinct": 6.5,
+    "clarity": 9.6,
+    "balance": 9,
+    "works": 9.5
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.60x (spread 0.43, highest 2.9x) on one enemy, 1.52x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Clear and honest.",
+   "improve": [
+    "It is the Seven with a bigger number, but each card should have its own effect. Keep 125% and add 40% more against enemies above 90% health: an opener."
+   ]
+  },
+  {
+   "id": "card/hearts_4",
+   "type": "card",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.3,
+    "clarity": 9.5,
+    "balance": 9,
+    "works": 9.5
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 0.88x (spread 0.24, highest 1.6x) on one enemy, 0.84x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "A little health with a little damage, right for a start.",
+   "improve": [
+    "2.5% is about 4 health: show it as a green number so it is noticed."
+   ]
+  },
+  {
+   "id": "card/clubs_5",
+   "type": "card",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.4,
+    "clarity": 9.5,
+    "balance": 9,
+    "works": 9.5
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 0.94x (spread 0.25, highest 1.7x) on one enemy, 0.89x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Slows long enough for the next card to hit.",
+   "improve": [
+    "Let the slow start at 35% and fade, so it is felt."
+   ]
+  },
+  {
+   "id": "card/diamonds_6",
+   "type": "card",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9.4,
+    "balance": 9,
+    "works": 9.5
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.17x (spread 0.33, highest 1.4x) on one enemy, 1.21x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "A 60% chance of a double hit: the first small gamble of the match.",
+   "improve": [
+    "Flash the card when it crits."
+   ]
+  },
+  {
+   "id": "card/spades_J",
+   "type": "card",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.2,
+    "clarity": 9.4,
+    "balance": 9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.76x (spread 0.48, highest 3.2x) on one enemy, 1.68x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Strong and straight through a line.",
+   "improve": [
+    "15% more for each enemy it has passed."
+   ]
+  },
+  {
+   "id": "card/hearts_8",
+   "type": "card",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.26x (spread 0.35, highest 2.3x) on one enemy, 1.21x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Heals by what it hits and keeps the rest as barrier.",
+   "improve": [
+    "Shorten the text: \"115% damage, heals 60% of it. Extra healing becomes barrier (up to 12%).\""
+   ]
+  },
+  {
+   "id": "card/clubs_10",
+   "type": "card",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.3,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.38x (spread 0.38, highest 2.5x) on one enemy, 3.91x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Small burst, clear shove.",
+   "improve": [
+    "A shove into a wall could add 30% damage."
+   ]
+  },
+  {
+   "id": "card/hearts_Q",
+   "type": "card",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.2,
+    "clarity": 9.1,
+    "balance": 9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs: heals 0.20 of the damage dealt.",
+    "cards.mjs, 40 throws each: 2.09x (spread 0.57, highest 3.8x) on one enemy, 1.99x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Five seconds in which every hit heals: a card to wait for.",
+   "improve": [
+    "Show the time left with a shrinking heart over the enemy."
+   ]
+  },
+  {
+   "id": "card/clubs_K",
+   "type": "card",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.7,
+    "clarity": 9.3,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 2.20x (spread 0.60, highest 4.0x) on one enemy, 6.25x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Throws a group into the air at once.",
+   "improve": [
+    "25% more from cards while an enemy is in the air would set it apart from the Ten of Clubs."
+   ]
+  },
+  {
+   "id": "card/diamonds_A",
+   "type": "card",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs: hits a strafing enemy 80% of the time against 40% for a plain card.",
+    "cards.mjs, 40 throws each: 2.66x (spread 0.41, highest 3.8x) on one enemy, 5.19x on three close together, hits a strafing enemy at 14m 80% of the time (a plain card 40%)"
+   ],
+   "good": "Jumps through a group, and turns round for a lone enemy.",
+   "improve": [
+    "Draw a thin line between the jumps, so that the player sees whom it struck."
+   ]
+  },
+  {
+   "id": "card/wild",
+   "type": "card",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.4,
+    "clarity": 8.7,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs: 3.4x without a card before it, 14.3x between two Tens of Spades, which the 75% limit cuts.",
+    "cards.mjs, 40 throws each: 3.61x (spread 0.56, highest 5.1x) on one enemy, 3.49x on three close together, hits a strafing enemy at 14m 60% of the time (a plain card 40%)"
+   ],
+   "good": "Two cards in one throw, both of your making.",
+   "improve": [
+    "Show the two cards it stands for while it is next."
+   ]
+  },
+  {
+   "id": "card/spades_8",
+   "type": "card",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.87x (spread 0.51, highest 3.4x) on one enemy, 1.79x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Marks somebody for the Ace: tension for 12s.",
+   "improve": [
+    "The mark alone does nothing: let marked enemies show their health to him."
+   ]
+  },
+  {
+   "id": "card/spades_A",
+   "type": "card",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs: 1.7x, then 3.9x on the marked one, 6.1x with a second enemy 2.8m off.",
+    "cards.mjs, 40 throws each: 1.87x (spread 0.51, highest 3.4x) on one enemy, 1.79x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "The mark goes off and takes the neighbours along.",
+   "improve": [
+    "Put the 220% in the text as an area effect (\"everybody within 4m\")."
+   ]
+  },
+  {
+   "id": "card/marked",
+   "type": "card",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.1,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs: 1.4x + the Nine in one throw, both leave the deck.",
+    "cards.mjs, 40 throws each: 2.57x (spread 0.44, highest 3.8x) on one enemy, 2.47x on three close together, hits a strafing enemy at 14m 60% of the time (a plain card 40%)"
+   ],
+   "good": "Two cards for one throw.",
+   "improve": [
+    "Show the second card next to the first in hand."
+   ]
+  },
+  {
+   "id": "card/joker",
+   "type": "card",
+   "criteria": {
+    "fun": 9.5,
+    "distinct": 9.5,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs, each outcome forced, one enemy: 5.0, 6.3, 3.5, 3.25 and 20% health, 3.5 and a root, 3.0 and three golden cards; 9.5 and 10.5 for lightning and cage against three.",
+    "cards.mjs, 40 throws each: 3.99x (spread 1.17, highest 7.2x) on one enemy, 7.96x on three close together, hits a strafing enemy at 14m 63% of the time (a plain card 40%)"
+   ],
+   "good": "Six outcomes, all of them strong, none like another.",
+   "improve": [
+    "Name the outcome in one word where it strikes."
+   ]
+  },
+  {
+   "id": "card/crowns_10",
+   "type": "card",
+   "criteria": {
+    "fun": 7,
+    "distinct": 4.5,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.76x (spread 0.48, highest 3.2x) on one enemy, 1.68x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Ten of Crowns: reads as royalty and counts towards the finale.",
+   "improve": [
+    "The same plain 160% card as the four other Crowns. The owner asked for a different effect on each card. Let the Ten pass through everything."
+   ]
+  },
+  {
+   "id": "card/crowns_J",
+   "type": "card",
+   "criteria": {
+    "fun": 7,
+    "distinct": 4.5,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.76x (spread 0.48, highest 3.2x) on one enemy, 1.68x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Jack of Crowns: reads as royalty and counts towards the finale.",
+   "improve": [
+    "The same plain 160% card as the four other Crowns. The owner asked for a different effect on each card. Let the Jack jump on to one more enemy for 80%."
+   ]
+  },
+  {
+   "id": "card/crowns_Q",
+   "type": "card",
+   "criteria": {
+    "fun": 7,
+    "distinct": 4.5,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.76x (spread 0.48, highest 3.2x) on one enemy, 1.68x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Queen of Crowns: reads as royalty and counts towards the finale.",
+   "improve": [
+    "The same plain 160% card as the four other Crowns. The owner asked for a different effect on each card. Let the Queen heal 4% of maximum health."
+   ]
+  },
+  {
+   "id": "card/crowns_K",
+   "type": "card",
+   "criteria": {
+    "fun": 7,
+    "distinct": 4.5,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.76x (spread 0.48, highest 3.2x) on one enemy, 1.68x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "King of Crowns: reads as royalty and counts towards the finale.",
+   "improve": [
+    "The same plain 160% card as the four other Crowns. The owner asked for a different effect on each card. Let the King throw the enemy into the air."
+   ]
+  },
+  {
+   "id": "card/crowns_A",
+   "type": "card",
+   "criteria": {
+    "fun": 7,
+    "distinct": 4.5,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.76x (spread 0.48, highest 3.2x) on one enemy, 1.68x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Ace of Crowns: reads as royalty and counts towards the finale.",
+   "improve": [
+    "The same plain 160% card as the four other Crowns. The owner asked for a different effect on each card. Let the Ace always be a critical hit."
+   ]
+  },
+  {
+   "id": "card/clubs_A",
+   "type": "card",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 2.42x (spread 0.66, highest 4.4x) on one enemy, 2.31x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "The one card that helps every count.",
+   "improve": [
+    "Show whether it will count 1 or 11 before it is thrown."
+   ]
+  },
+  {
+   "id": "card/diamonds_2",
+   "type": "card",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.9,
+    "clarity": 9.4,
+    "balance": 8.8,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs: 5.0s to 3.7s after 0.5s.",
+    "cards.mjs, 40 throws each: 1.32x (spread 0.36, highest 2.4x) on one enemy, 1.26x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "A small card that makes the secondary come sooner.",
+   "improve": [
+    "If the secondary is ready, let the time go to the special instead of being lost."
+   ]
+  },
+  {
+   "id": "card/clubs_2",
+   "type": "card",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.5,
+    "clarity": 7.5,
+    "balance": 8.7,
+    "works": 7.9
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs: 1.45x and 1.45x; abilities.js:1550.",
+    "cards.mjs, 40 throws each: 1.60x (spread 0.43, highest 2.9x) on one enemy, 1.52x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "A short, sharp pin.",
+   "improve": [
+    "The second half of the text is not true as written: a second Two 0.5s after the first dealt 145% and no 40% more. The bonus only comes after two holds within 5s, so one card alone hardly ever gives it. Pay it whenever the enemy was held in the last 3s."
+   ]
+  },
+  {
+   "id": "card/hearts_6",
+   "type": "card",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.3,
+    "balance": 8.6,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.21x (spread 0.33, highest 2.2x) on one enemy, 1.16x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Health and quick feet: good when chased.",
+   "improve": [
+    "110% is the lowest of the tier I cards and drags a grown deck down: 125%."
+   ]
+  },
+  {
+   "id": "card/spades_3",
+   "type": "card",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9.4,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs: 1.6x if all hit, more likely to hit a strafing enemy (60% against 40%).",
+    "cards.mjs, 40 throws each: 1.75x (spread 0.21, highest 2.2x) on one enemy, 1.72x on three close together, hits a strafing enemy at 14m 60% of the time (a plain card 40%)"
+   ],
+   "good": "Three slivers, a small shotgun.",
+   "improve": [
+    "Let the slivers curve slightly together so all three can hit beyond 10m."
+   ]
+  },
+  {
+   "id": "card/diamonds_8",
+   "type": "card",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.3,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.63x (spread 0.57, highest 2.5x) on one enemy, 1.59x on three close together, hits a strafing enemy at 14m 60% of the time (a plain card 40%)"
+   ],
+   "good": "Follows the enemy and often crits.",
+   "improve": [
+    "Closer to the Six than it should be: let it always crit when it had to turn."
+   ]
+  },
+  {
+   "id": "card/clubs_9",
+   "type": "card",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.4,
+    "balance": 8.8,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.54x (spread 0.42, highest 2.8x) on one enemy, 1.47x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "A tug towards you that sets up the next card.",
+   "improve": [
+    "Show a short rope, so the pull is not mistaken for lag."
+   ]
+  },
+  {
+   "id": "card/spades_Q",
+   "type": "card",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 2.63x (spread 0.39, highest 3.8x) on one enemy, 2.57x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "A wound that goes on after the hit.",
+   "improve": [
+    "Two of them on one enemy could burst the rest of the bleed at once."
+   ]
+  },
+  {
+   "id": "card/hearts_J",
+   "type": "card",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9.4,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.87x (spread 0.51, highest 3.4x) on one enemy, 1.79x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Damage and a 6% shield: a safe card.",
+   "improve": [
+    "Let the shield knock away the first projectile that hits it."
+   ]
+  },
+  {
+   "id": "card/clubs_J",
+   "type": "card",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 2.25x (spread 0.40, highest 3.4x) on one enemy, 2.94x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Lightning that also works on a lone enemy.",
+   "improve": [
+    "Let the second bolt come 0.2s later, so that the two hits on a lone enemy can be told apart."
+   ]
+  },
+  {
+   "id": "card/diamonds_J",
+   "type": "card",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9.3,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs: the Nine after it 2.17x instead of 1.45x.",
+    "cards.mjs, 40 throws each: 1.81x (spread 0.50, highest 3.3x) on one enemy, 1.73x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Makes the next card matter: a reason to look at the hand.",
+   "improve": [
+    "Give the next card a visible glow while it lasts."
+   ]
+  },
+  {
+   "id": "card/clubs_Q",
+   "type": "card",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 9.4,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 1.87x (spread 0.51, highest 3.4x) on one enemy, 1.79x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Weakens the enemy for three seconds.",
+   "improve": [
+    "Show a drooping icon over the weakened enemy."
+   ]
+  },
+  {
+   "id": "card/diamonds_Q",
+   "type": "card",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.5,
+    "balance": 8.9,
+    "works": 9.5
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 2.10x (spread 0.00, highest 2.1x) on one enemy, 2.10x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "The card without a gamble: always double.",
+   "improve": [
+    "Let its critical hit take 0.3s off the reload."
+   ]
+  },
+  {
+   "id": "card/spades_K",
+   "type": "card",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.3,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "p5.mjs: 2.3x at 50% health, 4.6x at 34%.",
+    "cards.mjs, 40 throws each: 2.53x (spread 0.69, highest 4.6x) on one enemy, 2.41x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "A finisher worth saving.",
+   "improve": [
+    "Glow when the enemy in the crosshair is below 35%."
+   ]
+  },
+  {
+   "id": "card/hearts_K",
+   "type": "card",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 6.8,
+    "clarity": 9.5,
+    "balance": 9,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 2.42x (spread 0.66, highest 4.4x) on one enemy, 2.31x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Big and healing: always good to see.",
+   "improve": [
+    "It is the starting Four of Hearts with larger numbers, but tier III should bring something new. Let the 8% also go to every ally within 8m, or bring back the last 8% he lost as barrier."
+   ]
+  },
+  {
+   "id": "card/clubs_7",
+   "type": "card",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 3.10x (spread 0.60, highest 4.9x) on one enemy, 4.80x on three close together, hits a strafing enemy at 14m 60% of the time (a plain card 40%)"
+   ],
+   "good": "A pit that gathers enemies for the next card.",
+   "improve": [
+    "Open the pit a moment (0.2s) before the pull, so an alert enemy can dash out."
+   ]
+  },
+  {
+   "id": "card/diamonds_K",
+   "type": "card",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs: reaches a strafing enemy 80% of the time.",
+    "cards.mjs, 40 throws each: 2.99x (spread 0.40, highest 4.1x) on one enemy, 3.40x on three close together, hits a strafing enemy at 14m 80% of the time (a plain card 40%)"
+   ],
+   "good": "Bursts into chips that seek.",
+   "improve": [
+    "Let the chips prefer enemies other than the one struck when there are any."
+   ]
+  },
+  {
+   "id": "card/diamonds_10",
+   "type": "card",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs: 1.4x and 1.4x.",
+    "cards.mjs, 40 throws each: 2.97x (spread 0.46, highest 4.2x) on one enemy, 2.87x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Out and back: two chances to hit.",
+   "improve": [
+    "Let him bend the way back by moving."
+   ]
+  },
+  {
+   "id": "card/spades_5",
+   "type": "card",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs: 1.3x and 1.7x on one, 6.7x on three.",
+    "cards.mjs, 40 throws each: 3.17x (spread 0.46, highest 4.7x) on one enemy, 6.64x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Sticks, ticks, goes off: threatens a whole group.",
+   "improve": [
+    "Show the 3m circle on the ground while it ticks, so friends and foes can react."
+   ]
+  },
+  {
+   "id": "card/hearts_A",
+   "type": "card",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 6.5,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 3.63x (spread 0.99, highest 6.6x) on one enemy, 3.46x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "A third of a health bar in one throw.",
+   "improve": [
+    "It is the Eight of Hearts with larger numbers. For tier IV: let it also save him once, by keeping him at 1 health if he falls within 3s of the hit."
+   ]
+  },
+  {
+   "id": "card/spades_10",
+   "type": "card",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 6.7,
+    "clarity": 9.5,
+    "balance": 8.6,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs: 4.2x, 8.4x as a critical hit.",
+    "cards.mjs, 40 throws each: 4.62x (spread 1.26, highest 8.4x) on one enemy, 4.41x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "The heaviest single card he owns.",
+   "improve": [
+    "It is the Jack of Spades with larger numbers. Let it grow by 20% with each enemy passed, or strike everybody in the line again on the way back."
+   ]
+  },
+  {
+   "id": "card/clubs_8",
+   "type": "card",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8,
+    "clarity": 9.3,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs: 3.3x each on three enemies.",
+    "cards.mjs, 40 throws each: 3.63x (spread 0.99, highest 6.6x) on one enemy, 10.31x on three close together, hits a strafing enemy at 14m 60% of the time (a plain card 40%)"
+   ],
+   "good": "Holds a whole group and hurts it: a fight opener.",
+   "improve": [
+    "Set it apart from the Ten and King of Clubs: chain the enemies hit to each other, so that who runs drags the others."
+   ]
+  },
+  {
+   "id": "card/diamonds_7",
+   "type": "card",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.2,
+    "clarity": 9.4,
+    "balance": 8.8,
+    "works": 9.4
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws: 3.9x on average, up to 10x with a critical hit, cut at 75% of maximum health.",
+    "cards.mjs, 40 throws each: 3.63x (spread 0.97, highest 6.0x) on one enemy, 3.55x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "One card, one third chance, and everybody understands it.",
+   "improve": [
+    "The 500% is often cut by the 75% limit when it crits: say so on the card, and ring a bell on the lucky one."
+   ]
+  },
+  {
+   "id": "card/clubs_4",
+   "type": "card",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 6.6,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Slay the Spire and Balatro: every card has a reason of its own to exist",
+   "evidence": [
+    "cards.mjs, 40 throws each: 4.26x (spread 0.70, highest 6.2x) on one enemy, 5.85x on three close together, hits a strafing enemy at 14m 40% of the time (a plain card 40%)"
+   ],
+   "good": "Lightning through half a camp.",
+   "improve": [
+    "It is the Jack of Clubs with larger numbers and one more jump. Let the lightning come down at the target after 0.5s and stun for 0.4s, or leave a charged spot behind."
+   ]
+  },
+  {
+   "id": "mastery/blackjack",
+   "type": "mastery",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.8,
+    "balance": 8.3,
+    "works": 8.9
+   },
+   "benchmark": "Hades: permanent rewards",
+   "evidence": [
+    "p5.mjs: 12% more damage with the default kit, 10% with the alternates. mir.mjs, mirror fights with random full builds: 59.0% won by bots (1436), 54.7% scripted (1228)."
+   ],
+   "good": "Two rolls and the better one counts: the house wins, and the player feels it everywhere.",
+   "improve": [
+    "On the reels it gives no more damage (0.22x per second with and without it), because two Hearts count as much as two Bombs. Count Hearts only when he is hurt.",
+    "55 to 59% won against himself without it is much for a passive only winners get: drop the doubled first card to 60% damage."
+   ]
+  },
+  {
+   "id": "achievement/blackjack_ach0",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Risk of Rain 2: challenges that unlock alternates",
+   "evidence": [
+    "p5.mjs: counts after hitting with all 8 cards, 20 of 20 runs."
+   ],
+   "good": "Teaches the deck and asks for aim, not luck.",
+   "improve": [
+    "It gets harder with every upgrade (8 cards at first, 28 later): show the count \"6 of 11 hit\" next to the deck."
+   ]
+  },
+  {
+   "id": "achievement/blackjack_ach1",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Risk of Rain 2: challenges that unlock alternates",
+   "evidence": [
+    "Doubles in 1 of 6 throws; every enemy hit adds one (luck.js doubled)."
+   ],
+   "good": "Shows what doubles do, and groups speed it up.",
+   "improve": [
+    "Say that every enemy in the burst counts, and let doubles against a player count twice."
+   ]
+  },
+  {
+   "id": "achievement/blackjack_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 6.6,
+    "works": 9
+   },
+   "benchmark": "Risk of Rain 2: challenges that unlock alternates",
+   "evidence": [
+    "br.mjs, 18 solo matches of 50 bots: 5 of 126 Blackjacks reached 20 cards, all five won the match; median 13 cards, 21 of 126 had 16. ddk.mjs, 199 seeds of 1v1 bot matches: 51 decks, largest 16 cards."
+   ],
+   "good": "Collecting cards is what he is about, so the goal follows from playing him.",
+   "improve": [
+    "20 cards means about twelve upgrades: only the winner of a battle royale gets there, and in 1v1 it cannot be done. Ask for 16 cards (one bot match in six), or for 20 different cards over several matches."
+   ]
+  },
+  {
+   "id": "achievement/blackjack_ach3",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2: challenges that unlock alternates",
+   "evidence": [
+    "Reels: 1 in 16 per spin; one count per jackpot, also without a target (luck.js castReels)."
+   ],
+   "good": "The machine asks for exactly what it promises.",
+   "improve": [
+    "Pure waiting: 1 spin in 16, 22s apart, about 12 minutes of spinning on average, and spins into the air count too. Let a pair fill a quarter of it."
+   ]
+  }
+ ]
+}
