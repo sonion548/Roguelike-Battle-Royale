@@ -215,7 +215,7 @@ def place(spec):
     out = [one(b, 12, 12, 1.0) for b in behind] and [q for b in behind for q in one(b, 12, 12, 1.0)]
     out += one(words[0], x, y, k)
     for c, w in badges:
-        out += one(w, corner[c][0], corner[c][1], 0.5)
+        out += one(w, *((20, 20) if w[0] == "[" else corner[c]), 0.38 if w[0] == "[" else 0.5)
     return out
 
 
