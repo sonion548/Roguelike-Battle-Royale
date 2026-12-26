@@ -1882,7 +1882,7 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
         break;
       }
       applyStatus(m, tgt, e.id, e.power < 0 ? lasting(e, c) * k : lasting(e, c), e.power, src, c.slot, c.mul);
-      if (e.leech || e.toll) {
+      if ((e.leech || e.toll) && tgt.st) { // turrets and shadows carry no statuses
         const s = tgt.st[STATUS_IDS.indexOf(e.id)];
         s.leech = Math.max(s.leech || 0, e.leech);
         s.toll = Math.max(s.toll || 0, e.toll);

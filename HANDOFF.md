@@ -1,6 +1,6 @@
 # Handoff: everything the next chat needs
 
-Written 26 December 2026. Branch: `claude/wizardly-volta-8xp83d`, which continues `claude/youthful-rubin-20zal6` (no pull request; the owner hasn't asked for one).
+Written 26 December 2026. Branch: `claude/pensive-brahmagupta-02bii0`, which continues `claude/wizardly-volta-8xp83d` (no pull request; the owner hasn't asked for one).
 Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (next: line 2).
 
 ## 1. What the owner asked for
@@ -58,7 +58,7 @@ Estimate given to the owner: about 85% of the way to playable, 60% to finished.
 
 ## 3. Setting up a new chat
 
-1. Open this repository on branch `claude/wizardly-volta-8xp83d`.
+1. Open this repository on branch `claude/pensive-brahmagupta-02bii0`.
 2. `tools/dev/setup.sh` for server work. Add `blender`, `audio`, `unity` or `postgres` **only** for a job that needs it.
    The script collects commands that worked one by one in the first chat; it hasn't been run as a whole on a new machine.
 3. Unity needs the owner: `unity auth login` prints a link they open and sign in with, then
@@ -170,10 +170,11 @@ Each line is about one chat. The order gets the owner a game to play with friend
    `setup.sh`: install, update, backup), tested in containers with HTTPS, a solo match, a backup and a restore; not on an ARM machine.
    `render.yaml` now uses Singapore and one battle royale at a time. Not known: whether Northflank's free plan offers Sydney (the owner sees it when creating
    the project; a card is required). The guide names the branch to deploy: if work moves to another branch, tell the owner to change it on the host.
-2. **Client, solid six-character build.** Check in the running game: the new faces and clips, `Gait.cs` (its table of run speeds per model is empty: measure the
-   natural speed of every Run clip and fill it in; crawl is 1.8 m/s), camera never inside a model or another body (`CameraBlockers.cs` is new), 1v1 played to the end, effects that were
-   too short to see (`FxPlayer.cs`, last edit). The build of 26 December 05:36 UTC holds the new faces and clips; a short solo match ran without page errors and
-   `bridge-check.mjs` passes 14 of 14.
+2. **Client, solid six-character build: code done, new build missing.** `public/unity` is still the build of 05:36 UTC and does not hold these changes (needs Unity and
+   the owner's sign-in): run speeds in `Gait.cs` (measure with `node tools/dev/gait.mjs`), Nyx's shadow (was a white box, now her own model in dark violet), 1v1 draft panel
+   (ran off the screen and covered health and abilities). `bridge-check.mjs` now also fails on a missing model (15 checks). Played in the old build: a 1v1 to its end, solo
+   and squad for over a minute, no page errors, all six characters look right from behind. After the build, check: those three changes, camera at walls and tents
+   (`?debug=lens:...`), effects (`?debug=fx:<id>:@0.1`), faces up close.
 3. **Blackjack in the client.** Reload key, hand and deck display (`deck`, `hand`, `target`, `hand.bonus` in the protocol; offers use `add` and `addN`),
    projectiles card_spade, _heart, _club, _diamond, _crown, _joker, dice, coin, chip, crown, dove, deployable `bandit`. Cards fly flat, face up, top edge forward, spinning, with a
    trail in the suit's colour; coin and chip face the flight; crown and dove stay upright. `Reload` clip as an upper-body clip. Card edge tint = 1 - vertex
@@ -188,8 +189,9 @@ Each line is about one chat. The order gets the owner a game to play with friend
 5. **Warden and Cinder, 10 upgrades** (`kits-warden-cinder-r3.json`). The engine rule "one press pulls or pushes an enemy only once" was being built. Moving Plates,
    Stormpath, Marching Orders, Concussive Blast and Hot Landing failed three times (the owner knows): use a new idea. Also: Rallying Charge counts an enemy twice with
    Breach, Phoenix Dive drops the enemy it carries with Talons, a quick second tap is lost with Two in Hand and Twin Suns, Called Out is too strong.
-6. **Nyx**: everything is written and nobody has reviewed it. Fix Nailed Shadow (`nyx_knives` 3:0), which does nothing together with 1:2, 2:0 and 4:0. Check that bots use
-   all her abilities, measure her against Warden, Cinder and Blackjack at level 1 and with full builds (the old Nyx lost 90% of level 1 duels against Blackjack), then a critic.
+6. **Nyx**: tests pass, bots use all her abilities. Health 145 > 185 and base damage 12.5 > 15, because she won 0 to 17% of bot duels. Now (80 matches each) 58% against
+   Cinder, 41% Blackjack, 15% Warden. `node tools/bench/duels.mjs nyx 40 warden` measures it, `SET=nyx.hp=190` tries a number. Warden himself wins only 25 to 29% against
+   Cinder and Blackjack. Fixed on the way: a crash of the whole match when a poison with leech or toll hit a turret. Left: a critic.
 7. **Kestrel**, 8. **Rivet**, 9. **Maren**: 8 abilities, 96 upgrades, mastery, tests, bots each. They average under 0.4 kills with bots; Warden 2.9, Cinder 1.2.
    Their 16 achievements get their rewards then, and new grades.
 10. **Bots**: a different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
