@@ -1,0 +1,56 @@
+{
+    "name": "LitMotion.Tests.Runtime",
+    "rootNamespace": "LitMotion.Tests.Runtime",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Unity.Burst",
+        "Unity.Collections",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "LitMotion",
+        "LitMotion.Extensions",
+        "UniTask",
+        "UniRx"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "R3.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "",
+            "define": "LITMOTION_TEST_TMP"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "LITMOTION_TEST_TMP"
+        },
+        {
+            "name": "com.cysharp.unitask",
+            "expression": "",
+            "define": "LITMOTION_TEST_UNITASK"
+        },
+        {
+            "name": "com.neuecc.unirx",
+            "expression": "",
+            "define": "LITMOTION_TEST_UNIRX"
+        },
+        {
+            "name": "org.nuget.r3",
+            "expression": "",
+            "define": "LITMOTION_TEST_R3"
+        }
+    ],
+    "noEngineReferences": false
+}

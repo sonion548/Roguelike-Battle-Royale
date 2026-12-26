@@ -1,0 +1,3289 @@
+{
+ "batch": "characters",
+ "round": 1,
+ "items": [
+  {
+   "id": "model/warden",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 9,
+    "detail": 9,
+    "technical": 8.8
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind.png",
+    "verify.py warden: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_silhouettes.png"
+   ],
+   "good": "Mortar-headed hammer, gate-tower cape and battlement crest give one clear 'fortress' theme; reads from behind at once. Original design.",
+   "improve": [
+    "form: the back of the helmet and the shoulder yoke are bare grey under the cape; add a gold rim or rivet row there, since that is the player's own view",
+    "technical: shield strap and forearm do not meet from behind; add a visible grip or strap between them"
+   ]
+  },
+  {
+   "id": "model/kestrel",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.6,
+    "color": 9,
+    "detail": 9,
+    "technical": 7.8
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_kes1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind.png",
+    "verify.py kestrel: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_silhouettes.png"
+   ],
+   "good": "The layered feather cape is the best back view of the cast; yellow boots and blue hair hold up at 60 m. Original design.",
+   "improve": [
+    "technical: the front of the skirt has too few bones or wrong weights, so the black thigh comes through it in Run, Jump and Fall (s_kes1.png); weight the front panel to the thighs",
+    "form: the front of the skirt is one flat orange plate; split it into two or three overlapping feather panels"
+   ]
+  },
+  {
+   "id": "model/cinder",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.3,
+    "color": 9,
+    "detail": 8.6,
+    "technical": 6.9
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_cin1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind2.png",
+    "verify.py cinder: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_silhouettes.png"
+   ],
+   "good": "Ember crown on charcoal skin with glowing cracks; unmistakable at 60 m. Original design.",
+   "improve": [
+    "technical: the charcoal thigh comes through the closed front of the robe as black hexagons in Run, Attack2 and Jump (s_cin1.png); weight the front robe panels to the upper legs or push the panel out 3-4 cm at hip height",
+    "technical: the top edge of the orange belt cuts through the robe as a ragged line and dark arm caps show through the robe behind both shoulders; lift the belt 1 cm and cover the caps",
+    "form: the back of the robe, which the player sees all match, is one plain red cone; add a centre seam, a split hem or a glowing crack pattern"
+   ]
+  },
+  {
+   "id": "model/rivet",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.7,
+    "color": 9,
+    "detail": 9,
+    "technical": 6.5
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_riv1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind2.png",
+    "verify.py rivet: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_silhouettes.png"
+   ],
+   "good": "The boiler pack, pipes and yellow tanks read immediately from behind; warm and blue colours separate her from everyone. Original design (only the name is shared with a character of another game, not the look).",
+   "improve": [
+    "technical: the brown front grip of the nail gun is not attached to the gun: it hangs in the air about 4 cm below the barrel whenever the left hand lets go (s_riv1.png); extend it up into the barrel or add a bracket",
+    "technical: the red pouch under the boiler comes loose from pack and belt when she bends; bind it to the same bone as the pack",
+    "silhouette: at 30 m the gun and the body merge; make the muzzle bell about 25% larger"
+   ]
+  },
+  {
+   "id": "model/nyx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 7.2,
+    "color": 8.2,
+    "detail": 8.5,
+    "technical": 6.6
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_nyx1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind.png",
+    "verify.py nyx: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_silhouettes.png"
+   ],
+   "good": "Curved blades, crescent hood and the red scarf give a clear assassin; the scarf is a good tell from behind. Generic hooded-assassin type, but not a copy of a particular character.",
+   "improve": [
+    "technical: the left thigh comes through the front skirt panel as a dark blob even in the Idle pose, and so in the menu and the portrait (s_nyx1.png); move the panel 4-5 cm out at the hip and weight it to the left thigh",
+    "form: the skirt side panels are cut off in a ragged line by the hips; let them start under the belt",
+    "color: from the front she is dark purple, black and brown and sinks into shade at 30 m; lighten the tunic one step or carry the red of the scarf onto the front panel",
+    "detail: the boots are plain brown tubes from behind; add a strap or a purple heel guard"
+   ]
+  },
+  {
+   "id": "model/maren",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.7,
+    "color": 9,
+    "detail": 9.1,
+    "technical": 8.3
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_mar3.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind2.png",
+    "verify.py maren: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_silhouettes.png"
+   ],
+   "good": "Coral, scallop and wave shapes are used everywhere; trident, orb and glowing hair read at every distance. Original design.",
+   "improve": [
+    "technical: small dark spots of the lining come through the teal seat of the skirt in Run and Downed (s_mar3.png, s_mar2.png); move the lining in by 1 cm",
+    "form: the glowing hair strands cut through the blue ones in ragged edges; give them their own thickness above the hair"
+   ]
+  },
+  {
+   "id": "model/blackjack",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 9,
+    "technical": 8.7
+   },
+   "benchmark": "Hero models of Fortnite / Torchlight III (stylised, about 10k triangles, read from behind)",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_bj2.png",
+    "verify.py blackjack: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_silhouettes.png"
+   ],
+   "good": "Meets the brief: tailcoat with red lining, ivory, gold, card in the hatband, fan left, coin right. The moustache, monocle, white streak and green waistcoat make him his own person; no likeness to a known card thrower.",
+   "improve": [
+    "color: black coat and black trousers merge from behind at 30 m; let more of the red lining show at the tail split",
+    "technical: the red hatband has a ragged edge at the back where it cuts through the hat; raise it 5 mm",
+    "detail: the violet spade in the fan is half hidden, so the fan does not show all four suits; shift that card outwards"
+   ]
+  },
+  {
+   "id": "model/gloop",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.7,
+    "color": 7.5,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "Camp monsters of Torchlight III / Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/gloop_model.png",
+    "verify.py gloop: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/gloop_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_far_models.png"
+   ],
+   "good": "Funny and readable: swallowed sword, coins and bone, uneven eyes, clean squash deformation.",
+   "improve": [
+    "color: the body has the hue and brightness of the grass, so at 30-60 m only the small highlights show (chars/sheets/gloop_distance.png); move the body towards teal or lime-yellow, or add a dark rim at the foot and a bright one at the top",
+    "detail: the sleepy lids and the smile say 'friend'; tilt the lids inwards or add a frown so that it reads as hostile",
+    "silhouette: the sword handle is all that tells it from a bush at 60 m; make it about 30% larger"
+   ]
+  },
+  {
+   "id": "model/stalker",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.2,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.8,
+    "technical": 9
+   },
+   "benchmark": "Camp monsters of Torchlight III / Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/stalker_model.png",
+    "verify.py stalker: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/stalker_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_far_models.png"
+   ],
+   "good": "Bone mask, glowing spines and a scythe tail; hostile at any distance and unlike every player.",
+   "improve": [
+    "form: from straight ahead and behind it is a narrow plank; widen the shoulders and rib cage about 15%",
+    "color: it shares purple with Nyx; push the hide towards blue-black so that players and monsters never share a main colour",
+    "detail: the belly and inner legs are plain; continue the dark stripes there"
+   ]
+  },
+  {
+   "id": "model/spitter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.2,
+    "form": 8.7,
+    "color": 9,
+    "detail": 9,
+    "technical": 8.5
+   },
+   "benchmark": "Camp monsters of Torchlight III / Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/spitter_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_spi2.png",
+    "verify.py spitter: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/spitter_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_far_models.png"
+   ],
+   "good": "The fan of glowing seed heads and the throat sac announce a poison spitter before it moves.",
+   "improve": [
+    "technical: the thigh plates sink into the belly when it sits back (s_spi2.png); move the hip joint 5 cm outwards",
+    "form: the back half is a smooth orange ball; carry the red ridges of the thighs over the spine"
+   ]
+  },
+  {
+   "id": "model/wisp",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.6,
+    "color": 8.7,
+    "detail": 8.5,
+    "technical": 8.8
+   },
+   "benchmark": "Camp monsters of Torchlight III / Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/wisp_model.png",
+    "verify.py wisp: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/wisp_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_far_models.png"
+   ],
+   "good": "A ghost in a broken lantern: original, light, and the turning cage bars keep it alive.",
+   "improve": [
+    "color: cyan with a smile reads as friendly and fades into sky and water; add more of the orange-red of the bar tips, for example in the eyes and mouth",
+    "form: the body is one self-lit shape without shading; add a darker core or a second flame layer",
+    "detail: the hands are plain blobs seen from the front; separate two or three claws"
+   ]
+  },
+  {
+   "id": "model/golem",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.2,
+    "form": 8.8,
+    "color": 9,
+    "detail": 8.9,
+    "technical": 8.8
+   },
+   "benchmark": "Camp monsters of Torchlight III / Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/golem_model.png",
+    "verify.py golem: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/golem_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_far_models.png"
+   ],
+   "good": "Lopsided boulder fist, ruin armband, a tree on the shoulder, glowing joints: big, slow and dangerous at a glance.",
+   "improve": [
+    "form: thighs and shins are nearly equal balls and look like beads; make the shins longer and more angular",
+    "technical: the edges of the moss sheets are paper thin from the side; give them 3-4 cm of thickness"
+   ]
+  },
+  {
+   "id": "model/warlord",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.3,
+    "form": 9,
+    "color": 8.8,
+    "detail": 9.2,
+    "technical": 8.7
+   },
+   "benchmark": "Camp monsters of Torchlight III / Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warlord_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_wl2.png",
+    "verify.py warlord: ok",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warlord_distance.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/_far_models.png"
+   ],
+   "good": "A real boss silhouette: uneven horns, chimneys, notched cleaver, tusked mask.",
+   "improve": [
+    "technical: red hide shows as spots through the hip plates in Attack1 and Hit (s_wl2.png); push the plates out 3 cm",
+    "color: the back is one plain purple sheet; add an emblem or stripes, since it is often fought from behind"
+   ]
+  },
+  {
+   "id": "model/card_spade",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/card_spade_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/small_close.png",
+    "verify.py card_spade: ok"
+   ],
+   "good": "Thick rim and one big symbol: colour readable at 20 m, shape at 10 m.",
+   "improve": [
+    "silhouette: edge-on only a violet line remains; tilt the flying card 20-30 degrees towards the camera",
+    "detail: both sides carry the same single symbol; add small corner marks for the deck screen, where the card is shown large"
+   ]
+  },
+  {
+   "id": "model/card_heart",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.6,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/card_heart_model.png",
+    "verify.py card_heart: ok"
+   ],
+   "good": "The clearest of the four suits; red on ivory holds at 20 m.",
+   "improve": [
+    "form: the heart nearly touches the rim on both sides; shrink it 8%",
+    "detail: both sides carry the same single symbol; add small corner marks for the deck screen, where the card is shown large"
+   ]
+  },
+  {
+   "id": "model/card_club",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/card_club_model.png",
+    "verify.py card_club: ok"
+   ],
+   "good": "Bright mint green stays apart from grass; the lobes are clear at 10 m.",
+   "improve": [
+    "silhouette: the club nearly touches the rim, so the lobes merge with it at 20 m; shrink it 10%",
+    "color: darken the symbol slightly against the mint rim",
+    "detail: both sides carry the same single symbol; add small corner marks for the deck screen, where the card is shown large"
+   ]
+  },
+  {
+   "id": "model/card_diamond",
+   "type": "model",
+   "criteria": {
+    "silhouette": 7.6,
+    "form": 8.3,
+    "color": 8.6,
+    "detail": 8.3,
+    "technical": 9
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/card_diamond_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/small_close.png",
+    "verify.py card_diamond: ok"
+   ],
+   "good": "Consistent with the other three suits and well built.",
+   "improve": [
+    "silhouette: the symbol is a concave four-pointed star that reads as a sparkle, not as a diamond, and it covers about half the area of the other suits; use straight or slightly convex sides and enlarge it to 85% of the width",
+    "color: light blue on ivory is the weakest contrast of the suits and disappears against the sky; use a deeper blue",
+    "detail: both sides carry the same single symbol; add small corner marks for the deck screen, where the card is shown large"
+   ]
+  },
+  {
+   "id": "model/card_crown",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 9,
+    "detail": 8.6,
+    "technical": 9
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/card_crown_model.png",
+    "verify.py card_crown: ok"
+   ],
+   "good": "Black and gold sets the finisher apart from every suit at once.",
+   "improve": [
+    "form: the outer points of the crown touch the rim; shrink it 8%",
+    "silhouette: three points without a base read as a tulip when it turns; add a base band"
+   ]
+  },
+  {
+   "id": "model/card_joker",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 8.4,
+    "technical": 9
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/card_joker_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/small_close.png",
+    "verify.py card_joker: ok"
+   ],
+   "good": "Four suit colours and a white star say 'any suit' without text.",
+   "improve": [
+    "detail: nothing says joker; replace the star with a three-pointed jester cap with bells in the same white",
+    "silhouette: a white star next to a white rim merges at 20 m; add a thin dark line around the field"
+   ]
+  },
+  {
+   "id": "model/dice",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.2,
+    "color": 8.7,
+    "detail": 8.8,
+    "technical": 8.6
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/dice_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/small_close.png",
+    "verify.py dice: ok"
+   ],
+   "good": "Large pips and the red one read as dice even at 20 m; good chamfers.",
+   "improve": [
+    "form: the two dice are fused at one edge and turn as a single lump; leave a 3 cm gap, or export one die and throw two",
+    "technical: put the pivot of each die in its own centre so they can tumble separately",
+    "color: a gold or red rim glow would mark them as Blackjack's own"
+   ]
+  },
+  {
+   "id": "model/coin",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.6,
+    "color": 8.5,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/coin_model.png",
+    "verify.py coin: ok"
+   ],
+   "good": "Solid rim and embossed spade, right at hand and flying size.",
+   "improve": [
+    "color: symbol and ground are nearly the same gold; darken the ground one step",
+    "silhouette: at 20 m it is a 10 pixel dot; enlarge the thrown coin about 30%",
+    "detail: heads and tails look alike; put a different mark on the second side, since the coin decides things"
+   ]
+  },
+  {
+   "id": "model/chip",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 9,
+    "detail": 8.6,
+    "technical": 9
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/chip_model.png",
+    "verify.py chip: ok"
+   ],
+   "good": "Red and white rim blocks make it a casino chip at any angle.",
+   "improve": [
+    "detail: the dark red spade is dull next to the rim; use the bright red or gold",
+    "form: add a shallow step between rim and centre on the edge"
+   ]
+  },
+  {
+   "id": "model/crown",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 9,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/crown_model.png",
+    "verify.py crown: ok"
+   ],
+   "good": "Best of the small models: pearls, cushion and stones, readable at 20 m from every side.",
+   "improve": [
+    "detail: the base band is a plain strip; add one bead row"
+   ]
+  },
+  {
+   "id": "model/dove",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.4,
+    "color": 8.5,
+    "detail": 8.5,
+    "technical": 8.4
+   },
+   "benchmark": "Projectile and prop readability in Fortnite / Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/dove_model.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/small_close.png",
+    "verify.py dove: ok"
+   ],
+   "good": "Clearly a dove and clearly Blackjack's, thanks to the red bow tie.",
+   "improve": [
+    "form: wings are thick slabs with sawtooth ends; round the feather tips and thin them to half",
+    "technical: the wings are rigid in one mesh; split them so the game can flap them, or give the two halves separate pivots",
+    "color: white with pale blue shade fades against sky; add light grey wing tips"
+   ]
+  },
+  {
+   "id": "model/bandit",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.8,
+    "color": 9,
+    "detail": 8.9,
+    "technical": 9
+   },
+   "benchmark": "Deployables of Fortnite / Overwatch-class shooters",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/bandit_model.png",
+    "verify.py bandit: ok"
+   ],
+   "good": "Slot machine with lever, reels, lamps and tray; reads at 30 m and fits the props.",
+   "improve": [
+    "form: sides and the lower back are bare; add a vent or a service hatch",
+    "detail: the spade on the reels reads as a black blob next to the crown; enlarge it"
+   ]
+  },
+  {
+   "id": "clip/warden_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.8,
+    "timing": 8.6,
+    "polish": 8.8
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Idle.png",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Broad, planted, calm; feet do not move at all.",
+   "improve": [
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "readability: hold the signature gesture a little longer",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed"
+   ]
+  },
+  {
+   "id": "clip/warden_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 6,
+    "readability": 8.8,
+    "timing": 7,
+    "polish": 8.5
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Run.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/slide_warden.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind.png",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Hammer across the body, heavy lean, cape alive: good poses.",
+   "improve": [
+    "weight: the planted foot moves back at 3.4 m/s in the clip while the game moves the body at 7.8 m/s for the same playback speed (character speed x 1.15 in ActorView.cs), so every step skates 56% of the way; shorten ground contact in clips.run() from 0.36 to about 0.2 of the cycle and lengthen the stride; faster playback alone cannot fix it, ActorView.cs caps it at 1.7x",
+    "timing: shorten the contact phase",
+    "polish: let cloth and hair trail the step by about 0.05 s",
+    "readability: open the arms a little wider so the pose reads from behind"
+   ]
+  },
+  {
+   "id": "clip/warden_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 8.7
+   },
+   "benchmark": "Jumps of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Jump.png",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Clear crouch, push, tuck; heavier than the others.",
+   "improve": [
+    "timing: shorten the crouch to 0.05 s, since the game leaves the ground at once",
+    "polish: hold the last pose with a slow drift, it freezes for the final third",
+    "weight: stretch the body fully for one frame at take-off",
+    "readability: throw the free arm higher"
+   ]
+  },
+  {
+   "id": "clip/warden_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.6,
+    "timing": 8.4,
+    "polish": 8.6
+   },
+   "benchmark": "Falls of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Fall.png",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Shield up, cape streaming: reads as falling.",
+   "improve": [
+    "timing: the body hardly changes over 0.8 s, only the cloth does; let the arms paddle once",
+    "weight: add a slow pitch of the torso of 4-5 degrees",
+    "readability: spread the legs differently from the last pose of Jump",
+    "polish: alternate the legs slightly within the loop"
+   ]
+  },
+  {
+   "id": "clip/warden_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.8
+   },
+   "benchmark": "Dashes of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Dash.png",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "A shield charge that explains itself.",
+   "improve": [
+    "timing: reach the stretched pose one frame sooner",
+    "polish: vary the held pose over its three frames"
+   ]
+  },
+  {
+   "id": "clip/warden_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.1,
+    "readability": 8.9,
+    "timing": 7,
+    "polish": 8.8
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Full-body sweep with a wide, readable arc.",
+   "improve": [
+    "timing: the blow or release comes 0.27 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js), so damage shows before the hammer arrives; start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "polish: let the free hand follow through",
+    "readability: hold the end pose one frame longer"
+   ]
+  },
+  {
+   "id": "clip/warden_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.3,
+    "readability": 7.6,
+    "timing": 6.5,
+    "polish": 9
+   },
+   "benchmark": "Heavy attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Attack2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "A magnificent overhead slam: lift, hang, impact.",
+   "improve": [
+    "timing: the blow or release comes 0.48 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js); start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "readability: the abilities that use it are Hammer Throw and Chain Hook, yet the clip slams the ground and keeps the hammer; make a throwing release of the second half and keep the slam for a slam"
+   ]
+  },
+  {
+   "id": "clip/warden_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.8,
+    "timing": 8.2,
+    "polish": 8.7
+   },
+   "benchmark": "Casts of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Cast.png",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Raises and plants the hammer: 'here I stand'.",
+   "improve": [
+    "timing: bring the release forward to 0.2 s for abilities that act at once",
+    "polish: let the free hand settle after the weapon",
+    "readability: open the hands wider at the peak",
+    "weight: deepen the crouch at the release"
+   ]
+  },
+  {
+   "id": "clip/warden_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.7,
+    "timing": 8.8,
+    "polish": 8.7
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Hit.png",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Rocks back and recovers like a heavy man.",
+   "improve": [
+    "readability: turn the head away more sharply",
+    "polish: add a small counter swing before settling",
+    "weight: move the hips back 3-4 cm more",
+    "timing: hold the extreme for one more frame"
+   ]
+  },
+  {
+   "id": "clip/warden_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 7,
+    "readability": 8.7,
+    "timing": 8.4,
+    "polish": 8.5
+   },
+   "benchmark": "Downed state of Fortnite, where the player crawls",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Downed.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_war2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Leans on the hammer, head bowed: clear and dignified.",
+   "improve": [
+    "weight: downed players move at 1.8 m/s (server/game/players.js), but only this still kneeling pose is played (ActorView.cs), so he or she glides over the ground on one knee; turn the loop into a slow drag or crawl, or add a crawl clip for movement",
+    "timing: make the breathing uneven, with a short catch",
+    "polish: add a slip of the supporting hand once per loop",
+    "readability: press one hand to the wound"
+   ]
+  },
+  {
+   "id": "clip/warden_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.6
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_war2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Knees give way, then he crashes back; heavy and final.",
+   "improve": [
+    "weight: add a small bounce on impact",
+    "polish: settle the head last",
+    "timing: delay the arms two frames behind the body",
+    "readability: let the weapon leave the hand"
+   ]
+  },
+  {
+   "id": "clip/warden_Victory",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.7,
+    "polish": 8.8
+   },
+   "benchmark": "Victory poses of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warden_Victory.png",
+    "an.py warden: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Hammer to the sky, then planted: proud and simple.",
+   "improve": [
+    "timing: hold the peak a little longer",
+    "polish: add a small gesture to the held pose",
+    "weight: shift the weight clearly onto one leg in the final pose"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.9,
+    "timing": 8.6,
+    "polish": 8.7
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Idle.png",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Hand on the hip, bow low: confident and recognisable.",
+   "improve": [
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed",
+    "readability: hold the signature gesture a little longer"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.5,
+    "readability": 8.9,
+    "timing": 7.3,
+    "polish": 7
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Run.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_kes1.png",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Long, springy strides; the cape spreads well.",
+   "improve": [
+    "weight: the planted foot moves back at 4.8 m/s in the clip while the game moves the body at 8.6 m/s for the same playback speed (character speed x 1.15 in ActorView.cs), so every step skates 45% of the way; shorten ground contact in clips.run() from 0.36 to about 0.2 of the cycle and lengthen the stride; faster playback alone cannot fix it, ActorView.cs caps it at 1.7x",
+    "polish: the black thigh comes through the front of the skirt (s_kes1.png); weight the skirt panel to the thighs or swing it with the raised knee",
+    "timing: shorten the contact phase",
+    "readability: open the arms a little wider so the pose reads from behind"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 7.4
+   },
+   "benchmark": "Jumps of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Jump.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_kes1.png",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Light spring, the cape opens like a tail.",
+   "improve": [
+    "polish: the black thigh comes through the front of the skirt (s_kes1.png); weight the skirt panel to the thighs or swing it with the raised knee",
+    "timing: shorten the crouch to 0.05 s, since the game leaves the ground at once",
+    "weight: stretch the body fully for one frame at take-off",
+    "readability: throw the free arm higher"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 7.4
+   },
+   "benchmark": "Falls of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Fall.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_kes1.png",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The cape lifts like wings: lovely idea.",
+   "improve": [
+    "polish: the black thigh comes through the front of the skirt (s_kes1.png); weight the skirt panel to the thighs or swing it with the raised knee",
+    "timing: the body hardly changes over 0.8 s, only the cloth does; let the arms paddle once",
+    "weight: add a slow pitch of the torso of 4-5 degrees"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.6
+   },
+   "benchmark": "Dashes of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Dash.png",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Dives forward, cape flat like a wing.",
+   "improve": [
+    "polish: vary the held pose over its three frames",
+    "timing: reach the stretched pose one frame sooner"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9.1,
+    "timing": 6.7,
+    "polish": 8.9
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Beautiful draw: string, nock and release all work.",
+   "improve": [
+    "timing: the blow or release comes 0.31 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js), so the real arrow is already 20 m away when a second one leaves the bow; start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "weight: push the hips further into the blow",
+    "polish: let the free hand follow through"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 6,
+    "polish": 8.7
+   },
+   "benchmark": "Heavy attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Attack2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Drops to one knee and overdraws: clearly the big shot.",
+   "improve": [
+    "timing: the blow or release comes 0.61 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js), so the real volley has already flown about 36 of its 40 m when the string is released; start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "polish: draw several arrows, the ability fires five",
+    "weight: push the hips further into the blow"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9.1,
+    "timing": 9,
+    "polish": 8.9
+   },
+   "benchmark": "Casts of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Cast.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Shoots at the sky; the release at 0.42 s fits the arrows falling at 0.7 s.",
+   "improve": [
+    "weight: deepen the crouch at the release",
+    "polish: let the free hand settle after the weapon"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.8,
+    "polish": 8.7
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Hit.png",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Quick recoil, cape swings after.",
+   "improve": [
+    "weight: move the hips back 3-4 cm more",
+    "readability: turn the head away more sharply",
+    "polish: add a small counter swing before settling",
+    "timing: hold the extreme for one more frame"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.9,
+    "readability": 8.6,
+    "timing": 8.4,
+    "polish": 8
+   },
+   "benchmark": "Downed state of Fortnite, where the player crawls",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Downed.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Hangs on the bow; clearly in need of help.",
+   "improve": [
+    "weight: downed players move at 1.8 m/s (server/game/players.js), but only this still kneeling pose is played (ActorView.cs), so he or she glides over the ground on one knee; turn the loop into a slow drag or crawl, or add a crawl clip for movement",
+    "polish: the supporting knee hangs 6 cm above the ground; lower the hips",
+    "timing: make the breathing uneven, with a short catch",
+    "readability: press one hand to the wound"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.6,
+    "readability": 8.5,
+    "timing": 8.5,
+    "polish": 6.2
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_kes2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The fall itself is good.",
+   "improve": [
+    "polish: after she lies down the cape swings through the ground and flips up behind her head like a board in the last quarter of the clip (s_kes2.png); freeze the cape flat under the body from 0.9 s",
+    "weight: the body comes to rest on heels and hands with chest and hips about 8 cm above the ground, visible as a gap from the side; lower the hips until the back lies on the ground",
+    "readability: let the weapon leave the hand",
+    "timing: delay the arms two frames behind the body"
+   ]
+  },
+  {
+   "id": "clip/kestrel_Victory",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 8.7
+   },
+   "benchmark": "Victory poses of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/kestrel_Victory.png",
+    "an.py kestrel: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Bow up, then fingers to the eye: 'I see you'.",
+   "improve": [
+    "weight: shift the weight clearly onto one leg in the final pose",
+    "timing: hold the peak a little longer",
+    "polish: add a small gesture to the held pose",
+    "readability: turn the final pose more towards the camera"
+   ]
+  },
+  {
+   "id": "clip/cinder_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 8.1
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Idle.png",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Upturned palm and slow embers suit him.",
+   "improve": [
+    "polish: the staff stands on top of his right boot; plant it 8 cm further out",
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "readability: hold the signature gesture a little longer"
+   ]
+  },
+  {
+   "id": "clip/cinder_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.3,
+    "readability": 8.7,
+    "timing": 7.2,
+    "polish": 7
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Run.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_cin1.png",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Staff low like a lance; the robe swings well.",
+   "improve": [
+    "weight: the planted foot moves back at 4.0 m/s in the clip while the game moves the body at 8.0 m/s for the same playback speed (character speed x 1.15 in ActorView.cs), so every step skates 50% of the way; shorten ground contact in clips.run() from 0.36 to about 0.2 of the cycle and lengthen the stride; faster playback alone cannot fix it, ActorView.cs caps it at 1.7x",
+    "polish: the charcoal thigh comes through the robe as black hexagons (s_cin1.png); swing the front robe panel with the thigh",
+    "timing: shorten the contact phase",
+    "readability: open the arms a little wider so the pose reads from behind"
+   ]
+  },
+  {
+   "id": "clip/cinder_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 7.6
+   },
+   "benchmark": "Jumps of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Jump.png",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Good push from the staff.",
+   "improve": [
+    "polish: the charcoal thigh comes through the robe as black hexagons (s_cin1.png); swing the front robe panel with the thigh; visible in the crouch",
+    "timing: shorten the crouch to 0.05 s, since the game leaves the ground at once",
+    "weight: stretch the body fully for one frame at take-off",
+    "readability: throw the free arm higher"
+   ]
+  },
+  {
+   "id": "clip/cinder_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.5,
+    "polish": 8.6
+   },
+   "benchmark": "Falls of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Fall.png",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Robe spreads like a bell; arms balance.",
+   "improve": [
+    "timing: the body hardly changes over 0.8 s, only the cloth does; let the arms paddle once",
+    "polish: alternate the legs slightly within the loop",
+    "weight: add a slow pitch of the torso of 4-5 degrees",
+    "readability: spread the legs differently from the last pose of Jump"
+   ]
+  },
+  {
+   "id": "clip/cinder_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.5
+   },
+   "benchmark": "Dashes of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Dash.png",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Low lunge behind the staff.",
+   "improve": [
+    "polish: vary the held pose over its three frames",
+    "timing: reach the stretched pose one frame sooner",
+    "weight: overshoot by one frame when stopping",
+    "readability: lower the head further"
+   ]
+  },
+  {
+   "id": "clip/cinder_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8,
+    "polish": 8.6
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Staff whips forward, crown flares.",
+   "improve": [
+    "timing: the blow or release comes 0.22 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js); start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "polish: let the free hand follow through",
+    "weight: push the hips further into the blow",
+    "readability: hold the end pose one frame longer"
+   ]
+  },
+  {
+   "id": "clip/cinder_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 6.6,
+    "polish": 7.3
+   },
+   "benchmark": "Heavy attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Attack2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_cin1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Winds up and hurls from the shoulder with the whole body.",
+   "improve": [
+    "timing: the blow or release comes 0.45 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js); start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "polish: the charcoal thigh comes through the robe as black hexagons (s_cin1.png); swing the front robe panel with the thigh",
+    "weight: push the hips further into the blow"
+   ]
+  },
+  {
+   "id": "clip/cinder_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.9,
+    "polish": 7.6
+   },
+   "benchmark": "Casts of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Cast.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_cin1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Lifts everything, crown blazing, and slams down; fits Firestorm and Sun Lance.",
+   "improve": [
+    "polish: dark thigh patches show through the robe in the crouch (s_cin1.png); same fix as in Run",
+    "timing: bring the release forward to 0.2 s for abilities that act at once"
+   ]
+  },
+  {
+   "id": "clip/cinder_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.8,
+    "polish": 8.6
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Hit.png",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Hand thrown up, staff tips.",
+   "improve": [
+    "polish: add a small counter swing before settling",
+    "weight: move the hips back 3-4 cm more",
+    "readability: turn the head away more sharply",
+    "timing: hold the extreme for one more frame"
+   ]
+  },
+  {
+   "id": "clip/cinder_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 7,
+    "readability": 8.7,
+    "timing": 8.4,
+    "polish": 8.4
+   },
+   "benchmark": "Downed state of Fortnite, where the player crawls",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Downed.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Folded over the staff, crown hanging.",
+   "improve": [
+    "weight: downed players move at 1.8 m/s (server/game/players.js), but only this still kneeling pose is played (ActorView.cs), so he or she glides over the ground on one knee; turn the loop into a slow drag or crawl, or add a crawl clip for movement",
+    "timing: make the breathing uneven, with a short catch",
+    "polish: add a slip of the supporting hand once per loop",
+    "readability: press one hand to the wound"
+   ]
+  },
+  {
+   "id": "clip/cinder_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.2,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 7.8
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_cin2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Good collapse, the staff rolls away.",
+   "improve": [
+    "weight: the body comes to rest on heels and hands with chest and hips about 9 cm above the ground, visible as a gap from the side; lower the hips until the back lies on the ground",
+    "polish: the crown keeps blazing on a corpse; shrink the flames to embers",
+    "timing: delay the arms two frames behind the body",
+    "readability: let the weapon leave the hand"
+   ]
+  },
+  {
+   "id": "clip/cinder_Victory",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 8.6
+   },
+   "benchmark": "Victory poses of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/cinder_Victory.png",
+    "an.py cinder: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The flames shoot up with the staff.",
+   "improve": [
+    "polish: add a small gesture to the held pose",
+    "timing: hold the peak a little longer",
+    "weight: shift the weight clearly onto one leg in the final pose",
+    "readability: turn the final pose more towards the camera"
+   ]
+  },
+  {
+   "id": "clip/rivet_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.6,
+    "polish": 8.8
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Idle.png",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Weapon ready, knees soft, both hands on the gun.",
+   "improve": [
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "readability: hold the signature gesture a little longer",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed"
+   ]
+  },
+  {
+   "id": "clip/rivet_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 6,
+    "readability": 8.7,
+    "timing": 7,
+    "polish": 8.6
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Run.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind2.png",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Gun stays level and aimed; the ponytail bounces.",
+   "improve": [
+    "weight: the planted foot moves back at 3.5 m/s in the clip while the game moves the body at 7.9 m/s for the same playback speed (character speed x 1.15 in ActorView.cs), so every step skates 55% of the way; shorten ground contact in clips.run() from 0.36 to about 0.2 of the cycle and lengthen the stride; faster playback alone cannot fix it, ActorView.cs caps it at 1.7x",
+    "timing: shorten the contact phase",
+    "polish: let cloth and hair trail the step by about 0.05 s",
+    "readability: open the arms a little wider so the pose reads from behind"
+   ]
+  },
+  {
+   "id": "clip/rivet_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 8.8
+   },
+   "benchmark": "Jumps of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Jump.png",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Gun comes up with the body, ponytail follows late.",
+   "improve": [
+    "timing: shorten the crouch to 0.05 s, since the game leaves the ground at once",
+    "weight: stretch the body fully for one frame at take-off",
+    "readability: throw the free arm higher",
+    "polish: hold the last pose with a slow drift, it freezes for the final third"
+   ]
+  },
+  {
+   "id": "clip/rivet_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.7,
+    "timing": 8.5,
+    "polish": 6.9
+   },
+   "benchmark": "Falls of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Fall.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_riv1.png",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The ponytail stands on end; funny and clear.",
+   "improve": [
+    "polish: the front grip of the gun hangs loose below the barrel once the left hand lets go (s_riv1.png); attach it to the barrel",
+    "timing: the body hardly changes over 0.8 s, only the cloth does; let the arms paddle once",
+    "weight: add a slow pitch of the torso of 4-5 degrees",
+    "readability: spread the legs differently from the last pose of Jump"
+   ]
+  },
+  {
+   "id": "clip/rivet_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.8,
+    "timing": 8.8,
+    "polish": 6.9
+   },
+   "benchmark": "Dashes of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Dash.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_riv1.png",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Strong forward dive.",
+   "improve": [
+    "polish: the front grip of the gun hangs loose below the barrel once the left hand lets go (s_riv1.png); attach it to the barrel; the red pouch also comes off the pack here",
+    "readability: lower the head further",
+    "timing: reach the stretched pose one frame sooner",
+    "weight: overshoot by one frame when stopping"
+   ]
+  },
+  {
+   "id": "clip/rivet_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.4,
+    "readability": 8.3,
+    "timing": 6.9,
+    "polish": 8.6
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Gun is raised, kicks and settles.",
+   "improve": [
+    "timing: she fires every 0.2 s, but the clip starts at the hip and reaches the aim only at 0.09 s, so holding the trigger pumps the gun up and down five times a second; start and end in the aiming pose with the kick at 0.02 s, and lower the gun in the fade back to Idle",
+    "readability: double the kick to about 6 cm so that single shots can be told apart at 30 m",
+    "weight: push the hips further into the blow",
+    "polish: let the free hand follow through"
+   ]
+  },
+  {
+   "id": "clip/rivet_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 7,
+    "readability": 6.7,
+    "timing": 6.8,
+    "polish": 8.6
+   },
+   "benchmark": "Heavy attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Attack2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_riv2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Good braced stance.",
+   "improve": [
+    "readability: the clip is a four-shot burst whose recoil is only about 1 cm, and frames 2 to 6 look the same (s_riv2.png); the ability lobs one grenade. Show one shot: muzzle raised 30 degrees, a kick of 10-12 cm, one step back",
+    "weight: let shoulders and hips take the kick",
+    "timing: put that single shot at 0.1 s, the grenade leaves at 0 s",
+    "polish: overlap cloth and weapon by 0.05 s"
+   ]
+  },
+  {
+   "id": "clip/rivet_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.9,
+    "timing": 8.2,
+    "polish": 6.9
+   },
+   "benchmark": "Casts of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Cast.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_riv1.png",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Slaps a gadget on the ground: clear and funny.",
+   "improve": [
+    "polish: the front grip of the gun hangs loose below the barrel once the left hand lets go (s_riv1.png); attach it to the barrel",
+    "timing: bring the release forward to 0.2 s for abilities that act at once",
+    "weight: deepen the crouch at the release",
+    "readability: open the hands wider at the peak"
+   ]
+  },
+  {
+   "id": "clip/rivet_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.8,
+    "polish": 8.6
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Hit.png",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Gun jerks up, ponytail follows.",
+   "improve": [
+    "polish: add a small counter swing before settling",
+    "weight: move the hips back 3-4 cm more",
+    "readability: turn the head away more sharply",
+    "timing: hold the extreme for one more frame"
+   ]
+  },
+  {
+   "id": "clip/rivet_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 7,
+    "readability": 8.7,
+    "timing": 8.4,
+    "polish": 6.7
+   },
+   "benchmark": "Downed state of Fortnite, where the player crawls",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Downed.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_riv1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Collapsed over her gun.",
+   "improve": [
+    "weight: downed players move at 1.8 m/s (server/game/players.js), but only this still kneeling pose is played (ActorView.cs), so he or she glides over the ground on one knee; turn the loop into a slow drag or crawl, or add a crawl clip for movement",
+    "polish: the front grip of the gun hangs loose below the barrel once the left hand lets go (s_riv1.png); attach it to the barrel, and the red pouch floats 5 cm away from the pack",
+    "timing: make the breathing uneven, with a short catch",
+    "readability: press one hand to the wound"
+   ]
+  },
+  {
+   "id": "clip/rivet_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.7
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Falls on her face under the weight of the boiler; the best contact of all seven.",
+   "improve": [
+    "polish: settle the head last",
+    "timing: delay the arms two frames behind the body",
+    "weight: add a small bounce on impact",
+    "readability: let the weapon leave the hand"
+   ]
+  },
+  {
+   "id": "clip/rivet_Victory",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 8.3,
+    "timing": 8.7,
+    "polish": 8.2
+   },
+   "benchmark": "Victory poses of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/rivet_Victory.png",
+    "an.py rivet: duration, ground contact and foot travel per frame"
+   ],
+   "good": "A real jump for joy.",
+   "improve": [
+    "readability: afterwards gun and fist cover her mouth, which looks like a shock; blow the smoke off the muzzle beside her face instead",
+    "polish: keep the gun from crossing the face for the half second it does",
+    "timing: hold the peak a little longer"
+   ]
+  },
+  {
+   "id": "clip/nyx_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.6,
+    "polish": 7
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Idle.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_nyx1.png",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Low, coiled guard; the best stance of the cast.",
+   "improve": [
+    "polish: the left thigh comes through the front skirt panel (s_nyx1.png); swing the panel with the thigh. It is there in every frame, in the pose the menu shows",
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "readability: hold the signature gesture a little longer"
+   ]
+  },
+  {
+   "id": "clip/nyx_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.8,
+    "readability": 9,
+    "timing": 7.6,
+    "polish": 7
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Run.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_nyx1.png",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Blades swept back, long low stride: fast and unmistakable.",
+   "improve": [
+    "weight: the planted foot moves back at 5.6 m/s in the clip while the game moves the body at 8.9 m/s for the same playback speed (character speed x 1.15 in ActorView.cs), so every step skates 37% of the way; shorten ground contact in clips.run() from 0.36 to about 0.2 of the cycle and lengthen the stride; faster playback alone cannot fix it, ActorView.cs caps it at 1.7x",
+    "polish: the left thigh comes through the front skirt panel (s_nyx1.png); swing the panel with the thigh",
+    "timing: shorten the contact phase"
+   ]
+  },
+  {
+   "id": "clip/nyx_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 7.2
+   },
+   "benchmark": "Jumps of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Jump.png",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Blades out like claws; agile.",
+   "improve": [
+    "polish: the left thigh comes through the front skirt panel (s_nyx1.png); swing the panel with the thigh; the raised knee tears it wide open",
+    "timing: shorten the crouch to 0.05 s, since the game leaves the ground at once",
+    "weight: stretch the body fully for one frame at take-off",
+    "readability: throw the free arm higher"
+   ]
+  },
+  {
+   "id": "clip/nyx_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 7.2
+   },
+   "benchmark": "Falls of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Fall.png",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The scarf points straight up: a great tell.",
+   "improve": [
+    "polish: the left thigh comes through the front skirt panel (s_nyx1.png); swing the panel with the thigh",
+    "timing: the body hardly changes over 0.8 s, only the cloth does; let the arms paddle once",
+    "weight: add a slow pitch of the torso of 4-5 degrees"
+   ]
+  },
+  {
+   "id": "clip/nyx_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 7.9
+   },
+   "benchmark": "Dashes of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Dash.png",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Fast, low, one blade back: the best dash of the cast.",
+   "improve": [
+    "polish: skirt and thigh still cut through each other at the hip; same fix as in Idle",
+    "timing: reach the stretched pose one frame sooner"
+   ]
+  },
+  {
+   "id": "clip/nyx_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_nyx3.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Two crossing cuts with a real lunge.",
+   "improve": [
+    "polish: the thigh cuts through the skirt panel during the lunge; same fix as in Idle",
+    "timing: bring the contact forward to 0.10-0.15 s",
+    "weight: push the hips further into the blow"
+   ]
+  },
+  {
+   "id": "clip/nyx_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 7.6,
+    "timing": 7,
+    "polish": 7.9
+   },
+   "benchmark": "Heavy attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Attack2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_nyx3.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Explosive cross cut with a deep lunge.",
+   "improve": [
+    "readability: the ability throws three needles, but both blades cut and stay in the hands; open the left hand and flick it forwards at the end",
+    "timing: the blow or release comes 0.34 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js); start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "polish: the thigh cuts through the skirt; same fix as in Idle"
+   ]
+  },
+  {
+   "id": "clip/nyx_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.4,
+    "polish": 7.9
+   },
+   "benchmark": "Casts of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Cast.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_nyx3.png",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Twirl into a crouch: vanishing is written all over it.",
+   "improve": [
+    "polish: from the side the left blade passes behind the hood and the scarf goes through the right one; keep both 5 cm further out",
+    "timing: bring the release forward to 0.2 s for abilities that act at once",
+    "weight: deepen the crouch at the release"
+   ]
+  },
+  {
+   "id": "clip/nyx_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.8,
+    "polish": 7.8
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Hit.png",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Head snaps back, blades cross for cover.",
+   "improve": [
+    "polish: the thigh comes back through the skirt panel in the last frames; same fix as in Idle",
+    "weight: move the hips back 3-4 cm more",
+    "readability: turn the head away more sharply",
+    "timing: hold the extreme for one more frame"
+   ]
+  },
+  {
+   "id": "clip/nyx_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.9,
+    "readability": 8.6,
+    "timing": 8.4,
+    "polish": 8
+   },
+   "benchmark": "Downed state of Fortnite, where the player crawls",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Downed.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Hood down, blade as a crutch.",
+   "improve": [
+    "weight: downed players move at 1.8 m/s (server/game/players.js), but only this still kneeling pose is played (ActorView.cs), so he or she glides over the ground on one knee; turn the loop into a slow drag or crawl, or add a crawl clip for movement",
+    "polish: the knee hangs 4 cm above the ground; lower the hips",
+    "timing: make the breathing uneven, with a short catch",
+    "readability: press one hand to the wound"
+   ]
+  },
+  {
+   "id": "clip/nyx_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.1,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 7.7
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_nyx2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Fast, light collapse.",
+   "improve": [
+    "weight: the body comes to rest on heels and hands with chest and hips about 10 cm above the ground, visible as a gap from the side; lower the hips until the back lies on the ground",
+    "polish: the skirt stands up stiffly over the knees; let it drop",
+    "timing: delay the arms two frames behind the body",
+    "readability: let the weapon leave the hand"
+   ]
+  },
+  {
+   "id": "clip/nyx_Victory",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 8.6
+   },
+   "benchmark": "Victory poses of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/nyx_Victory.png",
+    "an.py nyx: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Spins the blade up and points: cool and short.",
+   "improve": [
+    "polish: add a small gesture to the held pose",
+    "weight: shift the weight clearly onto one leg in the final pose",
+    "timing: hold the peak a little longer",
+    "readability: turn the final pose more towards the camera"
+   ]
+  },
+  {
+   "id": "clip/maren_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.3
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Idle.png",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The turning water orb keeps the pose alive.",
+   "improve": [
+    "polish: the foot of the trident stands on her right shoe; plant it 6 cm further out",
+    "weight: shift the hips a further 1-2 cm from foot to foot"
+   ]
+  },
+  {
+   "id": "clip/maren_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.5,
+    "readability": 8.9,
+    "timing": 7.3,
+    "polish": 8
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Run.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_mar3.png",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Trident levelled, hair streaming: strong side view.",
+   "improve": [
+    "weight: the planted foot moves back at 4.3 m/s in the clip while the game moves the body at 8.0 m/s for the same playback speed (character speed x 1.15 in ActorView.cs), so every step skates 47% of the way; shorten ground contact in clips.run() from 0.36 to about 0.2 of the cycle and lengthen the stride; faster playback alone cannot fix it, ActorView.cs caps it at 1.7x",
+    "polish: the water orb drifts out of the open hand and floats beside the hip (s_mar3.png); lock it to the palm",
+    "timing: shorten the contact phase",
+    "readability: open the arms a little wider so the pose reads from behind"
+   ]
+  },
+  {
+   "id": "clip/maren_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 8.7
+   },
+   "benchmark": "Jumps of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Jump.png",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Orb and trident rise with her, hair whips.",
+   "improve": [
+    "timing: shorten the crouch to 0.05 s, since the game leaves the ground at once",
+    "polish: hold the last pose with a slow drift, it freezes for the final third",
+    "weight: stretch the body fully for one frame at take-off",
+    "readability: throw the free arm higher"
+   ]
+  },
+  {
+   "id": "clip/maren_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 9,
+    "timing": 8.6,
+    "polish": 8.7
+   },
+   "benchmark": "Falls of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Fall.png",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Hair rises like a fountain; visible from far away.",
+   "improve": [
+    "timing: the body hardly changes over 0.8 s, only the cloth does; let the arms paddle once",
+    "weight: add a slow pitch of the torso of 4-5 degrees",
+    "polish: alternate the legs slightly within the loop"
+   ]
+  },
+  {
+   "id": "clip/maren_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.6
+   },
+   "benchmark": "Dashes of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Dash.png",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Rides forward behind the lowered trident; hair arcs well.",
+   "improve": [
+    "polish: vary the held pose over its three frames",
+    "timing: reach the stretched pose one frame sooner",
+    "readability: lower the head further"
+   ]
+  },
+  {
+   "id": "clip/maren_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8,
+    "polish": 8.8
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Lunge with the trident at full reach; clear from every side.",
+   "improve": [
+    "timing: the blow or release comes 0.23 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js); start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "polish: let the free hand follow through",
+    "weight: push the hips further into the blow"
+   ]
+  },
+  {
+   "id": "clip/maren_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9.1,
+    "timing": 6.6,
+    "polish": 8.8
+   },
+   "benchmark": "Heavy attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Attack2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Gathers the wave behind her and hurls it; the orb grows and leaves the hand.",
+   "improve": [
+    "timing: the blow or release comes 0.47 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js), so two bubbles are seen, one early and one from the hand; start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "polish: overlap cloth and weapon by 0.05 s"
+   ]
+  },
+  {
+   "id": "clip/maren_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 7.8,
+    "polish": 8.8
+   },
+   "benchmark": "Casts of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Cast.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Scoops up the tide and lifts it; the growing orb is lovely.",
+   "improve": [
+    "timing: the healing spring appears at 0 s, but the tide is raised only at 0.5 s; bring the peak to 0.25 s",
+    "polish: let the free hand settle after the weapon",
+    "weight: deepen the crouch at the release"
+   ]
+  },
+  {
+   "id": "clip/maren_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.8,
+    "polish": 8.7
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Hit.png",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Trident tips back, hair follows late.",
+   "improve": [
+    "weight: move the hips back 3-4 cm more",
+    "readability: turn the head away more sharply",
+    "polish: add a small counter swing before settling",
+    "timing: hold the extreme for one more frame"
+   ]
+  },
+  {
+   "id": "clip/maren_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.9,
+    "readability": 8.7,
+    "timing": 8.4,
+    "polish": 8.1
+   },
+   "benchmark": "Downed state of Fortnite, where the player crawls",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Downed.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_mar2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Clings to the trident, hair falling forward.",
+   "improve": [
+    "weight: downed players move at 1.8 m/s (server/game/players.js), but only this still kneeling pose is played (ActorView.cs), so he or she glides over the ground on one knee; turn the loop into a slow drag or crawl, or add a crawl clip for movement",
+    "polish: the knee hangs 6 cm above the ground and dark spots of the lining show on the hip; lower the hips",
+    "timing: make the breathing uneven, with a short catch",
+    "readability: press one hand to the wound"
+   ]
+  },
+  {
+   "id": "clip/maren_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.3,
+    "readability": 8.8,
+    "timing": 8.6,
+    "polish": 8
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_mar2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Hair and trident fall in turn.",
+   "improve": [
+    "weight: the body comes to rest on heels and hands with chest and hips about 11 cm above the ground, visible as a gap from the side; lower the hips until the back lies on the ground",
+    "polish: the head hovers too; let it touch last",
+    "timing: delay the arms two frames behind the body",
+    "readability: let the weapon leave the hand"
+   ]
+  },
+  {
+   "id": "clip/maren_Victory",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.7
+   },
+   "benchmark": "Victory poses of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/maren_Victory.png",
+    "an.py maren: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Lifts the wave like a trophy.",
+   "improve": [
+    "polish: add a small gesture to the held pose",
+    "weight: shift the weight clearly onto one leg in the final pose",
+    "timing: hold the peak a little longer"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9.2,
+    "timing": 9.1,
+    "polish": 8.9
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Idle.png",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Coin over the knuckles and a tapping foot: exactly the brief and full of character.",
+   "improve": [
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.6,
+    "readability": 9,
+    "timing": 7.4,
+    "polish": 8.6
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Run.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/behind.png",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Elegant long stride, fan held high.",
+   "improve": [
+    "weight: the planted foot moves back at 4.6 m/s in the clip while the game moves the body at 8.3 m/s for the same playback speed (character speed x 1.15 in ActorView.cs), so every step skates 44% of the way; shorten ground contact in clips.run() from 0.36 to about 0.2 of the cycle and lengthen the stride; faster playback alone cannot fix it, ActorView.cs caps it at 1.7x",
+    "timing: shorten the contact phase",
+    "polish: let cloth and hair trail the step by about 0.05 s"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Jump",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 8.8
+   },
+   "benchmark": "Jumps of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Jump.png",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Skipping, theatrical, fan high.",
+   "improve": [
+    "timing: shorten the crouch to 0.05 s, since the game leaves the ground at once",
+    "weight: stretch the body fully for one frame at take-off",
+    "polish: hold the last pose with a slow drift, it freezes for the final third",
+    "readability: throw the free arm higher"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Fall",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 9.2,
+    "timing": 8.7,
+    "polish": 8.9
+   },
+   "benchmark": "Falls of Risk of Rain 2",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Fall.png",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Holds on to his hat: character in a single pose.",
+   "improve": [
+    "weight: add a slow pitch of the torso of 4-5 degrees",
+    "timing: the body hardly changes over 0.8 s, only the cloth does; let the arms paddle once",
+    "polish: alternate the legs slightly within the loop"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Dash",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.9
+   },
+   "benchmark": "Dashes of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Dash.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_bj2.png",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Slips away with a hand on the hat.",
+   "improve": [
+    "timing: reach the stretched pose one frame sooner",
+    "polish: vary the held pose over its three frames"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.9,
+    "timing": 8.6,
+    "polish": 9
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Draws the card from the fan and flicks it; snappy and short enough for his rate of fire.",
+   "improve": [
+    "timing: bring the contact forward to 0.10-0.15 s",
+    "weight: push the hips further into the blow",
+    "readability: hold the end pose one frame longer"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9.2,
+    "timing": 6,
+    "polish": 9
+   },
+   "benchmark": "Heavy attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Attack2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Rattles the dice at his ear, then tosses them underhand: full of character.",
+   "improve": [
+    "timing: the blow or release comes 0.63 s into the clip, but the ability takes effect at 0 s (windup 0 in shared/data/characters, execCast runs at once in server/game/abilities.js), so the real dice are already about 20 m away while he still shakes them; start from the wound-up pose with the release by 0.12 s and put the flourish after it, or give the ability a matching windup",
+    "weight: push the hips further into the blow"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Cast",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.9,
+    "timing": 8.2,
+    "polish": 9
+   },
+   "benchmark": "Casts of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Cast.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/ab.mjs (windup, delay and cooldown of every ability)",
+    "tools/blender/characters/clips.py key times",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Pulls an invisible lever: original and readable.",
+   "improve": [
+    "timing: the lever drops at 0.42 s although the reels start at 0 s; bring it to 0.2 s",
+    "weight: deepen the crouch at the release",
+    "readability: open the hands wider at the peak"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.8
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Hit.png",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Head back, cards held away from the blow.",
+   "improve": [
+    "weight: move the hips back 3-4 cm more",
+    "timing: hold the extreme for one more frame",
+    "polish: add a small counter swing before settling",
+    "readability: turn the head away more sharply"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Downed",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.5,
+    "readability": 7.4,
+    "timing": 8.3,
+    "polish": 7.5
+   },
+   "benchmark": "Downed state of Fortnite, where the player crawls",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Downed.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_bj2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "In character: he still presents the fan.",
+   "improve": [
+    "weight: downed players move at 1.8 m/s (server/game/players.js), but only this still kneeling pose is played (ActorView.cs), so he or she glides over the ground on one knee; turn the loop into a slow drag or crawl, or add a crawl clip for movement",
+    "readability: upright back, raised head and fan look like an attack lunge, not like someone who needs reviving; bend the torso 35 degrees, drop the fan hand to the ground and let the hat hang",
+    "polish: knee and shin hang 8 cm above the ground (s_bj2.png); lower the hips",
+    "timing: make the breathing uneven, with a short catch"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.3,
+    "readability": 9,
+    "timing": 8.9,
+    "polish": 8.3
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_bj2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The hat stays in the air, turns over once and lands beside him: wonderful.",
+   "improve": [
+    "weight: the body comes to rest on heels and hands with chest and hips about 11 cm above the ground, visible as a gap from the side; lower the hips until the back lies on the ground",
+    "polish: settle the head last",
+    "timing: delay the arms two frames behind the body"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Victory",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9.3,
+    "timing": 9.1,
+    "polish": 9.1
+   },
+   "benchmark": "Victory poses of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Victory.png",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Flips the coin, catches it without looking, tips the hat: the best clip of the batch.",
+   "improve": [
+    "weight: shift the weight clearly onto one leg in the final pose"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Reload",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 9.2,
+    "timing": 9,
+    "polish": 9.1
+   },
+   "benchmark": "Reloads of Borderlands",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/blackjack_Reload.png",
+    "an.py blackjack: duration, ground contact and foot travel per frame"
+   ],
+   "good": "A true riffle shuffle, card by card, that still plays over the run.",
+   "improve": [
+    "weight: nod the shoulders with the bridge"
+   ]
+  },
+  {
+   "id": "clip/gloop_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.9
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/gloop_Idle.png",
+    "an.py gloop: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Breathes like jelly, sword bobbing.",
+   "improve": [
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed"
+   ]
+  },
+  {
+   "id": "clip/gloop_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.2,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 9
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/gloop_Run.png",
+    "an.py gloop: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Squash, stretch, landing: a complete slime hop with a clear rhythm.",
+   "improve": [
+    "weight: it stays flat on the ground for about 0.3 s per hop while the game keeps moving it at 4.6 m/s; shorten the squash to 0.12 s",
+    "timing: shorten the contact phase"
+   ]
+  },
+  {
+   "id": "clip/gloop_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.2,
+    "readability": 9.1,
+    "timing": 9,
+    "polish": 8.6
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/gloop_Attack1.png",
+    "an.py gloop: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Flattens, then snaps forward with an open mouth; the leap comes with the server's windup of 0.55 s.",
+   "improve": [
+    "polish: the front edge lifts off the ground while it gathers itself; keep the whole rim down"
+   ]
+  },
+  {
+   "id": "clip/gloop_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.9
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/gloop_Hit.png",
+    "an.py gloop: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Dents, grimaces and wobbles back; very satisfying.",
+   "improve": [
+    "polish: add a small counter swing before settling"
+   ]
+  },
+  {
+   "id": "clip/gloop_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 8.7
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/gloop_Death.png",
+    "an.py gloop: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Bubbles up and bursts into a puddle with the sword on top.",
+   "improve": [
+    "polish: settle the head last",
+    "timing: delay the arms two frames behind the body"
+   ]
+  },
+  {
+   "id": "clip/stalker_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 8.8
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/stalker_Idle.png",
+    "an.py stalker: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Lurking, head swinging, tail alert.",
+   "improve": [
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "readability: hold the signature gesture a little longer",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed"
+   ]
+  },
+  {
+   "id": "clip/stalker_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.2,
+    "readability": 9,
+    "timing": 8.6,
+    "polish": 8.6
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/stalker_Run.png",
+    "an.py stalker: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Real gallop with a flexing spine and a counter-swinging tail.",
+   "improve": [
+    "weight: paws travel at about three quarters of the ground speed; lengthen the reach of the front legs 25%",
+    "timing: shorten the contact phase",
+    "polish: let cloth and hair trail the step by about 0.05 s"
+   ]
+  },
+  {
+   "id": "clip/stalker_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 8.9
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/stalker_Attack1.png",
+    "an.py stalker: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Coils for half a second, then bites: fair and frightening.",
+   "improve": [
+    "timing: bring the contact forward to 0.10-0.15 s",
+    "polish: let the free hand follow through"
+   ]
+  },
+  {
+   "id": "clip/stalker_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.8
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/stalker_Hit.png",
+    "an.py stalker: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Head thrown up and aside; clear at 30 m.",
+   "improve": [
+    "timing: hold the extreme for one more frame",
+    "polish: add a small counter swing before settling",
+    "weight: move the hips back 3-4 cm more",
+    "readability: turn the head away more sharply"
+   ]
+  },
+  {
+   "id": "clip/stalker_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 8.5
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/stalker_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py stalker: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Rears, stumbles, rolls on its side.",
+   "improve": [
+    "polish: the upper legs stay stiff 20 cm in the air; let them sink",
+    "timing: delay the arms two frames behind the body",
+    "weight: add a small bounce on impact",
+    "readability: let the weapon leave the hand"
+   ]
+  },
+  {
+   "id": "clip/spitter_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.9
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/spitter_Idle.png",
+    "an.py spitter: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Throat pulses, seed heads sway.",
+   "improve": [
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed"
+   ]
+  },
+  {
+   "id": "clip/spitter_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 6.9,
+    "readability": 8.9,
+    "timing": 8.1,
+    "polish": 8.2
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/spitter_Run.png",
+    "an.py spitter: duration, ground contact and foot travel per frame"
+   ],
+   "good": "A proper frog leap with a readable arc.",
+   "improve": [
+    "weight: the feet stand still on the ground for about a third of the cycle while the game moves the body at 4.4 m/s, so it glides roughly a metre per hop in the sitting pose; halve the sitting phase and let hands and feet push backwards while they touch",
+    "polish: the thigh plates sink into the belly on landing; turn the knees out 10 degrees",
+    "timing: shorten the contact phase",
+    "readability: open the arms a little wider so the pose reads from behind"
+   ]
+  },
+  {
+   "id": "clip/spitter_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9.3,
+    "timing": 9.1,
+    "polish": 7.9
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/spitter_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_spi2.png",
+    "an.py spitter: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The throat balloons before it spits: the best warning of all monsters, exactly on the 0.6 s windup.",
+   "improve": [
+    "polish: the thighs fold into the belly while it sits back (s_spi2.png); turn the knees out or raise the hips 5 cm"
+   ]
+  },
+  {
+   "id": "clip/spitter_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 7.8
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/spitter_Hit.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_spi2.png",
+    "an.py spitter: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Jaw flies open, body rocks.",
+   "improve": [
+    "polish: the thighs fold into the belly for two frames (s_spi2.png); turn the knees out",
+    "weight: move the hips back 3-4 cm more",
+    "timing: hold the extreme for one more frame",
+    "readability: turn the head away more sharply"
+   ]
+  },
+  {
+   "id": "clip/spitter_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.3,
+    "timing": 8.7,
+    "polish": 8.6
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/spitter_Death.png",
+    "an.py spitter: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Sags like a punctured ball, the lamps droop.",
+   "improve": [
+    "readability: the eyes stay wide open and bright, so it looks sulking, not dead; close the lids and dim the seed heads",
+    "polish: settle the head last",
+    "timing: delay the arms two frames behind the body",
+    "weight: add a small bounce on impact"
+   ]
+  },
+  {
+   "id": "clip/wisp_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9,
+    "timing": 8.9,
+    "polish": 8.8
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/wisp_Idle.png",
+    "an.py wisp: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Bobs and lets the bars circle; feels weightless.",
+   "improve": [
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed",
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards"
+   ]
+  },
+  {
+   "id": "clip/wisp_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.7
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/wisp_Run.png",
+    "an.py wisp: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Leans in and trails its tail; the cage bars keep turning.",
+   "improve": [
+    "polish: let cloth and hair trail the step by about 0.05 s",
+    "weight: let the hips drop 1-2 cm deeper on contact",
+    "timing: shorten the contact phase",
+    "readability: open the arms a little wider so the pose reads from behind"
+   ]
+  },
+  {
+   "id": "clip/wisp_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 7.9,
+    "polish": 8.8
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/wisp_Attack1.png",
+    "an.py wisp: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Shrinks into the cage, then bursts out.",
+   "improve": [
+    "timing: the burst comes at about 0.60 s but the flames leave at 0.45 s (monsters.js); move the burst to 0.45 s",
+    "polish: let the free hand follow through",
+    "weight: push the hips further into the blow"
+   ]
+  },
+  {
+   "id": "clip/wisp_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.8
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/wisp_Hit.png",
+    "an.py wisp: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Lid jumps, body curls: reads at once.",
+   "improve": [
+    "weight: move the hips back 3-4 cm more",
+    "timing: hold the extreme for one more frame",
+    "polish: add a small counter swing before settling",
+    "readability: turn the head away more sharply"
+   ]
+  },
+  {
+   "id": "clip/wisp_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.1,
+    "readability": 9.3,
+    "timing": 9,
+    "polish": 8.9
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/wisp_Death.png",
+    "an.py wisp: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The flame goes out and the iron clatters to the ground: the best death in the set.",
+   "improve": [
+    "polish: settle the head last"
+   ]
+  },
+  {
+   "id": "clip/golem_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 8.8
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/golem_Idle.png",
+    "an.py golem: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Slow, heavy breathing from the shoulders.",
+   "improve": [
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "weight: shift the hips a further 1-2 cm from foot to foot",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed",
+    "readability: hold the signature gesture a little longer"
+   ]
+  },
+  {
+   "id": "clip/golem_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 5.5,
+    "readability": 8.8,
+    "timing": 6.8,
+    "polish": 8.6
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/golem_Run.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/slide_golem.png",
+    "an.py golem: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Massive, swaying shoulders; the boulder arm drags nicely.",
+   "improve": [
+    "weight: a 3 m stone giant skates: the planted foot covers about 1.3 m/s while the body moves at 3.7 m/s (playback is speed / 5 in ActorView.cs, so 0.74 here); roughly double the stride, then give each monster its own reference speed in ActorView.cs, equal to the foot speed of its clip; the reference speed alone is not enough, because playback is capped at 1.7x",
+    "timing: contact lasts half the cycle, right for a walk but not at this speed; add a real push-off",
+    "polish: let the vines and the tree on the shoulder trail the step by about 0.05 s",
+    "readability: lift the boulder arm clear of the leg on each step"
+   ]
+  },
+  {
+   "id": "clip/golem_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.2,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 8.9
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/golem_Attack1.png",
+    "an.py golem: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Heaves the boulder fist overhead and drops it, on time with the 0.85 s windup.",
+   "improve": [
+    "timing: bring the contact forward to 0.10-0.15 s",
+    "polish: let the free hand follow through"
+   ]
+  },
+  {
+   "id": "clip/golem_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.8,
+    "timing": 8.8,
+    "polish": 8.8
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/golem_Hit.png",
+    "an.py golem: duration, ground contact and foot travel per frame"
+   ],
+   "good": "The vines whip to show the force; small enough for a giant.",
+   "improve": [
+    "readability: turn the head away more sharply",
+    "timing: hold the extreme for one more frame",
+    "polish: add a small counter swing before settling",
+    "weight: move the hips back 3-4 cm more"
+   ]
+  },
+  {
+   "id": "clip/golem_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.1,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.7
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/golem_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py golem: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Falls apart into a heap of rock, almost part of the scenery.",
+   "improve": [
+    "polish: settle the head last",
+    "timing: delay the arms two frames behind the body"
+   ]
+  },
+  {
+   "id": "clip/warlord_Idle",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9,
+    "timing": 8.7,
+    "polish": 8.7
+   },
+   "benchmark": "Lobby and in-match idles of Fortnite",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warlord_Idle.png",
+    "an.py warlord: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Leans on the cleaver like someone who owns the place.",
+   "improve": [
+    "timing: offset the head 0.1 s behind the chest so the breath travels upwards",
+    "polish: add one short second gesture (look round, adjust the grip) so the loop is not noticed",
+    "weight: shift the hips a further 1-2 cm from foot to foot"
+   ]
+  },
+  {
+   "id": "clip/warlord_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.8,
+    "readability": 9,
+    "timing": 8.2,
+    "polish": 8.8
+   },
+   "benchmark": "Run cycles of Fortnite / Torchlight III, where the planted foot stays on the ground",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warlord_Run.png",
+    "an.py warlord: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Heavy charge, cleaver over the shoulder: frightening from the front.",
+   "improve": [
+    "weight: the planted foot moves back at 6.5 m/s while the boss advances at 5 m/s, so the boots spin about 30% too fast; use 6.5 instead of 5 as its reference speed in ActorView.cs, or slow the clip to 1.0 s",
+    "timing: the cadence is light for 4 m of armour; the same change fixes it",
+    "polish: let cloth and hair trail the step by about 0.05 s"
+   ]
+  },
+  {
+   "id": "clip/warlord_Attack1",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.2,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.6
+   },
+   "benchmark": "Basic attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warlord_Attack1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_wl2.png",
+    "an.py warlord: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Long haul back, then a chop with the whole body; lands with the 0.6 s windup.",
+   "improve": [
+    "polish: red hide shows through the hip plates at full stretch (s_wl2.png); push the plates out 3 cm"
+   ]
+  },
+  {
+   "id": "clip/warlord_Hit",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.7,
+    "polish": 8.4
+   },
+   "benchmark": "Hit reactions of Hades",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warlord_Hit.png",
+    "an.py warlord: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Staggers without losing his menace.",
+   "improve": [
+    "polish: red hide shows through the hip plates; push the plates out 3 cm",
+    "weight: move the hips back 3-4 cm more",
+    "readability: turn the head away more sharply",
+    "timing: hold the extreme for one more frame"
+   ]
+  },
+  {
+   "id": "clip/warlord_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 8.5
+   },
+   "benchmark": "Deaths of Torchlight III",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warlord_Death.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/an2.py: height of each body part over the ground",
+    "an.py warlord: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Drops to his knees, then flat on his face; worthy of a boss.",
+   "improve": [
+    "polish: settle the head last",
+    "timing: delay the arms two frames behind the body",
+    "weight: add a small bounce on impact",
+    "readability: let the weapon leave the hand"
+   ]
+  },
+  {
+   "id": "clip/warlord_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.3,
+    "readability": 9.3,
+    "timing": 9,
+    "polish": 8.8
+   },
+   "benchmark": "Heavy attacks of Hades: the blow lands together with its effect",
+   "evidence": [
+    "/tmp/claude-0/s/401295845509/scratchpad/chars/sheets/warlord_Attack2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/s_wl2.png",
+    "an.py warlord: duration, ground contact and foot travel per frame"
+   ],
+   "good": "Rears up to six metres before the slam: the clearest danger sign in the game.",
+   "improve": [
+    "polish: overlap cloth and weapon by 0.05 s"
+   ]
+  },
+  {
+   "id": "portrait/warden",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "color": 9,
+    "detail": 9,
+    "clarity": 8.3
+   },
+   "benchmark": "Hero select portraits of Overwatch / Brawl Stars class games",
+   "evidence": [
+    "public/assets/portraits/warden.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p3.png (96 px wide)"
+   ],
+   "good": "Stern eyes, white beard, shield and hammer all in one picture.",
+   "improve": [
+    "clarity: the hammer is cut off by the left edge of the picture; move the figure 40 px to the right or turn the hammer in",
+    "silhouette: tilt the head slightly away from the shield"
+   ]
+  },
+  {
+   "id": "portrait/kestrel",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "color": 9,
+    "detail": 9,
+    "clarity": 8.9
+   },
+   "benchmark": "Hero select portraits of Overwatch / Brawl Stars class games",
+   "evidence": [
+    "public/assets/portraits/kestrel.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p3.png (96 px wide)"
+   ],
+   "good": "Drawing hand at the cheek, sharp look: tells her role at once.",
+   "improve": [
+    "clarity: the bow string cuts the body line; turn the bow 10 degrees out"
+   ]
+  },
+  {
+   "id": "portrait/cinder",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9,
+    "detail": 8.8,
+    "clarity": 8.6
+   },
+   "benchmark": "Hero select portraits of Overwatch / Brawl Stars class games",
+   "evidence": [
+    "public/assets/portraits/cinder.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p3.png (96 px wide)"
+   ],
+   "good": "Crown and eyes glow; strongest contrast of the seven.",
+   "improve": [
+    "clarity: the charcoal face and shoulders fade into a dark menu; add a stronger rim light from behind",
+    "detail: the robe is plain at the bottom of the picture"
+   ]
+  },
+  {
+   "id": "portrait/rivet",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.5,
+    "color": 9,
+    "detail": 9,
+    "clarity": 6.4
+   },
+   "benchmark": "Hero select portraits of Overwatch / Brawl Stars class games",
+   "evidence": [
+    "public/assets/portraits/rivet.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p3.png (96 px wide)"
+   ],
+   "good": "Goggles, freckles and gun are charming.",
+   "improve": [
+    "clarity: her glove covers mouth and nose, so she looks shocked or as if she had to cough, and the face is what sells a character; take the hand down to the gun or push up the goggles, and show the grin the model already has",
+    "silhouette: the figure fills only the lower three quarters; enlarge it 15%"
+   ]
+  },
+  {
+   "id": "portrait/nyx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "color": 8.4,
+    "detail": 7.7,
+    "clarity": 8.6
+   },
+   "benchmark": "Hero select portraits of Overwatch / Brawl Stars class games",
+   "evidence": [
+    "public/assets/portraits/nyx.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p1.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p3.png (96 px wide)"
+   ],
+   "good": "Violet eyes in the shade of the hood: good mood.",
+   "improve": [
+    "detail: the dark thigh patch in the skirt panel is visible right of the belt; fix the model, then render again",
+    "color: dark purple on a dark menu; strengthen the violet rim light"
+   ]
+  },
+  {
+   "id": "portrait/maren",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "color": 9,
+    "detail": 9.1,
+    "clarity": 8.6
+   },
+   "benchmark": "Hero select portraits of Overwatch / Brawl Stars class games",
+   "evidence": [
+    "public/assets/portraits/maren.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p3.png (96 px wide)"
+   ],
+   "good": "Trident, coral crown and orb: rich and tidy.",
+   "improve": [
+    "clarity: she stands low and to the right, with a quarter of the picture empty; enlarge her 15% and centre her"
+   ]
+  },
+  {
+   "id": "portrait/blackjack",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9,
+    "detail": 9.1,
+    "clarity": 8.8
+   },
+   "benchmark": "Hero select portraits of Overwatch / Brawl Stars class games",
+   "evidence": [
+    "public/assets/portraits/blackjack.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p2.png",
+    "/tmp/claude-0/s/401295845509/scratchpad/critic_chars/p3.png (96 px wide)"
+   ],
+   "good": "Raised brow, coin and fan: the whole class in one picture.",
+   "improve": [
+    "clarity: the violet spade on the last card is hidden; shift that card so all four suits show"
+   ]
+  }
+ ]
+}

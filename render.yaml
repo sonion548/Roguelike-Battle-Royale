@@ -1,0 +1,44 @@
+# Render Blueprint: one free web service. Dashboard -> New -> Blueprint -> pick this repository -> Apply.
+# Field reference: https://render.com/docs/blueprint-spec
+#
+# Accounts need a Postgres database. "Apply" asks for DATABASE_URL, so create the database first:
+#   Neon (free, does not expire): neon.tech -> new project, region near Oregon (AWS us-west-2) -> Connect ->
+#     copy the connection string, postgresql://...neon.tech/neondb?sslmode=require
+#   Render: uncomment "databases" and the "fromDatabase" lines below and delete "sync: false". Mind the plan:
+#     a FREE Render database is deleted 30 days after it was created, with every account in it.
+# Without DATABASE_URL the server refuses to start instead of accepting sign-ups that would be lost.
+
+# databases:
+#   - name: roguelike-br-db
+#     plan: basic-256mb # paid and lasting. "free" is only good for a trial of 30 days. Always name the plan.
+#     region: oregon # must be the same as the web service, or the internal address does not work
+#     postgresMajorVersion: "17" # cannot be changed later
+#     ipAllowList: [] # reachable from Render services only, not from the internet
+
+services:
+  - type: web
+    name: roguelike-br
+    runtime: node
+    plan: free # sleeps after 15 minutes without traffic; a paid plan stays awake and has more CPU
+    region: oregon
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js # not "npm start": the process has to receive SIGTERM itself
+    healthCheckPath: /healthz
+    # A deploy restarts the server and ends running matches, so a push alone does not start one: press
+    # "Manual Deploy". Use "commit" to deploy every push, or "checksPass" once the repository runs its
+    # tests on GitHub (without any checks, that setting never deploys).
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MAX_MATCHES # battle royales at once; the free plan has a tenth of a CPU core, raise this on a paid plan
+        value: "2"
+      - key: MAX_DUELS # 1v1 matches at once, counted apart because they are small
+        value: "6"
+      - key: DATABASE_URL
+        sync: false # Render asks for the value and keeps it out of the repository
+        # fromDatabase:
+        #   name: roguelike-br-db
+        #   property: connectionString

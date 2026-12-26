@@ -1,0 +1,222 @@
+{
+  "batch": "server-accounts",
+  "round": 1,
+  "items": [
+    {
+      "id": "system/registration-login",
+      "type": "system",
+      "criteria": {
+        "works": 8,
+        "robust": 7,
+        "pacing": 7.5,
+        "fairness": 6,
+        "correct": 7.5,
+        "security": 6.5,
+        "performance": 7,
+        "maintainable": 9
+      },
+      "benchmark": "Riot/Epic-style accounts and small browser games with name+password: a lost password can be recovered, a stranger cannot lock you out, and a class can sign up together.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a1.mjs (names, passwords, limits, lockout, NUL, missing endpoints)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a3.mjs (valid-login flood, CPU from /proc)",
+        "server/auth.js LIMITS, login(), COMMON"
+      ],
+      "good": "Salted scrypt with bounded concurrency, same answer for unknown name and wrong password, automatic rehash, clean 4xx for almost every bad input, forged X-Forwarded-For ignored on Render.",
+      "improve": [
+        "Add recovery without email: show a one-time recovery code (stored hashed) at registration/upgrade, plus POST /api/auth/recover that sets a new password, ends all sessions and issues a new code. Today a forgotten password loses the account for good.",
+        "Stop strangers locking a player out: 60 wrong guesses from 8 addresses give the owner 429 for ~15 min with the right password, and the leaderboard publishes login names. When loginAccount is full, still allow addresses that logged in to this account before.",
+        "Refuse control characters in login's username (or run NAME.test and use the dummy hash). 'a\\u0000b' gives 500 on Postgres, an error-log stack trace, and makes /healthz say db down.",
+        "Count successful logins too (e.g. 10 per account and address per 15 min). One address got 51-68 valid logins in 8-15 s, using about a full core and slowing another player's login to 1.5-2.4 s.",
+        "Do not spend the registerIp budget on 409 username_taken; raise it to ~60/h. 20 taken names, or the 21st pupil in a school, blocks sign-up for an hour. Put the wait time in msg.",
+        "Replace the 19-entry password list with a bundled top-10,000 list and reject single repeated characters: password123, qwertyuiop, aaaaaaaa and eight spaces are accepted.",
+        "Add a small blocked-word check (after removing _ and - and common digit swaps) for public names; obvious profanity registers today."
+      ]
+    },
+    {
+      "id": "system/sessions",
+      "type": "system",
+      "criteria": {
+        "works": 7.5,
+        "robust": 6.5,
+        "pacing": 7.5,
+        "fairness": 6.5,
+        "correct": 5.5,
+        "security": 5,
+        "performance": 9,
+        "maintainable": 9
+      },
+      "benchmark": "Session handling in Steam/Discord-class services: a password change removes everyone else, sign-out ends every live connection, devices can be listed.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a3.mjs (sequential thief kept a session 8/8 and 6/6 times)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a2.mjs (socket alive after upgrade+logout, control closes with 4002)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a7.mjs (own socket closed mid-match, session cap, kill -9)"
+      ],
+      "good": "256-bit tokens stored only as SHA-256, sliding expiry written once a day, a cap of 10, no tokens in logs, sessions survive kill -9.",
+      "improve": [
+        "Fix the password-change race: login() reads the hash, spends ~200 ms in scrypt, then inserts a session even if the password changed meanwhile. Pass the verified passHash to createSession and insert only if users.pass_hash still equals it, inside the row-locked transaction (both stores).",
+        "On guest upgrade, update tokenHash (and isGuest) on the open socket and close other sockets of that user. Now logout after an upgrade leaves the socket signed in and able to queue.",
+        "Password change must not kick the player who made it: it closes their own socket mid-match with final code 4002 and 'You signed out.' Move the caller's socket to the new token hash and send others a 'password changed' message.",
+        "Close the socket of a session evicted by the 10-session cap, and evict by last use rather than creation time (needs a last_used_at column).",
+        "Add POST /api/auth/logout-all and a small session list (created, last used) so a player can remove a school PC without changing the password."
+      ]
+    },
+    {
+      "id": "system/guest-accounts",
+      "type": "system",
+      "criteria": {
+        "works": 9,
+        "robust": 8.5,
+        "pacing": 9.5,
+        "fairness": 7,
+        "correct": 8.5,
+        "security": 8.5,
+        "performance": 9,
+        "maintainable": 9
+      },
+      "benchmark": "Guest play in popular mobile and browser games: instant start, safe upgrade, and a warning or merge when you sign in to an account you already have.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a6.mjs (3 parallel upgrades, 3 guests racing for one name, guest limit, prune of 20,000 guests)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a8.mjs (guest XP lost on login)"
+      ],
+      "good": "One call to play, 90 sliding days, upgrade keeps id and progress and is race-safe, unreachable guests are pruned.",
+      "improve": [
+        "When /auth/login is called with a guest bearer token, do not drop the guest's progress silently (30 XP earned as guest, 0 on the main account afterwards). Return guestProgress:{matches,xp,wins} and offer a one-time merge that adds totals and unions achievements in one transaction, then deletes the guest.",
+        "Protect guests from cleared browser storage: offer a short transfer code from the profile, or have the result message suggest naming the account after the first unlock or win.",
+        "Rate-limit guest creation separately from page loads and raise 60/h for shared addresses, or a school's 61st player cannot start for an hour."
+      ]
+    },
+    {
+      "id": "system/progress-saving",
+      "type": "system",
+      "criteria": {
+        "works": 9,
+        "robust": 7.5,
+        "pacing": 7.5,
+        "fairness": 6,
+        "correct": 8.5,
+        "security": 8.5,
+        "performance": 9,
+        "maintainable": 9
+      },
+      "benchmark": "Post-match progress in Fortnite/Apex-class games: exactly once, survives an outage, shown when you come back, and not earned by instant forfeits.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a5.mjs (lost COMMIT reply, 40 calls for 20 matches, 4 s outage, hung and read-only database via a TCP proxy)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a4.mjs (real match module: mastery in 25 s)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a7.mjs (result while offline)"
+      ],
+      "good": "Exactly once even when the COMMIT reply is lost, concurrent results all count, a result waits out an outage, NaN cannot poison totals, a crash after the save loses nothing.",
+      "improve": [
+        "Require a real match for win rewards: two own accounts and an instant forfeit gave 100 XP every 2.5 s and the mastery passive (10 wins, a combat advantage) in 25 s with 0 kills and 0 seconds. In xpFor/resultReducer give no win, mastery or XP when a duel ends by leaving before e.g. 1 finished round or 60 s, and cap rewarded matches against the same opponent per day.",
+        "Do not give up after 3 tries when the database is full or read-only (53100, 53200, 25006, 57014): the result is dropped after 3 s although the comment promises to wait for 'full'. Give up at once only on data errors (class 22/23), otherwise keep the 40-attempt schedule.",
+        "Deliver results missed while offline: after a disconnect the match is saved but the player never sees XP or unlocks. The outcome is already in match_results; add a seen flag, send unseen ones after welcome, and offer GET /api/me/matches."
+      ]
+    },
+    {
+      "id": "system/achievements-persistence",
+      "type": "system",
+      "criteria": {
+        "works": 8.5,
+        "robust": 8.5,
+        "pacing": 6.5,
+        "fairness": 7.5,
+        "correct": 8,
+        "security": 9,
+        "performance": 9,
+        "maintainable": 9
+      },
+      "benchmark": "Challenge tracking in Risk of Rain 2 and Fortnite: progress is visible, unlocks are announced, and they mean something.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a7.mjs (locked loadout refused, High Tide by forfeit, offline unlock)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a8.mjs (progress values)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a5.mjs (no duplicate unlock)"
+      ],
+      "good": "Unlocks are stored once in the same transaction as the result, survive crashes, and locked abilities are refused by the server.",
+      "improve": [
+        "Show best attempts for single-match achievements: after 399 of 400 barrier and 3 of 4 multi-hits the profile still says 0. Keep a best-in-one-match value per character and stat in lifetime and return it from publicProfile.",
+        "Announce unlocks that happened while the player was disconnected or already in the next match: send a stored 'unseen unlocks' list after welcome and clear it on acknowledgement.",
+        "Do not count a win by early forfeit: 'High Tide' (win a match as Maren) unlocked in a duel the opponent left at the start, with 0 kills and 0 damage.",
+        "Return the unlock date (unlocked_at is stored already) so the profile can show newest unlocks first."
+      ]
+    },
+    {
+      "id": "system/leaderboard",
+      "type": "system",
+      "criteria": {
+        "works": 8.5,
+        "robust": 8.5,
+        "pacing": 7,
+        "fairness": 3.5,
+        "correct": 7.5,
+        "security": 7,
+        "performance": 9,
+        "maintainable": 9
+      },
+      "benchmark": "Ranked boards in popular live games: per mode, per season, and not topped by someone trading wins with a second account.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a4.mjs (12-15 wins in under 40 s, rank 1, 0 kills, run against the real match module)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a6.mjs (100,000 accounts: 28 ms board, 100 parallel rank requests in 1.1 s; stale row)"
+      ],
+      "good": "Indexed and fast with 100,000 accounts, guests excluded, stable tie-break, own rank, strict parameters.",
+      "improve": [
+        "Close win trading: a second account that queues for a duel and leaves gives a leaderboard win every 2.5 s, no kills needed. Count duels only after a minimum number of finished rounds and at most 3 per opponent per day.",
+        "Separate boards by mode (BR wins and duel wins at least). A 5-second duel win ranks the same as beating 49 opponents.",
+        "Add weekly and monthly boards built from match_results so new players can reach the top, and keep the all-time one.",
+        "Return the player's own row and about 3 neighbours, not just a rank number, computed from the same cached snapshot: now it can say you are rank 1 while row 1 shows somebody else for up to 15 s.",
+        "Give accounts a display name separate from the login name; publishing login names makes the lockout in registration-login easy."
+      ]
+    },
+    {
+      "id": "system/database-layer",
+      "type": "system",
+      "criteria": {
+        "works": 9.5,
+        "robust": 8,
+        "correct": 8.5,
+        "security": 9,
+        "performance": 9,
+        "maintainable": 9
+      },
+      "benchmark": "A careful small production service on managed Postgres. Pacing and fairness left out: a storage layer has neither.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a5.mjs through a fault-injecting proxy (cut, refused, hung, COMMIT reply dropped, read-only)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_a/a6.mjs",
+        "TEST_DATABASE_URL=... node test/server.test.mjs: 69 passed on Postgres 16",
+        "kill -9 and restart on Postgres (a7.mjs): account, session and progress intact"
+      ],
+      "good": "Row-locked transactions that are safe to replay, retry only on connection faults, transaction-scoped migration lock that works through PgBouncer, verified TLS by default, idle connections released so Neon can sleep, sensible indexes.",
+      "improve": [
+        "Treat 53100, 53200, 25006, 57014 and 55P03 as retryable in isTransient (or return a separate 'unavailable' class): a full or read-only free database is a likely real failure.",
+        "Set lastError only for connection failures. Any query error (a NUL in a login name, a duplicate name) now makes /healthz report db down.",
+        "Shorten the wait on a hung database for player requests: a read hangs for the full 15 s, then returns 500. Use about 4 s for reads and answer 503 with Retry-After.",
+        "Add CHECK (wins >= 0 AND matches >= wins) style constraints and a last_used_at column in a second migration."
+      ]
+    },
+    {
+      "id": "system/render-blueprint",
+      "type": "system",
+      "criteria": {
+        "works": 2,
+        "robust": 5,
+        "correct": 5,
+        "security": 9,
+        "performance": 7.5,
+        "maintainable": 8.5
+      },
+      "benchmark": "One-click deploy buttons of well-kept open-source game servers: press Apply and it runs. Pacing and fairness left out: this is a configuration file.",
+      "evidence": [
+        "git archive of 737c307 and of HEAD a8cbcb5 + startCommand `node server/index.js`: both exit 1, Cannot find module shared/data/index.js",
+        "git check-ignore -v shared/data/index.js -> .gitignore:6:data/",
+        "npm ci --omit=dev --dry-run --offline: lockfile in sync",
+        "render-blueprints plugin docs: all keys, fromDatabase and property names are valid"
+      ],
+      "good": "Fields and wiring match the documented format, SIGTERM reaches the process, the database is closed to the internet, free plans are named explicitly, no secrets in the file.",
+      "improve": [
+        "Make a clean checkout start: `data/` in .gitignore also matches shared/data/, so none of the game data is in git and every deploy exits 1 before listening. Change it to `/data/`, commit shared/data, and add a test that runs `git archive HEAD` and boots the result.",
+        "Do not default to a database that, by the file's own comment, expires after 30 days with every account in it. Make a lasting choice the main path (Neon free via `sync: false`, or a paid plan), or ship a scheduled pg_dump, and log the expiry date at start.",
+        "Fail the start in production when DATABASE_URL is empty (with an explicit ALLOW_FILE_STORE=1 override). Now it takes sign-ups into a disk that is wiped on every restart, and only a log line says so.",
+        "Set autoDeployTrigger: checksPass (or off): by default each push restarts the server and ends running matches.",
+        "Run `render blueprints validate render.yaml` before release and confirm the plan name 0.1c-256mb in the comment; the bundled docs only show basic-256mb for Postgres."
+      ]
+    }
+  ]
+}

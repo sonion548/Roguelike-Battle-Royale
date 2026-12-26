@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: stalker
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Stalker
+    m_Weight: 0
+  - m_Path: StalkerRig
+    m_Weight: 0
+  - m_Path: StalkerRig/Root
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/LeftUpperLeg
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/LeftUpperLeg/LeftLowerLeg
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/RightUpperLeg
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/RightUpperLeg/RightLowerLeg
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/RightUpperLeg/RightLowerLeg/RightFoot
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/Spine
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/LeftUpperArm
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/LeftUpperArm/LeftLowerArm
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/LeftUpperArm/LeftLowerArm/LeftHand
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/Neck
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/Neck/Head
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/Neck/Head/Jaw
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/Quills
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/RightUpperArm
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/RightUpperArm/RightLowerArm
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Spine/Chest/RightUpperArm/RightLowerArm/RightHand
+    m_Weight: 1
+  - m_Path: StalkerRig/Root/Hips/Tail1
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/Tail1/Tail2
+    m_Weight: 0
+  - m_Path: StalkerRig/Root/Hips/Tail1/Tail2/Tail3
+    m_Weight: 0
+  - m_Path: Far
+    m_Weight: 0
+  - m_Path: Far/Far
+    m_Weight: 0

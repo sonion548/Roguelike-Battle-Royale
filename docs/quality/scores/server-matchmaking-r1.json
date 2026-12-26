@@ -1,0 +1,233 @@
+{
+  "batch": "server-matchmaking",
+  "round": 1,
+  "items": [
+    {
+      "id": "system/matchmaking-solo",
+      "type": "system",
+      "criteria": {
+        "works": 9,
+        "robust": 8,
+        "pacing": 7.5,
+        "fairness": 9,
+        "correct": 8.5,
+        "security": 9,
+        "performance": 9,
+        "maintainable": 9
+      },
+      "benchmark": "Fortnite / Apex solo queue: one visible countdown, bots fill, nobody waits without knowing why. Here the countdown is as clear, but a full server gives no reason or estimate.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t1.mjs (default timings, 44 humans, one per second)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t2.mjs case E",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t4.mjs (4332 random operations, 41 matches, 0 invariant violations)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t9.mjs"
+      ],
+      "good": "All 44 humans arriving one per second landed in one match: start at 25.1 s, everyone after that joined at once. A single human waits 12 s. The fuzz run never put anyone in two lobbies, and nothing was left behind.",
+      "improve": [
+        "pacing: with MAX_MATCHES=2 (render.yaml) and both slots taken, a third solo player sits at eta -1 with no end while the running solo match has 1 human and 49 bots. When hasRoom() is false, let them take over a bot in a running match of that mode for longer than 20 s, or send a reason and position.",
+        "robust: a 300 ms connection loss removes the player from the lobby; after the reconnect they get only \"welcome\". Keep the entry for about 5 s and re-announce it, or send queued with mode \"\" after welcome so the client leaves the searching screen.",
+        "correct: getProfile failing leaves the entry in matchmaker.requests until the next request or disconnect; delete it in the catch branch."
+      ]
+    },
+    {
+      "id": "system/matchmaking-teams",
+      "type": "system",
+      "criteria": {
+        "works": 7,
+        "robust": 8,
+        "pacing": 7.5,
+        "fairness": 7.5,
+        "correct": 7,
+        "security": 9,
+        "performance": 9,
+        "maintainable": 8.5
+      },
+      "benchmark": "Apex / Overwatch squads: a premade and solo queuers waiting at the same moment are combined. Here they are split in the 20 s after a match starts.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t2.mjs cases A, F, I",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t4.mjs"
+      ],
+      "good": "A party of 3 and a solo player form one squad, larger groups are placed first, and a party was never split in 41 fuzzed matches.",
+      "improve": [
+        "works/correct: queue() tries host.lateJoin before it looks at open lobbies. Host starts a duo match, a party of 2 queues (lobby open), then a solo duo player queues: the solo player goes into the old match and the party starts alone with 48 bots, although all were queuing together. If a lobby for that mode already has humans, join it first.",
+        "works/fairness: parties of 2 or more can never join late, so friends who queue 1 s after a start get a separate match. Add replaceBots(group) that takes over one all-bot team, and use it in _partyReady.",
+        "pacing: when both match slots are full a complete squad waits at eta -1 without a reason; the same longer takeover fixes it.",
+        "robust: when one member drops for a moment the whole party leaves the lobby and that member must queue again by hand; hold the group for about 5 s.",
+        "maintainable: taking a group out of a lobby is written twice (_dequeue and _join); move it into one _removeGroup(lobby, userId)."
+      ]
+    },
+    {
+      "id": "system/matchmaking-duel",
+      "type": "system",
+      "criteria": {
+        "works": 8,
+        "robust": 8.5,
+        "pacing": 8,
+        "fairness": 8.5,
+        "correct": 9,
+        "security": 8.5,
+        "performance": 9,
+        "maintainable": 9
+      },
+      "benchmark": "Fighting games and hero-game 1v1 modes: quick pairing plus an invite for a friend. Pairing is as quick; the friend invite is missing.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t1.mjs (5 duelists, 3 s apart)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t2.mjs case G",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t9.mjs"
+      ],
+      "good": "Two humans always met: pairs 0-1 and 2-3 started 2.0 s after the second arrived, and the odd fifth player got a bot after 10.1 s, as documented.",
+      "improve": [
+        "works: a party of two that queues for a duel gets party_too_big, so friends cannot choose to fight each other. Treat a party of exactly 2 in duel as a private lobby with one member per side.",
+        "pacing: a two-player duel needs the same match slot as a 50-player match and waits at eta -1 behind two of them. Count slots by weight, for example duel = 0.1.",
+        "fairness/security: any forfeit is a full win and mastery counts duel wins, so a second account can feed ten wins. Do not count wins when the opponent leaves before the first round ends.",
+        "robust: a dropped connection while queued loses the place without a message (same fix as solo)."
+      ]
+    },
+    {
+      "id": "system/late-join",
+      "type": "system",
+      "criteria": {
+        "works": 7.5,
+        "robust": 7,
+        "pacing": 7.5,
+        "fairness": 5.5,
+        "correct": 5,
+        "security": 7.5,
+        "performance": 9,
+        "maintainable": 8.5
+      },
+      "benchmark": "Backfill in Fortnite bot lobbies and Overwatch quick play: never puts an eliminated player back into the match they lost.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t2.mjs cases A, B",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t8.mjs (same requeue against the real Match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t1.mjs (18 late joiners)"
+      ],
+      "good": "Takeover is instant, the newcomer gets full state, and everyone else receives an updated roster. 18 consecutive late joiners all landed in the first match.",
+      "improve": [
+        "correct: a player who died can late-join the SAME match (seen with the stub and with the real Match, pid 2 -> 41). Results are stored once per user and match, so the second result is dropped: the screen said \"won\", the database kept 0 wins and 0 kills. In lateJoin skip a match when any rec.humans entry has the same userId.",
+        "fairness: the same path gives a second life in the first 20 s, and the roster shows the name twice. The skip above fixes both.",
+        "pacing: 20 s is short for a game with few players; the first storm wait is 95 s. Raise lateJoinMs to 60-90 s so that humans actually meet.",
+        "works: groups cannot join late, and an open lobby with humans is ignored in favour of an older match (see matchmaking-teams).",
+        "robust: when several matches qualify, prefer the one with the most humans instead of the oldest.",
+        "security: leaving and requeuing repeatedly inside the window lets one account take over bot after bot; the per-user skip closes that too.",
+        "maintainable: the slot fields are copied by hand in both lateJoin and create; share one helper."
+      ]
+    },
+    {
+      "id": "system/parties",
+      "type": "system",
+      "criteria": {
+        "works": 8,
+        "robust": 8.5,
+        "pacing": 7.5,
+        "fairness": 8,
+        "correct": 7,
+        "security": 8.5,
+        "performance": 9,
+        "maintainable": 8.5
+      },
+      "benchmark": "Party panels in Fortnite / Overwatch: a leader, kick, ready state, and the search visibly stops when the party changes.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t2.mjs cases D, F, G, H, I",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t4.mjs"
+      ],
+      "good": "Codes are readable and case-insensitive; full, unknown, too big and wrong mode all give clear errors. The party waits until all are ready, survives a reconnect, and leaves no leftovers after the fuzz run.",
+      "improve": [
+        "correct: creating a party while queued solo, or leaving a party while its group is queued, removes the player from the queue without queued mode \"\". The last message still says \"queued, eta 2\" while the server has 0 waiting. Send the left-queue message from _addMember and _leaveParty when _dequeue returned true.",
+        "pacing: one idle member blocks everyone (queued 3/4, eta -1) with no time limit, and nobody can be removed. Add op \"kick\" for the creator.",
+        "works: no leader and no mode shown to members who are not ready; add mode and a leader flag to the party message, so a member does not find out through a party_mode error.",
+        "fairness: anyone with the code can join a duo that is already searching and cancel its search with party_too_big. Refuse the join when the queued mode is full.",
+        "security: codes never expire or change while a party lives; offer a new code after a kick.",
+        "robust: a rename (net.rename) does not reach party.members until the next reconnect.",
+        "maintainable: _dequeue, _join and _leaveParty each re-run _partyReady with different preconditions; state the rule once."
+      ]
+    },
+    {
+      "id": "system/websocket-layer",
+      "type": "system",
+      "criteria": {
+        "works": 8.5,
+        "robust": 6.5,
+        "pacing": 8,
+        "fairness": 8,
+        "correct": 7,
+        "security": 8.5,
+        "performance": 8.5,
+        "maintainable": 9
+      },
+      "benchmark": "Reconnecting in Fortnite / Overwatch 2: a short backend fault is retried until the player is back in the running match.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t3.mjs cases B, F, G",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t9.mjs (second tab)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t4.mjs",
+        "TEST_DATABASE_URL=.../critic_b node --test test/server.test.mjs (passed)"
+      ],
+      "good": "Taking over from a second tab keeps the queue place and the match. Merging skipped snapshots, origin checks, payload limits and cleanup of sockets are all solid.",
+      "improve": [
+        "robust/correct: if the database fails during hello, the server sends server_error but closes with 4002, which CLOSE_FINAL forbids reconnecting after. A player with a Wi-Fi blip during a database hiccup is locked out although host.isPlaying is still true. Close with 1013 or another non-final code for server_error, rate_limited and the hello timeout.",
+        "robust: reconnecting always needs the database. Remember the session of players in a running match and accept it for the 30 s grace time.",
+        "pacing: a dead peer is noticed only after 15-30 s, and its grace time starts after that; use a heartbeat of about 5 s for players in a match.",
+        "fairness: a queue message sent right behind hello is refused with \"auth\" (case G). Hold the first few messages until the sign-in finishes.",
+        "works: after a reconnect the client is not told whether it is still queued; send the queue state after welcome.",
+        "security/performance: opening connections is limited only by how many are open at once, not per minute (see rate-limiting)."
+      ]
+    },
+    {
+      "id": "system/rate-limiting",
+      "type": "system",
+      "criteria": {
+        "works": 8,
+        "robust": 6.5,
+        "pacing": 7,
+        "fairness": 6.5,
+        "correct": 7,
+        "security": 7.5,
+        "performance": 8.5,
+        "maintainable": 9
+      },
+      "benchmark": "Commercial shooters drop stale input after a lag spike; they do not remove the player for it.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t3.mjs cases A, C, D, E, F",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t6.mjs"
+      ],
+      "good": "Queue spam is cut to 12, forged proxy headers were ignored in every case tried, IPv6 counts per /64, and the tables stay bounded.",
+      "improve": [
+        "robust/fairness: an honest client sending 20 inputs a second is closed with 1008 after its uplink stalls for 7.5 s (4 and 6 s are fine), because about 150 buffered inputs arrive at once. The browser client treats 1008 as final, so the player is out of the match. Drop excess input silently; give strikes only for sustained excess, for example over 5 s.",
+        "correct: strikes never decay. 21 malformed messages spread over any length of session end the connection; let one strike expire about every 10 s.",
+        "security: with one valid token, 20 parallel loops made 613 reconnects in 3 s, each with a database read and a full match resync. Add a limit per address and per user, about 20 connections a minute with a burst of 10.",
+        "pacing: tune the burst to the 30 s heartbeat tolerance, or coalesce inputs so that only the newest counts.",
+        "works: TokenBucket uses Date.now; after a 10 s clock step back it went to -18.8 tokens and refused everything. Use performance.now and never subtract.",
+        "performance: refuse a reconnect flood before the database is read."
+      ]
+    },
+    {
+      "id": "system/match-loop",
+      "type": "system",
+      "criteria": {
+        "works": 7.5,
+        "robust": 6.5,
+        "pacing": 6,
+        "fairness": 7.5,
+        "correct": 6.5,
+        "security": 8.5,
+        "performance": 5.5,
+        "maintainable": 9
+      },
+      "benchmark": "Any commercial server under load: lower tick rate, but input and snapshots keep flowing.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t7.mjs (server in its own process)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t5.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t8.mjs (real Match: 3.8 ms per tick here)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_b/t2.mjs case C"
+      ],
+      "good": "Exact 20 Hz with up to 44 ms of work per tick, one failing match does not affect others, and an empty match is removed at once.",
+      "improve": [
+        "performance/pacing: once all matches together need more than 50 ms per tick, the overdue setTimeout chain runs inside one timer phase and starves the network. Two matches at 26 ms: ping goes from 23 ms to 829 ms (p95 2.5 s) and snapshots from 20 to 10 a second. At 35 ms: ping 1369 ms, 7.7 snapshots a second. Starting _loop through setImmediate gave 203 ms and 12.5 a second at the same load. render.yaml plans 2 matches on a tenth of a CPU, so this case is likely there.",
+        "robust: hasRoom() ignores load; it stayed true at 72 ms per tick. Refuse new matches while stats.tickMs is above about 35 ms.",
+        "correct/works: a result that arrives while the player is disconnected is lost. After reconnecting inside the grace time they get \"match\" but no \"result\"; if the match has ended, only \"welcome\", even after a win. Keep the last result per user for a few minutes and send it on resume.",
+        "fairness: in overload every match slows equally, so a duel suffers from a 50-player match; tick duels first or give them their own budget.",
+        "security: cap full resyncs per player per minute, because each reconnect triggers one."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3416 @@
+{
+ "batch": "kits-warden-cinder",
+ "round": 2,
+ "items": [
+  {
+   "id": "ability/warden_hammer",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.4,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.4
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): One target: 1.35, 1.35, 2.16 on the third, every 0.75s; 17.3x in 8s; 19 to 49x in 8s against four.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 57.2% (n 11595), scripted fighters 58.7% (n 13176)"
+   ],
+   "good": "A readable three-beat swing whose third blow steps in, so it never feels like holding a button.",
+   "improve": [
+    "Give the overhead blow one thing only it does (for example it interrupts a cast), so the rhythm matters beyond damage."
+   ]
+  },
+  {
+   "id": "ability/warden_quakefist",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.30x per wave, 3 enemies at 14m. Without upgrades it is weaker than Hammer (52.8/47.7% against 67.9/62.0% won), with 16 upgrades stronger (67.9/70.2% against 57.2/58.7%).",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 67.9% (n 11390), scripted fighters 70.2% (n 12954)"
+   ],
+   "good": "Gives the tank a ground-hugging mid-range attack with its own silhouette.",
+   "improve": [
+    "Move strength from the upgrades to the base: 140% damage, and cap how many waves of one punch count for \"every 3rd hit\" cards."
+   ]
+  },
+  {
+   "id": "ability/warden_throw",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.60x and 1.60x, home in under 1s, also when it misses.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 59.7% (n 11390), scripted fighters 60.3% (n 12963)"
+   ],
+   "good": "Out and back with a hit both ways reads at once.",
+   "improve": [
+    "Let the player bend the way back by moving, to reward skill on the return."
+   ]
+  },
+  {
+   "id": "ability/warden_chainhook",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.80x, ends 0.3 to 0.5m from you from 9m, also 1.5m off axis.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 65.3% (n 11595), scripted fighters 68.4% (n 13167)"
+   ],
+   "good": "Generous cone, breaks dashes, puts the victim where the tank wants it.",
+   "improve": [
+    "Give a small reward for a hook near maximum range, such as 2s off the cooldown."
+   ]
+  },
+  {
+   "id": "ability/warden_bastion",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 7.2,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 16% barrier, 0.60 to 1.80x by damage soaked. Wins 69.9/71.6% without upgrades against 50.8/37.7% for Shoulder Charge, 69.0/73.0 against 55.9/55.7% with all of them.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 69.0% (n 11600), scripted fighters 73.0% (n 13146)"
+   ],
+   "good": "Brace, soak, throw it back: a complete little story on one button.",
+   "improve": [
+    "Barrier 16% to 12% or cooldown 11s to 13s; and the step measures 8.3m, not 7m."
+   ]
+  },
+  {
+   "id": "ability/warden_oathbanner",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.6,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 35% damage and 0.8x healing a second for 10s, health 432. Bots win 74.3% with it against 50.7% with Titanfall, scripted fighters 66.5 against 62.3%.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 74.3% (n 11477), scripted fighters 66.5% (n 13074)"
+   ],
+   "good": "A place worth fighting for; calling it over once saves bad plants.",
+   "improve": [
+    "Heal 60% instead of 80% per second, and split the text into two short sentences."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Stuns at 2.3s, 5.3s and 11.3s for 0.65, 0.3 and 0.65s and one 60% extra hit in 14s on one enemy.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.5 points (n 3844), scripted fighters -3.4 points (n 4385)",
+    "lab.js, bench before > after: crowd damage 583.2 > 597.6, hits 28 > 30, enemies stun s 0 > 1.9 | lone damage 298.08 > 305.28, hits 14 > 15, enemies stun s 0 > 0.95 | finish hits 28 > 29, enemies stun s 0 > 1.9 | combo hits 72 > 76, shoved 27.73 > 28.96, enemies stun s 2.6 > 6.15"
+   ],
+   "good": "Counts per enemy and turns a wasted stun into damage, which the text says openly.",
+   "improve": [
+    "It is about 3 to 5 points behind Long Haft in duels: raise the replacement hit from 60% to 80%."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.3,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.4
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 31 barrier (14.6% of health) in 8s on one enemy, 62 on two.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.0 points (n 3854), scripted fighters +0.1 points (n 4390)",
+    "lab.js, bench before > after: crowd barrier 0 > 80.84 | lone barrier 0 > 40.42 | finish barrier 0 > 80.84 | combo barrier 0 > 153.51"
+   ],
+   "good": "Steady shield for the character who wants to stand in the middle; counts exactly as written.",
+   "improve": [
+    "Make it visible as a decision: grant double when you were hit in the last second."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Fifth hit adds 1.40x and the barrier is gone; 20.1x against 17.3x in 8s on one enemy.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +1.0 points (n 3793), scripted fighters +0.0 points (n 4326)",
+    "lab.js, bench before > after: crowd damage 583.2 > 708.48, hits 28 > 36 | lone damage 298.08 > 331.68, hits 14 > 16 | finish damage 419.83 > 437.89, hits 28 > 31, kills 11 > 13 | combo damage 1535.04 > 1847.76, hits 72 > 90"
+   ],
+   "good": "Cracks from several cards add up, so it links the kit together.",
+   "improve": [
+    "Show the crack count to the attacker in the text (\"four cracks show on the armour\") so the fifth is anticipated."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 8.6,
+    "balance": 8.6,
+    "works": 9.4
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Hits grow 1.35, 1.40, 1.46 ... and Hammer Throw then hits for 2.16 instead of 1.60, both ways.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.9 points (n 3908), scripted fighters -1.6 points (n 4419)",
+    "lab.js, bench before > after: crowd damage 583.2 > 674.96 | lone damage 298.08 > 346.16 | finish damage 419.83 > 448.06, kills 11 > 14 | combo damage 1535.04 > 1734.55"
+   ],
+   "good": "Rewards sticking to one enemy and hands the payoff to the secondary.",
+   "improve": [
+    "Raise the ramp to 5% (25%): it is the lowest of its tier in duels.",
+    "Name the payoff: say \"secondary\" is the hammer throw or hook in the tooltip."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.8,
+    "balance": 8.1,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Half-health toll 1.20x within 5m, kill toll 1.60x plus 0.6s stun; 62x against 49x on four enemies, but only 19.7x against 24.2x for Millstone on one.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.9 points (n 3854), scripted fighters -3.6 points (n 4384)",
+    "lab.js, bench before > after: crowd damage 583.2 > 686.88, hits 28 > 36 | lone damage 298.08 > 312.48, hits 14 > 15 | finish damage 419.83 > 934.93, hits 28 > 61, kills 11 > 27, shoved 4.32 > 3.72, enemies stun s 0 > 0.3 | combo damage 1535.04 > 1710.81, hits 72 > 85, kills 0 > 1, enemies stun s 2.6 > 3.5"
+   ],
+   "good": "Best crowd card of its tier, with a clear trigger you learn to aim for.",
+   "improve": [
+    "Let the toll also hit when an enemy drops below a quarter, which closes the gap of 3 to 7 points to Millstone in 1v1."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.1,
+    "balance": 8.8,
+    "works": 8.5
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Backswing 0.74x all round, 0.3s after each swing; 25.4x against 17.3x in 8s, moving or not. It counts for Aftershock (waves at swing 3 and 6) but not for the built-in overhead blow, which still comes on every third main swing.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.1 points (n 3850), scripted fighters +2.0 points (n 4323)",
+    "lab.js, bench before > after: crowd damage 583.2 > 797.04, hits 28 > 54, shoved 6.12 > 8.46 | lone damage 298.08 > 433.35, hits 14 > 27, shoved 3.06 > 4.23 | finish damage 419.83 > 455.86, hits 28 > 40, kills 11 > 15, shoved 4.32 > 5.55 | combo damage 1535.04 > 2025.09, hits 72 > 125, shoved 27.73 > 34.58"
+   ],
+   "good": "A real change of rhythm that covers your back.",
+   "improve": [
+    "Say what it counts for: \"counts as a swing for your other cards\", or let it advance the overhead blow too."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 14.5x against 11.7x in 8s on the crossing, 8.1x at 4m on a sidestepping enemy.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.1 points (n 3694), scripted fighters +2.2 points (n 4239)",
+    "lab.js, bench before > after: crowd damage 546 > 667.37, hits 33 > 66, projectiles 11 > 22 | lone damage 202.8 > 232.13, hits 11 > 22, projectiles 11 > 22 | finish damage 436.28 > 600.01, hits 33 > 63, kills 9 > 14, projectiles 11 > 22 | combo damage 1417.2 > 1630.61, hits 77 > 132, projectiles 23 > 43"
+   ],
+   "good": "Real trade: strong on the crossing, weaker on somebody running.",
+   "improve": [
+    "Let the aim distance set where they cross, so the player controls the sweet spot."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 7.9,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Trip of 0.5s on the third wave, 0.8s held in 8s, extra 1.30x when it came too soon.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +1.0 points (n 3915), scripted fighters +0.8 points (n 4420)",
+    "lab.js, bench before > after: crowd damage 546 > 582, hits 33 > 36, enemies stun s 0 > 2.25 | lone damage 202.8 > 214.8, hits 11 > 12, enemies stun s 0 > 0.75 | finish damage 436.28 > 457.18, hits 33 > 36, kills 9 > 11, enemies stun s 0 > 1.75 | combo damage 1417.2 > 1489.2, hits 77 > 83, enemies stun s 2.6 > 6.2"
+   ],
+   "good": "Simple, reliable control at range.",
+   "improve": [
+    "Grip of Stone in tier 3 counts to three as well; trigger the trip on something else, for example the first wave on a fresh enemy."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): One wave: 1.30, then 0.15 per half second for 2.5s and a 1.40 shatter; 16.6x against 11.7x in 8s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.5 points (n 3887), scripted fighters -0.9 points (n 4419)",
+    "lab.js, bench before > after: crowd damage 546 > 825.6, hits 33 > 79, zones 0 > 11 | lone damage 202.8 > 285.6, hits 11 > 32, zones 0 > 49 | finish damage 436.28 > 606.43, hits 33 > 69, kills 9 > 15, zones 0 > 13 | combo damage 1417.2 > 1899.6, hits 77 > 161, zones 0 > 28"
+   ],
+   "good": "Leaves terrain to fight over and feeds the crack counter.",
+   "improve": [
+    "Mention that later waves do not stack the ground damage."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.65x on the way back, tug of half a metre; 48x against 23x on four enemies.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.8 points (n 3774), scripted fighters +0.1 points (n 4254)",
+    "lab.js, bench before > after: crowd damage 546 > 842.4, hits 33 > 70, shoved 0 > 16.03 | lone damage 202.8 > 280.8, hits 11 > 21, shoved 0 > 2.97 | finish damage 436.28 > 613.96, hits 33 > 62, kills 9 > 16, shoved 0 > 9.75 | combo damage 1417.2 > 1924.2, hits 77 > 139, shoved 15.67 > 41"
+   ],
+   "good": "Doubles the value of lining enemies up.",
+   "improve": [
+    "The tug moves a standing enemy 0.5m: double it (pull 10) so it can be felt."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 7.5,
+    "balance": 8.9,
+    "works": 7
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.21x within 5m is right, but the shove moves a standing enemy exactly 1.0m from 2, 3 and 4m away, not \"about 4m\".",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.2 points (n 3729), scripted fighters +0.8 points (n 4281)",
+    "lab.js, bench before > after: crowd damage 546 > 666.12, shoved 0 > 6 | lone damage 202.8 > 344.76, moved 5.71 > 8.14, shoved 0 > 3 | finish damage 436.28 > 544.53, kills 9 > 13, shoved 0 > 4 | combo damage 1417.2 > 1657.44, shoved 15.67 > 28.6"
+   ],
+   "good": "Turns the ranged fist into a close-range punch; the wall bonus invites positioning.",
+   "improve": [
+    "Push four times as far (v 16, up 5 lands near 4m), or write \"shoved a step back\"."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.60x in 4.5m, once per punch; hits an enemy 3m beside the wave; 17.1x against 11.7x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.0 points (n 3838), scripted fighters -4.5 points (n 4364)",
+    "lab.js, bench before > after: crowd damage 546 > 868.8, hits 33 > 77 | lone damage 202.8 > 282, hits 11 > 22 | finish damage 436.28 > 635.06, hits 33 > 69, kills 9 > 18 | combo damage 1417.2 > 1992, hits 77 > 154"
+   ],
+   "good": "Lets you aim the ground instead of the body.",
+   "improve": [
+    "It is 2 to 4.5 points under its tier in duels: 75% damage."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Roots at the 3rd, 6th and 9th hit for 1.2, 0.6 and 0.3s, each followed by 1.30x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.2 points (n 3673), scripted fighters -2.6 points (n 4204)",
+    "lab.js, bench before > after: crowd damage 546 > 748.8, hits 33 > 45, enemies root s 0 > 6.3 | lone damage 202.8 > 249.6, hits 11 > 14, enemies root s 0 > 2.1 | finish damage 436.28 > 592.41, hits 33 > 44, kills 9 > 12, enemies root s 0 > 5.7 | combo damage 1417.2 > 1760.4, hits 77 > 99, enemies root s 0 > 3.15"
+   ],
+   "good": "Root plus delayed burst is a satisfying one-two.",
+   "improve": [
+    "Count one hit per punch, so that Moving Plates and Twin Tremors do not triple it."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.6,
+    "balance": 6.8,
+    "works": 9.2
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Alone 21.1x in 8s on one enemy, highest of its tier in both kinds of duel. Its five hits per punch run through every \"every 3rd hit\" card: 4.4x a second with Grip of Stone and 6.2x a second with Deep Rumble as well, on one enemy, for a primary with a budget of 1.6 to 2.2; 135x in 8s on four.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +4.3 points (n 3746), scripted fighters +5.4 points (n 4236)",
+    "lab.js, bench before > after: crowd damage 546 > 854.88, hits 33 > 132, projectiles 11 > 55 | lone damage 202.8 > 343.2, hits 11 > 55, projectiles 11 > 55 | finish damage 436.28 > 689.88, hits 33 > 127, kills 9 > 20, projectiles 11 > 55 | combo damage 1417.2 > 1961.94, hits 77 > 245, kills 0 > 1, projectiles 23 > 103"
+   ],
+   "good": "The best looking idea of the tier: jaws closing on a point.",
+   "improve": [
+    "Let the four side waves not advance per-target counters (one count per punch); keep the 20% damage."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 17.9x in 8s on a sidestepping enemy at 10m where the plain fist does 7.8x; turns round once for 60%.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.7 points (n 3865), scripted fighters -3.5 points (n 4435)",
+    "lab.js, bench before > after: crowd damage 546 > 655.2 | lone damage 202.8 > 305.76, hits 11 > 22 | finish damage 436.28 > 523.27, kills 9 > 15 | combo damage 1417.2 > 1673.04, hits 77 > 81"
+   ],
+   "good": "The only version that stays reliable on a dodging target.",
+   "improve": [
+    "Say in the text how far they turn round."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.2,
+    "clarity": 8.8,
+    "balance": 7.4,
+    "works": 9
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 17.2x in 8s: the same as Eruption one tier below (17.1x) and below Moving Plates in every scene (21.1x standing, 14.8 against 12.0x sidestepping, 58 against 51x on four). 3.5 and 1.7 points under the tier.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -3.5 points (n 3779), scripted fighters -1.7 points (n 4283)",
+    "lab.js, bench before > after: crowd damage 546 > 787.8, hits 33 > 96, projectiles 11 > 32 | lone damage 202.8 > 261.3, hits 11 > 32, projectiles 11 > 32 | finish damage 436.28 > 636.39, hits 33 > 88, kills 9 > 16, projectiles 11 > 32 | combo damage 1417.2 > 1865.4, hits 77 > 181, projectiles 23 > 61"
+   ],
+   "good": "Follows your aim, so it can sweep.",
+   "improve": [
+    "Raise the two follow-up waves from 25% to 40% each, and let the last one trip whoever it hits."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.4
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Cooldown after the catch 4.75s on the ground, 2.75s in the air.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.2 points (n 3741), scripted fighters +0.4 points (n 4235)",
+    "lab.js, bench before > after: combo damage 1535.04 > 1573.44, hits 72 > 74, casts 32 > 33, projectiles 3 > 4"
+   ],
+   "good": "Jumping to catch it is a small skill test with a clear reward.",
+   "improve": [
+    "Give the airborne catch its own sound so the player learns the timing."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 8.6,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Two wounds of 0.60x, torn open by the next swing for 1.04x at once.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +1.0 points (n 3848), scripted fighters +0.0 points (n 4403)",
+    "lab.js, bench before > after: crowd damage 76.8 > 100.2, hits 4 > 17, enemies bleed s 0 > 7 | lone damage 76.8 > 100.2, hits 4 > 17, enemies bleed s 0 > 7 | combo damage 1535.04 > 1581.95, hits 72 > 75, kills 0 > 1, enemies stun s 2.6 > 1.95, enemies bleed s 0 > 1"
+   ],
+   "good": "Links secondary and primary in one short combo.",
+   "improve": [
+    "Shorten the text: \"Each hit bleeds for 60% over 4s; your next primary hit deals the rest at once, plus a third\"."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.9s stun on the way back, also on moving enemies that were hit.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.2 points (n 3801), scripted fighters -0.4 points (n 4325)",
+    "lab.js, bench before > after: crowd enemies stun s 0 > 1.8 | lone enemies stun s 0 > 1.8 | combo enemies stun s 2.6 > 4.65"
+   ],
+   "good": "Rewards placing yourself so that the return path matters.",
+   "improve": [
+    "Lengthen it to 1.1s if only the way back hit, which rewards the trick throw."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Four hits over three enemies, 2.08x per hit on a lone one.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.2 points (n 3811), scripted fighters +0.4 points (n 4364)",
+    "lab.js, bench before > after: crowd damage 76.8 > 211.2, hits 4 > 10 | lone damage 76.8 > 99.84 | finish damage 43.04 > 124.94, hits 3 > 8, kills 2 > 4 | combo damage 1535.04 > 1669.44, hits 72 > 79"
+   ],
+   "good": "Useful against one enemy as well as several.",
+   "improve": [
+    "Skipping Spark of Cinder has the same shape; let the third bounce hit harder to make it Warden's own."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): An enemy hit at 14m ends 0.8m from you, then 0.80x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.3 points (n 3776), scripted fighters -0.5 points (n 4264)",
+    "lab.js, bench before > after: crowd damage 76.8 > 134.4, hits 4 > 8 | lone damage 76.8 > 115.2, hits 4 > 6, shoved 0 > 0.66 | combo damage 1535.04 > 1584.11, hits 72 > 77, kills 0 > 1, shoved 27.73 > 29.39, enemies stun s 2.6 > 1.95"
+   ],
+   "good": "A second hook hidden in the hammer: the most tactical card of the tier.",
+   "improve": [
+    "Show the drag line while the hammer is out, so allies can prepare."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.60x a second after each hit; 8.0x against 3.2x on four enemies.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.9 points (n 3803), scripted fighters +0.0 points (n 4335)",
+    "lab.js, bench before > after: crowd damage 76.8 > 177.6, hits 4 > 16 | lone damage 76.8 > 124.8, hits 4 > 8 | finish damage 43.04 > 120.67, hits 3 > 12, kills 2 > 3 | combo damage 1535.04 > 1665.36, hits 72 > 90"
+   ],
+   "good": "Delayed bursts make a pack nervous.",
+   "improve": [
+    "Let a rivet also burst when the enemy dies."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Two hammers of 1.04x twice each and 1.10x at the crossing: 5.3x against 3.2x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.2 points (n 3752), scripted fighters -0.1 points (n 4268)",
+    "lab.js, bench before > after: crowd damage 76.8 > 231.12, hits 4 > 16, projectiles 2 > 4 | lone damage 76.8 > 139.44, hits 4 > 10, projectiles 2 > 4 | finish damage 43.04 > 148.18, hits 3 > 11, kills 2 > 3, projectiles 2 > 4 | combo damage 1535.04 > 1676.4, hits 72 > 88, projectiles 3 > 6"
+   ],
+   "good": "The crossing point gives aiming a new purpose.",
+   "improve": [
+    "Draw the crossing point while aiming."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 11.7% barrier from one enemy hit twice, 15% from three hits, speed for 3s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.7 points (n 3740), scripted fighters +1.4 points (n 4295)",
+    "lab.js, bench before > after: crowd barrier 0 > 50.17, me haste s 0 > 5.9 | lone barrier 0 > 50.17, moved 5.54 > 6.38, me haste s 0 > 5.9 | finish barrier 0 > 43, me haste s 0 > 5.9 | combo barrier 0 > 75.25, me haste s 0 > 9"
+   ],
+   "good": "The defensive answer for a hammer that hit a lot.",
+   "improve": [
+    "Let the barrier also cover the nearest ally at half strength."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 8.7,
+    "balance": 7.5,
+    "works": 8.3
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 16.4x against 3.2x on a group. On one moving enemy it is worse than the plain throw: 2.2x sidestepping and 0.6x fleeing, both against 3.2x, because the hammer turns at the aim point and the return misses.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.1 points (n 3827), scripted fighters -1.4 points (n 4338)",
+    "lab.js, bench before > after: crowd damage 76.8 > 222, hits 4 > 26, zones 0 > 2 | lone damage 76.8 > 149.4, hits 4 > 15, zones 0 > 2, firstHit 0.1 > 0.05 | finish damage 43.04 > 167.2, hits 3 > 22, kills 2 > 4, zones 0 > 2 | combo damage 1535.04 > 1799.04, hits 72 > 112, zones 0 > 4"
+   ],
+   "good": "Draws a line of danger through a team.",
+   "improve": [
+    "Let it fly 5m past the aim point before it turns, or home on the enemies it already hit on the way back."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.3,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Six orbit hits of 0.60x on everyone within 4m; a kill readies the throw.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.4 points (n 3725), scripted fighters +4.7 points (n 4271)",
+    "lab.js, bench before > after: crowd damage 76.8 > 264, hits 4 > 28 | lone damage 76.8 > 189.6, hits 4 > 16 | finish damage 43.04 > 768.51, hits 3 > 106, kills 2 > 23, casts 2 > 23, projectiles 2 > 23 | combo damage 1535.04 > 1928.28, hits 72 > 125"
+   ],
+   "good": "Changes how the ability is played: you walk the hammer into people.",
+   "improve": [
+    "Add a second of orbit per enemy hit by the throw, and drop the base orbit to 3s."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.7,
+    "clarity": 8.9,
+    "balance": 7.6,
+    "works": 8.5
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 15.4x against 3.2x on four; 5.1x on one standing. On a sidestepping or fleeing enemy at 12m only 2.6x against 3.2x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.2 points (n 3838), scripted fighters -3.2 points (n 4354)",
+    "lab.js, bench before > after: crowd damage 76.8 > 276.48, hits 4 > 8, shoved 0 > 1.73 | lone damage 76.8 > 122.88, shoved 0 > 0.7 | finish damage 43.04 > 128.1, hits 3 > 5, kills 2 > 4 | combo damage 1535.04 > 1753.29, hits 72 > 77, kills 0 > 1, shoved 27.73 > 29.87"
+   ],
+   "good": "Pure weight; ploughs through a whole group.",
+   "improve": [
+    "Same turn-point problem as Stormpath: let it travel a few metres beyond the aim point."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 7.8,
+    "works": 9.1
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.5x over 4s on a standing enemy, 1.8x while it moves away or circles. 3 to 9 points behind Heavy Shackle in duels.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -3.8 points (n 3900), scripted fighters -2.8 points (n 4442)",
+    "lab.js, bench before > after: crowd damage 28.8 > 52.02, hits 3 > 27 | lone damage 9.6 > 17.34, hits 1 > 9 | finish damage 28.8 > 52.02, hits 3 > 27 | combo damage 1525.8 > 1582.5, hits 73 > 105"
+   ],
+   "good": "Punishes exactly what hooked people do.",
+   "improve": [
+    "Raise the resting damage from 12% to 20% per second."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Catches at 17m; a miss moves you 11m.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.1 points (n 3910), scripted fighters -1.3 points (n 4443)",
+    "lab.js, bench before > after: no change in crowd, lone, finish or combo"
+   ],
+   "good": "A miss that still does something is excellent design.",
+   "improve": [
+    "Let the haul carry you up ledges."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Weakened 4s, dash refused and not spent.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +5.0 points (n 3785), scripted fighters +4.2 points (n 4282)",
+    "lab.js, bench before > after: crowd enemies weak s 0 > 11.85 | lone enemies weak s 0 > 3.95 | finish enemies weak s 0 > 11.85 | combo enemies weak s 0 > 15.8"
+   ],
+   "good": "Takes away escapes, which is the point of a hook.",
+   "improve": [
+    "Best of its tier by 5 to 9 points: 20% less damage dealt instead of 30%."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Three enemies spread over 7m end within 2m of each other, 0.60x once each.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.5 points (n 3829), scripted fighters -0.2 points (n 4337)",
+    "lab.js, bench before > after: crowd damage 28.8 > 74.4, hits 3 > 8, shoved 10.85 > 9.99 | lone damage 9.6 > 16.8, hits 1 > 2, shoved 1.63 > 0.82 | finish damage 28.8 > 74.4, hits 3 > 8, shoved 10.85 > 9.99 | combo damage 1525.8 > 1580.88, hits 73 > 83, shoved 39.46 > 41.8"
+   ],
+   "good": "Turns a duel tool into a team fight opener.",
+   "improve": [
+    "Show the 75 degree fan while the button is held."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8,
+    "clarity": 9.2,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Next swing 2.57x instead of 1.35x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.3 points (n 3844), scripted fighters +0.7 points (n 4375)",
+    "lab.js, bench before > after: combo damage 1525.8 > 1613.28"
+   ],
+   "good": "Clear and dependable combo card.",
+   "improve": [
+    "Make it more than a number: the empowered swing also knocks the victim into the air."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Rooted 1.05s, 25% less damage taken for the same time.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.1 points (n 3922), scripted fighters -0.5 points (n 4455)",
+    "lab.js, bench before > after: crowd enemies root s 0 > 3.15, me armor s 0 > 1.1 | lone enemies root s 0 > 1.05, me armor s 0 > 1.05 | finish enemies root s 0 > 3.15, me armor s 0 > 1.1 | combo enemies stun s 2.6 > 2.25, enemies root s 0 > 4.2, me armor s 0 > 2.15"
+   ],
+   "good": "Guarantees the follow-up and protects you meanwhile.",
+   "improve": [
+    "Extend the armour by 0.5s per extra enemy pinned."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.70x in 5m when the first victim arrives; 9.2x against 2.4x on three.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.2 points (n 3864), scripted fighters +0.1 points (n 4398)",
+    "lab.js, bench before > after: crowd damage 28.8 > 130.8, hits 3 > 7 | lone damage 9.6 > 30, hits 1 > 2 | finish damage 28.8 > 106, hits 3 > 7, kills 0 > 3 | combo damage 1525.8 > 1657.68, hits 73 > 81"
+   ],
+   "good": "Obvious, heavy payoff.",
+   "improve": [
+    "Knock bystanders a step back so the victim is isolated."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 19 barrier per hooked enemy plus half of its own 60.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.9 points (n 3887), scripted fighters +0.2 points (n 4398)",
+    "lab.js, bench before > after: crowd barrier 0 > 58.05 | lone barrier 0 > 19.35 | finish barrier 0 > 58.05 | combo barrier 0 > 77.4"
+   ],
+   "good": "Barrier theft gives it a job against shielded enemies.",
+   "improve": [
+    "Show the stolen barrier flowing along the chain."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "League of Legends Arena augments",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Second hook 0.56x and 1.10x to everyone at your feet.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.6 points (n 3844), scripted fighters -0.3 points (n 4371)",
+    "lab.js, bench before > after: crowd damage 28.8 > 108.48, hits 3 > 10, casts 1 > 2 | lone damage 9.6 > 29.52, hits 1 > 3, casts 1 > 2 | finish damage 28.8 > 85.01, hits 3 > 9, kills 0 > 2, casts 1 > 2 | combo hits 73 > 78, shoved 39.46 > 38.38"
+   ],
+   "good": "Two hooks on two people, then a slam: high ceiling.",
+   "improve": [
+    "Let the second hook reach a few metres further than the first."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.2,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): A running enemy never got further than 6.2m and took 2.75x over 5s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.3 points (n 3961), scripted fighters -1.5 points (n 4468)",
+    "lab.js, bench before > after: crowd damage 28.8 > 127.8, hits 3 > 33, shoved 10.85 > 16.47 | lone damage 9.6 > 42.6, hits 1 > 11 | finish damage 28.8 > 102.5, hits 3 > 26, kills 0 > 1, shoved 10.85 > 16.47 | combo damage 1525.8 > 1709.64, hits 73 > 115, shoved 39.46 > 61.02"
+   ],
+   "good": "A leash that really holds; the strongest fantasy of the ability.",
+   "improve": [
+    "Shorten the leash slowly over its life for a dramatic end."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 20% less damage for 2s; the first bolt returned to a Cinder for 0.87x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +4.5 points (n 3854), scripted fighters +4.3 points (n 4375)",
+    "lab.js, bench before > after: crowd me armor s 0 > 4 | lone me armor s 0 > 4 | finish me armor s 0 > 4 | combo me armor s 0 > 6"
+   ],
+   "good": "Sending a shot back is a highlight every time.",
+   "improve": [
+    "4 to 8 points ahead of the other two in duels: ward for 1.5s."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Carries three; 0.25s daze in the open, 1.15s against a wall.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.7 points (n 3751), scripted fighters -0.7 points (n 4285)",
+    "lab.js, bench before > after: crowd shoved 10.4 > 51.32, enemies stun s 0 > 1.5 | lone moved 29.59 > 26.14, shoved 2.7 > 17.7, enemies stun s 0 > 0.5 | finish shoved 9.44 > 43.26, enemies stun s 0 > 1.25 | combo moved 42.42 > 39.6, shoved 27.73 > 85.51, enemies stun s 2.6 > 3.8"
+   ],
+   "good": "Rewards knowing the map.",
+   "improve": [
+    "Show when a wall is within reach of the charge."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.9,
+    "balance": 8.2,
+    "works": 9.3
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 45% speed lasts 7.6s when you stay on a target.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.8 points (n 3780), scripted fighters -3.6 points (n 4324)",
+    "lab.js, bench before > after: crowd me haste s 0 > 5.55 | lone moved 29.59 > 31, me haste s 0 > 5.55 | finish me haste s 0 > 5.55 | combo me haste s 0 > 12.55"
+   ],
+   "good": "Keeps the momentum as long as you keep hitting.",
+   "improve": [
+    "Lowest of its tier in duels: add 15% damage to the first primary hit while it runs."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.9,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Stops every bolt between us (53 damage taken without it, 0 with it); 2.8x to somebody standing on it, 0.4 to 0.8x to a mover.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -3.8 points (n 3816), scripted fighters -2.5 points (n 4328)",
+    "lab.js, bench before > after: crowd damage 151.2 > 290.4, hits 8 > 37, zones 0 > 8 | lone damage 33.6 > 91.2, hits 2 > 14, zones 0 > 8 | finish damage 135.26 > 267.57, hits 8 > 37, kills 1 > 4, shoved 9.44 > 8.6, zones 0 > 8 | combo damage 1535.04 > 1772.63, hits 72 > 126, kills 0 > 1, zones 0 > 11"
+   ],
+   "good": "Makes cover out of an attack.",
+   "improve": [
+    "Raise it from 3s to 4s, it loses 3 points in duels."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 7,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): A second full 1.40x charge; half damage taken on the way. 6.6 and 7.5 points above the tier, 9 to 13 above either alternative.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +6.6 points (n 3823), scripted fighters +7.5 points (n 4364)",
+    "lab.js, bench before > after: crowd damage 151.2 > 184.8, hits 8 > 10, casts 2 > 4, moved 21.73 > 43, shoved 10.4 > 13.25, me armor s 0 > 1 | lone damage 33.6 > 67.2, hits 2 > 4, casts 2 > 4, moved 29.59 > 49.46, shoved 2.7 > 5.4, me armor s 0 > 1 | finish damage 135.26 > 144.04, hits 8 > 10, kills 1 > 2, casts 2 > 4, moved 21.73 > 43, shoved 9.44 > 11.33, m | combo casts 32 > 35, moved 42.42 > 74.79, shoved 27.73 > 34.47, me armor s 0 > 1.5"
+   ],
+   "good": "In and out again: the most useful two presses in the kit.",
+   "improve": [
+    "Second charge at 70% damage, or shorten the window to 1.8s."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.1,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 3.7x against 1.4x on one, 10.6x against 5.6x on four.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.8 points (n 3746), scripted fighters -5.1 points (n 4292)",
+    "lab.js, bench before > after: crowd damage 151.2 > 216, moved 21.73 > 2.89, shoved 10.4 > 16.25 | lone damage 33.6 > 88.8, hits 2 > 4, moved 29.59 > 14.95, shoved 2.7 > 10.85 | finish damage 135.26 > 141.25, kills 1 > 4, moved 21.73 > 2.89, shoved 9.44 > 5.16 | combo damage 1535.04 > 1661.01, hits 72 > 74, kills 0 > 1, moved 42.42 > 17.07, shoved 27.73 > 42.72"
+   ],
+   "good": "Swaps escape for impact.",
+   "improve": [
+    "Give 25% less damage taken during the slam: it is 3 to 5 points under the tier."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8,
+    "balance": 8.7,
+    "works": 7.5
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 13% with one enemy and 21% with three are right, but four enemies give 25% and five 29%; the text promises a limit of three.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +1.1 points (n 3820), scripted fighters -0.6 points (n 4374)",
+    "lab.js, bench before > after: crowd barrier 0 > 107.5 | lone barrier 0 > 55.9 | finish barrier 0 > 107.5 | combo barrier 0 > 152.65"
+   ],
+   "good": "A charge that shields the team you run past.",
+   "improve": [
+    "Add max: 3 to the barrier per enemy, or delete \"up to 3\" from the text."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 7.9,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 9.1x against 5.6x on four standing, 5.0x against 1.4x moving; 2.3x on one. 4 and 8 points under its tier in 1v1.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -4.0 points (n 3766), scripted fighters -8.0 points (n 4293)",
+    "lab.js, bench before > after: crowd damage 151.2 > 356.4, hits 8 > 26, shoved 10.4 > 31.71 | lone damage 33.6 > 55.2, hits 2 > 4, moved 29.59 > 27.17, shoved 2.7 > 7.76 | finish damage 135.26 > 241.72, hits 8 > 19, kills 1 > 6, shoved 9.44 > 14.44 | combo damage 1535.04 > 1669.92, hits 72 > 93, moved 42.42 > 41.55, shoved 27.73 > 53.92, enemies stun s 2.6 > "
+   ],
+   "good": "Funniest card of the kit in a crowd.",
+   "improve": [
+    "A lone enemy bursts for 140% instead of 90%."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 7.5,
+    "balance": 7.6,
+    "works": 6.5
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 26m and 20% damage are right. \"Turn round and you hit the same enemies again\" is out of reach: a half turn takes 0.57s of the 0.95s and is 10m wide; over 1500 steering patterns one enemy was hit twice in 0.5% of runs. On one enemy a tier 4 card worth +0.3x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.7 points (n 3811), scripted fighters -2.1 points (n 4349)",
+    "lab.js, bench before > after: crowd damage 151.2 > 181.44, moved 21.73 > 50.56 | lone damage 33.6 > 40.32, moved 29.59 > 61.68 | finish damage 135.26 > 155.92, kills 1 > 2, moved 21.73 > 50.56, shoved 9.44 > 8.75 | combo hits 72 > 70, moved 42.42 > 69.85"
+   ],
+   "good": "Steering a long charge is a great feeling.",
+   "improve": [
+    "Raise the turn rate from 5.5 to 11 and the duration to 1.3s at the same distance, or replace the promise with a shockwave where you turn."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Burst 2.54x after one enemy, 4.00x after three; barrier 14% each.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.4 points (n 3779), scripted fighters +0.3 points (n 4298)",
+    "lab.js, bench before > after: crowd damage 151.2 > 278.39, hits 8 > 10, barrier 0 > 200.22, shoved 10.4 > 11.11 | lone damage 33.6 > 63.94, hits 2 > 3, barrier 0 > 60.2 | finish damage 135.26 > 186.51, hits 8 > 10, kills 1 > 2, barrier 0 > 200.22, shoved 9.44 > 10.53 | combo damage 1535.04 > 1631.03, hits 72 > 74, barrier 0 > 237.84, shoved 27.73 > 28.39"
+   ],
+   "good": "Barrier becomes the weapon, which is what Warden is about.",
+   "improve": [
+    "Let barrier from other sources show on the burst radius too."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 8.4,
+    "balance": 8,
+    "works": 7.6
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 25% speed is right. The shoulder moves people about 1m once every 1.5s: a melee enemy chasing me was in hammer reach for 3.15s of the 4s with and without it.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.1 points (n 3801), scripted fighters -2.3 points (n 4303)",
+    "lab.js, bench before > after: crowd shoved 0.96 > 3.94, zones 0 > 1, me haste s 0 > 4 | lone moved 14.98 > 17.74, shoved 0.32 > 3.19, zones 0 > 1, me haste s 0 > 4 | finish shoved 0.96 > 3.94, zones 0 > 1, me haste s 0 > 4 | combo moved 30.47 > 29.81, shoved 15.33 > 27.76, zones 0 > 2, me haste s 0 > 8"
+   ],
+   "good": "A wall that walks towards you is a fine picture.",
+   "improve": [
+    "Push for real: v 12, up 3, every 1s, so that nobody can stay in melee during the brace."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.4
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 30 damage taken after armour, 12.0 dealt back.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.5 points (n 3840), scripted fighters +4.9 points (n 4362)",
+    "lab.js, bench before > after: no change in crowd, lone, finish or combo"
+   ],
+   "good": "Makes attacking you a decision.",
+   "improve": [
+    "Cap the text: say whether burns count."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 5.5% at once, then 14.9% with the barrier intact or 5.8% after losing 60.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.4 points (n 3959), scripted fighters -2.6 points (n 4481)",
+    "lab.js, bench before > after: crowd healed 0 > 24.72 | lone healed 0 > 24.72 | finish healed 0 > 24.72 | combo healed 0 > 49.45"
+   ],
+   "good": "Asks you to protect the barrier rather than spend it.",
+   "improve": [
+    "Let ending the brace early give the same heal, so the timing is a choice."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.2,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Ally lost 30 of 50, the rest fed my brace; alone 26% barrier.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.8 points (n 3866), scripted fighters +1.3 points (n 4375)",
+    "lab.js, bench before > after: crowd barrier 34.4 > 55.9 | lone barrier 34.4 > 55.9 | finish barrier 34.4 > 55.9 | combo barrier 68.8 > 111.8"
+   ],
+   "good": "The real bodyguard card, with a sensible solo version.",
+   "improve": [
+    "Draw the bond to the allies it covers."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Enemy at 11m weakened 3.95s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.7 points (n 3837), scripted fighters -0.4 points (n 4340)",
+    "lab.js, bench before > after: crowd enemies weak s 0 > 15.8 | lone enemies weak s 0 > 3.95 | finish enemies weak s 0 > 15.8 | combo enemies weak s 0 > 31.6"
+   ],
+   "good": "Wide, immediate, useful in every mode.",
+   "improve": [
+    "Players could also be turned to face you for a moment."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.2,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.5x empty, 6.0x on four at 8m, up to 4.5x full.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.4 points (n 3858), scripted fighters -3.4 points (n 4362)",
+    "lab.js, bench before > after: crowd damage 21.6 > 72, hits 3 > 4 | lone damage 7.2 > 18 | finish damage 21.6 > 72, hits 3 > 4 | combo damage 1299.72 > 1400.52, hits 63 > 65, shoved 15.33 > 15.97"
+   ],
+   "good": "Makes the counterblow worth waiting for.",
+   "improve": [
+    "Pull people a step in before the blast, so it is more than a bigger number."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.4
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.38x a second moving, 0.98x still, for 6s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.9 points (n 3926), scripted fighters -0.6 points (n 4424)",
+    "lab.js, bench before > after: crowd healed 0 > 70.5, firstHit 4.05 > 6.05, me armor s 4 > 6 | lone healed 0 > 59.7, firstHit 4.05 > 6.05, me armor s 4 > 6 | finish healed 0 > 70.5, firstHit 4.05 > 6.05, me armor s 4 > 6 | combo healed 0 > 133.8, shoved 15.33 > 13.48, me armor s 8 > 12"
+   ],
+   "good": "Standing still as a dare fits \"The Unmoved\".",
+   "improve": [
+    "Show the stillness (feet turning to stone) so enemies know to move you."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Five hits, then a swing of 3.24x (2.4 times).",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +1.3 points (n 3816), scripted fighters +4.0 points (n 4360)",
+    "lab.js, bench before > after: no change in crowd, lone, finish or combo"
+   ],
+   "good": "Turns every hit into anticipation.",
+   "improve": [
+    "Let the swing at full charge also break barriers."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.7,
+    "clarity": 9.2,
+    "balance": 7.2,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): No damage for 1.8s, three of three bolts sent back. 7.6 and 10.8 points above its tier, 6 to 8 above Safe Harbour.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +7.6 points (n 3947), scripted fighters +10.8 points (n 4446)",
+    "lab.js, bench before > after: crowd me invuln s 0 > 1.8 | lone me invuln s 0 > 1.8 | finish me invuln s 0 > 1.8 | combo me invuln s 0 > 3.6"
+   ],
+   "good": "A clean \"not now\" button.",
+   "improve": [
+    "1.4s instead of 1.8s."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 7.6,
+    "balance": 8.6,
+    "works": 5.5
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): The dome is raised where you pressed the button, then the brace steps you 8.3m away: you stand outside your own 6m dome from the first quarter second, in every direction tried. You keep 45% protection only because it overwrites the brace's own armour. Allies inside lose the protection from 0.75 to 1.0s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.0 points (n 3818), scripted fighters +2.4 points (n 4328)",
+    "lab.js, bench before > after: crowd zones 0 > 1, me armor s 4 > 6.65 | lone zones 0 > 1, me armor s 4 > 6.65 | finish zones 0 > 1, me armor s 4 > 6.65 | combo zones 0 > 2, me armor s 8 > 13.3"
+   ],
+   "good": "A dome for the team is the right tier 4 for a guardian.",
+   "improve": [
+    "Raise the dome where the step ends (or let it follow you), and let the protection last 1s per pulse."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 8,
+    "balance": 8.6,
+    "works": 7
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 70% a second for 5s is right. \"Its steep rim drags back anyone trying to climb out\" does not happen: walking out takes 0.85s with the rim and 0.80s without.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.9 points (n 3807), scripted fighters -0.7 points (n 4328)",
+    "lab.js, bench before > after: crowd damage 153.6 > 321.6, hits 4 > 44, shoved 0 > 5.41, zones 0 > 1 | lone damage 38.4 > 80.4, hits 1 > 11, zones 0 > 1 | finish damage 122.06 > 269.84, hits 4 > 40, kills 3 > 4, shoved 0 > 5.41, zones 0 > 1 | combo damage 1535.04 > 1703.04, hits 72 > 112, shoved 27.73 > 30.98, zones 0 > 1"
+   ],
+   "good": "Keeps the landing zone dangerous.",
+   "improve": [
+    "Slow runners in the outer third by 50% or make the rim a real drag every 0.25s."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 5.8x against 3.2x in the inner 3.5m; a kill took the cooldown to 17s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.9 points (n 3891), scripted fighters -0.5 points (n 4407)",
+    "lab.js, bench before > after: crowd damage 153.6 > 245.76 | lone damage 38.4 > 69.12 | finish damage 122.06 > 629.36, hits 4 > 20, kills 3 > 19, casts 1 > 6, moved 2.3 > 12.33 | combo damage 1535.04 > 1619.85, kills 0 > 1"
+   ],
+   "good": "Gives the leap a bullseye.",
+   "improve": [
+    "Mark the inner circle on the ground."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 8.8
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): One or two boulders of 1.10x per enemy, eight pieces of cover.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.3 points (n 3873), scripted fighters -1.1 points (n 4387)",
+    "lab.js, bench before > after: crowd damage 153.6 > 180, hits 4 > 6, projectiles 0 > 6, zones 0 > 8 | lone damage 38.4 > 64.8, hits 1 > 3, projectiles 0 > 6, zones 0 > 8 | finish projectiles 0 > 6, zones 0 > 8 | combo damage 1535.04 > 1591.05, hits 72 > 75, kills 0 > 1, projectiles 3 > 9, zones 0 > 8"
+   ],
+   "good": "Damage now, cover afterwards.",
+   "improve": [
+    "A foe 2 or 4m from the centre was hit by only one: fire ten boulders."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 3 cracks on landing, shatter of 1.40x on the second swing.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.2 points (n 3835), scripted fighters +0.1 points (n 4331)",
+    "lab.js, bench before > after: combo damage 1535.04 > 1669.44, hits 72 > 80"
+   ],
+   "good": "Sets up a shatter two swings later, together with other crack cards.",
+   "improve": [
+    "Keep the 8s, but show the remaining time on your hammer."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Lasted 8.2s while hitting one enemy.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.5 points (n 3800), scripted fighters +1.1 points (n 4338)",
+    "lab.js, bench before > after: crowd me power s 0 > 5, me swift s 0 > 5 | lone me power s 0 > 5, me swift s 0 > 5 | finish me power s 0 > 5, me swift s 0 > 5 | combo damage 1535.04 > 1816.85, hits 72 > 79, kills 0 > 1, casts 32 > 37, moved 42.42 > 45.68, me power s 0 > "
+   ],
+   "good": "The simplest way to keep swinging after the leap.",
+   "improve": [
+    "Let the last second refund the utility, for a finish."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 7.5,
+    "balance": 7.8,
+    "works": 5.5
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): The drag works (everyone within 2.2m). The root does not exist in play: the leap's own 0.7s stun halves it to 0.55s and runs at the same time, so enemies are held 0.65s with and without this card instead of 1.2s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.2 points (n 3815), scripted fighters -1.3 points (n 4370)",
+    "lab.js, bench before > after: crowd shoved 0 > 5.04, enemies root s 0 > 2.2 | lone enemies root s 0 > 0.55 | finish shoved 0 > 5.04, enemies root s 0 > 0.55 | combo shoved 27.73 > 33.73, enemies root s 0 > 2.2"
+   ],
+   "good": "Pulling everybody into the crater is the best use of the leap.",
+   "improve": [
+    "Start the root when the stun ends (later: 0.7s) and exempt it from the halving, or lengthen the stun to 1.4s."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.6,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 20% heal for me and an ally 9m away, burn gone, downed ally at 0.49 of a revive.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.9 points (n 3889), scripted fighters +5.3 points (n 4393)",
+    "lab.js, bench before > after: crowd healed 0 > 43 | lone healed 0 > 43 | finish healed 0 > 43 | combo damage 1535.04 > 1437, hits 72 > 67, casts 32 > 33, healed 0 > 43, moved 42.42 > 54.86, shoved 27.73 > 3"
+   ],
+   "good": "Arrive, heal, lift: exactly what a team wants from its tank.",
+   "improve": [
+    "Shorten the text; four effects in two sentences is the limit."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Lone enemy 5.8x against 3.2x, 5.4x while moving; four enemies 23x against 13x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.2 points (n 3746), scripted fighters -0.6 points (n 4245)",
+    "lab.js, bench before > after: crowd damage 153.6 > 294, hits 4 > 12, projectiles 0 > 10 | lone damage 38.4 > 69.6, hits 1 > 3, projectiles 0 > 10 | finish damage 122.06 > 169.47, hits 4 > 7, kills 3 > 5, projectiles 0 > 10, enemies stun s 0.65 > 0.15 | combo damage 1535.04 > 1658.01, hits 72 > 80, kills 0 > 1, projectiles 3 > 13"
+   ],
+   "good": "Spectacular and fair, it comes back.",
+   "improve": [
+    "Let the returning waves pull a little, to gather for the follow-up."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.4,
+    "balance": 6.5,
+    "works": 3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): The tremors do not happen. Pacing 77m next to an enemy after the first, second and third landing: no hit at all. Only after the fourth landing (13 hits). \"every: 4\" is read both as metres and as \"only every 4th trigger\". What is left is 25% less damage for 8s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.9 points (n 3938), scripted fighters +2.5 points (n 4443)",
+    "lab.js, bench before > after: crowd me armor s 0 > 8 | lone me armor s 0 > 8 | finish me armor s 0 > 8 | combo me armor s 0 > 8"
+   ],
+   "good": "Walking as an attack is a lovely idea.",
+   "improve": [
+    "Rename the stride's distance field (for example \"per: 4 m\" as \"metres\") so it is not the common \"every\"; check that the first landing shakes."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): A 40% stronger swing every 2s, for me and allies.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.4 points (n 3789), scripted fighters +1.0 points (n 4307)",
+    "lab.js, bench before > after: combo damage 1543.32 > 1654.34, kills 0 > 1"
+   ],
+   "good": "Gives the fight a beat to swing to.",
+   "improve": [
+    "Play the drum half a second early, so good players can wait for it."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.5s once per enemy, also when it walks in later.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.4 points (n 3855), scripted fighters -0.3 points (n 4369)",
+    "lab.js, bench before > after: crowd enemies stun s 0 > 2 | lone enemies stun s 0 > 0.5 | finish enemies stun s 0 > 2 | combo enemies stun s 0 > 2"
+   ],
+   "good": "Protects the banner at the moment it is contested.",
+   "improve": [
+    "Let it repeat when the banner is called over."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 20% speed, 2.6s after leaving; 13m.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.0 points (n 3833), scripted fighters -0.7 points (n 4398)",
+    "lab.js, bench before > after: crowd me haste s 3 > 10 | lone moved 6.2 > 6.76, me haste s 3 > 10 | finish me haste s 3 > 10 | combo me haste s 3 > 12.7"
+   ],
+   "good": "Turns the banner into a rallying point.",
+   "improve": [
+    "Add faster downed revives inside it to widen its use in teams."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.225x per half second for 3s after each primary hit.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.2 points (n 3871), scripted fighters -1.3 points (n 4402)",
+    "lab.js, bench before > after: combo damage 1543.32 > 1691.82, hits 66 > 121, enemies burn s 0 > 28.15"
+   ],
+   "good": "Shares a little of Cinder's fire with the whole team.",
+   "improve": [
+    "Let burning enemies light the ground when they leave."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 150 damage taken instead of 189 in 8s of bolts.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.0 points (n 3830), scripted fighters +0.3 points (n 4375)",
+    "lab.js, bench before > after: crowd me armor s 0 > 9.8 | lone me armor s 0 > 9.8 | finish me armor s 0 > 9.8 | combo me armor s 0 > 10.5"
+   ],
+   "good": "Honest protection against ranged pressure.",
+   "improve": [
+    "Show the ready shield on each player."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.1,
+    "works": 9.1
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.98x after 1s, 4.06x after 5s, 5.14x after 9s; the called banner explodes again at the end.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -3.9 points (n 3796), scripted fighters -3.4 points (n 4307)",
+    "lab.js, bench before > after: crowd damage 0 > 324, hits 0 > 4, firstHit 0 > 10 | lone damage 0 > 64.8, hits 0 > 1, firstHit 0 > 10 | finish damage 0 > 159.6, hits 0 > 4, kills 0 > 4, firstHit 0 > 10 | combo damage 1543.32 > 1802.52, hits 66 > 70, shoved 27.46 > 30.73"
+   ],
+   "good": "Rewards timing the call and punishes breaking it.",
+   "improve": [
+    "3 to 9 points behind Called Out in 1v1: let the player blow it with a third press."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 8,
+    "balance": 8.2,
+    "works": 8.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 35% and no dashes are right, but the banner picks an arbitrary enemy and stays with it: with three around it marked the one 5m away while I was hitting the one beside the banner, whatever the order.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +5.0 points (n 3849), scripted fighters +3.1 points (n 4412)",
+    "lab.js, bench before > after: crowd enemies vuln s 0 > 9.8 | lone enemies vuln s 0 > 9.8 | finish enemies vuln s 0 > 9.8 | combo damage 1543.32 > 1645.89, enemies vuln s 0 > 10.5"
+   ],
+   "good": "Focus fire on one name is good team play.",
+   "improve": [
+    "Mark the enemy you hit last inside the banner; without one, the nearest to it."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 30% of health in barrier over 10s alone, 45% with an ally near.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.1 points (n 3832), scripted fighters +0.2 points (n 4355)",
+    "lab.js, bench before > after: crowd barrier 0 > 64.5 | lone barrier 0 > 64.5 | finish barrier 0 > 64.5 | combo barrier 0 > 64.5"
+   ],
+   "good": "Rewards standing together.",
+   "improve": [
+    "Keep the last barrier for 3s after leaving."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.4,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.94x per half second on the line, two banners stand.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.6 points (n 3829), scripted fighters -1.9 points (n 4364)",
+    "lab.js, bench before > after: crowd casts 1 > 2, healed 96 > 187.2, deploys 1 > 2, me haste s 3 > 3.3 | lone casts 1 > 2, healed 96 > 187.2, deploys 1 > 2, me haste s 3 > 3.3 | finish casts 1 > 2, healed 96 > 187.2, deploys 1 > 2, me haste s 3 > 3.3 | combo damage 1543.32 > 1667.09, hits 66 > 79, casts 32 > 33, healed 96 > 192, moved 40.09 > 39.27, shoved 27.4"
+   ],
+   "good": "Two banners and a burning line: the most original card of the kit.",
+   "improve": [
+    "2 points under its tier in 1v1: let the line also slow."
+   ]
+  },
+  {
+   "id": "mastery/warden",
+   "type": "mastery",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "frozen-k2: node server/game/lab.js mastery warden",
+    "critic_kits2/m2.mjs, v2.mjs, duelm.mjs: Next swing 1.69x instead of 1.35x, not more than once in 3s; adds to Counterweight and Warpath. Duels with the bots 63.1 against 62.5% without it, 61.0 against 65.6% in a smaller run, scripted 66.4 against 62.1%: worth between nothing and a few points."
+   ],
+   "good": "Fits \"answer in kind\", and does not swallow other empowered swings.",
+   "improve": [
+    "Show the readied blow on the hammer head."
+   ]
+  },
+  {
+   "id": "ability/cinder_bolt",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.80x every 0.55s, burn 0.10 per half second, pop of 0.60x on the 4th.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 40.0% (n 12065), scripted fighters 39.4% (n 12283)"
+   ],
+   "good": "Quick, readable, with a small countdown to the fourth hit.",
+   "improve": [
+    "Put four ember dots on the target for its owner."
+   ]
+  },
+  {
+   "id": "ability/cinder_flamelash",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.4,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.80x a second plus burn, on everyone in the cone; 25% less damage taken.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 34.9% (n 11865), scripted fighters 33.4% (n 12067)"
+   ],
+   "good": "Close-range alternative with its own courage bonus.",
+   "improve": [
+    "It wins without upgrades (45.8/55.8% against 28.6/45.5% for the bolt) and loses with all of them: move 10% of the damage into its cards."
+   ]
+  },
+  {
+   "id": "ability/cinder_fireball",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.10x in 4m; with three burning it hit at 7m.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 38.9% (n 11873), scripted fighters 38.1% (n 12073)"
+   ],
+   "good": "Classic, with the twist that burning people widen it.",
+   "improve": [
+    "Show the wider circle before the throw when targets burn."
+   ]
+  },
+  {
+   "id": "ability/cinder_flamestep",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.4,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 11.5m; fire 0.25x per half second for 3s, ignites.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 37.3% (n 11882), scripted fighters 36.0% (n 12076)"
+   ],
+   "good": "Safe, quick, leaves something behind.",
+   "improve": [
+    "Show the arrival point while the key is held."
+   ]
+  },
+  {
+   "id": "ability/cinder_phoenix",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 7.6,
+    "balance": 8.7,
+    "works": 7.8
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.90x in 4m and 10% healed are right. The throw is 2.0m on a standing or running enemy, 1.1m on one running sideways, not \"about 4m\".",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 37.6% (n 12048), scripted fighters 36.9% (n 12274)"
+   ],
+   "good": "Soar, dive, heal: a joyful alternative to the blink.",
+   "improve": [
+    "Knock 16 and up 7, or write \"a step back\"; a fragile mage needs the space the text promises."
+   ]
+  },
+  {
+   "id": "ability/cinder_firestorm",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.60x, then 13 ticks of 0.475x; follows the aim at 2 m/s.",
+    "random full builds, 1v1, win rate of loadouts with it: game's bots 37.5% (n 11976), scripted fighters 32.8% (n 12169)"
+   ],
+   "good": "Steering the storm keeps a zone ability interesting.",
+   "improve": [
+    "Draw the way it will drift."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 8.7,
+    "balance": 8.4,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.08x instead of 0.80x after a fireball.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.4 points (n 3997), scripted fighters -2.1 points (n 4069)",
+    "lab.js, bench before > after: combo damage 1463.8 > 1576.64"
+   ],
+   "good": "Asks you to open with something else.",
+   "improve": [
+    "2 to 7 points behind Split Flame: 45%."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 30.6x against 15.3x on a group in 8s, 17.1x on a lone enemy.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.4 points (n 4020), scripted fighters -1.5 points (n 4103)",
+    "lab.js, bench before > after: crowd damage 271.7 > 527.8, hits 42 > 83, projectiles 0 > 19, enemies burn s 10 > 19.95 | lone damage 271.7 > 302.9 | finish damage 186.92 > 425.67, hits 27 > 78, kills 7 > 10, projectiles 7 > 19, enemies burn s 4.8 > 19.15 | combo damage 1463.8 > 1899.3, hits 238 > 290, projectiles 12 > 35, enemies burn s 59.2 > 63.85"
+   ],
+   "good": "Spreads the fire that everything else feeds on.",
+   "improve": [
+    "The lone clause is the same as on the hammer; give Cinder her own, such as a return jump."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 7.8,
+    "balance": 8.6,
+    "works": 6.9
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): With others around the bolt picks its own target and is dragged off the one you aim at: dead-on shots at a standing enemy hit it 60% of the time with one bystander and 30% with three (93 and 77% without the card), and with one bystander 20% hit nobody. In one ordinary group at 12m all 14 shots missed.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +4.0 points (n 4062), scripted fighters +1.3 points (n 4145)",
+    "lab.js, bench before > after: finish damage 186.92 > 220.72, hits 27 > 40, enemies burn s 4.8 > 10.4"
+   ],
+   "good": "Bolts that smell smoke are right for her, and help a lot against one dodging enemy (82% hits against 57%).",
+   "improve": [
+    "Choose the target nearest to the aim line first, and do not turn at all when the shot would hit without help."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9.3
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.80, 1.00, 1.20x through three; burn 0.25 per half second.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -3.2 points (n 4063), scripted fighters -2.0 points (n 4125)",
+    "lab.js, bench before > after: crowd damage 271.7 > 308.75, projectiles 0 > 19 | lone damage 271.7 > 308.75, projectiles 2 > 19 | finish damage 186.92 > 204.97, hits 27 > 29, projectiles 7 > 19, enemies burn s 4.8 > 5.25 | combo projectiles 12 > 35"
+   ],
+   "good": "Rewards lining people up, and the hotter burn helps alone.",
+   "improve": [
+    "2 to 6 points behind in duels: burn 60%."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.4,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.35x on the 5th bolt; 1.80x after a Fireball.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.7 points (n 4031), scripted fighters +3.5 points (n 4097)",
+    "lab.js, bench before > after: crowd damage 271.7 > 424.45, hits 42 > 47, enemies burn s 10 > 8.35 | lone damage 271.7 > 316.55, hits 42 > 41, enemies burn s 9.95 > 8.35 | finish damage 186.92 > 341.3, hits 27 > 36, enemies burn s 4.8 > 4.25 | combo damage 1463.8 > 1910.74, hits 238 > 214, kills 0 > 2, enemies burn s 59.2 > 34.1"
+   ],
+   "good": "The cash-in moment the whole kit is built for.",
+   "improve": [
+    "The text says \"up to 135%\", with Fireball it is 180%: write \"45% per second of burning left\"."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 8.5
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): One a second; on a sidestepping enemy at 14m 2 of 6 arrived.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.2 points (n 4003), scripted fighters -1.7 points (n 4077)",
+    "lab.js, bench before > after: crowd damage 271.7 > 389.35, hits 42 > 107, projectiles 0 > 10, zones 0 > 9, enemies burn s 10 > 25.5 | lone damage 271.7 > 337.35, hits 42 > 67, projectiles 2 > 12, zones 0 > 9 | finish damage 186.92 > 308.59, hits 27 > 94, projectiles 7 > 15, zones 0 > 8, enemies burn s 4.8 > 21.65 | combo damage 1463.8 > 1638, hits 238 > 315, projectiles 12 > 28, zones 4 > 19, enemies burn s 59.2 > 65.5"
+   ],
+   "good": "Little coals chasing people are charming.",
+   "improve": [
+    "Roll at 11 m/s instead of 9."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.4, 2.6 and 2.8 shots a second with 1, 2 and 4 burning, 1.8 without.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.5 points (n 4031), scripted fighters -1.8 points (n 4109)",
+    "lab.js, bench before > after: crowd damage 271.7 > 339.3, hits 42 > 49, casts 19 > 24, me swift s 0 > 10 | lone damage 271.7 > 339.3, hits 42 > 49, casts 19 > 24, projectiles 2 > 1, me swift s 0 > 9.95 | finish damage 186.92 > 201.18, kills 7 > 6, casts 19 > 24, projectiles 7 > 6, me swift s 0 > 10 | combo damage 1463.8 > 1680.9, hits 238 > 261, casts 41 > 60, projectiles 12 > 19, me swift s 0 > 18.75"
+   ],
+   "good": "Speeds up with success.",
+   "improve": [
+    "Add a visible heat on her hands for each step."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Two sparks of 0.28x on a lone enemy; 34.9x against 15.3x on a group.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +1.5 points (n 4034), scripted fighters +0.2 points (n 4109)",
+    "lab.js, bench before > after: crowd damage 271.7 > 606.06, hits 42 > 132, projectiles 0 > 95 | lone damage 271.7 > 412.62, hits 42 > 78, projectiles 2 > 97 | finish damage 186.92 > 522.5, hits 27 > 119, kills 7 > 10, projectiles 7 > 102, enemies burn s 4.8 > 5.35 | combo damage 1463.8 > 2076.62, hits 238 > 403, projectiles 12 > 182"
+   ],
+   "good": "Every shot becomes a firework, and still works on one enemy.",
+   "improve": [
+    "Let the sparks prefer enemies that do not burn yet."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.2,
+    "clarity": 8.8,
+    "balance": 7.7,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 5 fireballs of 0.90x and burn within 8m on a kill; 2 at half health. 4.5 points under its tier in 1v1.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -4.3 points (n 4034), scripted fighters -4.8 points (n 4120)",
+    "lab.js, bench before > after: finish damage 186.92 > 755.04, hits 27 > 89, kills 7 > 21, projectiles 7 > 69, enemies burn s 4.8 > 13.8 | combo damage 1463.8 > 1575.6, hits 238 > 248, projectiles 12 > 24"
+   ],
+   "good": "The card for wiping a team: kills cascade.",
+   "improve": [
+    "Three fireballs at half health instead of two."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Hits at 14.4m, 0.45x instead of 0.36x in the last third.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.6 points (n 3850), scripted fighters +2.2 points (n 3931)",
+    "lab.js, bench before > after: no change in crowd, lone, finish or combo"
+   ],
+   "good": "Trades width for reach, plain to feel.",
+   "improve": [
+    "Narrow the visible flame to exactly the 24 degrees."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.90x on the 10th hit; a barrier of 150 gone.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.7 points (n 4037), scripted fighters -0.6 points (n 4130)",
+    "lab.js, bench before > after: crowd damage 1060.8 > 1294.8, hits 280 > 300 | lone damage 267.54 > 333.06, hits 70 > 75 | finish damage 768.88 > 836.11, hits 209 > 204, kills 20 > 25, enemies burn s 28.1 > 25.3 | combo damage 2923.18 > 3331.9, hits 591 > 623"
+   ],
+   "good": "An answer to barriers.",
+   "improve": [
+    "Show armour glowing as the tenth hit comes closer."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 49x against 31x on a group, 18.6x against 15.6x alone.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.0 points (n 3927), scripted fighters -0.7 points (n 3983)",
+    "lab.js, bench before > after: crowd damage 1060.8 > 1699.23, hits 280 > 342, projectiles 0 > 22 | lone damage 267.54 > 311.61, hits 70 > 75, projectiles 0 > 5 | finish damage 768.88 > 983.16, kills 20 > 28, projectiles 0 > 14, enemies burn s 28.1 > 22.65 | combo damage 2923.18 > 4044.38, hits 591 > 699, kills 0 > 1, projectiles 1 > 40"
+   ],
+   "good": "A fire beast with its own path gives the breath life.",
+   "improve": [
+    "Let the beast stay a second on a lone enemy and bite twice."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 8.5,
+    "balance": 8.7,
+    "works": 7.6
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 4.0 health a second from one enemy. The second sentence fails with one enemy: at full health the barrier stays at 0.0 for 8s, because it decays as fast as it grows (with three enemies it reaches 21.8 of 22.5).",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.7 points (n 3901), scripted fighters +1.3 points (n 3954)",
+    "lab.js, bench before > after: crowd healed 0 > 157.25 | lone healed 0 > 39.69 | finish healed 0 > 115.38 | combo healed 0 > 281.55"
+   ],
+   "good": "Clear sustain for a fragile fighter.",
+   "improve": [
+    "Do not let barrier decay while you gain some, or convert 30% instead of 16% at full health."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 8.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Bolts landing on her in 6s: 6 instead of 13; 55x against 31x on a group. The shove only costs a charging enemy 0.1s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.6 points (n 4014), scripted fighters +4.6 points (n 4078)",
+    "lab.js, bench before > after: crowd shoved 0 > 13 | lone moved 5.53 > 7.78, shoved 0 > 3.25 | finish shoved 0 > 10.4 | combo shoved 0 > 23.14, projectiles 1 > 3"
+   ],
+   "good": "A wall of fire that also eats shots.",
+   "improve": [
+    "Shove 5 instead of 2.5, or drop the word \"shoves\"."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.36 to 0.53x per hit over 12 hits, then 0.50x a second burn.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.9 points (n 3834), scripted fighters -1.2 points (n 3888)",
+    "lab.js, bench before > after: crowd damage 1060.8 > 1615.43 | lone damage 267.54 > 406.53 | finish damage 768.88 > 941.07, hits 209 > 180, kills 20 > 27, enemies burn s 28.1 > 23.9 | combo damage 2923.18 > 3794.17"
+   ],
+   "good": "Gives a long duel an arc.",
+   "improve": [
+    "Change the flame colour with each quarter."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 8.9
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 14 ticks of 0.30x in 8s on a standing enemy, 7 on a sidestepping one.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.7 points (n 4017), scripted fighters -3.5 points (n 4101)",
+    "lab.js, bench before > after: crowd damage 1060.8 > 1378.97, hits 280 > 355, projectiles 0 > 10, zones 0 > 30 | lone damage 267.54 > 352.04, hits 70 > 90, projectiles 0 > 10, zones 0 > 30 | finish damage 768.88 > 874.11, hits 209 > 226, kills 20 > 27, projectiles 0 > 10, zones 0 > 30, enemies burn s | combo damage 2923.18 > 3473.08, hits 591 > 732, projectiles 1 > 20, zones 4 > 60"
+   ],
+   "good": "Lets a short weapon own the ground ahead.",
+   "improve": [
+    "3 points under its tier: 75% per second."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 7.4,
+    "works": 9.1
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.60x a second at 20m. In a close group it does less than the plain breath (43 against 62x in 8s), and it is 7 and 5 points under its tier.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -6.9 points (n 3900), scripted fighters -5.3 points (n 3970)",
+    "lab.js, bench before > after: crowd damage 1060.8 > 739.05, hits 280 > 142, casts 50 > 3, firstHit 0.05 > 0.1, enemies burn s 40 > 19.9 | lone damage 267.54 > 376.03, casts 50 > 3, moved 5.53 > 4.7, firstHit 0.05 > 0.1 | finish damage 768.88 > 492.24, hits 209 > 88, kills 20 > 14, casts 50 > 3, firstHit 0.05 > 0.1, enemies burn s | combo damage 2923.18 > 2316.6, hits 591 > 399, casts 96 > 13, projectiles 1 > 3, enemies burn s 77.15 > 69.35,"
+   ],
+   "good": "Turns the breath into another weapon.",
+   "improve": [
+    "290% per second, or let it leave a burning line on the ground."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Burn on a lone enemy grows from 0.30 to 0.90x a second in 2.5s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +4.1 points (n 4035), scripted fighters +1.9 points (n 4106)",
+    "lab.js, bench before > after: lone damage 267.54 > 355.29 | finish damage 768.88 > 1076, hits 209 > 199, kills 20 > 32, enemies burn s 28.1 > 21.35"
+   ],
+   "good": "Works both for a crowd and for a duel.",
+   "improve": [
+    "Show the jump as an arc of fire."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 8.6,
+    "balance": 8.7,
+    "works": 7.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 75% a second for 4s is right. The grip lets go once: an enemy who blinks 0.7 to 1.0s after the impact gets away, exactly when people react; held at every other time.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.6 points (n 4021), scripted fighters -0.5 points (n 4097)",
+    "lab.js, bench before > after: crowd damage 300.3 > 520.65, hits 48 > 96, zones 0 > 2, enemies burn s 22.35 > 26.7 | lone damage 91 > 164.45, hits 16 > 32, zones 0 > 2, enemies burn s 7.4 > 8.85 | finish damage 162.57 > 349.1, hits 15 > 74, kills 5 > 8, zones 0 > 2, enemies burn s 4.95 > 18.45 | combo damage 1463.8 > 1840.8, hits 238 > 320, zones 4 > 7, enemies burn s 59.2 > 65"
+   ],
+   "good": "Pinning people in slag gives a tier 1 card a tactical role.",
+   "improve": [
+    "Let the grip last 1.0s per tick instead of 0.7s: the first two ticks of every zone are 0.95s apart."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 7.4,
+    "balance": 8.6,
+    "works": 7.6
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Enemies fly 3.2m and rise 1.0m, wherever they stand in the blast; the text says \"about 5m away and high into the air\".",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.1 points (n 3946), scripted fighters -0.2 points (n 4012)",
+    "lab.js, bench before > after: crowd moved 0 > 5.4, shoved 0 > 19.2 | lone moved 5.75 > 14.35, shoved 0 > 6.4 | finish moved 0 > 5.4, shoved 0 > 6.4 | combo damage 1463.8 > 1422.52, hits 238 > 232, moved 34.5 > 38.22, shoved 0 > 26.88, projectiles 12 > 14"
+   ],
+   "good": "Fireball jumping is a gift to good players, and unharmed is the right call.",
+   "improve": [
+    "Knock 17 and up 12 reach what the text says."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 8.6
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Two of 0.70x on a lone enemy, 19x against 15x on four. With Meteor they only appear when the firestorm ends, 4s after the impact.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.8 points (n 3988), scripted fighters +1.1 points (n 4047)",
+    "lab.js, bench before > after: crowd damage 300.3 > 418.6, hits 48 > 60, projectiles 0 > 12 | lone damage 91 > 154.7, hits 16 > 20, projectiles 2 > 14 | finish damage 162.57 > 242.81, hits 15 > 22, kills 5 > 6, projectiles 0 > 12, enemies burn s 4.95 > 3.9 | combo damage 1463.8 > 1619.8, hits 238 > 256, projectiles 12 > 30"
+   ],
+   "good": "Embers that hunt make a near miss useful.",
+   "improve": [
+    "With Meteor, release them at the impact."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.7,
+    "balance": 8.8,
+    "works": 5
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Alone it works: 2.10, 1.58 and 0.80x. With Meteor both abilities break: the meteor falls on Cinder herself, at 0.0m for every aim distance, follows her, and a target at 12m takes nothing.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.7 points (n 3916), scripted fighters +0.8 points (n 3992)",
+    "lab.js, bench before > after: crowd damage 300.3 > 583.38, hits 48 > 76, casts 2 > 4, enemies burn s 22.35 > 30.5 | lone damage 91 > 173.22, hits 16 > 20, casts 2 > 4, projectiles 2 > 4, enemies burn s 7.4 > 7.75 | finish damage 162.57 > 307.8, hits 15 > 37, kills 5 > 6, casts 2 > 4, projectiles 0 > 2, enemies burn s 4.95 > | combo damage 1463.8 > 1840.47, hits 238 > 273, casts 41 > 42, projectiles 12 > 13, enemies burn s 59.2 > 66.15"
+   ],
+   "good": "Two throws and a flare where they meet is a good rhythm.",
+   "improve": [
+    "The second-use parameter \"follow\" is also the zone parameter \"moves with you\": rename one of them, and test the pair by where it lands."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 3.78x on a fresh enemy, 2.52x otherwise.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.4 points (n 3969), scripted fighters -1.9 points (n 4034)",
+    "lab.js, bench before > after: crowd damage 300.3 > 387.66 | lone damage 91 > 118.3 | finish damage 162.57 > 170.27, hits 15 > 7, kills 5 > 6, enemies burn s 4.95 > 0.5 | combo damage 1463.8 > 1534.78"
+   ],
+   "good": "A clear opener for ambushes.",
+   "improve": [
+    "Let it also reveal who is fresh, with a small glint."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.10x once each through a line, then 0.45x a second on the track.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.3 points (n 3927), scripted fighters -1.2 points (n 3989)",
+    "lab.js, bench before > after: crowd damage 300.3 > 461.5, hits 48 > 88, projectiles 0 > 2, zones 0 > 2, enemies burn s 22.35 > 30.6 | lone damage 91 > 126.1, hits 16 > 28, zones 0 > 2, firstHit 0.1 > 0.05, enemies burn s 7.4 > 7.9 | finish damage 162.57 > 328.22, hits 15 > 66, kills 5 > 6, projectiles 0 > 2, zones 0 > 2, enemies burn s 4.95  | combo damage 1463.8 > 1665.95, hits 238 > 300, projectiles 12 > 14, zones 4 > 9, enemies burn s 59.2 > 64.5"
+   ],
+   "good": "Bowling with fire, one hit each keeps it fair.",
+   "improve": [
+    "Let the ball grow slightly for each enemy it rolls through."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.8,
+    "balance": 6.5,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 4.9x against 3.7x alone. With Barrage each of the four fireballs lights and cashes a fresh 4s burn: 15.4x on one standing enemy within 0.5s, 200 damage at level 1 where characters have 145 to 215 health, on a 6.5s cooldown; 61.6x on four.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.4 points (n 3905), scripted fighters +2.3 points (n 3972)",
+    "lab.js, bench before > after: crowd damage 300.3 > 436.8, hits 48 > 12, enemies burn s 22.35 > 0 | lone damage 91 > 127.4, hits 16 > 4, enemies burn s 7.4 > 0 | finish damage 162.57 > 170.12, hits 15 > 8, kills 5 > 6, enemies burn s 4.95 > 0 | combo damage 1463.8 > 1570.22, hits 238 > 198, kills 0 > 1, projectiles 12 > 13, enemies burn s 59.2 > 36.35"
+   ],
+   "good": "Trades patience for a burst.",
+   "improve": [
+    "Cash in at most once per enemy and cast (tcd 1), or scale the burn that is cashed with the damage of the fireball."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 8.6,
+    "balance": 7.6,
+    "works": 5.5
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Alone it does what it says: 3.80x after 0.9s and 8.6x in all. With Two in Hand, one of three possible tier 2 cards, it lands on Cinder and hits nobody at range; Slag and Cluster Ember come 4s late, when the firestorm ends. 3.5 points under its tier.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -3.5 points (n 3990), scripted fighters -3.7 points (n 4049)",
+    "lab.js, bench before > after: crowd damage 300.3 > 850.2, hits 48 > 112, zones 0 > 2, firstHit 0.05 > 0.9, enemies burn s 22.35 > 26.4 | lone damage 91 > 200.2, hits 16 > 28, projectiles 2 > 0, zones 0 > 2, firstHit 0.1 > 0.9, enemies burn s 7.4 > | finish damage 162.57 > 484.1, hits 15 > 53, kills 5 > 11, zones 0 > 2, firstHit 0.05 > 0.9, enemies burn s 4.9 | combo damage 1463.8 > 2291.9, hits 238 > 349, projectiles 12 > 11, zones 4 > 7, enemies burn s 59.2 > 65.75"
+   ],
+   "good": "A big slow answer that changes how you aim.",
+   "improve": [
+    "Fix the name clash with Two in Hand and run the \"explosion\" effects (slag, embers, launch) at the impact."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.70x per bomb, two per enemy at most; 28.4x against 14.8x on four, 5.4x alone.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.1 points (n 3986), scripted fighters -3.1 points (n 4051)",
+    "lab.js, bench before > after: crowd damage 300.3 > 670.8, hits 48 > 64 | lone damage 91 > 135.2, hits 16 > 18 | finish damage 162.57 > 1421.25, hits 15 > 76, kills 5 > 46, casts 2 > 29, projectiles 0 > 17, enemies burn s 4 | combo damage 1463.8 > 1966.2, hits 238 > 257, kills 0 > 1"
+   ],
+   "good": "Bodies as bombs: a crowd erases itself.",
+   "improve": [
+    "Show the fuse on each victim."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Fires 0.25s after pressing instead of 0.5s, at full walking speed.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.0 points (n 4063), scripted fighters -0.2 points (n 4145)",
+    "lab.js, bench before > after: crowd firstHit 0.5 > 0.25 | lone moved 5.2 > 5.72, firstHit 0.5 > 0.25 | finish firstHit 0.5 > 0.25 | combo casts 38 > 40, projectiles 8 > 11"
+   ],
+   "good": "Changes the feel completely.",
+   "improve": [
+    "Say that Dawnbreaker gets 12% damage instead."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Three extra hits of 0.40x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.9 points (n 4059), scripted fighters -0.4 points (n 4134)",
+    "lab.js, bench before > after: combo damage 1046.28 > 1115.77, hits 195 > 204"
+   ],
+   "good": "Bridges secondary and primary.",
+   "improve": [
+    "Let allies use one of the brands."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.4
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.46x a second from 6m, 0.70 from 20m, 1.04 from 40m.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.1 points (n 3935), scripted fighters +0.5 points (n 3998)",
+    "lab.js, bench before > after: crowd damage 71.88 > 102.46, hits 2 > 14, enemies burn s 0 > 5.95 | lone damage 72.2 > 103.39, hits 2 > 14, enemies burn s 0 > 5.95 | finish damage 62.65 > 72.85, hits 2 > 6, enemies burn s 0 > 2 | combo damage 1046.28 > 1120.65"
+   ],
+   "good": "Rewards a long shot with a hotter burn.",
+   "improve": [
+    "Show the distance bonus by colour."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.2,
+    "works": 8.7
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 3 x 1.46x when aimed within 0.6m, nothing at 1m; 4.4x against 3.2x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.7 points (n 3980), scripted fighters +0.2 points (n 4043)",
+    "lab.js, bench before > after: crowd damage 71.88 > 113.22, hits 2 > 6 | lone damage 72.2 > 113.72, hits 2 > 6 | finish damage 62.65 > 78.79, hits 2 > 5, kills 1 > 2 | combo damage 1046.28 > 1068.96, hits 195 > 201"
+   ],
+   "good": "Exact aim turns three weak rays into one strong one.",
+   "improve": [
+    "With Eye of Noon each ray calls its own pillar; let only the middle ray do that."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.4
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.97, 3.73 and 4.54x through three, 74 health back.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.2 points (n 3999), scripted fighters -0.9 points (n 4078)",
+    "lab.js, bench before > after: crowd healed 0 > 35.94 | lone healed 0 > 36.1 | finish healed 0 > 31.33 | combo healed 0 > 76.59"
+   ],
+   "good": "Line up three and feel it twice: damage and health.",
+   "improve": [
+    "Count the enemies in the damage number."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.4
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): A 20 m/s dash stopped dead; root 0.55s at 6m, 0.70 at 20m, 0.95 at 40m.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.5 points (n 4078), scripted fighters +0.7 points (n 4156)",
+    "lab.js, bench before > after: crowd enemies root s 0 > 1 | lone enemies root s 0 > 1 | finish enemies root s 0 > 0.5 | combo enemies root s 0 > 1.8"
+   ],
+   "good": "Stopping somebody in mid-dash is a highlight.",
+   "improve": [
+    "Pin leapers to the ground, not in the air, so the root is visible."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.97x at full health, 5.16x at half.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.5 points (n 4031), scripted fighters -3.6 points (n 4113)",
+    "lab.js, bench before > after: finish damage 62.65 > 78.79, kills 1 > 2 | combo damage 1046.28 > 1081.06"
+   ],
+   "good": "A clear executioner with a team-wide payoff.",
+   "improve": [
+    "0 to 4 points under its tier: 2% per 1% missing."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 7.8,
+    "balance": 6.5,
+    "works": 4
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): The burst for 120% never happens: the first ray does not record where it struck (seen at 8 and 20m on a standing target, 3.24 then 2.59x and nothing else). It only appears together with Eye of Noon. With Dawnbreaker the second beam, let go early, gives back most of the main cooldown: holding 2.7s and releasing 0.1s kept the beam on for 22s, 4.1x a second against 0.96x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -4.1 points (n 4001), scripted fighters -2.4 points (n 4076)",
+    "lab.js, bench before > after: crowd damage 71.88 > 129.39, hits 2 > 4, casts 2 > 4 | lone damage 72.2 > 129.96, hits 2 > 4, casts 2 > 4 | finish damage 62.65 > 78.89, hits 2 > 3, kills 1 > 2, casts 2 > 4 | combo damage 1046.28 > 1095.77, hits 195 > 191, kills 0 > 1, casts 38 > 40, projectiles 8 > 9, enemies burn s "
+   ],
+   "good": "A second quick ray on the same spot is a good test of aim.",
+   "improve": [
+    "In the ray code, record the spot before checking for end effects; and give no cooldown back for a follow-up beam."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 6.9,
+    "works": 7.9
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 3.24 then 3.40 and 0.60x per half second: 10x alone, best of its tier (+3.5, +6.9). With Prism all three rays call a pillar on the same enemy: 17.9x on one and 59x on four, though the text promises one pillar.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.5 points (n 4007), scripted fighters +6.9 points (n 4077)",
+    "lab.js, bench before > after: crowd damage 71.88 > 583.63, hits 2 > 35, zones 0 > 2 | lone damage 72.2 > 230.8, hits 2 > 13, zones 0 > 2 | finish damage 62.65 > 359.17, hits 2 > 29, kills 1 > 7, zones 0 > 2 | combo damage 1046.28 > 2116.51, hits 195 > 269, kills 0 > 2, zones 4 > 7, enemies burn s 43.85 > 42.35"
+   ],
+   "good": "The strongest picture of the kit, and it hits runners too.",
+   "improve": [
+    "One pillar per cast (icd 0.5 on the zone), then 300% on impact."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.1,
+    "clarity": 8.9,
+    "balance": 7,
+    "works": 7
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 9.8x over 2.4s is right, early release too. Two tier 3 cards break it: with Twin Suns the cooldown can be refunded for ever (4.1x a second without pause), and with Solar Flare four enemies take 79.5x instead of 19.5x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.3 points (n 3951), scripted fighters -4.8 points (n 4034)",
+    "lab.js, bench before > after: crowd damage 71.88 > 515.45, hits 2 > 58, firstHit 0.5 > 0.25 | lone damage 72.2 > 261.95, hits 2 > 29, firstHit 0.5 > 0.25 | finish damage 62.65 > 305.64, hits 2 > 39, kills 1 > 7, firstHit 0.5 > 0.25 | combo damage 1046.28 > 1567.15, hits 195 > 270, casts 38 > 28, projectiles 8 > 2"
+   ],
+   "good": "Sweeping a sunbeam across a team feels superb.",
+   "improve": [
+    "No refund from the follow-up beam; Solar Flare bursts at most once a second in total while it is a beam."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.7,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Cooldown after a hit 3.9s from 12m and 2.4s from 30m; 3.93x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.2 points (n 4099), scripted fighters -2.1 points (n 4166)",
+    "lab.js, bench before > after: crowd damage 71.88 > 140.18, hits 2 > 3, casts 2 > 3 | lone damage 72.2 > 141.18, hits 2 > 3, casts 2 > 3 | finish damage 62.65 > 430.33, hits 2 > 14, kills 1 > 14, casts 2 > 15 | combo damage 1046.28 > 1156.17, projectiles 8 > 10"
+   ],
+   "good": "Hit, hit, kill, again: the sniper's loop.",
+   "improve": [
+    "Two numbers for one effect are hard to read: \"gives back 3s, more from afar\"."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 10 damage taken instead of 22 in the first second under fire; 25% speed 3s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.4 points (n 3915), scripted fighters +2.9 points (n 3974)",
+    "lab.js, bench before > after: crowd me haste s 0 > 5.45 | lone me haste s 0 > 5.45 | finish me haste s 0 > 5.45 | combo me haste s 0 > 9"
+   ],
+   "good": "Protects the moment after a blink.",
+   "improve": [
+    "A sound when the shot burns up."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.2,
+    "balance": 8.8,
+    "works": 9.4
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 27.1% healed with three harmful effects, all gone.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +1.7 points (n 3954), scripted fighters -0.7 points (n 4030)",
+    "lab.js, bench before > after: crowd healed 0 > 36 | lone healed 0 > 36 | finish healed 0 > 36 | combo healed 0 > 54"
+   ],
+   "good": "Plain and always welcome.",
+   "improve": [
+    "Leave the removed effects in the fire for enemies to step in."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Back to the exact spot, 1.10x there. With Firefly Swarm both steps release a swarm: 13.5x on one enemy.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +1.3 points (n 3980), scripted fighters -0.1 points (n 4041)",
+    "lab.js, bench before > after: crowd damage 48.1 > 105.3, hits 22 > 26, casts 2 > 4, moved 23 > 46, shoved 0 > 2.16, zones 2 > 4 | lone damage 0 > 28.6, hits 0 > 2, casts 2 > 4, moved 37.76 > 53.03, shoved 0 > 1.08, zones 2 > 4, firstHit 0 > | finish damage 48.1 > 98.66, hits 22 > 23, kills 0 > 1, casts 2 > 4, moved 23 > 46, shoved 0 > 2.16, zones 2 >  | combo hits 238 > 247, casts 41 > 43, moved 34.5 > 69, shoved 0 > 3.24, projectiles 12 > 3, zones 4 > 7, enemie"
+   ],
+   "good": "Strike and be gone, the best use of a blink.",
+   "improve": [
+    "The way back should release two fireflies, not eight."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Invisible 2.0s; a Fireball from smoke 3.57x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.4 points (n 3980), scripted fighters +0.7 points (n 4050)",
+    "lab.js, bench before > after: crowd me stealth s 0 > 4 | lone me stealth s 0 > 4 | finish me stealth s 0 > 4 | combo me stealth s 0 > 0.95"
+   ],
+   "good": "Gives her an ambush.",
+   "improve": [
+    "Faint footprints in ash, so the victim has a fair clue."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 7.4,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 8.9
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.20x at each end; pushes 1.3m. Parting Gift one tier below is the same explosion at the departure (1.30x in 4m), and Two Steps also ends in one there.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.7 points (n 3922), scripted fighters -0.6 points (n 3985)",
+    "lab.js, bench before > after: crowd damage 48.1 > 161.85, hits 22 > 20, shoved 0 > 10.8, enemies burn s 6.9 > 4.5 | lone damage 0 > 31.2, hits 0 > 2, moved 37.76 > 34.86, shoved 0 > 2.7, firstHit 0 > 0.05 | finish damage 48.1 > 156.02, hits 22 > 20, kills 0 > 1, shoved 0 > 9.84, enemies burn s 6.9 > 4.5 | combo damage 1463.8 > 1608.1, shoved 0 > 16.2"
+   ],
+   "good": "Solid on both ends.",
+   "improve": [
+    "Give the arrival its own effect: no blast at the departure, 180% and a short daze where you land."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.2,
+    "balance": 6.8,
+    "works": 8.8
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): The multiplier covers a whole ability, not a hit: Firestorm 7.8x becomes 19.5x, Pyreheart 9.0x becomes 22.6x, Meteor 8.6x becomes 21.5x, Dawnbreaker 24.4x, every 7.5s. With Flame Breath it is spent on the first 0.2s: +0.5x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.0 points (n 3961), scripted fighters +4.6 points (n 4017)",
+    "lab.js, bench before > after: combo damage 1463.8 > 1990.11, hits 238 > 231, kills 0 > 1, projectiles 12 > 13"
+   ],
+   "good": "Blink, then one huge shot, is a satisfying plan.",
+   "improve": [
+    "Add a flat 150% damage burst to the first hit of the next attack instead of multiplying everything; for the breath count one second as one attack."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 19.5m through a wall that stops the normal step after 2.3m.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.1 points (n 3941), scripted fighters -1.7 points (n 4013)",
+    "lab.js, bench before > after: crowd moved 23 > 39, zones 2 > 4 | lone moved 37.76 > 69.7, zones 2 > 4 | finish moved 23 > 39, zones 2 > 4 | combo moved 34.5 > 58.5, zones 4 > 7"
+   ],
+   "good": "Through a rock and away: a rule breaker every player understands.",
+   "improve": [
+    "Show a ghost at the arrival point behind the wall."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Seven or eight hits of 0.75x on a lone enemy.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.5 points (n 3963), scripted fighters +4.7 points (n 4024)",
+    "lab.js, bench before > after: crowd damage 48.1 > 213.85, hits 22 > 38, projectiles 0 > 16 | lone damage 0 > 165.75, hits 0 > 16, projectiles 0 > 16, firstHit 0 > 0.65 | finish damage 48.1 > 201.29, hits 22 > 35, kills 0 > 4, projectiles 0 > 16, enemies burn s 6.9 > 5.9 | combo damage 1463.8 > 1660.1, hits 238 > 262, projectiles 12 > 36"
+   ],
+   "good": "Leaving a swarm behind punishes pursuers.",
+   "improve": [
+    "Cap it at five per enemy, and raise the damage to 90%."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.1,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.40x in passing, then 0.30x per half second on the trail; 20.4x on four.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.0 points (n 3988), scripted fighters +2.0 points (n 4060)",
+    "lab.js, bench before > after: crowd damage 48.1 > 542.1, hits 22 > 110, moved 23 > 33, zones 2 > 12, enemies burn s 6.9 > 27.4 | lone damage 0 > 126.1, hits 0 > 27, moved 37.76 > 57.98, zones 2 > 12, firstHit 0 > 0.1, enemies burn s 0 > 6. | finish damage 48.1 > 388.29, hits 22 > 79, kills 0 > 9, moved 23 > 33, zones 2 > 12, enemies burn s 6.9 > 17.6 | combo damage 1463.8 > 2169.7, hits 238 > 352, moved 34.5 > 49.5, zones 4 > 19, enemies burn s 59.2 > 72.05"
+   ],
+   "good": "Turns an escape into an attack.",
+   "improve": [
+    "It travels 16.5m, the text says 15m: correct the text."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_phoenix:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): About half of maximum health over 4s for somebody who stays in it.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.1 points (n 3937), scripted fighters +1.1 points (n 4013)",
+    "lab.js, bench before > after: crowd healed 30 > 117.75, zones 0 > 2 | lone healed 30 > 117.75, zones 0 > 2 | finish healed 30 > 117.75, zones 0 > 2 | combo healed 45 > 240, zones 1 > 4"
+   ],
+   "good": "Heals the team where you land.",
+   "improve": [
+    "120% per second: for a tier 1 card it gives four times the healing of Cauterise."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_phoenix:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.10x at once on a burning enemy, then 0.60x a second.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.4 points (n 4117), scripted fighters -0.8 points (n 4190)",
+    "lab.js, bench before > after: crowd damage 172.9 > 278.2, hits 6 > 33, enemies burn s 0 > 13.95 | lone damage 49.4 > 84.5, hits 2 > 11, enemies burn s 0 > 4.65 | finish damage 167.52 > 208.99, hits 6 > 18, kills 1 > 4, enemies burn s 0 > 6.25 | combo damage 1613.3 > 1885, hits 231 > 253, enemies burn s 59.05 > 66.95"
+   ],
+   "good": "Pays for preparing the target.",
+   "improve": [
+    "Spread the brand to one neighbour."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_phoenix:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Works after landing (two dives) and in the air (landed 2.2m from the new target).",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.4 points (n 4017), scripted fighters +0.2 points (n 4084)",
+    "lab.js, bench before > after: crowd damage 172.9 > 222.3, hits 6 > 8, casts 2 > 4, moved 4.59 > 5.75, shoved 12.25 > 16.33, firstHit 0.8 > 1 | lone casts 2 > 4, moved 10.62 > 11.18, firstHit 0.8 > 1.2 | finish damage 167.52 > 197.02, hits 6 > 8, kills 1 > 3, casts 2 > 4, moved 4.59 > 5.75, shoved 10.7 > 11.68, f | combo damage 1613.3 > 1676.02, casts 41 > 43, moved 6.89 > 8.62, shoved 13.72 > 18.29, projectiles 0 > 2, firs"
+   ],
+   "good": "Changing direction in the air is the most fun a utility can be.",
+   "improve": [
+    "Let a mid-air change keep the first dive's damage as a trail."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_phoenix:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9.2,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Victim carried 8m, stunned 1.05s; others 0.4s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.5 points (n 3980), scripted fighters -2.1 points (n 4056)",
+    "lab.js, bench before > after: crowd shoved 12.25 > 20.06, enemies stun s 0 > 3.15 | lone moved 10.62 > 12.12, shoved 4.09 > 6.68, enemies stun s 0 > 1.75 | finish shoved 10.7 > 17.25, enemies stun s 0 > 2.8 | combo shoved 13.72 > 21.66, projectiles 0 > 4, enemies stun s 0 > 5.25"
+   ],
+   "good": "Carrying somebody off is unforgettable.",
+   "improve": [
+    "Show who will be grabbed before take-off."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_phoenix:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 7.6,
+    "works": 9.4
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 3.80x on a burning enemy, cooldown 3.6s after 1s; a kill readies it. 7 and 8.5 points under its tier, which Eggshell leads by 13 and 15.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -6.7 points (n 3965), scripted fighters -8.5 points (n 4047)",
+    "lab.js, bench before > after: finish damage 167.52 > 650.93, hits 6 > 35, kills 1 > 18, casts 2 > 11, healed 30 > 162.06, moved 4.59 > 22.53 | combo damage 1613.3 > 1869.4, hits 231 > 243, casts 41 > 42, healed 45 > 60, moved 6.89 > 9.18, shoved 13.72 >"
+   ],
+   "good": "Rewards lighting the target first.",
+   "improve": [
+    "Eggshell is the outlier: 0.5s without damage instead of 0.85s, then this card is a real alternative."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_phoenix:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Three of 0.80x on a lone enemy, 14% healed, also when nobody is near.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.8 points (n 3958), scripted fighters +1.8 points (n 4038)",
+    "lab.js, bench before > after: crowd damage 172.9 > 283.4, hits 6 > 17, healed 30 > 51, projectiles 0 > 14 | lone damage 49.4 > 91, hits 2 > 5, healed 30 > 51, projectiles 0 > 14 | finish damage 167.52 > 216.4, hits 6 > 14, kills 1 > 4, healed 30 > 51, projectiles 0 > 14 | combo damage 1613.3 > 1947.9, hits 231 > 262, kills 0 > 1, healed 45 > 108, projectiles 0 > 22"
+   ],
+   "good": "Birds that hunt and then bring life back.",
+   "improve": [
+    "Send birds home faster when you are hurt."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 7.8,
+    "works": 9.3
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Shots through it did 0 damage instead of 109 in 5s; weakened until 3s after leaving. 5 to 13 points above the others of its tier.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +7.8 points (n 3960), scripted fighters +4.7 points (n 4029)",
+    "lab.js, bench before > after: crowd enemies weak s 0 > 35.8 | lone enemies weak s 0 > 8.95 | finish enemies weak s 0 > 25.3 | combo enemies weak s 0 > 35.8"
+   ],
+   "good": "A storm that also is a wall.",
+   "improve": [
+    "Weaken by 12% instead of 20%."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.4,
+    "clarity": 8.6,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.40 shots a second with one burning, 2.80 with four, 1.8 without.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.5 points (n 4034), scripted fighters -1.7 points (n 4103)",
+    "lab.js, bench before > after: crowd me swift s 0 > 8.6 | lone me swift s 0 > 8.6 | finish me swift s 0 > 8.6 | combo damage 1463.8 > 1514.5, hits 238 > 245, casts 41 > 47, projectiles 12 > 14, me swift s 0 > 8.6"
+   ],
+   "good": "Gives the primary a reason during the storm.",
+   "improve": [
+    "Fever Pitch does the same on the bolt; let Stoked also make the bolts pierce."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.5,
+    "balance": 7.9,
+    "works": 8.8
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 12.7x in the middle against 7.7x (+65% for a tier 2 card), 6.8x at the sides. With Finale all three explode on one enemy: 20.2x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.3 points (n 4025), scripted fighters +1.4 points (n 4091)",
+    "lab.js, bench before > after: crowd damage 405.6 > 595.14, hits 112 > 163, zones 1 > 3 | lone damage 101.4 > 167.96, hits 28 > 45, zones 1 > 3, enemies burn s 7.95 > 8.15 | finish damage 333.59 > 462.35, hits 90 > 127, kills 6 > 11, zones 1 > 3 | combo damage 1463.8 > 1615.9, hits 238 > 285, zones 4 > 6"
+   ],
+   "good": "Placing three circles is more interesting than one.",
+   "improve": [
+    "60% strength each, and with Finale 40% per explosion."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9.3
+   },
+   "benchmark": "Battlerite battlerites",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Slowed and burning 2.5s after leaving; 8.7x against 7.8x.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.9 points (n 3992), scripted fighters -2.0 points (n 4053)",
+    "lab.js, bench before > after: crowd damage 405.6 > 452.4, hits 112 > 116, enemies burn s 31.8 > 33.8, enemies chill s 0 > 33.8 | lone damage 101.4 > 113.1, hits 28 > 29, enemies burn s 7.95 > 8.45, enemies chill s 0 > 8.45 | finish damage 333.59 > 355.66, enemies burn s 23.3 > 24.3, enemies chill s 0 > 24.3 | combo enemies chill s 0 > 33.8"
+   ],
+   "good": "Makes leaving cost something.",
+   "improve": [
+    "2 to 6 points under its tier: slow 30%."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.45x a second per enemy, four at most.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.5 points (n 3959), scripted fighters +0.6 points (n 4025)",
+    "lab.js, bench before > after: crowd healed 0 > 140.4 | lone healed 0 > 35.1 | finish healed 0 > 125.77 | combo healed 0 > 140.4"
+   ],
+   "good": "More enemies, more life: brave play pays.",
+   "improve": [
+    "Show the streams of heat coming to you."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 1.43x a second around her, 25% less damage taken for 6s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +3.6 points (n 3949), scripted fighters +3.4 points (n 4006)",
+    "lab.js, bench before > after: crowd damage 405.6 > 415.35, hits 112 > 84, firstHit 0.7 > 0.2, enemies burn s 31.8 > 23.85, me armor s 0 > 6 | lone damage 101.4 > 138.45, firstHit 0.7 > 0.2, me armor s 0 > 6 | finish damage 333.59 > 281.81, hits 90 > 54, kills 6 > 9, firstHit 0.7 > 0.2, enemies burn s 23.3 > 12.4, me a | combo damage 1463.8 > 1418.3, hits 238 > 218, enemies burn s 59.2 > 57.8, me armor s 0 > 6"
+   ],
+   "good": "Wearing the storm turns the mage into a brawler.",
+   "improve": [
+    "Say that Rolling Front adds two more around you."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 8.7,
+    "balance": 8.4,
+    "works": 8.3
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 3.40x in 8m at the end; standing enemies are drawn from 5.7 to 2.5m. Somebody running leaves as fast as without it.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.9 points (n 3987), scripted fighters -1.9 points (n 4061)",
+    "lab.js, bench before > after: crowd damage 405.6 > 596.7, hits 112 > 108, shoved 0 > 10.92, enemies burn s 31.8 > 29.8 | lone damage 101.4 > 145.6, hits 28 > 29, moved 5.75 > 6.5, shoved 0 > 1 | finish damage 333.59 > 349.8, hits 90 > 77, kills 6 > 8, shoved 0 > 6.55, enemies burn s 23.3 > 17.8 | combo damage 1463.8 > 1589.72, kills 0 > 1, shoved 0 > 10.29, projectiles 12 > 14"
+   ],
+   "good": "A storm with a last act.",
+   "improve": [
+    "Pull 9 instead of 5 in the last two seconds."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): In 2s the secondary recovered 4.3s and the storm 3.5s; a kill readies the secondary.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -0.7 points (n 4040), scripted fighters -1.4 points (n 4102)",
+    "lab.js, bench before > after: finish damage 333.59 > 663.25, hits 90 > 140, kills 6 > 18, casts 1 > 4, zones 1 > 4, enemies burn s 23.3 > 24 | combo damage 1463.8 > 1787.5, hits 238 > 273, casts 41 > 42, projectiles 12 > 14, zones 4 > 5, enemies burn s "
+   ],
+   "good": "Keeps the kit spinning.",
+   "improve": [
+    "Shorten the second sentence of the text."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 14.7x against 7.7x; reaches a bystander 11m away.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.3 points (n 3903), scripted fighters +0.6 points (n 3960)",
+    "lab.js, bench before > after: crowd damage 405.6 > 757.12, hits 112 > 140, enemies burn s 31.8 > 37.4 | lone damage 101.4 > 189.28, hits 28 > 35, enemies burn s 7.95 > 9.35 | finish damage 333.59 > 516.59, hits 90 > 95, kills 6 > 14 | combo damage 1463.8 > 1799.72, hits 238 > 254"
+   ],
+   "good": "Exactly what the name says.",
+   "improve": [
+    "Let the edge crackle, so people see it grow."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.90x once a second on a lone enemy, jumps with small falloff.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.3 points (n 3992), scripted fighters -0.2 points (n 4062)",
+    "lab.js, bench before > after: crowd damage 405.6 > 668.19, hits 112 > 136 | lone damage 101.4 > 183.3, hits 28 > 34 | finish damage 333.59 > 468.47, hits 90 > 85, kills 6 > 13, enemies burn s 23.3 > 14.9 | combo damage 1463.8 > 1715.99, hits 238 > 262"
+   ],
+   "good": "Adds single hits to a constant burn.",
+   "improve": [
+    "Mention the falloff (15% per jump)."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Utility recovered 4.5s in 2s; 25% speed for 8s.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.6 points (n 3941), scripted fighters +2.0 points (n 4017)",
+    "lab.js, bench before > after: crowd me haste s 0 > 8 | lone moved 5.75 > 6.38, me haste s 0 > 8 | finish me haste s 0 > 8 | combo hits 225 > 232, casts 45 > 46, moved 34.5 > 46, projectiles 14 > 11, zones 3 > 4, enemies burn s 57.3 > "
+   ],
+   "good": "Chase or leave, both work.",
+   "improve": [
+    "A burning trail behind you for the last second."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.9,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.40x a second from one enemy, 1.14x from three or four.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.6 points (n 4015), scripted fighters +0.6 points (n 4086)",
+    "lab.js, bench before > after: crowd healed 0 > 116.03 | lone healed 0 > 38.67 | finish healed 0 > 104.65 | combo healed 0 > 84.18"
+   ],
+   "good": "Encourages staying in the fight.",
+   "improve": [
+    "Soul Furnace is the same on the other special; heal once in a burst on ignition instead."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 0.57x per half second within 4m, 0.42x beyond; 38.6x against 27.4x on four.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.2 points (n 3998), scripted fighters -2.6 points (n 4078)",
+    "lab.js, bench before > after: crowd damage 355.88 > 500.6, hits 108 > 133, enemies burn s 29.7 > 36.65 | lone damage 118.62 > 151.5 | finish damage 311.44 > 396.15, hits 94 > 109, kills 5 > 7, enemies burn s 24.7 > 29.5 | combo damage 1365.32 > 1527.39, hits 225 > 247, enemies burn s 57.3 > 59.7"
+   ],
+   "good": "Growing flames force people to move.",
+   "improve": [
+    "Pulse at each metre gained, so enemies see the edge."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Overwatch hero kits",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 138 damage taken instead of 189 in 8s of bolts, 9% barrier.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +2.7 points (n 3941), scripted fighters +3.2 points (n 4016)",
+    "lab.js, bench before > after: crowd barrier 0 > 13.5 | lone barrier 0 > 13.5 | finish barrier 0 > 13.5 | combo barrier 0 > 13.5"
+   ],
+   "good": "Lets her walk through fire.",
+   "improve": [
+    "Show the next shield forming."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Eight embers of 0.50x, also at 18m.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -1.5 points (n 4022), scripted fighters -1.2 points (n 4103)",
+    "lab.js, bench before > after: crowd damage 355.88 > 414.38, hits 108 > 116, projectiles 0 > 8 | lone damage 118.62 > 177.13, hits 36 > 44, projectiles 0 > 8 | finish damage 311.44 > 331.04, hits 94 > 92, kills 5 > 8, projectiles 0 > 8, enemies burn s 24.7 > 21.8 | combo damage 1365.32 > 1414.72, hits 225 > 233, projectiles 14 > 22"
+   ],
+   "good": "Reaches people who keep away.",
+   "improve": [
+    "Aim at the enemy you attacked last."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 2.23x after 0.5s, 3.54x after 4s, 4.96x at the end.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -2.9 points (n 3949), scripted fighters -2.5 points (n 4024)",
+    "lab.js, bench before > after: crowd damage 355.88 > 615.87, hits 108 > 112, shoved 0 > 4 | lone damage 118.62 > 183.62, hits 36 > 37, moved 5.75 > 6.5, shoved 0 > 1 | finish damage 311.44 > 386.98, hits 94 > 86, kills 5 > 9, shoved 0 > 1.36, enemies burn s 24.7 > 18.85 | combo damage 1365.32 > 1478.42, shoved 0 > 2"
+   ],
+   "good": "When to blow up is a real question.",
+   "improve": [
+    "3 points under its tier: 9m radius."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 8.6,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Lasts 12.1s, 0.53x per tick, kills heal 12%.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -3.3 points (n 4015), scripted fighters -3.7 points (n 4090)",
+    "lab.js, bench before > after: crowd damage 355.88 > 488.48, hits 108 > 117, me swift s 8 > 10 | lone damage 118.62 > 162.83, hits 36 > 39, me swift s 8 > 10 | finish damage 311.44 > 412.57, hits 94 > 83, kills 5 > 12, healed 0 > 203.25, enemies burn s 24.7 > 18.75, me  | combo damage 1365.32 > 1631.74, hits 225 > 266, casts 45 > 48, projectiles 14 > 15, enemies burn s 57.3 > 66.9"
+   ],
+   "good": "Feeds itself as long as somebody burns.",
+   "improve": [
+    "Four effects in one text; drop the damage bonus after a kill and make the flames 35% hotter."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 7.6,
+    "works": 9.3
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Secondary ready at once, 25% damage for 4s. 6.2 points above its tier in both kinds of duel, 9 to 10 above the others.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +6.2 points (n 3990), scripted fighters +6.2 points (n 4067)",
+    "lab.js, bench before > after: crowd damage 355.88 > 389.03, me power s 0 > 4 | lone damage 118.62 > 129.68, me power s 0 > 4 | finish hits 94 > 87, kills 5 > 7, enemies burn s 24.7 > 22.7, me power s 0 > 4 | combo damage 1365.32 > 1448.52, me power s 0 > 4"
+   ],
+   "good": "Immediate power, easy to use.",
+   "improve": [
+    "25% for 3s, or half a charge of the secondary."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9.2
+   },
+   "benchmark": "Risk of Rain 2 skill and item effects",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Bolt damage 22.1x against 16.0x in 7s; slow burnt away.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +0.2 points (n 3983), scripted fighters +1.2 points (n 4058)",
+    "lab.js, bench before > after: combo damage 1365.32 > 1435.23, hits 225 > 241, kills 0 > 1, projectiles 14 > 20"
+   ],
+   "good": "Doubles the primary, whichever you own.",
+   "improve": [
+    "Throw the second one from the other hand."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.3,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): Survived 999 damage once, 9% health and 0.5s without damage.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots +4.9 points (n 3958), scripted fighters +4.9 points (n 4033)",
+    "lab.js, bench before > after: crowd healed 0 > 12, me invuln s 0 > 0.5 | lone healed 0 > 12, me invuln s 0 > 0.5 | finish healed 0 > 12, me invuln s 0 > 0.5 | combo healed 0 > 12, me invuln s 0 > 0.5"
+   ],
+   "good": "A second life with a price.",
+   "improve": [
+    "Ignite again at half strength after the save, for a last stand."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 8.4,
+    "balance": 7.9,
+    "works": 9.2
+   },
+   "benchmark": "Hades boons",
+   "evidence": [
+    "critic_kits2 simulations (one, several and moving enemies): 68x against 27x on four, 14.0x against 9.1x on one; 5 and 6 points under its tier in 1v1.",
+    "random full builds, 1v1, win rate against the average of the ability: game's bots -5.1 points (n 4013), scripted fighters -6.1 points (n 4090)",
+    "lab.js, bench before > after: crowd damage 355.88 > 783.57, hits 108 > 123, enemies burn s 29.7 > 23.85 | lone damage 118.62 > 182.33, hits 36 > 37, enemies burn s 9.9 > 7.95 | finish damage 311.44 > 433.55, hits 94 > 87, kills 5 > 12, enemies burn s 24.7 > 17.85 | combo damage 1365.32 > 1645.35, kills 0 > 1, projectiles 14 > 15, enemies burn s 57.3 > 51.3"
+   ],
+   "good": "People burning each other down is great in a team fight.",
+   "improve": [
+    "160% on an enemy with nobody near; and say simply \"at most two flares hit the same enemy\"."
+   ]
+  },
+  {
+   "id": "mastery/cinder",
+   "type": "mastery",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Deadlock ability tiers",
+   "evidence": [
+    "frozen-k2: node server/game/lab.js mastery cinder",
+    "critic_kits2/m2.mjs, v2.mjs, duelm.mjs: 1.00x within 5m and 2s off the secondary on a burning kill. 36.1 against 36.8% in duels: worth nothing in 1v1, a lot when kills come in a row (lab: 23 kills against 16)."
+   ],
+   "good": "Explosions of the burning dead are the right trophy.",
+   "improve": [
+    "Let critical hits also refresh a burn that is already running, so it helps in a duel."
+   ]
+  }
+ ]
+}

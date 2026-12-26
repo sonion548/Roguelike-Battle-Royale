@@ -1,0 +1,103 @@
+// The closing storm. Island: STORM_PHASES; arena: one late, slow squeeze so rounds cannot stall.
+import { STORM_PHASES, LIFE } from '../../shared/constants.js';
+import { hurt } from './combat.js';
+
+const ARENA_PHASES = [{ wait: 40, shrink: 45, frac: 0, pct: 0.06, flat: 4 }];
+const opts = { slot: -1, crit: false, dot: true, depth: 9, deploy: false, raw: true };
+
+export function initStorm(m) {
+  const r = m.world.stormRadius;
+  m.storm = { x: 0, z: 0, r, sx: 0, sz: 0, sr: r, nx: 0, nz: 0, nr: r, phase: 0, state: 'wait', t: 0, dmgT: 0, over: 0, sendT: 0, phases: m.mode.br ? STORM_PHASES : ARENA_PHASES };
+  planNext(m);
+}
+
+function planNext(m) {
+  const s = m.storm;
+  const ph = s.phases[s.phase];
+  s.t = ph.wait;
+  s.state = 'wait';
+  s.sx = s.x;
+  s.sz = s.z;
+  s.sr = s.r;
+  s.nr = m.world.stormRadius * ph.frac;
+  s.nx = s.x;
+  s.nz = s.z;
+  if (!m.mode.br) {
+    s.nx = 0;
+    s.nz = 0;
+    return;
+  }
+  const room = Math.max(0, s.r - s.nr) * 0.8;
+  for (let k = 0; k < 40; k++) {
+    const a = m.rng.next() * 6.283;
+    const d = Math.sqrt(m.rng.next()) * room;
+    const x = s.x + Math.cos(a) * d;
+    const z = s.z + Math.sin(a) * d;
+    if (Math.abs(x) > m.world.half * 0.75 || Math.abs(z) > m.world.half * 0.75) continue;
+    s.nx = x;
+    s.nz = z;
+    if (m.world.heightAt(x, z) > 2.5 && m.world.slopeAt(x, z) < 0.6) break;
+  }
+}
+
+export function stormMsg(m) {
+  const s = m.storm;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  return { t: 'storm', x: r2(s.x), z: r2(s.z), r: r2(s.r), nx: r2(s.nx), nz: r2(s.nz), nr: r2(s.nr), phase: s.phase + 1, state: s.state, left: r2(Math.max(0, s.t)) };
+}
+
+export function updateStorm(m, dt) {
+  const s = m.storm;
+  s.sendT -= dt;
+  let changed = false;
+  if (s.phase < s.phases.length) {
+    const ph = s.phases[s.phase];
+    s.t -= dt;
+    if (s.state === 'wait') {
+      if (s.t <= 0) {
+        s.state = 'shrink';
+        s.t = ph.shrink;
+        changed = true;
+        if (m.mode.br) m.announce('The storm is closing in');
+      }
+    } else {
+      const k = Math.min(1, 1 - s.t / ph.shrink);
+      s.x = s.sx + (s.nx - s.sx) * k;
+      s.z = s.sz + (s.nz - s.sz) * k;
+      s.r = s.sr + (s.nr - s.sr) * k;
+      if (s.t <= 0) {
+        s.r = s.nr;
+        changed = true;
+        if (s.phase + 1 < s.phases.length) {
+          s.phase++;
+          planNext(m);
+        } else {
+          s.phase = s.phases.length;
+          s.t = 0;
+        }
+      }
+    }
+  } else s.over += dt;
+  if (changed || s.sendT <= 0) {
+    s.sendT = 1;
+    m.broadcast(stormMsg(m));
+  }
+
+  s.dmgT += dt;
+  if (s.dmgT < 1) return;
+  s.dmgT -= 1;
+  const ph = s.phases[Math.min(s.phase, s.phases.length - 1)];
+  const pct = ph.pct + s.over * 0.01; // nobody out-heals the final storm for long
+  for (const p of m.players) {
+    if (p.life === LIFE.DEAD || p.dropping || !outside(s, p)) continue;
+    m.stats(p, 'stormSeconds', 1);
+    hurt(m, null, p, p.life === LIFE.DOWNED ? 100 * pct + ph.flat : p.maxHp * pct + ph.flat, opts);
+    if (m.frozen) return;
+  }
+}
+
+export function outside(s, p) {
+  const dx = p.x - s.x;
+  const dz = p.z - s.z;
+  return dx * dx + dz * dz > s.r * s.r;
+}

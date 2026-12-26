@@ -1,0 +1,1112 @@
+{
+  "batch": "models-props",
+  "round": 1,
+  "items": [
+    {
+      "id": "prop/tree_pine",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.8,
+        "color": 8.8,
+        "detail": 8.3,
+        "technical": 9
+      },
+      "benchmark": "Fortnite foliage and props: as readable at range, with slightly less variation in the boughs.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/tree_pine.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_trees.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_lods.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Clear conifer at any distance, two-tone tiers separate well, LOD keeps the outline, 466 of 900 triangles.",
+      "improve": [
+        "Spend about 80 spare triangles: rotate and offset two tiers by 10-15 cm and drop out one bough so rows of pines do not look stamped.",
+        "Tint the top 15% of each tier towards the light end of the pine ramp so the crown reads against the dark forest floor."
+      ]
+    },
+    {
+      "id": "prop/tree_oak",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.5,
+        "form": 6.3,
+        "color": 8.8,
+        "detail": 7.5,
+        "technical": 8.5
+      },
+      "benchmark": "Fortnite foliage and props: there every limb disappears into foliage; here limbs end in cut stumps in the open air.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/tree_oak.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/low_oak.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_trees.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_lods.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Generous canopy with three greens, stable LOD, trunk matches its collider within 0.2 m.",
+      "improve": [
+        "Main limbs end at z 3.5 m but the foliage above has its flat underside near 4 m, so from the player camera two sawn-off stubs hang in open air. Extend the end points to about (1.6,-0.4,4.4), (-1.65,0.7,4.3) and (0.35,1.6,4.6) so each goes at least 0.3 m into its puff.",
+        "Taper the limb tips to 3-4 cm and drop the end caps.",
+        "The undersides are a plain dark sheet when you stand below: push the underside centre of the three big puffs down 0.3 m into a shallow lower bowl.",
+        "Do the same in the LOD, whose only branch also stops at z 3.6 m."
+      ]
+    },
+    {
+      "id": "prop/tree_palm",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.8,
+        "form": 8.5,
+        "color": 8.8,
+        "detail": 8.5,
+        "technical": 7.3
+      },
+      "benchmark": "Fortnite foliage and props: the shape is on that level, but there the trunk you hide behind is the trunk that stops shots.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/tree_palm.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_trees.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_tent.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_lods.png",
+        "meas.py output (trunk position by height)",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Lovely lean, ringed trunk, coconuts and sand stones; reads as a palm even at LOD.",
+      "improve": [
+        "The collider is an upright cylinder of r 0.34 m at the origin, but the trunk centre is at x +0.23 at 1.5 m, +0.38 at 2 m, +0.70 at 3 m and +1.0 at 4 m. Keep the trunk vertical to about 2.2 m (centre within 0.1 m) and do the whole lean above that.",
+        "Alternatively shift the whole mesh about -0.2 m in x and thicken the lower trunk to r 0.34 so it covers its collider up to head height."
+      ]
+    },
+    {
+      "id": "prop/tree_dead",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.6,
+        "color": 8.3,
+        "detail": 8.7,
+        "technical": 8.3
+      },
+      "benchmark": "Fortnite foliage and props: equal silhouette quality for a dead tree.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/tree_dead.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_trees.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_tent.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "meas.py output (trunk position by height)",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Strong clawed silhouette, bleached tips, shelf fungus gives a focal point.",
+      "improve": [
+        "Trunk drifts to x +0.22 at 1.5 m while the collider stays centred: straighten the first bend by about 0.15 m.",
+        "Wet green moss looks out of place in the desert, where a quarter of the trees are this one: recolour the moss to a dry straw or grey-green that suits highland and desert alike.",
+        "Give the hanging moss a second crossed sheet; from the side it is a thin plank."
+      ]
+    },
+    {
+      "id": "prop/cactus",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.8,
+        "color": 9,
+        "detail": 8.5,
+        "technical": 8.8
+      },
+      "benchmark": "Fortnite foliage and props: on par, a clear landmark on sand.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/cactus.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_nature.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_lods.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Ribs, pink flowers and arms are unmistakable; collider fits within 0.15 m.",
+      "improve": [
+        "Spines are single thin needles that vanish beyond 10 m: group them in threes at 6 points instead of spreading 14.",
+        "Add a small sand mound at the base to seat it."
+      ]
+    },
+    {
+      "id": "prop/rock_a",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.3,
+        "form": 8.4,
+        "color": 8.8,
+        "detail": 8.3,
+        "technical": 6.5
+      },
+      "benchmark": "Fortnite foliage and props: rocks there fill the space that stops you; this one leaves a ring of invisible wall.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/rock_a.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_nature.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_rock.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_top.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/group_dup.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Clean planes, pale lit top, blue second stone keeps it from being a grey blob; sits 0.4 m into slopes.",
+      "improve": [
+        "Collider is a cylinder r 1.05 m, h 1.35 m. Measured from the outside, the visible stone is on median 0.38 m (up to 0.65 m) inside it at 0.9 m height, and half the standable top has nothing at that height below your feet. Widen the main mass from 1.75 x 1.5 to about 2.1 x 2.0 m, centre it on the origin and make its sides steeper so the top is about 1.7 m wide.",
+        "Raise the blue stone to 1.1-1.2 m and tuck it inside the 1.05 m circle; use the remaining 60 triangles for that.",
+        "Break the flat tabletop with one low step (5-8 cm) so it stops looking like a tree stump."
+      ]
+    },
+    {
+      "id": "prop/rock_b",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.2,
+        "form": 8.3,
+        "color": 8.8,
+        "detail": 8.3,
+        "technical": 6
+      },
+      "benchmark": "Fortnite foliage and props: the main cover rock of a battle royale has to be exact cover; shots here stop up to a metre beside the stone.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/rock_b.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_nature.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_rock.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_top.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/group_dup.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Good mass grouping of tall, mid and small stones; reads as climbable cover.",
+      "improve": [
+        "Collider is r 1.7 m, h 2.7 m. At chest height the stone surface is on median 0.6 m and up to 1.07 m inside it, and at 2 m height 0.8 m: bullets hit empty air and players stand on nothing. Enlarge the main crag from 2.3 x 2.1 to about 3.1 x 3.0 m, centred on the origin, sides near vertical, top at least 2.6 m wide.",
+        "If the stepped group must stay, raise the blue stone from 1.75 to 2.4 m and the front stone to 1.8 m so gaps under the collider top close. Raising the budget to 260 triangles is justified for the most used cover in the game.",
+        "The tall column with an even flat top reads as a stump: tilt the top 5-8 degrees and cut one large corner facet."
+      ]
+    },
+    {
+      "id": "prop/bush",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.6,
+        "form": 8.4,
+        "color": 8.9,
+        "detail": 8.5,
+        "technical": 8.3
+      },
+      "benchmark": "Fortnite foliage and props: comparable, only the underside is weaker.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/bush.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_nature.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_grassbiome.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Three greens and red berries read on every ground colour; 200 triangles.",
+      "improve": [
+        "The scalloped hem touches the ground only at its tips and shows a dark gap; sink all clumps 0.12 m so it also holds on slopes.",
+        "Several berries sit on the outline as loose diamonds: push them half way into the leaves and cluster them in twos and threes."
+      ]
+    },
+    {
+      "id": "prop/grass",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.5,
+        "form": 8.2,
+        "color": 8.4,
+        "detail": 7.9,
+        "technical": 8.4
+      },
+      "benchmark": "Fortnite foliage and props: tufts there are fuller with curved blades; this is eleven folded strips with gaps between the roots.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_nature.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_grassbiome.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Bright gradient tips and a fan shape that is visible at 15 m for 57 triangles.",
+      "improve": [
+        "Raise the budget from 60 to about 90 triangles: add 4-5 short blades in the centre so the bare gaps between the roots close.",
+        "The two bent blades have one hard 60 degree kink that looks like folded paper: bend at two points (about 20 and 35 degrees).",
+        "Vary height over 3 clear steps (0.3, 0.5, 0.72 m); now one spike dominates.",
+        "Shift the root colour to the darker end of the ramp: the tuft also spawns on highland and snow, where the all-over lime looks pasted on."
+      ]
+    },
+    {
+      "id": "prop/flower",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.2,
+        "form": 7.8,
+        "color": 8.8,
+        "detail": 7.8,
+        "technical": 8.4
+      },
+      "benchmark": "Fortnite foliage and props: flower clumps there read as a patch with leaves; here three bare sticks carry stars.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/flower.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_nature.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_grassbiome.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Yellow, violet and pink stand out on grass at once and stay within 60 triangles.",
+      "improve": [
+        "Raise the budget to about 110 triangles and add 4-6 leaves around the stems; now there is one lone wedge that looks like a leftover.",
+        "Give the open flowers a second, shorter inner ring of petals, and a 3-sided calyx underneath: from the side and behind they are a flat plate on a needle.",
+        "Tip the two heads 25-35 degrees in different directions and bring the stems together to a common root within 0.15 m."
+      ]
+    },
+    {
+      "id": "prop/ruin_wall",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 9,
+        "color": 8.8,
+        "detail": 9.2,
+        "technical": 8.5
+      },
+      "benchmark": "Spellbreak projectiles and ruins: the stonework is on that level.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/ruin_wall.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_ruin.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_ruins.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_lods.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Bevelled courses, arch and star medallion tell a story from both sides; walls line up seamlessly and the collider matches within 0.15 m. Best structure of the set together with the pillar.",
+      "improve": [
+        "The dark blue missing bricks and the dark arch read as holes to shoot through, but nothing passes: fill the backs with a mid-tone recessed stone instead of near black.",
+        "Four identical stars in a row show the repeat: a second variant without medallion would hide it."
+      ]
+    },
+    {
+      "id": "prop/ruin_pillar",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.8,
+        "form": 8.8,
+        "color": 8.8,
+        "detail": 8.6,
+        "technical": 9
+      },
+      "benchmark": "Spellbreak projectiles and ruins: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/ruin_pillar.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_ruin.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_ruins.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_lods.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Fluted drums, turquoise rings that tie it to the wall, exact collider and flat top you can stand on.",
+      "improve": [
+        "Several ivy leaves hover 5-10 cm off the vine and a few face away and turn black; attach them to the stem and angle them outwards."
+      ]
+    },
+    {
+      "id": "prop/hut",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.6,
+        "form": 9,
+        "color": 9,
+        "detail": 9.3,
+        "technical": 8
+      },
+      "benchmark": "Fortnite foliage and props: the finish is there, but such a house can be entered in most games of the genre.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/hut.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_build.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_hutroof.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_lods.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Warm, dense and charming: tiles, shutters, flower boxes, wood pile. The deck roof with posts and rope clearly says that you can stand on it.",
+      "improve": [
+        "Red door with ring, doorstep and lit windows invite you into a solid block. Make it look closed: a cross-bar or planks over the door, half-closed shutters.",
+        "The eaves reach 0.7 m beyond the collider and look like a ledge you can land on: shorten them to 0.4 m or steepen them to about 50 degrees."
+      ]
+    },
+    {
+      "id": "prop/watchtower",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.8,
+        "color": 8.8,
+        "detail": 9,
+        "technical": 6.6
+      },
+      "benchmark": "Fortnite foliage and props: a ladder and a railed platform there always mean a sniper spot; here both are decoration.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/watchtower.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_build.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_lods.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "shared/worldgen.js PROP_DEFS tower: no stand, solid box to 9 m",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Superb landmark: stone base, cross bracing, blue roof visible from far away. LOD is faithful.",
+      "improve": [
+        "The full-height ladder and open railed deck promise a climb that does not exist (solid box of 3.4 x 3.4 x 9 m, no standing). Remove the ladder, or break it off at 2.5 m with two hanging rungs, and close the deck opening with shutters or planks.",
+        "Better for the game if the rules allow it: keep the ladder and make the deck a real stand surface with cover; then leave the model as it is.",
+        "Recolour the 0.6 m gap under the roof so it does not read as an occupied lookout."
+      ]
+    },
+    {
+      "id": "prop/standing_stone",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.8,
+        "color": 9,
+        "detail": 8.8,
+        "technical": 8.5
+      },
+      "benchmark": "Spellbreak projectiles and ruins: on par as a shrine marker.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/standing_stone.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_ruin.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_tent.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/group_dup.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Dark slate with cyan runes and floating crystal marks the shrine from 40 m and beyond.",
+      "improve": [
+        "Same three runes on both faces of every stone in the circle: offset or swap one rune on the back.",
+        "Give it an LOD of about 200 triangles, seven or more stand together."
+      ]
+    },
+    {
+      "id": "prop/altar",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.7,
+        "form": 8.8,
+        "color": 9,
+        "detail": 9,
+        "technical": 8.6
+      },
+      "benchmark": "Spellbreak projectiles and ruins: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/altar.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_ruin.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_well.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Cloth, bowl, candles and violet runes give a clear ritual focus; the top is flat at 1.0 m as the collider says.",
+      "improve": [
+        "The bowl stands exactly where a player lands on top; move it towards the back edge.",
+        "The violet diamonds sit partly behind the cloth: move them 8 cm outwards."
+      ]
+    },
+    {
+      "id": "prop/well",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.4,
+        "color": 9,
+        "detail": 9,
+        "technical": 8.3
+      },
+      "benchmark": "Fortnite foliage and props: on par as a village centre.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/well.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_build.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_well.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Roof, crank, bucket and boards; the half-covered opening explains why you can stand on it.",
+      "improve": [
+        "The water is a flat blue tile level with the boards: lower it 0.35 m and let the inner wall show.",
+        "The posts are not in the collider, so shots pass through them; slimming them by a third makes that less visible."
+      ]
+    },
+    {
+      "id": "prop/crate",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.8,
+        "form": 8.8,
+        "color": 8.8,
+        "detail": 8.6,
+        "technical": 8.5
+      },
+      "benchmark": "Fortnite foliage and props: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/crate.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_boxes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Chunky frame, iron corners, exact 1.3 m cube; readable cover and step.",
+      "improve": [
+        "The red star badge on two sides suggests supplies to pick up, though crates cannot be opened: use a neutral burned-in mark in dark wood.",
+        "Nine small faces lie on top of each other within 1 mm (top frame and corner irons): offset them 4 mm to avoid flicker."
+      ]
+    },
+    {
+      "id": "prop/barrel",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.6,
+        "form": 8.6,
+        "color": 8.7,
+        "detail": 8.7,
+        "technical": 8.9
+      },
+      "benchmark": "Fortnite foliage and props: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/barrel.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_boxes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Faceted staves in changing browns and a pale middle hoop; collider fits within 6 cm.",
+      "improve": [
+        "The pale middle hoop is thicker than the iron ones and pulls the eye; reduce it by 30%."
+      ]
+    },
+    {
+      "id": "prop/tent",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.8,
+        "form": 8.7,
+        "color": 8.8,
+        "detail": 9,
+        "technical": 6.3
+      },
+      "benchmark": "Torchlight Infinite / Torchlight III camp props: the look is there, the hit shape is not.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/tent.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_camp.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_tent.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_top.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_backs.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Skull, tusks, red hem and teeth pattern say hostile camp at 40 m.",
+      "improve": [
+        "Collider is a cylinder of r 1.7 m up to 2.3 m, the mesh a narrow cone: at 0.9 m the canvas is 0.7 m inside it and at 1.5 m 1.1 m inside, so shots and players stop in clear air beside the tent. Rebuild as a yurt-like shape: side wall 1.1-1.2 m high at r 1.6 m, then a shallower roof to 2.3 m.",
+        "If the cone must stay, ask for collider r 1.45 m, h 1.2 m instead.",
+        "The black opening looks like a way in: hang the flaps two thirds closed."
+      ]
+    },
+    {
+      "id": "prop/campfire",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.7,
+        "form": 8.4,
+        "color": 8.5,
+        "detail": 8.6,
+        "technical": 8.8
+      },
+      "benchmark": "Torchlight Infinite / Torchlight III camp props: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/campfire.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_camp.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_revive.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Ring of stones, crossed logs, flame and spit make a warm camp centre.",
+      "improve": [
+        "The roast is the same orange as the fire and a flame tip sticks out of its top: use brown leather or flesh tones with a lighter bone end, and lower the flames 8 cm."
+      ]
+    },
+    {
+      "id": "prop/banner",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.8,
+        "form": 8.6,
+        "color": 9,
+        "detail": 8.4,
+        "technical": 8.7
+      },
+      "benchmark": "Torchlight Infinite / Torchlight III camp props: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/banner.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_camp.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Red and gold cloth with a gentle wave, visible above the tents.",
+      "improve": [
+        "The gold emblem exists only on the front; repeat it as a flat 12-triangle diamond on the back, since camps turn it at random.",
+        "The flame inside the diamond is a small kinked lump: enlarge it 30% and simplify it to a clean flame outline."
+      ]
+    },
+    {
+      "id": "prop/spikes",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.8,
+        "form": 8.6,
+        "color": 8.5,
+        "detail": 8.7,
+        "technical": 8.3
+      },
+      "benchmark": "Fortnite foliage and props: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/spikes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_camp.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_ramp.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Pale sharpened tips and red rags give a clear keep-out signal.",
+      "improve": [
+        "The collider stops shots over the full 3.2 x 0.9 x 1.3 m, but there are gaps of 0.2-0.3 m between the stakes: thicken the stakes 20% or add a wicker mat behind the lower half.",
+        "The points lean one way, so on two sides of an outpost they aim inwards: alternate the lean of the stakes to make it symmetrical."
+      ]
+    },
+    {
+      "id": "prop/drop_glider",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.2,
+        "form": 8.6,
+        "color": 7.9,
+        "detail": 8.5,
+        "technical": 8.4
+      },
+      "benchmark": "Fortnite gliders: designed for the camera behind and below, which is the side left plain here.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/drop_glider.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_glider.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Cheerful striped wing, curved ribs and proper wires; well under budget.",
+      "improve": [
+        "Whoever wears it sees it from behind and slightly below: there the wing is a thin line and the underside is plain dark cloth. Carry the red, cream and yellow stripes through to the underside, a step darker.",
+        "Pitch the wing about 12-15 degrees nose-up and increase the chord from 2.0 to 2.4 m so more of the top shows from behind.",
+        "Enlarge the tail fin 50% and turn it into a clear shape, now it is a small yellow scrap.",
+        "Wires are 1-2 pixels wide at 10 m: double their thickness."
+      ]
+    },
+    {
+      "id": "prop/revive_marker",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.6,
+        "color": 8.8,
+        "detail": 8.8,
+        "technical": 8.3
+      },
+      "benchmark": "Apex Legends / Fortnite revive markers: as clear, and more characterful.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/revive_marker.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_revive.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Winged heart with upward chevrons says help this teammate without text, from both sides.",
+      "improve": [
+        "The ring is only 1.2 m across and will lie inside the downed body: widen it to 1.8 m and leave the cyan disc open in the middle.",
+        "The cyan beam ends in a needle 15 cm below the heart; let it fade into the heart or stop it lower."
+      ]
+    },
+    {
+      "id": "chest/chest_small",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.8,
+        "form": 8.8,
+        "color": 8.6,
+        "detail": 8.8,
+        "technical": 8.8
+      },
+      "benchmark": "Realm Royale chests: on par for a common chest.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/chest_small.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_boxes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_ramp.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Classic outline with brass lock; the lid opens on a visible heap of gold. Plain wood reads as the lowest tier.",
+      "improve": [
+        "Same browns as crate and barrel, among which it often stands: move the lid one step towards orange or widen the brass edge so loot stands out before the glow is added."
+      ]
+    },
+    {
+      "id": "chest/chest_large",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.9,
+        "form": 8.8,
+        "color": 9,
+        "detail": 9,
+        "technical": 8.8
+      },
+      "benchmark": "Realm Royale chests: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/chest_large.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_boxes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_ruins.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Blue with silver frame matches the rare colour of the game and is a clear step up from the wooden chest.",
+      "improve": [
+        "The navy lid is much darker than the panels and swallows its curve; raise it one step."
+      ]
+    },
+    {
+      "id": "chest/chest_legendary",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 9,
+        "color": 8.2,
+        "detail": 9,
+        "technical": 8.5
+      },
+      "benchmark": "Realm Royale chests: the build is on that level, only the colour code is ambiguous.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/chest_legendary.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_boxes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "shared/constants.js RARITY_COLORS: epic #b65cff, legendary #ffb53d",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Claw feet, crystals and gold thorns give it its own silhouette, not just a recolour.",
+      "improve": [
+        "Violet is the epic colour in this game and legendary is orange-gold. Make the panels deep crimson or black, keep the gold and turn the crystals and gem amber, so nobody takes it for an epic chest.",
+        "Without its crystals the back is almost only violet: repeat the gold thorns there."
+      ]
+    },
+    {
+      "id": "deploy/turret",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 9,
+        "color": 9,
+        "detail": 9,
+        "technical": 8.8
+      },
+      "benchmark": "Overwatch deployables: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/turret.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep1.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_backs.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Three legs, eye, twin barrels: function and firing direction are clear from every side at 20 m. The outstanding deployable.",
+      "improve": [
+        "The separate Head part is not used by the client yet; if it stays so, merge it to save a draw call."
+      ]
+    },
+    {
+      "id": "deploy/mine",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.6,
+        "form": 8.6,
+        "color": 8.9,
+        "detail": 8.8,
+        "technical": 8.6
+      },
+      "benchmark": "Overwatch deployables: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/mine.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep1.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Red dome under a cage on orange: danger on every ground colour.",
+      "improve": [
+        "Also used as the bouncing grenade, where 0.86 m is far too large for a hit radius of 0.4 m: provide a 0.45 m ball version.",
+        "Raise the dome 5 cm so it stays visible in 0.4 m high grass."
+      ]
+    },
+    {
+      "id": "deploy/beacon",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.9,
+        "form": 8.7,
+        "color": 9,
+        "detail": 8.8,
+        "technical": 8.9
+      },
+      "benchmark": "Overwatch deployables: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/beacon.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep1.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_backs.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Green lantern and crosses mean healing at once, even at 20 m.",
+      "improve": [
+        "Crosses only at the front and back: turn the two discs into three at 120 degrees."
+      ]
+    },
+    {
+      "id": "deploy/totem",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.7,
+        "color": 8.9,
+        "detail": 9,
+        "technical": 8.8
+      },
+      "benchmark": "Torchlight Infinite / Torchlight III camp props: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/totem.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep1.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_backs.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Brazier flame, angry masks and wing boards: a hostile fire object from every side.",
+      "improve": [
+        "Mouth and brow blocks float slightly off the round post; sink them 3 cm.",
+        "The back is plain: one painted mask eye would help."
+      ]
+    },
+    {
+      "id": "deploy/decoy",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.6,
+        "color": 8.4,
+        "detail": 8.8,
+        "technical": 8.5
+      },
+      "benchmark": "Overwatch deployables: on par in craft.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/decoy.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep2.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_backs.png",
+        "shared/data/characters/cinder.js effigy",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "A stitched scarecrow with glowing eyes: clearly a fake, player sized, matches its 1.8 m height.",
+      "improve": [
+        "The only ability that uses it now is the Burning Effigy of a fire hero, but it is violet and pink with no hint of fire: make a second colour version in ember orange and charcoal with glowing seams.",
+        "Belly out the cloak 5-8 cm below the belt, it is a plain cone."
+      ]
+    },
+    {
+      "id": "deploy/healing_font",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.9,
+        "form": 8.8,
+        "color": 9,
+        "detail": 9,
+        "technical": 8.5
+      },
+      "benchmark": "Spellbreak projectiles and ruins: on par, original idea.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/healing_font.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep2.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_backs.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Pink and turquoise shell with a glowing pool: belongs to the water hero and looks benign.",
+      "improve": [
+        "The hittable height is 1.2 m but the pool only 0.25 m: raise the shell 0.15 m.",
+        "Seen from behind it is just a shell: let 2-3 drops rise above the rim."
+      ]
+    },
+    {
+      "id": "deploy/drone",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.8,
+        "form": 8.7,
+        "color": 8.9,
+        "detail": 8.6,
+        "technical": 8.8
+      },
+      "benchmark": "Overwatch deployables: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/drone.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep2.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_backs.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Shares colours and eye with the turret, so both read as the work of one engineer.",
+      "improve": [
+        "Rotor blades are dark on dark inside the rings: colour the blades light steel."
+      ]
+    },
+    {
+      "id": "deploy/snare",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.7,
+        "form": 8.6,
+        "color": 8.3,
+        "detail": 8.6,
+        "technical": 8.5
+      },
+      "benchmark": "Overwatch deployables: on par for a hidden trap.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/snare.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep1.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_grass.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_biomes.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Open toothed jaws are understood immediately and look different from the mine. Enemies only see it within 9 m, where it is clear enough.",
+      "improve": [
+        "Steel jaws and ring are close in value to highland rock and grass: colour the tooth tips bone or orange.",
+        "Double the size of the yellow trigger in the centre, it is a speck now."
+      ]
+    },
+    {
+      "id": "deploy/rampart",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.6,
+        "form": 8.2,
+        "color": 7.8,
+        "detail": 8.5,
+        "technical": 6.6
+      },
+      "benchmark": "Overwatch deployables: deployable walls there show exactly what they block; this one is smaller than its protection.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/rampart.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/near_dep2.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_ramp.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/coll_top.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_backs.png",
+        "shared/data/characters/warden.js: stone rampart, radius 1.8, height 2.6",
+        "slices.py output (mesh against PROP_DEFS collider)",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Neat fan of shields with a gold centre; front and back can be told apart.",
+      "improve": [
+        "It soaks up shots in a cylinder of r 1.8 m and 2.6 m height, but the mesh is 2.9 m wide and 2.1 m high, with outer shields of only 1.3-1.6 m. Make it 3.6 m wide, centre 2.6 m and outer slabs at least 2.1 m high.",
+        "The ability text says a stone rampart rises: replace the blue boards with rough hewn stone slabs breaking out of the ground, with gold bands and one crest.",
+        "The Warden wears teal, iron and gold; the royal blue belongs to none of his parts. Use his teal for the inlays.",
+        "Curve the wall more (outer slabs 0.5-0.6 m further back) so it fills more of the round area it protects."
+      ]
+    },
+    {
+      "id": "projectile/arrow",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.4,
+        "form": 8.5,
+        "color": 8.6,
+        "detail": 8.4,
+        "technical": 8.8
+      },
+      "benchmark": "Realm Royale arrows: on par once the trail is added.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/arrow.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Broad head and red and gold feathers, correct direction, 108 triangles.",
+      "improve": [
+        "The shaft is 2-3 pixels at 15 m and brown on green: thicken it 40% and make it pale wood. Without its trail the arrow is hard to follow."
+      ]
+    },
+    {
+      "id": "projectile/bolt",
+      "type": "model",
+      "criteria": {
+        "silhouette": 7.7,
+        "form": 8.6,
+        "color": 8.9,
+        "detail": 8.6,
+        "technical": 8.1
+      },
+      "benchmark": "Overwatch rivet-type shots: plain slugs that differ clearly from rockets.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/bolt.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_proj.png",
+        "unity/Assets/Scripts/Models/ModelNames.cs: nail and seeker use bolt",
+        "shared/data/characters/rivet.js nailgun: r 0.25, every 0.2 s",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Bright cyan tip shows the direction and is easy to spot.",
+      "improve": [
+        "It is fired as a nail, five a second, but looks like a small rocket with three fins: next to the real rocket (also orange fins) players cannot tell chip damage from an explosion. Remove the fins and make a slim square-headed spike, 0.6 m long, with a flat head at the back.",
+        "Reduce the thickness from 0.27 to 0.14 m and keep only a small cyan glow near the point.",
+        "Make a separate gold dart for the seeker."
+      ]
+    },
+    {
+      "id": "projectile/fireball",
+      "type": "model",
+      "criteria": {
+        "silhouette": 9,
+        "form": 8.7,
+        "color": 9,
+        "detail": 8.6,
+        "technical": 8.4
+      },
+      "benchmark": "Spellbreak projectiles and ruins: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/fireball.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "White-hot core to orange tails gives direction and danger at once.",
+      "improve": [
+        "The hit radius is 0.45 m but the ball only 0.33 m: scale it 1.25. It also stands in for the meteor (planned size 1.3 m) and needs 2x there."
+      ]
+    },
+    {
+      "id": "projectile/water_orb",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.7,
+        "form": 8.6,
+        "color": 8.9,
+        "detail": 8.7,
+        "technical": 8.6
+      },
+      "benchmark": "Spellbreak projectiles and ruins: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/water_orb.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Swirl round a faceted orb with trailing drops, distinct from every other shot.",
+      "improve": [
+        "The swirl band is flat with uniform brightness: give its leading edge a darker blue."
+      ]
+    },
+    {
+      "id": "projectile/dagger",
+      "type": "model",
+      "criteria": {
+        "silhouette": 7,
+        "form": 8.5,
+        "color": 8.5,
+        "detail": 8.6,
+        "technical": 8.3
+      },
+      "benchmark": "Hades / Realm Royale thrown knives: turned towards the camera or spinning, so the blade is seen; this one flies edge-on.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/dagger.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Nice small dagger with violet grip and gold guard when you look down on it.",
+      "improve": [
+        "It flies with the blade flat, and from eye level all that remains is an 8 cm line (measured contrast to grass 1.1, the lowest of all shots). Roll the model 90 degrees about its flight axis, or better make the blade a four-edged cross section 0.14 m thick.",
+        "Widen the blade 40% and make it glow violet or poison green along the edge: they are poisoned needles.",
+        "Turn the guard into a cross so it shows from every angle."
+      ]
+    },
+    {
+      "id": "projectile/rock_shard",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8,
+        "form": 8.2,
+        "color": 8.3,
+        "detail": 8.4,
+        "technical": 7.4
+      },
+      "benchmark": "Spellbreak projectiles and ruins: a thrown boulder there is as large as the space it hits.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/rock_shard.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_proj.png",
+        "shared/data/monsters.js golem and warlord: rock r 0.6, splash 2.2 and 3",
+        "unity/Assets/Scripts/Entities/ProjectileView.cs: model drawn at its own size",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Molten core between dark slabs is an original idea and glows well.",
+      "improve": [
+        "It is the boulder a 2.9 m golem and the 3.6 m boss throw: hit radius 0.6 m, but the model is only 0.45 x 0.5 x 0.78 m. Scale it to about 1.1 m across so players can judge the dodge.",
+        "Head-on the six slabs form a flower round an orange ball. Close them to a solid mass with 2-3 glowing cracks and vary the slab sizes 2:1.",
+        "Hollow, claw-like points at the front look like a grabbing device: blunt the front and keep points at the back only."
+      ]
+    },
+    {
+      "id": "projectile/spit_glob",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.2,
+        "form": 8.3,
+        "color": 7.7,
+        "detail": 8.2,
+        "technical": 7.9
+      },
+      "benchmark": "Spellbreak projectiles and ruins: enemy shots there use a colour the ground never has.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/spit_glob.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_proj.png",
+        "shared/data/monsters.js spitter: r 0.4",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Tear shape with trailing drops shows the direction; clearly slime.",
+      "improve": [
+        "Yellow-green on yellow-green grass: at 20 m it nearly melts into the plains, although this is a shot you must dodge. Add a dark olive or violet shell on the rear half and keep the glow at the front.",
+        "The hit area is 0.8 m wide, the glob 0.38 m: scale it 1.6.",
+        "The warts are grey-brown cubes that look like stuck gravel: make them round bubbles in a lighter tone, two sizes."
+      ]
+    },
+    {
+      "id": "projectile/rocket",
+      "type": "model",
+      "criteria": {
+        "silhouette": 8.9,
+        "form": 8.8,
+        "color": 8.9,
+        "detail": 8.9,
+        "technical": 8.7
+      },
+      "benchmark": "Ratchet & Clank style missiles: on par.",
+      "evidence": [
+        "/tmp/claude-0/s/401295845509/scratchpad/props/one/rocket.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/c_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/far_proj.png",
+        "/tmp/claude-0/s/401295845509/scratchpad/critic_props/tech.py output (triangles, normals, UVs, overlaps)"
+      ],
+      "good": "Red nose with little horns, cream body, exhaust flame: full of character and clear in 20 pixels.",
+      "improve": [
+        "Four fins and tail flame are fine; make the horns 30% larger so the joke survives beyond 10 m."
+      ]
+    }
+  ]
+}

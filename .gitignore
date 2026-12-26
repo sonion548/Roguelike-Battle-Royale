@@ -1,10 +1,16 @@
 node_modules/
 public/dist/
 tools/blender/.venv/
+tools/audio/.venv/
 tools/blender/__pycache__/
 tools/blender/**/__pycache__/
-data/
+/data/
 *.log
 .env
 .DS_Store
 *.blend1
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/obj/
+unity/UserSettings/

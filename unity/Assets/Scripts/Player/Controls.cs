@@ -1,0 +1,110 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Game
+{
+    // Keyboard and mouse. All bindings are in this one file.
+    public sealed class Controls
+    {
+        const float DegreesPerCount = 0.085f;
+        const float MaxCounts = 250f; // browsers sometimes report one huge jump after locking the pointer
+
+        readonly InputActionMap _map = new InputActionMap("Game");
+        readonly InputAction _move, _look, _jump, _primary, _secondary, _utility, _special, _reload, _interact, _scores, _menu;
+        readonly InputAction[] _cards = new InputAction[3];
+        readonly GameSettings _settings;
+        bool _held;
+        int _capturedFrames;
+
+        public Controls(GameSettings settings)
+        {
+            _settings = settings;
+            _move = _map.AddAction("Move", InputActionType.Value);
+            _move.AddCompositeBinding("2DVector")
+                .With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s").With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
+            _move.AddCompositeBinding("2DVector")
+                .With("Up", "<Keyboard>/upArrow").With("Down", "<Keyboard>/downArrow").With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow");
+            _look = _map.AddAction("Look", InputActionType.Value, "<Mouse>/delta");
+            _jump = Button("Jump", "<Keyboard>/space");
+            _primary = Button("Primary", "<Mouse>/leftButton");
+            _secondary = Button("Secondary", "<Mouse>/rightButton");
+            _utility = Button("Utility", "<Keyboard>/leftShift");
+            _special = Button("Special", "<Keyboard>/r");
+            _reload = Button("Reload", "<Keyboard>/f"); // only for characters with a magazine
+            _interact = Button("Interact", "<Keyboard>/e");
+            _scores = Button("Scores", "<Keyboard>/tab");
+            _menu = Button("Menu", "<Keyboard>/escape");
+            for (int i = 0; i < _cards.Length; i++)
+            {
+                _cards[i] = Button("Card " + (i + 1), $"<Keyboard>/{i + 1}");
+                _cards[i].AddBinding($"<Keyboard>/numpad{i + 1}");
+            }
+            _map.Enable();
+        }
+
+        InputAction Button(string name, string binding) => _map.AddAction(name, InputActionType.Button, binding);
+
+        // True while the pointer is captured. The browser frees it on Escape or when the tab loses focus.
+        public bool Captured => Cursor.lockState == CursorLockMode.Locked;
+
+        // True once when the browser took the pointer away without the game asking for it.
+        public bool TakeLostCapture()
+        {
+            bool lost = _held && !Captured;
+            _capturedFrames = Captured ? _capturedFrames + 1 : 0;
+            _held = Captured && Application.isFocused;
+            return lost;
+        }
+
+        // Must be called from a click: browsers refuse pointer lock otherwise.
+        public void Capture()
+        {
+            _held = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+
+        public void Release()
+        {
+            _held = false;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        public Vector2 Move => Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f);
+        public bool Jump => _jump.IsPressed();
+        public bool JumpPressed => _jump.WasPressedThisFrame();
+        public bool Interact => _interact.IsPressed();
+        public bool Scores => _scores.IsPressed();
+        public bool MenuPressed => _menu.WasPressedThisFrame();
+        public bool PrimaryPressed => _primary.WasPressedThisFrame();
+        public bool SecondaryPressed => _secondary.WasPressedThisFrame();
+        public bool CardPressed(int i) => _cards[i].WasPressedThisFrame();
+
+        // Yaw and pitch change in degrees; positive pitch looks up.
+        public Vector2 Look
+        {
+            get
+            {
+                if (_capturedFrames < 3) return Vector2.zero; // how the mouse got to the click must not turn the view
+                var d = Vector2.ClampMagnitude(_look.ReadValue<Vector2>(), MaxCounts) * (DegreesPerCount * _settings.Sensitivity);
+                return new Vector2(d.x, _settings.InvertY ? -d.y : d.y);
+            }
+        }
+
+        public int Buttons
+        {
+            get
+            {
+                int b = 0;
+                if (_primary.IsPressed()) b |= Btn.Primary;
+                if (_secondary.IsPressed()) b |= Btn.Secondary;
+                if (_utility.IsPressed()) b |= Btn.Utility;
+                if (_special.IsPressed()) b |= Btn.Special;
+                if (_reload.IsPressed()) b |= Btn.Reload;
+                if (_interact.IsPressed()) b |= Btn.Interact;
+                return b;
+            }
+        }
+    }
+}

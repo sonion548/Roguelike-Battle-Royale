@@ -1,0 +1,145 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Game
+{
+    // Small procedural meshes for effects. UVs match Shaders/Fx.shader and Shaders/Zone.shader.
+    public static class FxMeshes
+    {
+        // Unit quad on the ground, for rings.
+        public static Mesh GroundQuad()
+        {
+            var m = New("Ground quad");
+            m.SetVertices(new[] { new Vector3(-1, 0, -1), new Vector3(-1, 0, 1), new Vector3(1, 0, 1), new Vector3(1, 0, -1) });
+            m.SetNormals(new[] { Vector3.up, Vector3.up, Vector3.up, Vector3.up });
+            m.SetUVs(0, new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) });
+            m.SetColors(White(4));
+            m.SetTriangles(new[] { 0, 1, 2, 0, 2, 3 }, 0);
+            return m;
+        }
+
+        // Flat arc opening towards +Z with outer radius 1: the sweep of a melee swing.
+        public static Mesh Slash(float degrees)
+        {
+            const int n = 24;
+            var v = new Vector3[(n + 1) * 2];
+            var uv = new Vector2[v.Length];
+            var c = new Color[v.Length];
+            var t = new int[n * 6];
+            for (int i = 0; i <= n; i++)
+            {
+                float k = i / (float)n, a = (k - 0.5f) * degrees * Mathf.Deg2Rad;
+                var dir = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                float width = 0.42f * Mathf.Sin(k * Mathf.PI); // crescent
+                v[i * 2] = dir * (1f - width);
+                v[i * 2 + 1] = dir;
+                uv[i * 2] = new Vector2(k, 0f);
+                uv[i * 2 + 1] = new Vector2(k, 1f);
+                c[i * 2] = new Color(1f, 1f, 1f, k * 0.2f); // brightest at the edge, where the blade is now
+                c[i * 2 + 1] = new Color(1f, 1f, 1f, k);
+            }
+            for (int i = 0, o = 0; i < n; i++)
+            {
+                int a = i * 2;
+                t[o++] = a; t[o++] = a + 1; t[o++] = a + 2;
+                t[o++] = a + 2; t[o++] = a + 1; t[o++] = a + 3;
+            }
+            var m = New("Slash");
+            m.SetVertices(v);
+            m.SetUVs(0, uv);
+            m.SetColors(c);
+            m.SetTriangles(t, 0);
+            m.RecalculateNormals();
+            return m;
+        }
+
+        // Low sphere with radius 1.
+        public static Mesh Ball(int rings = 6, int segments = 9)
+        {
+            var v = new Vector3[(rings + 1) * (segments + 1)];
+            var t = new int[rings * segments * 6];
+            for (int r = 0, o = 0; r <= rings; r++)
+            for (int s = 0; s <= segments; s++, o++)
+            {
+                float a = Mathf.PI * r / rings, b = 2f * Mathf.PI * s / segments;
+                v[o] = new Vector3(Mathf.Sin(a) * Mathf.Sin(b), Mathf.Cos(a), Mathf.Sin(a) * Mathf.Cos(b));
+            }
+            for (int r = 0, o = 0; r < rings; r++)
+            for (int s = 0; s < segments; s++)
+            {
+                int a = r * (segments + 1) + s, b = a + segments + 1;
+                t[o++] = a; t[o++] = a + 1; t[o++] = b;
+                t[o++] = b; t[o++] = a + 1; t[o++] = b + 1;
+            }
+            return Solid("Ball", v, t);
+        }
+
+        // Pointed shaft along Z, length 1, radius `r`: arrows, nails, shards.
+        public static Mesh Dart(float r, float headAt)
+        {
+            var v = new[]
+            {
+                new Vector3(0, 0, 0.5f),
+                new Vector3(r, 0, headAt), new Vector3(0, r, headAt), new Vector3(-r, 0, headAt), new Vector3(0, -r, headAt),
+                new Vector3(0, 0, -0.5f),
+            };
+            var t = new int[24];
+            for (int i = 0, o = 0; i < 4; i++)
+            {
+                int a = 1 + i, b = 1 + (i + 1) % 4;
+                t[o++] = 0; t[o++] = a; t[o++] = b;
+                t[o++] = 5; t[o++] = b; t[o++] = a;
+            }
+            return Solid("Dart", v, t);
+        }
+
+        // War hammer along Z with its head in front, 1 long.
+        public static Mesh Hammer()
+        {
+            var v = new List<Vector3>();
+            var t = new List<int>();
+            Box(v, t, new Vector3(0f, 0f, -0.14f), new Vector3(0.035f, 0.035f, 0.36f));
+            Box(v, t, new Vector3(0f, 0f, 0.33f), new Vector3(0.12f, 0.26f, 0.15f));
+            Box(v, t, new Vector3(0f, 0.29f, 0.33f), new Vector3(0.15f, 0.05f, 0.18f));
+            Box(v, t, new Vector3(0f, -0.29f, 0.33f), new Vector3(0.15f, 0.05f, 0.18f));
+            return Solid("Hammer", v.ToArray(), t.ToArray());
+        }
+
+        static void Box(List<Vector3> v, List<int> t, Vector3 centre, Vector3 half)
+        {
+            for (int axis = 0; axis < 3; axis++)
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector3 n = Vector3.zero, a = Vector3.zero, b = Vector3.zero;
+                n[axis] = side;
+                a[(axis + 1) % 3] = 1f;
+                b[(axis + 2) % 3] = side;
+                int o = v.Count;
+                foreach (var corner in new[] { -a - b, a - b, a + b, b - a }) v.Add(centre + Vector3.Scale(n + corner, half));
+                t.AddRange(new[] { o, o + 1, o + 2, o, o + 2, o + 3 });
+            }
+        }
+
+        static Mesh Solid(string name, Vector3[] v, int[] t)
+        {
+            var uv = new Vector2[v.Length];
+            for (int i = 0; i < uv.Length; i++) uv[i] = new Vector2(0.5f, 0.5f);
+            var m = New(name);
+            m.SetVertices(v);
+            m.SetUVs(0, uv);
+            m.SetColors(White(v.Length));
+            m.SetTriangles(t, 0);
+            m.RecalculateNormals();
+            return m;
+        }
+
+        static Mesh New(string name) => new Mesh { name = name, hideFlags = HideFlags.DontSave };
+
+        static Color[] White(int n)
+        {
+            var c = new Color[n];
+            for (int i = 0; i < n; i++) c[i] = Color.white;
+            return c;
+        }
+    }
+}

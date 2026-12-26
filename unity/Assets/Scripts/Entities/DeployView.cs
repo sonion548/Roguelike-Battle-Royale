@@ -1,0 +1,129 @@
+using UnityEngine;
+
+namespace Game
+{
+    // Turrets, traps, totems and other placed things.
+    public sealed class DeployView : EntityView
+    {
+        Rig _rig;
+        Transform _head;           // the part that aims, if the model has one
+        Quaternion _headRest;
+        int _seq;
+        float _recoil, _grow, _pulse, _yaw, _headYaw, _scale, _height;
+
+        public DeployView(MatchContext match) : base(match, "Deploy") { }
+
+        protected override void OnBind()
+        {
+            string id = Match.Catalog.DefId(Kind.Deploy, Entity.Def);
+            _rig = Match.Services.Models.Rent("deploy", id, Root);
+            _scale = id == "banner" ? 0.65f : 1f; // the camp's tall banner, planted by hand
+            _height = _rig.Size.y * _scale;
+            _head = Rig.FindDeep(_rig.Transform, "Head");
+            _yaw = _headYaw = Entity.Yaw * Mathf.Rad2Deg;
+            if (_head) _headRest = Quaternion.Inverse(_rig.Transform.rotation) * _head.rotation;
+            _seq = Entity.AnimSeq;
+            _recoil = _grow = 0f;
+            _pulse = Random.value;
+        }
+
+        protected override void OnUnbind()
+        {
+            if (_head) _head.rotation = _rig.Transform.rotation * _headRest;
+            Match.Services.Models.Return(_rig);
+            _rig = null;
+        }
+
+        public override float Height => _height;
+        public override Vector3 Centre => Entity.Position + Vector3.up * (_height * 0.5f);
+        public override void Hit(bool crit) => _rig.Hit(Color.white, 0.6f);
+
+        public override void Tick(float dt)
+        {
+            var e = Entity;
+            if (e.AnimSeq != _seq)
+            {
+                _seq = e.AnimSeq;
+                _recoil = 1f;
+            }
+            _recoil = Mathf.MoveTowards(_recoil, 0f, dt * 6f);
+            _grow = Mathf.MoveTowards(_grow, 1f, dt * 4f);
+            float aim = e.Yaw * Mathf.Rad2Deg;
+            _headYaw = Mathf.LerpAngle(_headYaw, aim, Ease.Damp(14f, dt));
+            // With a head the body stays as it was placed and only the head turns.
+            Root.SetPositionAndRotation(e.Position, _head ? Quaternion.Euler(0f, _yaw, 0f) : Quaternion.Euler(-_recoil * 9f, aim, 0f));
+            Root.localScale = Vector3.one * (_scale * Mathf.Max(0.01f, Ease.OutBack(_grow)));
+            if (_head) _head.rotation = Quaternion.Euler(-_recoil * 9f, _headYaw, 0f) * _headRest;
+            _rig.Tick(dt);
+
+            _pulse += dt;
+            if (_pulse < 1.6f) return;
+            _pulse = 0f;
+            Match.Fx.Ring(e.Position + Vector3.up * 0.08f, 0.3f, 1.2f, Palette.Alpha(e.Team == Match.Team ? Palette.Tide : Palette.Blood, 0.45f), 1f);
+        }
+    }
+
+    // An item lying on the ground: a turning gem in the colour of its rarity, bigger and with a light above it when
+    // it is worth stopping for. Its name is shown by UI/WorldTags.cs.
+    public sealed class PickupView : EntityView
+    {
+        static readonly int ColorId = Shader.PropertyToID("_Color");
+        readonly Material _material;
+        readonly Transform _gem;
+        Rig _rig;
+        Color _color;
+        float _motes, _shaft;
+
+        public PickupView(MatchContext match) : base(match, "Pickup")
+        {
+            var go = new GameObject("Gem");
+            _gem = go.transform;
+            _gem.SetParent(Root, false);
+            go.AddComponent<MeshFilter>().sharedMesh = FxMeshes.Ball(2, 6);
+            _material = new Material(match.Services.Assets.fxAdditive);
+            _material.SetFloat("_Shape", 5f);
+            _material.SetFloat("_Boost", 1.05f);
+            go.AddComponent<MeshRenderer>().sharedMaterial = _material;
+            _gem.localScale = new Vector3(0.28f, 0.4f, 0.28f);
+        }
+
+        protected override void OnBind()
+        {
+            var items = Match.Catalog.items;
+            var item = Entity.Def >= 0 && Entity.Def < items.Length ? items[Entity.Def] : null;
+            _color = item != null ? Match.Catalog.RarityColor(item.rarity) : Palette.Gold;
+            _material.SetColor(ColorId, _color);
+            bool model = item != null && Match.Services.Models.Has("items", item.id);
+            _rig = model ? Match.Services.Models.Rent("items", item.id, Root) : null;
+            _gem.gameObject.SetActive(!model);
+            _shaft = 0f;
+        }
+
+        protected override void OnUnbind()
+        {
+            if (_rig != null) Match.Services.Models.Return(_rig);
+            _rig = null;
+        }
+
+        public override Vector3 Centre => Entity.Position + Vector3.up * 0.8f;
+
+        public override void Tick(float dt)
+        {
+            float t = Time.time + Entity.Id;
+            // Blinks before it disappears.
+            bool visible = Entity.Hp > 6f || Entity.MaxHp <= 0f || t * 3f % 1f < 0.7f;
+            Root.localScale = Vector3.one * (!visible ? 0.01f : Entity.AnimSeq > 0 ? 1.5f : 1f);
+            Root.SetPositionAndRotation(Entity.Position + Vector3.up * (0.8f + 0.12f * Mathf.Sin(t * 2.2f)), Quaternion.Euler(0f, t * 70f, 0f));
+            _shaft -= dt;
+            if (_shaft <= 0f && (Entity.AnimSeq > 0 || Entity.AnimId == 1))
+            {
+                _shaft = 0.25f;
+                Match.Fx.Shaft(Entity.Position, Entity.AnimId == 1 ? 12f : 3.5f, _color, 0.5f);
+            }
+            _motes += dt * 7f;
+            if (_motes < 1f) return;
+            _motes = 0f;
+            Match.Fx.Particles.Emit(Puff.Glow, Entity.Position + new Vector3(Random.Range(-0.4f, 0.4f), 0.1f, Random.Range(-0.4f, 0.4f)), Vector3.up * 1.6f, _color, 0.16f, 0.9f);
+        }
+    }
+}

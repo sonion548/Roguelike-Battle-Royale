@@ -1,0 +1,20 @@
+import WebSocket from 'ws';
+const [port, label, secs] = [process.argv[2], process.argv[3], +process.argv[4]]; const U = `http://127.0.0.1:${port}`; const t0 = Date.now();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let boot = -1; for (let i = 0; i < 250; i++) { try { const r = await fetch(U + '/healthz'); if (r.ok) { boot = Date.now() - t0; break; } } catch {} await sleep(100); }
+const { defaultLoadout } = await import('../../shared/data/index.js').catch(() => ({}));
+const data = await import('../../shared/data/index.js');
+const ids = data.CHAR_IDS; const gaps = [], rtt = []; let bytes = 0, snaps = 0, started = 0, errs = [];
+const mk = async (i) => { const g = await (await fetch(U + '/api/auth/guest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).json();
+  const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`); const c = ids[i % ids.length]; const load = data.CHARACTERS[c].abilities.map((s) => (s.default || s[0] || s).id || s[0]);
+  let last = 0, pos = null, seq = 0;
+  ws.on('open', () => ws.send(JSON.stringify({ t: 'hello', v: 1, token: g.token }))); ws.on('error', (e) => errs.push(e.message)); ws.on('close', (k) => errs.push('close ' + k));
+  ws.on('message', (b) => { const now = Date.now(); const m = JSON.parse(b);
+    if (m.t === 'welcome') ws.send(JSON.stringify({ t: 'queue', mode: 'solo', charId: c, loadout: load, party: '' }));
+    if (m.t === 'error') errs.push(m.code + ' ' + m.msg); if (m.t === 'match') started ||= now;
+    if (m.t === 'pong') rtt.push(now - m.c); if (m.t === 'offer') ws.send(JSON.stringify({ t: 'pick', offerId: m.offerId, index: 0 }));
+    if (m.t === 'snap') { bytes += b.length; snaps++; if (last) gaps.push(now - last); last = now; } });
+  setInterval(() => ws.readyState === 1 && ws.send(JSON.stringify({ t: 'ping', c: Date.now() })), 250); };
+await Promise.all([0, 1, 2, 3, 4].map(mk)); await sleep(secs * 1000); const st = await (await fetch(U + '/api/status')).json();
+const q = (a, p) => { a.sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.floor(a.length * p))]; };
+console.log(label, JSON.stringify({ bootMs: boot, played: started ? Math.round((Date.now() - started) / 1000) : 0, snapsPerSecEach: +(snaps / 5 / ((Date.now() - started) / 1000)).toFixed(1), gap: [q(gaps, .5), q(gaps, .95), q(gaps, .99), q(gaps, 1)], addedPing: [q(rtt, .5), q(rtt, .95), q(rtt, .99)], errs: errs.slice(0, 3), st })); process.exit(0);

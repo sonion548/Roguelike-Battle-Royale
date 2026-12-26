@@ -1,0 +1,4 @@
+<linker>
+  <!-- JsonUtility fills these types from native code, which the linker cannot see. -->
+  <assembly fullname="Game.Runtime" preserve="all"/>
+</linker>

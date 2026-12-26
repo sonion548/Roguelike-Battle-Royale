@@ -1,0 +1,1723 @@
+{
+  "batch": "loot-monsters-systems",
+  "round": 1,
+  "items": [
+    {
+      "id": "item/notched_whetstone",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 8,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 8.5
+      },
+      "benchmark": "Crit commons in leading roguelikes give a plain chance and one visible reward; this does both.",
+      "evidence": [
+        "node server/game/lab.js item notched_whetstone 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "62% of mirrored fights won. The speed burst was up 9 s of a 20 s fight.",
+      "improve": [
+        "works: the 12% burst uses the same speed status as Trail Boots and Lucky Lockpick, and only the strongest counts (0.07 + 0.12 measured as 0.12). Add the bonuses, or say \"does not add up with other speed bursts\".",
+        "fun/distinct: give the crit something the player times, for example the next dodge within 2 s of a crit goes 20% further."
+      ]
+    },
+    {
+      "id": "item/ember_vial",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 7.5,
+        "clarity": 7,
+        "balance": 8.5,
+        "works": 9
+      },
+      "benchmark": "Genre-leading burn commons state the damage of the burn.",
+      "evidence": [
+        "node server/game/lab.js item ember_vial 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "64% won, 9 s of burn in a 10 s crowd scene.",
+      "improve": [
+        "clarity: the text never says how strong the fire is. Measured 95% base damage over 3 s; write \"ignite for 95% damage over 3s\".",
+        "distinct: on Cinder it shares the burn her bolt already applies, so the item mostly raises a number. Let a second ignite on a burning target flare for 40% damage at once.",
+        "fun: add the flare above so each proc is seen."
+      ]
+    },
+    {
+      "id": "item/trail_boots",
+      "type": "item",
+      "criteria": {
+        "fun": 7.5,
+        "distinct": 7.5,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 8.5
+      },
+      "benchmark": "Movement commons in the genre are liked because you feel them; +7% is under what most players notice.",
+      "evidence": [
+        "node server/game/lab.js item trail_boots 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "Speed goes 7.0 to 7.49, and the extra 7% starts 4 s after fighting.",
+      "improve": [
+        "fun: raise the out-of-combat part to 14% so crossing the 1024 m island visibly changes.",
+        "distinct: tie it to the terrain or storm, for example no slowdown in water or while outside the circle.",
+        "works: its speed status is replaced by, not added to, Whetstone and Lockpick bursts."
+      ]
+    },
+    {
+      "id": "item/field_ration",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 8.5,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9
+      },
+      "benchmark": "Comparable to delayed-heal commons in top roguelikes.",
+      "evidence": [
+        "node server/game/lab.js item field_ration 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "Nothing at 1.9 s, 8.5 health (5%) right after 2 s, 4 s cooldown honoured. Tier-2 camp finished at 97% health instead of 91%.",
+      "improve": [
+        "fun: show the pending bite as a ghost segment on the health bar so the player can play around the 2 s.",
+        "distinct: let it also trigger once when leaving combat.",
+        "balance: x3 wins 84%; fine for one stack, watch duels."
+      ]
+    },
+    {
+      "id": "item/gold_tooth",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 8,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "Economy commons of the genre.",
+      "evidence": [
+        "node server/game/lab.js item gold_tooth 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/m3.mjs"
+      ],
+      "good": "100 gold becomes 120, kills heal 2%, and it is correctly kept out of duels.",
+      "improve": [
+        "fun: make the pickup visible, for example every 10th kill drops a gold tooth worth 10.",
+        "distinct: overlaps Lucky Lockpick as an economy common; keep the kill side as its identity.",
+        "balance: 20% of a tier-1 camp is about 5 gold, so it needs four camps to pay for its own 25 gold chest; try 25%."
+      ]
+    },
+    {
+      "id": "item/iron_scale",
+      "type": "item",
+      "criteria": {
+        "fun": 7.5,
+        "distinct": 8.5,
+        "clarity": 7.5,
+        "balance": 5.5,
+        "works": 8
+      },
+      "benchmark": "Flat-armour commons elsewhere scale against small hits too, but the base numbers there are ten times larger.",
+      "evidence": [
+        "node server/game/lab.js item iron_scale 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/misc.mjs"
+      ],
+      "good": "Works exactly as a flat 2 with a floor of 1.",
+      "improve": [
+        "balance: base hits here are only 4 to 20, so 2 is huge. A Rivet nail (4.3) drops to 2.3, with two stacks to 1.0. Rivet mirrors were won 100% of the time, three stacks win 97% overall. Cap the reduction at 25% of the hit per stack, 50% in total.",
+        "clarity: \"every hit\" is wrong, damage over time and the storm are not reduced (a 5 damage tick took 5). Say \"every direct hit\".",
+        "works: decide whether multi-hit abilities should be hurt this much more than single hits.",
+        "fun: add a small spark and clank so the player notices it working."
+      ]
+    },
+    {
+      "id": "item/quick_band",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 8,
+        "clarity": 9,
+        "balance": 7.5,
+        "works": 9.5
+      },
+      "benchmark": "Attack-speed commons are always popular; the ability link here is a nice twist.",
+      "evidence": [
+        "node server/game/lab.js item quick_band 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16"
+      ],
+      "good": "24 casts instead of 21 in 10 s and the 15% part was up 82% of the time.",
+      "improve": [
+        "balance: 74% won, 88-90% for Rivet and Nyx. That beats ten of the eleven rares. Go to 8% plus 12%.",
+        "fun: tint the primary attack trail while the 3 s bonus runs.",
+        "distinct: shares its bonus slot with Overclock Core, so the two do not add up; make them add."
+      ]
+    },
+    {
+      "id": "item/rime_bead",
+      "type": "item",
+      "criteria": {
+        "fun": 7,
+        "distinct": 7,
+        "clarity": 7.5,
+        "balance": 8,
+        "works": 9
+      },
+      "benchmark": "Slow-on-hit commons in the genre lead to a payoff such as a freeze.",
+      "evidence": [
+        "node server/game/lab.js item rime_bead 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16"
+      ],
+      "good": "Chill time in a crowd rose from 18.2 to 20.5 s.",
+      "improve": [
+        "clarity: the strength is missing; it is a 30% slow. Write \"slow by 30% for 2s\".",
+        "distinct: Frost Lantern, Broken Hourglass and two whole kits already chill. Make the third chill on one target a 0.5 s root.",
+        "fun: same change; at present procs are easy to miss.",
+        "balance: near useless for Kestrel and Maren, whose own chills are as strong or stronger. The payoff above fixes that."
+      ]
+    },
+    {
+      "id": "item/cracked_lens",
+      "type": "item",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 8.5,
+        "clarity": 9.5,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "A clean opener item, on a par with the genre.",
+      "evidence": [
+        "node server/game/lab.js item cracked_lens 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16"
+      ],
+      "good": "+25% exactly while the target is above 90%; tier-1 camp cleared in 5.3 s instead of 6.0 s.",
+      "improve": [
+        "fun: a glass-crack sound on the boosted first hit would sell it.",
+        "distinct/balance: 57% won, honest for a common."
+      ]
+    },
+    {
+      "id": "item/thistle_charm",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 8,
+        "clarity": 7.5,
+        "balance": 5.5,
+        "works": 8.5
+      },
+      "benchmark": "Thorns items in shipped games limit reflection per attacker for this reason.",
+      "evidence": [
+        "node server/game/lab.js item thistle_charm 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "35% base damage back at 10 m, nothing at 13 m, as written.",
+      "improve": [
+        "balance: 75% won overall as a common, 100% in Rivet mirrors and 42% for Kestrel. Rapid weapons trigger it five times a second. Use one reflection per attacker every 0.6 s and raise it to 60%.",
+        "clarity: a hidden 0.2 s cooldown exists and damage over time never triggers it; state the new cooldown.",
+        "fun/distinct: with fewer, larger spikes each one can have its own effect.",
+        "works: also note that turrets are ignored."
+      ]
+    },
+    {
+      "id": "item/scholars_quill",
+      "type": "item",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 9,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "Rare to see XP matter mid-match in this genre; good fit.",
+      "evidence": [
+        "node server/game/lab.js item scholars_quill 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "40 XP becomes 46, and the level heal arrives on top of the normal 12% (37% in all). Not offered in duels.",
+      "improve": [
+        "fun: flash the level-up heal in the item colour.",
+        "balance: strongest early; perfectly fine for a common."
+      ]
+    },
+    {
+      "id": "item/lucky_lockpick",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9,
+        "clarity": 8.5,
+        "balance": 8.5,
+        "works": 9
+      },
+      "benchmark": "Turns looting into a fight opener; few games in the genre do that.",
+      "evidence": [
+        "node server/game/lab.js item lucky_lockpick 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "Refund 5 of 25 gold, 25% damage and speed for 8 s right after the chest.",
+      "improve": [
+        "clarity: stacks raise only the refund (20/40/60%, then stop) and not the 25% bonus. Add \"(refund +20% per stack, up to 60%)\".",
+        "balance: consider +4 s per extra stack so the second copy is felt."
+      ]
+    },
+    {
+      "id": "item/stone_heart",
+      "type": "item",
+      "criteria": {
+        "fun": 7,
+        "distinct": 7.5,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "Plain health commons are accepted as filler; the best ones add a reason to be glad.",
+      "evidence": [
+        "node server/game/lab.js item stone_heart 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16"
+      ],
+      "good": "+9% health measured, 62% won.",
+      "improve": [
+        "fun: everybody already recovers 1.8% per second after about 7 s of rest, so the second half only doubles that 1 s sooner. Replace it with something felt, for example \"the first hit after 6s of rest is halved\".",
+        "distinct: same replacement; today it is a smaller Titan Engine.",
+        "balance: fine as is."
+      ]
+    },
+    {
+      "id": "item/storm_conduit",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 8.5,
+        "clarity": 8.5,
+        "balance": 8.5,
+        "works": 8.5
+      },
+      "benchmark": "Chain-lightning rares are the crowd favourite of the genre; this is close to that level.",
+      "evidence": [
+        "node server/game/lab.js item storm_conduit 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "Three targets at one stack, five at three, 60% each. Tier-1 camp in 4.2 s instead of 6.0 s, 69% won in 1v1.",
+      "improve": [
+        "works/balance: with one enemy in reach the 2nd and 3rd stack do nothing (69% won with one stack and with three). Add +20% arc damage per stack.",
+        "distinct: in a duel it is a plain damage proc.",
+        "clarity: say that the enemy you hit can be the first one struck when nobody else is near."
+      ]
+    },
+    {
+      "id": "item/leech_fang",
+      "type": "item",
+      "criteria": {
+        "fun": 7,
+        "distinct": 8,
+        "clarity": 9.5,
+        "balance": 7.5,
+        "works": 9.5
+      },
+      "benchmark": "Life-steal rares usually have a visible moment; flat 5% has none.",
+      "evidence": [
+        "node server/game/lab.js item leech_fang 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16"
+      ],
+      "good": "28 healed from 561 damage: exactly 5%.",
+      "improve": [
+        "balance: 56% won, below eight commons. Raise to 8% or give it overheal.",
+        "fun: turn healing above full health into barrier, up to 10% of maximum health.",
+        "distinct: the overheal also separates it from Oathbreaker Seal."
+      ]
+    },
+    {
+      "id": "item/coil_spring",
+      "type": "item",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 9.5,
+        "clarity": 9.5,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "Extra jumps are a staple that every movement shooter player wants.",
+      "evidence": [
+        "node server/game/lab.js item coil_spring 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16"
+      ],
+      "good": "One air jump and 8% jump speed, checked by the movement validator as legal.",
+      "improve": [
+        "fun: a small shock ring on the air jump that nudges enemies would lift it further.",
+        "balance: my fights barely use height, so 51% won understates it."
+      ]
+    },
+    {
+      "id": "item/funeral_powder",
+      "type": "item",
+      "criteria": {
+        "fun": 9.5,
+        "distinct": 8.5,
+        "clarity": 9,
+        "balance": 6.5,
+        "works": 9
+      },
+      "benchmark": "Explode-on-kill is the most loved effect of the genre, and it feels right here.",
+      "evidence": [
+        "node server/game/lab.js item funeral_powder 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duelpool.mjs"
+      ],
+      "good": "Kills in the finishing scene went from 9 to 20; tier-2 camp in 12.3 s instead of 16.1 s.",
+      "improve": [
+        "balance: it is offered in 1v1 duels, where the only kill ends the round, so it does nothing at all. Win rate was identical to no item in all 288 fights. Mark it br:true, or explode when the enemy first drops below 50% health.",
+        "distinct: close to Cinder's mastery; a different explosion colour would help."
+      ]
+    },
+    {
+      "id": "item/second_wind",
+      "type": "item",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 8.5,
+        "clarity": 8.5,
+        "balance": 8,
+        "works": 9.5
+      },
+      "benchmark": "Low-health safety nets of the genre.",
+      "evidence": [
+        "node server/game/lab.js item second_wind 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "30.6% restored in 3 s once below 35%.",
+      "improve": [
+        "clarity: write the stack effect as numbers (40 s, 27 s, 20 s).",
+        "balance: 78% won, 94% for Warden and Rivet; 25% healing would sit better among rares.",
+        "fun/distinct: a short speed burst while it runs would create an escape moment."
+      ]
+    },
+    {
+      "id": "item/glass_compass",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9,
+        "clarity": 9.5,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "Rewards using the kit; the level of the better skill-linked items.",
+      "evidence": [
+        "node server/game/lab.js item glass_compass 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "Two primaries at +45% for 6 s after the utility, refreshed rather than hoarded.",
+      "improve": [
+        "balance: 60% won; strong for burst characters, mild for Rivet whose nails are 36% each. Consider \"for 0.8s of firing\" for rapid primaries."
+      ]
+    },
+    {
+      "id": "item/frost_lantern",
+      "type": "item",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 9,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 7
+      },
+      "benchmark": "Damage auras elsewhere stop at walls.",
+      "evidence": [
+        "node server/game/lab.js item frost_lantern 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/misc.mjs"
+      ],
+      "good": "Chilled the crowd all the time instead of half of it, +24% damage in a crowd.",
+      "improve": [
+        "works: it hurts enemies through solid rock (6.6 damage in 2 s with no line of sight). Test line of sight as burst() does.",
+        "works: it damages an invisible Nyx within 8 m (9.8 in 3 s), so her special fails against anyone carrying this. Skip hidden targets.",
+        "fun: draw a thin 8 m frost ring so both sides can play around it.",
+        "balance: useful from close range only; good trade-off."
+      ]
+    },
+    {
+      "id": "item/spare_coil",
+      "type": "item",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 8.5,
+        "clarity": 9.5,
+        "balance": 6.5,
+        "works": 9.5
+      },
+      "benchmark": "Extra-charge items are reliable favourites.",
+      "evidence": [
+        "node server/game/lab.js item spare_coil 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit2.mjs"
+      ],
+      "good": "A second secondary at once: 180% to 540% for Warden's hammer, 210% to 420% for Rivet's grenade per opening.",
+      "improve": [
+        "balance: 98% won for Nyx against 46% for Kestrel. Six stacking needles at once decide the fight. Cap venom stacks per throw, or let the extra charge deal 70%.",
+        "fun/distinct: show the second charge on the weapon, not only in the bar."
+      ]
+    },
+    {
+      "id": "item/hunters_tally",
+      "type": "item",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 9,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "A clear counting mechanic, at genre level.",
+      "evidence": [
+        "node server/game/lab.js item hunters_tally 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16"
+      ],
+      "good": "20% extra damage taken for 4 s on every 5th hit; up 80% of the time in a long fight.",
+      "improve": [
+        "fun: put a five-notch counter beside the crosshair.",
+        "balance: 90% for Rivet, who gets five hits in a second; counting nails as half would even it out."
+      ]
+    },
+    {
+      "id": "item/red_ledger",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 7.5,
+        "clarity": 7,
+        "balance": 8.5,
+        "works": 9
+      },
+      "benchmark": "Bleed-on-crit items in the genre state the damage.",
+      "evidence": [
+        "node server/game/lab.js item red_ledger 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "69% won; bleed ran 12 s of a 20 s fight and stacks up to 8 times.",
+      "improve": [
+        "clarity: no number for the bleed. One stack did 65% over 3 s; write \"bleeding for 65% damage over 3s, stacking\".",
+        "distinct: third plain damage-over-time or crit item beside Ember Vial and Whetstone. Let a bleeding enemy leave a trail that is visible for 3 s, which suits a hunt.",
+        "fun: same change."
+      ]
+    },
+    {
+      "id": "item/bulwark_plate",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 8.5,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9
+      },
+      "benchmark": "Out-of-combat shields are standard and well liked.",
+      "evidence": [
+        "node server/game/lab.js item bulwark_plate 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "Barrier of 14% up after 5 to 6 s, kept up while at rest.",
+      "improve": [
+        "fun: give the break a short knock-back or sound so losing it is a moment.",
+        "distinct/balance: my fights start with instant contact, so 50% won undervalues it; camp health went from 91% to 97%."
+      ]
+    },
+    {
+      "id": "item/mirror_mask",
+      "type": "item",
+      "criteria": {
+        "fun": 8.5,
+        "distinct": 9,
+        "clarity": 8,
+        "balance": 7.5,
+        "works": 9
+      },
+      "benchmark": "Block-and-reflect items in shipped games ignore scratches.",
+      "evidence": [
+        "node server/game/lab.js item mirror_mask 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/misc.mjs"
+      ],
+      "good": "A 40 damage hit was cancelled and 100% base damage went back.",
+      "improve": [
+        "balance/fun: a 3 damage nail uses it up and the next 60 damage hit lands in full, while in slow weapon mirrors (Nyx) it wins 100%. Ignore hits under 4% of maximum health.",
+        "clarity: hits under 2 and damage over time already pass through, and stacks shorten the 9 s; say both."
+      ]
+    },
+    {
+      "id": "item/echo_bell",
+      "type": "item",
+      "criteria": {
+        "fun": 5,
+        "distinct": 9,
+        "clarity": 4.5,
+        "balance": 4,
+        "works": 2.5
+      },
+      "benchmark": "Double-cast items are among the most exciting in the genre, when they add something.",
+      "evidence": [
+        "node server/game/lab.js item echo_bell 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit2.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/misc2.mjs"
+      ],
+      "good": "Works as written for Arrowfall (17.9x to 25.9x), Firestorm (22.3x to 31.2x) and the first turret.",
+      "improve": [
+        "works: for four of eight specials the 45% copy REPLACES the original. Titanfall 12.7x to 5.6x, Pyreheart 23.4x to 12.6x, Tidespring healing 127 to 63, Oath Banner healing 66 to 33. castLeap overwrites p.dash, castBuff removes the running aura and spawnDeploy removes the oldest at max 1.",
+        "works: on Vanish it only adds 0.3 s. Give stealth its own echo, for example a 1.5 s second Vanish when it ends.",
+        "fix: for leaps repeat only the landing blast after 0.35 s; for auras and single deployables run both side by side or add 45% to the original.",
+        "clarity: the promise \"cast a second time\" is false for five specials; comment in repeatCast says movement is not repeated, but it is.",
+        "balance/fun: today picking an epic can halve your special. Retest after the fix."
+      ]
+    },
+    {
+      "id": "item/seeker_hive",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 8.5,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "Homing-missile items are a genre highlight and this one behaves the same way in quality.",
+      "evidence": [
+        "node server/game/lab.js item seeker_hive 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16"
+      ],
+      "good": "160% per seeker, 76% won, extra kills in the finishing scene.",
+      "improve": [
+        "distinct: a different launch pattern at two or more stacks would add identity.",
+        "balance: Rivet and Nyx reach 90%; proc weighting for fast weapons could drop a little."
+      ]
+    },
+    {
+      "id": "item/gravity_pearl",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9.5,
+        "clarity": 8,
+        "balance": 6.5,
+        "works": 9
+      },
+      "benchmark": "Pull effects make on-kill builds sing; quality is there in camps.",
+      "evidence": [
+        "node server/game/lab.js item gravity_pearl 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duelpool.mjs"
+      ],
+      "good": "Enemies dragged 22 m in total and exposed for 23 s, kills 9 to 16.",
+      "improve": [
+        "balance: a dead card in 1v1 duels, where it is offered as an epic: win rate equal to no item in all 288 fights. Mark br:true or open the well under the enemy when they fall below 50% health.",
+        "clarity: the well also deals 40% per second and has a 1.5 s cooldown; say so, and give the 20% exposure."
+      ]
+    },
+    {
+      "id": "item/overclock_core",
+      "type": "item",
+      "criteria": {
+        "fun": 9.5,
+        "distinct": 8.5,
+        "clarity": 9.5,
+        "balance": 6.5,
+        "works": 9.5
+      },
+      "benchmark": "Snowball epics like this are what players remember.",
+      "evidence": [
+        "node server/game/lab.js item overclock_core 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duelpool.mjs"
+      ],
+      "good": "33 casts instead of 21 while finishing enemies; tier-2 camp in 11.6 s instead of 16.1 s, the best epic there.",
+      "improve": [
+        "balance: does nothing in 1v1 duels but is drafted there. From round 5 about 37% of item drafts contain at least one of the three on-kill duds. Mark br:true or let a third crit count as a kill in duels.",
+        "distinct: its attack speed does not add to Quick Band's; make them add."
+      ]
+    },
+    {
+      "id": "item/gilded_idol",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9.5,
+        "clarity": 9.5,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "Save-or-spend tension on a par with the best economy items.",
+      "evidence": [
+        "node server/game/lab.js item gilded_idol 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "+10% at 80 gold, +30% at 240 and above.",
+      "improve": [
+        "balance: 240 gold is reached only after about six minutes by survivors; +1% per 6 gold would let it matter earlier."
+      ]
+    },
+    {
+      "id": "item/static_mantle",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9.5,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9
+      },
+      "benchmark": "Movement-charged damage fits this game and feels its own.",
+      "evidence": [
+        "node server/game/lab.js item static_mantle 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/misc.mjs"
+      ],
+      "good": "A strike every 24 to 29 m on the move, 180% each; two are banked when nobody is near.",
+      "improve": [
+        "clarity: mention that at most two strikes are stored.",
+        "balance: 50% for Nyx but 83% for Maren; short fights starve it. 20 m would help.",
+        "works: strikes are only tested once per second, so they lag up to 1 s behind the movement."
+      ]
+    },
+    {
+      "id": "item/undying_ember",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 8.5,
+        "clarity": 9.5,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "Second-life legendaries are a genre classic; this has a strong moment.",
+      "evidence": [
+        "node server/game/lab.js item undying_ember 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "50% health, 1.5 s immunity, 250% burst, one stack used. Also saves from the storm and from Void Crown.",
+      "improve": [
+        "distinct: a familiar idea; the burst could leave burning ground where you should have died.",
+        "balance: 98% of single fights, acceptable because it is spent."
+      ]
+    },
+    {
+      "id": "item/twin_moon",
+      "type": "item",
+      "criteria": {
+        "fun": 9.5,
+        "distinct": 9,
+        "clarity": 9.5,
+        "balance": 9,
+        "works": 9.5
+      },
+      "benchmark": "As good as the best legendaries of the genre: simple, visible, works with every weapon.",
+      "evidence": [
+        "node server/game/lab.js item twin_moon 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit2.mjs"
+      ],
+      "good": "Extra damage of 32% to 51% on all eight primaries, tier-2 camp in 11.0 s, 86% won.",
+      "improve": []
+    },
+    {
+      "id": "item/titan_engine",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9,
+        "clarity": 9,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "A tank legendary with a clear moment.",
+      "evidence": [
+        "node server/game/lab.js item titan_engine 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "155 to 209 health, 220% shockwave in 6 m, once every 3 s.",
+      "improve": [
+        "balance: 100% for three characters in mirrors; 30% health would still be exciting."
+      ]
+    },
+    {
+      "id": "item/void_crown",
+      "type": "item",
+      "criteria": {
+        "fun": 9,
+        "distinct": 9,
+        "clarity": 6.5,
+        "balance": 7,
+        "works": 9
+      },
+      "benchmark": "Execute legendaries in shipped games name their exceptions.",
+      "evidence": [
+        "node server/game/lab.js item void_crown 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "Culls players even through 80 barrier; kills in the finishing scene 9 to 27.",
+      "improve": [
+        "clarity: the Warlord is immune and the text says \"instantly finish enemies\". Write \"(not the Warlord)\" or deal 13% to bosses once.",
+        "balance: 69% won in 1v1, less than the commons Iron Scale, Thistle Charm and Quick Band. Raise to 18%, or make a cull reset the primary and heal 10%."
+      ]
+    },
+    {
+      "id": "item/broken_hourglass",
+      "type": "item",
+      "criteria": {
+        "fun": 8,
+        "distinct": 8,
+        "clarity": 8.5,
+        "balance": 6.5,
+        "works": 9
+      },
+      "benchmark": "Cooldown legendaries usually reshape a whole fight.",
+      "evidence": [
+        "node server/game/lab.js item broken_hourglass 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "25% shorter cooldowns and a 50% slow for 4 s in 14 m, as written.",
+      "improve": [
+        "balance: 63% won, under five commons; a 22 s special still comes back only every 16.5 s. Also refund 30% of the other cooldowns when the special is used, or go to 35%.",
+        "fun: the slow is its big moment but is just another chill. Freeze enemy projectiles inside the 14 m for 1 s.",
+        "distinct: same change.",
+        "clarity: \"-25% cooldowns\" leaves out that the primary is not affected."
+      ]
+    },
+    {
+      "id": "item/oathbreaker_seal",
+      "type": "item",
+      "criteria": {
+        "fun": 9.5,
+        "distinct": 9,
+        "clarity": 8.5,
+        "balance": 8.5,
+        "works": 9.5
+      },
+      "benchmark": "High-risk legendaries of this quality carry whole builds.",
+      "evidence": [
+        "node server/game/lab.js item oathbreaker_seal 1",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duel.mjs <part> 2 48 1 (mirrored 1v1, 288 fights per item, baseline 49%, about 3 points of noise)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/camp.mjs <part> 2 16",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/unit.mjs"
+      ],
+      "good": "+19% damage at 75% health, +38% at half, +60% from 20% down; healing up to 11%.",
+      "improve": [
+        "clarity: say that the damage bonus is complete at 20% health.",
+        "balance: 90% won, right for a legendary."
+      ]
+    },
+    {
+      "id": "enemy/gloop",
+      "type": "enemy",
+      "criteria": {
+        "threat": 6.5,
+        "readability": 9,
+        "variety": 8.5,
+        "works": 9
+      },
+      "benchmark": "First enemies of leading roguelikes still catch a careless walker now and then.",
+      "evidence": [
+        "node server/game/lab.js monster gloop",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob.mjs (30 s x 6 seeds, target still / walking / strafing; camp clears for 4 characters)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob2.mjs (telegraphs, sniping, leash)"
+      ],
+      "good": "Leaps land within 0.1 m of the ring shown a second earlier. Soft: 2.0 damage per second on a still target.",
+      "improve": [
+        "threat: 0% to 2% of leaps hit anyone who keeps walking, so it is scenery. Aim the ring 35% ahead of the target's movement, keep the 5 damage.",
+        "variety: split into two half-size Gloops on death once the match is past minute 3."
+      ]
+    },
+    {
+      "id": "enemy/stalker",
+      "type": "enemy",
+      "criteria": {
+        "threat": 5.5,
+        "readability": 7.5,
+        "variety": 7,
+        "works": 6.5
+      },
+      "benchmark": "Pack hunters elsewhere close the gap and force a dodge.",
+      "evidence": [
+        "node server/game/lab.js monster stalker",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob.mjs (30 s x 6 seeds, target still / walking / strafing; camp clears for 4 characters)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob2.mjs (telegraphs, sniping, leash)"
+      ],
+      "good": "Fast (7.4 m/s) and arrives in packs.",
+      "improve": [
+        "threat: it roots itself for 0.4 s and then swings 2.3 m, so 0% to 1% of attacks hit a moving player. Add a 3.5 m lunge at the end of the wind-up.",
+        "works: the text promises a lunge \"at ankles\"; there is none, the only effect sent is a swing.",
+        "readability: melee wind-ups send no telegraph effect; add an eye flash or a short growl at the start.",
+        "variety: let the second stalker of a pack wait and strike from behind, 0.5 s after the first."
+      ]
+    },
+    {
+      "id": "enemy/spitter",
+      "type": "enemy",
+      "criteria": {
+        "threat": 7.5,
+        "readability": 8.5,
+        "variety": 8.5,
+        "works": 9
+      },
+      "benchmark": "Ranged fodder of the genre.",
+      "evidence": [
+        "node server/game/lab.js monster spitter",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob.mjs (30 s x 6 seeds, target still / walking / strafing; camp clears for 4 characters)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob2.mjs (telegraphs, sniping, leash)"
+      ],
+      "good": "Keeps 12 m, leads its shot on purpose too little, and the poison halves healing.",
+      "improve": [
+        "threat: 3% to 10% hit rate on moving targets. Lead by 0.65 instead of 0.45, or leave a 1.5 m puddle for 2 s where the glob lands.",
+        "readability: no telegraph effect for the shot; swell the sac and add a sound at the start of the 0.55 s.",
+        "variety: the puddle would also give it area denial, which no small monster has."
+      ]
+    },
+    {
+      "id": "enemy/wisp",
+      "type": "enemy",
+      "criteria": {
+        "threat": 8.5,
+        "readability": 8,
+        "variety": 8.5,
+        "works": 9
+      },
+      "benchmark": "Orbiting ranged enemies in good action games feel like this.",
+      "evidence": [
+        "node server/game/lab.js monster wisp",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob.mjs (30 s x 6 seeds, target still / walking / strafing; camp clears for 4 characters)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob2.mjs (telegraphs, sniping, leash)"
+      ],
+      "good": "Circles, shoots three-flame fans, lands 46% to 71% on moving players for just 4 damage. This is the \"attacks but does not hurt much\" the owner asked for.",
+      "improve": [
+        "readability: 0.45 s and no telegraph effect; flare the flame to double size during the wind-up.",
+        "threat/variety: reverse the circling direction right after each volley to break habits."
+      ]
+    },
+    {
+      "id": "enemy/golem",
+      "type": "enemy",
+      "criteria": {
+        "threat": 8.5,
+        "readability": 8.5,
+        "variety": 8.5,
+        "works": 7.5
+      },
+      "benchmark": "Mini-bosses in shipped games answer players who stay out of range.",
+      "evidence": [
+        "node server/game/lab.js monster golem",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob.mjs (30 s x 6 seeds, target still / walking / strafing; camp clears for 4 characters)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob2.mjs (telegraphs, sniping, leash)"
+      ],
+      "good": "12 of 12 slams showed their ring for 0.85 s; 12 damage hurts but forgives; rock throw covers mid range.",
+      "improve": [
+        "works: from 45 m or more a level 6 Kestrel killed it in 11 s and took 0 damage; it walks back and forth at its leash. While returning, make it immune or give 60% damage reduction, and keep the 20% healing.",
+        "readability: the rock throw sends no telegraph; show the landing spot for the 0.8 s.",
+        "variety/threat: below 50% health, let the slam be followed by a second ring."
+      ]
+    },
+    {
+      "id": "enemy/warlord",
+      "type": "enemy",
+      "criteria": {
+        "threat": 7.5,
+        "readability": 8.5,
+        "variety": 9.5,
+        "works": 7
+      },
+      "benchmark": "World bosses in battle royales draw several teams and cannot be cheesed.",
+      "evidence": [
+        "node server/game/lab.js monster warlord",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob.mjs (30 s x 6 seeds, target still / walking / strafing; camp clears for 4 characters)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob2.mjs (telegraphs, sniping, leash)"
+      ],
+      "good": "Four attacks, reinforcements under 70% health, and the 20 m slam shows its ring for 1 s. Sensible hits of 7 to 16.",
+      "improve": [
+        "works: from 60 m a level 6 Kestrel killed it alone in 72 s without taking any damage, for 130 gold and access to the legendary chest. Protect it while it returns and let it throw at targets up to 60 m.",
+        "threat: soloing a full shrine at level 8 killed my player in 80% to 100% of tries for three characters, mostly through the four guards and summoned stalkers. Drop the guards from 4 to 3 before minute 4.",
+        "readability: the five-shot shockwave fan has no telegraph; draw the 60 degree cone for the 0.7 s."
+      ]
+    },
+    {
+      "id": "achievement/warden_ach0",
+      "type": "achievement",
+      "criteria": {
+        "fun": 7,
+        "clarity": 7,
+        "works": 7.5,
+        "balance": 6
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Teaches the wide hammer arc and unlocks Quakefist.",
+      "improve": [
+        "balance: done in the first camp; one tier-1 camp gave exactly 4 in all runs. Ask for 5 in one swing, or 3 players or monsters stunned by one Titanfall.",
+        "clarity/works: \"a single attack\" also counts item blasts. Titan Engine reached 4 with no button pressed. Pass the ability slot to multiHit and ignore slot -1.",
+        "fun: aim it at the special instead of the primary."
+      ]
+    },
+    {
+      "id": "achievement/warden_ach1",
+      "type": "achievement",
+      "criteria": {
+        "fun": 8,
+        "clarity": 9,
+        "works": 8.5,
+        "balance": 8.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "About 0.8 per won brawl and 0 to 2 per match: five to ten matches, and it teaches staying close.",
+      "improve": [
+        "fun: \"from within 6 metres\" suits the chain hook it unlocks; add progress on the result screen.",
+        "works: counts knock-downs, so in squads a revived enemy counts twice; count final eliminations.",
+        "balance: fine."
+      ]
+    },
+    {
+      "id": "achievement/warden_ach2",
+      "type": "achievement",
+      "criteria": {
+        "fun": 6.5,
+        "clarity": 7.5,
+        "works": 7,
+        "balance": 4.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "The theme fits the Bastion it unlocks.",
+      "improve": [
+        "balance: the basic kit gives no barrier at all; 7 of 9 Wardens ended on 0. It depends on one lucky item or upgrade. Use \"take 1500 damage in one match\" (damageTaken exists).",
+        "works: with Bulwark Plate it completes in 67 s of standing still, because the draining barrier is topped up each second. Count only barrier that absorbed damage.",
+        "clarity: the player is not told where barrier comes from.",
+        "fun: same change makes it about standing your ground."
+      ]
+    },
+    {
+      "id": "achievement/warden_ach3",
+      "type": "achievement",
+      "criteria": {
+        "fun": 9,
+        "clarity": 9,
+        "works": 8.5,
+        "balance": 7
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Usurping three bosses is a proper Warden goal and unlocks a fitting banner.",
+      "improve": [
+        "balance: only the last hit counts, so a teammate or passer-by can take it after a long fight, and solo attempts at level 8 mostly died. Credit everyone who dealt 15% of the damage.",
+        "works: 0 of 9 Wardens got one in the sampled match (last-hit rule again)."
+      ]
+    },
+    {
+      "id": "achievement/kestrel_ach0",
+      "type": "achievement",
+      "criteria": {
+        "fun": 9,
+        "clarity": 9,
+        "works": 5,
+        "balance": 8.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "A real archer moment, measured in 3D, and the arrow reaches 95 m.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Kestrel has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "balance: 45 m is well judged; best in the sample was 14 m by crude computer players, my own scripted sniping hit at 60 m."
+      ]
+    },
+    {
+      "id": "achievement/kestrel_ach1",
+      "type": "achievement",
+      "criteria": {
+        "fun": 5.5,
+        "clarity": 9.5,
+        "works": 5,
+        "balance": 7
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Perfectly clear.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Kestrel has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "fun: a kill counter that says nothing about Kestrel. Make it \"defeat 25 monsters from more than 30 metres\".",
+        "balance: 0 to 41 per match, median 6, so ten or more matches of plain grinding."
+      ]
+    },
+    {
+      "id": "achievement/kestrel_ach2",
+      "type": "achievement",
+      "criteria": {
+        "fun": 9,
+        "clarity": 8.5,
+        "works": 5,
+        "balance": 7.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Best fit of the set: teaches jumping and shooting.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Kestrel has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "clarity: say that any moment off the ground counts, including Windstep off a ledge.",
+        "balance: 0 in the sample, about 0.4 per duel won with random hops; 3 instead of 5 would keep it a challenge and not a chore."
+      ]
+    },
+    {
+      "id": "achievement/kestrel_ach3",
+      "type": "achievement",
+      "criteria": {
+        "fun": 5,
+        "clarity": 9,
+        "works": 5,
+        "balance": 6
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Simple to understand.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Kestrel has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "fun: rewards running in circles, and the longest traveller in the sample managed 2580 m. Use \"deal damage within 2s of 40 dashes\" instead.",
+        "balance: at sprint speed this needs over 4 minutes of non-stop running in a match of at most 9 minutes."
+      ]
+    },
+    {
+      "id": "achievement/cinder_ach0",
+      "type": "achievement",
+      "criteria": {
+        "fun": 6.5,
+        "clarity": 8,
+        "works": 8.5,
+        "balance": 7.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Unlocks Flame Lash, which continues the same idea.",
+      "improve": [
+        "fun: it fills up by playing normally. Make it \"have 5 enemies burning at once\".",
+        "clarity: say that burns count and direct fire hits do not (Firestorm pulses are not included).",
+        "balance: 22 to 352 per match, so five to fifteen matches.",
+        "works: poison and bleed from items count as well."
+      ]
+    },
+    {
+      "id": "achievement/cinder_ach1",
+      "type": "achievement",
+      "criteria": {
+        "fun": 9,
+        "clarity": 9,
+        "works": 8.5,
+        "balance": 9
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Exciting, clear, and reached by 2 of 8 in one match.",
+      "improve": [
+        "works: knock-downs count, so in squads downing the same player twice is enough; use different victims."
+      ]
+    },
+    {
+      "id": "achievement/cinder_ach2",
+      "type": "achievement",
+      "criteria": {
+        "fun": 9,
+        "clarity": 9,
+        "works": 9,
+        "balance": 8.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Name, risk and reward fit; 4 of 8 made progress in one match.",
+      "improve": [
+        "balance: 0.3 per won duel, so about five sessions; good."
+      ]
+    },
+    {
+      "id": "achievement/cinder_ach3",
+      "type": "achievement",
+      "criteria": {
+        "fun": 6.5,
+        "clarity": 9,
+        "works": 9,
+        "balance": 6.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Clear and works.",
+      "improve": [
+        "balance: the island starts with 202 to 265 monsters for 50 players, about five each. Best of 8 was 28, median 7. Use 18 in one match.",
+        "fun: tie it to fire, for example \"clear 4 camps in one match without a monster surviving 12s\"."
+      ]
+    },
+    {
+      "id": "achievement/rivet_ach0",
+      "type": "achievement",
+      "criteria": {
+        "fun": 7.5,
+        "clarity": 8.5,
+        "works": 5,
+        "balance": 6.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Asks you to use the gadget, as it should.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Rivet has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "balance: one turret kill per tier-1 camp, 0 to 1 per match in the sample. 40 means twenty or more matches; use 20.",
+        "clarity: name the turret, since it is the only deployable he has now.",
+        "fun: \"3 kills with one turret\" would be livelier."
+      ]
+    },
+    {
+      "id": "achievement/rivet_ach1",
+      "type": "achievement",
+      "criteria": {
+        "fun": 8,
+        "clarity": 9,
+        "works": 5,
+        "balance": 7
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Sends the player round the map.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Rivet has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "balance: there are only 3.3 chests per player; the best Rivet opened 4. Use 6.",
+        "fun: fits Rivet; \"including one Large Chest\" would add a goal."
+      ]
+    },
+    {
+      "id": "achievement/rivet_ach2",
+      "type": "achievement",
+      "criteria": {
+        "fun": 5,
+        "clarity": 9.5,
+        "works": 5,
+        "balance": 5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Very clear.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Rivet has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "balance: 0 to 100 gold spent per match in the sample; 2500 is 25 matches or more. Use 900.",
+        "fun: overlaps Safecracker. Replace with \"open a Legendary Chest\"."
+      ]
+    },
+    {
+      "id": "achievement/rivet_ach3",
+      "type": "achievement",
+      "criteria": {
+        "fun": 7.5,
+        "clarity": 9,
+        "works": 5,
+        "balance": 7
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Points the player at the mini-boss.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Rivet has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "balance: last hit only, 0 of 8 in the sample. Credit anyone who dealt 15% of the damage.",
+        "fun: \"by an explosion\" would earn the name Demolition."
+      ]
+    },
+    {
+      "id": "achievement/nyx_ach0",
+      "type": "achievement",
+      "criteria": {
+        "fun": 5.5,
+        "clarity": 9,
+        "works": 5,
+        "balance": 6.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Clear and progresses everywhere.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Nyx has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "fun: crits are luck, not precision. Use \"5 critical hits in a row\" or hits from behind.",
+        "balance: 4 to 7 per match for crude players, about 3 per camp or duel for mine; ten or more matches."
+      ]
+    },
+    {
+      "id": "achievement/nyx_ach1",
+      "type": "achievement",
+      "criteria": {
+        "fun": 9,
+        "clarity": 9,
+        "works": 5,
+        "balance": 8
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "The assassin fantasy in one sentence; the kill after stealth ran out was counted.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Nyx has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "balance: 0 in the sample but her 120% opener makes it natural; 4 would do."
+      ]
+    },
+    {
+      "id": "achievement/nyx_ach2",
+      "type": "achievement",
+      "criteria": {
+        "fun": 6,
+        "clarity": 9,
+        "works": 5,
+        "balance": 7
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Works by team placement and ignores duels.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Nyx has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "fun: hiding for five minutes completes it, the opposite of \"Knife Edge\". Add \"with at least 3 eliminations\".",
+        "balance: top 20% is 10 of 50 in solo but only 2 of 12 in squads; use top 25% there."
+      ]
+    },
+    {
+      "id": "achievement/nyx_ach3",
+      "type": "achievement",
+      "criteria": {
+        "fun": 8.5,
+        "clarity": 9.5,
+        "works": 5,
+        "balance": 7
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "A proud single-match goal.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Nyx has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "balance: computer-controlled opponents make it easier or harder than planned; 1 of 8 reached even one kill. 4 is safer.",
+        "fun: fine."
+      ]
+    },
+    {
+      "id": "achievement/maren_ach0",
+      "type": "achievement",
+      "criteria": {
+        "fun": 5.5,
+        "clarity": 8,
+        "works": 5,
+        "balance": 7.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Fits her slows.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Maren has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "fun: passive counter. Use \"slow 4 enemies with one Riptide\".",
+        "clarity: only a fresh slow counts, not one that is refreshed; say \"enemies that are not already slowed\".",
+        "balance: 3 to 49 per match."
+      ]
+    },
+    {
+      "id": "achievement/maren_ach1",
+      "type": "achievement",
+      "criteria": {
+        "fun": 6.5,
+        "clarity": 8,
+        "works": 5,
+        "balance": 8
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Matches the healer role; most Marens gained 380 to 540 per match.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Maren has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "fun: her own life steal fills it. Use \"restore 600 health to allies\" and a solo alternative.",
+        "clarity: say that healing yourself counts.",
+        "balance: about four matches; good."
+      ]
+    },
+    {
+      "id": "achievement/maren_ach2",
+      "type": "achievement",
+      "criteria": {
+        "fun": 7.5,
+        "clarity": 8.5,
+        "works": 5,
+        "balance": 8
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "Nudges towards looting; 3 of 8 had it.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Maren has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "clarity: \"at the end of a match\" also means when you are eliminated; say \"when your match ends\".",
+        "fun: \"from 3 different rarities\" would add choice.",
+        "balance: good."
+      ]
+    },
+    {
+      "id": "achievement/maren_ach3",
+      "type": "achievement",
+      "criteria": {
+        "fun": 7,
+        "clarity": 7,
+        "works": 5,
+        "balance": 5.5
+      },
+      "benchmark": "Unlock challenges in leading hero roguelikes teach a playstyle and pay out a new tool.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach.mjs 31 (thresholds, and what 50 players reached in one solo match)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ach2.mjs (rates per camp and per 1v1)"
+      ],
+      "good": "A win should pay out.",
+      "improve": [
+        "works: the trigger is right at and just below the threshold, but it unlocks nothing: Maren has no alternate abilities yet (unlocks is empty). Author the alternate before showing this, or the player finishes it for no reward.",
+        "balance: a 1v1 duel win counts, even against a computer player, while other goals take ten matches. Set mode so that only battle royale counts, or ask for two wins.",
+        "clarity: the text does not say that duels count.",
+        "fun: \"win with a Tidespring standing\" would be hers alone."
+      ]
+    },
+    {
+      "id": "system/storm",
+      "type": "system",
+      "criteria": {
+        "works": 9,
+        "robust": 9,
+        "pacing": 8.5,
+        "fairness": 8.5
+      },
+      "benchmark": "Leading battle royales: readable circles that start soft and end hard.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/storm.mjs (6 seeds, all phases)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/full.mjs solo 5, solo 21, duo 6, squad 8",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duelflow.mjs"
+      ],
+      "good": "Six phases, full close at 526 s in every run. The edge moves at most 5.8 m/s against a 10 m/s sprint, final centres are always on dry land, and time to die outside goes from 61 s to 8 s.",
+      "improve": [
+        "pacing: the warning is sent only when it starts to move; send \"The storm moves in 15 seconds\" too.",
+        "fairness: when two players die to the same storm tick, the first in the player list always loses. Compare remaining health, then damage dealt."
+      ]
+    },
+    {
+      "id": "system/camps",
+      "type": "system",
+      "criteria": {
+        "works": 8,
+        "robust": 7,
+        "pacing": 7.5,
+        "fairness": 8
+      },
+      "benchmark": "Risk and reward camps in hero games punish players who fight from outside.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/mob2.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/world.mjs"
+      ],
+      "good": "Whole camp wakes together, leashes, heals and respawns (100 s, 250 s for shrines) only when nobody is within 45 m. Tier 2 is well judged: 12 to 30 s and 8% to 66% of health.",
+      "improve": [
+        "robust: monsters shot from 45 m or more run between chase and return and die without fighting back (Golem 11 s, Warlord 72 s, 0 damage taken). Make them take 60% less while returning.",
+        "pacing: a tier-1 camp takes 3 to 6 s and 1% to 10% of health at level 1. Add one monster or let half of them arrive 4 s later.",
+        "works/fairness: monsters inside a circle that passes the camp vanish without a sound or reward; let them burn over 2 s."
+      ]
+    },
+    {
+      "id": "system/chests",
+      "type": "system",
+      "criteria": {
+        "works": 9,
+        "robust": 8.5,
+        "pacing": 7.5,
+        "fairness": 8
+      },
+      "benchmark": "Loot games of the genre make opening a chest a small event and a small risk.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/world.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/w2.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/misc.mjs"
+      ],
+      "good": "157 to 186 chests over 40 seeds, all reachable in the five I walked to. Cost, one-time opening, XP and rarity odds are correct.",
+      "improve": [
+        "pacing: about 18 epics and 3.6 legendaries exist per match for 50 players even if every chest is opened, so most players never see either. Give Large Chests 7% legendary and Legendary Chests 45%.",
+        "pacing: opening is instant, so nobody can be caught at it. Use 0.8 s for Large and 2 s for Legendary Chests.",
+        "fairness: contents are one random item with no say. Let Large Chests offer two items to choose from.",
+        "robust: pressing E with 24 of 25 gold gives no reply at all; send a \"need 1 more gold\" event."
+      ]
+    },
+    {
+      "id": "system/levelling",
+      "type": "system",
+      "criteria": {
+        "works": 7,
+        "robust": 9,
+        "pacing": 8,
+        "fairness": 6.5
+      },
+      "benchmark": "Pick-one-of-three upgrades are the heart of the genre; each card should change how you play.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/sys.mjs (19 levels of offers)",
+        "server/game/offers.js"
+      ],
+      "good": "Three different cards every time, one upgrade per tier held to, a new tier always shows a card of it, and play never pauses. Warden's offers move from Tier I to IV as intended.",
+      "improve": [
+        "works: Kestrel, Rivet, Nyx and Maren have no upgrades yet, so each level offers only small stat boosts (Vigor, Tempo...). Four of six characters miss the feature.",
+        "fairness: a Warden or Cinder with 16 ability upgrades meets a Nyx with +8% health cards in the same match. Until the kits exist, give all characters boosts or hide the four.",
+        "pacing: Tier IV needs 2400 XP; solo and duo winners finished at level 9 to 13 and squad winners at 6 to 10. Lower Tier IV to level 9. Levels 18 to 20 give only boosts."
+      ]
+    },
+    {
+      "id": "system/duel",
+      "type": "system",
+      "criteria": {
+        "works": 8,
+        "robust": 8.5,
+        "pacing": 8.5,
+        "fairness": 6.5
+      },
+      "benchmark": "Draft-based 1v1 modes of strong games make sure every card can matter.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duelflow.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/duelpool.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/ties.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/bias3.mjs"
+      ],
+      "good": "Powerup, then item, for both, 25 s limit with automatic pick, bad or foreign picks refused, sides swapped each round, leaver loses. Fights lasted 6 to 21 s and 9 of 14 duels were close.",
+      "improve": [
+        "fairness: Funeral Powder, Gravity Pearl and Overclock Core do nothing here (a kill ends the round). At least one shows up in 18% of drafts in round 1 and 41% in round 7. Mark them br:true.",
+        "fairness: when both die in the same tick the first-listed player always loses to the storm and always wins an equal trade (20 of 20 for all six characters). Replay the round or compare damage.",
+        "works: the opponent's picks are never sent, so nobody can choose a counter. Add the enemy's cards to the round message after both have picked.",
+        "pacing: nothing helps the player who is 0-3 down; give the loser of a round a fourth card."
+      ]
+    },
+    {
+      "id": "system/downed-revive",
+      "type": "system",
+      "criteria": {
+        "works": 6.5,
+        "robust": 6.5,
+        "pacing": 7.5,
+        "fairness": 6.5
+      },
+      "benchmark": "Team battle royales: a revive is a risk that enemies can stop.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/sys.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/full.mjs squad 8"
+      ],
+      "good": "35 s to bleed out, 4 s to revive to 35% health, progress is kept when let go, the last member's fall ends the team, and credit goes to the one who downed.",
+      "improve": [
+        "works/fairness: damage does not interrupt a revive. With both shot once a second it still took 4.0 s. hurt() clears u.revive, a field nobody uses; clear reviveP or push it back 1 s per hit.",
+        "robust: bleeding goes on during the revive. Started 2 s before the end, the player died while being helped. Pause bleedT while reviveP rises.",
+        "pacing: every knock-down has the full 35 s again; use 35, 25, 15 s.",
+        "fairness: no protection after getting up at 35%; add 1 s of immunity that ends on attacking."
+      ]
+    },
+    {
+      "id": "system/loot-drops",
+      "type": "system",
+      "criteria": {
+        "works": 8.5,
+        "robust": 8.5,
+        "pacing": 8,
+        "fairness": 7.5
+      },
+      "benchmark": "Death loot in leading battle royales is a moment of choice.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/sys.mjs"
+      ],
+      "good": "Half of the items, best first, at most four; nothing under water and only 5 of 1936 spots out of reach. The killer gets 30 gold plus half the purse and experience by victim level.",
+      "improve": [
+        "fairness: strong players get stronger. The killer takes the four best items plus gold, and the two solo winners ended with 16 and 25 items, against an average of 4 to 6 among survivors at minute two. Drop two at random plus the best one.",
+        "fairness: walking past picks up at once, so a teammate grabs your legendary by accident. Require E for epic and legendary.",
+        "pacing: loot appears 0.6 s after death without a beam or timer; mark it for 5 s, and show when the 90 s run out.",
+        "works/robust: when two players stand on it, list order decides; use distance."
+      ]
+    },
+    {
+      "id": "system/spectating",
+      "type": "system",
+      "criteria": {
+        "works": 7.5,
+        "robust": 8.5,
+        "pacing": 8.5,
+        "fairness": 9
+      },
+      "benchmark": "Spectator views of leading games show the watched player's full status.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/sys.mjs (cycle, death of the watched player, living teammate)"
+      ],
+      "good": "2.5 s on your own death, then your killer. Both directions work, a dead target is replaced at once, and with a living teammate you can only watch the team, so no scouting.",
+      "improve": [
+        "works: \"me\" keeps your own dead values (0 health, no items, no cooldowns). Send health, level, items and charges of the watched player as a \"target\" block.",
+        "robust/pacing: say in the message why cycling is limited to the team, otherwise the key seems broken."
+      ]
+    },
+    {
+      "id": "system/movement-validation",
+      "type": "system",
+      "criteria": {
+        "works": 8.5,
+        "robust": 5.5,
+        "pacing": 8,
+        "fairness": 6
+      },
+      "benchmark": "Competitive shooters keep a server check that matches the rules the honest client plays by.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/move2.mjs"
+      ],
+      "good": "Honest play is never corrected: sprinting, jumping, hills and 350 ms gaps gave 0 rejects. Teleports of 20 m, NaN and junk messages are refused, and speeds over 12% too much are held at about 11.5 m/s.",
+      "improve": [
+        "robust: hovering works. A client that reports a height of 3 m stayed up 9.4 of 10 s, because reject() clears airT but leaves the player in the air. Drop them to the ground on an air-time rejection.",
+        "robust/fairness: a rooted cheater still walks 6.0 m during a 2 s root, because p.rate fades by only 12% per tick. Set it to 0 after 250 ms.",
+        "fairness: the budget always uses sprint speed. While firing, 11.0 m/s is accepted where 7.5 is allowed (47% too fast). Use currentSpeed() with 300 ms of grace.",
+        "robust: knockback can be ignored (15 m/s push, 0 m moved, 0 rejects). Compare the position 0.4 s after each impulse.",
+        "pacing: a gap of 800 ms gives 5 rejects in 20 s; accept walking distance for up to 1 s.",
+        "works: a slow glide of 2.6 s from 3 m is accepted; an honest fall takes half a second."
+      ]
+    },
+    {
+      "id": "system/map-layout",
+      "type": "system",
+      "criteria": {
+        "works": 9,
+        "robust": 8,
+        "pacing": 8.5,
+        "fairness": 7.5
+      },
+      "benchmark": "Battle royale islands: named places, even loot, and a choice of where to land.",
+      "evidence": [
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/world.mjs",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/w2.mjs (40 seeds)",
+        "node /tmp/claude-0/s/401295845509/scratchpad/critic_loot/storm.mjs"
+      ],
+      "good": "1024 m, about 58 camps, 7 shrines, 175 chests and 17 named places. Half of all spawns are within 40 m of a camp and 30 m of a chest, the same seed always gives the same map, and the arena is 144 m without camps or chests.",
+      "improve": [
+        "fairness: the landing spot is assigned, and the 2 s drop allows about 32 m of steering. Let players pick one of three spots, or glide for 8 s.",
+        "robust: camps vary from 38 to 61 per seed, and some spawns are up to 210 m from the nearest camp (seed 5). Retry sites until at least 54, and reject spawns more than 90 m from a camp.",
+        "pacing: solo landings have an enemy 53 to 81 m away; with 1024 m there is room for 90 m."
+      ]
+    }
+  ]
+}
