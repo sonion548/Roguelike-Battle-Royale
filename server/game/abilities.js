@@ -1887,6 +1887,9 @@ function allies(m, p, r, fn) {
 // How long an effect lasts: its own `dur`, or as long as the ability itself (dur 0).
 const lasting = (e, c) => e.dur || c.spec?.P.dur || c.P.dur || 1;
 
+// A repeat (Echo Bell and the like) heals and protects as much weaker as it strikes.
+const faint = (c) => (c.echo ? Math.min(1, c.mul) : 1);
+
 // k = what `scale` made of it: more damage, healing or barrier; a stronger status, or a longer one if no power is given.
 function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
   const p = c.p;
@@ -2078,10 +2081,10 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       }
       break;
     case 'heal':
-      allies(m, p, e.r, (u) => healUnit(m, u, (e.heal * src.dmg + e.pct * u.maxHp) * k, src));
+      allies(m, p, e.r, (u) => healUnit(m, u, (e.heal * src.dmg + e.pct * u.maxHp) * k * faint(c), src));
       break;
     case 'barrier':
-      allies(m, p, e.r, (u) => addBarrier(m, u, (e.pct * u.maxHp + e.amount * src.dmg) * k, src));
+      allies(m, p, e.r, (u) => addBarrier(m, u, (e.pct * u.maxHp + e.amount * src.dmg) * k * faint(c), src));
       break;
     case 'cleanse':
       allies(m, p, e.r, (u) => {
