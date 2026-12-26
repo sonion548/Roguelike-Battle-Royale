@@ -300,12 +300,18 @@ function dataHook(list, name) {
   };
 }
 
+// These answer a hit without hitting back, so they may also answer damage dealt by an item, see hurt() in combat.js.
+const CALM = new Set(['second_wind', 'field_ration', 'smoke_pellet', 'ash_phoenix_feather', 'snail_shell', 'rusty_spur']);
+export function runCalmHooks(m, p, e) {
+  for (const h of p.hooks.hurt) if (h.calm) h.fn(m, p, e, h.n);
+}
+
 export function buildHooks(p) {
   const h = p.hooks;
   for (const k of HOOK_NAMES) h[k].length = 0;
   for (const [id, n] of p.items) {
     const def = ITEM_HOOKS[id];
-    if (def) for (const k in def) h[k].push({ fn: def[k], n });
+    if (def) for (const k in def) h[k].push({ fn: def[k], n, calm: CALM.has(id) });
   }
   const mastery = p.mastery && CHARACTERS[p.charId].mastery;
   if (mastery && mastery.on) {

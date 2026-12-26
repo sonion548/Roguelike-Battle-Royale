@@ -94,3 +94,60 @@ test('a spectator sees the end and then follows whoever won', () => {
   assert.equal(b.life, LIFE.ALIVE);
   assert.equal(m.viewOf(me), b);
 });
+
+test('holding the jump key is never corrected', async () => {
+  const { Motor } = await import('../public/shell/motor.js');
+  const { CONTROL, MOTOR } = await import('../public/shell/layouts.js');
+  for (const [lag, fps] of [[0, 60], [0.05, 30], [0.1, 144]]) {
+    const down = [];
+    const up = [];
+    let now = 0;
+    const m = arena(['kestrel', 'maren'], { human: [true, false], send: (i, q) => down.push([now + lag, structuredClone(q)]) });
+    const p = m.players[0];
+    const motor = new Motor((q) => up.push([now + lag, structuredClone(q)]));
+    motor.begin(m.world, p.id);
+    m.teleport(p, -60, m.world.groundAt(-60, 30, 1e3), 30);
+    const c = new Float64Array(CONTROL.SIZE);
+    const out = new Float64Array(MOTOR.SIZE);
+    c[CONTROL.ACTIVE] = 1;
+    c[CONTROL.AZ] = 9;
+    let next = 0.05;
+    let hops = 0;
+    let before = 0;
+    for (let i = 0; i < fps * 20; i++) {
+      now += 1 / fps;
+      while (down.length && down[0][0] <= now) {
+        const q = down.shift()[1];
+        if (q.t === 'move') motor.onMove(q);
+        else if (q.t === 'snap') motor.onSnapshot(q);
+      }
+      c[CONTROL.JUMP] = now > 1 ? 1 : 0;
+      c[CONTROL.MX] = Math.sin(now / 2);
+      c[CONTROL.MZ] = Math.cos(now / 2);
+      motor.step(1 / fps, c, out);
+      if (motor.state.vy > 3 && before <= 0) hops++;
+      before = motor.state.vy;
+      while (up.length && up[0][0] <= now) m.handle(p.id, up.shift()[1]);
+      if (now >= next) {
+        next += 0.05;
+        m.tick();
+      }
+    }
+    assert.ok(hops > 10, `${hops} hops`);
+    assert.equal(p.rejects, 0, `${p.rejects} corrections, lag ${lag}, ${fps} fps`);
+  }
+});
+
+test('a Warlord whose challengers died next to it heals and shrinks', () => {
+  const m = arena(['warden', 'maren', 'nyx'], { mode: undefined });
+  const u = spawnMonster(m, 'warlord', 0, 0, null);
+  const hp = u.maxHp;
+  m.players.forEach((p, i) => put(m, p, 3 + i, 0));
+  updateCamps(m);
+  assert.ok(u.maxHp > hp * 2);
+  u.hp = u.maxHp * 0.3;
+  u.state = 3;
+  for (const p of m.players) put(m, p, 90, 90);
+  run(m, 20, () => m.time % 1 < 0.05 && updateCamps(m));
+  assert.ok(Math.abs(u.maxHp - hp) < 1 && u.hp >= u.maxHp - 1, `${u.hp} of ${u.maxHp}, state ${u.state}`);
+});

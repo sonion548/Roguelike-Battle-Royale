@@ -1,0 +1,178 @@
+{
+ "batch": "loot-monsters-systems",
+ "round": 3,
+ "items": [
+  {
+   "id": "system/movement-validation",
+   "type": "system",
+   "criteria": {
+    "works": 5,
+    "robust": 8,
+    "pacing": 7,
+    "fairness": 5
+   },
+   "benchmark": "Fortnite, Apex Legends: holding or hammering the jump key is ordinary play and is never pulled back",
+   "evidence": [
+    "hop.mjs: real Motor against real server, jump key held 19 s: 25 to 181 corrections in all 18 cases (arena/island, lag 0/50/100 ms, 30/60/144 fps), first after 1 to 13 s of holding",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic3/hoptrace.mjs hold: second hop refused at airT 1.0 s, then every hop",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic3/hoptrace.mjs tap: space tapped within 0.2 s of landing 123 corrections in 772 hops, within 0.4 s 21 in 634",
+    "honest.mjs: 18 min per setting; running on slopes 0 corrections, also at 100 ms with stalls; roots, stuns and slows at 40 ms about 40 distance corrections in 18 min, mostly 0.1 to 0.3 m",
+    "cheat3.mjs: speed 1.07, hover 1 m and more refused, climb 2.8 m, stun 0.8 m, push cannot be ignored, never acknowledged neither",
+    "critic/cheat.mjs: 0 of 422 walls crossed"
+   ],
+   "good": "Cheating is now closed: no flying, no speed over 7%, no walls, no ignored pushes. Running, dashes and slopes are never corrected.",
+   "improve": [
+    "Holding the jump key pins an honest player to the ground: stepMove() hops again on the frame after landing, a 20 Hz report often never shows the feet on the ground, so moveHuman() measures the second hop with the clock of the first. In the air branch: if the last report was falling, this one is higher, and the lower of both is within 0.8 m of the ground below it, call standAt(p, ground) first (airT = 0)",
+    "reject(..., air): noAirT forbids any jump for 0.8 s and is renewed by each refusal, so one mistake becomes a chain while the key is held. Do not renew it while it runs, and let a new jump from the ground through after 0.3 s",
+    "readInput(): a position sent before the client applied a teleport, but arriving in the same tick as its acknowledgement, is judged against the new place and refused (84 of 84 teleports-in-a-row cases at 40 ms were 0.1 m corrections). Do not set p.fresh while p.ackedMove < p.tpId",
+    "Add a test to sim-human.test.mjs with the jump key held for 20 s at 30, 60 and 144 fps; the present one only holds it 8 of every 50 ticks"
+   ]
+  },
+  {
+   "id": "enemy/warlord",
+   "type": "enemy",
+   "criteria": {
+    "threat": 8.5,
+    "readability": 9,
+    "variety": 9,
+    "works": 6.5
+   },
+   "benchmark": "Baron-type arena bosses and Risk of Rain 2 bosses: scale with the party, and reset fully when it is wiped",
+   "evidence": [
+    "crowd3.mjs: three players fight it to 30% and die on the spot: 20 of 20 Warlords are still grown and hurt a minute later (1173 to 1332 of 2277 health instead of 1035 of 1035); after running away on foot 0 of 20",
+    "crowd.mjs: at 360 of 900 a stranger 30 m away for one second makes it 576 of 1440 for the rest of the fight; joining and leaving repeatedly does not add up",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic3/critic/camp.mjs 3 4 5 20: squad level 5 kills it 20/20, median 21.6 s, loses 54% of its health, nobody downed; pair 18/20 in 28.7 s; alone level 4 11/24",
+    "lab.js monster warlord: 6.2 damage/s standing still, 0.7/s dodging",
+    "critic/snipe.mjs, snipe2.mjs: kited from 20 to 60 m 0 kills in 30 tries"
+   ],
+   "good": "Now a boss for a team: quakes under every challenger, all announced, and health that follows the number of players without being farmed.",
+   "improve": [
+    "It never recovers when its challengers die near home: RETURN ends within 2 m of home after a second or two, IDLE does not heal, and crowdAround() only shrinks at full health. In act(), IDLE: if (u.camp and u.hp < u.maxHp and m.time - u.lastHurt > 5) heal 20% of maximum per second as in RETURN (or stay in RETURN until u.hp >= u.maxHp), and do not skip hurt ones in updateMonsters()",
+    "A passer-by makes it stronger for good. Count a player only once he is within the aggro range of 22 m or has dealt or taken damage in this fight, or let the additional health go again after 10 s without him"
+   ]
+  },
+  {
+   "id": "system/duel",
+   "type": "system",
+   "criteria": {
+    "works": 8.5,
+    "robust": 9,
+    "pacing": 8.5,
+    "fairness": 8.5
+   },
+   "benchmark": "Best-of-seven round duels with drafts in Brawlhalla / Super Auto Pets style",
+   "evidence": [
+    "pairs.mjs: 1482 pairs of 38 reacting items (1 and 4 stacks, with burning, poison, bleeding) and all 38 at once: no runaway, at most 212 hits and 8 timers",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic3/duels.mjs 60 0 and 40 25: 100 whole bot duels, 511 rounds, no error, slowest tick 7.8 ms, 9 timers",
+    "draw.mjs: first draw refought with the same cards, second decided by damage, leaving and not picking",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic3/sw.mjs new and old, share.mjs"
+   ],
+   "good": "Nothing answers itself any more, and draws, quitting and absent players are handled cleanly. First-round winners take 63% of matches, so there are comebacks.",
+   "improve": [
+    "The new guard in hurt() also silences items that do not strike back: Second Wind, Smoke Pellet, Ash Phoenix Feather and Field Ration ignore damage dealt by an item, they worked before. In 60 duels 16 of 357 drops below 35% went unanswered at that moment. Run the hooks always, and pass e.echo = true for item damage so that only those that deal damage return early"
+   ]
+  },
+  {
+   "id": "system/loot-drops",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 8.5,
+    "pacing": 8.5,
+    "fairness": 8.5
+   },
+   "benchmark": "Fortnite, Apex Legends loot spills",
+   "evidence": [
+    "loot.mjs: 9612 deaths against walls, rocks and trees on 3 islands, 28836 items: 0 unreachable on foot, 3 touching something solid, 18 on another level, 141 pairs on one spot",
+    "critic/drops.mjs: E takes the epic first, then the rest; gone after 90 s"
+   ],
+   "good": "Everything a dead player leaves can be reached, the best item is always there, and E takes any rarity.",
+   "improve": [
+    "When clearSpot() falls back to the body, two or three items lie exactly on each other (141 of 9612 deaths): try four more angles before the fallback"
+   ]
+  },
+  {
+   "id": "item/stone_heart",
+   "type": "item",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.5,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Risk of Rain 2 common defensive items",
+   "evidence": [
+    "stone.mjs: 20 damage becomes 10 for every hit in the first second, then 20; 5 with two stacks; burning neither uses it nor is halved",
+    "stonemeas.mjs: 4 solo matches 478 uses, 13.5% of direct damage prevented, median 7% of maximum health per use; 10 duels 51 uses, 7.3%",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic3/critic/mirror.mjs 110: wins 54.7% of rounds (se 2.0), without item 52.5%, Iron Scale 55.9%, Field Ration 52.5%"
+   ],
+   "good": "The second of stone covers the whole opening burst, so a stray nail no longer wastes it. Worth picking and not too strong.",
+   "improve": [
+    "Show a faint stone sheen on the owner while it is ready: today there is only the block spark when it is used, so nobody plays for it",
+    "Say what more of them do (\"a quarter with two\")"
+   ]
+  },
+  {
+   "id": "system/chests",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 8,
+    "fairness": 8.5
+   },
+   "benchmark": "Apex Legends supply bins and care packages, Risk of Rain 2 chests",
+   "evidence": [
+    "chest3.mjs: two at one Large Chest, only one pays; refill while a Legendary Chest is half open changes nothing; hit starts it again; walking off costs nothing",
+    "refillstats.mjs: 3 solo matches 174 refilled, 110 opened again; squad 235 and 201",
+    "critic/chests.mjs: at 360 s 6 to 8 closed chests in the solo circle (1 to 8 of each kind in squad); squad survivors hold 1700 to 4700 gold together at 400 s with 0 to 3 chests left",
+    "unity ChestField.CloseAllBut puts the lids back"
+   ],
+   "good": "Refilled chests give the last circles a goal and are used (six to nine in ten opened again); no way found to pay twice or lose gold.",
+   "improve": [
+    "Squads still end with hundreds of gold each and nothing to buy: count the refill by gold, e.g. n = max(4, living players, gold of the living / 80), in refillChests()",
+    "Mark the refilled chests on the map for 15 s, the announcement alone does not say where"
+   ]
+  },
+  {
+   "id": "system/levelling",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 8,
+    "fairness": 8.5
+   },
+   "benchmark": "Hades and Risk of Rain 2 run pacing",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic3/critic/pace.mjs solo 401 5: median survivor level 4 / 6 / 6 / 7 / 7 / 8 at 120 / 180 / 240 / 300 / 360 / 420 s",
+    "lv.mjs: 5 solo and 4 squad matches; finalists reach level 9 at 302 s (squad 231 s); wait between levels median 38 s, p90 91 s, longest 140 s; difference between top and bottom tenth 3 levels",
+    "all PASS in npm test (32/32)"
+   ],
+   "good": "Every level is a real choice, tiers arrive when promised, the last five wait 38 s for the next card on average.",
+   "improve": [
+    "The median solo survivor still gets only two levels between minutes 3 and 7: count the catch-up from the first level behind at 20% (cap 80%), or raise experience per second to 1 + time/120"
+   ]
+  },
+  {
+   "id": "system/spectating",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 8.5,
+    "fairness": 9
+   },
+   "benchmark": "Apex Legends, Fortnite spectating",
+   "evidence": [
+    "spec3.mjs: squads of three: only teammates while one lives, downed mate followed, ending shown 1.5 s, then the killer; after a storm death the nearest player; cycling reaches all six; junk ignored; reconnect keeps the view",
+    "critic/spec.mjs: solo chain of killers and full information on the watched player"
+   ],
+   "good": "Tells the story of a fight: the end, then whoever won it. A dead friend cannot scout.",
+   "improve": [
+    "The key pressed during the 1.5 s ending jumps past the first player of the list, because the dead one counts as number 0 in cycleView(): start from the killer instead"
+   ]
+  }
+ ]
+}

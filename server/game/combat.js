@@ -3,7 +3,7 @@ import { FLAG } from '../../shared/protocol.js';
 import { LIFE } from '../../shared/constants.js';
 import { addImpulse } from '../../shared/movement.js';
 import { runEffects } from './abilities.js';
-import { runHooks } from './items.js';
+import { runCalmHooks, runHooks } from './items.js';
 import { disturb } from './interact.js';
 import { afterHit, auraHurt, auraSave, extraMul, shareOath } from './mechanics.js';
 import { cheatDeath } from './deck.js';
@@ -426,7 +426,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
       } finally {
         m.reacting = false;
       }
-    }
+    } else runCalmHooks(m, u, { tgt: src, dealt, dot, slot });
     const half = u.maxHp * 0.5;
     if (src.isPlayer && src !== u && u.life === LIFE.ALIVE && before > half && u.hp <= half && !u.falling && m.time - u.brokenAt > 10) {
       u.brokenAt = m.time;

@@ -241,7 +241,9 @@ function act(m, u, dt) {
     u.guardT = m.time;
     u.hp = Math.min(u.maxHp, u.hp + u.maxHp * 0.2 * dt);
     if (u.dmgBy && u.hp >= u.maxHp) u.dmgBy.clear();
-    if (d < 2 || (u.stuckT += dt) > 14) {
+    if (d < 2 && u.boss && u.hp < u.maxHp) {
+      // a boss stays there until it is whole again
+    } else if (d < 2 || (u.stuckT += dt) > 14) {
       if (d >= 2) {
         u.x = u.homeX;
         u.z = u.homeZ;
@@ -483,7 +485,11 @@ function tryAttack(m, u, t, d) {
 const CROWD = { range: 40, most: 4, hp: 0.6, r: 3.4, dmg: 11 };
 function crowdAround(m, u) {
   let n = 0;
-  for (const p of m.players) if (p.life === LIFE.ALIVE && !p.dropping && Math.hypot(p.x - u.x, p.z - u.z) <= CROWD.range) n++;
+  for (const p of m.players) {
+    if (p.life !== LIFE.ALIVE || p.dropping) continue;
+    const d = Math.hypot(p.x - u.x, p.z - u.z);
+    if (d <= u.def.aggro || (d <= CROWD.range && u.dmgBy && u.dmgBy.has(p.id))) n++; // not somebody who only walks past
+  }
   n = clamp(n, 1, CROWD.most);
   const calm = u.state === IDLE && u.hp >= u.maxHp;
   if (calm ? n === u.crowd : n <= u.crowd) return;

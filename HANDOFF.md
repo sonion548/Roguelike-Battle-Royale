@@ -237,7 +237,8 @@ Each line is about one chat. The order gets the owner a game to play with friend
 **E. Before it is finished**
 17. **Loot, monsters, systems:** round 2 (`loot-monsters-systems-r2.json`): 30 of 38 passed. The other 8 were redone the same day (tests in `test/sim-redo.test.mjs`): duel (two items
     answered each other without end and could take the server down), movement check (a cheater could fly all match), loot drops, Stone Heart, Warlord, chests, levelling, spectating.
-    Round 3 grades these 8. Not in the batch: the 16 achievements of Nyx, Kestrel, Rivet and Maren, last graded before their kits existed.
+    Round 3: 6 of the 8 passed. Movement check (holding the jump key pulled honest players back to the ground) and Warlord (did not heal after killing its challengers) were redone again;
+    round 4 grades these two and the 16 achievements of Nyx, Kestrel, Rivet and Maren, last graded before their kits existed.
 18. **Security review: done 26 December**, nothing to fix. Read: accounts, sessions, limits, connections, message checks, SQL, file serving. Tried against a running server: paths out of
     `public`, odd JSON, `__proto__` and unknown names in every message, oversized and binary messages, floods, another site's address: all refused, the server kept running. `npm audit` is clean.
     Not covered: a real attack with many addresses at once, and the settings of the host itself.

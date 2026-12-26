@@ -71,7 +71,7 @@ export function readInput(m, p, msg) {
   i.az = p.z + ez * k;
   p.ack = i.seq;
   p.btnLatch |= i.btn;
-  p.fresh = true;
+  p.fresh = p.ackedMove >= p.tpId; // a position from before a teleport the client has not applied yet is worth nothing
   return true;
 }
 
@@ -214,6 +214,12 @@ export function moveHuman(m, p, dt) {
   } else if (p.dropping) {
     if (y > p.y + STEP_SLACK) return reject(m, p);
   } else {
+    // Whoever holds the jump key leaves the ground again at once, and no report shows them on it: they came down, were
+    // close to the ground, and now go up.
+    if (p.vy < 0 && y > p.y && m.time >= p.noAirT) {
+      const floor = Math.max(ground, m.world.groundAt(p.x, p.z, p.y + 0.4));
+      if (p.y - floor < 0.35 + p.baseV * Math.min(gap, 0.25)) standAt(p, floor);
+    }
     p.airT += Math.min(gap, 0.25); // a browser that hangs simulates at most this much of it
     if (m.time < p.noAirT && y > ground + 0.6) return reject(m, p, true);
     if (y > ceiling(p)) {
@@ -275,7 +281,7 @@ function reject(m, p, air = false) {
     p.grounded = true;
     p.airT = 0;
   }
-  if (air) p.noAirT = m.time + 0.8;
+  if (air && m.time >= p.noAirT) p.noAirT = m.time + 0.8;
   m.sendMove(p, 'teleport', p.x, p.y, p.z, 0, false);
 }
 

@@ -493,7 +493,8 @@ export class Match {
   cycleView(p, dir) {
     const list = this.viewable(p);
     if (!list.length) return;
-    const i = Math.max(0, list.findIndex((q) => q.id === p.viewId));
+    let i = list.findIndex((q) => q.id === p.viewId);
+    if (i < 0 && dir < 0) i = 0; // whoever they watched has just died
     p.viewId = list[(i + dir + list.length) % list.length].id;
   }
 
