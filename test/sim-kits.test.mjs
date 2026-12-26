@@ -725,19 +725,20 @@ test('Rising Draught holds a runner twice as long', () => {
   assert.ok(with_ > without * 2, `${with_.toFixed(2)}s against ${without.toFixed(2)}s`);
 });
 
-test('Fever Pitch speeds up the primary and brings Flamestep back, with a limit for the breath', () => {
+test('Hot Pursuit strengthens the primary and brings Flamestep back, with a limit for the breath', () => {
   for (const primary of ['cinder_bolt', 'cinder_flamelash']) {
     const go = (step) => {
       const s = scene([primary, step], [[14, 0, 'warden']], { hp: 99999 });
       s.press(2, { x: 22, y: s.me.y, z: 0 });
       s.wait(0.3);
-      const before = s.hits().length;
+      const sum = () => s.hits().reduce((n, h) => n + h.v, 0);
+      const before = sum();
       s.press(0, s.foes[0], 2.6);
-      return { hits: s.hits().length - before, cd: s.me.cds[2] };
+      return { hits: sum() - before, cd: s.me.cds[2] };
     };
     const [plain, fever] = [go('cinder_flamestep'), go('cinder_flamestep:2:2')];
-    assert.ok(fever.hits > plain.hits * 1.12, `${primary}: ${fever.hits} hits against ${plain.hits}`);
-    assert.ok(plain.cd - fever.cd > 1.4 && plain.cd - fever.cd < 3.1, `${primary}: ${(plain.cd - fever.cd).toFixed(1)}s sooner`);
+    assert.ok(fever.hits > plain.hits * 1.18, `${primary}: ${fever.hits} damage against ${plain.hits}`);
+    assert.ok(plain.cd - fever.cd > 1.9 && plain.cd - fever.cd < 4.6, `${primary}: ${(plain.cd - fever.cd).toFixed(1)}s sooner`);
   }
 });
 

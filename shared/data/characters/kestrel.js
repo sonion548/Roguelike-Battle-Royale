@@ -53,7 +53,7 @@ export default {
           ],
           3: [
             up('break', 'Break Contact', 'When you hit an enemy within 5m you spring 6m away from your aim, once every 4s. For 2s after it you shoot 40% faster.', { onHit: [{ do: 'step', dist: 6, dur: 0.2, dir: 'back', if: 'close', icd: 4 }, { do: 'buff', id: 'swift', dur: 2, power: 0.4, if: 'close', icd: 4 }] }),
-            up('grudge', 'Grudge', 'The bonus for staying on one enemy grows to 80%.', { set: { rampMax: 20 } }),
+            up('grudge', 'Score to Settle', 'The bonus for staying on one enemy grows to 80%.', { set: { rampMax: 20 } }),
             up('quiver', 'Rattling Quiver', 'Every 12th dart that hits refills a charge of your utility and heals you for 3% of maximum health.', { onHit: [{ do: 'charge', slot: 2, every: 12 }, { do: 'heal', pct: 0.03, every: 12 }] }),
           ],
           4: [

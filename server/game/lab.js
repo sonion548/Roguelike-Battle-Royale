@@ -32,7 +32,7 @@ import { recompute } from './stats.js';
 
 const LAB_MODE = { ...MODES.solo, id: 'solo', map: 'arena', players: 6 };
 const BUTTON = [BTN.PRIMARY, BTN.SECONDARY, BTN.UTILITY, BTN.SPECIAL];
-export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel', 'tease', 'flee', 'skirmish'];
+export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel', 'tease', 'flee', 'skirmish', 'siege'];
 
 export function charOf(abilityId) {
   return CHAR_IDS.find((c) => CHARACTERS[c].abilities.some((l) => l.some((a) => a.id === abilityId)));
@@ -113,7 +113,8 @@ export function runScene(lab, scene, slot, secs = 10) {
   const tease = scene === 'tease';
   const flee = scene === 'flee';
   const skirmish = scene === 'skirmish'; // an archer's fight: 28 m apart, sidestepping and jumping, with the primary all the time
-  const lone = scene === 'lone' || duel || tease || flee || skirmish;
+  const siege = scene === 'siege'; // his machines are shot at and wear out
+  const lone = scene === 'lone' || duel || tease || flee || skirmish || siege;
   const foeX = scene === 'far' ? [12.5, 14.5, 18, 24] : [2.4, 2.9, 5, 7.8];
   const foeHp = scene === 'finish' ? [0.15, 0.2, 0.1, 0.3] : [1, 1, 1, 1];
   const roam = scene === 'roam';
@@ -196,6 +197,7 @@ export function runScene(lab, scene, slot, secs = 10) {
     });
     for (const f of foes) if (f.hushT > m.time) o.foeStatus.hush = (o.foeStatus.hush || 0) + DT;
     if (duel && i % 40 === 0) payToll(m, a); // the enemy uses an ability
+    if (siege && i % 10 === 0) for (const d of m.deploys) if (d.owner === me && !d.trap && !d.dead) hurt(m, foes[0], d, 270, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (scene === 'brawl' && i % 12 === 0) hurt(m, foes[(i / 12) % 4], me, 9, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (duel && i % 12 === 0) hurt(m, a, me, 7, { slot: -1, crit: false, dot: false, depth: 1, deploy: false, raw: false });
     if (o.damage > 0 && !o.firstHit) o.firstHit = i * DT;

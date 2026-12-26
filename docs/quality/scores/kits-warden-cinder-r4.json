@@ -1,0 +1,320 @@
+{
+ "batch": "kits-warden-cinder",
+ "round": 4,
+ "items": [
+  {
+   "id": "upgrade/warden_quakefist:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs warden_quakefist:4",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs warden_quakefist:4 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "All four side waves land with the main one at every aim distance from 2 to 14m: 2.34 instead of 1.30, and three enemies standing together each take the full 2.34. Duels 85% against 79% without it; siblings 88 and 86. With Rebound the enemy is still tugged only once.",
+   "improve": [
+    "Enemies on the flank take just 0.26. Let a side wave that passes an enemy other than the one at the aim point deal 35% instead of 20%, so that the wide swing pays by itself.",
+    "War Drum gives the same +80% on one target but follows it and stuns: it is ahead in 26 of 27 builds against a runner (x1.64 to x1.22)."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs warden_hammer:2",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs warden_hammer:2 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Exactly one 100% wave per overhead blow, announced by the glint; it hits the struck enemy and another at 13m. It is the only option of its tier that does anything to a runner (x1.27, siblings x1.00). Duels 75% three times, level with both siblings.",
+   "improve": [
+    "With Perpetual Motion and Millstone it stays at one wave per three presses (+0.40 damage per second) although the text there says a backswing counts as a swing. Let the backswing advance the overhead counter, or say that it does not."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs warden_bastion:1",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs warden_bastion:1 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Braced speed 11.3 instead of 9.4 m/s. The surge carries 4 to 9m and stops in front of the enemy: a blast that reached 5m now strikes someone 12m away, by pressing or by running out, with all nine other upgrades. Duels 83%, siblings 84 and 83, none 81.",
+   "improve": [
+    "Show the landing circle of the surge on the ground while the brace runs, because the 5m blast misses an enemy 15.7m away by less than 2m and the player cannot see that."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.1,
+    "clarity": 9.1,
+    "balance": 9,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs warden_throw:4",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs warden_throw:4 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "160+160, then 80+80 twice: 6.4 instead of 3.2 on one enemy, each flight at the new aim (tested by switching targets), all within 1.4s. Between +90% and +120% with each of the nine other upgrades. Best of its tier in duels: 82, 79, 80, none 76.",
+   "improve": [
+    "Sheltering Catch pays only on the last return. Give a small sound and glint for each strike, rising in pitch, so the rhythm of three is felt."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 9,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs warden_charge:3",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs warden_charge:3 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Barrier 9, 13, 17, 21% with 0 to 3 enemies and no more with a fourth; an ally run past gets 25%. Same with every other upgrade, and it feeds the burst of Aegis Reborn (2.57 to 3.28). Duels 77% against 76, 72 and none 71.",
+   "improve": [
+    "Passive to use. Add 4% for each ally passed to yourself as well, so that there is a route worth choosing in team modes."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.3,
+    "balance": 8.1,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs warden_charge:4",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs warden_charge:4, second run OFF=5000 K=4 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Works as said: 2s back per enemy, four enemies ready it at once, three swings at 2.03 instead of 1.35. Best of its tier in a crowd (x2.14) and in the whole rotation (x1.51).",
+   "improve": [
+    "Against one enemy it is close to nothing: 73% and 62% of duels against 72% and 61% without it, where Runaway has 85% and 76%. Give 3s for the first enemy and 1.7s for each further one.",
+    "Say that the 50% does not add up: \"your next 3 primary attacks deal 50% more, however many you hit\"."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.9,
+    "clarity": 8.7,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs warden_charge:4",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs warden_charge:4 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Barrier 14% per enemy; the burst is 1.80, 2.57, 3.34, 4.00 with 0 to 3 hit. Works with Breach, Barge and Second Rush, whose second burst is 3.33 because the barrier of the first one still counts.",
+   "improve": [
+    "The text does not say what fills it: add \"full at a barrier of 40%\". In duels level with Warpath (74% and 62%) and 11 to 14 points behind Runaway."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9.1,
+    "clarity": 8.7,
+    "balance": 9,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/a5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs warden_oathbanner:3",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs warden_oathbanner:3 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Marks the nearest at first, moves to whoever you hit next, ignores hits on somebody out of its circle, ends with the banner. A marked Cinder could not blink and did not lose the cooldown. Two banners call out two enemies. Duels 85 and 83% against 81 and 80% without.",
+   "improve": [
+    "Tell the victim: an icon with \"cannot dash\" above its own ability bar, plus a line from banner to target, because the press simply does nothing."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.9,
+    "distinct": 8.6,
+    "clarity": 8.4,
+    "balance": 7.8,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/d1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs cinder_fireball:3",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs cinder_fireball:3 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "The 2m wider blast is real: enemies at 5 and 5.9m are hit, which the plain one misses. One pull per throw with Barrage and Chain Detonation.",
+   "improve": [
+    "You hardly see the suction: an enemy 1m from the centre moves 0.07m, 2m 0.28, 3m 0.55, 4m 0.89, only at 5.9m 1.7m. Pull everyone the full 2m, or to the centre if that is nearer (the limit of twice the distance in pullTo causes it).",
+    "It adds x1.00 to x1.04 damage in the middle of all 27 builds, Combustion x1.23 to x1.28. Add 25% damage to those within 2.5m of the centre so the pull has something to feed."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9.1,
+    "clarity": 8.3,
+    "balance": 7,
+    "works": 6.6
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/d2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs cinder_fireball:1",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs cinder_fireball:1, twice (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "The lift is right (2.28m high, 0.8s) and the launch from your own feet is a good escape: 4.4 to 5.6m, no health lost.",
+   "improve": [
+    "It makes other upgrades miss, because the next fireballs pass under the enemy in the air. With Barrage one enemy takes 2 of 4 fireballs (2.10 instead of 4.20), three enemies 12.1 instead of 16.4. With Two in Hand thrown within 0.5s 14.7 instead of 18.8; with Combustion as well 4.9 instead of 10.1 per enemy. Lift only with the last fireball of a press, and measure the blast along the ground (or 3m high) for enemies you threw up yourself.",
+    "Duels 70 and 68%, below no upgrade at all (71 and 70%); siblings 77 and 73%. Add 40% damage on landing or on hits against an enemy in the air."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs cinder_firestorm:1",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs cinder_firestorm:1, twice (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "The landing brings an enemy from 6.9m to 3.0m and the storm holds it within 1m: 9.23 instead of 7.40 damage. Gains 17% in a crowd, and it works with Three Fronts, Eye of the Storm, Rolling Front and the rest.",
+   "improve": [
+    "Little against somebody who walks away: 2.22 instead of 2.05. Duels 66 and 64% against 66 and 62% without it, Choking Smoke 76 and 73%. Drag at 2m a second for the first 2s after the landing."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 8.2,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs cinder_bolt:3",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs cinder_bolt:3 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Every 5th hit sets off 1.35 on the target and its neighbour, the first hit of the secondary 1.80. x1.37 in a crowd, x1.25 in the whole rotation, duels 74% twice against 74/72, 71 and none 70/69.",
+   "improve": [
+    "Three rules in one line. Shorten: \"Every 5th hit and each hit of your secondary set off the whole fire on an enemy: up to 180% damage in 3m, at least 60% from the secondary.\"",
+    "The burn it uses up would have dealt 1.6 after a fireball, so on one enemy the secondary gains only 0.2: let the enemy keep half of the fire."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 6.8,
+    "clarity": 6.8,
+    "balance": 7.8,
+    "works": 8.2
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/d1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs cinder_flamestep:2",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs cinder_flamestep:2, twice (bot duels with random full builds, paired seeds, about 750 to 1500 per option)",
+    "shared/data/characters/cinder.js lines 33 and 140"
+   ],
+   "good": "A clear idea with a loop: step in, fight, step again. 6.7 instead of 5.1 damage in the 2.8s after the step, 7 steps instead of 6 in 40s, together x1.09 in the whole rotation.",
+   "improve": [
+    "Cinder now has two upgrades called \"Fever Pitch\", this one and Ember Bolt 3:2, and both say \"30% faster\". The two do not add up: with both, or with Stoked, the bonus stays 30%, so half of this upgrade is lost. Give it a new name and an effect that adds up (use its own key as other timed bonuses do), or replace the speed: the first 4 primary hits after the step deal 40% more.",
+    "\"Up to twice a second\" is not reached: a bolt comes every 0.42s and the lock is 0.5s, so only every second hit counts, 1.5s back in 3s instead of the possible 3. Set the lock to 0.35s.",
+    "Duels 69 and 65% against 67 and 65% without it; Two Steps 71/68, Up in Smoke 71/70."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kit upgrades in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and no sibling or higher tier makes it worse.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/c3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs cinder_flamelash:4",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs cinder_flamelash:4 (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "One fireball every 1.6s for 190%, which finds a burning enemy at 14m although the breath ends at 10m. 2.94 instead of 1.95 on one enemy, x1.26 in a crowd, a gain in all 27 builds.",
+   "improve": [
+    "Blue Flame is 5 to 8 points ahead in duels (79 against 74 and 71%). Let every 7th breath do it, and swell the flame on the breath before."
+   ]
+  }
+ ]
+}

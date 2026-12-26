@@ -41,7 +41,7 @@ export const CARDS = {
 
   // ---- cards that come with the upgrades of everything else
   diamonds_2: card('Two of Diamonds', 'diamonds', '2', 2, 1, '120% damage, takes 0.8s off the cooldown of your secondary.', x(1.2, { onHit: [{ do: 'cd', slot: 1, sec: 0.8, icd: 0.05 }] })),
-  clubs_2: card('Two of Clubs', 'clubs', '2', 2, 1, '145% damage and pins the enemy to the spot for 0.4s, or 185% damage if it was stunned or pinned within the last 3s.', x(1.45, { onHit: [{ do: 'luck', what: 'pin', n: 0.4, dmg: 0.4 }] })),
+  clubs_2: card('Two of Clubs', 'clubs', '2', 2, 1, '145% damage and pins the enemy to the spot for 0.4s, or 185% damage if it was stunned or pinned within the last 5s.', x(1.45, { onHit: [{ do: 'luck', what: 'pin', n: 0.4, dmg: 0.4 }] })),
   hearts_6: card('Six of Hearts', 'hearts', '6', 6, 1, '110% damage, heals you for 2.5% of your maximum health and gives 25% speed for 2s.', x(1.1, { onHit: [{ do: 'heal', pct: 0.025 }, { do: 'buff', id: 'haste', dur: 2, power: 0.25 }] })),
   spades_3: card('Three of Spades', 'spades', '3', 3, 1, 'splits into three slivers of 55% damage each.', x(0.55, { set: { count: 3, spread: 7 } })),
   diamonds_8: card('Eight of Diamonds', 'diamonds', '8', 8, 1, '125% damage with 30% more critical chance, and it swerves after enemies.', x(1.25, { set: { homing: 5 }, add: { critAdd: 0.3 } })),
@@ -156,8 +156,8 @@ export default {
             up('hot', 'Hot Dice', 'Every pip above six takes 0.6s off the cooldown, and doubles ready the dice again at once.', { diamonds_Q: 1 }, { set: { hot: 0.6 } }),
           ],
           3: [
-            up('felt', 'Craps Table', 'The burst rolls out a table for 5s, 9m wide. Enemies on it take 45% damage per second, and every card of yours hits them for 40% more.', { clubs_7: 1 }, { onEnd: [{ do: 'zone', zone: 'felt', r: 4.5, dur: 5, dps: 0.45, onTick: [{ do: 'mark', id: 'felt', max: 1, dur: 0.7 }] }], other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.4, if: 'mark:felt', tcd: 0.05 }] } }),
-            up('pips', 'Running Count', 'Enemies hit carry as many pips as you rolled, for 8s. Each card that hits takes one off for 25% extra damage.', { spades_5: 1 }, { set: { pips: 8 }, other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.25, use: 'pips', tcd: 0.05 }] } }),
+            up('felt', 'Craps Table', 'The burst rolls out a table for 5s, 9m wide. Enemies on it take 45% damage per second, and every card of yours deals 40% extra damage to them.', { clubs_7: 1 }, { onEnd: [{ do: 'zone', zone: 'felt', r: 4.5, dur: 5, dps: 0.45, onTick: [{ do: 'mark', id: 'felt', max: 1, dur: 0.7 }] }], other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.4, if: 'mark:felt', card: true }] } }),
+            up('pips', 'Running Count', 'Enemies hit carry as many pips as you rolled, for 8s. Each card that hits takes one off for 25% extra damage.', { spades_5: 1 }, { set: { pips: 8 }, other: { slot: 0, onHit: [{ do: 'dmg', dmg: 0.25, use: 'pips', card: true }] } }),
             up('insure', 'Insurance', 'A total of 6 or less is insured: you get a barrier of 10% of your maximum health, and the dice are thrown again for free.', { hearts_K: 1 }, { set: { insure: 6 } }),
           ],
           4: [
@@ -290,7 +290,7 @@ export default {
         upgrades: {
           1: [
             up('cushion', 'Soft Seat', 'Every card you draw gives a barrier of 0.3% of your maximum health for each of its points: 3% for a ten.', { hearts_6: 1 }, { set: { cushion: 0.003 } }),
-            up('table', 'Loud Table', 'Every time you draw, enemies within 11m are pulled right in front of you, take 35% damage and are slowed by 40% for 1.5s, or by 70% after a ten or an ace.', { clubs_9: 1 }, { set: { loud: 11 } }),
+            up('table', 'Loud Table', 'The press drags every enemy within 11m right in front of you, and each further draw tugs at them. Every card deals 35% damage and slows by 40% for 1.5s, or by 70% after a ten or an ace.', { clubs_9: 1 }, { set: { loud: 11 } }),
             up('reach', 'Long Arms', 'The blast reaches 2m further, and enemies in its outer third are hit 25% harder.', { clubs_2: 1 }, { add: { r: 2, rimDmg: 0.25 } }),
           ],
           2: [

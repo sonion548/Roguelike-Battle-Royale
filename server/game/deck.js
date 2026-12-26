@@ -525,7 +525,7 @@ function cardEffect(m, e, c, u) {
       break;
     }
     case 'pin': // Two of Clubs
-      if (hasStatus(u, 'root') || hasStatus(u, 'stun') || m.time - (u.ccTime ?? -99) <= 3) hit(m, bareCtx(c, u), u, e.dmg, u.x, chest(), u.z, 0);
+      if (hasStatus(u, 'root') || hasStatus(u, 'stun') || m.time - (u.ccTime ?? -99) <= 5) hit(m, bareCtx(c, u), u, e.dmg, u.x, chest(), u.z, 0);
       else applyStatus(m, u, 'root', e.n, 0, p, 0);
       break;
     case 'prank': { // Jack of Crowns

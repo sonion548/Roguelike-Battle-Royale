@@ -233,6 +233,7 @@ export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
     }
     if (u.sm & M_HOSTILE) for (const id in P.bonus) if (hasStatus(u, id)) k *= 1 + P.bonus[id];
     if (p.isPlayer) k *= extraMul(m, c, u);
+    if (P.bonusCore && sx !== undefined && Math.hypot(u.x - sx, u.z - sz) < 2.5) k *= 1 + P.bonusCore;
     if (P.ramp && p.isPlayer) {
       let r = p.ramp.get(u.id);
       if (!r) {
@@ -486,7 +487,7 @@ export function pullTo(m, u, x, z, v, up = 0) {
   const dz = z - u.z;
   const d = Math.sqrt(dx * dx + dz * dz);
   if (d < 0.8) return;
-  const k = Math.min(v / (u.mass || 1), d * 2) / d;
+  const k = Math.min(v / (u.mass || 1), 4 + d * 5) / d;
   push(m, u, dx * k, Math.max(up, 2.5), dz * k);
 }
 

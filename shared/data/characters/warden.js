@@ -147,7 +147,7 @@ export default {
           ],
           4: [
             { id: 'warpath', name: 'Warpath', desc: 'Each enemy hit takes 2s off this cooldown and empowers your next 3 primary attacks by 50%.', mods: { onHit: [{ do: 'cd', slot: 'self', sec: 2, perCast: 1, per: 'target' }, { do: 'empower', slot: 0, mul: 1.5, n: 3, dur: 6 }] } },
-            { id: 'runaway', name: 'Runaway', desc: 'Nothing stops you, not even Breach: run for 26m in 1.3s, steering sharply with your aim. Turn round and you hit the same enemies again.', mods: { set: { dist: 26, dur: 1.3, steer: 11, rehit: 0.4 }, with: { barge: {}, breach: { set: { stopOnHit: false } } } } },
+            { id: 'runaway', name: 'Runaway', desc: 'Nothing stops you, not even Breach: run for 26m in 1.3s, steering sharply with your aim. Turn round and you hit the same enemies again.', mods: { set: { dist: 26, dur: 1.3, steer: 11, rehit: 0.6 }, with: { barge: {}, breach: { set: { stopOnHit: false } } } } },
             { id: 'aegis', name: 'Aegis Reborn', desc: 'Each enemy hit adds a barrier worth 14% of maximum health. The charge ends in a burst that grows with your barrier: 180% to 400% damage in 5m.', mods: { onHit: [{ do: 'barrier', pct: 0.14, perCast: 1, per: 'target' }], onEnd: [{ do: 'explode', r: 5, dmg: 1.8, knock: 5, fx: 'slam', scale: 'barrier', top: 2.222 }] } },
           ],
         },

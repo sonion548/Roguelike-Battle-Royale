@@ -76,7 +76,7 @@ export default {
           1: [
             { id: 'line', name: 'Line Drive', desc: 'Flies flat and twice as fast, with 30% more critical chance.', mods: { set: { gravity: 0 }, mul: { speed: 2 }, add: { critAdd: 0.3 } } },
             { id: 'slag', name: 'Slag', desc: 'Leaves a pool of slag for 4s that deals 75% damage per second. Its grip is heavy: enemies in it cannot dash, leap or blink.', mods: { onEnd: [{ do: 'zone', zone: 'fire', r: 4, dur: 4, dps: 0.75, onTick: [...KINDLES, { do: 'ground', dur: 0.7 }] }] } },
-            { id: 'concuss', name: 'Concussive Blast', desc: 'The explosion throws enemies 2m straight up, where they hang for almost a second. Aim at your feet and it launches you 5m away, unharmed.', mods: { set: { knock: 2, knockUp: 12 }, onEnd: [{ do: 'launch', r: 4, v: 17, up: 12 }], with: { implode: { set: { knockUp: 10 } } } } },
+            { id: 'concuss', name: 'Concussive Blast', desc: 'The explosion throws enemies 2m straight up, and deals 40% more damage to anyone already in the air. Later fireballs follow them up there. Aim at your feet and it launches you 5m away, unharmed.', mods: { set: { knock: 2, knockUp: 12, bonusAir: 0.4 }, onEnd: [{ do: 'launch', r: 4, v: 17, up: 12 }], with: { implode: { set: { knockUp: 10 } }, barrage: { set: { homing: 5 } }, twice: { set: { 'follow.set.homing': 5 } } } } },
           ],
           2: [
             { id: 'cluster', name: 'Cluster Ember', desc: 'The explosion throws out 6 embers that hunt enemies within 9m for 70% damage each, two per enemy at most.', mods: { onEnd: [{ do: 'shards', projectile: 'ember', count: 6, dmg: 0.7, speed: 18, range: 14, homing: 9, arm: 0.2, up: 0.4, cap: 2 }] } },
@@ -85,7 +85,7 @@ export default {
           ],
           3: [
             { id: 'roll', name: 'Rolling Inferno', desc: 'The fireball rolls flat through up to 6 enemies and explodes at your aim point, hitting each only once. It leaves a trail of fire for 3s: 45% damage per second.', mods: { set: { pierce: 6, gravity: 0, endAim: true, trail: { zone: 'fire', r: 2.2, dur: 3, dps: 0.45, onTick: KINDLES } } } },
-            { id: 'implode', name: 'Implosion', desc: 'Explodes 2m wider and sucks enemies up to 2m towards its centre instead.', mods: { add: { splash: 2 }, set: { knock: -13, knockUp: 2 } } },
+            { id: 'implode', name: 'Implosion', desc: 'Explodes 2m wider and sucks enemies up to 2m towards its centre instead. Whoever stands within 2.5m of the centre takes 25% more damage.', mods: { add: { splash: 2 }, set: { knock: -13.5, knockUp: 2, bonusCore: 0.25 } } },
             { id: 'combust', name: 'Combustion', desc: 'Everyone in the blast burns out at once: their whole fire goes off for up to 280% damage instead of burning for 4s. Once per enemy and throw.', mods: { onHit: [{ do: 'detonate', id: 'burn', dmg: 0.7, perCast: 1, per: 'target' }] } },
           ],
           4: [
@@ -137,7 +137,7 @@ export default {
           2: [
             { id: 'two', name: 'Two Steps', desc: 'Press again within 3s to step back to where you started. The fire you left there erupts for 110% damage in 4.5m.', mods: { set: { follow: { window: 3, set: { back: true }, onEnd: [{ do: 'explode', r: 4.5, dmg: 1.1, knock: 6, fx: 'fire_burst' }] } } } },
             { id: 'smoke', name: 'Up in Smoke', desc: 'Reappear invisible for 2s, until you attack. An attack from the smoke deals 70% more damage.', mods: { onEnd: [{ do: 'buff', id: 'stealth', dur: 2, ambush: 0.7 }] } },
-            { id: 'land', name: 'Fever Pitch', desc: 'For 3s after you arrive, your primary attacks 30% faster, and its hits bring your next Flamestep 0.5s closer, up to twice a second.', mods: { onEnd: [{ do: 'buff', id: 'swift', dur: 3, power: 0.3 }, { do: 'imbue', slot: 0, dur: 3, onHit: [{ do: 'cd', slot: 2, sec: 0.5, icd: 0.5 }] }] } },
+            { id: 'land', name: 'Hot Pursuit', desc: 'For 3s after you arrive, your primary attacks deal 35% more damage and their hits bring your next Flamestep 0.5s closer, up to three times a second.', mods: { onEnd: [{ do: 'empower', slot: 0, mul: 1.35, n: 99, dur: 3 }, { do: 'imbue', slot: 0, dur: 3, onHit: [{ do: 'cd', slot: 2, sec: 0.5, icd: 0.33 }] }] } },
           ],
           3: [
             { id: 'effigy', name: 'Burning Effigy', desc: 'Leave a decoy for 4s that monsters attack. It explodes for 230% damage in 5m when it breaks or fades.', mods: { onCast: [{ do: 'deploy', deploy: 'decoy', hp: 5, dur: 4, height: 1.8, taunt: true, onEnd: [{ do: 'explode', r: 5, dmg: 2.3, fx: 'fire_burst' }] }] } },

@@ -266,6 +266,7 @@ export function extraMul(m, c, u) {
   let k = 1;
   if (P.bonusLow) k *= 1 + P.bonusLow * (1 - Math.max(0, u.hp) / u.maxHp);
   if (P.bonusFresh && m.time - (u.lastHurt ?? -99) > 3) k *= 1 + P.bonusFresh;
+  if (P.bonusAir && u.isPlayer && !u.grounded) k *= 1 + P.bonusAir;
   if (P.bonusBack && isBehind(m, c, u)) k *= 1 + P.bonusBack;
   if (P.bonusLone && !m.nearestHostile(p, u.x, u.y + 1, u.z, 9, [u], false, true)) k *= 1 + P.bonusLone;
   if (P.bonusCross && u.sm & (1 << BURN)) for (let s = 0; s < 4; s++) if (s !== c.slot && marksOn(m, p, u, `lit${s}`)) { k *= 1 + P.bonusCross; break; }

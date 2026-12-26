@@ -50,6 +50,7 @@
 // bonusSelfLow 0   +fraction scaled by YOUR missing health (full value at 0 hp)
 // bonusFar 0       +fraction reached at 40 m;  bonusClose 0  +fraction within closeR 5 m;  tip 0  in the last third of the range
 // bonusLow 0       +fraction scaled by the TARGET's missing health;  bonusFresh 0  target not hurt by anyone for 3 s
+// bonusAir 0       +fraction against a target in the air;  bonusCore 0  within 2.5 m of where the hit comes from (the middle of a blast)
 // bonusBack 0      +fraction if it is struck from behind (the rear third of the circle; `flip` true = always, see echoWith)
 // bonusLone 0      +fraction if no other enemy is within 9 m of it;  bonusCross 0  if another ability of yours lit it
 // bonus {}         +fraction per status on the target: { burn: 0.3, chill: 0.2 }
@@ -176,7 +177,7 @@
 // Fields on all: do; chance 1; icd 0 (min seconds between triggers; all: true lets every target of the same moment
 //   through); every 0 (only each Nth trigger, counted over all targets, or for each one with per: 'target'; one press counts
 //   once per enemy, however many bolts, waves or repeats it consists of); perCast 0 (at most this often for one press, or
-//   for each enemy with per: 'target'); foes 0 (once each for at most this many different enemies per press); tcd 0 (min seconds between triggers on one enemy); atOnce 0 (triggers at the same
+//   for each enemy with per: 'target'); foes 0 (once each for at most this many different enemies per press); tcd 0 (min seconds between triggers on one enemy); card false (once per card and enemy); atOnce 0 (triggers at the same
 //   moment); one false (tick lists: only one enemy in the area, the one you hit last, else the nearest to the middle);
 //   use '<mark>' (needs and spends one mark of that name)
 //   scale: 'soak' | 'held' | 'barrier' (40% of max health = full) | 'missing' (your health) | 'far' (40 m) | 'hits' (3 enemies
@@ -273,7 +274,7 @@ export const COMMON = {
   dmg: 0, anim: '', fx: '', lock: 0.25, windup: 0, moveMul: 1, knock: 0, knockUp: 0, critAdd: 0, critMul: 0, lifesteal: 0,
   execute: 0, bonusFull: 0, bonusSelfLow: 0, bonusFar: 0, bonusClose: 0, bonus: {}, ramp: 0, rampMax: 5, refund: 0,
   invuln: 0, echo: 0, echoDelay: 0.25, echoMul: 0.6, echoWith: null, echoCounts: false, proc: 1,
-  closeR: 5, tip: 0, bonusLow: 0, bonusFresh: 0, bonusLone: 0, bonusCross: 0, overheal: 0, finisher: null, follow: null,
+  closeR: 5, tip: 0, bonusLow: 0, bonusFresh: 0, bonusLone: 0, bonusAir: 0, bonusCore: 0, bonusCross: 0, overheal: 0, finisher: null, follow: null,
   onCast: [], onHit: [], onCrit: [], onKill: [], onEnd: [], onTick: [], onAlly: [], onCatch: [], onArrive: [], onMiss: [], onCross: [], onPulse: [], onHurt: [], onReady: [], onSwap: [],
   bonusBack: 0, flip: false, patient: null,
 };
@@ -326,7 +327,7 @@ export const KINDS = {
 };
 
 // Fields of every effect, with defaults. Also used to validate data.
-const EFFECT_COMMON = { do: '', chance: 1, icd: 0, all: false, every: 0, per: '', tcd: 0, atOnce: 0, perCast: 0, foes: 0, one: false, use: '', if: '', and: '', at: '', ofSlot: -1, scale: '', top: 1 };
+const EFFECT_COMMON = { do: '', chance: 1, icd: 0, all: false, every: 0, per: '', tcd: 0, atOnce: 0, perCast: 0, foes: 0, card: false, one: false, use: '', if: '', and: '', at: '', ofSlot: -1, scale: '', top: 1 };
 export const EFFECTS = {
   status: { id: 'burn', dur: 3, power: -1, orDmg: 0, leech: 0, toll: 0 },
   hush: { dur: 1.5 },
@@ -1853,6 +1854,12 @@ export function runEffects(m, list, c, tgt, x, y, z, info) {
     const q = tgt && (e.per || e.tcd) ? entry(m, e, tgt.id) : null;
     if (q && e.tcd && m.time - q.t < e.tcd - 1e-3) continue;
     if (e.one && tgt && e.who !== tgt.id) continue; // chosen by pickOne
+    if (e.card && tgt && c.card) { // Blackjack: each card counts once per enemy, however many pieces of it hit
+      const by = entry(m, e, tgt.id);
+      if (by.card === c.card.uid && m.time - by.cardT < 1) continue;
+      by.card = c.card.uid;
+      by.cardT = m.time;
+    }
     if (e.every && tally(c, e, 'every', tgt) > 1) continue; // one press counts once per enemy
     if (e.every && (q && e.per ? ++q.n : ++e.seen) % e.every !== 0) continue;
     if (e.icd && m.time - e.last < e.icd - 1e-3 && !(e.all && m.time === e.last)) continue;

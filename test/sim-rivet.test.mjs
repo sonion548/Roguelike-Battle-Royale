@@ -1,0 +1,84 @@
+// What Rivet's texts promise, measured on a victim.
+import { scene, dist, test, runTests, assert } from './kit-scene.mjs';
+import { hasStatus } from '../server/game/combat.js';
+
+const S = (keys, spots, o) => scene(keys.map((k) => `rivet_${k}`), spots.map((s) => [...s, 'warden']), { hp: 99999, ...o });
+const near = (what, is, want, tol = 0.06) => assert.ok(Math.abs(is - want) <= tol, `${what}: ${is.toFixed(2)}, the text says ${want}`);
+const held = (s, id, secs) => {
+  let t = 0;
+  s.wait(secs, () => (t += hasStatus(s.foe, id) ? 0.05 : 0));
+  return t;
+};
+const once = (key, slot, d, secs = 3) => {
+  const s = S([key], [[d, 0]]);
+  s.press(slot);
+  s.wait(secs);
+  return s;
+};
+
+test('every 8th nail is a big rivet, the 10th nail in an enemy bursts', () => {
+  const big = S(['nailgun:2:0'], [[12, 0]]);
+  big.fight(3);
+  near('The Big Rivet', big.hits()[7].v, 2.2);
+  const ten = S(['nailgun:3:2'], [[12, 0]]);
+  ten.fight(3);
+  assert.equal(ten.hits().filter((h) => Math.abs(h.v - 1.2) < 0.02).length, 1);
+});
+test('Spark Coil leaps on and gets weaker, Storm in a Jar rewards waiting', () => {
+  const s = S(['sparkcoil'], [[12, 0], [16, 4], [20, 0]]);
+  s.press(0);
+  s.wait(1);
+  [0.5, 0.375, 0.28].forEach((v, i) => near(`enemy ${i + 1}`, s.sum(s.foes[i]), v, 0.02));
+  const jar = S(['sparkcoil:2:0'], [[12, 0]]);
+  jar.wait(1.5);
+  jar.press(0);
+  near('Storm in a Jar', jar.sum(), 2.8);
+});
+test('the grenades reach near and far, By the Crate hits with all three', () => {
+  for (const d of [8, 15, 22]) {
+    near(`Bouncer at ${d} m`, once('bouncer', 1, d).sum(), 2.1);
+    assert.ok(once('bouncer:4:0', 1, d).sum() > 2.4, `By the Crate at ${d} m`);
+  }
+  const s = S(['bouncer:1:2'], [[10, 0]]);
+  const x = s.foe.x;
+  s.press(1);
+  s.wait(3);
+  near('Kicking Charge', s.foe.x - x, 4, 0.8);
+});
+test('Jaw Trap bites, roots and holds on the chain', () => {
+  const s = S(['jawtrap'], [[8, 0]]);
+  s.press(1);
+  near('root', held(s, 'root', 4), 1.1, 0.11);
+  near('bite', s.sum(), 1.7);
+  near('Loaded Spring', once('jawtrap:2:1', 1, 8).sum(), 2.3);
+  near('Powder Keg', once('jawtrap:4:1', 1, 8).sum(), 4.3);
+  near('Tell the Turrets', once('jawtrap:3:2', 1, 8).sum(), 3.5);
+  assert.equal(once('jawtrap:4:0', 1, 30, 0.4).m.deploys.length, 3, 'Trap Line lays three');
+});
+test('the flights and skates are as long as they say', () => {
+  for (const [key, want] of [['boosters', 13], ['boosters:1:2', 20], ['steamskates', 13], ['steamskates:2:1', 19]]) {
+    const s = S([key], [[60, 9]]);
+    const from = { x: s.me.x, z: s.me.z };
+    s.press(2, s.at(40));
+    s.wait(1.6);
+    near(key, dist(s.me, from), want, 1.1);
+  }
+});
+test('the turret fires as often as it says, and its scrap explodes', () => {
+  const s = once('turret', 3, 12, 22);
+  near('damage of one turret', s.sum(), 20 * 2.5 * 0.32, 2.2);
+  const scrap = S(['turret:1:2'], [[12, 0]]);
+  scrap.press(3, scrap.at(8));
+  scrap.wait(1);
+  scrap.clear();
+  scrap.m.destroyDeploy(scrap.m.deploys[0], scrap.foe);
+  scrap.wait(0.2);
+  assert.ok(scrap.hits().some((h) => Math.abs(h.v - 2) < 0.05), 'Scrap Value');
+});
+test('the drones shoot, more of them shoot more, and they dive when they are done', () => {
+  const base = once('drones', 3, 12, 18).sum();
+  near('two drones', base, 2 * 16 * 2 * 0.3, 2.5);
+  assert.ok(once('drones:2:2', 3, 12, 18).sum() > base * 1.4, 'Third Wheel');
+  assert.ok(once('drones:3:0', 3, 12, 20).sum() > base + 2.7, 'Crash Course');
+});
+runTests('sim-rivet');

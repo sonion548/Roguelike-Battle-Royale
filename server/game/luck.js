@@ -12,6 +12,7 @@ import { LIFE } from '../../shared/constants.js';
 import { burst, castBlink, castHitscan, castProjectile, chainFrom, effectiveCd, groundTarget, makeCtx, maxCharges, runEffects, subCtx, variant } from './abilities.js';
 import { addBarrier, applyStatus, cleanse, healUnit, hit, houseLimit, isHostile, pullTo } from './combat.js';
 import { deckEffect, gildNext, plain } from './deck.js';
+import { dragTo } from './mechanics.js';
 import { spawnDeploy, spawnProjectile, spawnZone } from './entities.js';
 
 export const freshLuck = () => ({ coin: [], side: 0, same: 0, pot: 0, dice: [], ride: null, trick: '', reels: [], lastReels: [], stop: 0, rolling: 0, stand: null, lastStand: null });
@@ -396,7 +397,8 @@ function symbol(m, c, s, n, k) {
     const v = variant(spec, { set: { dmg: k }, onHit: P.paint ? [{ do: 'status', id: 'stun', dur: 0.5 }] : [] });
     chainFrom(m, { ...c, spec: v, P: v.P }, u, c.ox, c.oy, c.oz, k, n + 1, 10, 0.85);
   } else {
-    cast({ dmg: k / (n * 2), projectile: 'crown', count: n * 2, spread: 18 * n, homing: 9, speed: 34, r: 0.45 });
+    // (its own bonus is already running when the crowns land)
+    cast({ dmg: k / (n * 2) / (1 + (0.1 * k) / P.pay), projectile: 'crown', count: n * 2, spread: 18 * n, homing: 9, speed: 34, r: 0.45 });
     applyStatus(m, p, 'power', 4, 0.1 * k / P.pay, p, 3);
     if (P.paint) gildNext(m, p, 2);
   }
@@ -455,7 +457,8 @@ export function hitMe(m, p, tug = true) {
   if (P.loud && tug) {
     each(m, p, P.loud, (u) => {
       const d = Math.hypot(u.x - p.x, u.z - p.z) || 1;
-      if (d > 2) pullTo(m, u, p.x + ((u.x - p.x) / d) * 1.8, p.z + ((u.z - p.z) / d) * 1.8, 11);
+      if (s.n <= 2) dragTo(m, u, p.x, p.z, 3); // the two cards of the press
+      else if (d > 2) pullTo(m, u, p.x + ((u.x - p.x) / d) * 1.8, p.z + ((u.z - p.z) / d) * 1.8, 11);
       applyStatus(m, u, 'chill', 1.5, v >= 10 ? 0.7 : 0.4, p, 3); // no root: it would shorten the stun of an exact 21
       hit(m, plain(s.c, p.x, p.y + 1, p.z), u, 0.35, u.x, u.y + 1, u.z, 0);
     });
@@ -500,7 +503,7 @@ function throwHand(m, c, dmg, struck) {
   const k = { ...plain(c, p.x, p.y, p.z), mul: c.mul };
   k.P = { ...k.P, critAdd: -9 };
   const d = dirTo(a, u);
-  spawnProjectile(m, k, { projectile: 'card_crown', speed: 48, range: REACH + 6, r: 0.45, homing: 9 }, a.ox, a.oy, a.oz, d.dx, d.dy, d.dz, dmg, u);
+  spawnProjectile(m, k, { projectile: 'card_crown', speed: 48, range: REACH + 6, r: 0.45, homing: 9 }, a.ox, a.oy, a.oz, d.dx, d.dy, d.dz, dmg, u).hits.push(...struck);
 }
 function blast(m, c, hand, k) {
   const { p, P } = c;

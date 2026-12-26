@@ -16,7 +16,7 @@ const FINE = {
   'kestrel_volley 1:1 3:0': 'a narrow fan comes back past fewer of the test dummies',
   'cinder_flamestep 2:2 3:2': 'the longer step lands behind the test dummies, not among them',
 };
-const ANY = [['duel', 7], ['finish', 7], ['far', 7], ['crowd', 7], ['lone', 7], ['duel', 8], ['tease', 7], ['flee', 7], ['skirmish', 7]]; // scenes and seeds for check 3, until one shows a difference
+const ANY = [['duel', 7], ['finish', 7], ['far', 7], ['crowd', 7], ['lone', 7], ['duel', 8], ['tease', 7], ['flee', 7], ['skirmish', 7], ['siege', 7]]; // scenes and seeds for check 3, until one shows a difference
 
 // Two settings of one path are fine if they agree, or if one of the two upgrades says what they do together (`with`).
 function clashes(ability, a, b) {

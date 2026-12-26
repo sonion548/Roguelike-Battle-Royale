@@ -1,0 +1,259 @@
+{
+ "batch": "blackjack",
+ "round": 3,
+ "items": [
+  {
+   "id": "upgrade/blackjack_stand:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 6.6,
+    "balance": 8.2,
+    "works": 6.4
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs blackjack_stand:1",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs blackjack_stand:1, twice (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Damage 4.45 instead of 3.84 on one enemy, and the slow keeps a runner in reach longer (3.81 instead of 2.13 from 5m).",
+   "improve": [
+    "Enemies are not \"pulled right in front of you\": one draw moves them about 1.5m, whatever the distance (10.5 to 9.0m, 7 to 5.65, 4 to 3.7). A runner at 10.5m is at 12.4m half a second later and outside the 7m blast. Really bring them: use `drag` with stop 2 on the first draw and the short tug on later ones, or write \"tugged 1.5m towards you\".",
+    "The first press deals two cards but tugs once; say \"every time you press\".",
+    "Duels 69 and 70% against 70 and 69% without it."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_sleight:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.4,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs blackjack_sleight:2",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs blackjack_sleight:2, twice (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Fetches the strongest card left, golden and thrown twice (3.63 + 3.99); in the middle of a shuffle it waits and then does it. The best damage of the tier with every deck tried: 2.52 a second against 1.85 without, siblings 2.19 and 2.08.",
+   "improve": [
+    "The text is long because the Queen is explained too. Write \"Your strongest card left comes next, in gold: it is thrown twice.\" and move the empty deck to the help page.",
+    "Show the fetched card flying to the top of the deck panel."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 8,
+    "balance": 8.4,
+    "works": 9.1
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/d2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs blackjack_jackpot:4",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs blackjack_jackpot:4, twice (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "77% jackpots in 260 spins instead of 6%, 6.86 instead of 4.99 on one enemy; Near Miss pays when the third reel does not join (cooldown 10.6 instead of 20.5s). Duels 77 and 74% against 72 and 71% without.",
+   "improve": [
+    "Against three enemies together it adds only 6% (16.0 to 15.1; Double Pay 19.0, the Bandit 23.0), because one symbol replaces two. Let a jackpot of Loaded Reels reach 2m further, or bolts and crowns strike one more enemy.",
+    "Move the clauses about three different symbols and the rolling pot out of the main line: show them only when that upgrade is owned."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_jackpot:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 9.1
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/d2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs blackjack_jackpot:4",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs blackjack_jackpot:4, twice (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "Three more spins at 35%: 9.99 instead of 4.99 on one enemy, 23 instead of 15 on three. It goes on working when you leave, has 242 health, and stops at once when destroyed. Duels 77 and 78%, siblings 77/74 and 78/76.",
+   "improve": [
+    "With nobody within 26m the machine shows its reels and pays nothing, and the text does not say so. Let it wait with the spin until somebody is in reach, or add \"within 26m\"."
+   ]
+  },
+  {
+   "id": "upgrade/blackjack_dice:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 7.8,
+    "balance": 8.4,
+    "works": 7
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/d2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/tier.mjs blackjack_dice:3",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight.mjs blackjack_dice:3, twice (bot duels with random full builds, paired seeds, about 750 to 1500 per option)"
+   ],
+   "good": "A place worth holding: 0.23 every half second in 4.5m, and with Deal every card pays 0.40 more. Highest damage of its tier on somebody who stays (3.85 a second against 2.18 without).",
+   "improve": [
+    "\"Every card of yours\" is false with Three-Card Draw: of three cards that strike in the same moment only the first one gets the bonus (0.49 once per throw, in nine throws out of nine), so two thirds are lost; the same is to be expected of Marked Card and Wild Card pairs. The lock of 0.05s per enemy does it. Count per card thrown (once per card uid and enemy) instead.",
+    "\"40% more\" reads like a share of the card, but it is a fixed 40% of base damage (0.42 on a 1.80 card as on a 0.84 one). Write \"every card deals 40% extra damage to them\".",
+    "A walker is off the table after 0.7s: slow by 20% on it."
+   ]
+  },
+  {
+   "id": "ability/blackjack_deal",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.4,
+    "clarity": 8.7,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight2.mjs blackjack_deal blackjack_draw",
+    "tools/bench/duels.mjs blackjack 14 (matches 36 to 86%)",
+    "test/sim-blackjack.test.mjs"
+   ],
+   "good": "The magazine is the build: 1.88 a second with the starting deck, 2.63, 3.70 and 4.92 with 3, 6 and 9 more cards, the same at 8 and at 25m. Level with Three-Card Draw from tier 2 on.",
+   "improve": [
+    "Weak in the first round, when the deck is still plain: 14% against Warden, 21% against Kestrel, 29% against Nyx, while later rounds are 53 and 54%. Raise the three plain starting cards of 70 to 85% damage by about 10 points."
+   ]
+  },
+  {
+   "id": "ability/blackjack_draw",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 8.3,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b12.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b13.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight2.mjs blackjack_deal blackjack_draw",
+    "test/sim-blackjack.test.mjs"
+   ],
+   "good": "Pair, flush and straight pay as written, two leftover cards follow after 1.1 instead of 1.65s. A real other choice: 2.03 against 1.88 close up, half of that at 25m, twice as much on a strafer. Duels 53, 68, 77, 73% against 45, 64, 73, 73% for Deal.",
+   "improve": [
+    "Falls behind with a big deck (3.99 against 4.92 with 9 more cards at 8m): 3% instead of 2% per card.",
+    "The line holds five numbers for hands and four rules more. Keep pair, flush and straight in it and show the full table beside the crosshair or on the card."
+   ]
+  },
+  {
+   "id": "ability/blackjack_stand",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.4,
+    "clarity": 8.2,
+    "balance": 8.2,
+    "works": 8.5
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b13.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight2.mjs blackjack_jackpot blackjack_stand"
+   ],
+   "good": "A real decision: standing at once gives 3.14 on average, stopping at 17 3.94 with 26% bust, 18 is worse again. 5.00 at 20, 6.50 at 21 and the barrier of 14% when bust are exact.",
+   "improve": [
+    "Bug: the cards for a target out of the blast also strike whoever stands in between, though the blast has hit him already: 4.92 instead of 3.28 at 16, 2.70 instead of 1.80 when bust. Skip everybody in `struck` in throwHand (server/game/luck.js).",
+    "With few upgrades 8 to 15 points behind Jackpot (37 to 45%, 49 to 64%), level from tier 2 on: 16s instead of 18s cooldown, or 210% as the least blast.",
+    "Eight sentences: move \"Never crits; takes 75% of a life at most\" to the details."
+   ]
+  },
+  {
+   "id": "ability/blackjack_jackpot",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.2,
+    "clarity": 8.5,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/d2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/fight2.mjs blackjack_jackpot blackjack_stand",
+    "test/sim-blackjack-luck.test.mjs"
+   ],
+   "good": "4.99 on one enemy on average, 5.10 for a pair of bombs and a bolt, exactly as written; 6 to 7% jackpots. In life-like health (260) nothing ran into the 75% limit on average, and each symbol acts differently.",
+   "improve": [
+    "Three crowns deal 11.25, not 7.50, because their own 50% damage bonus starts before they strike; three hearts deal 3.75. Start the bonus when the crowns have landed, or say so.",
+    "Put the four symbols as icons with one short line each."
+   ]
+  },
+  {
+   "id": "card/crowns_A",
+   "type": "card",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b11.mjs"
+   ],
+   "good": "Fetches the next Crown to the top when it hits, leaves the deck alone when it misses, 100% more when no Crown is left (one throw in five). The card adds 0.48 damage a second to a Royal Flush deck.",
+   "improve": [
+    "The fetching itself hardly matters: the third Crown comes after 2.73 instead of 2.93s and the first 2s of a magazine deal 10.1 instead of 9.7; over a whole fight 4.67 against 4.65 without it. Let the fetched Crown deal 30% more, or fetch the King last, since he grows with every Crown before him."
+   ]
+  },
+  {
+   "id": "card/clubs_2",
+   "type": "card",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 8.6,
+    "balance": 8.9,
+    "works": 8.3
+   },
+   "benchmark": "Gambling and deck kits in well-reviewed deck builders and hero games: odds you can read, a visible payoff, and card text that is true with every way of dealing.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic4/b10.mjs",
+    "server/game/deck.js line 528, server/game/combat.js line 112"
+   ],
+   "good": "145% and a pin of 0.4s, or 185% right after another pin or stun: exactly the text up to 3s. Fair next to the other cards of its tier (110% with healing to 165%).",
+   "improve": [
+    "Between 3 and 5s after the last pin an enemy still resists, so the card gives 145% and only 0.2s: 14 of 55 throws with a small deck, 9 of 47 with a larger one. Use 5s in the card and in its text, like the resistance itself."
+   ]
+  }
+ ]
+}
