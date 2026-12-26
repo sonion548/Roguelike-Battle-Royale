@@ -1,0 +1,897 @@
+{
+ "batch": "kits-warden-cinder",
+ "round": 3,
+ "items": [
+  {
+   "id": "upgrade/warden_quakefist:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/q1-q5.mjs",
+    "scratchpad/critic_kits3/sweep.mjs warden_quakefist",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "221% within 5 m, 80% more with a wall within 3 m (none at 3.86 m), shove once per 3 s; follows a close strafer at 2.39x base damage per second against 1.80 and 1.52 for the other two. Duels 74/70/68% (script), 72/76/73% (bots).",
+   "improve": [
+    "Show the 5 m radius while the punch is ready (a faint ground ring) so the player learns the distance.",
+    "Give the wall slam its own short crack effect on the wall, so the 80% is visible."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 8.5,
+    "balance": 8.4,
+    "works": 6.2
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/q3-q5.mjs",
+    "scratchpad/critic_kits3/combos.mjs warden_quakefist",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "The jaws add 80% and still catch strafers that the main wave misses; best tier 4 against wide groups together with War Drum.",
+   "improve": [
+    "With Rebound (one build in three) the tugs of all five or six returning waves add up: an enemy standing 3 m in front ends 10.5 m behind you, 13 to 15 m with Twin Tremors, and damage per second falls from 3.2 to 0.9. Let a target be tugged once per punch (perCast: 1, per: target on the pull in Rebound).",
+    "Enemies 3 m beside the aim point are not touched by any jaw; start the outer pair a little wider or say \"at your aim point\" only."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.7,
+    "clarity": 8.7,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/q2.mjs",
+    "scratchpad/critic_kits3/q4.mjs",
+    "scratchpad/critic_kits3/combos.mjs warden_quakefist",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "130% + 52% + 52%, last wave trips for 0.6 s and again only after 5 s, exactly as told; works with all nine lower options; follows the aim. 73/69/63% (script), 70/66/66% (bots).",
+   "improve": [
+    "The text packs five facts in two sentences: cut \"and half as wide again\" to \"wider\".",
+    "Give the last wave a different colour or a deeper sound, because it is the one that trips."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/q2.mjs",
+    "scratchpad/critic_kits3/q4.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Exactly 0.5 s per enemy per punch, 1.58 s per second with three enemies, not multiplied by Twin Tremors, War Drum or Moving Plates.",
+   "improve": [
+    "It gives no feeling at the moment of the hit: tick the three other ability icons visibly and play a soft chime per enemy.",
+    "Name the limit in play: show \"-1.5 s\" once after a triple hit."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/q1.mjs",
+    "scratchpad/critic_kits3/sweep.mjs warden_quakefist",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Trips on every third punch per enemy, twin waves count once, falls back to 100% extra damage. 62/67/62% (script), 70/67/70% (bots).",
+   "improve": [
+    "Show the count on the enemy (two small stone marks) so the third punch can be saved for the right moment."
+   ]
+  },
+  {
+   "id": "upgrade/warden_quakefist:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.6,
+    "balance": 8.7,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/q2.mjs",
+    "scratchpad/critic_kits3/sweep.mjs warden_quakefist",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Root 1.2 s on every third punch, then 130% burst; most control in its tier (about 2.3 s per 15 s) for a little less damage than Eruption.",
+   "improve": [
+    "Show the same punch count on the enemy as Deep Rumble does.",
+    "The burst has a 2 m radius the text does not give: add \"within 2m\"."
+   ]
+  },
+  {
+   "id": "upgrade/warden_throw:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.4,
+    "clarity": 8.6,
+    "balance": 8.5,
+    "works": 7.7
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/th.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "160% + 160% + about 330% from the path for whoever stays, for each of three enemies in a line; fine with Tether, Skipping Iron, Matched Pair, Rivets.",
+   "improve": [
+    "With Falling Star the hammer explodes 5 m past your aim point, outside its own 4.5 m: the enemy you aimed at gets 0 of the 170% (6.5 instead of 8.2). Turn it 3.5m past the aim point, or let Falling Star explode as the hammer passes the aim point.",
+    "Strafers leave the 2.4 m path at once and take 110 to 165%; widen the path to 3m."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.4,
+    "clarity": 8.6,
+    "balance": 8.7,
+    "works": 8.6
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/c1.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "9/13/17/21% for 0 to 3 enemies, capped with Runaway, Barge and Second Rush; 25% for an ally run past.",
+   "improve": [
+    "With Breach a single enemy counts twice (17% instead of 13%): count each enemy once per charge.",
+    "Add a small reason to use it for allies: show the 3 m band beside the charge path when an ally is in reach."
+   ]
+  },
+  {
+   "id": "upgrade/warden_charge:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/c1.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "25.5 m in 1.35 s; turning back hits the same enemy three times for 420% whether it stands, flees or strafes; Breach slams at the end, Barge, Ridge and Skittles all gain from it. 59/64/63% (script), 62/57/60% (bots).",
+   "improve": [
+    "Show the remaining run as a shrinking ring or bar, so the turn can be timed.",
+    "Mention that one enemy can be hit up to three times."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 8.3,
+    "balance": 8,
+    "works": 7.7
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/ba.mjs",
+    "scratchpad/critic_kits3/ba2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "40% and a 3 m shove once a second while you walk, exactly as told in the 4 s brace.",
+   "improve": [
+    "With Living Stone the brace and the speed last 6 s but the shouldering stops after 3.95 s; and if you release the brace early it goes on for up to 3 s after. Tie the zone to the brace (same duration, ends with it).",
+    "It is the weakest of its tier: 70% against 82% for Thorned Wall (script), 68% against 79% (bots). Raise the shoulder to 55%."
+   ]
+  },
+  {
+   "id": "upgrade/warden_bastion:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/ba.mjs",
+    "scratchpad/critic_kits3/ba2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "The dome rises where the step ends (0.4 m off), breaks all projectiles and gives 45% to you and allies: 0.44x base damage taken from bolts in 7 s instead of 10.9, 7.3 instead of 11.1 in melee. Middle of its tier in duels: 78% between 84% and 61%.",
+   "improve": [
+    "Rays and fire breath pass the dome: say \"projectiles\" with an icon, or let the dome wall flash only for what it stops.",
+    "Draw the inside edge clearly on the ground; stepping out by a metre loses everything."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 8.6,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/t1.mjs",
+    "scratchpad/critic_kits3/t2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "70% per second for 5 s; a runner is dragged back once and loses about 1 s and 105 to 175%; more with Collapse. 60/62/59% (script), 55/57/55% (bots).",
+   "improve": [
+    "Dashes and leaps escape the rim, which the text does not say: add \"on foot\".",
+    "An enemy landed on in the outer third uses up its slide at once: start the 2.5 s after the landing."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/t1.mjs",
+    "scratchpad/critic_kits3/t2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Reaches 9 m, gathers everyone within 1.6 m and stuns 1.4 s, and the follow-up options then hit all of them.",
+   "improve": [
+    "Slightly behind Champion's Arrival in both kinds of duel (58 to 64%, 51 to 60%): add 40% landing damage to those pulled in."
+   ]
+  },
+  {
+   "id": "upgrade/warden_titanfall:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/t1.mjs",
+    "scratchpad/critic_kits3/t2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Turns the 8 s after landing into a chase: 17 quakes (765%) when circling, 13 while hammering, none if you stand still. Level with the others in duels (63/63/62%, 53/54/51%).",
+   "improve": [
+    "Against an enemy who runs only 90 to 135% arrive: let the quakes slow by 20% for 1 s.",
+    "Show the metres to the next quake, for example by footprints that glow brighter."
+   ]
+  },
+  {
+   "id": "upgrade/warden_oathbanner:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.7,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/ob.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Always one target, switches to the enemy you hit within half a second, blocks every dash, leap and blink I tried, ends 0.25 s after it leaves.",
+   "improve": [
+    "Strongest of its tier in both kinds of duel: 77% against 70 and 74% (script), 82% against 65 and 70% (bots). Lower 35% to 25% extra damage and keep the grounding.",
+    "Mark the called enemy with a banner icon above its head for all allies."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/ham.mjs",
+    "scratchpad/critic_kits3/ham2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Every fourth hitting swing stuns, repeats inside the grace time pay 60% extra damage; echo swings count, a double-hit whirl counts once.",
+   "improve": [
+    "Slightly the weakest of its tier (60/64/61%, 60/65/63%): stun 0.8s instead of 0.7s.",
+    "Show the hit count on the enemy."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.4,
+    "clarity": 8.4,
+    "balance": 8.4,
+    "works": 7
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/ham.mjs",
+    "scratchpad/critic_kits3/ham2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "A ranged wave in a melee kit; 100% on every third swing, level with the others in close duels.",
+   "improve": [
+    "The wave follows the slope of your view and buries itself: aimed at the chest of an enemy 2.5 m away it flies 5.9 m, at 1.8 m 4.4 m, and only a level aim gives the promised 14 m. Add hug: true to the wave so it follows the ground, as Cataclysm does.",
+    "Mark the loaded swing (glowing head) so that the player can aim the third one at someone far away."
+   ]
+  },
+  {
+   "id": "upgrade/warden_hammer:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/ham.mjs",
+    "scratchpad/critic_kits3/sweep.mjs warden_hammer",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "260% in 5 m every fourth swing, launches 2 m high and the enemy stays in reach; 3.0x base damage per second against 3.1 for Perpetual Motion, 6.2 against 6.5 in groups.",
+   "improve": [
+    "Light up the hammer on the swing before, so the fourth can be kept for a group."
+   ]
+  },
+  {
+   "id": "upgrade/warden_chainhook:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 8.8,
+    "balance": 8.2,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/hk.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "270% within 8 m over 3 s, draws standing enemies from 6 to 2 m and also works when the hook misses.",
+   "improve": [
+    "A running enemy is slowed for only half a second (135 to 215% taken); the bots win 58% with it against 67 and 66%. Pull three times a second, or raise the damage to 105% per second.",
+    "It overlaps with the hook itself: let the whirl also stop dashes so that it has its own job."
+   ]
+  },
+  {
+   "id": "ability/cinder_phoenix",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 8.5,
+    "balance": 8.7,
+    "works": 8.2
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/ph.mjs",
+    "scratchpad/critic_kits3/duelu.mjs (paired against Flamestep, 1114 and 972 fights each)",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "13.5 to 14 m in 0.75 s, 190% in 4 m, heals 10%. An even choice beside Flamestep: 36% against 34% (script), 37% against 36% (bots).",
+   "improve": [
+    "Talons carries an enemy to your landing and the dive then throws the stunned enemy 7 to 8.5 m away. Do not knock the carried one back.",
+    "Strafers fly 5.4 to 5.9 m, not \"about 4m\": lower the knock to 13 or write \"about 5m\".",
+    "Draw the 4 m landing circle during the flight."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/cb.mjs",
+    "scratchpad/critic_kits3/cb2.mjs",
+    "scratchpad/critic_kits3/cb3.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Hits on a strafer at 10 m with a 1 m aim error rise from 51% to 94% (burning) and 73% (not burning), and it does not leave a target it will hit anyway.",
+   "improve": [
+    "From 45 m it hits a little less than the plain bolt (9 of 18 against 12 of 18): switch the turning on only when the bolt is within 25 m of the target.",
+    "Add a small bend or whoosh when a bolt turns, so the player sees the upgrade work."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/cb.mjs",
+    "scratchpad/critic_kits3/sweep.mjs cinder_bolt",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Single target 1.95 to 2.44x base damage per second, groups 3.4; split bolts count once per enemy as told.",
+   "improve": [
+    "Say whether hits on different enemies add up: \"every 4th hit, on whomever\".",
+    "Let the bolt that is loaded glow white in the hand."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_bolt:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 7.4,
+    "balance": 8.3,
+    "works": 8.2
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/cash.mjs",
+    "scratchpad/critic_kits3/cash2.mjs",
+    "scratchpad/critic_kits3/ca.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Rewards setting fire first and then cashing in; up to double the damage of its rivals on three clustered enemies.",
+   "improve": [
+    "The text promises \"up to 135%\", but the first Fireball hit burns up 180% (measured: 1.80x base damage; the bolts give 1.35). Write: \"Every 5th hit and the first hit of your secondary set off the whole fire on the target at once, up to 180% damage in 3m.\"",
+    "The sentence with \"counted once per enemy and attack\" in the middle must be read twice; move it to the end.",
+    "With Combustion, Cash In never triggers on a Fireball hit, because Combustion takes the fire first: let Cash In add 60% then."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fl.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "90% at 1.9 s, 3.9 s and so on for each enemy, and the barrier is gone.",
+   "improve": [
+    "Make the enemy glow from red to white while it melts, so staying on one target is a visible goal."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fl.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "A beast every 1.8 s that finds the next enemies: 3.14 each in a group against 2.40 for Melt, level on a single enemy.",
+   "improve": [
+    "Give the beast a short growl and let it leave a small flame on the last enemy, so its path can be followed in a crowd."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fl.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Heals 2.5% a second from one enemy and 7.5% from three; at full health exactly 15% barrier; works with Blue Flame and White Heat. 38/36/35% (script), 30/27/27% (bots).",
+   "improve": [
+    "Show thin flame threads flowing back to Cinder, stronger with more enemies.",
+    "State in the text how long the barrier stays."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamelash:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 8.6,
+    "balance": 8.7,
+    "works": 7.4
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fl2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Gives the short breath a second range: 9.2x base damage per second in a group and still 1.1 at 12 to 20 m. Level with Wildfire in duels (41/39%, 38/39%).",
+   "improve": [
+    "Breath is aimed straight at the enemy, but the fireball needs lead: with exact aim it hits a dodging enemy 14 of 42 times at 5 m and 7 of 42 at 8 m, a steady strafer never. Let it explode at the aim point (endAim: true) or give it homing: 3.",
+    "With Furnace Door it pushes enemies out of your own breath: set its knock to 0."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fb.mjs",
+    "scratchpad/critic_kits3/fb2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "75% a second for 4 s; a dash, leap or blink of Cinder, Warden, Kestrel and Maren first works again after the pool is gone; keeps enemies alight.",
+   "improve": [
+    "Everyone can simply walk out (0.6 to 0.8 s in the pool): slow them by 20% so that \"heavy\" is felt.",
+    "Show the lock on the enemy (chained feet), so that you know the dash is gone."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 8.7,
+    "balance": 8.1,
+    "works": 7.5
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fb.mjs",
+    "scratchpad/critic_kits3/fb3.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Throws 5.6 m far and 2.3 m high and launches Cinder the same way without damage; running back and jumping with it covers 18.9 m in 1.6 s.",
+   "improve": [
+    "It throws enemies out of your own later upgrades: Meteor falls from 8.6 to 6.6 on one enemy (5.8 to 2.5 per second for a group), Rolling Inferno from 5.05 to 3.33, and the flare of Two in Hand no longer comes. Throw almost straight up with these (with: meteor/roll/twice: knock 4, knockUp 14) and keep the 17 for your own launch.",
+    "Its text could say \"Aim at your feet to jump\"."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.6,
+    "balance": 8.7,
+    "works": 8.6
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fb3.mjs",
+    "scratchpad/critic_kits3/su2.mjs",
+    "scratchpad/critic_kits3/mis.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "210% + 158% + 80% flare when both land in one place, none when they are 9 m apart; a second Meteor (12.9 in total), Barrage and Rolling Inferno follow the same rule. 36/34/30% (script), 46/44/41% (bots).",
+   "improve": [
+    "A second tap within 0.35 s of the first is lost: remember it until the hand is free.",
+    "Mark the first landing place with a ring for as long as the second throw is ready."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.4,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fb3.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "280% at once, once per enemy and throw also with Barrage, Two in Hand, Cluster Ember and Chain Detonation; adds 1.2 to 3.8 to each throw.",
+   "improve": [
+    "Shorten the text to one idea: \"The fire on everyone in the blast goes off at once for 280% damage instead of burning for 4s. Once per enemy and throw.\"",
+    "A burn that is already on the target from bolts adds nothing: count it as an extra 40%."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fb2.mjs",
+    "scratchpad/critic_kits3/fb3.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "380% after 0.9 s in 7 m, then 80% a second for 4 s; by far the surest option against dodging enemies (6.4 per cast, Barrage 3.5) yet not ahead in duels (34/39/31%, 38/42/30%). Long Line, Rolling Inferno and Implosion each change it sensibly.",
+   "improve": [
+    "With Slag two pools lie on one spot and look like one: make the slag crust dark at the rim.",
+    "A runner takes only one tick of the storm: let the storm drift 1 m/s after the aim also without Rolling Inferno."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_fireball:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.1,
+    "distinct": 8.4,
+    "clarity": 7.7,
+    "balance": 8.2,
+    "works": 6.3
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/im.mjs",
+    "scratchpad/critic_kits3/im2.mjs",
+    "scratchpad/critic_kits3/fb.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "2 m wider, gathers enemies from the edge by 1.5 to 2 m, Meteor grows to 9 m.",
+   "improve": [
+    "With Barrage (one build in three) the pulls of four explosions add up: an enemy hit at 12 m ends 3 m in front of Cinder, one at 16 m ends at 4.3 m, instead of the promised 1 to 2 m. Pull once per throw and enemy, or set the knock to -4 with Barrage.",
+    "Enemies already within 3 m of the centre move only 0.2 to 0.9 m: write \"up to 2m\"."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_firestorm:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.8,
+    "distinct": 8.2,
+    "clarity": 8.8,
+    "balance": 7.5,
+    "works": 8.7
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fs3.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Pulls a standing enemy from 5 m to 1.2 m from the centre in 6 s, as told.",
+   "improve": [
+    "You hardly notice it: a running enemy leaves after 0.6 s with and without it, a strafer takes 7% more. Behind Choking Smoke in both kinds of duel (27 to 32%, 29 to 40%). Raise the pull to 2.5m a second, or slow enemies inside who move away from the centre by 30%."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_pyreheart:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.4,
+    "works": 8.7
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fs3.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "Keeps strafing enemies in the fire: 7.8x base damage instead of 5.5 in 7 s; a standing enemy comes from 4 m to 1.1 m.",
+   "improve": [
+    "A fleeing enemy still takes only 80%: let the slow last 1.5s after it leaves the flames.",
+    "Slightly last in bot duels (38 against 41 and 42%): slow by 35%."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 8.7,
+    "balance": 8.7,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/su.mjs",
+    "scratchpad/critic_kits3/or.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "150% in 5 m around the first enemy, all of them dealing 30% less for 3 s; one burst per press also with three rays and with the piercing ray.",
+   "improve": [
+    "With Dawnbreaker it bursts three times, which the text does not say: add \"up to three times with a beam\".",
+    "Put a white glare over the eyes of blinded enemies so the player knows who is weak."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8.6,
+    "balance": 8.5,
+    "works": 8.6
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/su2.mjs",
+    "scratchpad/critic_kits3/or.mjs",
+    "scratchpad/critic_kits3/mis.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "310% + 248% + 160% if both rays strike the same place, also against a strafer; the burst fails for a fleeing enemy, as told; fine with prism, Dawnbreaker (window 5 s) and Eye of Noon.",
+   "improve": [
+    "A second tap within 0.65 s of the first is lost (holding the button works): keep the tap until the first ray is done.",
+    "Leave a glowing mark where the first ray struck while the second is ready."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/su.mjs",
+    "scratchpad/critic_kits3/pd.mjs",
+    "scratchpad/critic_kits3/or.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "300% after 0.5 s, then 60% twice a second, one pillar per press also with three rays; turns a missed shot into a hit when you aim at the ground beside the enemy.",
+   "improve": [
+    "A running enemy is hit by the strike but by none of the 3 s: let the pillar follow slowly, 1.5 m a second."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_sunlance:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.6,
+    "balance": 8.6,
+    "works": 8.9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/su.mjs",
+    "scratchpad/critic_kits3/or.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "15 ticks, 1087% through a whole line over 2.4 s, also while the enemy dodges; let go after 1 s and the cooldown is 2.9 instead of 4.6 s. Not ahead in duels (29/33/29%, 34/36/33%).",
+   "improve": [
+    "Say how much of the unused cooldown comes back: \"80%\" instead of \"most\".",
+    "Fewer reasons to use far range than the plain ray: brighten the beam at its end point so that hits at 40 m can be seen."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.2,
+    "balance": 8.6,
+    "works": 7.9
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fs.mjs",
+    "scratchpad/critic_kits3/fs2.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "200% in 5 m and a 0.5 s daze; lasts 6 s, sets itself off once, catches a chaser when you step back facing him and all three of a group.",
+   "improve": [
+    "The mine is not \"the spot where you arrive\": it lies 2.5 m in front of you in your aim direction. If you turn round and step away, it lies beyond you and an enemy who comes up behind you to 2.2 m never sets it off in its whole 6 s. Place it exactly on the landing point (offset 0 for traps)."
+   ]
+  },
+  {
+   "id": "upgrade/cinder_flamestep:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.7,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kit upgrades in leading action roguelikes and hero games: each option does exactly what its line says, changes how the button is used, and combines with every other option of its ability.",
+   "evidence": [
+    "scratchpad/critic_kits3/fs.mjs",
+    "scratchpad/critic_kits3/mis.mjs",
+    "scratchpad/critic_kits3/duel.mjs + duelshow.mjs (paired full-build duels against Warden and Cinder, about 200 per option with scripted fighters, 150 with the game bots)"
+   ],
+   "good": "+200% on the first enemy only, with every attack I tried (bolt, breath, Fireball, Meteor, Barrage, Sunlance, Dawnbreaker, Firestorm), and the attack passes on to those behind.",
+   "improve": [
+    "A missed shot keeps the spark, a pleasant surprise the text hides: write \"until it hits\".",
+    "Show the loaded spark in the hand and on the crosshair."
+   ]
+  }
+ ]
+}
