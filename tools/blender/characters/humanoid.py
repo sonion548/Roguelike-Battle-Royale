@@ -185,6 +185,64 @@ def skull(rows, n=24, sub=1, profile=1.0):
     return g.map(feat)
 
 
+# (z, half width, y front, y back): full cheeks that run into a small round chin
+SOFT_HEAD = [(-0.041, 0.020, -0.108, -0.055), (-0.033, 0.046, -0.127, -0.025), (-0.016, 0.071, -0.135, 0.020), (0.010, 0.094, -0.138, 0.060), (0.040, 0.112, -0.140, 0.095),
+             (0.075, 0.124, -0.141, 0.118), (0.110, 0.130, -0.139, 0.134), (0.150, 0.133, -0.139, 0.146), (0.205, 0.131, -0.131, 0.148), (0.255, 0.114, -0.106, 0.131),
+             (0.298, 0.082, -0.064, 0.096), (0.320, 0.036, -0.018, 0.045)]
+SOFT_HEAD = [r + (2.2,) for r in SOFT_HEAD]
+
+
+def sculpted_head(rows=SOFT_HEAD, n=28, nose=1.0, chin=1.0, cheek=1.0, lips=1.0):
+    """A finer head than skull(): the nose, the lips' cushion and the chin are part of one smooth surface. Columns crowd at the front, lines at the
+    nose and mouth. Use it with add_face(nose=None)."""
+    fine = kit.refine(rows, 3)
+    zs = [-0.041, -0.034, -0.024, -0.013, -0.002, 0.007, 0.016, 0.025, 0.034, 0.042, 0.048, 0.054, 0.060, 0.066, 0.076, 0.088, 0.102, 0.116, 0.130,
+          0.143, 0.160, 0.190, 0.235, 0.285, 0.320]
+
+    def row(z):
+        i = next((i for i in range(len(fine) - 2) if z < fine[i + 1][0]), len(fine) - 2)
+        t = (z - fine[i][0]) / (fine[i + 1][0] - fine[i][0])
+        return [lerp(p, q, t) for p, q in zip(fine[i], fine[i + 1])]
+
+    def bell(d, w):
+        return math.exp(-(d / w) ** 2)
+
+    def key(z, pts):  # smooth curve through (z, value), from the top down
+        for (z0, a), (z1, c) in zip(pts, pts[1:]):
+            if z >= z1:
+                return lerp(a, c, smooth(z0, z1, z)) if z <= z0 else a
+        return pts[-1][1]
+    ridge = [(0.136, 0.0), (0.112, 0.0045), (0.086, 0.0105), (0.063, 0.0225), (0.056, 0.0190), (0.048, 0.0050), (0.042, 0.0)]
+    wide = [(0.136, 0.012), (0.105, 0.0080), (0.080, 0.0085), (0.062, 0.0105), (0.050, 0.0110), (0.042, 0.012)]
+
+    def feat(p):
+        if p.y > -0.02:
+            return p
+        z, x = p.z, abs(p.x)
+        out = nose * key(z, ridge) * bell(x, key(z, wide)) + nose * 0.0060 * bell(x - 0.0115, 0.0060) * bell(z - 0.0545, 0.0060)
+        out -= 0.0135 * bell(x - 0.058, 0.032) * bell(z - 0.108, 0.026)           # eye sockets
+        out += 0.0060 * bell(x - 0.050, 0.046) * bell(z - 0.150, 0.016)           # brow
+        out += 0.0080 * cheek * bell(x - 0.076, 0.030) * bell(z - 0.058, 0.026)   # cheeks
+        out += 0.0065 * lips * bell(x, 0.030) * bell(z - 0.021, 0.016)            # cushion under the lips
+        out -= 0.0050 * bell(x, 0.024) * bell(z - 0.001, 0.0075)                  # hollow under the lower lip
+        out += 0.0100 * chin * bell(x, 0.030) * bell(z + 0.017, 0.015)
+        return V((p.x, p.y - out, p.z))
+    rings = []
+    for z in zs:
+        _, w, yf, yb = row(z)[:4]
+        ring = []
+        for j in range(n):
+            t = kit.TAU * j / n
+            a = t - 0.76 * math.sin(t)
+            c = math.cos(a)
+            ring.append(feat(V((w * kit.spow(math.sin(a), 0.92), (yf + yb) / 2 - (yb - yf) / 2 * kit.spow(c, 0.92), z))))
+        rings.append(ring)
+    g = stitch(rings, dome=0.4)
+    keep = [i for i, q in enumerate(g.f) if not all(g.v[k].y > 0.03 and g.v[k].z > 0.09 for k in q)]  # nobody sees the back under the hair
+    g.f, g.tag = [g.f[i] for i in keep], [g.tag[i] for i in keep]
+    return g
+
+
 def cap(rows, off, hair, top=0.0, n=24, sub=1, thick=0.012, back=0.0, power=None, rim=0.0):
     """Shell over the skull: hair, hoods, helmets. hair(a) -> lower edge height, a = 0 front .. pi back."""
     rr = [r for r in kit.refine(rows, 3)]
@@ -238,7 +296,7 @@ def front(g):
 def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan", eye=(0.055, 0.116), size=(0.036, 0.027),
              tilt=6, brow_z=0.166, brow_w=0.040, brow_h=0.0095, brow_tilt=8, mouth=0.034, mouth_z=0.013, smile=0.004,
              white="white", lash=1.0, nose=(0.020, 0.030, 0.052), nose_z=0.045, ears=True, pupil="ink",
-             iris_r=0.0, lid=0.2, ear_color=None, lips=None, tone=0.5, full=1.0, pop=0.12, lid_color=None, lid_tone=None):
+             iris_r=0.0, lid=0.2, ear_color=None, lips=None, tone=0.5, full=1.0, pop=0.12, lid_color=None, lid_tone=None, seg=16):
     """Eyes, brows, nose, mouth and ears on a skull part. Units are relative to the Head joint.
 
     The eyes are curved surfaces under lids with real thickness. The iris always reaches under the upper lid and down to
@@ -254,7 +312,7 @@ def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan"
         hit = tree.ray_cast(V((x + o.x, o.y - 1, z + o.z)), V((0, 1, 0)))
         return hit[0].y - o.y if hit[0] else -0.12
 
-    N = 16
+    N, M = seg, seg * 3 // 4  # points round the eye and round the iris
     top, low = size[1] * (1 - 0.75 * lid), size[1] * 0.80
 
     def outline(grow=0.0, up=0.0):
@@ -341,9 +399,9 @@ def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan"
     if iris:
         r = iris_r or 0.56 * (hi - lo)
         ix, iz = ex - 0.0035, (hi + lo) / 2 + 0.05 * (hi - lo)
-        b.add(disc(ix, iz, (r * 0.62, r * 0.86, r), 12, 0.0008), {"": iris, "rim": iris}, "Head", mirror=True,
+        b.add(disc(ix, iz, (r * 0.62, r * 0.86, r), M, 0.0008), {"": iris, "rim": iris}, "Head", mirror=True,
               shade={"": 0.47, "rim": 0.10}, grad=("z", 0.30, -0.36), **kw)
-        b.add(disc(ix, iz, (r * 0.50,), 10, 0.0016), pupil, "Head", mirror=True, shade=0.15, **kw)
+        b.add(disc(ix, iz, (r * 0.50,), M - 2, 0.0016), pupil, "Head", mirror=True, shade=0.15, **kw)
         for s in (1, -1):  # both highlights sit on the same side, as if from one light
             for dx, dz, k in ((0.34, 0.36, 0.25), (-0.34, -0.42, 0.13)):
                 g = disc(ix + s * dx * r, iz + dz * r, (k * r,), 6, 0.0024, 0.9)
@@ -355,6 +413,8 @@ def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan"
     def lids(i):
         a = kit.TAU * i / N
         u = max(0.0, math.sin(a))
+        if isinstance(lid_color, dict):  # painted: runs out towards both corners
+            return u, 0.0045 + 0.0085 * u ** 0.7, 0.0004 + 0.0044 * u
         return u, 0.0080 + 0.0070 * u, 0.0006 + 0.0050 * u
     rows = [[], [], [], []]
     crease = outline(0.0040, 0.0010)
@@ -380,7 +440,7 @@ def add_face(b, body, head_part, iris="teal", brow="hair_brown", skin="skin_tan"
     g.tag = tags
     front(g)
     lt = tone if lid_tone is None else lid_tone
-    b.add(g, lid_color or skin, "Head", mirror=True, name="eye", angle=75, ao=0.25, occlude=False,
+    b.add(g, lid_color or skin, "Head", mirror=True, name="eye", angle=75 if not isinstance(lid_color, dict) else 180, ao=0.25, occlude=False,
           shade={"": lt - 0.05, "low": tone + 0.01, "edge": max(0.05, lt - 0.32)})
     # lash line along the edge of the upper lid, thicker towards the outer corner, with a short wing
     n = N // 2
@@ -530,10 +590,18 @@ def under(g, color, shade, coat, lo, hi):
     return {"": color, "seat": coat}, {"": shade, "seat": 0.40}
 
 
-def add_legs(b, body, color, n=10, shade=0.5, seat=None, **kw):
-    """seat: (colour, height) for the back of the thighs under a coat, so that a stride that pushes through it does not show."""
+def add_legs(b, body, color, n=10, shade=0.5, seat=None, boots=0.0, **kw):
+    """seat: (colour, height) for the back of the thighs under a coat, so that a stride that pushes through it does not show.
+    boots: nothing is built below this height, because high boots cover it."""
     p, r = leg_rows(body, **kw)
     g = sweep(p, r, sec=kit.section(n, 2.3), up=(0, -1, 0))
+    keep = [i for i, q in enumerate(g.f) if max(g.v[k].z for k in q) > boots]
+    g.f, g.tag = [g.f[i] for i in keep], [g.tag[i] for i in keep]
+    for k in range(0, len(g.v) - len(g.v) % n, n):  # the lowest ring that is left goes inside the boot
+        ring = g.v[k:k + n]
+        if max(q.z for q in ring) < boots:
+            c = sum(ring, V((0, 0, 0))) / n
+            g.v[k:k + n] = [V((lerp(c.x, q.x, 0.75), lerp(c.y, q.y, 0.75), q.z)) for q in ring]
     if seat:
         color, shade = under(g, color, shade, seat[0], seat[1], 9)
     b.add(g, color, body.w_leg, shade=shade, mirror=True,
@@ -541,8 +609,9 @@ def add_legs(b, body, color, n=10, shade=0.5, seat=None, **kw):
 
 
 def add_arms(b, body, color, r0=0.062, r1=0.050, r2=0.046, r3=0.034, n=10, shade=0.5, start=-0.05, end=0.0, fore=None,
-             split=None, stop=None):
-    """Sleeve or bare arm from inside the torso to the wrist. `fore` colours the part past the elbow, `stop` ends it where a glove begins."""
+             split=None, stop=None, both=True):
+    """Sleeve or bare arm from inside the torso to the wrist. `fore` colours the part past the elbow, `stop` ends it where a glove begins.
+    both=False: only the left one."""
     s, e, w = body["LeftUpperArm"], body["LeftLowerArm"], body["LeftHand"]
     xs = [(s.x + start, r0 * 0.9), (s.x + 0.005, r0), (lerp(s.x, e.x, 0.35), lerp(r0, r1, 0.35) * 1.03),
           (lerp(s.x, e.x, 0.72), r1), (e.x - 0.028, r1 * 0.97), (e.x, r1), (e.x + 0.028, r1 * 0.98),
@@ -557,7 +626,7 @@ def add_arms(b, body, color, r0=0.062, r1=0.050, r2=0.046, r3=0.034, n=10, shade
         cut = split if split is not None else e.x
         g.tag = ["fore" if sum(g.v[i].x for i in q) / len(q) > cut else "" for q in g.f]
         color = {"": color, "fore": fore}
-    b.add(g, color, body.w_arm, shade=shade, mirror=True, name="arms", angle=60)
+    b.add(g, color, body.w_arm, shade=shade, mirror=both, name="arms", angle=60)
 
 
 def ring_plate(cx, cy, z0, z1, rx, ry, a0, a1, n=6, m=3, thick=0.012, flare=0.0, bulge=0.0, border=1, p=2.2, bw=0.10,

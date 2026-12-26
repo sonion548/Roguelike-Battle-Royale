@@ -96,6 +96,7 @@ export function collectShields(m) {
   shields.length = 0;
   for (const p of m.players) if (p.ward && p.ward.until >= m.time && p.life === LIFE.ALIVE) shields.push({ p, team: p.team, r: p.ward.r, z: null });
   for (const q of m.zones) if (q.P.blocks && q.active && !q.dead) shields.push({ p: q.c.p, team: q.team, r: q.r, z: q });
+  for (const d of m.deploys) if (d.P.cover && !d.dead) shields.push({ p: d.owner, team: d.team, r: d.P.cover, z: d, d });
   return shields.length > 0;
 }
 // True if the projectile, about to move from (pr.x, pr.z) to (x, z), ran into an enemy shield.
@@ -112,6 +113,7 @@ export function shielded(m, pr, x, y, z) {
       const ox = pr.x - c.x;
       const oz = pr.z - c.z;
       if (ox * ox + oz * oz <= r * r * 0.9) continue;
+      if (s.d) hit(m, pr.c, s.d, pr.dmg, x, y, z);
     } else {
       const w = s.p.ward;
       if (w.until < m.time) continue;

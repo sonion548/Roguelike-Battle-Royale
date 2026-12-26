@@ -15,7 +15,12 @@ const HOLDS = ['stun', 'root', 'chill', 'vuln', 'weak'];
 const FINE = {
   'kestrel_volley 1:1 3:0': 'a narrow fan comes back past fewer of the test dummies',
   'cinder_flamestep 2:2 3:2': 'the longer step lands behind the test dummies, not among them',
+  'rivet_bouncer 1:0 2:0': 'it goes off at the first test dummy, not among them, so its nails reach fewer',
 };
+// Sets in which an upgrade shows nothing on this stage, with the reason and the test that shows it instead.
+const UNSEEN = [
+  [/^rivet_turret 1:0 2:. 3:1 4:0: 1:0/, 'a walking mortar is always close here, no dummy stands beyond 24 m: see Taller Tripod in sim-rivet'],
+];
 const ANY = [['duel', 7], ['finish', 7], ['far', 7], ['crowd', 7], ['lone', 7], ['duel', 8], ['tease', 7], ['flee', 7], ['skirmish', 7], ['siege', 7]]; // scenes and seeds for check 3, until one shows a difference
 
 // Two settings of one path are fine if they agree, or if one of the two upgrades says what they do together (`with`).
@@ -104,6 +109,7 @@ export function checkCombos(char, prefix = '', log = null) {
         sets++;
         for (const out of set) {
           const less = set.filter((q) => q !== out);
+          if (UNSEEN.some(([r]) => r.test(`${id} ${set.join(' ')}: ${out}`))) continue;
           if (!ANY.some(([s, seed]) => !same(scene(less, s, seed), scene(set, s, seed)))) bad.push(`${id} ${set.join(' ')}: ${out} ${a.upgrades[out[0]][out[2]].name} does nothing in this set`);
         }
       }

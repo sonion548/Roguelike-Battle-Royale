@@ -81,6 +81,8 @@
 // projectile  projectile (PROJECTILE_IDS), speed 45, range 60, r 0.3 (hit radius), count 1, spread 8 (fan, total
 //             degrees), scatter 0 (random degrees), burst 1, burstGap 0.08, gravity 0 (28 = normal arc), pierce 0,
 //             ricochet 0 (jumps to other enemies; ricochetR 12), bounce 0 (bounces off ground and walls),
+//             fuse 0 (goes off so many s after the first bounce, which leaves it grip 1 of its forward speed), implode 0 (drags everyone
+//             within `splash` to its middle, goes off so many s later),
 //             homing 0 (turn rate rad/s, 2 soft, 8 hard), splash 0 (explosion radius at impact, splashDmg = coefficient,
 //             0 = same as dmg), split 0 (shards released at impact, splitDmg 0.35), returns false (flies back and hits
 //             again at returnMul 1 of the damage; onEnd runs where it turns, onCatch when it reaches you), trail null (ZONE object left every 3 m)
@@ -114,7 +116,7 @@
 //             reached at the end), moveMul 0.6, count, focus, pierceRamp as above. Letting go early refunds 80% of the unused
 //             cooldown (not for a `follow` use). For `perCast` each second of holding counts as a cast of its own. In slot 0
 //             attack speed makes it tick faster, and onCast runs on every tick
-// chain       range 26, jumps 3, jumpR 9, falloff 0.85: instant arc to the enemy nearest your aim, then on
+// chain       range 26, jumps 3, jumpR 9, falloff 0.85, jumpBurn 1 (x jumpR to burning enemies): instant arc to the enemy nearest your aim, then on
 // nova        r 6, delay 0, pulses 1, pulseGap 0.5: burst around you
 // dash        dist 8, dur 0.2, dir 'move' | 'aim', up 0, hitR 1.3 (contact radius for dmg), stopOnHit false,
 //             r 0 + landDmg 0 (burst where it ends), trail null (ZONE object left every 2.5 m), carry 0 (takes this many
@@ -145,7 +147,8 @@
 //             calls 0 (pressing again calls it to you, this often; onEnd runs where it stood), link 0 (coefficient per second
 //             on the line between two of them), mirror 0 (repeats each of your primary attacks from where it stands, at this
 //             share; mirrorAll: the secondary too), swaps 0 (pressing again trades places with it, this often, swapDmg 0 within
-//             3.5 m of both places, then onSwap), hunts false (with speed: walks up to the enemy nearest to it)
+//             3.5 m of both places, then onSwap), hunts false (with speed: walks up to the enemy nearest to it; walks: on the ground, and waits where it is if nobody is there),
+//             cover 0 (takes every enemy projectile within so many m)
 // summon      deploy with speed 8 and an attack
 // trap        deploy, range 8, arm 0.7, triggerR 2.4, r 4, dmg, max 3, dur 45: hidden from enemies beyond 9 m,
 //             bursts when an enemy steps close (onHit for each)
@@ -189,7 +192,7 @@
 //       barrier) | 'player' | 'monster' | 'crit' | 'air' (you are airborne) | 'downed' | 'half' (just fell below half health)
 //       | 'back' (projectile on its way back) | 'finisher' | 'last' (the last echo) | 'close' (5 m) | 'far' (25 m) | 'still'
 //       (you stand still) | 'direct'
-//       (not a burn, bleed or storm) | 'spot' (landed within 4 m of your previous one, 3 s ago at most) | 'solo' | 'company'
+//       (not a burn, bleed or storm) | 'spot' (landed within 4 m of your previous one, 3 s ago at most) | 'lone' (nobody else of theirs within 8 m of the enemy) | 'solo' | 'company'
 //       (no ally / an ally near) | 'wall' | 'open' (a carried enemy hit a wall / did not) | 'carried' | 'loose' (grabbed by
 //       this leap / not) | 'behind' | 'front' (struck from behind / not) | 'patient' | 'ambush' (this attack came out of
 //       hiding) | 'fresh' (nobody hurt it for 3 s) | 'hurt' (you were hurt in the last 0.6 s) | 'alone' (no enemy within 6 m of
@@ -288,12 +291,12 @@ export const AURA_DEF = { r: 6, every: 0.5, dps: 0, heal: 0, pull: 0, onTick: []
 
 const DEPLOY = {
   deploy: 'turret', range: 5, hp: 5, dur: 20, max: 1, count: 1, radius: 0.6, height: 1.2, speed: 0, taunt: false,
-  attack: null, aura: null, arm: 0, triggerR: 0, r: 0, trap: false, calls: 0, link: 0, mirror: 0, mirrorAll: false, swaps: 0, swapDmg: 0, hunts: false,
+  attack: null, aura: null, arm: 0, triggerR: 0, r: 0, trap: false, calls: 0, link: 0, mirror: 0, mirrorAll: false, swaps: 0, swapDmg: 0, hunts: false, walks: false, cover: 0,
 };
 
 const BUFF = { dur: 5, pulse: 0.5, r: 0, grow: 0, dps: 0, heal: 0, press: false, saves: false, endR: 5, endDmg: 0, endTop: 1, endBy: 'held', endKnock: 0, endFx: 'slam', endStep: 0 };
 
-const SHOT = { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, rally: 0, rallyMul: 0.5, returns: false, returnMul: 1, trail: null, endAim: false, recall: false, pierceRamp: 0, widen: 0, hug: false, seek: '', rehit: 0, rehitMul: 1, orbit: 0, orbitDmg: 0.6, fuel: 0, cross: 0, wings: 0, wingSpread: 70, wingMul: 0.3 };
+const SHOT = { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, grip: 1, fuse: 0, implode: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, rally: 0, rallyMul: 0.5, returns: false, returnMul: 1, trail: null, endAim: false, recall: false, pierceRamp: 0, widen: 0, hug: false, seek: '', rehit: 0, rehitMul: 1, orbit: 0, orbitDmg: 0.6, fuel: 0, cross: 0, wings: 0, wingSpread: 70, wingMul: 0.3 };
 const STEP = { unroot: false, dist: 8, dur: 0.2, dir: 'move', up: 0, hitR: 1.3, stopOnHit: false, carry: 0, steer: 0, rehit: 0, r: 0, landDmg: 0, trail: null };
 const BLINK = { range: 9, toAim: false, dir: 'aim', phase: false, back: false, behind: 0, to: '', cut: 0, take: 0, r: 0 };
 
@@ -308,7 +311,7 @@ export const KINDS = {
   pull: { anim: 'Cast', fx: 'pull', cast: castPull, def: { range: 14, arc: 30, stop: 2, gather: 0 } },
   zone: { anim: 'Cast', fx: 'none', cast: castZone, def: { zone: 'fire', range: 30, r: 4, delay: 0.5, dur: 0, tick: 0.5, dps: 0, heal: 0, pull: 0, withYou: false, strikes: 1, strikeGap: 0.25, scatter: 0, ring: 0, stack: 1, core: 0, drift: 0, grow: 0, blocks: false, rim: 0, endOnLand: false } },
   beam: { anim: 'Cast', fx: 'beam', cast: castBeam, def: { dur: 2, tick: 0.15, range: 22, r: 0.4, count: 1, spread: 8, focus: 0, pierce: 9, pierceRamp: 0, rampUp: 0 } },
-  chain: { anim: 'Cast', fx: 'none', cast: castChain, def: { range: 26, jumps: 3, jumpR: 9, falloff: 0.85 } },
+  chain: { anim: 'Cast', fx: 'none', cast: castChain, def: { range: 26, jumps: 3, jumpR: 9, jumpBurn: 1, falloff: 0.85 } },
   nova: { anim: 'Attack2', fx: 'none', cast: castNova, def: { r: 6, delay: 0, pulses: 1, pulseGap: 0.5 } },
   dash: { anim: 'Dash', fx: 'dash', cast: castDash, def: { ...STEP } },
   leap: { anim: 'Dash', fx: 'leap', cast: castLeap, def: { dist: 13, dur: 0.65, toAim: true, r: 4, landDmg: 1, hitR: 0, grab: 0, trail: null, stopOnHit: false } },
@@ -379,7 +382,7 @@ export const EFFECTS = {
   luck: { what: '', n: 0, v: 0, r: 0, dmg: 0 },
 };
 let condSet = null; // built on first use: combat.js and this file import each other
-const conds = () => (condSet ??= new Set(['', 'low', 'half', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', 'back', 'finisher', 'last', 'close', 'far', 'still', 'direct', 'solo', 'company', 'spot', 'wall', 'open', 'carried', 'loose', 'behind', 'front', 'patient', 'ambush', 'fresh', 'hurt', 'alone', 'calm', 'miss', 'flown', 'missAll', 'unspent', 'laced', ...STATUS_IDS]));
+const conds = () => (condSet ??= new Set(['', 'lone', 'low', 'half', 'full', 'selfLow', 'barrier', 'player', 'monster', 'crit', 'air', 'downed', 'back', 'finisher', 'last', 'close', 'far', 'still', 'direct', 'solo', 'company', 'spot', 'wall', 'open', 'carried', 'loose', 'behind', 'front', 'patient', 'ambush', 'fresh', 'hurt', 'alone', 'calm', 'miss', 'flown', 'missAll', 'unspent', 'laced', ...STATUS_IDS]));
 const SCALES = ['', 'soak', 'held', 'barrier', 'missing', 'far', 'hits', 'burning'];
 
 // ---- building a spec from an ability and its upgrades ----------------------------------------
@@ -934,11 +937,15 @@ function volley(m, c) {
     }
     const ca = Math.cos(a);
     const sa = Math.sin(a);
-    // Gravity shots are lofted a little so they land near the aim point.
+    // Gravity shots are lofted so that they come down at the aim point: the lower of the two angles that reach it.
     let loft = up;
     if (P.gravity) {
       const d = Math.min(P.range, Math.hypot(c.ax - c.ox, c.az - c.oz));
-      loft += Math.min(0.6, (P.gravity * d) / (2 * P.speed * P.speed));
+      const flat = Math.hypot(c.dx, c.dz) || 1e-6;
+      const h = (c.dy / flat) * d;
+      const v2 = P.speed * P.speed;
+      const root = v2 * v2 - P.gravity * (P.gravity * d * d + 2 * h * v2);
+      if (d > 0.5) loft += Math.min(1, root > 0 ? (v2 - Math.sqrt(root)) / (P.gravity * d) : 1) * flat - c.dy;
     }
     send(c.ox, c.oz, c.dx * ca - c.dz * sa, c.dy + loft, c.dx * sa + c.dz * ca, P.dmg);
   }
@@ -1291,12 +1298,25 @@ export function chainFrom(m, c, first, x, y, z, dmg, jumps, r, falloff, skip = n
     hit(m, c, cur, dmg, x, y, z, 1);
     dmg *= falloff;
     if (n++ >= jumps) break;
-    const nx = m.nearestHostile(c.p, x, y, z, r, seen);
+    const nx = m.nearestHostile(c.p, x, y, z, r, seen) || (c.P.jumpBurn > 1 ? nearestBurning(m, c.p, x, y, z, r * c.P.jumpBurn, seen) : null);
     if (!nx) break;
     seen.push(nx);
     cur = nx;
   }
   return cur;
+}
+
+function nearestBurning(m, p, x, y, z, r, skip) {
+  const buf = m.grab();
+  m.query(x, z, r, buf);
+  let best = null;
+  let bd = r;
+  for (const u of buf) {
+    const d = Math.hypot(u.x - x, u.z - z);
+    if (d < bd && !skip.includes(u) && isHostile(m, p, u) && hasStatus(u, 'burn') && u.life !== LIFE.DOWNED && !m.hiddenFrom(u, p) && m.world.los(x, y, z, u.x, u.y + u.height * 0.7, u.z)) [best, bd] = [u, d];
+  }
+  m.free(buf);
+  return best;
 }
 
 function castNova(m, c) {
@@ -1766,6 +1786,7 @@ function condOk(m, e, c, tgt, info, cond = e.if) {
     case 'full': return !!tgt && tgt.hp > tgt.maxHp * 0.9;
     case 'selfLow': return p.hp < p.maxHp * 0.4;
     case 'barrier': return p.barrier > 0;
+    case 'lone': return !!tgt && !m.nearestHostile(p, tgt.x, tgt.y + 1, tgt.z, 8, [tgt], false, true);
     case 'player': return !!tgt && !!tgt.isPlayer;
     case 'monster': return !!tgt && !!tgt.isMonster;
     case 'downed': return !!tgt && !!tgt.isPlayer && tgt.life !== LIFE.ALIVE;

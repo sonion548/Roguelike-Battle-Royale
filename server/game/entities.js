@@ -3,7 +3,7 @@ import { DT, LIFE } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS } from '../../shared/data/ids.js';
 import { areaTick, burst, castProjectile, makeCtx, markSpot, raySphereCapsule, runEffects, subCtx } from './abilities.js';
 import { hit, isHostile, hasStatus } from './combat.js';
-import { collectShields, rimSlide, shielded } from './mechanics.js';
+import { collectShields, dragTo, rimSlide, shielded } from './mechanics.js';
 
 const DT_HOME = 0.15;
 const IMPACT_FX = {
@@ -54,6 +54,7 @@ export function spawnProjectile(m, c, P, x, y, z, dx, dy, dz, dmg, target = null
   pr.turnT = 0;
   pr.passed = 0;
   pr.age = 0;
+  pr.fuse = -1; // starts to burn at the first bounce
   pr.frozen = -1; // hangs in the air until then (Broken Hourglass)
   pr.rehit = P.rehit || 0;
   pr.last = null;
@@ -103,8 +104,19 @@ function ended(m, pr, unit, x, y, z) {
   runEffects(m, pr.P.onEnd, pr.c, unit, x, y, z, null);
   pr.c.met = false;
 }
+// Drags everyone around it to its middle, and only then goes off.
+function implode(m, pr, x, y, z, unit) {
+  const buf = m.grab();
+  m.query(x, z, pr.P.splash + 1, buf);
+  for (const u of buf) if (isHostile(m, pr.c.p, u) && Math.hypot(u.x - x, u.z - z) < pr.P.splash + u.radius && Math.abs(u.y - y) < 4) dragTo(m, u, x, z, 0.6);
+  m.free(buf);
+  m.fx('pull', pr.c.p.id, x, y, z, x, y, z, pr.P.splash);
+  const late = { ...pr, hits: pr.hits.slice() }; // the projectile itself goes back to the pool at once
+  m.after(pr.P.implode, () => arrive(m, late, x, y, z, unit));
+}
 function endProjectile(m, pr, x, y, z, unit) {
   pr.dead = true;
+  if (pr.P.implode && !pr.first) return implode(m, pr, x, y, z, unit);
   if (!pr.first) arrive(m, pr, x, y, z, unit);
 }
 const landed = (pr) => pr.P.splash > 0 || pr.P.split > 0 || (pr.P.onEnd && pr.P.onEnd.length > 0);
@@ -135,6 +147,7 @@ export function updateProjectiles(m, dt) {
 function stepProjectile(m, pr, dt) {
   const owner = pr.c.p;
   pr.age += dt;
+  if (pr.fuse >= 0 && (pr.fuse -= dt) <= 0) return endProjectile(m, pr, pr.x, pr.y, pr.z, null);
   if (pr.arm > 0) pr.arm -= dt;
   if (pr.rehit > 0 && pr.last && m.time - pr.lastT > 0.19 && (!pr.target || pr.hits.includes(pr.target.id))) {
     // nobody new to chase: turns round and strikes the same enemy again
@@ -325,6 +338,12 @@ function stepProjectile(m, pr, dt) {
     if (pr.bounce > 0) {
       pr.bounce--;
       bounceOff(m, pr);
+      if (pr.P.fuse && pr.fuse < 0) {
+        pr.fuse = pr.P.fuse;
+        pr.vx *= pr.P.grip;
+        pr.vy *= 0.6;
+        pr.vz *= pr.P.grip;
+      }
       pr.hits.length = 0;
       return;
     }
@@ -639,7 +658,7 @@ export function updateDeploys(m, dt) {
       d.atkT -= dt;
       if (d.atkT <= 0) {
         tgt = m.nearestHostile(d.owner, d.x, d.y + 1, d.z, A.range, [], true);
-        d.atkT = tgt ? A.every : 0.25;
+        d.atkT = tgt ? d.atkT + A.every : 0.25; // carries the rest of the tick over, or it fires slower than its text says
         if (tgt) {
           const ex = tgt.x - d.x;
           const ez = tgt.z - d.z;
@@ -707,8 +726,9 @@ function followOwner(m, d, dt) {
   const o = d.owner;
   let tx = o.x + Math.sin(d.orbit) * 2.2;
   let tz = o.z + Math.cos(d.orbit) * 2.2;
-  if (d.P.hunts) d.prey = m.nearestHostile(o, d.x, d.y + 1, d.z, 22, [], false, true);
+  if (d.P.hunts) d.prey = m.nearestHostile(o, d.x, d.y + 1, d.z, d.P.attack ? d.P.attack.range + 4 : 22, [], false, true);
   const u = d.prey;
+  if (d.P.walks && (!u || Math.hypot(u.x - d.x, u.z - d.z) < 6)) return;
   if (d.P.hunts && u) {
     // comes up from behind and stays there
     tx = u.x - Math.sin(u.yaw || 0) * 1.5;
@@ -730,7 +750,7 @@ function followOwner(m, d, dt) {
     d.z += ez * s;
     if (!d.prey) d.yaw = Math.atan2(ex, ez);
   }
-  const gy = m.world.groundAt(d.x, d.z, Math.max(d.y, o.y) + 1) + (d.P.mirror ? 0 : 1.1);
+  const gy = m.world.groundAt(d.x, d.z, Math.max(d.y, o.y) + 1) + (d.P.mirror || d.P.walks ? 0 : 1.1);
   d.y += (gy - d.y) * Math.min(1, dt * 8);
 }
 

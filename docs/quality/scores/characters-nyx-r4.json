@@ -1,0 +1,34 @@
+{
+ "batch": "characters-nyx",
+ "round": 4,
+ "items": [
+  {
+   "id": "model/nyx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.3,
+    "color": 8.8,
+    "detail": 8.7,
+    "technical": 7.4
+   },
+   "benchmark": "Hero and prop models of Torchlight III and Fortnite-class stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/a.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/b.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/c.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/d.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/e.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/g.png",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/h.png (shoulder, 3x)",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/i.png (blade tips, 3x)"
+   ],
+   "good": "Another league than the first model: face attractive and readable, five separate fingers that close round the hilt, clear outline from the front, side and back, coat and elbows without clipping in 31 pictures. The arm no longer breaks through the feathers. 10320 triangles, 28 bones.",
+   "improve": [
+    "Light skin still shows through the new dark sleeve on top of the right shoulder, between the feathers and the neck: two or three hard-edged pale strips about 1 x 3cm, in Idle, in Run (longest) and at the end of Attack1 (h.png). Cause: sleeve and arm skin lie almost at the same radius (sweep 0.047/0.0505/0.048 with n=10, whose flat sides fall below the skin). Do not build the skin of the right upper arm at all from shoulder to glove, or colour those faces charcoal; a thicker sleeve (0.053/0.057/0.054, n=14) is the second best.",
+    "The last fifth of both blades still sparkles (i.png): edge and side faces meet at no thickness near the tip. Keep the tip 3 to 4mm thick, or end the separate edge strip 2cm before the tip and close it with one face.",
+    "In Idle seen from the front the three feathers are open hoops with air between them and the arm: close them on the inside with a dark face, or bring the inner one 1cm nearer to the arm."
+   ]
+  }
+ ]
+}

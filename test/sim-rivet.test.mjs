@@ -1,5 +1,7 @@
 // What Rivet's texts promise, measured on a victim.
 import { scene, dist, test, runTests, assert } from './kit-scene.mjs';
+import { spawnProjectile } from '../server/game/entities.js';
+import { makeCtx } from '../server/game/abilities.js';
 import { hasStatus } from '../server/game/combat.js';
 
 const S = (keys, spots, o) => scene(keys.map((k) => `rivet_${k}`), spots.map((s) => [...s, 'warden']), { hp: 99999, ...o });
@@ -19,7 +21,7 @@ const once = (key, slot, d, secs = 3) => {
 test('every 8th nail is a big rivet, the 10th nail in an enemy bursts', () => {
   const big = S(['nailgun:2:0'], [[12, 0]]);
   big.fight(3);
-  near('The Big Rivet', big.hits()[7].v, 2.2);
+  near('The Big Rivet', big.hits()[7].v, 1.8);
   const ten = S(['nailgun:3:2'], [[12, 0]]);
   ten.fight(3);
   assert.equal(ten.hits().filter((h) => Math.abs(h.v - 1.2) < 0.02).length, 1);
@@ -66,7 +68,7 @@ test('the flights and skates are as long as they say', () => {
 });
 test('the turret fires as often as it says, and its scrap explodes', () => {
   const s = once('turret', 3, 12, 22);
-  near('damage of one turret', s.sum(), 20 * 2.5 * 0.32, 2.2);
+  near('damage of one turret', s.sum(), 20 * 2.5 * 0.4, 1.4);
   const scrap = S(['turret:1:2'], [[8, 0]]);
   scrap.press(3, scrap.at(8));
   scrap.wait(1);
@@ -74,6 +76,56 @@ test('the turret fires as often as it says, and its scrap explodes', () => {
   scrap.m.destroyDeploy(scrap.m.deploys[0], scrap.foe);
   scrap.wait(0.2);
   assert.ok(scrap.hits().some((h) => Math.abs(h.v - 2) < 0.05), 'Scrap Value');
+});
+// aim() looks one metre above the point it is given
+test('the Bouncer goes off near the spot you aim at, and leaves its mine there', () => {
+  for (const d of [8, 15, 25]) {
+    const s = S(['bouncer:4:2'], [[3, 30]]);
+    s.press(1, { x: s.me.x + d, y: s.me.y - 1, z: s.me.z });
+    s.wait(3.5);
+    const mine = s.m.deploys[0];
+    assert.ok(mine && Math.abs(mine.x - s.me.x - d) < 4.5 && Math.abs(mine.z - s.me.z) < 2, `aimed at ${d} m, went off at ${mine && (mine.x - s.me.x).toFixed(1)} m`);
+  }
+});
+test('Nail Filling hits the enemy itself with three nails, Magnet Core drags first', () => {
+  near('Nail Filling', once('bouncer:2:0', 1, 12).sum(), 2.1 + 3 * 0.4, 0.1);
+  const s = S(['bouncer:2:2'], [[12, 0], [12, 5]]);
+  s.press(1, s.at(12));
+  let gap = 9;
+  s.wait(3, () => { if (!s.hits(s.foes[1]).length) gap = Math.hypot(s.foes[1].x - s.foes[0].x, s.foes[1].z - s.foes[0].z); });
+  assert.ok(s.hits(s.foes[1]).length && gap < 2.5, `${gap.toFixed(1)} m apart when it goes off`);
+});
+test('Walking Frame sees as far as it shoots and stands still without an enemy', () => {
+  const s = S(['turret:3:1'], [[28, 0]]);
+  s.press(3, s.at(3));
+  s.wait(6);
+  assert.ok(s.foe.x - s.m.deploys[0].x < 15 && s.sum() > 3, `${(s.foe.x - s.m.deploys[0].x).toFixed(1)} m, ${s.sum()}`);
+  const t = S(['turret:3:1'], [[90, 0]]);
+  t.press(3, t.at(3));
+  t.wait(0.5);
+  const { x } = t.m.deploys[0];
+  t.wait(3);
+  assert.equal(t.m.deploys[0].x, x);
+});
+test('Taller Tripod lets even a walking mortar find an enemy 38 m away', () => {
+  const dealt = (...keys) => {
+    const s = S(['turret:3:1', 'turret:4:0', ...keys], [[42, 0]]);
+    s.press(3, s.at(3));
+    s.wait(8);
+    return s.sum();
+  };
+  assert.equal(dealt(), 0);
+  assert.ok(dealt('turret:1:0') > 2);
+});
+test('Boiler Plate takes the shots meant for whoever stands behind it', () => {
+  const s = S(['turret:1:1'], [[14, 0]]);
+  s.press(3, s.at(4));
+  s.wait(0.6);
+  const [d] = s.m.deploys;
+  const hp = d.hp;
+  spawnProjectile(s.m, makeCtx(s.m, s.foe, s.foe.specs[0], 1, 0, {}), { projectile: 'nail', speed: 40, range: 30, r: 0.3 }, s.foe.x, s.foe.y + 1.2, s.foe.z, -1, 0, 0, 0.5);
+  s.wait(0.6);
+  assert.ok(d.hp < hp && s.me.hp === s.me.maxHp, `turret ${d.hp}/${hp}, she ${s.me.hp}/${s.me.maxHp}`);
 });
 test('the drones shoot, more of them shoot more, and they dive when they are done', () => {
   const base = once('drones', 3, 12, 18).sum();

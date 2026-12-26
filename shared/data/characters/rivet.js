@@ -22,8 +22,8 @@ export default {
             up('scrap', 'Scrap Plating', 'Every 12th nail that hits welds a plate onto you: a barrier of 3% of maximum health.', { onHit: [{ do: 'barrier', pct: 0.03, every: 12 }] }),
           ],
           2: [
-            up('eighth', 'The Big Rivet', 'Every 8th nail is a red-hot rivet: 220% damage through up to 4 enemies.', { set: { finisher: { every: 8, set: { projectile: 'heavy_arrow', pierce: 4, r: 0.45, scatter: 0 }, mul: { dmg: 6.1 } } } }),
-            up('arm', 'Within Arm\'s Reach', 'Nails deal 40% more damage to enemies within 6m.', { set: { bonusClose: 0.4, closeR: 6 } }),
+            up('eighth', 'The Big Rivet', 'Every 8th nail is a red-hot rivet: 180% damage through up to 4 enemies.', { set: { finisher: { every: 8, set: { projectile: 'heavy_arrow', pierce: 4, r: 0.45, scatter: 0 }, mul: { dmg: 5 } } } }),
+            up('arm', 'Within Arm\'s Reach', 'Nails deal 75% more damage to enemies within 7m.', { set: { bonusClose: 0.75, closeR: 7 } }),
             up('overtime', 'Overtime', 'While your nails hit, your special recharges 60% faster.', { onHit: [{ do: 'cd', slot: 3, sec: 0.24, icd: 0.4 }] }),
           ],
           3: [
@@ -45,13 +45,13 @@ export default {
         upgrades: {
           1: [
             up('leads', 'Longer Leads', 'The coil reaches 5m further, and each leap 3m.', { add: { range: 5, jumpR: 3 } }),
-            up('ground', 'Earthed', 'Every 6th hit on the same enemy stops its dash or leap and pins it for 0.4s.', { onHit: [{ do: 'halt', every: 6, per: 'target' }, { do: 'status', id: 'root', dur: 0.4, every: 6, per: 'target' }] }),
+            up('ground', 'Earthed', 'Every 6th hit on the same enemy stops its dash or leap and pins it for 0.4s. On players each further pin is half as long; one that would no longer hold deals 50% damage instead.', { onHit: [{ do: 'halt', every: 6, per: 'target' }, { do: 'status', id: 'root', dur: 0.4, every: 6, per: 'target', orDmg: 0.5 }] }),
             up('back', 'Feedback', 'Every enemy struck gives you a barrier of 0.5% of maximum health.', { onHit: [{ do: 'barrier', pct: 0.005 }] }),
           ],
           2: [
             up('jar', 'Storm in a Jar', 'Hold back for 1.2s and the next spark deals 280% damage and leaps 3 more times. A glint shows that it is ready.', { set: { patient: { after: 1.2, mul: { dmg: 5.6 }, add: { jumps: 3 } } } }),
             up('contact', 'Loose Contact', 'Every 7th spark ends in a crack of thunder: 90% damage within 3m of the first enemy it hits.', { onHit: [{ do: 'explode', r: 3, dmg: 0.9, fx: 'shock_burst', every: 7, perCast: 1 }] }),
-            up('insul', 'Burnt Insulation', 'Sparks set enemies alight: 22% damage per second over 3s.', { onHit: [{ do: 'status', id: 'burn', dur: 3, power: 0.22 }] }),
+            up('insul', 'Burnt Insulation', 'Sparks set enemies alight: 35% damage per second over 3s. They leap twice as far to an enemy that already burns.', { set: { jumpBurn: 2 }, onHit: [{ do: 'status', id: 'burn', dur: 3, power: 0.35 }] }),
           ],
           3: [
             up('relay', 'Relay', 'The spark leaps to 3 more enemies and loses no strength. A lone enemy takes 25% more damage instead.', { add: { jumps: 3 }, set: { falloff: 1, bonusLone: 0.25 } }),
@@ -69,18 +69,18 @@ export default {
     [
       {
         id: 'rivet_bouncer', name: 'Bouncer', slot: 1, cd: 6, charges: 1, kind: 'projectile',
-        desc: 'Lob a grenade that bounces twice and explodes for 210% damage in 4.5m.',
-        params: { projectile: 'grenade', dmg: 2.1, speed: 24, range: 34, r: 0.4, gravity: 20, bounce: 2, splash: 4.5, lock: 0.3, anim: 'Attack2' },
+        desc: 'Lob a grenade at the spot you aim at. It hops on a little and explodes 0.6s later, or at the first enemy it touches: 210% damage in 4.5m.',
+        params: { projectile: 'grenade', dmg: 2.1, speed: 24, range: 34, r: 0.4, gravity: 20, bounce: 2, grip: 0.15, fuse: 0.6, splash: 4.5, lock: 0.3, anim: 'Attack2' },
         upgrades: {
           1: [
             up('fuse', 'Cut Fuse', 'The grenade flies faster and explodes the first time it touches anything, 1m wider.', { set: { bounce: 0 }, mul: { speed: 1.5 }, add: { splash: 1 } }),
             up('grease', 'Grease Filling', 'It leaves a puddle of grease, 5m wide, for 4s. Enemies in it are 35% slower.', { onEnd: [{ do: 'zone', zone: 'tide', r: 5, dur: 4, onTick: [{ do: 'status', id: 'chill', dur: 0.7, power: 0.35 }] }] }),
-            up('kick', 'Kicking Charge', 'The blast throws enemies about 4m away, or straight up if the spot is on fire. Anyone already in the air takes 40% more damage.', { set: { knock: 15, knockUp: 6, bonusAir: 0.4 }, with: { fire: { set: { knock: 0, knockUp: 12 } } } }),
+            up('kick', 'Kicking Charge', 'The blast throws enemies about 4m away, or straight up if you also have Lamp Oil. Anyone already in the air takes 40% more damage.', { set: { knock: 15, knockUp: 6, bonusAir: 0.4 }, with: { fire: { set: { knock: 0, knockUp: 12 } } } }),
           ],
           2: [
-            up('nails', 'Nail Filling', 'The blast throws out 10 nails: 40% damage each, at most 3 into the same enemy.', { onEnd: [{ do: 'shards', projectile: 'nail', count: 10, dmg: 0.4, speed: 34, range: 11, cap: 3 }] }),
+            up('nails', 'Nail Filling', 'The blast throws out 10 nails that seek the enemies around it: 40% damage each, at most 3 into the same one.', { onEnd: [{ do: 'shards', projectile: 'nail', count: 10, dmg: 0.4, speed: 34, range: 11, homing: 6, cap: 3 }] }),
             up('second', 'One for the Road', 'Press again within 3s to throw a second grenade at 55% damage.', { set: { follow: { window: 3, mul: { dmg: 0.55 } } } }),
-            up('magnet', 'Magnet Core', 'A moment before it goes off, the grenade drags everyone within 6m to its middle. Together with Kicking Charge it deals 15% more damage instead of throwing them away.', { set: { knock: -11, knockUp: 2 }, add: { splash: 1.5 }, with: { kick: { mul: { dmg: 1.15 } }, fire: { set: { knock: -11, knockUp: 2 } } } }),
+            up('magnet', 'Magnet Core', 'Before it goes off, the grenade drags everyone within 6m to its middle. Together with Kicking Charge it also deals 15% more damage.', { set: { implode: 0.35 }, add: { splash: 1.5 }, with: { kick: { mul: { dmg: 1.15 } } } }),
           ],
           3: [
             up('daze', 'Bell Ringer', 'Enemies in the blast are stunned for 0.7s.', { onHit: [{ do: 'status', id: 'stun', dur: 0.7, perCast: 1, per: 'target' }] }),
@@ -112,7 +112,7 @@ export default {
           3: [
             up('chain', 'Chained Down', 'After the root a chain holds the enemy within 4m of the trap for 3s more.', { onHit: [{ do: 'attach', dur: 4.1, len: 4, stake: true }] }),
             up('reuse', 'Reusable', 'Every time a trap snaps, a charge comes 4s sooner.', { onHit: [{ do: 'cd', slot: 1, sec: 4, perCast: 1 }] }),
-            up('sentry', 'Tell the Turrets', 'Anyone caught is shot at by the trap itself: 6 nails, 30% damage each.', { onHit: [{ do: 'shards', projectile: 'nail', count: 6, dmg: 0.3, speed: 30, range: 12, homing: 9, cap: 6, perCast: 1 }] }),
+            up('sentry', 'Flying Teeth', 'The trap spits its teeth at everyone it catches: 6 nails each, 30% damage per nail.', { onHit: [{ do: 'shards', projectile: 'nail', count: 6, dmg: 0.3, speed: 30, range: 12, homing: 9, cap: 6, perCast: 1, per: 'target' }] }),
           ],
           4: [
             up('field', 'Trap Line', 'Each throw lays 3 traps next to each other. Up to 9 can lie around.', { set: { count: 3, max: 9 }, mul: { dmg: 0.75 } }),
@@ -180,27 +180,27 @@ export default {
     ],
     [
       {
-        id: 'rivet_turret', name: 'Nail Turret', slot: 3, cd: 18, charges: 1, kind: 'deploy',
-        desc: 'Build a turret for 20s that fires for 32% damage, 5 times every 2 seconds. Up to 2 at once.',
-        params: { deploy: 'turret', range: 6, hp: 9, dur: 20, max: 2, attack: { dmg: 0.32, every: 0.4, range: 26, projectile: 'nail', speed: 60 } },
+        id: 'rivet_turret', name: 'Nail Turret', slot: 3, cd: 16, charges: 1, kind: 'deploy',
+        desc: 'Build a turret for 20s that fires for 40% damage, 5 times every 2 seconds. Up to 2 at once.',
+        params: { deploy: 'turret', range: 6, hp: 9, dur: 20, max: 2, attack: { dmg: 0.4, every: 0.4, range: 26, projectile: 'nail', speed: 90 } },
         upgrades: {
           1: [
             up('tripod', 'Taller Tripod', 'The turret sees 10m further, and its nails fly half as fast again.', { add: { 'attack.range': 10 }, mul: { 'attack.speed': 1.5 } }),
-            up('armour', 'Boiler Plate', 'The turret has twice the health and draws the attention of monsters.', { mul: { hp: 2 }, set: { taunt: true } }),
+            up('armour', 'Boiler Plate', 'The turret has twice the health, draws the attention of monsters and takes every projectile that comes within 2.5m of it, so you can stand behind it.', { mul: { hp: 2 }, set: { taunt: true, cover: 2.5 } }),
             up('scrapv', 'Scrap Value', 'When a turret breaks or runs down it explodes: 200% damage in 5m.', { onEnd: [{ do: 'explode', r: 5, dmg: 2, fx: 'explode' }] }),
           ],
           2: [
             up('cold', 'Cooling Fluid', 'Its nails slow enemies by 25% for 1s.', { push: { 'attack.onHit': [{ do: 'status', id: 'chill', dur: 1, power: 0.25 }] } }),
             up('station', 'Repair Station', 'You and allies within 6m of a turret heal 45% of your base damage per second.', { set: { 'aura.r': 6, 'aura.heal': 0.45 } }),
-            up('coil', 'Fence Post', 'The turret shocks enemies within 5m for 70% damage per second.', { set: { 'aura.r': 6, 'aura.dps': 0.7 } }),
+            up('coil', 'Fence Post', 'The turret shocks enemies within 6m for 70% damage per second.', { set: { 'aura.r': 6, 'aura.dps': 0.7 } }),
           ],
           3: [
-            up('through', 'Hardened Tips', 'Its nails pass through 2 enemies. A lone enemy takes a second nail every other shot instead.', { set: { 'attack.pierce': 2 }, push: { 'attack.onHit': [{ do: 'dmg', dmg: 0.32, every: 2, if: 'player' }] } }),
-            up('legs', 'Walking Frame', 'The turret gets legs: it walks to the nearest enemy and has 40% more health.', { set: { speed: 5, hunts: true }, mul: { hp: 1.4 } }),
-            up('hurry', 'Hurry Up', 'Every nail of a turret that hits takes 0.12s off its own recharge.', { push: { 'attack.onHit': [{ do: 'cd', slot: 3, sec: 0.12 }] } }),
+            up('through', 'Hardened Tips', 'Its nails pass through 2 enemies. An enemy with nobody else within 8m takes a second nail every other shot instead.', { set: { 'attack.pierce': 2 }, push: { 'attack.onHit': [{ do: 'dmg', dmg: 0.4, every: 2, if: 'lone' }] } }),
+            up('legs', 'Walking Frame', 'The turret gets legs: it walks up to the nearest enemy it can see and has 20% more health. With nobody in sight it waits.', { set: { speed: 4, hunts: true, walks: true }, mul: { hp: 1.2 } }),
+            up('hurry', 'Hurry Up', 'Every nail of a turret that hits takes 0.25s off its own recharge.', { push: { 'attack.onHit': [{ do: 'cd', slot: 3, sec: 0.25 }] } }),
           ],
           4: [
-            up('mortar', 'Mortar', 'The turret lobs grenades instead: 130% damage in 3.5m, one every 1.1 seconds.', { set: { 'attack.projectile': 'rocket', 'attack.splash': 3.5, 'attack.every': 1.1, 'attack.dmg': 1.3, 'attack.speed': 34 } }),
+            up('mortar', 'Mortar', 'The turret lobs grenades instead: 130% damage in 4.5m, one every 1.1 seconds.', { set: { 'attack.projectile': 'rocket', 'attack.splash': 4.5, 'attack.every': 1.1, 'attack.dmg': 1.3, 'attack.speed': 55 } }),
             up('line', 'Assembly Line', 'You carry one more turret, 4 can stand at once, and it comes back a quarter faster.', { add: { charges: 1, max: 2 }, mul: { cd: 0.75 } }),
             up('fortress', 'Fortress', 'Only one can stand, but what a turret: three times the health, two nails at a time, each at 25% more damage.', { set: { max: 1, 'attack.count': 2, 'attack.spread': 3 }, mul: { hp: 3, 'attack.dmg': 1.25 } }),
           ],
@@ -208,12 +208,12 @@ export default {
       },
       {
         id: 'rivet_drones', name: 'Drone Wing', slot: 3, cd: 22, charges: 1, kind: 'summon', unlock: 'rivet_ach3',
-        desc: 'Two drones follow you for 16s and shoot enemies within 22m: 30% damage, twice a second each.',
-        params: { deploy: 'drone', range: 3, hp: 4, dur: 16, max: 2, count: 2, speed: 8, height: 1.6, attack: { dmg: 0.3, every: 0.5, range: 22, projectile: 'nail', speed: 55 } },
+        desc: 'Two drones follow you for 16s and shoot enemies within 22m: 28% damage, twice a second each.',
+        params: { deploy: 'drone', range: 3, hp: 4, dur: 16, max: 2, count: 2, speed: 8, height: 1.6, attack: { dmg: 0.28, every: 0.5, range: 22, projectile: 'nail', speed: 55 } },
         upgrades: {
           1: [
             up('prop', 'Spare Propellers', 'The drones fly 7s longer and have twice the health.', { add: { dur: 7 }, mul: { hp: 2 } }),
-            up('screen', 'Flying Shields', 'As they take off the drones catch the next 4 projectiles meant for you, for up to 10s, and give you a barrier of 7% of maximum health.', { onCast: [{ do: 'ward', dur: 10, r: 2, n: 4 }, { do: 'barrier', pct: 0.07 }] }),
+            up('screen', 'Flying Shields', 'As they take off the drones catch the next 3 projectiles meant for you, for up to 6s, and give you a barrier of 3% of maximum health.', { onCast: [{ do: 'ward', dur: 6, r: 2, n: 3 }, { do: 'barrier', pct: 0.03 }] }),
             up('medic', 'Medic Drones', 'Each drone heals you and allies within 5m for 22% of your base damage per second.', { set: { 'aura.r': 5, 'aura.heal': 0.22 } }),
           ],
           2: [
@@ -223,7 +223,7 @@ export default {
           ],
           3: [
             up('crash', 'Crash Course', 'A drone that breaks or runs down dives at the nearest enemy within 24m and explodes: 140% damage in 4m.', { onEnd: [{ do: 'shards', projectile: 'rocket', count: 1, dmg: 1.4, splash: 4, speed: 22, range: 30, aim: 'nearest', homing: 9, cap: 0 }] }),
-            up('wolves', 'Off the Leash', 'The drones hunt on their own, up to 32m from their target, and shoot 30% faster.', { set: { hunts: true, 'attack.range': 32 }, mul: { 'attack.every': 0.77 } }),
+            up('wolves', 'Off the Leash', 'The drones hunt on their own, up to 28m from their target, and shoot 10% faster.', { set: { hunts: true, 'attack.range': 28 }, mul: { 'attack.every': 0.9 } }),
             up('arcs', 'Arc Tips', 'Every 5th hit of a drone sends a shock through up to 3 enemies: 70% damage.', { push: { 'attack.onHit': [{ do: 'chain', dmg: 0.7, jumps: 3, r: 9, self: true, every: 5 }] } }),
           ],
           4: [

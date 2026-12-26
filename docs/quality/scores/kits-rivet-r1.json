@@ -1,0 +1,2325 @@
+{
+ "batch": "kits-rivet",
+ "round": 1,
+ "items": [
+  {
+   "id": "ability/rivet_nailgun",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs"
+   ],
+   "good": "1.78 damage per second at 4, 12 and 24m, 5 nails a second as promised; 0.90 at 40m.",
+   "improve": [
+    "Say that the nails spread: nothing on the card explains the loss beyond 25m."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "The mark stands 84% of the time in steady fire: 2.03 instead of 1.78, turrets profit too.",
+   "improve": [
+    "The mark appears by itself: every 8th nail within 3s would ask for steady aim."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Aimed at the ground 3 to 5m before an enemy: 1.71 with it, 0 without. At 40m 1.66 against 0.90, so the straighter flight counts.",
+   "improve": [
+    "Bot duels 49 and 51% (50 and 50 without): bots do not aim at the ground. 10% more damage after a bounce would teach the trick."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.1,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "1.2% of maximum health per second as barrier, as written.",
+   "improve": [
+    "Bot duels 50 and 50%, the same as without: every 10th nail instead of every 12th."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.1,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Hits all four enemies in a row for 2.20 and is easy to see.",
+   "improve": [
+    "2.88 instead of 1.78 per second at every distance: more than any sibling even in the sibling's own case. 180% instead of 220%."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.9,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 6.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "40% within 6m, exactly.",
+   "improve": [
+    "Beaten everywhere by The Big Rivet: 2.52 against 2.90 at 4m, 1.78 against 2.88 at 12m. Whoever walks into arm's reach must get more: 75% within 7m (3.1 per second), or 55% and 3% of maximum health as barrier for every 10th close nail."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "The special comes back after 11.3 instead of 18s.",
+   "improve": [
+    "Bot duels 45 and 47%, the same as without: it needs an effect in the fight itself, for example your machines shoot 15% faster while your nails hit."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8,
+    "clarity": 8.6,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "2.28 instead of 1.78 per second at 12m.",
+   "improve": [
+    "Falls to 1.41 at 24m (below the plain gun) and the card does not say it: \"Strong up to about 15m.\""
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "2.23 on one enemy, 0.4 more on each of two others within 9m.",
+   "improve": [
+    "Nearly the same number as Ten Nails Deep: let the shock slow for 1s by 20%, then they differ."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Bursts once per 10 nails for 1.20 and catches neighbours (0.54 per second each). Good tension about staying on one target.",
+   "improve": [
+    "Show the nails sticking in the enemy, or a count from 1 to 10."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.2,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "155 instead of 100 hits in 20s, 1.71 left at 24m: a real price. Bot duels 60 and 57%.",
+   "improve": [
+    "A plain number: let the barrel warm up over 2s so that holding the button feels like something."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "2.74 per second at every distance up to 24m, plus the blast on neighbours.",
+   "improve": [
+    "A different sound for the 6th shot."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_nailgun:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.1,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_nailgun:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Two drones after 36 hits, up to 0.78 more per second; goes well with the turrets.",
+   "improve": [
+    "Bot duels 49 and 51% against 56 to 60 of the siblings: every 14th nail. The drones shoot every 0.55s, not twice a second (see ability/rivet_drones)."
+   ]
+  },
+  {
+   "id": "ability/rivet_sparkcoil",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs"
+   ],
+   "good": "0.50, 0.38, 0.28 on three enemies, never misses within 15m and does nothing beyond: a different way to play than the nails.",
+   "improve": [
+    "Bot duels about 5 points behind the Nail Gun: 53%."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Reaches 19m and leaps 9m where the plain coil does neither.",
+   "improve": [
+    "A visible ring or a coloured crosshair when somebody is in reach."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.7,
+    "clarity": 7.2,
+    "balance": 7.3,
+    "works": 7.6
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "The interrupting of dashes is a good idea for this weapon.",
+   "improve": [
+    "\"Pins it for 0.4s\" is only true once. Measured in 16s of steady fire on a player: 0.35, 0.15 and 0.05s, 0.55s in 10s altogether. Bot duels 44 and 44%, the same as without. Do what Hamstring does now: orDmg 0.5 for a pin that would no longer hold, and add \"on players each further pin is half as long\" to the card."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "1.2% per second with one enemy, 4.4% with three: rewards standing in the middle.",
+   "improve": [
+    "Bot duels 45 and 47% with one enemy: 0.7%."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Waiting pays: 2.24 per second when every spark is held back, 1.69 when the button is held. Changes the rhythm.",
+   "improve": [
+    "The best sibling in duels (52 and 54% against 42 to 45): 260%."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "0.90 on every 7th spark within 3m: 6.5 instead of 3.6 per second on a group of three.",
+   "improve": [
+    "Bot duels 44 and 42% with one enemy: every 6th spark."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.8,
+    "distinct": 7.9,
+    "clarity": 9.1,
+    "balance": 7.8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Burns for 0.22 per second, as written.",
+   "improve": [
+    "The weakest of its tier alone (1.79 against 1.98 and 2.24) and in a group (4.3 against 6.5), and it changes nothing about how you play. 35% per second, and the spark leaps to burning enemies from twice as far."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Three enemies take the full 1.57 each, a lone one 1.97.",
+   "improve": [
+    "The second sentence is a repair for duels; it could be one more leap back into the same enemy, which one would see."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Special back after 13.3 instead of 18s.",
+   "improve": [
+    "Bot duels 45 and 46%, as without: 55%."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Holds 93% of the time on one enemy.",
+   "improve": [
+    "It never ends, so nobody notices it start: every 6th spark for 2s."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Finds an enemy at 24m where the coil itself cannot reach, and one that weaves (2.63 per second either way).",
+   "improve": [
+    "A low hum that swells when it comes near."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.1,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "A second spark at 0.28 after every one: 2.44 per second.",
+   "improve": [
+    "A plain number: the second spark could start from the last enemy struck and run back."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_sparkcoil:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.4,
+    "balance": 8.6,
+    "works": 8.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_sparkcoil:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "1.70 on every 9th hit without fail.",
+   "improve": [
+    "The stun shrinks on players: 0.45, 0.2, 0.1s. Add \"shorter each time on the same player\"."
+   ]
+  },
+  {
+   "id": "ability/rivet_bouncer",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.1,
+    "distinct": 8.3,
+    "clarity": 7.7,
+    "balance": 8.2,
+    "works": 8.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs"
+   ],
+   "good": "2.10 on whoever it touches between 5 and 30m, also led shots at runners.",
+   "improve": [
+    "It cannot be placed. Aimed at the ground at 8, 15 and 25m with nobody in the way it goes off at 32 to 33m every time, 1.45s later; the 4.5m of blast therefore only matter with a direct hit. Let each bounce keep about 35% of its forward speed, so that it lies within 4m of the first touch, and light a fuse of 0.6s there.",
+    "The card hides the important part: \"explodes on the first enemy it touches, or after its second bounce\"."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Goes off within 0.4m of the aim point after 0.35 to 0.7s, 5.5m wide.",
+   "improve": [
+    "At the moment it repairs the ability more than it changes it."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Slows for 4.2s in 5m.",
+   "improve": [
+    "After a miss the puddle lies at 33m (see the ability). Grease that burns together with Lamp Oil would be a story of its own."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 7.3,
+    "balance": 8.4,
+    "works": 8.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Throws 3.9m, 40% more in the air (2.94), with Magnet Core 2.42 as written.",
+   "improve": [
+    "\"Or straight up if the spot is on fire\" is false: on the fire of Hot Exhaust the enemy flew 3.9m sideways and 0.5m up. It only depends on owning Lamp Oil, and then it is always up (2.3m), on fire or not. Write \"together with Lamp Oil: straight up into the fire\", or test for a real fire zone at the spot."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.5,
+    "distinct": 8,
+    "clarity": 5.5,
+    "balance": 6.5,
+    "works": 5.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Throws nails at the neighbours.",
+   "improve": [
+    "The enemy that is struck never gets one: eight throws at one enemy, 2.10 eight times and no nail at 5, 10, 20 or 30m. Neighbours get one nail (0.40), never three. Cause: server/game/abilities.js, `shards`: straight shards leave out the enemy they come from (pr.hits.push(tgt.id)). Send them with homing 6 and cap 3, or let them start 1.5m above and rain down (all enemies within 4m up to three nails)."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Second grenade 1.16 within 3s.",
+   "improve": [
+    "Two grenades that meet could go off together."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.8,
+    "distinct": 8.4,
+    "clarity": 6.4,
+    "balance": 7.7,
+    "works": 6.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "6m wide, and the note about Kicking Charge is true.",
+   "improve": [
+    "\"A moment before it goes off\" and \"to its middle\" are false: damage and pull come in the same tick, and everybody moves 1.47m, whether he stands 0 or 4m away. Pull 0.35s before the blast with a pull zone of 6m (12m per second, stopping 1m from the middle); then By the Crate, Lamp Oil and mines profit from it."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Stun of 0.70s.",
+   "improve": [
+    "Stars or a bell sound, so that the thrower knows it is time to shoot."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Special back after 15.5, 13 and 10.5s with 1, 2 and 3 enemies instead of 18.",
+   "improve": [
+    "None needed beyond a small number at the icon."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "0.75 per second for 4s within 4m, 3.0 on top for whoever stays.",
+   "improve": [
+    "Make the interplay with Grease Filling real (burning grease 1m wider)."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "All three hit up to 27m (3.78) and it is the only version besides Cut Fuse that lands where you aim.",
+   "improve": [
+    "Beyond 27m it falls short while the plain grenade reaches 34: add \"up to 25m\"."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "4.09 within 7m, 7.7 instead of 5.7s.",
+   "improve": [
+    "The larger grenade deserves a slower, heavier bounce."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_bouncer:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.1,
+    "distinct": 8.6,
+    "clarity": 8.3,
+    "balance": 8.2,
+    "works": 7.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_bouncer:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "4.50 on a standing enemy, up to three mines.",
+   "improve": [
+    "The card asks you to prepare ground, but five grenades aimed at 12 to 28m left all their mines at 33 to 33.5m. Without Cut Fuse no mine can be put anywhere. Solved by the ability repair above; otherwise add endAim: true here."
+   ]
+  },
+  {
+   "id": "ability/rivet_jawtrap",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs"
+   ],
+   "good": "1.70 and a root of 1.1s, triggers at 2m, not at 3m, two charges.",
+   "improve": [
+    "Show the 2.4m ring to the owner."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.1,
+    "clarity": 9.2,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Catches at 3.9m where the plain trap ignores somebody at 3m.",
+   "improve": [
+    "Plain but honest; a slower start for the outer metre would add a decision."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.2,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "1.20 over 4s on everyone caught.",
+   "improve": [
+    "Let it bleed longer while the victim runs."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "3s of haste after the snap, wherever you are.",
+   "improve": [
+    "A sound with a direction, since the trap may be out of sight."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Lies at 20m after 0.2s.",
+   "improve": [
+    "None beyond a flatter flight."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Flings 2.7m up, 2.30 in all; Kicking Charge style follow-ups work.",
+   "improve": [
+    "3m on the card, 2.7m in the game: up 13.7."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "25% more on the next hits, also for the other two traps of Trap Line.",
+   "improve": [
+    "Mark the victim visibly for the team."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "A runner is held at 4.2m for 3s after the root and then gets away: the best control of the kit.",
+   "improve": [
+    "Let the chain ring when it is pulled tight."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "0.76 instead of 0.34 per second when traps snap all the time; one snap counts once with Trap Line.",
+   "improve": [
+    "With Trap Line 1.7 per second: watch it in real matches."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 7.7,
+    "balance": 8.5,
+    "works": 8.4
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Six nails, 1.80 more on one enemy; the strongest of its tier in duels (52 and 52%).",
+   "improve": [
+    "With two or three caught only the last one is shot at, the card says \"anyone caught\". And the name promises turrets, which do nothing. Six nails for everybody caught (per: target), and rename it, or really send your turrets and drones after the victim for 4s, which would be the better upgrade."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Three traps in an arc of 3m, 3.8 on one enemy, no more than 9.",
+   "improve": [
+    "Lay them across your line of aim, not in a triangle."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "4.30 on everyone within 5m.",
+   "improve": [
+    "A half second of hissing would give the enemy a chance and you a joke."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_jawtrap:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_jawtrap:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Brings enemies from 5 and 6m to 2 to 3m and deals 2.2.",
+   "improve": [
+    "Traps and mines lying near could be dragged along."
+   ]
+  },
+  {
+   "id": "ability/rivet_boosters",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.3,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs"
+   ],
+   "good": "12.5m, 0.80 on landing within 3.5m.",
+   "improve": [
+    "Rises only 1.5m: 2.5m would clear walls and look like a rocket."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "2.0 to whoever stands at the start.",
+   "improve": [
+    "Bot duels as without; let it set grease alight."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "7% on landing.",
+   "improve": [
+    "Half of it for allies near the landing."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "19.5m.",
+   "improve": [
+    "None beyond a longer flame."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "A pursuer takes 1.70.",
+   "improve": [
+    "The name fits a supply crate more than a mine."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Second flight of 7.7m; Piledriver, Landing Gear and Pocket Turret all work with it.",
+   "improve": [
+    "None beyond a different sound for the second start."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 8.4,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Special 3.0s sooner.",
+   "improve": [
+    "Bot duels 47 and 43%, 46 and 43 without: 4s."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "15 nails at 0.50 instead of 0.36.",
+   "improve": [
+    "The gun should glow, not only the name."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Barrier of 11% and no arrow hurts for the first 2s.",
+   "improve": [
+    "Clearly ahead of its siblings (54 and 54% against 43 to 46): barrier 8%."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.4,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "40% slower and 20% weaker for 2.5s on everyone landed on.",
+   "improve": [
+    "Bot duels 44 and 43%, the same as without: it needs an enemy within 3.5m of the landing. Make the area of this upgrade 5m."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "2.60 and a stun within 5.5m; the second flight deals half.",
+   "improve": [
+    "A crack in the ground."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "5.1 on one enemy in 8s, two stand with Reserve Tank.",
+   "improve": [
+    "Fires 17 times in 8s, not 20 (see ability/rivet_turret)."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_boosters:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_boosters:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "4 of 5 rockets hit a lone enemy (2.6), they share themselves among several.",
+   "improve": [
+    "Rockets that circle once before they dive would read better."
+   ]
+  },
+  {
+   "id": "ability/rivet_steamskates",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs"
+   ],
+   "good": "14m, 1.80 to whoever stays in the steam, steerable.",
+   "improve": [
+    "Enemies cannot tell harmless smoke (Nyx) from steam that burns: tint it orange at the bottom."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.2,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Slow for as long as one is in the steam (3.2s).",
+   "improve": [
+    "Twin of Fogged Glass: let enemies slide a little instead."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Slow removed, 5% healed at the start.",
+   "improve": [
+    "It does not start while rooted, though \"every harmful effect\" suggests it: set unroot as in Slippery."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "25% weaker for 3.2s.",
+   "improve": [
+    "See Wet Tiles."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "1.30 and 2.0m aside for everyone on the way.",
+   "improve": [
+    "None beyond a heavier sound."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.1,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "19.2m, and the wall is longer too.",
+   "improve": [
+    "Say the second half: \"and the steam wall grows with it\"."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.2,
+    "clarity": 9.2,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "9%.",
+   "improve": [
+    "Plain; twice as much if you skate towards an enemy would make it a decision."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "3s of both.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.3,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "1.70 where you stop.",
+   "improve": [
+    "Bot duels 49 and 49% against 51 to 57: 200%."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "8.4m more within 3s, with its own steam.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "7.2 to whoever stays, 3.3m to each side: closes a passage for 6s.",
+   "improve": [
+    "Enemies should see the edge clearly."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "3.30, finds enemies at 20 and 35m.",
+   "improve": [
+    "Let it whistle."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_steamskates:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r5.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r11.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_steamskates:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "6.6 over 6s.",
+   "improve": [
+    "54% of maximum health every 7s for whoever stays within 6m, Patch Kit 7%: 80% per second instead of 110%."
+   ]
+  },
+  {
+   "id": "ability/rivet_turret",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.2,
+    "balance": 6.9,
+    "works": 8.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs"
+   ],
+   "good": "Simple to place, stands 20s, hits at 29m.",
+   "improve": [
+    "Far behind Drone Wing: bot duels 30 to 37% against 57 to 60% without the tier's upgrade, same other slots, 2 x 400 seeds. On an enemy walking to and fro it keeps 0.40 per second, one drone pair 0.98, though the drones also follow you. Nails at 90 instead of 60m per second, 40% instead of 32%, and 16s instead of 18s.",
+    "\"5 times every 2 seconds\" is 4.4: the pause is 0.45s, one tick lost per shot (server/game/entities.js, `d.atkT = tgt ? A.every`). Use d.atkT += A.every. Every machine of the game gains 9 to 12% by it."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 8.7,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Hits at 36m, and the faster nails matter: 0.56 to 0.64 per second on a walking enemy instead of 0.35 to 0.40.",
+   "improve": [
+    "The faster nails belong into the ability itself; then give this one 12m."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.8,
+    "distinct": 8.3,
+    "clarity": 9,
+    "balance": 7.1,
+    "works": 8.8
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Twice the health, as written.",
+   "improve": [
+    "The health is never needed: a turret has 1305 points, a Warden who does nothing but strike it takes off 551 of them in its whole 20s. Bot duels 37 and 35%, the same as without. Lower the plain turret to about 600 (hp 4), or let this one also shield whoever stands behind it (blocks projectiles within 2.5m)."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "2.00 in 5m when it breaks or runs down.",
+   "improve": [
+    "Let the owner set it off by pressing again."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "25% slower 97% of the time in its sight.",
+   "improve": [
+    "A blue tint of the nails."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "0.48 per second within 6m.",
+   "improve": [
+    "Show the 6m ring."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.4,
+    "clarity": 8,
+    "balance": 8.6,
+    "works": 8.4
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Doubles the damage of the turret close by (28.1 instead of 14.1).",
+   "improve": [
+    "The card says 5m, the data and the measurement 6m (hits at 5.4 and 5.9m). Set aura.r to 5 or write 6m. The name says nothing about shocks."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.8,
+    "distinct": 8.2,
+    "clarity": 6.3,
+    "balance": 8.3,
+    "works": 7.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Pierces two, 21.1 instead of 14.1 on a player.",
+   "improve": [
+    "\"A lone enemy takes a second nail\" is false both ways: the condition is `if: player`, so players in a group get it as well (25 instead of 17 hits each in a row of three), and a lone monster or boss never does. Use the condition `solo` and drop `player`."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 7,
+    "balance": 7.3,
+    "works": 6.7
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Follows an enemy up to 1.3m. The best idea of the tier.",
+   "improve": [
+    "It only sees 22m: with the enemy at 28m it turned round and dealt 2.9 where a plain turret deals 8.0; at 29m 0 against 14.1.",
+    "With nobody in sight it runs after its owner like a pet, which the card does not say.",
+    "The legs do not touch the ground: it stands 1.1m in the air (followOwner in entities.js adds 1.1 for everything but mirrors).",
+    "Bot duels 52 and 50% against 30 to 37 of the siblings. Repair: search radius = attack.range + 4, stay where it is if nobody is near, height 0, speed 4."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 7.8,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 7.2,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Back after 14.3 instead of 18s when every nail hits.",
+   "improve": [
+    "0.87 per second in the long run, a plain turret 0.76, Hardened Tips about 1.14. Bot duels 32 and 30%, exactly as without. 0.25s per nail."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 7.3,
+    "works": 8.6
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "1.30 to all three in 3.5m, 23.4 in all.",
+   "improve": [
+    "Lobs miss whoever moves: 0.33 and 0.11 per second on a walking enemy, the plain turret 0.40 and 0.35. Bot duels 41 and 37% against 44 to 47. Speed 34 to 55, blast 4.5m."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Two charges, 12 instead of 17s, four stand together with Hurry Up.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_turret:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_turret:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "35.2 instead of 14.1, 3915 health, one only.",
+   "improve": [
+    "A larger model, so that everybody sees what stands there."
+   ]
+  },
+  {
+   "id": "ability/rivet_drones",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.5,
+    "balance": 8.5,
+    "works": 8.7
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs"
+   ],
+   "good": "17.4 in 16s, follow and share themselves among several enemies.",
+   "improve": [
+    "A shot every 0.55s, not every 0.5: 58 instead of 64 (same cause as the turret)."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.1,
+    "clarity": 9.1,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "23 instead of 16s, 24.6 damage.",
+   "improve": [
+    "Plain; the health is hardly ever needed."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 6.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Barrier of 7%, four arrows stopped: hurt for the first time after 4s.",
+   "improve": [
+    "Far too strong: bot duels 71 and 71%, siblings 55 to 60, 57 without. Three projectiles for 6s, barrier 3%."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "0.47 per second from both, about 60% of maximum health over 16s.",
+   "improve": [
+    "A thin green ray to whoever is healed."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "12% for everyone, 16.8 of 18s.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Three pins in 16s, 1.5s in all; the pause of 4s keeps them whole.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.1,
+    "clarity": 9.3,
+    "balance": 8.5,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "26.1 instead of 17.4.",
+   "improve": [
+    "The strongest of the tier with the least idea in it (65 and 64%): the third could fly in front of you."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "1.40 per drone at the end; five with The Whole Hangar.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.7,
+    "balance": 6.7,
+    "works": 8.9
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Hunts by itself, shoots at 29m where plain drones do nothing.",
+   "improve": [
+    "Far too strong: bot duels 72 and 70%, siblings 58 to 62, 58 without; 1.4 instead of 0.95 per second on a walking enemy, with Bombers 39.9 instead of 24.7. Drop the faster shooting to 10% (every x 0.9) and the range to 28m."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "25.1 instead of 17.4, much more in a group.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.4,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Five drones, 26.1. A fine picture.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "24.7 on one, 41 on three; hits walking enemies better than the mortar does.",
+   "improve": [
+    "None."
+   ]
+  },
+  {
+   "id": "upgrade/rivet_drones:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r6.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r7.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r9.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/rivet_drones:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Nails at 0.49 and faster for 16s.",
+   "improve": [
+    "68 and 72%, at the upper end: 30% damage."
+   ]
+  },
+  {
+   "id": "mastery/rivet",
+   "type": "mastery",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r8.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r10.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/r12.mjs"
+   ],
+   "good": "Second charge there, barrier of 5% and the charge back after a kill.",
+   "improve": [
+    "Good for turrets, less so for drones, which stay at two: let a second wing fly as well."
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@ def dagger(b, B, side, down):
     put(sweep([(0, 0.004, -0.085), (0, 0, -0.03), (0, 0, 0.03), (0, 0.003, 0.070)], [(0.015, 0.020), (0.017, 0.021), (0.016, 0.020), (0.015, 0.019)], n=7, up=(0, 1, 0)),
         "charcoal", angle=40)
     put(lathe([(0.010, -0.150), (0.026, -0.128), (0.028, -0.108), (0.016, -0.086)], 6), "silver", angle=20)
-    put(kit.rock(4, 0.015, 0.015, 0.018, n=10, bevel=0.0).move(z=-0.150), "e_violet", angle=0, shade=0.5)
+    put(kit.rock(4, 0.015, 0.015, 0.018, n=8, bevel=0.0).move(z=-0.150), "e_violet", angle=0, shade=0.5)
     # winged guard
     put(prism([(-0.074, 0.118), (-0.036, 0.074), (0.0, 0.066), (0.030, 0.074), (0.052, 0.102), (0.030, 0.094), (0.0, 0.098), (-0.036, 0.100)], 0.036, 0.008).rot("Z", 90),
         "silver", angle=20)
@@ -30,12 +30,12 @@ def dagger(b, B, side, down):
         a = lerp(0.0, 1.15, t)
         cy = -0.018 - 0.30 * (1 - math.cos(a)) * 0.62
         cz = 0.085 + 0.40 * math.sin(a) / math.sin(1.15)
-        w_ = 0.036 * (1 - t ** 2.2) + 0.010 * math.sin(math.pi * min(1, t * 1.6)) + 0.003
+        w_ = 0.036 * (1 - t ** 2.2) + 0.010 * math.sin(math.pi * min(1, t * 1.6)) + 0.0048
         d = V((-math.sin(a) * 0.186, 0.40 * math.cos(a) / math.sin(1.15))).normalized()
         outer.append((cy - d.y * w_, cz + d.x * w_))
         inner.append((cy + d.y * w_ * 0.72, cz - d.x * w_ * 0.72))
     v, f, tag = [], [], []
-    thick = [0.0095 * (1 - 0.8 * smooth(0.6, 1, i / n)) for i in range(n + 1)]  # thins out to the point, or it ends in a sheet without a body
+    thick = [0.0095 * (1 - 0.6 * smooth(0.6, 1, i / n)) for i in range(n + 1)]  # thins out to the point, or it ends in a sheet without a body
     for (oy, oz), (iy, iz), h in zip(outer, inner, thick):
         my, mz = lerp(oy, iy, 0.55), lerp(oz, iz, 0.55)
         v += [(0, oy, oz), (h, my, mz), (0, iy, iz), (-h, my, mz)]
@@ -86,7 +86,7 @@ def build():
     for s in (1, -1):  # silver seams run from the collarbone to the waist
         line = [bodice(s * lerp(0.088, 0.012, smooth(0, 1, t)), lerp(1.262, 1.010, t)) for t in [i / 7 for i in range(8)]]
         b.add(sweep(line, [(0.0085, 0.0055)] * 8, sec=kit.section(4, 8, math.pi / 4), up=(0, -1, 0)), "silver", B.w_torso, name="torso", angle=40, shade=0.52)
-    b.add(kit.rock(6, 0.013, 0.009, 0.020, n=10, bevel=0.0).move(0, -0.146, 1.158), "e_violet", B.w_torso, name="torso", angle=0, shade=0.5)
+    b.add(kit.rock(6, 0.013, 0.009, 0.020, n=8, bevel=0.0).move(0, -0.146, 1.158), "e_violet", B.w_torso, name="torso", angle=0, shade=0.5)
     # ---- belt with a moon clasp, two sheaths on the back ----------
     b.add(shell([(0.962, 0.118, -0.088, 0.098), (0.984, 0.112, -0.086, 0.090), (1.006, 0.107, -0.084, 0.085)], n=16, lip=0.010, depth=0.008), "charcoal", B.w_torso, name="belt", angle=35,
           shade=0.60)
@@ -114,7 +114,7 @@ def build():
         sg = 1 if lean > 0 else -1
         b.decal([tails], [(x * sg, z) for x, z in arc], "silver", faces=fc if sg < 0 else [q[::-1] for q in fc], origin=(sg * 0.40, 0.90, 0.655), look=(-sg * 0.30, -0.95, 0.0), right=(-0.95 * 1, sg * 0.30, 0), eps=0.004, shade=0.6)
     # ---- legs: thigh boots -----------------------------------------------------------
-    add_legs(b, B, "charcoal", thigh=0.082, knee=0.052, calf=0.057, ankle=0.034, shade=0.62, n=8, seat=("purple", 0.70))
+    add_legs(b, B, "charcoal", thigh=0.082, knee=0.052, calf=0.057, ankle=0.034, shade=0.62, n=8, boots=0.655, seat=("purple", 0.70))
     k, f, u = B["LeftLowerLeg"], B["LeftFoot"], B["LeftUpperLeg"]
 
     def at(z):  # centre of the leg at a height
@@ -145,7 +145,7 @@ def build():
     # ---- arms: bare shoulders, long gloves ------------------------------------------
     e, w, s0 = B["LeftLowerArm"], B["LeftHand"], B["LeftUpperArm"]
     gx = lerp(s0.x, e.x, 0.42)
-    add_arms(b, B, "skin_pale", r0=0.046, r1=0.037, r2=0.036, r3=0.028, shade=0.46, stop=gx + 0.014)
+    add_arms(b, B, "skin_pale", r0=0.046, r1=0.037, r2=0.036, r3=0.028, shade=0.46, stop=gx + 0.014, both=False)
     b.add(sweep([(gx, 0.002, s0.z), (gx + 0.010, 0.002, s0.z), (e.x, 0.008, e.z), (lerp(e.x, w.x, .35), 0.006, e.z), (w.x - 0.012, 0, e.z), (w.x + 0.006, 0, e.z)],
                 [0.036, 0.047, 0.043, 0.045, 0.034, 0.030], n=9, up=(0, 0, 1)), "charcoal", B.w_arm, mirror=True, name="arms", angle=50, shade=0.77)
     b.add(lathe([(0.046, -0.010), (0.053, 0.0), (0.046, 0.010)], 10, closed=True).rot("Y", 90).move(gx + 0.012, 0.002, s0.z), "silver", B.w_arm, mirror=True, name="arms", angle=30, shade=0.5)
@@ -167,14 +167,14 @@ def build():
     def wr(p):
         return {k_.replace("Left", "Right"): v_ for k_, v_ in B.w_arm(V((-p.x, p.y, p.z))).items()}
     # a dark sleeve under the feathers, down to the glove; the other shoulder stays bare
-    b.add(sweep([(-x, 0.003, s0.z) for x in (s0.x - 0.055, s0.x + 0.005, lerp(s0.x, e.x, 0.2), gx + 0.010)], [0.047, 0.0505, 0.048, 0.045], n=10, up=(0, 0, 1)), "charcoal", wr, name="arms",
+    b.add(sweep([(-x, 0.003, s0.z) for x in (s0.x - 0.055, s0.x + 0.005, lerp(s0.x, e.x, 0.2), gx + 0.010)], [0.053, 0.0565, 0.054, 0.048], n=10, up=(0, 0, 1)), "charcoal", wr, name="arms",
           angle=60, shade=0.77)
     for i, (r, dx, reach, sh) in enumerate(((0.092, 0.020, 0.55, 0.50), (0.101, -0.006, 0.42, 0.40), (0.108, -0.030, 0.30, 0.52))):
         def pet(p, u, v, reach=reach):
             k_ = 1 + reach * (1 - abs(2 * u - 1)) ** 1.3 * smooth(0.35, 1, v)
             return V((p.x * k_, p.y, p.z - 0.018 * smooth(0.4, 1, v)))
-        b.add(dome_plate((s.x + dx, 0.004, s.z - 0.012), (r, r * 1.02, r * 0.84), 2, 84, -98, 98, nu=8, nv=4, thick=0.011, border="b", bv=0.13, axis=(-0.75, 0, 0.9), up=(-1, 0, 0), fn=pet),
-              {"": "purple", "trim": "silver", "side": "silver"}, wt, name="pauldron", angle=40, shade={"": sh, "trim": 0.52, "side": 0.5})
+        b.add(dome_plate((s.x + dx, 0.004, s.z - 0.012), (r, r * 1.02, r * 0.84), 2, 84, -98, 98, nu=8, nv=4, thick=0.011, border="b", bv=0.13, axis=(-0.75, 0, 0.9), up=(-1, 0, 0), fn=pet, back=True),
+              {"": "purple", "trim": "silver", "side": "silver", "back": "charcoal"}, wt, name="pauldron", angle=40, shade={"": sh, "back": 0.6, "trim": 0.52, "side": 0.5})
     # ---- tall collar, open at the throat ----------------------------------------------
     def collar(u_, v):
         a = math.radians(lerp(30, 330, u_))
@@ -186,13 +186,14 @@ def build():
     # ---- head --------------------------------------------------------------------------
     add_neck(b, B, "skin_pale", shade=0.38, r=(0.052, 0.046, 0.049))
     b.add(lathe([(0.053, -0.011), (0.058, 0.0), (0.053, 0.011)], 12, closed=True).move(0, 0.000, 1.352), "charcoal", B.w_neck, name="collar", angle=30, shade=0.5)
-    rows = head_rows(w=0.95, jaw=0.76, chin=0.004)
-    hd = b.add(skull(rows, n=20, profile=0.8).move(*H), "skin_pale", "Head", name="head", angle=180, shade=0.52, grad=("z", -0.04, 0.05))
-    add_face(b, B, hd, iris="crystal_violet", brow="hair_black", skin="skin_pale", size=(0.0405, 0.0310), tilt=13, lid=0.30, lash=1.5, brow_tilt=13, brow_h=0.0070, brow_z=0.170,
-             mouth=0.027, smile=0.003, nose=(0.014, 0.016, 0.040), lips="wine", ears=True, eye=(0.054, 0.116), tone=0.52)
+    rows = [(z, w * lerp(0.93, 1.0, smooth(0.0, 0.13, z)), *r) for z, w, *r in SOFT_HEAD]
+    hd = b.add(sculpted_head(rows, nose=1.12, cheek=0.85).move(*H), "skin_pale", "Head", name="head", angle=180, shade=0.52, grad=("z", -0.04, 0.05))
+    add_face(b, B, hd, iris="crystal_violet", brow="hair_black", skin="skin_pale", size=(0.0330, 0.0280), tilt=12, lid=0.36, lash=1.8, seg=16, brow_tilt=12, brow_h=0.0048, brow_w=0.037, brow_z=0.147,
+             mouth=0.0245, mouth_z=0.0195, smile=0.004, full=1.0, nose=None, lips="wine", ears=True, eye=(0.0560, 0.107), tone=0.52,
+             lid_color={"": "cloth_purple", "low": "skin_pale", "edge": "charcoal"}, lid_tone=0.36)
     ho = (H.x, H.y - 1, H.z)
-    arc, fc = crescent(0.017, 0.010)
-    b.decal([hd], [(x + 0.070, y + 0.056) for x, y in arc], "e_violet", faces=fc, origin=ho, eps=0.0030, shade=0.5)
+    arc, fc = crescent(0.0125, 0.0075)
+    b.decal([hd], [(x + 0.079, y + 0.058) for x, y in arc], "e_violet", faces=fc, origin=ho, eps=0.0030, shade=0.5)
     hair(b, B, rows)
     dagger(b, B, "Right", False)
     dagger(b, B, "Left", True)
@@ -229,7 +230,7 @@ def hair(b, B, rows):
         ([(0.020, -0.105, 0.276), (-0.034, -0.030, 0.328), (-0.050, 0.070, 0.314), (-0.018, 0.158, 0.205)], [0.006, 0.052, 0.058, 0.030], "hair_black"),
     ]
     for pts, r, c in L:
-        b.add(lock(pts, r, n=5, flat=0.46, up=V(pts[1]) - V((0, 0.02, 0.13))).move(*H), c, "Head", name="hair", angle=38, shade=0.84 if c == "hair_black" else 0.36, grad=("z", -0.08, 0.16))
+        b.add(lock(pts, r, n=5, flat=0.46, up=V(pts[1]) - V((0, 0.02, 0.13))).move(*H), c, "Head", name="hair", angle=62, shade=0.84 if c == "hair_black" else 0.36, grad=("z", -0.08, 0.16))
     # one long pin through the root of the braid
     b.add(sweep([(0, 0, -0.105), (0, 0, -0.080), (0, 0, 0.0), (0, 0, 0.125)], [(0.010, 0.010), (0.006, 0.006), (0.0065, 0.006), (0.0015, 0.0015)], n=6, up=(0, 1, 0)).rot("Y", 118)
           .move(H.x, 0.188, H.z + 0.165), "silver", "Head", name="hair", angle=30, shade=0.55)
@@ -249,12 +250,12 @@ def hair(b, B, rows):
         p, d = on(t)
         s = 1 if i % 2 else -1
         r = lerp(0.047, 0.024, smooth(0.05, 1, t)) * (0.70 if i == 0 else 0.9 if i == 1 else 1)
-        g = ball(r * 0.82, r * 0.72, r * 1.72, 6, 5).rot("Y", s * 34)
+        g = ball(r * 0.82, r * 0.72, r * 1.72, 6, 4).rot("Y", s * 34)
         g = g.rot("X", math.degrees(math.atan2(d.y, -d.z)))
         b.add(g.move(p.x + s * r * 0.44, p.y, p.z), "crystal_violet" if i % 6 == 4 else "hair_black", cw, name="braid", angle=60, shade=0.34 if i % 6 == 4 else 0.84, grad=("z", -0.10, 0.12))
     for t, r in ((0.955, 0.030),):
         p, d = on(t)
-        g = lathe([(r, -0.016), (r + 0.007, 0.0), (r, 0.016)], 9, closed=True).rot("X", math.degrees(math.atan2(d.y, -d.z)))
+        g = lathe([(r, -0.016), (r + 0.007, 0.0), (r, 0.016)], 6, closed=True).rot("X", math.degrees(math.atan2(d.y, -d.z)))
         b.add(g.move(*p), "silver", cw, name="braid", angle=30, shade=0.55)
     p, d = on(0.999)
     blade = prism([(-0.012, 0.030), (0.012, 0.030), (0.034, -0.030), (0.012, -0.075), (0.0, -0.165), (-0.012, -0.075), (-0.034, -0.030)], 0.014, 0.003)

@@ -1,0 +1,237 @@
+{
+ "batch": "kits-kestrel",
+ "round": 2,
+ "items": [
+  {
+   "id": "upgrade/kestrel_longshot:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_longshot:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Now an equal choice: bot duels 71 and 71% against 71/73 and 65/66. 1.04 at 10m, 1.15 at 40m, goes through everyone, never misses for lack of flight time.",
+   "improve": [
+    "The siblings add damage, this one adds certainty: name the 90m in the preview of the range as well."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_windstep:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9.1,
+    "balance": 8.8,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_windstep:1.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "True now: rooted, slowed and burning, the dash carries her 9.7m, all three are gone, 3% healed; without the upgrade the press does nothing.",
+   "improve": [
+    "A small green flash at the feet when something was actually removed."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8.7,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_headwind:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "All three gusts hit from 3m to 9m (1.90, 1.14, 1.14), with Long Breath up to 15m; only the last throws. Bot duels 67 and 65%.",
+   "improve": [
+    "The repeats reach 4m further than the first gust and the card does not say so."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_longshot:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 8.7,
+    "balance": 8.4,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_longshot:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Text and measurement agree: pins of 0.6 and 0.3s, then 40% damage in their place, over and over. Bot duels 57 and 53%, 52 and 45 without.",
+   "improve": [
+    "Still behind Fourth Beat (69 and 64%): 55% instead of 40% for a hit that no longer pins."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 8.3,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_volley:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Arrows that struck somebody no longer leave a full trap: with Borrowed Arrows 7.04 at 4m instead of 9.04. Missed arrows lie 1.6 to 1.8m behind the aim point.",
+   "improve": [
+    "Three sentences with two percentages: \"Arrows that miss lie behind your aim point for 6s and bite for 80%; arrows that already struck somebody for 40%.\"",
+    "With Borrowed Arrows and A Hundred Feathers still 15.8 at 4m (209 damage in one press; Counted Arrows 16.8): lower A Hundred Feathers a little, not this one."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_volley:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.5,
+    "clarity": 8.8,
+    "balance": 8.6,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_volley:4.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "Works with Borrowed Arrows: 6.84 against 5.04 without, 8.42 on the first of three. The limit of 3 blasts per enemy holds. Bot duels 61 and 61%.",
+   "improve": [
+    "Show the 3m of the blast with a ring on the ground."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.5,
+    "clarity": 9.1,
+    "balance": 8.6,
+    "works": 9.3
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_arrowfall:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "The faster shooting now ends 0.3s after the rain in all five combinations measured (4.7, 6.7, 7.2 and 9.2s).",
+   "improve": [
+    "A plain bonus: let arrows shot through the rain take one drop with them."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_headwind:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.5,
+    "clarity": 8.7,
+    "balance": 8.3,
+    "works": 9.1
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_headwind:2.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "All three arrows hit one enemy from 1.5m to 12m (1.65 on top of 1.90).",
+   "improve": [
+    "Bot duels 55 and 52%, Loaded Gust 57 and 55, 51 and 48 without: 60% instead of 55% each.",
+    "Aimed 1.2m beside an enemy none of the three hits although the gust does: r 0.45."
+   ]
+  },
+  {
+   "id": "upgrade/kestrel_arrowfall:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.4,
+    "balance": 8.4,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/f/kestrel_arrowfall:3.0.txt and .5000.txt (bot duels, 2 x 400 paired seeds per option)"
+   ],
+   "good": "One enemy in the rain brings it back after 14 instead of 22s, two after 10.8, three after 7.6: worth reading now.",
+   "improve": [
+    "Bot duels 46 and 49% (46 and 48 without), since they rarely live to the second rain; long fights gain a lot. The card could say it shorter: \"Every enemy in the rain brings the next rain closer.\""
+   ]
+  },
+  {
+   "id": "ability/kestrel_rattlebow",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9.2
+   },
+   "benchmark": "Kits in well-reviewed action roguelikes and hero games: the line on the card is literally true, the option changes how the button is used, and siblings are real alternatives.",
+   "evidence": [
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k1.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k2.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k3.mjs",
+    "/tmp/claude-0/s/679250144093/scratchpad/critic8/k4.mjs"
+   ],
+   "good": "2.30 damage per second against 1.85 of Longshot at 15m, up to 34m: the lost reach is paid for now. The bonus holds for 4s.",
+   "improve": [
+    "Bot duels with the same tiers still about 6 to 10 points behind Longshot (tier 1 options 45 to 56% against 61 to 62): 29% per dart if it stays so in real matches."
+   ]
+  }
+ ]
+}
