@@ -28,3 +28,4 @@ def build(name):
 
 
 from . import camp, chests, deploy, items, nature, projectiles, structures  # noqa: E402,F401
+from . import drawn  # noqa: E402,F401  (last: only what has no model yet)

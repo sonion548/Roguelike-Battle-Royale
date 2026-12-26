@@ -282,7 +282,7 @@ for (const id of ['funeral_powder', 'gravity_pearl', 'overclock_core']) {
 for (const id of ITEM_IDS) {
   const s = ITEMS[id].stats || {};
   for (const [k, sign] of [['hp', '+'], ['speed', '+'], ['crit', '+'], ['cdr', '-'], ['gold', '+'], ['xp', '+']]) {
-    if (s[k]) assert.ok(ITEMS[id].desc.includes(`${sign}${Math.round(s[k] * 100)}%`), `${id} says its ${k}`);
+    if (s[k]) assert.ok(ITEMS[id].desc.includes(`${s[k] < 0 ? '-' : sign}${Math.round(Math.abs(s[k]) * 100)}%`), `${id} says its ${k}`);
   }
   if (s.haste) assert.ok(ITEMS[id].desc.includes(`${Math.round(s.haste * 100)}% faster`), id);
   if (s.lifesteal) assert.ok(ITEMS[id].desc.includes(`${Math.round(s.lifesteal * 100)}%`), id);

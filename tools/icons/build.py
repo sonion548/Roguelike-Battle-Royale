@@ -76,6 +76,24 @@ for line in open(os.path.join(HERE, "motifs.txt")):
         SOURCE[name] = body
 
 
+ITEM = {}
+for line in open(os.path.join(HERE, "items.txt")):
+    if line.strip() and line[0] != "#":
+        name, body = line.rstrip().split(": ", 1)
+        assert name not in ITEM, name
+        ITEM[name] = body
+
+
+def tinted(parts, tint):
+    """The most used colour becomes the asked one."""
+    area = {}
+    for g, c in parts:
+        if len(c) == 1:
+            area[c] = area.get(c, 0) + g.area
+    main = max(area, key=area.get) if area else None
+    return [(g, tint if c == main else c) for g, c in parts]
+
+
 class Flat(cardart.Art):
     """Takes the carved card pictures as flat layers."""
 
@@ -98,13 +116,14 @@ def layers(name, seen=()):
         CARDS[name](a)
         return fit([(A.scale(g, 9, 9, origin=(0, 0)), c) for z, g, c in sorted(a.parts, key=lambda t: t[0])])
     out, mark = [], 0
-    for part in SOURCE[name].split("; "):
+    for part in (ITEM[name[5:]] if name.startswith("item_") else SOURCE[name]).split("; "):
         t = part.split()
         if t[0][0] == "@":
             x, y, k = map(float, t[1:4])
             turn = float(t[4]) if len(t) > 4 else 0
             assert t[0][1:] not in seen, name
-            for g, c in layers(t[0][1:], seen + (name,)):
+            inner, _, tint = t[0][1:].partition("~")
+            for g, c in tinted(layers(inner, seen + (name,)), tint) if tint else layers(inner, seen + (name,)):
                 out.append((A.translate(A.rotate(A.scale(g, k, k, origin=(12, 12)), turn, origin=(12, 12)), x - 12, y - 12), c))
             continue
         mirror = t[0] == "&"
@@ -150,13 +169,8 @@ def motif(name):
     """'rrggbb path|rrggbb path': numbers are tenths on the 24 grid, Z starts another ring (rings inside are holes)."""
     base, _, tint = name.partition("~")
     parts = fit(layers(base))
-    if tint:  # the most used colour becomes the asked one
-        area = {}
-        for g, c in parts:
-            if len(c) == 1:
-                area[c] = area.get(c, 0) + g.area
-        main = max(area, key=area.get)
-        parts = [(g, tint if c == main else c) for g, c in parts]
+    if tint:
+        parts = tinted(parts, tint)
     out = []
     whole = unary_union([g for g, _ in parts])
     out.append((INK, whole.buffer(1.0, 4)))
@@ -271,8 +285,12 @@ def draw(items, motifs, out, px=112, cols=12):
 
 if __name__ == "__main__":
     items = upgrades()
+    js = "import('./shared/data/index.js').then(m=>console.log(JSON.stringify(m.ITEM_IDS.map(i=>[i,m.ITEMS[i].name,m.ITEMS[i].rarity]))))"
+    names = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    assert {n[0] for n in names} == set(ITEM), sorted({n[0] for n in names} ^ set(ITEM))
+    items += [(i, name, rarity, [("item_" + i, 12, 12, 1.0, 0)]) for i, name, rarity in names]
     need = sorted({m for _, _, _, where in items for m, *_ in where})
-    missing = sorted({n.partition("~")[0] for n in need} - set(SOURCE) - set(CARDS))
+    missing = sorted({n.partition("~")[0] for n in need} - set(SOURCE) - set(CARDS) - {"item_" + i for i in ITEM})
     assert not missing, "no such picture: " + " ".join(missing)
     motifs = {n: motif(n) for n in need}
     f = lambda v: f"{v:.3g}"
@@ -287,7 +305,7 @@ if __name__ == "__main__":
     for key, _, _, where in items:
         twins.setdefault(str(where), []).append(key)
     same = [v for v in twins.values() if len(v) > 1]
-    unused = sorted(set(SOURCE) - {n.partition("~")[0] for n in need} - {w[1:] for b in SOURCE.values() for w in b.split() if w[0] == "@"})
+    unused = sorted(set(SOURCE) - {n.partition("~")[0] for n in need} - {w[1:].partition('~')[0] for b in [*SOURCE.values(), *ITEM.values()] for w in b.split() if w[0] == "@"})
     print(len(items), "icons from", len(motifs), "pictures,", sum(map(len, motifs.values())) // 1024, "KB; the same:", same[:10], "unused:", *unused)
     if len(sys.argv) > 2:
-        draw([q for q in items if q[0].startswith(sys.argv[2])], motifs, sys.argv[1])
+        draw([q for q in items if q[0].startswith(sys.argv[2]) or q[2] == sys.argv[2]], motifs, sys.argv[1])
