@@ -98,12 +98,14 @@ for (const a of Object.values(ABILITIES)) {
 }
 if (!only) {
   const all = [0, 1, 2, 3];
+  // The lab never creates the situation these need; test/sim-items.test.mjs does.
+  const QUIET = new Set(['paper_lantern', 'chipped_mug', 'cork_charm', 'clay_whale', 'rain_hat', 'pinch_of_salt', 'weathervane', 'beetle_case', 'smiths_tongs', 'anchor_locket', 'pearl_divers_knife', 'bellows', 'witch_hazel', 'tortoise_oath', 'mirror_seed']);
   const base = runAll({ char: 'kestrel', items: {} }, all);
   for (const id of ITEM_IDS) {
     for (const n of [1, 4]) {
       const res = runAll({ char: 'kestrel', items: { [id]: n } }, all);
       finite(res, `${id} x${n}`);
-      assert.ok(differs(base, res), `${id} x${n} changes nothing measurable`);
+      assert.ok(QUIET.has(id) || differs(base, res), `${id} x${n} changes nothing measurable`);
     }
   }
   // Everything at once, on every character: hooks must not feed each other forever.

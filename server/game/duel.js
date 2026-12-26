@@ -43,7 +43,7 @@ export function startRound(m, again = false) {
     p.dashT = 0;
     p.lock = 0;
     p.lockMulT = 0;
-    p.itemCd = {};
+    p.itemCd = { purse: p.itemCd.purse }; // Ravenous Purse counts for the whole match
     p.lastHitBy = null;
     p.hitters.clear();
     p.deadT = 0;

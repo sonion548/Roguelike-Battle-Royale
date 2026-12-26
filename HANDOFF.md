@@ -1,7 +1,13 @@
 # Handoff: everything the next chat needs
 
-Written 26 December 2026. Branch: `claude/pensive-brahmagupta-02bii0`, which continues `claude/wizardly-volta-8xp83d` (no pull request; the owner hasn't asked for one).
+Written 26 December 2026. Branch: `claude/charming-ritchie-m2gdu8`, which continues `claude/pensive-brahmagupta-02bii0` (no pull request; the owner hasn't asked for one).
 Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (next: line 2).
+
+## 0. Work in progress (26 December, evening)
+
+The owner wants far more than 100 items. Done: **250 items on the server** (texts `shared/data/items.js`, behaviour `server/game/itemsMore.js`, `test/sim-items.test.mjs`).
+Left, in this order: a picture per new item in `tools/icons/items.txt`, from which both the icon and the model are made; critic; Unity build with `tools/dev/unity.sh Run`
+(the build in `public/unity` is older than the 250 items and the upgrade icons); then the rest of job 18 (five modes, frame rate, download size, balance).
 
 ## 1. What the owner asked for
 
@@ -52,7 +58,7 @@ Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What
 | Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
 | Props, chests, deployables | made | 14 models to redo |
 | Unity client | all seven characters playable in the browser | polish |
-| Icons and models for items | none | all of them |
+| Icons and models | all 37 items, all 672 upgrades (own full-colour icon each), all 45 cards | critic for upgrade icons and cards |
 | Sounds | first set in `unity/Assets/Audio`, Blackjack's too | a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
 
@@ -60,7 +66,7 @@ Estimate given to the owner: about 85% of the way to playable, 60% to finished.
 
 ## 3. Setting up a new chat
 
-1. Open this repository on branch `claude/pensive-brahmagupta-02bii0`.
+1. Open this repository on branch `claude/charming-ritchie-m2gdu8`.
 2. `tools/dev/setup.sh` for server work. Add `blender`, `audio`, `unity` or `postgres` **only** for a job that needs it.
    The script collects commands that worked one by one in the first chat; it hasn't been run as a whole on a new machine.
 3. Unity needs the owner: `unity auth login` prints a link they open and sign in with, then
@@ -206,6 +212,9 @@ Each line is about one chat. The order gets the owner a game to play with friend
     redo, her eyes too big: she has a new head, which passed with 8.66 (`characters-nyx-r5`). New faces: Kestrel 8.72 and Rivet 8.66 passed (`characters-faces-r2`); Maren 8.64 and robot Blackjack 8.88 too (`characters-r6`). **Item models**: all 37 passed (`models-items-r3`). See section 6.
 13. **Props, 14 models: done**, all rebuilt after `models-props-r1.json`. Round 2 (`models-props-r2.json`): 8 of 14 passed; the other six passed in round 3.
 14. Icons for all items and upgrades are there, and a model for each of the 37 items on the ground (`tools/blender/props/items.py`, group `items`; critic left).
+    **An icon for each of the 672 upgrades: done 26 December** (owner's wish). `tools/icons/upgrades.txt` says which pictures an upgrade uses, `motifs.txt` draws them,
+    `tools/blender/.venv/bin/python tools/icons/build.py [preview.png warden]` writes `UpgradeGlyphs.cs` (needs `shapely`, `pillow`). A new or moved upgrade needs a line there: `test/icons.test.mjs`.
+    **45 card models with pictures and new names: done 26 December** (owner's wish, table in `docs/design/blackjack.md`); the top card lies on his deck (`DeckCard.cs`) and is the one that flies.
     **Blackjack's effects and sounds: done** (seven own sounds in `tools/audio/render.sh`, cards that fly up at a shuffle, effect id `deal` for a thrown card). Nobody has listened to them yet.
 
 **D. Accounts and server** (`server-accounts-r1.json`, `server-matchmaking-r1.json`)

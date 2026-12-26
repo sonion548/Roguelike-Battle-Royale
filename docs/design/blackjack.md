@@ -98,3 +98,57 @@ glow in their tier colour. Sounds: card snap, riffle shuffle as the reload, dice
 
 A hand of cards next to the crosshair: the next card large with its name, how many are left, the reload as a riffle.
 A deck view (in the build screen) lists every card owned, with copies and effects. Colour is never the only sign.
+
+## Names, pictures and models of the 45 cards (26 December, asked by the owner)
+
+Each card has a name of its own, many after tarot cards; the playing card it is (`face`) still counts for poker hands and Twenty-One. Each has a carved picture as a
+model (`tools/blender/characters/cardart.py`, `build_characters.py cards`): frame colour = suit, outline = rank. The **top card floats on his deck** where everybody can
+see it, enemies too, and the card that flies is that card. The order below the top card stays hidden.
+
+| Tier | Card | Name | Picture (function in `cardart.py`) |
+|---|---|---|---|
+| start | Seven of Spades | Cutthroat | dagger |
+| start | Nine of Spades | First Blood | target |
+| start | Four of Hearts | Temperance | potion |
+| start | Five of Clubs | The Hermit | snail |
+| start | Six of Diamonds | Lucky Break | clover |
+| I | Jack of Spades | The Impaler | spear |
+| I | Eight of Hearts | Blood Moon | bat |
+| I | Ten of Clubs | Strength | fist |
+| I | Two of Diamonds | Stolen Hour | hourglass |
+| I | Two of Clubs | Dead Weight | anchor |
+| I | Six of Hearts | Fleetheart | wingheart |
+| I | Three of Spades | Triple Cross | splinters |
+| I | Eight of Diamonds | The Star | comet |
+| I | Nine of Clubs | Hook and Sinker | hook |
+| II | Queen of Hearts | The Lovers | cupid |
+| II | King of Clubs | Hellmouth | volcano |
+| II | Ace of Diamonds | Shatterstar | gem |
+| II | Queen of Spades | Bloodrose | rose |
+| II | Jack of Hearts | Heartguard | shield |
+| II | Jack of Clubs | The Tower | bolt |
+| II | Jack of Diamonds | The Torchbearer | torch |
+| II | Queen of Clubs | Shattered Steel | brokensword |
+| II | Queen of Diamonds | Golden Vow | ring |
+| III |  | The Magician | pinwheel |
+| III | Eight of Spades | The Condemned | skull |
+| III | Ace of Spades | Death | scythe |
+| III | Three of Spades | Third Eye | eye |
+| III | King of Spades | The Executioner | axe |
+| III | King of Hearts | The Phoenix | phoenix |
+| III | Seven of Clubs | Event Horizon | vortex |
+| III | King of Diamonds | House Money | chips |
+| III | Ten of Diamonds | The Comeback | boomerang |
+| III | Five of Spades | Short Fuse | bomb |
+| IV |  | The Fool | jester |
+| IV | Ten of Crowns | Wheel of Fortune | die |
+| IV | Jack of Crowns | The Trickster | jackbox |
+| IV | Queen of Crowns | Midas Touch | chalice |
+| IV | King of Crowns | The Emperor | crown |
+| IV | Ace of Crowns | The Sun | sunface |
+| IV | Ace of Clubs | Justice | scales |
+| IV | Ace of Hearts | Life Eternal | ankh |
+| IV | Ten of Spades | Dragonslayer | greatsword |
+| IV | Eight of Clubs | The World Tree | roots |
+| IV | Seven of Diamonds | Lucky Seven | horseshoe |
+| IV | Four of Clubs | Stormcaller | stormcloud |
