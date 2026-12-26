@@ -231,14 +231,14 @@ Each line is about one chat. The order gets the owner a game to play with friend
 **D. Accounts and server** (`server-accounts-r1.json`, `server-matchmaking-r1.json`)
 15. The server side of every point in those files is written (recovery code, sessions, delete, merging a guest, boards by mode and period, late joining, load limits).
     The client now shows it: `AuthScreen.cs` (recovery code once after signing up, "Forgot your password?", adding a guest's progress), `SettingsTab.cs` (devices, new code,
-    delete, a warning before a guest signs out), `RecordTabs.cs` (board filters). Left: critic round 2.
+    delete, a warning before a guest signs out), `RecordTabs.cs` (board filters). Critic round 2: 12 of 13 passed. The connection layer failed (6.50): the server refused Blackjack's reload key and disconnected him; fixed, one more grade needed.
 16. Mastery count and Northflank texts: done.
 
 **E. Before it is finished**
 17. **Loot, monsters, systems:** round 2 (`loot-monsters-systems-r2.json`): 30 of 38 passed. The other 8 were redone the same day (tests in `test/sim-redo.test.mjs`): duel (two items
     answered each other without end and could take the server down), movement check (a cheater could fly all match), loot drops, Stone Heart, Warlord, chests, levelling, spectating.
     Round 3: 6 of the 8 passed. Movement check (holding the jump key pulled honest players back to the ground) and Warlord (did not heal after killing its challengers) were redone again;
-    round 4 (also the 16 achievements of Nyx, Kestrel, Rivet and Maren): 16 of 18 passed. Movement check and Nyx's Knife Edge redone once more, graded with the server batch in round 5.
+    round 4 (also the 16 achievements of Nyx, Kestrel, Rivet and Maren): 16 of 18 passed. Movement check and Nyx's Knife Edge redone once more, graded with the server batch in round 5: Knife Edge passed, movement 8.25 (head-on pushes), fixed again: this item has failed five rounds, one more grade needed.
 18. **Security review: done 26 December**, nothing to fix. Read: accounts, sessions, limits, connections, message checks, SQL, file serving. Tried against a running server: paths out of
     `public`, odd JSON, `__proto__` and unknown names in every message, oversized and binary messages, floods, another site's address: all refused, the server kept running. `npm audit` is clean.
     Not covered: a real attack with many addresses at once, and the settings of the host itself.
@@ -262,144 +262,43 @@ Each line is about one chat. The order gets the owner a game to play with friend
 From `node tools/quality/gate.mjs`. r = critic round. "Redone" work without a new grade is still listed with its old score.
 
 ```
-3.50  r1  system/render-blueprint
-4.00  r1  item/echo_bell
-5.00  r1  system/leaderboard
-6.00  r1  achievement/warden_ach2
-6.13  r1  achievement/rivet_ach2
-6.13  r1  achievement/maren_ach3
-6.25  r1  achievement/kestrel_ach3
-6.50  r1  achievement/kestrel_ach0
-6.50  r1  achievement/kestrel_ach1
-6.50  r1  achievement/kestrel_ach2
-6.50  r1  achievement/rivet_ach0
-6.50  r1  achievement/rivet_ach1
-6.50  r1  achievement/rivet_ach3
-6.50  r1  achievement/nyx_ach0
-6.50  r1  achievement/nyx_ach1
-6.50  r1  achievement/nyx_ach2
-6.50  r1  achievement/nyx_ach3
-6.50  r1  achievement/maren_ach0
-6.50  r1  achievement/maren_ach1
-6.50  r1  achievement/maren_ach2
-6.50  r1  system/sessions
-6.50  r1  system/late-join
-6.63  r1  enemy/stalker
-6.75  r1  system/downed-revive
-6.88  r1  achievement/warden_ach0
+6.50  r2  upgrade/maren_spring:3:2
+6.50  r2  system/websocket-layer
 7.00  r1  clip/golem_Run
-7.00  r1  item/iron_scale
-7.00  r1  item/thistle_charm
-7.00  r1  system/movement-validation
-7.00  r1  system/match-loop
 7.28  r1  clip/rivet_Attack2
-7.30  r2  upgrade/blackjack_stand:1:1
 7.30  r1  clip/cinder_Run
-7.31  r1  system/registration-login
 7.42  r1  clip/kestrel_Run
 7.43  r1  clip/blackjack_Downed
 7.50  r1  clip/warden_Run
 7.50  r1  clip/kestrel_Attack2
 7.50  r1  clip/rivet_Run
 7.50  r1  clip/blackjack_Attack2
-7.50  r1  prop/rock_b
-7.50  r1  system/progress-saving
-7.50  r1  system/rate-limiting
-7.60  r1  clip/nyx_Run
-7.63  r1  achievement/cinder_ach0
-7.63  r1  system/camps
-7.63  r1  system/levelling
 7.67  r1  clip/maren_Run
 7.70  r1  clip/kestrel_Death
 7.70  r1  clip/rivet_Downed
-7.70  r3  upgrade/warden_quakefist:4:0
-7.70  r1  item/rime_bead
-7.74  r3  upgrade/cinder_fireball:3:1
-7.75  r1  achievement/cinder_ach3
-7.80  r1  prop/tree_oak
-7.80  r1  prop/tent
-7.84  r1  model/nyx
-7.88  r1  clip/nyx_Attack2
-7.88  r1  system/duel
 7.90  r1  clip/blackjack_Run
 7.90  r1  portrait/rivet
-7.94  r1  system/matchmaking-teams
-7.94  r1  deploy/rampart
 7.95  r1  clip/cinder_Attack2
 7.97  r1  clip/kestrel_Downed
-7.97  r1  clip/nyx_Downed
-8.00  r1  model/rivet
 8.00  r1  clip/warden_Attack2
-8.00  r1  item/ember_vial
-8.00  r1  item/funeral_powder
-8.00  r1  item/spare_coil
-8.00  r1  item/red_ledger
-8.00  r1  item/gravity_pearl
-8.00  r1  item/overclock_core
-8.00  r1  item/void_crown
-8.00  r1  item/broken_hourglass
-8.00  r1  enemy/gloop
-8.00  r1  prop/rock_a
-8.00  r1  system/achievements-persistence
-8.00  r1  system/websocket-layer
 8.02  r1  clip/spitter_Run
-8.03  r1  clip/nyx_Death
 8.03  r1  clip/maren_Downed
 8.05  r1  clip/rivet_Attack1
-8.06  r1  projectile/rock_shard
-8.06  r1  projectile/spit_glob
 8.07  r1  clip/cinder_Death
 8.10  r1  clip/maren_Attack2
-8.10  r3  upgrade/warden_hammer:2:0
-8.10  r1  prop/watchtower
 8.13  r1  clip/cinder_Downed
-8.13  r1  enemy/warlord
-8.13  r1  system/loot-drops
-8.13  r1  system/parties
 8.15  r1  clip/warden_Downed
 8.17  r1  clip/rivet_Fall
 8.18  r1  clip/maren_Death
-8.18  r1  projectile/dagger
 8.20  r1  clip/kestrel_Attack1
-8.20  r3  upgrade/cinder_firestorm:1:0
-8.20  r1  item/trail_boots
-8.20  r1  prop/flower
 8.22  r1  clip/rivet_Cast
-8.24  r3  upgrade/warden_bastion:1:0
-8.24  r3  upgrade/cinder_bolt:3:0
-8.25  r1  enemy/golem
-8.25  r1  system/chests
-8.25  r1  system/map-layout
-8.26  r2  upgrade/blackjack_sleight:2:2
-8.28  r1  prop/grass
-8.30  r2  ability/blackjack_deal
-8.30  r1  item/stone_heart
-8.30  r1  item/leech_fang
-8.32  r1  prop/drop_glider
-8.33  r1  clip/nyx_Idle
-8.35  r1  clip/nyx_Fall
-8.35  r1  portrait/nyx
+8.24  r2  upgrade/maren_spring:4:2
+8.25  r5  system/movement-validation
 8.35  r1  clip/rivet_Dash
 8.36  r1  model/cinder
 8.36  r1  model/card_diamond
 8.38  r1  clip/blackjack_Death
-8.38  r1  enemy/spitter
-8.38  r1  achievement/warden_ach3
-8.38  r1  system/spectating
-8.38  r2  ability/blackjack_draw
-8.38  r3  upgrade/cinder_flamestep:2:2
-8.38  r1  prop/tree_palm
-8.38  r3  upgrade/warden_throw:4:0
-8.38  r1  projectile/bolt
-8.40  r3  upgrade/cinder_flamelash:4:2
-8.40  r2  upgrade/blackjack_jackpot:4:0
 8.40  r1  clip/kestrel_Fall
-8.40  r1  clip/nyx_Jump
-8.40  r1  item/notched_whetstone
-8.40  r1  item/quick_band
-8.40  r1  item/frost_lantern
-8.40  r1  item/mirror_mask
-8.42  r3  upgrade/cinder_fireball:1:2
 8.45  r1  clip/warden_Attack1
 8.45  r1  clip/warlord_Run
 8.45  r1  clip/kestrel_Jump
