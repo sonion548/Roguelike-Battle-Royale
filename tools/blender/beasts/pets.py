@@ -746,9 +746,9 @@ dawn = two_keyed((0, S0), (.24, dict(z=-.16, pitch=14, neck=26, head=22, fold=.7
 stab = two_keyed((0, S0), (.24, dict(y=.12, z=-.04, pitch=-12, neck=-30, head=20, jaw=4, fold=.6, flap=26, tips=16)), (.36, dict(ly=-.12, lz=.10, y=-.06)), (.46, dict(ly=-.22, lz=0, y=-.27, z=-.08, pitch=20, neck=26, head=-16, jaw=20, fold=.45, flap=6, tips=16)), (.54, dict(y=-.27, jaw=0, neck=30)), (.74, dict(ly=-.10, lz=.05, y=-.10, pitch=4, neck=0, head=0, fold=.8)), (1, dict(bones.BASE, **S0)))
 
 
-def perch(t, tail=14):
+def perch(t, tail=14, z=-.470):
     a = TAU * t
-    return two(z=-.470 + .005 * S(a), pitch=-9, chest=1 * S(a), neck=-8 + S(a), head=12, yaw=10 * S(a - .7), tail=tail, end=8, sway=6 * S(a), wide=.05, hy=.03)
+    return two(z=z + .005 * S(a), pitch=-9, chest=1 * S(a), neck=-8 + S(a), head=12, yaw=10 * S(a - .7), tail=tail, end=8, sway=6 * S(a), wide=.05, hy=.03)
 
 
 # a flyer falls out of its own wings: it rears, the legs give way, and it comes to lie on its breast with the wings spread flat on the ground
@@ -773,9 +773,9 @@ PETS |= {
     "crag_wing": tall_(1.2, ((0, -.24, .96), (0, -.36, 1.13), (0, -.43, 1.28)), 1.18, (0, -.60, 1.235), (0, -1.17, 1.13), ((0, .32, .770), (0, .52, .745), (0, .70, .740)),
                        flyers(soar(.42, 36, 14), 18, stab, 18, two_death(.17, .08)) | dict(Death=(38, winged_crag, 0)), "skin"),
     "dawn_phoenix": tall_(1.25, ((0, -.22, .99), (0, -.31, 1.14), (0, -.35, 1.28)), 1.28, (0, -.48, 1.292), (0, -.65, 1.28), ((0, .30, .745), (0, .69, .73), (0, 1.55, .60)),
-                          flyers(soar(.42, 36, 14), 18, dawn, 26, two_death(.16, .08)) | dict(Death=(38, crash(1, 0.72), 0), Sit=(80, lambda t: {**perch(t, 24), "aim": bones.wings(1, 9, 9)}, 1)), "feathers"),
+                          flyers(soar(.42, 36, 14), 18, dawn, 26, two_death(.16, .08)) | dict(Death=(38, crash(1, 0.72), 0), Sit=(80, lambda t: {**perch(t, 24, -.35), "aim": bones.wings(1, 9, 9)}, 1)), "feathers"),
     "harpies": tall_(1.25, ((0, -.22, .99), (0, -.32, 1.07), (0, -.40, 1.13)), 1.30, (0, -.53, 1.105), (0, -.74, 1.10), ((0, .28, .765), (0, .52, .74), (0, .82, .70)),
-                     flyers(soar(.42, 40, 12), 13, raptor, 18, two_death(.17, .08)) | dict(Death=(38, crash(1, 0.8), 0), Sit=(80, lambda t: {**perch(t, 34), "aim": bones.wings(1, 9, 9)}, 1)), "feathers"),
+                     flyers(soar(.42, 40, 12), 13, raptor, 18, two_death(.17, .08)) | dict(Death=(38, crash(1, 0.8), 0), Sit=(80, lambda t: {**perch(t, 34, -.38), "aim": bones.wings(1, 9, 9)}, 1)), "feathers"),
 }
 
 
