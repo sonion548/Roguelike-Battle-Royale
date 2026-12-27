@@ -33,6 +33,7 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 - Characters are picked before loading in, each with a unique kit: a shoot ability, a secondary and two others.
 - Alternate abilities are unlocked by achievements. A mastery is unlocked by winning 10 games with that character:
   **battle royale wins only, 1v1 never counts.**
+- Tournament: a knock-out bracket, 16 players or 8 teams, final in the coliseum.
 - 1v1: a much smaller map, no camps or chests, several rounds. Each round both players pick one powerup of three **and** one item of three.
 - **Blackjack**, a character purely about luck. He throws cards from a deck he builds during the match: 8 basic cards at the start,
   upgrades add stronger, unique cards for good. A card he owns once comes once per magazine. Reloading shuffles. Every card has its own
@@ -217,7 +218,10 @@ Each line is about one chat. The order gets the owner a game to play with friend
 11. Duel resets: done, with a check in `sim-rules`.
 
 **New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`; owner agreed Stampede as fourth ability and that most upgrades are beasts. Not started; needs its own chats, in the order given there.
-**Idea of the owner, not decided:** a coliseum at the end of a match (last four, two duels, one final).
+**Tournament** (owner's decision, 27 December: a mode of its own, 8 or more, also for teams): `cup` = 16 players, `cup2`/`cup3`/`cup4` = 8 teams of 2, 3, 4.
+Rules in `server/game/tournament.js`, map `coliseum` in `worldgen.js` (eight pits around the coliseum, all fights of a stage at once), tests in `test/sim-tournament.test.mjs`.
+Per stage two powerups and one item; one fight decides, the final takes two wins; whoever is out may watch. Own XP, record and leaderboard (`cup`), no mastery.
+Client: `BracketPanel.cs`, one card with four sizes in the menu. Sandbox: `?debug=hud:cup`, `hud:cup-draft`, `hud:cup-team`. Left: a Unity build, a look at it in the browser, critic, playtesters.
 
 **C. Looks and sound**
 12. Round 7 (`characters-r7`): 34 of 38 passed. Redone since, not graded again: Warlord's Run, Warden's overhead blow (new clip `Slam`, the last entry of
