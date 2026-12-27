@@ -2,6 +2,8 @@
 from canines import scrub_hound
 from dinos import domehead, glass_raptor
 from hero import ember_drake
+from heavy import club_tail, mist_kelpie, mud_hog, plateback, sun_manticore, wild_aurochs
+from tall import crag_wing, dawn_phoenix, frost_wyvern, harpies, tyrant_king
 from low import dust_hare, moss_toad, river_otter, thistle_hog
 from mythic import nine_tails, three_horn, white_unicorn
 from small import bristle_boar, marsh_lynx, stripe_skunk, yap_jackal
@@ -12,4 +14,6 @@ TRIAL = dict(ember_drake=ember_drake, scrub_hound=scrub_hound, domehead=domehead
              bristle_boar=bristle_boar, marsh_lynx=marsh_lynx, yap_jackal=yap_jackal, stripe_skunk=stripe_skunk,
              dust_hare=dust_hare, river_otter=river_otter, thistle_hog=thistle_hog, moss_toad=moss_toad,
              nine_tails=nine_tails, white_unicorn=white_unicorn, three_horn=three_horn,
-             storm_griffin=storm_griffin, comet_pegasus=comet_pegasus)
+             storm_griffin=storm_griffin, comet_pegasus=comet_pegasus,
+             wild_aurochs=wild_aurochs, mud_hog=mud_hog, club_tail=club_tail, plateback=plateback, sun_manticore=sun_manticore, mist_kelpie=mist_kelpie,
+             tyrant_king=tyrant_king, frost_wyvern=frost_wyvern, crag_wing=crag_wing, dawn_phoenix=dawn_phoenix, harpies=harpies)

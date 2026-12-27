@@ -610,3 +610,155 @@ PETS |= {
 PETS["comet_pegasus"]["layout"] = feathered(PETS["white_unicorn"]["layout"])
 PETS["comet_pegasus"]["clips"] = flights({n: c for n, c in PETS["white_unicorn"]["clips"].items()} | dict(Attack1=(22, hoofbeat, 0)), .9)
 
+
+
+# ---------------------------------------------------------------- heavy.py
+import heavy  # noqa: E402,F401  (adds its legs to the plan)
+
+
+def sink(k, z, wide, neck=14):
+    """The death of the broad ones: the legs slide outwards, the belly meets the ground, the head sinks last."""
+    return keys4(k, (0, {}), (.14, dict(y=.05, pitch=-7, neck=-16, head=-10, jaw=22)), (.30, dict(y=.02, z=z * .35, pitch=5, roll=7, neck=6, jaw=10, wide=wide * .4)), (.46, dict(z=z * .7, pitch=3, roll=-6, neck=0, head=-6, wide=wide * .8, fy=-.05, hy=.05)),
+                 (.58, dict(z=z, wide=wide, fy=-.10, hy=.08, neck=-6, tail=8)), (.66, dict(z=z * .95, wide=wide, fy=-.10, hy=.08, neck=neck * .7, head=4)), (.76, dict(z=z, wide=wide, fy=-.10, hy=.08, neck=neck, head=8, jaw=14, tail=0)),
+                 (1, dict(z=z, wide=wide, fy=-.10, hy=.08, neck=neck * 1.05, head=8, yaw=8, tilt=8, jaw=6, tail=-3)))
+
+
+# the bull hooks its horns from low left to high right; the hog throws itself flat into its own mud; both dinosaurs turn on the spot and let the tail fly
+hook = keys4(1.0, (0, {}), (.22, dict(y=.12, z=-.06, pitch=5, neck=26, head=18, yaw=20, tilt=14, twist=6, sway=20)), (.40, dict(y=-.20, z=-.08, pitch=7, neck=30, head=16, yaw=22, tilt=22, twist=8)), (.52, dict(y=-.32, z=.02, pitch=-7, neck=-12, head=-14, yaw=-22, tilt=-24, twist=-12, jaw=18, fz=.06, sway=-26)),
+             (.66, dict(y=-.24, z=.03, pitch=-6, neck=-18, head=-10, yaw=-26, tilt=-18, twist=-10, jaw=10)), (.82, dict(y=-.08, z=-.03, neck=4, yaw=-8, tilt=-5)), (1, dict(bones.BASE)))
+splat = keys4(1.0, (0, {}), (.18, dict(z=-.10, pitch=4, neck=10)), (.36, dict(y=-.08, z=.20, pitch=-20, neck=-6, head=-8, jaw=20, fy=-.04, fz=.42, fp=26, hy=.04, hz=.06, hp=18)), (.50, dict(y=-.16, z=-.20, pitch=3, neck=6, head=-8, jaw=30, fy=-.12, fz=0, fp=0, wide=.07, hy=.05, tail=30)),
+              (.62, dict(y=-.16, z=-.17, neck=10, jaw=8, fy=-.12, wide=.07, hy=.05)), (.80, dict(y=-.05, z=-.04, roll=4)), (1, dict(bones.BASE)))
+clubbing = keys4(1.0, (0, {}), (.20, dict(z=-.05, spin=16, sway=34, yaw=-22, twist=6, tail=4, neck=6)), (.32, dict(z=-.06, spin=19, sway=42, yaw=-28, twist=8, tail=8, neck=8)), (.46, dict(z=-.02, spin=-20, sway=-30, yaw=30, twist=-8, tail=2, jaw=20)), (.54, dict(spin=-28, sway=-46, yaw=38, twist=-10, tail=6, jaw=14)),
+                 (.74, dict(spin=-14, sway=-20, yaw=18, twist=-4)), (1, dict(bones.BASE)))
+# the manticore crouches, its tail draws back and strikes forward over its head
+sting = keys4(1.0, (0, {}), (.26, dict(y=.08, z=-.10, pitch=-4, neck=8, head=4, jaw=14, tail=-20, end=-14)), (.36, dict(y=.08, z=-.12, pitch=-5, neck=12, jaw=26, tail=-24, end=-18)), (.50, dict(y=-.16, z=-.08, pitch=9, neck=8, head=-8, jaw=34, tail=20, end=16)), (.60, dict(y=-.16, z=-.08, pitch=10, neck=10, jaw=24, tail=24, end=20)),
+              (.80, dict(y=-.04, z=-.02, tail=4, end=2, jaw=8)), (1, dict(bones.BASE)))
+roar4 = keys4(1.0, (0, {}), (.18, dict(y=.09, z=-.06, pitch=2, neck=18, head=14, jaw=4)), (.32, dict(y=-.08, z=.01, pitch=-7, neck=-12, head=-14, jaw=38, chest=-4, tail=8)), (.45, dict(y=-.09, z=.02, pitch=-8, neck=-14, head=-16, jaw=42, yaw=10, chest=-4, tail=12)), (.58, dict(y=-.09, z=.02, pitch=-8, neck=-14, head=-16, jaw=41, yaw=-10, chest=-4, tail=8)), (.80, dict(neck=4, jaw=10)), (1, dict(bones.BASE)))
+# the kelpie rises like a wave and breaks over its enemy
+breaker = keys4(1.3, (0, {}), (.16, dict(y=.06, z=-.08, pitch=3, neck=14, head=8)), (.36, dict(y=.10, z=.09, pitch=-31, neck=18, head=10, jaw=14, fy=-.06, fz=.54, fp=52, tail=-10)), (.45, dict(y=.03, z=.08, pitch=-27, neck=26, jaw=24, fy=-.22, fz=.58, fp=20)), (.58, dict(y=-.20, z=-.08, pitch=8, neck=30, head=4, jaw=30, fy=-.20, fz=0, tail=26)), (.68, dict(y=-.16, z=-.05, pitch=4, neck=20, jaw=8, fy=-.10)), (1, dict(bones.BASE)))
+
+PETS |= {
+    "wild_aurochs": small("wild_aurochs", ((0, .62, .97), (0, .40, .97), (0, .06, .99), (0, -.42, 1.06)), ((0, -.42, 1.08), (0, -.72, 1.10)), (0, -1.32, .86), (0, -.88, .94), ((0, .76, 1.05), (0, .88, .86), (0, .90, .50)), 1.10, .13,
+                          four_clips(1.35, run4(.92, .20, .060, 11, (0, .13, .46, .60), .27, 30, (.06, -.04), 6, 18, 8), 16, hook, 18, walk4(.50, .11, 1.35, 5), idle4(1.3, 1.2, 14, 7), .30, .10, sit4(1.2, -.42, 24, -.14), aside=62) | dict(Attack2=(33, paw_, 0), Hit=(11, hurt_more(1.2, 14, .12, 10), 0))),
+    "mud_hog": small("mud_hog", ((0, .52, .63), (0, .32, .63), (0, .05, .62), (0, -.36, .67)), ((0, -.36, .68), (0, -.60, .70)), (0, -1.15, .59), (0, -.76, .57), ((0, .60, .72), (0, .70, .75), (0, .76, .84)), 1.12, .13,
+                     four_clips(.95, run4(.56, .13, .050, 9, (0, .14, .46, .62), .29, 26, (.04, -.03), 7, 0, 7), 14, splat, 22, walk4(.33, .07, 1.0, 5), idle4(1.0, 1.4, 12, 8), .30, .06, sit4(.95, -.22, 26, -.12)) | dict(Hit=(11, hurt_more(.95, 14, .12, 10), 0))),
+    "club_tail": small("club_tail", ((0, .56, .59), (0, .34, .60), (0, .04, .60), (0, -.38, .58)), ((0, -.38, .59), (0, -.62, .62)), (0, -1.10, .57), (0, -.75, .54), ((0, .62, .57), (0, 1.00, .48), (0, 1.75, .47)), 1.22, .17,
+                       four_clips(.95, run4(.46, .10, .036, 6, (0, .16, .48, .64), .34, 22, (.03, -.02), 4, 4, 6), 15, clubbing, 22, walk4(.32, .06, .9, 5), idle4(.9, 1.0, 16, 6), .30, .06, sit4(.9, -.20, 14, -.08)) | dict(Hit=(11, hurt_more(.9, 14, .11, 8), 0), Death=(38, sink(.95, -.23, .10), 0))),
+    "plateback": dict(fix=middle(.075, 0, .40), rounds=9, toe=dict(Hand=.07, Foot=.07),
+                      layout=four(((0, .30, .54), (0, .14, .54), (0, -.04, .52), (0, -.28, .41)), ((0, -.29, .43), (0, -.485, .572)), (0, -.775, .585), (0, -.575, .545), ((0, .38, .51), (0, .66, .49), (0, 1.10, .60)), heavy.STEGO["fore"], heavy.STEGO["hind"], 1.42),
+                      clips=four_clips(.70, run4(.34, .085, .028, 6, (0, .15, .48, .63), .33, 22, (.02, -.02), 4, 4, 6), 13, clubbing, 20, walk4(.22, .05, .7, 5), idle4(.7, 1.0, 18, 6), .16, .04, sit4(.66, -.17, 4, -.03)) | dict(Hit=(11, hurt_more(.66, 14, .12, 9), 0), Death=(38, sink(.70, -.26, .11, 30), 0))),
+    "sun_manticore": small("sun_manticore", ((0, .52, .87), (0, .30, .86), (0, .04, .85), (0, -.32, .94)), ((0, -.32, .98), (0, -.54, 1.18)), (0, -.98, 1.15), (0, -.66, 1.13), ((0, .60, .94), (0, .97, 1.15), (0, .82, 1.72)), 1.16, .10,
+                           four_clips(1.2, run4(.94, .22, .065, 16, (0, .09, .46, .57), .24, 32, (.075, -.04), 6, -6, 7), 14, sting, 20, walk4(.48, .10, 1.2, 4), idle4(1.2, 1.1, 18), .22, .08, sit4(1.2, -.48, 40, -.24)) | dict(Attack2=(34, roar4, 0), Hit=(11, hurt_more(1.2, 14, .12, 12), 0))),
+    "mist_kelpie": PETS["white_unicorn"] | dict(clips=PETS["white_unicorn"]["clips"] | dict(Attack1=(22, breaker, 0))),
+}
+
+
+# ---------------------------------------------------------------- tall.py: built the size of the raptor and then enlarged, together with their movements
+import tall  # noqa: E402,F401
+
+
+from kit import V  # noqa: E402
+
+
+def scaled(clips, k):
+    """Every length of a movement times k."""
+    def big(fn):
+        def out(t):
+            q = dict(fn(t))
+            q["move"] = tuple(v * k for v in q.get("move") or (0, 0, 0))
+            q["paws"] = {n: (tuple(v * k for v in p[0]), p[1]) for n, p in (q.get("paws") or {}).items() if p}
+            if q.get("topple"):
+                a, x, up = q["topple"]
+                q["topple"] = (a, x * k, up * k)
+            return q
+        return out
+    return {n: (f, big(fn), l) for n, (f, fn, l) in clips.items()}
+
+
+def tall_(k, neck, big, hinge, nose, tail, clips, wing=None, body=None):
+    """A strider of tall.py: k = its size; tail = three points; wing = None, "skin" or "feathers"; body = other places of hips, middle and chest."""
+    base = runner(neck, big, hinge, nose)
+
+    def layout(b):
+        d = {n: v for n, v in base(b).items() if not n.startswith("Right")}
+        d["Tail1"], d["Tail2"] = ("Hips", V(tail[0]), V(tail[1])), ("Tail1", V(tail[1]), V(tail[2]))
+        d = {n: (p, tuple(V(a) * k), tuple(V(z) * k)) for n, (p, a, z) in d.items()}
+        if wing == "skin":
+            s0, el, wr, tips = b.joints["wing"]
+            d |= {"LeftWing1": ("Chest", tuple(s0), tuple(el)), "LeftWing2": ("LeftWing1", tuple(el), tuple(wr)), **{"LeftWing3" + c: ("LeftWing2", tuple(wr), tuple(t)) for c, t in zip("abcd", tips)}}
+        return both(d)
+
+    def fix(p, w):
+        return belly_two(tuple(v / k for v in p), w)
+    return dict(fix=fix, rounds=9, toe=dict(Hand=.1 * k, Foot=.33 * k), layout=feathered(layout) if wing == "feathers" else layout, clips=scaled(clips, k))
+
+
+def soar(lift, amp, lean, n=1, bob=.07):
+    """Flies forward: the body hangs between the wings and rises with every downstroke, legs trail behind."""
+    def fn(t):
+        a = TAU * t * n
+        q = pose(z=lift + bob * S(a - 1.9), pitch=lean + 3 * S(a - 1.2), chest=-lean * .2, neck=-lean * .55 + 4 * S(a - 2.2), head=lean * .05 - 3 * S(a - 2.4), fold=.05, flap=6 + amp * C(a), tips=-6 + amp * 1.25 * C(a - .85), tail=-lean * .4 + 6 * S(a - 2), end=5 * S(a - 2.8), sway=4 * S(TAU * t))
+        up = (0, .20 + .02 * S(a - 1), lift + .13 + .03 * S(a - 1.6))
+        return legs(q, (up, 58), ((0, up[1] + .04, up[2] - .02), 62))
+    return fn
+
+
+def hover(lift, amp, n):
+    """The same in place."""
+    def fn(t):
+        a = TAU * t * n
+        q = pose(z=lift + .05 * S(a - 1.9), pitch=-14 + 2 * S(a), neck=6, head=6, fold=.05, flap=6 + amp * C(a), tips=-6 + amp * 1.25 * C(a - .85), tail=-12 + 5 * S(a - 2), sway=6 * S(TAU * t))
+        return legs(q, ((0, .02, lift + .04), 30), ((0, .05, lift + .02), 34))
+    return fn
+
+
+def winged_two(clips, power=.9, carried=1.0):
+    """Wings for two-legged animals: folded on the ground, shaken out now and then; spread when hurt, jumping and falling."""
+    bump = lambda t, m, r: max(0, 1 - abs(t - m) / r) ** 2 * (3 - 2 * max(0, 1 - abs(t - m) / r))  # noqa: E731
+    w = dict(Idle=lambda t: (carried - .45 * bump(t, .60, .13), 14 * bump(t, .60, .13), 12 * bump(t, .63, .13)), Hit=lambda t: (carried - .5 * bump(t, .3, .3), 22 * bump(t, .3, .3), 6 * bump(t, .3, .3)), Walk=lambda t: (carried, 3 * S(2 * TAU * t), 0),
+             Jump=lambda t: (max(.04, .7 - 3 * t), 46 - 74 * power * bump(t, .52, .42), 40 - 80 * power * bump(t, .62, .42)), Fall=lambda t: (.05, 12 + 5 * S(TAU * t), 5 + 7 * S(TAU * t - .7)),
+             Death=lambda t: (.30 + .55 * bump(t, .05, .10) if t < .15 else min(.88, .30 + 1.3 * (t - .15)), 26 * bump(t, .22, .2), 10 * bump(t, .24, .2)))
+    return {n: (f, beating(fn, w[n]) if n in w else fn, l) for n, (f, fn, l) in clips.items()}
+
+
+# the king bites low, tears sideways and swallows; then it roars
+crunch = two_keyed((0, S0), (.22, dict(y=.10, z=-.05, pitch=-9, neck=-16, head=-8, jaw=26, tail=8, arm=-20, arm2=-20)), (.34, dict(ly=-.14, lz=.10, y=-.05, jaw=32)), (.44, dict(ly=-.24, lz=0, y=-.28, z=-.11, pitch=19, neck=24, head=6, jaw=30, tail=-14)), (.50, dict(y=-.29, neck=28, head=12, jaw=-12)),
+                   (.60, dict(neck=22, yaw=22, tilt=20, twist=7)), (.70, dict(neck=20, yaw=-22, tilt=-20, twist=-7)), (.80, dict(ly=-.12, lz=.05, y=-.12, pitch=6, neck=4, yaw=-6, tilt=-4)), (1, dict(bones.BASE, **S0)))
+two_roar = two_keyed((0, S0), (.18, dict(y=.08, z=-.08, pitch=4, neck=14, head=12, jaw=2, arm=16, arm2=16)), (.34, dict(y=-.08, z=.01, pitch=-9, neck=-14, head=-12, jaw=30, tail=12, arm=-34, arm2=-34, elbow=-20)), (.48, dict(yaw=14, jaw=34, neck=-17)), (.62, dict(yaw=-14, jaw=33)), (.82, dict(neck=2, head=2, jaw=6, yaw=0)), (1, dict(bones.BASE, **S0)))
+# the wyvern draws breath with raised wings and breathes frost to the ground in front of it
+frostbreath = two_keyed((0, S0), (.30, dict(y=.12, z=.02, pitch=-20, neck=-18, head=10, jaw=4, tail=16, fold=.10, flap=36, tips=30)), (.42, dict(jaw=16, neck=-22, flap=40, tips=38)), (.52, dict(y=-.14, z=-.08, pitch=9, neck=22, head=-4, jaw=30, tail=-10, flap=-14, tips=-22)), (.66, dict(yaw=16, jaw=30, flap=-8, tips=-12)), (.80, dict(yaw=-14, jaw=26, fold=.45)), (1, dict(bones.BASE, **S0)))
+# birds and the crag wing leap and strike with both feet
+raptor = two_keyed((0, dict(S0)), (.22, dict(z=-.14, pitch=8, neck=-6, fold=.25, flap=30, tips=24)), (.40, dict(y=.04, z=.26, pitch=-30, neck=22, head=10, jaw=14, hy=-.08, hz=.36, hp=-10, fold=.05, flap=36, tips=40, tail=-14)), (.54, dict(y=-.16, z=.20, pitch=-38, neck=30, head=14, jaw=24, hy=-.46, hz=.30, hp=-34, flap=-12, tips=-26)),
+                   (.64, dict(y=-.14, z=.14, hy=-.42, hz=.18, hp=-20, flap=-18, tips=-10)), (.82, dict(y=-.04, z=-.06, pitch=2, neck=0, hy=-.06, hz=0, hp=0, fold=.35, flap=20, tips=10, jaw=0)), (1, dict(bones.BASE, **S0)))
+# the phoenix opens like the morning: down, then up with all it has
+dawn = two_keyed((0, S0), (.24, dict(z=-.16, pitch=14, neck=26, head=22, fold=.75, flap=-10, tail=-10)), (.46, dict(z=.03, pitch=-22, neck=-14, head=-6, jaw=20, fold=.03, flap=38, tips=34, tail=26)), (.62, dict(z=.02, pitch=-24, neck=-16, jaw=26, flap=30, tips=20, tail=30)), (.80, dict(fold=.4, flap=8, pitch=-6, neck=0, jaw=4, tail=8)), (1, dict(bones.BASE, **S0)))
+stab = two_keyed((0, S0), (.24, dict(y=.12, z=-.04, pitch=-12, neck=-30, head=20, jaw=4, fold=.6, flap=26, tips=16)), (.36, dict(ly=-.12, lz=.10, y=-.06)), (.46, dict(ly=-.22, lz=0, y=-.27, z=-.08, pitch=20, neck=26, head=-16, jaw=20, fold=.45, flap=6, tips=16)), (.54, dict(y=-.27, jaw=0, neck=30)), (.74, dict(ly=-.10, lz=.05, y=-.10, pitch=4, neck=0, head=0, fold=.8)), (1, dict(bones.BASE, **S0)))
+
+
+def perch(t):
+    a = TAU * t
+    return two(z=-.470 + .005 * S(a), pitch=-9, chest=1 * S(a), neck=-8 + S(a), head=12, yaw=10 * S(a - .7), tail=14, end=8, sway=6 * S(a), wide=.05, hy=.03)
+
+
+# a flyer falls out of its own wings: it rears, the legs give way, and it comes to lie on its breast with the wings spread flat on the ground
+crash = two_keyed((0, S0), (.14, dict(y=.06, z=.05, pitch=-22, neck=-18, head=-8, jaw=24, fold=.15, flap=26, tips=20)), (.30, dict(y=.02, z=-.14, pitch=6, neck=2, jaw=16, roll=8, fold=.12, flap=4, tips=30, tail=12)), (.46, dict(y=-.06, z=-.44, pitch=10, neck=18, head=4, roll=-5, fold=.10, flap=-28, tips=0, wide=.05, tail=6)),
+                  (.54, dict(z=-.41, neck=34, flap=-30, tips=-26)), (.64, dict(y=-.06, z=-.46, pitch=9, neck=66, head=8, jaw=12, roll=0, flap=-37, tips=-42, tail=-2)), (.74, dict(flap=-35, tips=-38)), (1, dict(y=-.06, z=-.47, pitch=9, neck=68, head=8, yaw=12, tilt=16, jaw=6, fold=.10, flap=-37, tips=-43, tail=-4, wide=.05)))
+
+
+def flyers(run, frames, attack, a_frames, death, power=.9, carried=1.0):
+    c = winged_two(two_clips(run, frames, attack, a_frames, death), power, carried)
+    return c | dict(Sit=(80, lambda t: {**perch(t), "aim": bones.wings(carried, 0, 0)}, 1), Death=(38, crash, 0))
+
+
+PETS |= {
+    "tyrant_king": tall_(2.05, ((0, -.28, .90), (0, -.42, 1.02), (0, -.52, 1.10)), 1.16, (0, -.62, 1.005), (0, -1.14, 1.06), ((0, .44, .775), (0, .86, .775), (0, 1.40, .90)),
+                         two_clips(two_run(.62, .15, 7, .030, 4.0), 19, crunch, 24, two_death(.21, .10)) | dict(Attack2=(38, two_roar, 0), Walk=(36, two_walk, 1))),
+    "frost_wyvern": tall_(1.45, ((0, -.26, .92), (0, -.40, 1.09), (0, -.50, 1.25)), 1.20, (0, -.60, 1.175), (0, -.99, 1.21), ((0, .40, .785), (0, .86, .75), (0, 1.42, .87)),
+                          flyers(soar(.42, 34, 12), 22, frostbreath, 26, two_death(.18, .09)), "skin"),
+    "crag_wing": tall_(1.2, ((0, -.24, .96), (0, -.36, 1.13), (0, -.43, 1.28)), 1.18, (0, -.60, 1.235), (0, -1.17, 1.13), ((0, .32, .770), (0, .52, .745), (0, .70, .740)),
+                       flyers(soar(.42, 36, 14), 18, stab, 18, two_death(.17, .08)), "skin"),
+    "dawn_phoenix": tall_(1.25, ((0, -.22, .99), (0, -.31, 1.14), (0, -.35, 1.28)), 1.28, (0, -.48, 1.292), (0, -.65, 1.28), ((0, .30, .745), (0, .69, .73), (0, 1.55, .60)),
+                          flyers(soar(.42, 36, 14), 18, dawn, 26, two_death(.16, .08)), "feathers"),
+    "harpies": tall_(1.25, ((0, -.22, .99), (0, -.32, 1.07), (0, -.40, 1.13)), 1.30, (0, -.53, 1.105), (0, -.74, 1.10), ((0, .28, .765), (0, .52, .74), (0, .82, .70)),
+                     flyers(soar(.42, 40, 12), 13, raptor, 18, two_death(.17, .08)), "feathers"),
+}

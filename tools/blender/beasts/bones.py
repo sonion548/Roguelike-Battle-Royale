@@ -298,7 +298,7 @@ def sit(t=0):
 
 
 # ---- clips of the game, built from a few numbers that glide from key to key
-BASE = dict(y=0, z=0, pitch=0, roll=0, spine=0, chest=0, neck=0, head=0, yaw=0, jaw=0, fold=1, flap=0, tips=0, tail=0, end=0, sway=0, fy=0, fz=0, fp=0, hy=0, hz=0, hp=0, wide=0, arm=0, arm2=0, elbow=0, fall=0, edge=.16, up=0, drop=0, sx=0, sy=0, sz=0, ly=0, lz=0, tilt=0, twist=0, ears=0)  # tilt: the head rolls about its own length
+BASE = dict(y=0, z=0, pitch=0, roll=0, spine=0, chest=0, neck=0, head=0, yaw=0, jaw=0, fold=1, flap=0, tips=0, tail=0, end=0, sway=0, fy=0, fz=0, fp=0, hy=0, hz=0, hp=0, wide=0, arm=0, arm2=0, elbow=0, fall=0, edge=.16, up=0, drop=0, sx=0, sy=0, sz=0, ly=0, lz=0, tilt=0, twist=0, ears=0, spin=0)  # tilt: the head rolls about its own length
 REST = {}  # directions of the left wing's bones when it is spread
 
 
@@ -335,7 +335,7 @@ def pose(**q):
     add = lambda v, n: tuple(a + c for a, c in zip(v, own[n]))  # noqa: E731
     return dict(topple=(q["fall"], q["edge"], q["up"]) if q["fall"] else None, move=(0, q["y"], q["z"]), aim=wings(q["fold"], q["flap"], q["tips"]) if REST else {},
                 paws={n: (add((x(n), q["fy"], q["fz"]), n), q["fp"]) if "Hand" in n else (add((x(n), q["hy"], q["hz"]), n), q["hp"]) for n in FEET},
-                more={"LeftUpperArm": turn("x", q["arm"]), "RightUpperArm": turn("x", q["arm2"]), "LeftLowerArm": turn("x", q["elbow"]), "RightLowerArm": turn("x", q["elbow"]), "Hips": turn("y", q["roll"]) @ turn("x", q["pitch"]), "Spine": turn("x", q["spine"]), "Chest": turn("z", q["twist"]) @ turn("x", q["chest"]), "Neck": turn("y", q["tilt"] * .35) @ turn("x", q["neck"] / 2) @ turn("z", q["yaw"] / 3),
+                more={"LeftUpperArm": turn("x", q["arm"]), "RightUpperArm": turn("x", q["arm2"]), "LeftLowerArm": turn("x", q["elbow"]), "RightLowerArm": turn("x", q["elbow"]), "Hips": turn("z", q["spin"]) @ turn("y", q["roll"]) @ turn("x", q["pitch"]), "Spine": turn("x", q["spine"]), "Chest": turn("z", q["twist"]) @ turn("x", q["chest"]), "Neck": turn("y", q["tilt"] * .35) @ turn("x", q["neck"] / 2) @ turn("z", q["yaw"] / 3),
                       "Neck2": turn("x", q["neck"] / 2) @ turn("z", q["yaw"] / 3), "Head": turn("y", q["tilt"] * .65) @ turn("x", q["head"]) @ turn("z", q["yaw"] / 3), "Jaw": turn("x", q["jaw"]), "Ears": turn("x", q["ears"]),
                       "Tail1": turn("x", q["tail"]) @ turn("z", q["sway"]), "Tail2": turn("x", q["tail"] + q["end"]) @ turn("z", q["sway"] * 1.4)})
 

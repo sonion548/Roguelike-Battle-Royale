@@ -117,8 +117,8 @@ def white_unicorn(true=False):
     return horse("white_unicorn", dict(COAT="fur_white", SOCK="hair_white", BELLY="skin_pale", NOSE="skin_pale", HAIR="crystal_blue", HTIP="hair_white", GOLD="gold", EYE="crystal_blue", LID=None))
 
 
-def horse(name, look, horn=True, flame=False, stars=False, wing=None):
-    """The horse body that unicorn, pegasus and kelpie share. flame: the mane stands up and blows back; stars: specks of light on the coat; wing: puts wings on it."""
+def horse(name, look, horn=True, flame=False, stars=False, wing=None, bare=False):
+    """The horse body that unicorn, pegasus and kelpie share. flame: the mane stands up and blows back; stars: specks of light on the coat; wing: puts wings on it; bare: no mane (the kelpie has a fin)."""
     COAT, HAIR, HTIP, GOLD = (look[k] for k in ("COAT", "HAIR", "HTIP", "GOLD"))
     F = Flesh(name)
     F.mass([(0, .54, 1.10, .160, .170), (0, .38, 1.10, .222, .212), (0, .14, 1.07, .192, .195), (0, -.14, 1.06, .222, .240), (0, -.34, 1.12, .176, .220)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
@@ -168,6 +168,8 @@ def horse(name, look, horn=True, flame=False, stars=False, wing=None):
                 pts = [q, q + d * l * .35 + n * .02, q + d * l * .7 + V((0, .03, -.02)), q + d * l + V((0, .06, .03))]
                 b.add(sweep(pts[:3], [(W * .34, .026), (W * .50, .030), (W * .32, .020)], n=5, up=tuple(n)), c, w, shade=.46 + .06 * (i % 2), angle=16, name="tail")
                 b.add(sweep([pts[2].lerp(pts[1], .05), pts[3]], [(W * .33, .0205), (.002, .002)], n=5, up=tuple(n)), HTIP, w, shade=.58, angle=16, name="tail")
+        crest = ()
+    if bare:
         crest = ()
     for i, (y, z, L) in enumerate(crest):
         p, n = F.hit((.0, y + .25, z + .25), (0, -.7, -.7))
