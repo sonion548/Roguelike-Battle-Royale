@@ -68,7 +68,7 @@ namespace Game
             foreach (string id in _pack.beasts)
             {
                 bool fights = _catalog.Attacks(id);
-                var t = new Tile { Root = Ui.Box(fights ? _attack : _rest, fights ? "beast" : "beast small") };
+                var t = new Tile { Root = Ui.Panel(fights ? _attack : _rest, fights ? "beast" : "beast small") };
                 Ui.Icon(t.Root, "beast_" + id, "beast-icon");
                 t.Back = Ui.Text(t.Root, "", "beast-back");
                 t.Order = Ui.Text(t.Root, "", "beast-order");
@@ -89,7 +89,7 @@ namespace Game
             t.Root.Toggle("weak", here && share < 0.35f);
             t.Health.Show(here);
             t.Health.Set(share);
-            t.Order.text = here ? Orders[Mathf.Clamp(_pack.orders[i], 0, Orders.Length - 1)] : "";
+            t.Order.text = here ? Orders[Mathf.Clamp(_pack.orders[i], 0, Orders.Length - 1)] : _pack.back[i] > 0 ? "" : "Call"; // a helper waits until its ability calls it
             t.Order.Show(t.Order.text.Length > 0);
             if (!here && Mathf.Abs(t.Left - _pack.back[i]) > 1f || here) t.Left = here ? 0f : _pack.back[i];
             Count(t);

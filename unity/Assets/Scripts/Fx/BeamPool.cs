@@ -11,20 +11,23 @@ namespace Game
 
         sealed class Item { public LineRenderer Line; public float Age, Life, Width; public Color Color; }
 
-        readonly Material _material;
+        readonly Material _material, _solid; // light, and colour that also covers a bright ground
         readonly Transform _parent;
         readonly List<Item> _live = new List<Item>();
         readonly Stack<Item> _free = new Stack<Item>();
 
-        public BeamPool(Material source, Transform parent)
+        public BeamPool(Material source, Material blend, Transform parent)
         {
+            _solid = new Material(blend);
+            _solid.SetFloat("_Shape", 2f);
+            _solid.SetFloat("_Boost", 1.4f);
             _material = new Material(source);
             _material.SetFloat("_Shape", 2f);
             _parent = new GameObject("Beams").transform;
             _parent.SetParent(parent, false);
         }
 
-        public void Show(Vector3 from, Vector3 to, Color color, float width, float life, float jag = 0f)
+        public void Show(Vector3 from, Vector3 to, Color color, float width, float life, float jag = 0f, float arch = 0f, bool cut = false)
         {
             var i = _free.Count > 0 ? _free.Pop() : Create();
             i.Age = 0f;
@@ -32,16 +35,20 @@ namespace Game
             i.Width = width;
             i.Color = color;
             i.Line.enabled = true;
-            int points = jag > 0f ? JaggedPoints : 2;
+            int points = jag > 0f ? JaggedPoints : cut ? 9 : 2;
             i.Line.positionCount = points;
             for (int p = 0; p < points; p++)
             {
                 bool end = p == 0 || p == points - 1;
-                i.Line.SetPosition(p, Vector3.Lerp(from, to, p / (points - 1f)) + (end ? Vector3.zero : Random.insideUnitSphere * jag));
+                i.Line.SetPosition(p, Vector3.Lerp(from, to, p / (points - 1f)) + (end ? Vector3.zero : Random.insideUnitSphere * jag + Vector3.up * (arch * Mathf.Sin(p / (points - 1f) * Mathf.PI))));
+            i.Line.sharedMaterial = cut ? _solid : _material;
+            i.Line.widthCurve = cut ? Pointed : Even; // a cut is thick in the middle and pointed at both ends
             }
             Apply(i);
             _live.Add(i);
         }
+
+        static readonly AnimationCurve Even = AnimationCurve.Constant(0f, 1f, 1f), Pointed = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.45f, 1f), new Keyframe(1f, 0f));
 
         Item Create()
         {

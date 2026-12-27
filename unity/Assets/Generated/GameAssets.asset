@@ -1113,6 +1113,13 @@ MonoBehaviour:
     animated: 0
     upperLayer: 0
   - group: items
+    id: drakes_oath
+    prefab: {fileID: 6074513018026303650, guid: af0e8beba3db98748bf70949640e1be7, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
     id: dream_catcher
     prefab: {fileID: 7375558351716490072, guid: 4ab1d9604bfe4eda989bffdda484b536, type: 3}
     mesh: {fileID: 0}
@@ -2240,6 +2247,13 @@ MonoBehaviour:
     animated: 0
     upperLayer: 0
   - group: items
+    id: strays_collar
+    prefab: {fileID: 4289625377289086794, guid: e24421d1850086260be7e1eb57f41449, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
     id: sun_dial
     prefab: {fileID: 6598597163296231705, guid: 93b22a1bc18f6ad5981170ab6ffb5d86, type: 3}
     mesh: {fileID: 0}
@@ -2431,6 +2445,13 @@ MonoBehaviour:
   - group: items
     id: war_paint
     prefab: {fileID: 1203474962339686143, guid: f75a2af91ac4fc84dba35247814563fb, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: items
+    id: warm_egg
+    prefab: {fileID: 10158168730070800, guid: 1f8f34712d2fb4a9fb6f06a9a61934a9, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 0

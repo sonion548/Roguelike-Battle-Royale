@@ -1,0 +1,1223 @@
+{
+ "batch": "beastcaller",
+ "round": 22,
+ "items": [
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.4,
+    "readability": 8.3,
+    "timing": 8.7,
+    "polish": 8.5
+   },
+   "benchmark": "Creature attacks of a commercial stylised action game: the weapon points at the prey in the frame that hits.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/sun_manticore_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/anim.png (bones.py: Attack1 9-13 side, 11 back and quarter, Idle 0; 600 px)"
+   ],
+   "good": "The tail now keeps its full thickness at the root through the whole whip; clear wind-up, held hit, bounding run, flat death.",
+   "improve": [
+    "readability: in the hit frames 10-12 the sting hangs beside its own brow and hooks back towards it, a metre above the ground; open the last two tail joints about 35 degrees and lower the arc so that the point stabs ahead of the nose.",
+    "weight: the head is tucked with the nose to the ground while the paws hardly move; push the chest 10 cm forwards on the hit and recoil for 3 frames.",
+    "polish: second and third tail segment sag into a dent behind the rump in frames 10-12; spread that bend over one more joint."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.1,
+    "hierarchy": 8.6,
+    "style": 8.3,
+    "states": 8.6,
+    "accessibility": 8.7
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: recognisable in half a second without the name.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/abilities.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/ab.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/rows.png (HUD of a real match)"
+   ],
+   "good": "The crack is gone: one clean solid hand with bold ticks, readable in every state.",
+   "improve": [
+    "clarity: an upright finger with ticks is the usual \"tap here\" sign; tilt it 30-45 degrees and end it in a small arrow or target.",
+    "style: the fist is a plain lump; cut two short notches for the folded fingers and show a thumb."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.5,
+    "style": 8,
+    "states": 8.4,
+    "accessibility": 8.5
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: recognisable in half a second without the name.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/abilities.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/ab.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/rows.png (HUD of a real match)"
+   ],
+   "good": "The beak is attached, the stray specks are gone and the wing outline is symmetrical and bold.",
+   "improve": [
+    "style: the head is a pentagon with one central hole and looks like a keyhole; turn it to the side with a hooked beak and one eye.",
+    "clarity: the stepped, square wing edges look like a cut-out emblem; use three pointed flight feathers per wing and a dive pose."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_lick",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.2,
+    "hierarchy": 8.1,
+    "style": 7.7,
+    "states": 8.2,
+    "accessibility": 8
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: recognisable in half a second without the name.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/abilities.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/ab.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/rows.png (HUD of a real match)"
+   ],
+   "good": "Eyes and two fangs are now there and the tongue curls to one side.",
+   "improve": [
+    "clarity: the tongue is as wide as the fangs are long and hooks like a J, so it reads as a snake head over an umbrella handle; draw a whole animal head from the side with a broad tongue on a wound or paw.",
+    "style: head and tongue are two loose parts with a hard gap; join the lower jaw around the tongue.",
+    "accessibility: the plus is faint and small beside the tongue; make it 30% larger."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 6.6,
+    "hierarchy": 8,
+    "style": 7.8,
+    "states": 8.3,
+    "accessibility": 8
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: recognisable in half a second without the name.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/abilities.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/ab.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/rows.png (HUD of a real match)"
+   ],
+   "good": "The torn mound is repaired; both shapes are clean and symmetrical.",
+   "improve": [
+    "clarity: spikes over an arch read as a sunrise or a crown over a bridge; nothing says digging. Show a clawed paw or a snout coming out of a mound with thrown clods.",
+    "hierarchy: the two parts float apart; let the claws grip the edge of the hole."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.6,
+    "style": 8.6,
+    "states": 8.6,
+    "accessibility": 8.7
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: recognisable in half a second without the name.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/abilities.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/ab.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/rows.png (HUD of a real match)"
+   ],
+   "good": "Even horns and cheeks, crisp nostrils and eyes; the strongest of the eight.",
+   "improve": [
+    "clarity: the level lines beside the muzzle can be taken for whiskers; slant them or add dust below, better still a second pair of horns behind."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.9,
+    "hierarchy": 8.5,
+    "style": 8.4,
+    "states": 8.5,
+    "accessibility": 8.4
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: recognisable in half a second without the name.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/abilities.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/ab.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/rows.png (HUD of a real match)"
+   ],
+   "good": "Whole and symmetrical now, a dark entrance with two watching eyes.",
+   "improve": [
+    "clarity: with the pointed ears it reads as a cat or a hood, while the real den carries a horned skull; replace the ears by the skull with horns over the entrance.",
+    "style: add two or three rib lines or stones so that it reads as something built."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:1:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.4,
+    "style": 8.5,
+    "states": 8.5,
+    "accessibility": 8.1
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Snout and both tusks are free now, only the tail of the hawk touches the chin.",
+   "improve": [
+    "accessibility: a brown hawk still meets a brown boar at the snout and both melt together at 44 px; lighten the snout or give the hawk mark a cream belly side.",
+    "hierarchy: move the boar 6% further up and left."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.2,
+    "style": 7.9,
+    "states": 8.6,
+    "accessibility": 8.3
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Two separate snakes, white-violet and green, both heads with fangs and tongue are clear.",
+   "improve": [
+    "style: the necks rise like periscopes and both bodies end in a blunt straight cut at the lower left; give each a coil and a tapered tail.",
+    "hierarchy: a third of the tile is empty at the top and bottom; enlarge the heads 25%."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.3,
+    "hierarchy": 7.9,
+    "style": 7.9,
+    "states": 8.5,
+    "accessibility": 7.9
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Both heads stand clear of the hawk mark.",
+   "improve": [
+    "style: the same blunt cut ends of the bodies; coil and taper them.",
+    "hierarchy/accessibility: the smaller pair is thin and small at 44 px; enlarge the heads 30% and shorten the necks."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:4:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.2,
+    "style": 8.5,
+    "states": 8.5,
+    "accessibility": 8.1
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "The whole griffin with wings and tan hind legs; no longer two bird heads.",
+   "improve": [
+    "accessibility: the near wing is a flat navy blot on a dark plate; lighten its feathers two steps.",
+    "hierarchy: the head, the best part, is a tenth of the tile and the far wing is a thin upright stick; crop to the front body and spread the wings."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 9,
+    "hierarchy": 8.9,
+    "style": 8.7,
+    "states": 8.8,
+    "accessibility": 8.4
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Three heads fanned over one body, whole outline, instantly a hydra.",
+   "improve": [
+    "accessibility: the dark green body is close to the plate; lighten the legs one step."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.8,
+    "hierarchy": 8.5,
+    "style": 8.7,
+    "states": 8.6,
+    "accessibility": 8.1
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Still three clear heads at the smaller size, the mark stands free.",
+   "improve": [
+    "accessibility: dark green on dark teal; lighten body and legs one step.",
+    "hierarchy: crop off the lower legs and enlarge the heads."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_lick:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.5,
+    "style": 8.6,
+    "states": 8.7,
+    "accessibility": 8.3
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Claws, shell and eyes all visible beside the heart.",
+   "improve": [
+    "accessibility: merge the small facets of face and claws; still busy at 44 px."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_lick:1:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.5,
+    "style": 8.6,
+    "states": 8.6,
+    "accessibility": 8.3
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "The snout is free of the heart and the white tail makes it a skunk at any size.",
+   "improve": [
+    "accessibility: lighten the underside, the legs still sink into the plate."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_shelter:2:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 9,
+    "style": 8.8,
+    "states": 8.8,
+    "accessibility": 8.8
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Spread wings fill the tile, glowing yellow abdomen, strong colours; one of the best now.",
+   "improve": [
+    "clarity: a soft halo around the abdomen would finish the lantern idea."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_lick:2:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.5,
+    "style": 8.7,
+    "states": 8.6,
+    "accessibility": 8.7
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "The same strong moth, only one lower wing tip touches the heart.",
+   "improve": [
+    "hierarchy: move it 4% up so that the lower wing stays whole."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:1:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.9,
+    "hierarchy": 8.4,
+    "style": 8.3,
+    "states": 8.7,
+    "accessibility": 8.7
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Two long upright ears: a hare at any size.",
+   "improve": [
+    "style: the white chin is a ragged fringe of shards; close it with one soft curve.",
+    "hierarchy: narrow in the tile; widen the space between the ears."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:1:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.8,
+    "hierarchy": 8.5,
+    "style": 8.3,
+    "states": 8.5,
+    "accessibility": 8.6
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "A clear hare with the shovel free beside it.",
+   "improve": [
+    "style: soften the ragged chin.",
+    "states: the orange dots on the shovel blade look like embers at 44 px; remove them."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.7,
+    "hierarchy": 8.4,
+    "style": 7.7,
+    "states": 8.7,
+    "accessibility": 8.3
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "A friendly face with whiskers and front legs in place of a cut neck.",
+   "improve": [
+    "clarity: there is no tail and no hindquarters, so it is a short-legged bear cub; show the long body with the thick tapering tail.",
+    "style: the body breaks off behind the front legs in a fringe of spikes; finish the back."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.7,
+    "hierarchy": 8.3,
+    "style": 7.7,
+    "states": 8.4,
+    "accessibility": 8.2
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "The shovel stands well clear of the animal.",
+   "improve": [
+    "clarity: no tail and no hindquarters, reads as a bear cub; show the long body and tail.",
+    "style: finish the broken-off back end; drop the orange dots on the shovel."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.5,
+    "style": 8.6,
+    "states": 8.5,
+    "accessibility": 8.6
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "The beak is complete and the shovel only meets its outline.",
+   "improve": [
+    "clarity: the edge of a wing would say that this one flies."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:3:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.4,
+    "style": 8.5,
+    "states": 8.5,
+    "accessibility": 8.3
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Brighter cyan mane, clear horse head.",
+   "improve": [
+    "clarity: the green strands hang like four thin legs; let them stream sideways or curl as water.",
+    "accessibility: the grey-blue neck is still close to the plate; lighten it one step and add foam at the base."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.6,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "A wing is visible now and the pose has pride.",
+   "improve": [
+    "accessibility: navy wing and navy body on a dark plate merge to one blot at 44 px; lighten the wing feathers two or three steps.",
+    "clarity: the wing is a round disc with an orange rim, like a shield; separate three or four long feathers."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.3,
+    "hierarchy": 8.4,
+    "style": 8.4,
+    "states": 8.6,
+    "accessibility": 7.7
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Wing, mane and horn are free of the shovel.",
+   "improve": [
+    "accessibility: navy on dark teal, at 44 px only the orange mane remains; lighten wing and neck two or three steps.",
+    "clarity: break the disc-shaped wing into long feathers."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.5,
+    "style": 8.4,
+    "states": 8.6,
+    "accessibility": 8.2
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Snout and tusks are free now, only the chin touches the den.",
+   "improve": [
+    "clarity: nothing says mud and it stays close to the Bristle Boar; add wet dark mud dripping from the brow.",
+    "style: a square brown plank sticks out of the neck on the left; remove or taper it."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:1:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.4,
+    "style": 8.7,
+    "states": 8.7,
+    "accessibility": 8.2
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Five open-winged birds in one direction: a flock at once.",
+   "improve": [
+    "accessibility: thin violet wings on dark teal; brighten the leading edges."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:1:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.1,
+    "style": 8.5,
+    "states": 8.6,
+    "accessibility": 7.9
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Reads as a flock, far better than the streaks.",
+   "improve": [
+    "accessibility: at 44 px the birds are violet dashes of two or three pixels; use three larger birds with bright wing edges.",
+    "hierarchy: the den covers part of the lower right bird; leave that one out."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.3,
+    "style": 8.3,
+    "states": 8.7,
+    "accessibility": 8
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "All bees whole, one large and two small, the striped abdomen shows.",
+   "improve": [
+    "accessibility: head, legs and antennae are a tangle of yellow, lime and cream; use two tones for the head and thicker black stripes.",
+    "hierarchy: the lower small bee sticks to the face of the big one; move it to a free corner."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8,
+    "style": 8.2,
+    "states": 8.4,
+    "accessibility": 7.9
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "The big bee remains visible above the den.",
+   "improve": [
+    "hierarchy: the second small bee is squeezed between big bee and den and half hidden; drop it.",
+    "accessibility: simplify the head and strengthen the black and yellow stripes."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:2:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.7,
+    "style": 8.6,
+    "states": 8.8,
+    "accessibility": 8.6
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "The whole armoured animal with the club in front, no cut any more.",
+   "improve": [
+    "clarity: the head is turned away and as pale as the studs; turn it a little to the viewer or darken it."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:2:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.5,
+    "style": 8.6,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Whole animal, club free, den separate.",
+   "improve": [
+    "clarity: the head cannot be told from the armour; darken it."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.3,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8.2
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Two of them, one in flight; more than a single eagle.",
+   "improve": [
+    "clarity: the large head is a feathered bird of prey in a ball of plumage; give it a more human face with hair or a crest.",
+    "hierarchy: the flying one is tiny and its feet stand on the head of the other; separate them and make its body 40% larger."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.1,
+    "hierarchy": 8.1,
+    "style": 8.4,
+    "states": 8.6,
+    "accessibility": 8
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Both figures are free of the den mark.",
+   "improve": [
+    "clarity: at 44 px a bird over an orange tuft; use only the flying harpy, large, with claws forward.",
+    "accessibility: body and head share the same browns and oranges; separate them by one light tone."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point:3:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.6,
+    "style": 8.7,
+    "states": 8.7,
+    "accessibility": 8.7
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Hound, trail of drops and a big drop: says exactly what it does.",
+   "improve": [
+    "hierarchy: let the drops lead to the nose of the hound."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_shelter:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.6,
+    "style": 8.6,
+    "states": 8.7,
+    "accessibility": 8.7
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "A calm golden eye beside the bear, clearly a watchman.",
+   "improve": [
+    "hierarchy: the lid just touches the ear; 3% more distance."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_shelter:3:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 7.9,
+    "style": 8.4,
+    "states": 8.6,
+    "accessibility": 8.1
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Bear, drop, arrow, hound: the idea is right and no longer the sign of Lick Wounds.",
+   "improve": [
+    "hierarchy: four equal parts fight for one tile; keep one large bear and a drop that splits towards a small hound, without the arrow.",
+    "accessibility: brown hound against brown bear legs is mush at 44 px; separate them or use a lighter hound."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_lick:4:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.3,
+    "style": 7.9,
+    "states": 8.7,
+    "accessibility": 8.3
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Clearly pups now: floppy ears, short muzzles, tongues.",
+   "improve": [
+    "style: one identical head stamped four times in a diamond; vary size, tilt and markings, and close one pair of eyes.",
+    "style: smooth toy faces beside the faceted beasts of the same set; use the facets and browns of the hound."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.5,
+    "style": 8.6,
+    "states": 8.6,
+    "accessibility": 8.8
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "An unmistakable whistle with sound lines and the healing heart.",
+   "improve": [
+    "clarity: a small returning paw would add the \"come back\" part."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:4:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.4,
+    "style": 8.6,
+    "states": 8.7,
+    "accessibility": 8.3
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Two elks with thick, bright antlers that hold at 44 px.",
+   "improve": [
+    "accessibility: lighten the dark brown necks one step."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:3:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.6,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8.4
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "A mole over three holes: a town, and the pink nose and claws show.",
+   "improve": [
+    "style: the red star of the nose is a small scribble; make it larger with fewer rays."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:4:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.9,
+    "hierarchy": 8.6,
+    "style": 8.3,
+    "states": 8.7,
+    "accessibility": 8.3
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Bold, centred, a ring of teeth around a glowing throat.",
+   "improve": [
+    "clarity: upright and symmetrical with a sun in the middle it reads as a stone idol; bend the body and let clods fly around the base.",
+    "style: the body ends in a flat wall at the bottom; set it into a ring of broken ground.",
+    "clarity: a yellow throat looks like a lamp; make it dark with a red rim."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.1,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Thunder and herd are both there, no more gravestones.",
+   "improve": [
+    "hierarchy: the cloud takes half of the tile and the beasts, the actual subject, are 15 px small; halve the cloud and enlarge the heads.",
+    "accessibility: the bolt crosses the horn of the aurochs, whose dark head sinks into the outline; move the bolt between the heads."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:4:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.5,
+    "style": 8.6,
+    "states": 8.6,
+    "accessibility": 8.8
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Halo, hound, arrows: the fallen rise again. No twin of another icon any more.",
+   "improve": [
+    "hierarchy: halo and arrows are equally strong; make the arrows 15% smaller."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.6,
+    "style": 8.5,
+    "states": 8.7,
+    "accessibility": 8.6
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "A bed of single golden stalks under the den.",
+   "improve": [
+    "clarity: the orange stalks give a hint of a camp fire; keep to yellow and straw tones."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:4:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.4,
+    "style": 7.9,
+    "states": 8.7,
+    "accessibility": 8.5
+   },
+   "benchmark": "Full-colour upgrade icons of a commercial roguelike: one subject, one idea, whole outline at 40 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/upgrades.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/big0-3.png (2.2x)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/small_x25.png (44 px)"
+   ],
+   "good": "Den on heavy legs with claws: it walks.",
+   "improve": [
+    "style: flat blue-grey blocks with one shadow face beside a finely faceted den; give the legs the stones, moss and facets of the den.",
+    "hierarchy: the hips stand outside of the dome and hardly touch it; push them under the rim."
+   ]
+  },
+  {
+   "id": "ui/beast_row",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.3,
+    "hierarchy": 8.6,
+    "style": 8.2,
+    "states": 8.5,
+    "accessibility": 8
+   },
+   "benchmark": "Pet and squad bars of commercial games: portrait first, one status at a time, readable at the smallest supported window.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/hunt.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/real_2..8.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/row.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/rows.png",
+    "unity/Assets/Scripts/UI/BeastRow.cs, unity/Assets/UI/Hud.uss 254-272"
+   ],
+   "good": "Lighter plates, larger helpers, a clear 8 to 0 countdown for the true form; no message covers the row in the matches seen.",
+   "improve": [
+    "clarity: the order words hang at three heights (raised, normal, small tile); put a small order sign inside each tile at one height.",
+    "accessibility: absent helpers are portraits at 38% opacity, the aurochs in hunt.png is a dark smudge; use 60% and a grey tone, plus a sign for \"comes when called\".",
+    "style: round 8 px corners and thin outline right above cut-corner ability tiles; use the cut corner.",
+    "accessibility: the rage bar is 4 px and about 3 px at 1280x720, and portraits show jagged pixels; make it 6 px and turn on mipmaps or smaller source sprites."
+   ]
+  },
+  {
+   "id": "effect/true_form",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.6,
+    "style": 8.2,
+    "performance": 8.5
+   },
+   "benchmark": "Empowered states of a commercial hero game: a clear burst, then a rim and a trail that nobody can miss at 25 m.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/hunt.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/tf.png",
+    "unity/Assets/Scripts/Entities/ActorView.cs UpdateLook (pulse and change-over only read)"
+   ],
+   "good": "Larger, warm rim and an orange ground ring: each true beast is told from its plain twin at once; the drake keeps its colours.",
+   "improve": [
+    "impact: hardly an ember is visible in the still, only a few pale dashes at the raptor; make them 0.15-0.3 m with a stretched, fading flame shape, and let the eyes glow.",
+    "style: the strong rim still paints the flank of the griffin yellow and the tail of the raptor brown; narrow the rim (higher power) and keep the body colour.",
+    "performance: 60 particles per second and beast without any distance limit; cut to a third beyond 30 m."
+   ]
+  },
+  {
+   "id": "effect/swing",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.6,
+    "readability": 7.8,
+    "style": 7.4,
+    "performance": 9
+   },
+   "benchmark": "Melee trails of a commercial stylised action game: hard bright leading edge, tapered tail, colour of the weapon.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/effects.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/fx.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, DebrisPool.cs (motion only read, not seen)"
+   ],
+   "good": "A long arc with a second inner layer, cheap and never in the way.",
+   "improve": [
+    "style: a flat, evenly pale ribbon that ends in two blunt, forked tips; taper the end to a point and give it a hard white leading edge with a soft coloured tail.",
+    "readability: half-clear white on sunlit grass is weak; tint it with the weapon or hero colour and add a thin darker rim.",
+    "impact: add 4-6 sparks or a bent streak at the leading edge at the moment of the hit."
+   ]
+  },
+  {
+   "id": "effect/cone_blades",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.7,
+    "readability": 7.3,
+    "style": 7.2,
+    "performance": 9
+   },
+   "benchmark": "Cone attacks of a commercial hero game: the filled wedge shows at a glance who is hit.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/effects.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/fx.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, DebrisPool.cs (motion only read, not seen)"
+   ],
+   "good": "Three staggered arcs and sparks give the direction.",
+   "improve": [
+    "readability: three separate ribbons run out of the picture and leave wide gaps; the reach and the width of the cone cannot be seen. End all at the true range and add a faint filled wedge on the ground.",
+    "style: they look like loose scarves and trail back behind the player; start them 0.5 m in front of him, shorter, with pointed tips and a hard leading edge.",
+    "impact: launch them 0.03 s apart from the middle outwards, with sparks at the far edge."
+   ]
+  },
+  {
+   "id": "effect/finishing_blow",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.7,
+    "readability": 8.4,
+    "style": 7.8,
+    "performance": 9
+   },
+   "benchmark": "Execution marks of a commercial action game: one heavy, tapered cross that cuts for an instant.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/effects.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/fx.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, DebrisPool.cs (motion only read, not seen)"
+   ],
+   "good": "A red cross over the victim with a ring: the message is clear and it always faces the player.",
+   "improve": [
+    "impact: two needle-thin, evenly wide beams look like lasers; use tapered cuts, three times as wide in the middle, the second 0.06 s after the first.",
+    "style: pale pink instead of blood red, because white lies over red additively; keep the core white and thin and the edge saturated, and add a dark flash or shards."
+   ]
+  },
+  {
+   "id": "effect/frost_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.6,
+    "readability": 8.7,
+    "style": 8.5,
+    "performance": 8.7
+   },
+   "benchmark": "Ice novas of a commercial hero game.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/effects.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/fx.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, DebrisPool.cs (motion only read, not seen)"
+   ],
+   "good": "Crystals lean outwards inside a clear pale ring, with shards and mist above: ice at once.",
+   "improve": [
+    "style: the shaded crystal sides are plain grey-teal; add a light blue inner glow or bright edges.",
+    "impact: two or three taller crystals in the middle would give it a peak."
+   ]
+  },
+  {
+   "id": "effect/shadow_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.6,
+    "readability": 8.7,
+    "style": 8.5,
+    "performance": 8.7
+   },
+   "benchmark": "Dark area spells of a commercial hero game.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/effects.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/fx.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, DebrisPool.cs (motion only read, not seen)"
+   ],
+   "good": "Violet claws that close inwards in a violet ring: original, strong contrast on grass.",
+   "improve": [
+    "style: the smoke turns muddy green over the grass; tint it violet and make it denser.",
+    "impact: a brief light violet edge on the claws would lift the dark faces."
+   ]
+  },
+  {
+   "id": "effect/poison_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 7,
+    "readability": 7.6,
+    "style": 7.4,
+    "performance": 8.8
+   },
+   "benchmark": "Toxic bursts of a commercial hero game: a boiling cloud that fills the area.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/effects.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/fx.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, DebrisPool.cs (motion only read, not seen)"
+   ],
+   "good": "The ring gives the reach and the lumpy cloud has a good shape.",
+   "improve": [
+    "impact: one small puff floats 1 m above an empty ring; fill the area with 8-12 low clouds from the middle to the edge and let bubbles burst.",
+    "readability: yellow-green on yellow-green grass; use a darker, colder green with violet shadows and a dark stain on the ground.",
+    "style: add a bubble or droplet shape of its own like the crystals and claws of the other elements."
+   ]
+  },
+  {
+   "id": "effect/slam",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.5,
+    "readability": 8.4,
+    "style": 8.1,
+    "performance": 8.6
+   },
+   "benchmark": "Ground slams of a commercial action game: cracked ground, slabs that tilt up, dust ring.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/effects.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/fx.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, DebrisPool.cs (motion only read, not seen)"
+   ],
+   "good": "Big chunks in the air, a wide dust skirt and a ring: weight is there.",
+   "improve": [
+    "style: the chunks are plain cubes, box after box; use two or three irregular rock shapes with bevelled corners.",
+    "impact: the rocks rising from the ground are three tiny splinters at the rim; make them twice as high and add a visible crack pattern in the ground.",
+    "readability: the pale ring disappears in the dust; brighten its edge."
+   ]
+  },
+  {
+   "id": "effect/shock_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.9,
+    "readability": 8,
+    "style": 7.8,
+    "performance": 8.8
+   },
+   "benchmark": "Lightning bursts of a commercial hero game: white-hot core, thick forked bolts, dark contrast.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/effects.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/fx.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, DebrisPool.cs (motion only read, not seen)"
+   ],
+   "good": "Rays, core and bolts along the ground point to electricity.",
+   "improve": [
+    "readability: pale yellow on sunlit yellow-green grass has little contrast; use white cores with a blue-violet or deep amber edge and a dark scorch under them.",
+    "impact: the four bolts lie flat and thin and stop at the ring; double their width, raise them 0.5-1 m in arcs and let them flicker twice.",
+    "style: the core is a soft blob; replace it by a hard star shape."
+   ]
+  }
+ ]
+}

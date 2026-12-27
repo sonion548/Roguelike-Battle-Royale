@@ -3,7 +3,7 @@ Shader "Game/Fx"
 {
     Properties
     {
-        _Shape("0 soft dot, 1 ring, 2 streak, 3 solid, 4 torn puff, 5 shell, 6 ground mark", Float) = 0
+        _Shape("0 soft dot, 1 ring, 2 streak, 3 solid, 4 torn puff, 5 shell, 6 ground mark, 7 blade", Float) = 0
         _Color("Tint", Color) = (1, 1, 1, 1)
         _Boost("Brightness", Range(0, 6)) = 1.5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend("Destination blend (One = additive)", Float) = 1
@@ -64,6 +64,17 @@ Shader "Game/Fx"
                 {
                     half facing = abs(dot(normalize(i.normalWS), GetWorldSpaceNormalizeViewDir(i.positionWS)));
                     a = 0.25 + 0.75 * facing * facing;
+                }
+                else if (_Shape > 6.5)
+                {
+                    // A cut: a hard white front where the blade is, its colour behind it, torn towards the inside and gone at the start.
+                    float along = i.uv.x, across = i.uv.y;
+                    half torn = GameNoise(float2(along * 9.0, across * 2.0));
+                    half front = smoothstep(0.80, 0.88, across);
+                    half body = smoothstep(0.05 + 0.35 * torn, 0.9, across) * 0.75;
+                    half fade = i.color.a * smoothstep(0.0, 0.25, along);
+                    half3 rgb = lerp(i.color.rgb * _Boost, half3(1.6, 1.6, 1.6), front);
+                    return half4(rgb, fade * max(body, front));
                 }
                 else
                 {

@@ -25,6 +25,7 @@ namespace Game
         Extra _glider, _marker;
         float _voiceAt;
         bool _true;
+        string _id;
         float _pulse, _dust;
         float _scale = 1f, _growFrom, _growTo, _growth;
         DeckCard _deck; // only Blackjack has one
@@ -39,7 +40,7 @@ namespace Game
         protected override void OnBind()
         {
             var e = Entity;
-            string id = Match.Catalog.DefId(e.Kind, e.Def);
+            string id = _id = Match.Catalog.DefId(e.Kind, e.Def);
             _rig = Match.Services.Models.Rent(e.Kind == Kind.Player ? "characters" : e.Kind == Kind.Beast ? "beasts" : "monsters", id, Root);
             var info = Match.Catalog.Character(id);
             _gait = new Gait(id, info != null ? info.speed * 1.15f : 5f, Scale, e.Kind == Kind.Beast ? 2.4f : 4f);
@@ -124,6 +125,9 @@ namespace Game
         }
 
         // Legs point where the body goes, the chest where it aims. Moving away from the aim runs backwards.
+        // The colour of a swing of its weapon.
+        public Color Blade => Entity.Kind != Kind.Player ? Palette.Bone : _id == "nyx" ? Palette.Shadow : _id == "warden" ? Palette.Gold : Palette.Steel;
+
         // A beast at full speed throws up dust; in a stampede that makes one long cloud.
         void Dust(Vector3 flat, float speed, float dt)
         {
@@ -271,14 +275,16 @@ namespace Game
             }
             if (_true && _emit <= 0f && !e.Dead)
             {
-                _emit = 0.05f;
-                for (int i = 0; i < 2; i++) // small embers rise in a ring round its feet and fade
+                _emit = 0.06f;
+                bool close = (Match.Eye - e.Position).sqrMagnitude < 900f;
+                for (int i = 0; i < (close ? 2 : 1); i++) // small flames lick up in a ring round its feet and break into sparks
                 {
-                    float around = Random.value * 6.283f, wide = _height * Random.Range(0.45f, 0.8f);
-                    var up = new Vector3(Random.Range(-0.4f, 0.4f), Random.Range(1.2f, 2.6f), Random.Range(-0.4f, 0.4f));
-                    Match.Fx.Particles.Emit(Puff.Spark, e.Position + new Vector3(Mathf.Cos(around) * wide, 0.1f, Mathf.Sin(around) * wide), up, i == 0 ? Palette.Ember : Palette.Gold, Random.Range(0.07f, 0.15f), Random.Range(0.6f, 1f));
+                    float around = Random.value * 6.283f, wide = _height * Random.Range(0.4f, 0.75f);
+                    var from = e.Position + new Vector3(Mathf.Cos(around) * wide, 0.12f, Mathf.Sin(around) * wide);
+                    Match.Fx.Particles.Emit(Puff.Flame, from, Vector3.up * Random.Range(1.6f, 2.6f), Palette.FireCore, Random.Range(0.35f, 0.6f), Random.Range(0.4f, 0.6f));
+                    if (close) Match.Fx.Particles.Emit(Puff.Spark, from, new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(2f, 3.4f), Random.Range(-0.5f, 0.5f)), Palette.Gold, 0.12f, 0.8f);
                 }
-                _pulse -= 0.05f;
+                _pulse -= 0.06f;
                 if (_pulse <= 0f) // a ring of light on the ground says from any side which one it is
                 {
                     _pulse = 0.55f;

@@ -30,12 +30,12 @@ namespace Game
             {
                 float k = i / (float)n, a = (k - 0.5f) * degrees * Mathf.Deg2Rad;
                 var dir = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
-                float width = 0.42f * Mathf.Sin(k * Mathf.PI); // crescent
+                float width = 0.42f * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(Mathf.Pow(k, 1.35f) * Mathf.PI)), 0.8f); // crescent, widest behind the point
                 v[i * 2] = dir * (1f - width);
                 v[i * 2 + 1] = dir;
                 uv[i * 2] = new Vector2(k, 0f);
                 uv[i * 2 + 1] = new Vector2(k, 1f);
-                c[i * 2] = new Color(1f, 1f, 1f, k * 0.2f); // brightest at the edge, where the blade is now
+                c[i * 2] = new Color(1f, 1f, 1f, k); // brightest at the edge, where the blade is now
                 c[i * 2 + 1] = new Color(1f, 1f, 1f, k);
             }
             for (int i = 0, o = 0; i < n; i++)
@@ -91,6 +91,64 @@ namespace Game
                 t[o++] = 5; t[o++] = b; t[o++] = a;
             }
             return Solid("Dart", v, t);
+        }
+
+        // A curved wall on the ground at radius 1 towards +Z, highest in the middle: the front of a gust.
+        public static Mesh Gust(float degrees, float height)
+        {
+            const int n = 20;
+            var v = new Vector3[(n + 1) * 2];
+            var uv = new Vector2[v.Length];
+            var c = new Color[v.Length];
+            var t = new int[n * 6];
+            for (int i = 0; i <= n; i++)
+            {
+                float k = i / (float)n, a = (k - 0.5f) * degrees * Mathf.Deg2Rad, high = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(k * Mathf.PI)), 0.7f);
+                var dir = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                v[i * 2] = dir * 0.97f;
+                v[i * 2 + 1] = dir * (1f - 0.10f * high) + Vector3.up * (height * high); // it leans back
+                uv[i * 2] = new Vector2(0.25f + 0.75f * k, 0f);
+                uv[i * 2 + 1] = new Vector2(0.25f + 0.75f * k, 1f);
+                c[i * 2] = c[i * 2 + 1] = new Color(1f, 1f, 1f, Mathf.Clamp01(high * 1.5f));
+            }
+            for (int i = 0, o = 0; i < n; i++)
+            {
+                int a = i * 2;
+                t[o++] = a; t[o++] = a + 1; t[o++] = a + 2;
+                t[o++] = a + 2; t[o++] = a + 1; t[o++] = a + 3;
+            }
+            var m = New("Gust");
+            m.SetVertices(v);
+            m.SetUVs(0, uv);
+            m.SetColors(c);
+            m.SetTriangles(t, 0);
+            m.RecalculateNormals();
+            return m;
+        }
+
+        // An uneven lump of rock, about 1 across, with flat sides.
+        public static Mesh Rock()
+        {
+            const int Sides = 6;
+            var ring = new float[] { 0f, 0.42f, 0.55f, 0.36f, 0f };
+            var high = new float[] { 0f, 0.12f, 0.48f, 0.82f, 0.95f };
+            Vector3 At(int r, int s)
+            {
+                s %= Sides;
+                float a = (s + 0.5f * (r % 2)) * 6.2832f / Sides, k = ring[r] * (0.72f + 0.5f * Mathf.Abs(Mathf.Sin(r * 12.9f + s * 7.7f)));
+                return new Vector3(Mathf.Sin(a) * k, high[r] + 0.08f * Mathf.Sin(s * 5.1f + r), Mathf.Cos(a) * k);
+            }
+            var v = new System.Collections.Generic.List<Vector3>();
+            for (int r = 0; r < ring.Length - 1; r++)
+            for (int s = 0; s < Sides; s++)
+            {
+                Vector3 a = At(r, s), b = At(r, s + 1), c = At(r + 1, s), d = At(r + 1, s + 1);
+                if (r > 0) v.AddRange(new[] { a, b, c });
+                if (r < ring.Length - 2) v.AddRange(new[] { b, d, c });
+            }
+            var t = new int[v.Count];
+            for (int i = 0; i < t.Length; i++) t[i] = i;
+            return Solid("Rock", v.ToArray(), t);
         }
 
         // A pointed crystal that stands on its foot, 1 high, every side with its own light.

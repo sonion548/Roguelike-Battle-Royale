@@ -3,9 +3,12 @@
 Written 27 December 2026. Branch: `claude/tender-franklin-w9vh5r`, which continues `claude/dazzling-wright-jiytpa` (no pull request; the owner hasn't asked for one). A new chat may start on an older branch: if a section named here is missing, merge the newest `claude/` branch first.
 Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (the Beastcaller is playable; what is open about him stands there).
 
-## 0. The 250 items (26 December)
+## 0. The 253 items (26 December)
 
-The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 epic, 43 legendary).
+The owner wanted far more than 100 items: there are 253 (70 common, 76 rare, 63 epic, 44 legendary).
+Three of them (27 December) give **any** character a beast that follows them: Stray's Collar (rare, a Scrub Hound), Warm Egg (epic, hatches into a Glass Raptor after 25 hits)
+and Drake's Oath (legendary, an Ember Drake). They hunt whatever their owner hits; `gifts()` in `server/game/beasts.js`, the strength is `k` in `shared/data/items.js`.
+In the lab they add 7%, 15% and 33% damage. Tested by `test/sim-items.test.mjs`; nobody has played with them yet.
 
 - Texts and flat stats `shared/data/items.js`; behaviour of the 213 new ones `server/game/itemsMore.js` (short forms explained at its top), shared helpers `itemTools.js`; tests `test/sim-items.test.mjs`.
 - **One picture per item** in `tools/icons/items.txt` gives the icon (`tools/icons/build.py`) and, for items without a hand-made model in `props/items.py`,
@@ -71,7 +74,7 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 | Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
 | Props, chests, deployables | made | 14 models to redo |
 | Unity client | all eight characters playable in the browser | polish |
-| Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | a critic for the last 14 redrawn pictures (section 0) and the 45 cards |
+| Icons and models | all 253 items, all 672 upgrades (own full-colour icon each), all 45 cards | a critic for the last 14 redrawn pictures (section 0) and the 45 cards |
 | Sounds | first set in `unity/Assets/Audio`, Blackjack's too | a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
 
@@ -241,6 +244,10 @@ Where they are (`tools/blender/beasts/`): `zoo.py` lists every beast and its fil
 **Beastcaller: how it works.** Row of beasts: `UI/BeastRow.cs`, message `pack`. The mouse wheel picks the next beast, F is his special. Shots and den: `tools/blender/characters/hunt.py`. Upgrade icons are traced from the beast models by `tools/blender/beasts/icons.py`.
 True Form: `BEAST_RULES.truth` in `shared/data/beasts.js`, `enrage` in `server/game/beasts.js`, look in `ActorView.cs`. Echo Bell makes the Stampede turn and run once more, and plants a second, weaker den.
 Duels against bots of equal skill (60 matches each, health 156): wins 85% against Kestrel, 78% Maren, 67% Blackjack, 52% Rivet, 42% Cinder, 38% Nyx, 23% Warden; 55% on average.
+Round robin of all eight against each other (60 matches a pair, average wins): Warden 60%, Nyx 54, Rivet 52, Beastcaller 50, Kestrel 47, Blackjack 46, Cinder 46, Maren 46.
+Therefore the Warden now has 210 health instead of 220 (about 48% afterwards). Worst pairs since: Warden against Kestrel 20%, against Cinder 25%, against Beastcaller 76%.
+**Critic round 22** (`beastcaller-r22`, `beast-models-r22`): 22 of 56 passed. The 34 others were redone on 27 December (effects: swing, gust, finishing blow, poison, shock, slam, true form;
+the beast row; five ability icons; 21 upgrade pictures; the Manticore's sting) and go to round 23.
 **Beastcaller: open.** The design wanted a separate model for each true form; now it is the same model, 1.4 times as big, glowing like embers. Nobody has listened to his sounds. The mouse wheel and True Form were not tried in a real match by a person. He is too strong against Kestrel and Maren and too weak against Warden.
 The gate now rounds an average to six decimals, because 8.5 was calculated as 8.499999999999998 and failed; no grade was changed.
 Step 3 graded (`kits-beastcaller-r2`, `tournament-r4`): 98 of 109 passed, coliseum 8.80. **Redone, need a fresh grade:** Wild Aurochs, Caravan, Sun Manticore (den), Herd, Walking Den, Dust Hare (ride and burrow), Digging Together, Striped Skunk (lick),
@@ -306,7 +313,7 @@ in solo tournaments of bots Maren and Rivet win most (about 60%), Blackjack and 
 18. **Security review: done 26 December**, nothing to fix. Read: accounts, sessions, limits, connections, message checks, SQL, file serving. Tried against a running server: paths out of
     `public`, odd JSON, `__proto__` and unknown names in every message, oversized and binary messages, floods, another site's address: all refused, the server kept running. `npm audit` is clean.
     Not covered: a real attack with many addresses at once, and the settings of the host itself.
-    Left: frame rate on a weak laptop (needs a real one), download size (17 MB with 250 items), counters between single characters.
+    Left: frame rate on a weak laptop (needs a real one), download size (17 MB with 253 items), counters between single characters.
 
 ## 9. Things that went wrong before
 

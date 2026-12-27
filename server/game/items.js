@@ -51,6 +51,13 @@ const outOfStorm = (m, p) => {
 
 export { itemCtx };
 
+// Whom the companions from items go for next.
+function hunt(m, p, e) {
+  if (e.c.from) return; // (a bite is no new order)
+  p.quarry = e.tgt;
+  p.quarryT = m.time;
+}
+
 export const ITEM_HOOKS = {
   ...MORE_HOOKS,
   notched_whetstone: {
@@ -210,6 +217,10 @@ export const ITEM_HOOKS = {
       return 0;
     },
   },
+  // companions: server/game/beasts.js (gifts) lets them in; here they are only told whom he hits
+  strays_collar: { hit: hunt },
+  warm_egg: { hit: (m, p, e) => { hunt(m, p, e); if (!e.c.from) p.itemCd.warm_egg = (p.itemCd.warm_egg || 0) + 1; } },
+  drakes_oath: { hit: hunt },
   echo_bell: { cast: (m, p, e, n) => e.slot === 3 && repeatCast(m, p, 3, 0.55 + 0.2 * (n - 1), 0.35 + e.spec.P.windup) },
   seeker_hive: {
     hit: (m, p, e, n) => {

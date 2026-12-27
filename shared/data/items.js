@@ -149,10 +149,12 @@ const list = [
   { id: 'four_leaf_pin', rarity: 'rare', name: 'Four-Leaf Pin', desc: '+3% critical chance. 12% chance on hit to find a weak spot: the enemy takes 10% more damage for 2s and your secondary comes 0.5s closer.', stats: { crit: 0.03 } },
   { id: 'brass_beak', rarity: 'rare', name: 'Brass Beak', desc: 'Each hit on the same enemy deals 3% more than the last, up to 24%.' },
   { id: 'letter_opener', rarity: 'rare', name: 'Letter Opener', desc: 'Opening a fight pays: for 4s after 6s of peace your primary attacks come 30% faster.' },
+  { id: 'strays_collar', rarity: 'rare', name: "Stray's Collar", desc: 'A stray Scrub Hound follows you from now on. It goes for whatever you hit, slows it by 30%, and is back 12s after it falls. Stacks make it stronger.', beast: { id: 'scrub_hound', k: 0.35 } },
   // ---- epic
   { id: 'mirror_mask', rarity: 'epic', name: 'Mirror Mask', desc: 'Every 13s (sooner with stacks), the next hit against you is negated and answered for 100% damage. Hits under 4% of your maximum health and damage over time do not use it up.' },
   { id: 'echo_bell', rarity: 'epic', name: 'Echo Bell', desc: 'Your special ability happens a second time at 55% power (+20% per stack), next to the first: a leap lands twice, a turret or spring gets a twin, and stealth returns for 55% of its time once it ends.' },
   { id: 'seeker_hive', rarity: 'epic', name: 'Seeker Hive', desc: '14% chance on hit to launch a homing seeker for 160% damage.' },
+  { id: 'warm_egg', rarity: 'epic', name: 'Warm Egg', desc: 'It hatches after 25 of your hits: a Glass Raptor that follows you for good and ambushes whatever you hit. Stacks make it stronger.', beast: { id: 'glass_raptor', k: 0.75, hits: 25 } },
   { id: 'gravity_pearl', rarity: 'epic', name: 'Gravity Pearl', desc: 'Killing an enemy, or bringing a player below half health, opens a 7m well for 2.5s. It drags enemies in for 40% damage per second and makes them take 20% more. 1.5s cooldown.' },
   { id: 'overclock_core', rarity: 'epic', name: 'Overclock Core', desc: 'Killing an enemy, or bringing a player below half health, takes 2s off every cooldown and grants 30% attack speed for 4s.' },
   { id: 'gilded_idol', rarity: 'epic', name: 'Gilded Idol', desc: '+1% damage for every 8 gold you carry, up to 30%.', br: true },
@@ -255,6 +257,7 @@ const list = [
   { id: 'grand_orchestra', rarity: 'legendary', name: 'Grand Orchestra', desc: 'Every 20th hit plays a finale: 4 chains of lightning, 4 rockets and a barrier of 15%.' },
   { id: 'dragon_hoard', rarity: 'legendary', name: 'Dragon Hoard', desc: '+50% gold. +1% damage for every 12 gold you carry, up to 70%.', stats: { gold: 0.5 }, br: true },
   { id: 'mirror_seed', rarity: 'legendary', name: 'Mirror Seed', desc: 'Every 25s one of your common items turns into two of it.' },
+  { id: 'drakes_oath', rarity: 'legendary', name: "Drake's Oath", desc: 'An Ember Drake swears to follow you. It hunts whatever you hit and leaves burning ground on its way. Stacks make it stronger.', beast: { id: 'ember_drake', k: 1.4 } },
   { id: 'queens_gambit', rarity: 'legendary', name: "Queen's Gambit", desc: 'Below half health you deal 40% more damage; above half you take 25% less.' },
 ];
 

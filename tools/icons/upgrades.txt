@@ -289,7 +289,7 @@ beast_storm_griffin | beast_hydra | beast_scrub_hound ^crown
 beast_bristle_boar -beast_hawk | beast_marsh_lynx -beast_hawk | beast_yap_jackal -beast_hawk
 beast_twin_adders -beast_hawk | beast_domehead -beast_hawk | 2xbeast_hawk
 beast_ember_drake -beast_hawk | beast_glass_raptor -beast_hawk | beast_hawk -healheart
-beast_storm_griffin+whole -beast_hawk | beast_hydra -beast_hawk | beast_storm_eagle
+beast_storm_griffin -beast_hawk | beast_hydra -beast_hawk | beast_storm_eagle
 ## beastcaller_shelter
 beast_moss_toad | beast_shell_crab | beast_stripe_skunk
 beast_plateback | beast_lantern_moth | beast_mossback ^calmeye

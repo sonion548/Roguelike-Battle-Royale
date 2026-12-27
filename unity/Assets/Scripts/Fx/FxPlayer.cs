@@ -7,6 +7,8 @@ namespace Game
     {
         static readonly Color SmokeDark = new Color(0.16f, 0.13f, 0.13f, 0.5f);
         static readonly Color Scorch = new Color(0.07f, 0.05f, 0.05f, 0.8f);
+        static readonly Color Volt = new Color(0.62f, 0.36f, 1f);
+        static readonly Color Bile = new Color(0.27f, 0.50f, 0.13f);
         static readonly Color Churned = new Color(0.27f, 0.19f, 0.13f, 0.75f);
         static readonly Color Rime = new Color(0.86f, 0.96f, 1f, 0.75f);
         static readonly Color Damp = new Color(0.1f, 0.3f, 0.4f, 0.45f);
@@ -18,7 +20,7 @@ namespace Game
         readonly BeamPool _beams;
         readonly TelegraphPool _telegraphs;
         readonly IEffectRenderer _authored;
-        readonly Mesh _quad, _slashMesh, _ball;
+        readonly Mesh _quad, _slashMesh, _gustMesh, _ball;
         readonly WorldData _world;
         readonly AudioDirector _audio;
         readonly CameraShake _shake;
@@ -37,12 +39,13 @@ namespace Game
             _shake = shake;
             _quad = FxMeshes.GroundQuad();
             _slashMesh = FxMeshes.Slash(150f);
+            _gustMesh = FxMeshes.Gust(76f, 0.26f);
             _ball = FxMeshes.Ball(8, 12);
             _marks = new ShapePool(assets.fxBlend, 6f, 1f, "Marks", parent);
             _rings = new ShapePool(assets.fxBlend, 1f, 1.8f, "Rings", parent);
-            _slashes = new ShapePool(assets.fxBlend, 3f, 1.9f, "Slashes", parent);
+            _slashes = new ShapePool(assets.fxBlend, 7f, 1.5f, "Slashes", parent);
             _flashes = new ShapePool(assets.fxAdditive, 5f, 2f, "Flashes", parent);
-            _beams = new BeamPool(assets.fxAdditive, parent);
+            _beams = new BeamPool(assets.fxAdditive, assets.fxBlend, parent);
             _telegraphs = new TelegraphPool(assets.telegraph, world, parent);
             Particles = new Particles(assets, parent);
             Debris = new DebrisPool(assets, world);
@@ -50,7 +53,7 @@ namespace Game
         }
 
         // One `fx` event from the server. `seconds`: how long a warning lasts until the blow lands.
-        public void Play(string id, Vector3 from, Vector3 to, float size, float seconds = 0.8f)
+        public void Play(string id, Vector3 from, Vector3 to, float size, float seconds = 0.8f, Color? tint = null)
         {
             _age = 0f;
             if (_hold > 0f) Speed = 0.12f;
@@ -66,7 +69,7 @@ namespace Game
             {
                 case FxShape.Burst: Burst(from, r, def.Color, def.Element); break;
                 case FxShape.Reap: Reap(from, r, def.Color); break;
-                case FxShape.Swing: Slash(from, line, r, def.Color); break;
+                case FxShape.Swing: Slash(from, line, r, tint ?? def.Color); break;
                 case FxShape.Muzzle: Muzzle(from, line, def.Color); break;
                 case FxShape.Cone: Cone(from, line, r, def.Color, def.Element); break;
                 case FxShape.Line: Beam(from, to, Mathf.Clamp(size, 0.08f, 0.8f), def.Color); break;
@@ -189,23 +192,37 @@ namespace Game
                     break;
                 case Element.Shock:
                     Mark(p, r * 0.6f, Scorch, 2.5f);
-                    P.Burst(Puff.Glow, p, 5, r * 0.8f, r * 0.2f, c, r * 0.9f, 0.25f);
+                    P.Burst(Puff.Glow, p, 5, r * 0.8f, r * 0.2f, Volt, r * 0.7f, 0.25f);
                     P.Burst(Puff.Spark, p, n + 8, r * 4f + 6f, 0.1f, c, 0.13f, 0.35f, 1f);
-                    for (int i = 0; i < 4; i++)
-                        Lightning(p, Ground(p + Quaternion.Euler(0f, i * 90f + Random.value * 60f, 0f) * Vector3.forward * r), c);
+                    for (int i = 0; i < 5; i++) // bolts that jump out in arcs: white, in a violet glow that shows on grass and on snow
+                    {
+                        var end = Ground(p + Quaternion.Euler(0f, i * 72f + Random.value * 40f, 0f) * Vector3.forward * r * Random.Range(0.8f, 1f));
+                        _beams.Show(p, end, Volt, 0.62f, 0.3f, 0.3f, r * 0.35f);
+                        _beams.Show(p, end, i % 2 == 0 ? Color.white : c, 0.2f, 0.24f, 0.2f, r * 0.35f);
+                    }
                     break;
                 case Element.Poison:
-                    Mark(p, r * 0.85f, Palette.Alpha(c * 0.7f, 0.6f), 2.5f);
-                    P.Burst(Puff.Smoke, p, n / 3, r * 1.2f, r * 0.2f, Palette.Alpha(c * 0.75f, 0.4f), 0.6f + r * 0.15f, 0.9f, 0.6f);
-                    P.Burst(Puff.Wisp, p, n / 2, r * 1.8f, r * 0.2f, c, 0.4f + r * 0.12f, 0.55f, 2.6f);
-                    P.Burst(Puff.Glow, p, n, r * 2f, r * 0.2f, c, 0.28f, 0.6f, 3f);
+                    Mark(p, r, new Color(0.16f, 0.24f, 0.07f, 0.8f), 3f);
+                    int clouds = Mathf.CeilToInt((8 + r * 2f) * P.Density);
+                    for (int i = 0; i < clouds; i++) // low clouds all over the ground it reaches
+                    {
+                        var side = Random.insideUnitCircle * (r * 0.85f);
+                        var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * Random.Range(0.15f, 0.5f);
+                        P.Emit(i % 3 == 0 ? Puff.Smoke : Puff.Wisp, at, new Vector3(side.x * 0.4f, Random.Range(0.2f, 0.7f), side.y * 0.4f), i % 3 == 0 ? new Color(0.24f, 0.14f, 0.32f, 0.5f) : Palette.Alpha(Color.Lerp(Bile, c, Random.value * 0.35f), 0.8f), 0.9f + r * 0.3f, Random.Range(0.7f, 1.1f));
+                    }
+                    P.Burst(Puff.Spark, p, n / 2, r * 1.6f + 2f, r * 0.2f, c, 0.12f, 0.6f, 5f); // drops
                     break;
                 case Element.Earth:
                     Mark(p, r * 0.9f, Churned, 5f);
+                    for (int i = 0; r > 1.8f && i < 7; i++) // the ground cracks
+                    {
+                        var end = Quaternion.Euler(0f, i * 51f + Random.value * 24f, 0f) * Vector3.forward * (r * Random.Range(0.75f, 1.05f));
+                        _beams.Show(Ground(p) + Vector3.up * 0.06f + end * 0.12f, Ground(p + end) + Vector3.up * 0.06f, new Color(0.08f, 0.05f, 0.04f), 0.10f + r * 0.05f, 1.6f, r * 0.05f, 0f, true);
+                    }
                     P.Skirt(Ground(p), n + 6, r * 1.9f, r * 0.35f, Palette.Alpha(Palette.Dust, 0.65f), 0.7f + r * 0.2f, 0.9f);
                     P.Burst(Puff.Smoke, p, n / 3, r * 0.9f, r * 0.2f, Palette.Alpha(Palette.Cliff, 0.6f), 0.6f + r * 0.2f, 0.8f, 3f);
                     Debris.Throw(p, Mathf.Min(16, n), r, Palette.Cliff, 1.25f);
-                    if (r > 1.8f) Debris.Spikes(p, Mathf.Clamp(Mathf.RoundToInt(r * 2.4f), 5, 14), r * 0.95f, 0.3f + r * 0.16f, Palette.Cliff, 34f, 0.9f);
+                    if (r > 1.8f) Debris.Spikes(p, Mathf.Clamp(Mathf.RoundToInt(r * 2.4f), 5, 14), r * 0.9f, 0.6f + r * 0.32f, Palette.Cliff, 34f, 0.9f);
                     break;
                 default:
                     P.Burst(Puff.Glow, p, n, r * 3f, r * 0.2f, c, 0.35f + r * 0.1f, 0.45f, 1f);
@@ -240,8 +257,10 @@ namespace Game
         {
             if (dir.sqrMagnitude < 0.001f) dir = Vector3.forward;
             var look = Quaternion.LookRotation(dir) * Quaternion.AngleAxis(Random.Range(-24f, 24f), Vector3.forward);
-            _slashes.Show(_slashMesh, p, look, range * 0.75f, range, Palette.Alpha(c, 0.8f), 0.2f, 75f);
-            _slashes.Show(_slashMesh, p, look, range * 0.68f, range * 0.92f, new Color(1f, 1f, 1f, 0.6f), 0.13f, 75f);
+            look *= Quaternion.Euler(-16f, 0f, Random.value < 0.5f ? 14f : -14f); // rises ahead and leans to one side, so its owner sees the flat of it
+            _slashes.Show(_slashMesh, p, look, range * 0.8f, range, Palette.Alpha(c, 0.95f), 0.24f, 75f);
+            var tip = look * Quaternion.Euler(0f, 60f, 0f) * Vector3.forward; // sparks fly off where the blade is
+            for (int i = 0; i < 5; i++) Particles.Emit(Puff.Spark, p + tip * range * Random.Range(0.8f, 1f), (tip + Random.insideUnitSphere) * Random.Range(1f, 3f), Color.Lerp(c, Color.white, 0.5f), 0.05f, 0.25f);
         }
 
         // A finishing blow: two cuts crossed over the victim, always facing the player.
@@ -249,11 +268,13 @@ namespace Game
         {
             p.y += 1f;
             float s = Mathf.Clamp(r, 1f, 2.2f);
-            for (int i = -1; i <= 1; i += 2)
+            var red = new Color(1f, 0.08f, 0.10f);
+            for (int i = -1; i <= 1; i += 2) // the second cut stays a little longer
             {
                 var cut = (_eye.right * i + _eye.up * 0.9f) * s;
-                _beams.Show(p - cut, p + cut, c, 0.34f, 0.32f);
-                _beams.Show(p - cut * 0.9f, p + cut * 0.9f, Color.white, 0.1f, 0.2f);
+                float life = i < 0 ? 0.26f : 0.38f;
+                _beams.Show(p - cut, p + cut, red, 1f, life, 0f, 0f, true);
+                _beams.Show(p - cut * 0.95f, p + cut * 0.95f, Color.white, 0.3f, life * 0.7f, 0f, 0f, true);
             }
             Ring(p, r * 0.4f, r * 1.2f, c, 0.4f);
             Particles.Burst(Puff.Spark, p, 14, 8f, 0.1f, c, 0.14f, 0.5f, 4f);
@@ -272,11 +293,17 @@ namespace Game
         {
             dir = dir.normalized;
             bool fire = element == Element.Fire;
-            if (!fire) // a fan of blades: three thin arcs one behind the other, and sparks
+            if (!fire) // a gust: three fronts of wind run out to where it ends, one behind the other, over a low veil of dust
             {
                 var look = Quaternion.LookRotation(dir);
-                for (int i = 0; i < 3; i++) _slashes.Show(_slashMesh, p, look * Quaternion.AngleAxis(i * 9f - 9f, Vector3.forward), range * (0.3f + 0.2f * i), range * (0.55f + 0.22f * i), Palette.Alpha(i == 1 ? Color.white : c, 0.7f), 0.2f + 0.05f * i, 40f);
-                for (int i = 0; i < 12; i++) Particles.Emit(Puff.Spark, p + dir, (dir + Random.insideUnitSphere * 0.5f) * (range * Random.Range(1.5f, 3f)), c, 0.09f, 0.28f);
+                for (int i = 0; i < 3; i++)
+                    _slashes.Show(_gustMesh, Ground(p), look, range * (0.40f - 0.12f * i), range * (1f - 0.24f * i), Palette.Alpha(Color.Lerp(c, Palette.Frost, 0.35f), 0.9f - 0.2f * i), 0.34f + 0.05f * i, 0f);
+                for (int i = 0; i < 16; i++)
+                {
+                    var way = Quaternion.AngleAxis(Random.Range(-36f, 36f), Vector3.up) * dir;
+                    Particles.Emit(i % 2 == 0 ? Puff.Spark : Puff.Smoke, Ground(p) + way * Random.Range(0.8f, 2.5f) + Vector3.up * Random.Range(0.1f, 0.9f), way * (range * Random.Range(1.6f, 2.6f)),
+                        i % 2 == 0 ? Color.white : Palette.Alpha(Palette.Dust, 0.35f), i % 2 == 0 ? 0.08f : 0.7f, 0.36f);
+                }
                 return;
             }
             int n = Mathf.CeilToInt(28 * Particles.Density);

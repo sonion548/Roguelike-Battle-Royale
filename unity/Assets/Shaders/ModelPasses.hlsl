@@ -68,7 +68,7 @@ half4 ForwardFrag(Varyings i) : SV_Target
     half3 color = GameLight(tex.rgb, n, i.positionWS);
     if (_Sway > 0.0h) color += GameThrough(tex.rgb, n, i.positionWS);
     half3 view = GetWorldSpaceNormalizeViewDir(i.positionWS);
-    half rim = pow(1.0h - saturate(dot(n, view)), 3.0h);
+    half rim = pow(1.0h - saturate(dot(n, view)), 3.0h + 2.5h * saturate(_Rim.a - 1.0h)); // (a strong one is a thin line, or it would paint the body)
     color += _Rim.rgb * rim * _Rim.a;
     color += SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, i.uv).rgb * _EmissionStrength;
     color = lerp(color, _Edge.rgb, saturate(i.edge) * _Edge.a);

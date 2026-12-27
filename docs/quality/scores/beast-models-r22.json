@@ -1,0 +1,52 @@
+{
+ "batch": "beast-models",
+ "round": 22,
+ "items": [
+  {
+   "id": "model/sun_manticore",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.5,
+    "color": 9,
+    "detail": 8.4,
+    "technical": 8.2
+   },
+   "benchmark": "Showpiece pets of a commercial stylised hero game: equal in idea and colour; those have no stray flaps on the face.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic21/sun_manticore_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic21/head.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c21/q.png",
+    "check.py sun_manticore: FLOATING 2, OPEN EDGES 4, faces on each other 4, left/right 89.5 mm (tail)"
+   ],
+   "good": "Unmistakable from every side: even wreaths of sun rays on both sides, high banded sting, teal mark, proud and fierce head.",
+   "improve": [
+    "form: thicken the lower legs about 10% and fill the waist in front of the thigh; the body looks slight under the large mane.",
+    "detail: the brow plates stick up off the skull as a loose red flap seen from the quarter view; press them down to 1 cm and give the slab ears a pointed profile.",
+    "technical: join the 2 floating pieces in the mouth, close 4 open edges and part the 4 coinciding faces reported by check.py."
+   ],
+   "note": "Grade copied unchanged from beastcaller-r21.json. The new tail root is even and thick in every pose rendered today; check.py reports the same small faults as before, so neither better nor worse overall."
+  },
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.4,
+    "readability": 8.3,
+    "timing": 8.7,
+    "polish": 8.5
+   },
+   "benchmark": "Creature attacks of a commercial stylised action game: the weapon points at the prey in the frame that hits.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic22/sun_manticore_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c22/anim.png (bones.py: Attack1 9-13 side, 11 back and quarter, Idle 0; 600 px)"
+   ],
+   "good": "The tail now keeps its full thickness at the root through the whole whip; clear wind-up, held hit, bounding run, flat death.",
+   "improve": [
+    "readability: in the hit frames 10-12 the sting hangs beside its own brow and hooks back towards it, a metre above the ground; open the last two tail joints about 35 degrees and lower the arc so that the point stabs ahead of the nose.",
+    "weight: the head is tucked with the nose to the ground while the paws hardly move; push the chest 10 cm forwards on the hit and recoil for 3 frames.",
+    "polish: second and third tail segment sag into a dent behind the rump in frames 10-12; spread that bend over one more joint."
+   ]
+  }
+ ]
+}

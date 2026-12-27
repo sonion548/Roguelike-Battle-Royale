@@ -1,4 +1,4 @@
-// The 250 items: every one has an effect, names are unique, and the ones whose situation the lab never creates do what they say.
+// The 253 items: every one has an effect, names are unique, and the ones whose situation the lab never creates do what they say.
 import assert from 'node:assert/strict';
 import { ITEMS, ITEM_IDS, ITEMS_BY_RARITY } from '../shared/data/index.js';
 import { addBarrier, applyStatus, clearStatus, hasStatus, healUnit, hit, hurt, statusPower } from '../server/game/combat.js';
@@ -7,10 +7,10 @@ import { spawnProjectile } from '../server/game/entities.js';
 import { itemCtx } from '../server/game/items.js';
 import { alive, arena, attack, direct, near, put, run } from './arena.mjs';
 
-assert.equal(ITEM_IDS.length, 250);
-assert.equal(new Set(ITEM_IDS).size, 250);
-assert.equal(new Set(ITEM_IDS.map((id) => ITEMS[id].name)).size, 250);
-assert.deepEqual(Object.values(ITEMS_BY_RARITY).map((l) => l.length), [70, 75, 62, 43]);
+assert.equal(ITEM_IDS.length, 253);
+assert.equal(new Set(ITEM_IDS).size, 253);
+assert.equal(new Set(ITEM_IDS.map((id) => ITEMS[id].name)).size, 253);
+assert.deepEqual(Object.values(ITEMS_BY_RARITY).map((l) => l.length), [70, 76, 63, 44]);
 for (const id of ITEM_IDS) assert.ok(ITEM_HOOKS[id] || ITEMS[id].stats, `${id} does something`);
 
 const duo = (items) => {
@@ -122,4 +122,29 @@ for (const id of ['chipped_mug', 'clay_whale']) {
   for (let i = 0; i < 40; i++) runHooks(m, me, 'break', { tgt: foe, x: 0, y: 0, z: 0, slot: 0, depth: 0 });
   assert.equal(me.itemCd.purse, 20);
 }
-console.log('sim-items: 250 items ok');
+{ // Companions: anybody can have one. It comes at once (the egg after 25 hits), hunts what he hits, stays through a swap of abilities and leaves with the item.
+  const m = arena(['maren', 'warden'], { items: [{ strays_collar: 1, warm_egg: 1 }] });
+  const [me, foe] = m.players;
+  me.mastery = true;
+  put(m, me, 0, 0);
+  put(m, foe, 0, 12);
+  foe.hp = foe.maxHp = 1e6;
+  run(m, 0.2);
+  const ids = () => (me.pack ? me.pack.members.map((q) => q.id) : []);
+  assert.deepEqual(ids(), ['scrub_hound']);
+  const dog = me.pack.members[0].unit;
+  assert.ok(dog && dog.team === me.team && !dog.prey, 'waits at his heel');
+  hit(m, attack(me), foe, 0.5, foe.x, foe.y + 1, foe.z, 1);
+  const before = me.damage;
+  run(m, 2.5, () => put(m, foe, 0, 12));
+  assert.ok(dog.prey === foe && me.damage > before, 'hunts whom he hit');
+  assert.equal(me.pack.members[0].rage, 0, 'no true form for others than the Beastcaller');
+  for (let i = 0; i < 25; i++) hit(m, attack(me), foe, 0.1, foe.x, foe.y + 1, foe.z, 1);
+  run(m, 0.2);
+  assert.deepEqual(ids(), ['scrub_hound', 'glass_raptor'], 'hatched');
+  me.items.delete('strays_collar');
+  run(m, 0.2);
+  assert.deepEqual(ids(), ['glass_raptor']);
+  assert.ok(!m.beasts.includes(dog) || dog.dead);
+}
+console.log('sim-items: 253 items ok');

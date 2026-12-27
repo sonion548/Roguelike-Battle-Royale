@@ -34,13 +34,16 @@ VIEW |= {n: (*v, None) for n, v in THINGS.items()}
 BUST = ("Head", "Jaw", "Neck")
 PARTS = {
     "dust_hare": (38, 8, (*BUST, "Ears")),
-    "river_otter": (34, 10, (*BUST, "Chest", "LeftHand", "RightHand", "LeftLowerArm", "RightLowerArm", "LeftUpperArm", "RightUpperArm")),
+"river_otter": (62, 12, ("",)),
     "twin_adders": (40, 10, ("LeftHead", "LeftNeck", "LeftJaw", "RightHead", "RightNeck", "RightJaw")),
+    "mud_hog+one": (38, 8, BUST),
+    "twin_adders+one": (40, 10, ("LeftHead", "LeftNeck", "LeftJaw", "RightHead", "RightNeck", "RightJaw")),
     "hydra": (8, 6, ("Neck", "Head", "Jaw", "Left", "Right", "Chest", "Spine")),
     "lantern_moth": (150, 40, ("",)),
     "harpies+fly": (14, 6, ("",)),
     "harpies+face": (30, 6, (*BUST, "Chest")),
-    "comet_pegasus": (66, 6, (*BUST, "Chest", "LeftWing", "RightWing")),
+    "storm_griffin": (40, 8, (*BUST, "Chest", "LeftWing", "RightWing")),
+    "comet_pegasus+one": (66, 6, (*BUST, "Chest", "LeftWing", "RightWing")),
     "storm_griffin+whole": (52, 12, ("",)),
     "club_tail": (150, 26, ("",)),
     "snap_mole": (16, 14, ("Head", "Jaw", "Neck", "LeftHand", "RightHand", "LeftLowerArm", "RightLowerArm", "Chest")),
@@ -49,8 +52,9 @@ PARTS = {
     "nettle_bees+one": (48, 16, ("Bee0",)),
 }
 VIEW |= PARTS
-LIFT = dict(mist_kelpie=1.35, long_elk=1.2)  # dark animals on a dark plate
+LIFT = {"comet_pegasus+one": 1.45} | dict(mist_kelpie=1.7, long_elk=1.2, storm_griffin=1.4)  # dark animals on a dark plate
 WINDOW = {n: w for n, w in WINDOW.items() if n not in PARTS}
+WINDOW |= dict(storm_griffin=(.66, .42, .62), mist_kelpie=(.5, .68, .68))
 
 
 def png(path):

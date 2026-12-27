@@ -16,7 +16,11 @@ namespace Game
         readonly Matrix4x4[] _matrices = new Matrix4x4[Max];
         readonly Vector4[] _colors = new Vector4[Max];
         readonly MaterialPropertyBlock _block = new MaterialPropertyBlock();
-        readonly Mesh _mesh = Placeholder.Block();
+        readonly Mesh _mesh = Placeholder.Block(), _rock = FxMeshes.Rock();
+        readonly Matrix4x4[] _cards = new Matrix4x4[Max];
+        readonly Vector4[] _cardColors = new Vector4[Max];
+        readonly MaterialPropertyBlock _cardBlock = new MaterialPropertyBlock();
+        RenderParams _cardParams;
         struct Spike { public Vector3 P; public Quaternion Turn; public float Height, Thick, Age, Life; public Vector4 Color; }
 
         readonly Spike[] _spikes = new Spike[MaxSpikes];
@@ -42,6 +46,8 @@ namespace Game
             };
             _spikeParams = _params;
             _spikeParams.matProps = _spikeBlock;
+            _cardParams = _params;
+            _cardParams.matProps = _cardBlock;
         }
 
         public void Throw(Vector3 p, int count, float radius, Color color, float size)
@@ -134,7 +140,7 @@ namespace Game
         public void Tick(float dt)
         {
             DrawSpikes(dt);
-            int n = 0;
+            int n = 0, cards = 0;
             for (int i = 0; i < Max; i++)
             {
                 ref var c = ref _chunks[i];
@@ -151,12 +157,24 @@ namespace Game
                     c.Spin *= 0.5f;
                 }
                 float s = c.Size * Mathf.Clamp01(c.Left * 4f);
-                _matrices[n] = Matrix4x4.TRS(c.P, Quaternion.AngleAxis(c.Angle, c.Axis), c.Card ? new Vector3(s, s * 0.05f, s * 1.45f) : new Vector3(s, s * 0.8f, s * 1.2f));
+                var turn = Quaternion.AngleAxis(c.Angle, c.Axis);
+                if (c.Card)
+                {
+                    _cards[cards] = Matrix4x4.TRS(c.P, turn, new Vector3(s, s * 0.05f, s * 1.45f));
+                    _cardColors[cards++] = c.Color;
+                    continue;
+                }
+                _matrices[n] = Matrix4x4.TRS(c.P, turn, new Vector3(s, s * 0.85f, s * 1.3f));
                 _colors[n++] = c.Color;
+            }
+            if (cards > 0)
+            {
+                _cardBlock.SetVectorArray(ColorId, _cardColors);
+                Graphics.RenderMeshInstanced(_cardParams, _mesh, 0, _cards, cards);
             }
             if (n == 0) return;
             _block.SetVectorArray(ColorId, _colors);
-            Graphics.RenderMeshInstanced(_params, _mesh, 0, _matrices, n);
+            Graphics.RenderMeshInstanced(_params, _rock, 0, _matrices, n);
         }
 
         public void Clear()

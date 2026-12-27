@@ -65,7 +65,7 @@ export function createLab(opts, seed = 7) {
   for (const id in opts.items || {}) me.items.set(id, opts.items[id]);
   recompute(me);
   me.charges = me.specs.map((s, i) => s.charges + me.stats.charge[i]);
-  if (me.pack) updateBeasts(m, DT); // his beasts are there from the first press
+  if (me.pack || me.items.size) updateBeasts(m, DT); // his beasts are there from the first press
   const lab = { m, me, ally, foes, log: [], out: newOut() };
   // The lab has no human, so catch events where they are produced; deaths respawn instead of ending the match.
   m.push = (e) => lab.log.push({ t: m.time, ...e });

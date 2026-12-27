@@ -11,7 +11,7 @@
 // Damage, kills and items count for him: a bite is a hit of his, see biteCtx. Being bitten draws a monster to the beast, not to him.
 import { BTN, LIFE } from '../../shared/constants.js';
 import { makeMoveState, stepMove, startDash } from '../../shared/movement.js';
-import { BEASTS, BEAST_IDS, BEAST_RULES as RULES } from '../../shared/data/index.js';
+import { BEASTS, BEAST_IDS, BEAST_RULES as RULES, ITEMS, ITEM_IDS } from '../../shared/data/index.js';
 import { burst, compileEffects, compileZone, groundTarget, makeCtx, subCtx, subParams, upgradesOf } from './abilities.js';
 import { denGuests, watch } from './beastGuests.js';
 import { applyStatus, clearStatus, healUnit, hit, hurt, initStatuses, isHostile, speedMul, tickStatuses, M_ROOT, M_STEALTH, M_STUN } from './combat.js';
@@ -51,7 +51,7 @@ export function syncPack(p) {
   });
   if (!p.pack && !want.size) return;
   if (p.pack) p.pack.members = p.pack.members.filter((q) => {
-    if (!q.key || (want.has(q.key) && want.get(q.key)[0] === q.id)) return true;
+    if (!q.key || ITEMS[q.key] || (want.has(q.key) && want.get(q.key)[0] === q.id)) return true;
     if (q.unit) Object.assign(q.unit, { dead: true, deadT: 9 });
     return false;
   });
@@ -185,6 +185,29 @@ export function paramsOf(A) {
   return P;
 }
 const NONE = {};
+
+// ---- companions from items: any character can have them ---------------------------------------------
+// `beast` in shared/data/items.js: { id, k = share of the usual bite and health, hits = blows of his own before it is there }.
+// They need no orders: they go for whatever their master hits. A Beastcaller commands them like his own.
+const GIFTS = ITEM_IDS.filter((id) => ITEMS[id].beast);
+const QUARRY = 24; // m from him
+function gifts(m, p) {
+  for (const id of GIFTS) {
+    const n = p.items.get(id) || 0;
+    const { beast } = ITEMS[id];
+    const has = p.pack && p.pack.members.find((q) => q.key === id);
+    if (!n || (beast.hits && (p.itemCd[id] || 0) < beast.hits)) {
+      if (has) {
+        if (has.unit) leave(m, has.unit);
+        p.pack.members = p.pack.members.filter((q) => q !== has);
+      }
+      continue;
+    }
+    const q = has || recruit(p, beast.id, -1, id);
+    q.gift = beast.k * (1 + 0.35 * (n - 1));
+    if (!has && beast.hits) m.fx('beast_true', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 2);
+  }
+}
 const grounds = new Map();
 // The same for a ZONE object.
 export function zoneOf(z) {
@@ -222,7 +245,7 @@ export function leave(m, b) {
 // ---- True Form (mastery) ----
 const TRUTH = RULES.truth;
 export const isTrue = (b) => b.trueT > 0;
-const rages = (b) => b.owner.mastery && b.def.role === 'attack';
+const rages = (b) => b.owner.mastery && b.owner.charId === 'beastcaller' && b.def.role === 'attack';
 function enrage(b, v) {
   if (rages(b) && !isTrue(b)) b.member.rage = Math.min(1, b.member.rage + v);
 }
@@ -251,7 +274,7 @@ function reshape(b) {
 const leads = (b) => b.member.key === '0' && b.owner.specs[0].P.alpha > 0;
 // Its health follows his; the share it has left stays.
 function fit(b) {
-  const max = Math.round(b.owner.maxHp * b.share * (leads(b) ? 1.6 : 1) * (isTrue(b) ? TRUTH.hp : 1));
+  const max = Math.round(b.owner.maxHp * b.share * (leads(b) ? 1.6 : 1) * (isTrue(b) ? TRUTH.hp : 1) * (b.member.gift ? Math.sqrt(b.member.gift) : 1));
   if (max === b.maxHp) return;
   b.hp = b.maxHp ? (b.hp / b.maxHp) * max : max;
   b.maxHp = max;
@@ -346,6 +369,7 @@ function waitFor(p, time) {
 
 export function updateBeasts(m, dt) {
   for (const p of m.players) {
+    if (p.items.size && p.life !== LIFE.DEAD) gifts(m, p);
     if (!p.pack) continue;
     if (p.life === LIFE.DEAD || p.left) dropPack(p);
     else if (!p.dropping) {
@@ -422,6 +446,7 @@ function think(m, b) {
     else if (!b.home && (b.idleT += THINK) >= RULES.stay) order(m, b, HEEL);
   } else {
     const k = p.pack;
+    if (b.member.gift && p.quarry && m.time - p.quarryT < 2 && fair(m, b, p.quarry) && far(p.quarry, p) < QUARRY) return void order(m, b, ATTACK, p.quarry);
     b.prey = k.foe && m.time - k.foeT < 3 && fair(m, b, k.foe) && far(k.foe, p) < RULES.guard * 2 ? k.foe : nearest(m, b, p, RULES.guard);
     b.seenT = m.time;
   }
@@ -649,7 +674,7 @@ const denOf = (b) => {
 function fury(m, b, u) {
   const P = b.owner.specs[0].P;
   const den = denOf(b);
-  return (1 + (den ? den.wild : 0)) * (P.scent && u && u.hp < u.maxHp * 0.5 ? 1 + P.scent : 1) * (leads(b) ? 1.5 : 1) * (isTrue(b) ? TRUTH.dmg : 1);
+  return (1 + (den ? den.wild : 0)) * (P.scent && u && u.hp < u.maxHp * 0.5 ? 1 + P.scent : 1) * (leads(b) ? 1.5 : 1) * (isTrue(b) ? TRUTH.dmg : 1) * (b.member.gift || 1);
 }
 // ... and how much faster it bites.
 function haste(m, b) {
@@ -665,7 +690,7 @@ function haste(m, b) {
 // A bite is a hit of its caller's, from where the beast stands.
 export function biteCtx(b, P = paramsOf(b.def.attack || NONE)) {
   const p = b.owner;
-  return { p, spec: p.specs[b.member.slot], P, slot: b.member.slot, mul: 1, depth: 0, ox: b.x, oy: b.y + b.height * 0.7, oz: b.z, dx: Math.sin(b.yaw), dy: 0, dz: Math.cos(b.yaw), ax: 0, ay: 0, az: 0, deploy: b, from: b, cast: {} };
+  return { p, spec: p.specs[b.member.slot] || null, P, slot: b.member.slot, mul: 1, depth: 0, ox: b.x, oy: b.y + b.height * 0.7, oz: b.z, dx: Math.sin(b.yaw), dy: 0, dz: Math.cos(b.yaw), ax: 0, ay: 0, az: 0, deploy: b, from: b, cast: {} };
 }
 const inReach = (b, u, A) => far(b, u) <= b.radius + u.radius + A.reach + (isTrue(b) ? TRUTH.reach : 0) && Math.abs(u.y - b.y) <= 1.8;
 function bite(m, b, u) {
@@ -709,7 +734,7 @@ export function sendPack(m, p) {
   const list = k.members;
   const msg = {
     t: 'pack', beasts: list.map((b) => b.id), units: list.map((b) => (b.unit ? b.unit.id : 0)), hp: list.map((b) => (b.unit ? Math.max(1, Math.ceil(b.unit.hp)) : 0)), maxHp: list.map((b) => (b.unit ? b.unit.maxHp : 0)),
-    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), rage: p.mastery ? list.map((b) => (b.unit && isTrue(b.unit) ? 20 + Math.max(1, Math.ceil(b.unit.trueT)) : Math.floor(b.rage * 20))) : [], light: q ? list.indexOf(q) : -1, stay: k.stay,
+    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), rage: p.mastery && p.charId === 'beastcaller' ? list.map((b) => (b.unit && isTrue(b.unit) ? 20 + Math.max(1, Math.ceil(b.unit.trueT)) : Math.floor(b.rage * 20))) : [], light: q ? list.indexOf(q) : -1, stay: k.stay,
   };
   const key = JSON.stringify(msg);
   if (key === k.sent) return;

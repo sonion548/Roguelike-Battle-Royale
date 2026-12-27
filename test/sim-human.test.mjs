@@ -320,7 +320,7 @@ for (const lag of [0, 0.1]) {
 
 // ---- chests: cost, loot, one use -------------------------------------------------------------
 {
-  const { m, run, clients } = setup('solo', 1, { seed: 34 });
+  const { m, run, clients } = setup('solo', 1, { seed: 35 });
   stop(m);
   run(9);
   quiet(m);
