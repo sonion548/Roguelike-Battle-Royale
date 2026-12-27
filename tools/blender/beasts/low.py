@@ -6,7 +6,7 @@ from small import LEGS, legs, feet, nose, lips, round_ear, moved
 
 LEGS |= {
     "dust_hare": dict(fore=(.60, .92, -.040, -.14), hind=(.80, 1.22, .000, .29)),
-    "river_otter": dict(fore=(.42, 1.34, -.022, -.24), hind=(.46, 1.02, -.020, .26)),
+    "river_otter": dict(fore=(.42, 1.34, -.022, -.24, .032), hind=(.46, 1.02, -.020, .26, .013)),
     "thistle_hog": dict(fore=(.34, 1.05, -.018, -.17), hind=(.36, 1.05, -.012, .17)),
     "moss_toad": dict(fore=(.50, 1.25, .060, -.18), hind=(.52, 1.45, .110, .17)),
 }
@@ -94,12 +94,12 @@ def river_otter(true=False):
     F = Flesh("river_otter")
     F.mass([(0, .38, .245, .092, .098), (0, .24, .308, .112, .108), (0, .04, .298, .128, .128), (0, -.18, .285, .114, .122), (0, -.28, .310, .108, .110)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .05, 5)
     F.mass([(0, -.28, .320, .102, .106), (0, -.39, .385, .090, .092), (0, -.45, .420, .086, .084)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
-    F.mass([(0, .38, .240, .090, .082), (0, .54, .195, .088, .072), (0, .70, .175, .080, .050), (0, .84, .185, .066, .034), (0, .905, .198, .050, .028), (0, .945, .206, .026, .017)], ["Hips", "Tail1", "Tail1", "Tail2", "Tail2", "Tail2"], .04)
+    F.mass([(0, .38, .240, .102, .088), (0, .54, .195, .104, .078), (0, .70, .175, .094, .054), (0, .84, .185, .066, .034), (0, .905, .198, .050, .028), (0, .945, .206, .026, .017)], ["Hips", "Tail1", "Tail1", "Tail2", "Tail2", "Tail2"], .04)
     tips = legs(F, "river_otter")
     F.skin(1100, cell=.0080, dense=lambda P: np.where(P[:, 2] < .06, .6, 0))
     F.zone("pale", lambda P: np.where(P[:, 1] < .42, row(P, [-.50, -.36, -.24, .0, .20, .42], [.42, .36, .270, .225, .220, .20]) + .008 * np.sin(P[:, 1] * 40) - P[:, 2], -1) - np.where(P[:, 2] < .19, 9 * np.maximum(0, np.abs(P[:, 0]) - .075), 0))
     F.zone("dark", lambda P: np.maximum(np.where(P[:, 1] < .5, P[:, 2] - row(P, [-.45, -.28, .04, .24, .42], [.49, .385, .385, .400, .345]) + .022 * np.abs((P[:, 1] * 9) % 1 - .5) * 2, -1), np.maximum(P[:, 1] - .72 - .06 * (np.abs((np.arctan2(P[:, 0], P[:, 2] - .185) / TAU * 5) % 1 - .5) * 4 - 1), np.where((P[:, 1] > .38) & (P[:, 2] > .19), .030 + .012 * np.sin(P[:, 1] * 45) - np.abs(P[:, 0]), -1))))
-    F.put({"": COAT, "pale": PALE, "dark": DARK}, shade={"": .60, "pale": .46, "dark": .52}, angle=17, grad=("z", -.08, .08))
+    F.put({"": COAT, "pale": PALE, "dark": DARK}, shade={"": .60, "pale": .46, "dark": .36}, angle=17, grad=("z", -.08, .08))
     b = F.b
     feet(b, tips)
     for q, y0, y, B in ((LEGS["river_otter"]["fore"], -.20, -.255, "LeftHand"), (LEGS["river_otter"]["hind"], .40, .335, "LeftFoot")):  # webs between the toes
@@ -114,7 +114,7 @@ def river_otter(true=False):
     for i, y in enumerate((.42, .51, .60, .69)):  # one stripe down the tail; its end stays smooth
         fur(F, y, .19, 0, (0, 1, 0), .12, .060, DARK, r=.4, T=.008, lift=.0, shade=.50)
     for y, a, L in ((.20, 48, .10), (.27, 40, .11), (.33, 58, .10)):
-        fur(F, y, .27, a, (.02, 1, -.12), L, .058, COAT, r=.5, T=.010, lift=-.03, shade=.60)
+        fur(F, y, .27, a, (.02, 1, -.12), L, .058, COAT, r=.5, T=.010, lift=-.10, shade=.60)
     H = Flesh("head", b)
     H.mass([(0, -.44, .430, .090, .084), (0, -.52, .448, .106, .070), (0, -.60, .436, .088, .058), (0, -.635, .420, .068, .050), (0, -.660, .412, .056, .042)], [{"Neck": .5, "Head": .5}, "Head", "Head", "Head", "Head"], .02, 4)
     H.mass([(.040, -.648, .404, .042, .036), (.070, -.56, .415, .038, .038)], "Head", .015)
@@ -131,8 +131,8 @@ def river_otter(true=False):
     lips(b, (-.565, .386), (-.666, .376), .062, .038)
     fang(b, .026, -.668, .380, .022, .0070, "Head", out=.003, sink=.008)
     p, n = H.hit((.32, -.74, .474), (-.60, .50, 0))
-    n = (n + V((.10, -.45, .05))).normalized()
-    eye(b, p - n * .007, n, .052, .052, 0, "e_gold", "black", round_=.30, disc_=True)
+    n = (n + V((.05, -.70, .05))).normalized()
+    eye(b, p - n * .007, n, .050, .050, 14, "e_gold", "black", round_=.30, disc_=True, lid=DARK)
     for s in (1, -1):  # small round cups that lean back
         c, u, w, n = V((s * .080, -.480, .500)), V((s * .85, .30, .10)).normalized(), V((s * .25, .34, .90)).normalized(), V((s * .35, -.85, .30)).normalized()
         for r, d, col, sh in ((.024, .0, COAT, .50), (.015, .006, DARK, .40)):

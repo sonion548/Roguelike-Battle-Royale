@@ -1,0 +1,159 @@
+{
+ "batch": "beast-models",
+ "round": 19,
+ "items": [
+  {
+   "id": "model/crag_wing",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "stylised low-poly pets and mounts of a top commercial battle royale or hero game",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic19/crag_wing_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/crag_all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/zoom.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/ctx.png",
+    "check.py crag_wing"
+   ],
+   "good": "Wings, long bill and swept crest read at once beside a hero; gold wing trim and the blue/cream back row work from behind.",
+   "improve": [
+    "form: the cream back plates are square blocks (a cube stands behind the neck in side view); taper them to a swept-back point like the blue ones",
+    "color: the taupe wing arms and shins are dull beside the orange body; run a crimson or navy band along the upper arm",
+    "detail: the wing skin is one flat rust tone from behind; add 2-3 darker wedge patches per wing between the fingers",
+    "technical: neck/back plates differ up to 21.6 mm left to right on 8 corners; mirror them, and flip the 2 inside-out pieces (fur, wing)"
+   ]
+  },
+  {
+   "id": "model/river_otter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.4,
+    "form": 8.4,
+    "color": 8.2,
+    "detail": 8.3,
+    "technical": 8.1
+   },
+   "benchmark": "stylised low-poly pets and mounts of a top commercial battle royale or hero game",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic19/river_otter_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/otter_all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/zoom.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/ctx.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/m.py river_otter (lowest vertices)",
+    "check.py river_otter"
+   ],
+   "good": "Long low body, thick rudder tail, cream throat and whiskers say otter from the side.",
+   "improve": [
+    "silhouette: at 8-15 m from behind it is one small lump; flatten the tail root into a wider paddle (+30% width) and pinch the waist about 15%",
+    "form: the forelegs are straight posts without elbow and the paws plain stubs; bend the elbow back and widen the paws about 25% with webbed toes",
+    "color: back, flanks and tail are near-equal browns; darken the back stripe about 30%, lighten the flanks and add a cream or teal tail band",
+    "detail: round yellow goggle eyes look startled, not fierce; cut the top third with a slanted dark brow and turn the eyes about 15 degrees forward",
+    "technical: both front paws reach 3.2 cm under the ground while the hind paws stand on it; raise the front paws to z=0; flip 9 inside-out fur pieces"
+   ]
+  },
+  {
+   "id": "model/mist_kelpie",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.6,
+    "color": 9.0,
+    "detail": 8.4,
+    "technical": 8.6
+   },
+   "benchmark": "stylised low-poly pets and mounts of a top commercial battle royale or hero game",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic19/mist_kelpie_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/kelp_all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/zoom.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/ctx.png",
+    "check.py mist_kelpie"
+   ],
+   "good": "Proud horse outline with glowing fin mane, kelp shoulders and kelp tail; cool body with cyan and green accents reads from every side.",
+   "improve": [
+    "silhouette: from straight behind the mane is a thin line; lean alternate mane spines 15 degrees left and right so it has width",
+    "form: chest and forelegs are smooth tubes; add a breast muscle plane and a clear knee block",
+    "detail: two tiny cyan specks and crumpled scale edges stick out of the flank behind the kelp; lift that marking fully out or delete it",
+    "technical: 8,893 triangles is much for a pet; remove the hidden faces of kelp and flank scales, and flip the 4 inside-out fur pieces"
+   ]
+  },
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.1,
+    "readability": 8.3,
+    "timing": 8.7,
+    "polish": 8.0
+   },
+   "benchmark": "stylised low-poly pets and mounts of a top commercial battle royale or hero game",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic19/sun_manticore_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/sun_manticore_x.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/sun_manticore_y.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/lie2.py sun_manticore",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic19/sun_manticore.log"
+   ],
+   "good": "Proper gallop with gather and stretch, tail that lags and curls, clear wind-up before the sting, proud sit.",
+   "improve": [
+    "weight: dead body floats: at frame 24-37 hips are 10 cm, chest 12 cm, paws 15-19 cm off the ground with a shadow gap; lower the body 10 cm, fold the mane under",
+    "readability: at the hit (frame 12) the sting stops above its own neck, behind the ears; extend the last tail bones so the tip passes the nose by 30 cm",
+    "timing: the sting is already leaving at frame 13 and back up at 14; hold the hit pose 2-3 frames",
+    "polish: the sting goes through its own mane at frames 11-13, and the dead tail hovers 10-16 cm; route the tail above the mane and lay it on the ground"
+   ]
+  },
+  {
+   "id": "animation/snap_mole",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.6,
+    "timing": 8.7,
+    "polish": 8.5
+   },
+   "benchmark": "stylised low-poly pets and mounts of a top commercial battle royale or hero game",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic19/snap_mole_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/snap_mole_x.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/snap_mole_y.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/m.py snap_mole (body height and pitch in Run)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/lie2.py snap_mole"
+   ],
+   "good": "Fast shovel-paw scurry with 5 cm of bob and rocking hips; rearing, slamming double bite is funny and fierce; body really lies on its side.",
+   "improve": [
+    "weight: the sod cap rides as a rigid block; let it lag 2 frames behind the head with 5-8 degrees of tilt on the bite and the landing",
+    "readability: hind feet hardly show in Run from the side; kick them 5 cm further back and up on push-off",
+    "timing: the second bite opens and snaps shut within one frame (16 to 17); keep the jaw wide one frame longer",
+    "polish: in the final death pose the upper front paw sticks straight up like a flag; let it sag over the chest in the last 10 frames"
+   ]
+  },
+  {
+   "id": "animation/old_mountain",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.0,
+    "readability": 8.7,
+    "timing": 8.8,
+    "polish": 8.5
+   },
+   "benchmark": "stylised low-poly pets and mounts of a top commercial battle royale or hero game",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic19/old_mountain_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/old_mountain_x.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/old_mountain_y.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c19/lie2.py old_mountain"
+   ],
+   "good": "Full overhead raise, three-frame slam and a held contact feel like tons; knuckle run is heavy; stage-by-stage collapse ends flat on the ground.",
+   "improve": [
+    "readability: Hit moves only head and jaw; rock the whole torso back about 8 degrees and lift one fist off the ground",
+    "timing: Idle frames 24 and 60 look the same; add a slow 4-5 cm chest heave with the shoulders following 6 frames later",
+    "polish: in the final death pose the shins stand up on the toe tips; turn the ankles so that the feet lie flat behind it"
+   ]
+  }
+ ]
+}

@@ -18,8 +18,8 @@ LEGS = {
 
 
 def moved(p, q, y0):
-    k, t, dx, y = q
-    return (p[0] + dx, y + (p[1] - y0) * k, p[2] * k) + tuple(r * t for r in p[3:])
+    k, t, dx, y, up = (*q, 0)[:5]  # up: thick toes on short legs would reach into the ground
+    return (p[0] + dx, y + (p[1] - y0) * k, p[2] * k + up) + tuple(r * t for r in p[3:])
 
 
 def flat(p, name):
@@ -35,7 +35,7 @@ def legs(F, name, paws=True, claws="coal"):
         if paws:
             x, y, _ = moved((.160, -.220 if y0 < 0 else .375, 0), q, y0)
             r = .026 * t * k ** .5
-            out += [(a, d, bones[3], r) for a, d in toes(F, x, y, r * 2, bones[3], r, .098 * k * t ** .5)]
+            out += [(a, d, bones[3], r) for a, d in toes(F, x, y, r * 2 + (q[4] if len(q) > 4 else 0), bones[3], r, .098 * k * t ** .5)]
     return out
 
 
