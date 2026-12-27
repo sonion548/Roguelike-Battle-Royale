@@ -1,6 +1,6 @@
 """Building blocks all beasts share. Rules (critic, beast-models-r1): plates overlap by a third or stay 2 cm apart and never cross a joint; teeth, claws and horns
 start 2 cm inside; both eyes can be seen from the front; 60% quiet skin, 30% middle shapes, 10% accents; glow only for the eyes and the one idea of the animal."""
-from flesh import Flesh, V, np, math, kit, grow  # noqa: F401
+from flesh import Flesh, V, np, math, kit, grow, even  # noqa: F401
 from kit import Geo, sweep, hull, ball, lerp  # noqa: F401
 
 S, C, TAU = math.sin, math.cos, math.tau
@@ -32,7 +32,7 @@ def block(b, pts, color, w, side=0, under=None, **k):
     b.add(g, color, w, **k)
 
 
-def plate(b, p, n, d, L, W, T, color, w, edge=None, shade=.45, lift=.18, off=.0, name="plate"):
+def plate(b, p, n, d, L, W, T, color, w, edge=None, shade=.45, lift=.18, off=.0, name="plate", sink=.0):
     """A keeled plate on the skin: p = its root, n = away from the skin, d = where it points, off = height above the skin."""
     n = V(n).normalized()
     d = (V(d) - n * V(d).dot(n)).normalized()
@@ -43,8 +43,8 @@ def plate(b, p, n, d, L, W, T, color, w, edge=None, shade=.45, lift=.18, off=.0,
 
     def body(k, t, dn):
         o = p + n * dn
-        return drop(hull([o + x * W * .36 * k, o - x * W * .36 * k, o + d * L * .45 + x * W * .5 * k, o + d * L * .45 - x * W * .5 * k, o + d * L * (.5 + .5 * k), o + n * t * .9, o + d * L * .48 + n * t * 1.2, o - n * T * .9,
-                          o + d * L * .45 - n * T * 1.0, o + d * L * .85 - n * T * .6]), n, -.35)
+        return drop(hull([o + x * W * .36 * k, o - x * W * .36 * k, o + d * L * .45 + x * W * .5 * k, o + d * L * .45 - x * W * .5 * k, o + d * L * (.5 + .5 * k), o + n * t * .9, o + d * L * .48 + n * t * 1.2, o - n * (T * .9 + sink),
+                          o + d * L * .45 - n * (T + sink), o + x * W * .4 - n * sink, o - x * W * .4 - n * sink, o + d * L * .5 + x * W * .5 - n * sink, o + d * L * .5 - x * W * .5 - n * sink, o + d * L * .92 - n * (T * .6 + sink)]), n, -.35)
     if edge:
         b.add(body(1.0, T * .5, 0), edge, w, shade=shade + .04, angle=14, name=name)
         b.add(body(.78, T * .75, T * .38), color, w, shade=shade, angle=14, name=name)
@@ -52,8 +52,10 @@ def plate(b, p, n, d, L, W, T, color, w, edge=None, shade=.45, lift=.18, off=.0,
         b.add(body(1.0, T, 0), color, w, shade=shade, angle=14, name=name)
 
 
-def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="plate", drop_=False):
-    """A plate moulded on the body from a to z (points (y, z) beside the animal): every corner lies on the skin, so no light shows behind it."""
+def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="plate", drop_=False, wrap=None, on=None, sink=.018):
+    """A plate moulded on the body from a to z (points (y, z) beside the animal): every corner lies on the skin, so no light shows behind it.
+    wrap = (x, y, r): it bends round an upright axis there, like a sleeve round a shoulder of radius r.
+    on = fn(point, side) giving point and normal of another surface to lie on, e.g. only the trunk without the legs."""
     A, Z = V((0, *a)), V((0, *z))
     d = Z - A
     t = V((0, -d.z, d.y)).normalized()
@@ -64,19 +66,27 @@ def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="
         for u, q in out:
             u = .47 + (u - .47) * k
             o = A + d * u + t * W * q * k
-            p, n = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
+            p, n, x = ray(o)
             assert side * p.x > .05, f"plate {a} {z} misses its limb"
-            v.append(p + V((side, 0, 0)) * h * .6 + n * h * .4)
+            v.append(p + x * h * .6 + n * h * .4)
         return v
-    r0, r1, r2 = at(1.03, -.016), at(.97, T * .55), at(rim, T)
-    o = A + d * .45
-    p, n = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
+
+    def ray(o):
+        x, c = V((side, 0, 0)), V((0, o.y, o.z))
+        if on:
+            return (*on(o, side), x)
+        if wrap:
+            f = (o.y - wrap[1]) / wrap[2]
+            x, c = V((side * C(f), S(f), 0)), V((side * wrap[0], wrap[1], o.z))
+        return (*F.hit(c + x * .9, -x), x)
+    r0, r1, r2, r3 = at(1.03, -sink), at(.97, T * .55), at(rim, T), at(rim * .5, T * 1.25)
+    p, n, x = ray(A + d * .45)
     m = len(out)
     fl = (lambda q: q) if side > 0 else (lambda q: q[::-1])
     ring = lambda i: (i, (i + 1) % m, m + (i + 1) % m, m + i)  # noqa: E731
     # the winding follows the outline; turn it if the first face looks inwards
     g = Geo(r0 + r1 + r2, [ring(i) for i in range(m)] + [tuple(m + k for k in ring(i)) for i in range(m)])
-    c = Geo(r2 + [p + V((side, 0, 0)) * T * 1.35], [(i, (i + 1) % m, m) for i in range(m)])
+    c = Geo(r2 + r3 + [p + x * T * 1.35], [ring(i) for i in range(m)] + [(m + i, m + (i + 1) % m, 2 * m) for i in range(m)])
     q = c.f[0]
     if (c.v[q[1]] - c.v[q[0]]).cross(c.v[q[2]] - c.v[q[0]]).x * side < 0:
         g, c = Geo(g.v, [f[::-1] for f in g.f]), Geo(c.v, [f[::-1] for f in c.f])
@@ -120,14 +130,15 @@ def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1)
     m = kit.frame(V(p), n, V(up).cross(n)) @ kit.Matrix.Rotation(math.radians(tilt), 4, "Z") if hasattr(kit, "Matrix") else kit.frame(V(p), n, V(up).cross(n))
     out = [(-.5, .04), (-.28, .30), (.02, .42), (.32, .34), (.5, .12), (.26, -.30), (-.08, -.44), (-.36, -.26)]
 
-    def disc(k, z0, dome, pts=out):
-        v = [V((x * w * k, y * h * k, z0)) for x, y in pts] + [V((0, 0, z0 + dome))]
-        return Geo(v, [(i, (i + 1) % len(pts), len(pts)) for i in range(len(pts))])
+    def disc(k, z0, dome, pts=out, deep=.010):  # deep: how far its edge goes on into the head, so nothing stands off
+        m = len(pts)
+        v = [V((x * w * k, y * h * k, z0)) for x, y in pts] + [V((0, 0, z0 + dome))] + [V((x * w * k, y * h * k, z0 - deep)) for x, y in pts]
+        return Geo(v, [(i, (i + 1) % m, m) for i in range(m)] + [((i + 1) % m, i, m + 1 + i, m + 1 + (i + 1) % m) for i in range(m)])
     a = dict(mirror=True, ao=0, occlude=False, name="eye")
-    b.add(disc(1.30, 0, .010).xf(m), rim, bone, shade=.22, angle=60, **a)
+    b.add(disc(1.30, 0, .010, deep=.050).xf(m), rim, bone, shade=.22, angle=60, **a)
     b.add(disc(1.0, .008, .018).xf(m), color, bone, shade=.60, angle=60, **a)
     b.add(disc(1.0, .0245, .004, [(0, .46), (.075, .10), (.06, -.18), (0, -.42), (-.06, -.18), (-.075, .10)]).xf(m), slit, bone, shade=.12, angle=60, **a)
-    b.add(disc(1.0, .031, .002, [(.10, .30), (.17, .20), (.10, .10), (.03, .20)]).xf(m), "e_white", bone, angle=60, **a)
+    b.add(disc(1.0, .031, .002, [(.10, .30), (.17, .20), (.10, .10), (.03, .20)], deep=.022).xf(m), "e_white", bone, angle=60, **a)
 
 
 def fang(b, x, y, z, L, r, bone, up=False, out=.0, color="bone", lean=0.0, sink=.025):
@@ -142,17 +153,40 @@ def claw(b, p, d, L, r, color, bone, mirror=True):
     b.add(sweep([p - d * r * 1.6, p + d * L * .45 + V((0, 0, r * .35)), V((p.x + d.x * L, p.y + d.y * L, .006))], [(r, r * 1.1), (r * .80, r * .90), (.002, .002)], n=5, up=(0, 0, 1)), color, bone, mirror=mirror, shade=.55, angle=16, name="claw")
 
 
-def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest"):
-    """Arm (Wing1), forearm (Wing2), four fingers (Wing3) that can fold. The skin hangs a little below the bones; only its rim is bright."""
+def sheet(P, faces, tags, thick, up):
+    """One closed skin: P = corner points, faces = quads or triangles over them, tags = colour of each face. Faces that share corners stay welded, only the outer edge gets a side."""
+    fs = []
+    for f in faces:
+        f = [k for n, k in enumerate(f) if k != f[n - 1]]
+        fs.append(f)
+    N = [V() for _ in P]
+    nor = lambda f: (P[f[1]] - P[f[0]]).cross(P[f[2]] - P[f[0]]) + ((P[f[2]] - P[f[0]]).cross(P[f[3]] - P[f[0]]) if len(f) > 3 else V())  # noqa: E731
+    if sum((nor(f) for f in fs), V()).dot(V(up)) < 0:
+        fs = [f[::-1] for f in fs]
+    for f in fs:
+        for k in f:
+            N[k] += nor(f).normalized()
+    n = len(P)
+    v = [p + q.normalized() * thick / 2 for p, q in zip(P, N)] + [p - q.normalized() * thick / 2 for p, q in zip(P, N)]
+    edges = {(f[k - 1], f[k]): t for f, t in zip(fs, tags) for k in range(len(f))}
+    rim = [(e, t) for e, t in edges.items() if (e[1], e[0]) not in edges]
+    out = [tuple(f) for f in fs] + [tuple(k + n for k in f[::-1]) for f in fs] + [(b, a, a + n, b + n) for (a, b), _ in rim]
+    return Geo(v, out, list(tags) + [t + "under" for t in tags] + [t for _, t in rim])
+
+
+def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", trim=.048):
+    """Arm (Wing1), forearm (Wing2) and four fingers with a bone each (Wing3a to Wing3d) that fold like a fan. The skin is one welded sheet:
+    it hangs a little below the bones, grows out of the flank along its whole inner edge, and only a thin strip along its rear edge is bright."""
     b, k = F.b, span
     s0, root = V(s0), V(root)
     el, wr = s0 + V((.27, .22, .28)) * k, s0 + V((.48, .0, .62)) * k
     tips = [wr + V(d) * k for d in ((.62, .04, .36), (.80, .40, .04), (.62, .68, -.28), (.27, .72, -.48))]
-    W1, W2, W3 = "LeftWing1", "LeftWing2", "LeftWing3"
+    W1, W2, W3 = "LeftWing1", "LeftWing2", ["LeftWing3" + c for c in "abcd"]
+    F.b.joints = dict(getattr(F.b, "joints", {}), wing=(s0, el, wr, tips))
 
     def add(g, c, w, **q):
         b.add(g, c, w, mirror=True, angle=q.pop("angle", 14), name="wing", **q)
-    add(sweep([s0 - V((.07, 0, .05)), s0.lerp(el, .40) + V((0, .02, .02)), el], [(.128, .138), (.084, .090), (.054, .056)], n=6), bone, W1, shade=.46)
+    add(sweep([s0 - V((.02, 0, .02)), s0.lerp(el, .40) + V((0, .01, .01)), el], [(.092, .100), (.074, .080), (.054, .056)], n=6), bone, W1, shade=.46)
     add(sweep([el, el.lerp(wr, .45) + V((0, -.03, 0)), wr], [(.056, .056), (.050, .052), (.044, .044)], n=6), bone, W2, shade=.46)
     add(ball(.060, .060, .060, 6, 4).move(*wr), joint, W2, shade=.5)
     add(sweep([wr + V((0, .02, 0)), wr + V((.0, -.09, .09)) * k, wr + V((.04, -.18, .05)) * k], [(.036, .036), (.025, .025), (.001, .001)], n=5), tip, W2, shade=.56)
@@ -160,44 +194,100 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest"):
     def finger(t, u):
         m = wr.lerp(t, .5) + V((0, -.04, .11)) * k
         return wr * (1 - u) ** 2 + m * 2 * u * (1 - u) + t * u * u
-    for t in tips:
-        add(sweep([finger(t, u) for u in (0, .30, .62, .88)], [(.034, .034), (.027, .027), (.019, .019), (.012, .012)], n=5), bone, W3, shade=.46)
+    for t, w in zip(tips, W3):
+        add(sweep([finger(t, u) for u in (0, .30, .62, .88)], [(.034, .034), (.027, .027), (.019, .019), (.012, .012)], n=5), bone, w, shade=.46)
         e, d = finger(t, .86), (finger(t, 1) - finger(t, .85)).normalized()
-        add(sweep([e, e + d * .06 * k, e + d * .15 * k + V((0, 0, -.02))], [(.0135, .0135), (.0115, .0115), (.001, .001)], n=5), tip, W3, shade=.56)
-    lines = [lambda u, t=t: finger(t, u) for t in tips] + [lambda u: wr.lerp(el, min(1, u * 1.6)) if u < .625 else el.lerp(root, (u - .625) / .375)]
+        add(sweep([e, e + d * .06 * k, e + d * .15 * k + V((0, 0, -.02))], [(.0135, .0135), (.0115, .0115), (.001, .001)], n=5), tip, w, shade=.56)
+
+    P, W, key, faces, tags = [], [], {}, [], []
+
+    def corner(p, w):
+        q = tuple(round(x, 4) for x in p)
+        if q not in key:
+            key[q] = len(P)
+            P.append(p)
+            W.append(w)
+        return key[q]
     low = V((.3, .5, -.8)).normalized() * .034
+    nu, R = 3, 5  # columns between two fingers; rows from wrist to rear edge, the last one is the bright trim
+    ends = (.92, 1.0)  # where the trim starts on the line from elbow to flank
+    side = [(wr, {W2: 1}), (wr.lerp(el, .5) + low, {W2: 1}), (el + low, {W1: .5, W2: .5})]  # the edge both parts of the skin share: wrist, elbow, flank
+    for q in (.5, ends[0], ends[1]):
+        body = F.weight(root)
+        side.append((el.lerp(root, q) + low * min(1, (1 - q) * 3), {**{n: x * q ** .7 for n, x in body.items()}, W1: 1 - q ** .7}))
+    grid = []
     for i in range(4):
-        A, B = lines[i], lines[i + 1]
-
-        def memb(u, v, A=A, B=B, i=i):
-            v = v * .90
-            p = A(v).lerp(B(v), u)
+        for c in range(nu + (i == 3)):
+            u, col = c / nu, []
             sag = S(math.pi * u)
-            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.075)) * sag * min(1, v * 1.3) + low * min(1, v * 4, max(0, (.9 - v) / .3)) * (min(1, .25 + u * 1.5) if i == 0 else 1)
-        rim = 1 - .070 / max(.2, (A(.9) - A(0)).length)
 
-        def wt(p, last=i == 3):
-            if not last:
-                return W3
-            t = max(0, min(1, ((p - el).length) / max(1e-6, (wr - el).length)))
-            q = max(0, min(1, (p - root).length / .30))
-            return {W3: max(.01, t * q * .8), W2: max(.01, (1 - t) * q), chest: max(.01, 1 - q)}
-        add(kit.patch(lambda u, v: memb(u, v * rim), 3, 4, .010, 0, out=(-.3, -.5, .8)), inner, wt, shade=.26 + .05 * (i % 2), angle=10)
-        add(kit.patch(lambda u, v: memb(u, rim + (1 - rim) * v), 3, 1, .010, 0, out=(-.3, -.5, .8)), outer, wt, shade=.46, angle=10)
+            def at(v):
+                A = finger(tips[i], v * .9) + low * min(1, v * 4, (1.0 - v) * 3)
+                if i < 3:
+                    B = finger(tips[i + 1], v * .9) + low * min(1, v * 4, (1.0 - v) * 3)
+                else:
+                    x = v * R if v <= .8 else 4 + (v - rim) / (1 - rim) if v > rim else 3 + (v - .75) / max(.01, rim - .75)
+                    x = max(0, min(R, v / .25 if v <= .75 else x))
+                    B = side[int(min(R - 1, x))][0].lerp(side[int(min(R - 1, x)) + 1][0], x - int(min(R - 1, x)))
+                p = A.lerp(B, u)
+                return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.075)) * sag * min(1, v * 1.3)
+            rim = .95
+            rim = 1 - trim / max(.2, (at(1) - wr).length)
+            for r, v in enumerate((0, .25, .5, .75, rim, 1)):
+                if r == 0:
+                    col.append(corner(wr, {W2: 1}))
+                elif i == 3 and c == nu:
+                    col.append(corner(*side[r]))
+                else:
+                    o = {W3[i + 1]: 1} if i < 3 else side[r][1]
+                    w = {W3[i]: 1 - u}
+                    for n, x in o.items():
+                        w[n] = w.get(n, 0) + u * x
+                    q = at(v)
+                    if r == 4:  # the strip keeps its width where the skin sags between two fingers
+                        q = at(1) + (at(.75) - at(1)).normalized() * trim
+                    col.append(corner(q, w))
+            grid.append(col)
+    for A, B in zip(grid, grid[1:]):
+        for r in range(R):
+            faces.append((A[r], A[r + 1], B[r + 1], B[r]))
+            tags.append("trim" if r == R - 1 else "")
+
     def flank(v):
         """The skin grows out of the flank: its inner edge runs along the body, 1.5 cm deep."""
         o = s0.lerp(root, v)
         p, n = F.hit((.9, o.y, o.z), (-1, 0, 0))
         return (p - n * .015) if v > .12 else o.lerp(p, v / .12 * .9)
-
-    def arm(u, v):
-        e = max(0, 1 - u / .35)
-        q = s0.lerp(el, u).lerp(root.lerp(el, u * .999), v) + V((0, 0, -.05)) * S(math.pi * u) * S(math.pi * v) + low * min(1, u * 4) * (1 - e)
-        return q.lerp(flank(v), e) if e else q
-
-    def aw(p):
-        return {W1: max(.02, min(1, (p - root).length / .35)), chest: max(.02, 1 - (p - root).length / .35)}
-    add(kit.patch(arm, 4, 4, .010, 0, out=(-.3, -.5, .8)), inner, aw, shade=.26, angle=10)
+    rows = []
+    for q, line in ((0, 2), (.5, 3), (ends[0], 4), (1, 5)):  # from the elbow in to the body
+        row = []
+        for m in range(5):
+            v = m / 4
+            if v == 1 or q == 0:
+                row.append(corner(*side[line]))
+                continue
+            u = 1 - q
+            p = s0.lerp(el, u).lerp(root.lerp(el, u), v) + V((0, 0, -.05)) * S(math.pi * u) * S(math.pi * v) + low * min(1, u * 3)
+            e = max(0, 1 - u / .35)
+            p = p.lerp(flank(v), e)
+            w = {n: x * q ** .7 for n, x in F.weight(flank(v)).items()}
+            w[W1] = w.get(W1, 0) + 1 - q ** .7
+            row.append(corner(p, w))
+        rows.append(row)
+    for A, B in zip(rows, rows[1:]):
+        for m in range(4):
+            faces.append((A[m], A[m + 1], B[m + 1], B[m]))
+            tags.append("")
+    keep = [n for n, f in enumerate(faces) if len(set(f)) > 2]
+    faces, tags = [faces[n] for n in keep], [tags[n] for n in keep]
+    # both parts must be wound the same way round: turn the arm part if it uses a shared edge in the same direction
+    fan = 4 * nu * R - sum(1 for n in range(4 * nu * R) if n not in keep)
+    e = {(f[k - 1], f[k]) for f in faces[:fan] for k in range(len(f))}
+    if any((f[k - 1], f[k]) in e for f in faces[fan:] for k in range(len(f)) if f[k - 1] != f[k]):
+        faces[fan:] = [f[::-1] for f in faces[fan:]]
+    g = sheet(P, faces, tags, .012, (-.3, -.5, .8))
+    look = {tuple(p): w for p, w in zip(g.v, W + W)}
+    add(g, {"": inner, "under": inner, "trim": outer, "trimunder": outer}, lambda p: look[tuple(p)], shade={"": .28, "under": .20, "trim": .46, "trimunder": .40}, angle=10)
 
 
 def vent(F, y, z, d, u, L, w, hot, dark):

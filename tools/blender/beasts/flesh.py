@@ -117,7 +117,7 @@ class Flesh:
         c = (n[0] - 1) // 2
         D[:c] = D[:c:-1]
         verts, faces = nets(D, lo, cell)
-        verts, faces = unfold(*reduce(verts, faces, tris, dense))
+        verts, faces = halves(*unfold(*reduce(verts, faces, tris, dense)))
         self.v, self.f, self.tag = verts, faces, [""] * len(faces)
         self._tree()
         return self
@@ -224,6 +224,9 @@ class Flesh:
 
     def put(self, colors, shade=.45, angle=38, grad=("z", -.12, .10), name="body", **k):
         """Hands the finished skin to the builder."""
+        names = sorted(set(self.tag))
+        self.v, self.f, t = halves(self.v, self.f, [names.index(q) for q in self.tag])
+        self.tag = [names[q] for q in t]
         keys = [tuple(round(float(c), 6) for c in p) for p in self.v]
         look = dict(zip(keys, self.shares(self.v)))
         g = Geo([V(p) for p in self.v], [tuple(int(i) for i in q) for q in self.f], list(self.tag))
@@ -298,16 +301,49 @@ def reduce(verts, quads, tris, dense=None):
     return out
 
 
+def halves(verts, tris, tags=None):
+    """Keeps the left half and mirrors it, welded along the middle: left and right are the same to the last corner."""
+    import bmesh
+    bm = bmesh.new()
+    vs = [bm.verts.new((0 if abs(p[0]) < .006 else p[0], p[1], p[2])) for p in verts]
+    for n, t in enumerate(tris):
+        if len({int(i) for i in t}) == 3:
+            bm.faces.new([vs[int(i)] for i in t]).material_index = tags[n] if tags else 0
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-6, plane_co=(0, 0, 0), plane_no=(1, 0, 0), clear_inner=True)
+    for v in bm.verts:
+        if abs(v.co.x) < 1e-5:
+            v.co.x = 0
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.co.x == 0 for v in f.verts)], context="FACES")
+    fins = {e.link_faces[0] for e in bm.edges if len(e.link_faces) == 1 and max(v.co.x for v in e.verts) > 0}  # a stray triangle standing on the skin beside the middle line
+    bmesh.ops.delete(bm, geom=list(fins), context="FACES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    bm.verts.index_update()
+    P = [v.co.copy() for v in bm.verts]
+    F = [tuple(v.index for v in f.verts) for f in bm.faces]
+    M = [f.material_index for f in bm.faces]
+    bm.free()
+    other = {}
+    for i in range(len(P)):
+        if P[i].x == 0:
+            other[i] = i
+        else:
+            other[i] = len(P)
+            P.append(V((-P[i].x, P[i].y, P[i].z)))
+    out = np.array([tuple(p) for p in P]), F + [tuple(other[i] for i in reversed(f)) for f in F]
+    return (*out, M + M) if tags else out
+
+
 def unfold(verts, tris, limit=-.05, rounds=14):
     """Decimation leaves small creases where a face lies folded over its neighbour. Takes the corner of the smallest face out and closes the hole; the shape stays."""
     import bmesh
+    from collections import Counter
+    twice = Counter(tuple(sorted(int(i) for i in t)) for t in tris)  # two faces on the same corners are a flap without thickness: both go
     bm = bmesh.new()
     vs = [bm.verts.new(p) for p in verts]
     for t in tris:
-        try:
+        if twice[tuple(sorted(int(i) for i in t))] == 1:
             bm.faces.new([vs[i] for i in t])
-        except ValueError:
-            pass
 
     def folds(x):
         return [e for e in bm.edges if len(e.link_faces) == 2 and e.link_faces[0].normal.dot(e.link_faces[1].normal) < x]
@@ -343,3 +379,31 @@ def grow(b, bones, at, k):
         x = sum(w.get(n, 0) for n in bones)
         if x:
             b.v[i] = p + (p - at) * (k - 1) * x
+
+
+def even(b, near=.03):
+    """Makes the right side the exact mirror image of the left: parts that were built once per side are copied over."""
+    span = []
+    for _, a, z in b.parts:
+        k = sorted({i for f in b.f[a:z] for i in f})
+        span.append((k, min((b.v[i].x for i in k), default=0), max((b.v[i].x for i in k), default=0), z - a))
+    used = set()
+    for n, (k, lo, hi, m) in enumerate(span):
+        if lo < -.001 or hi < .01 or not k:
+            continue
+        for q in range(n + 1, len(span)):
+            K, l2, h2, m2 = span[q]
+            c, C = sum((b.v[i] for i in k), V()) / len(k), sum((b.v[i] for i in K), V()) / max(1, len(K))
+            if q in used or len(K) != len(k) or m2 != m or h2 > .001 or b.parts[q][0] != b.parts[n][0] or (V((-c.x, c.y, c.z)) - C).length > near:
+                continue
+            used.add(q)
+            to = dict(zip(k, K))
+            for i, j in to.items():
+                b.v[j] = V((-b.v[i].x, b.v[i].y, b.v[i].z))
+                b.w[j] = {kit.swap_side(x): w for x, w in b.w[i].items()}
+                b.vsh[j] = b.vsh[i]
+            a, A = b.parts[n][1], b.parts[q][1]
+            for f in range(m):
+                b.f[A + f] = tuple(to[i] for i in reversed(b.f[a + f]))
+                b.col[A + f], b.sh[A + f] = b.col[a + f], b.sh[a + f]
+            break

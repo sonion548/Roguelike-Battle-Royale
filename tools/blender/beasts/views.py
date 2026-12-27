@@ -42,7 +42,7 @@ me.from_pydata(g.v, [], g.f)
 bpy.context.scene.collection.objects.link(bpy.data.objects.new("F", me))
 stage.lights()
 bpy.context.scene.render.threads = 2
-stage.setup_render(px, px, 14)
+stage.setup_render(px, px, int(opt.get("n", 14)))
 c = V((0, (lo[1] + hi[1]) / 2, hi[2] / 2))
 w = max(hi[0] - lo[0], hi[1] - lo[1]) * 1.06
 r = 9
