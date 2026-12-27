@@ -72,7 +72,7 @@ Shader "Game/Fx"
                     half n = GameNoise(i.positionWS.xz * 2.2) * 0.6 + GameNoise(i.positionWS.xz * 5.3) * 0.4;
                     half rim = max(smoothstep(0.085 + 0.05 * n, 0.065 + 0.05 * n, side), smoothstep(0.07 + 0.07 * n, 0.05 + 0.07 * n, front)) * smoothstep(0.05, 0.2, i.uv.y);
                     half hot = smoothstep(0.35, 0.65, n + 0.35 * i.uv.y - 0.15);
-                    half3 rgb = lerp(half3(0.26, 0.04, 0.01), half3(0.85, 0.24, 0.02), hot);
+                    half3 rgb = lerp(half3(0.16, 0.03, 0.02), half3(0.52, 0.09, 0.01), hot);
                     rgb = lerp(rgb, half3(1.0, 0.56, 0.04), rim);
                     return half4(rgb * _Boost, saturate(i.color.a * 2.0) * max(rim, smoothstep(0.0, 0.3, i.uv.y) * 0.72));
                 }
@@ -109,6 +109,7 @@ Shader "Game/Fx"
                     }
                     half3 rgb = lerp(half3(0.86, 0.14, 0.03), half3(1.0, 0.42, 0.04), smoothstep(0.24, 0.30, best));
                     rgb = lerp(rgb, half3(1.0, 0.62, 0.05), smoothstep(0.66, 0.72, best));
+                    rgb = lerp(half3(0.45, 0.07, 0.01), rgb, smoothstep(0.05, 0.42, y)); // dark feet, so that one flame stands out from the next
                     return half4(rgb * _Boost, smoothstep(0.02, 0.08, best - (GameNoise(float2(x * 6.0, seed)) * 0.5 + 0.1) * saturate(1.0 - y * 5.0)) * smoothstep(0.0, 0.1, y) * saturate(i.color.a * 3.0));
                 }
                 else if (_Shape > 6.5)

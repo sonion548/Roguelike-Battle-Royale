@@ -1,0 +1,73 @@
+{
+ "batch": "beastcaller",
+ "round": 36,
+ "items": [
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.4,
+    "style": 8.1,
+    "states": 8.5,
+    "accessibility": 8.5
+   },
+   "benchmark": "Ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic42/abilities.png (enlarged 3x and reduced to 44 px)"
+   ],
+   "good": "A long-snouted digger with a clawed paw in front of a mound: solid silhouette, bold cut-outs, same family as its neighbours, holds up at 44 px.",
+   "improve": [
+    "clarity/style: the neck ends in a ruler-straight cut that floats above the mound, so it reads as a bust on a stand and not as an animal in a hole. Let the body run down behind the front lip of the mound, with only a thin dark line between them.",
+    "clarity: the paw is a ball with three thin spikes and reads as a small sun or a squid. Make it a broad shovel hand with four short thick claws pointing down into the earth, joined to the body by a short arm.",
+    "hierarchy: the single tilted square at the top left is a stray mark. Use two or three clods thrown up from the claws, or leave it out."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.4,
+    "style": 8.1,
+    "performance": 8.2
+   },
+   "benchmark": "Skill effects of a polished stylised browser or console hero game: shape, direction and reach read at a glance in a fight.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic42/fx/cone_fire_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Cone, Flames, Tuft",
+    "unity/Assets/Shaders/Fx.shader shapes 8 and 10",
+    "shared/data/characters/cinder.js:43 (cooldown 0.2 s, arc 40, range 10)"
+   ],
+   "good": "Unmistakably fire; the rim shows the exact 40 degree reach and lies on the slope; flames of different heights with a tall one in the middle.",
+   "improve": [
+    "style/impact: inside the fan flames, ground and rim are nearly the same yellow-orange, so the near half melts into one flat patch. Keep the ground dark red-brown and darken the foot of every flame, so that each tongue stands out.",
+    "impact: it looks like a burning flower bed, not a breath: the flames stand upright and nothing visibly leaves the hand. Lean them 30 to 40 degrees outwards along the cone and show the jet from the hand clearly.",
+    "style: the rim is a hard flat band with a needle-sharp far corner. Round the corners and break the band up under the flames.",
+    "performance: the ability fires every 0.2 s but each layer lives 0.5 s, so two or three full sets of 13 blended plates and a fan overlap, each with new random sizes and mirroring. Keep one set alive while the button is held, or shorten the life to about 0.25 s, and derive the size from the index."
+   ]
+  },
+  {
+   "id": "effect/pull",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.9,
+    "readability": 8.2,
+    "style": 8.0,
+    "performance": 8.8
+   },
+   "benchmark": "Skill effects of a polished stylised browser or console hero game: shape, direction and reach read at a glance in a fight.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic42/fx/pull_18.png (also enlarged; debug direction, away from the player)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Haul, Tether",
+    "unity/Assets/Scripts/Fx/BeamPool.cs Apply, Growing"
+   ],
+   "good": "Direction is clear from the arrowheads, the dark rim separates it from grass, and the dust marks where the target is torn loose. Few draws.",
+   "improve": [
+    "style/readability: the cord snakes in an S while the heads are placed and turned along the straight line, so the middle head hangs beside the cord like a flag. Put each head on the curve and turn it to the local direction, or make the cord straight.",
+    "impact: the wave dies away with k squared over the 0.5 s life, so the cord is still slack while the pull happens. Let it go straight within the first 0.1 to 0.15 s and add a short bright snap where it grips the target.",
+    "impact: the width curve Growing runs from 0.4 at the target to 1 at the caster, so the grip is the thinnest part. Turn it round (thick at the target) and make the cord about 30% thicker."
+   ]
+  }
+ ]
+}
