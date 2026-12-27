@@ -14,8 +14,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.GameAssets
   models:
   - group: beasts
+    id: bone_dragon
+    prefab: {fileID: 3542748055005725360, guid: b3dd3aa102ef609ff9aea2eae9466431, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: bristle_boar
     prefab: {fileID: 2149884814119874370, guid: a24e5028fa6f3cdf9ade563db2a7e345, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: club_tail
+    prefab: {fileID: 7044249137079759589, guid: 900dc6ec22381089f87bacc1c859a7e1, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: comet_pegasus
+    prefab: {fileID: 5520564423300681471, guid: 8b3ca7ec2fe49bb05891a0bc0a3e2cab, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: crag_wing
+    prefab: {fileID: 4828362871143798387, guid: 777f2cab4958adb0f8a1a2b0f09fb597, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: dawn_phoenix
+    prefab: {fileID: 4492300638628731876, guid: 552c2d8678f5c950d8dcacb79cd79f55, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 1
@@ -42,8 +77,36 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: frost_wyvern
+    prefab: {fileID: 4337639286534742266, guid: b8a527a57311ae9a48e740cbbe472372, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: glass_raptor
     prefab: {fileID: 1949588238992679845, guid: 4d30d280bd7f1b571979e77d868b3220, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: harpies
+    prefab: {fileID: 6792499879007579236, guid: a6c823babec3deadf9a2661c14fe50c4, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: hydra
+    prefab: {fileID: 3207281854374011003, guid: 55eadb8e964c7d3daa8fac62714b7d81, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: lantern_moth
+    prefab: {fileID: 4219657190050320403, guid: df868ebee40f7c97e9c758d44676f70e, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 1
@@ -70,6 +133,13 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: mist_kelpie
+    prefab: {fileID: 7622496548254884232, guid: 936bb32b87b40baeb9133820f24a1bab, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: moss_toad
     prefab: {fileID: 4077048744138729716, guid: abb10fe9d2b484ba18afc3aceafcfb2a, type: 3}
     mesh: {fileID: 0}
@@ -84,8 +154,36 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: mud_hog
+    prefab: {fileID: 7081669131173628370, guid: 4c5d3e7a27bb52eefa3f651e9ae51f3f, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: nettle_bees
+    prefab: {fileID: 7356818366657871603, guid: deac6bde4620b2c3e8f0958d2972a845, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 0
+  - group: beasts
     id: nine_tails
     prefab: {fileID: 869020129898438503, guid: 39df0dd2bbbd8b553af69272ea589d18, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: old_mountain
+    prefab: {fileID: 2920574405745767784, guid: 6209cd8d3b56fa61684e71b3e6a045de, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: plateback
+    prefab: {fileID: 8482148563048864001, guid: 5219f22a0728ccb7093f6e7ec650acef, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 1
@@ -105,8 +203,57 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: shell_crab
+    prefab: {fileID: 473137129315342671, guid: caf27299259c08e9496e1fb6980b9d7a, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 0
+  - group: beasts
+    id: sky_dragon
+    prefab: {fileID: 3565626567185673741, guid: 50696cea4bad9650eaf38399dc903cc0, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: snap_mole
+    prefab: {fileID: 2509796645986862082, guid: c25b868f06081c4d2855ae4f7f2a3c3b, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: starling_cloud
+    prefab: {fileID: 3907777996656581531, guid: 45b78e9cef7508437864323dfc52ca4a, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 0
+  - group: beasts
+    id: stone_worm
+    prefab: {fileID: 4310423243009026846, guid: e2a659ce460c25614b9b74fc97302170, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 0
+  - group: beasts
+    id: storm_griffin
+    prefab: {fileID: 6929351639860707851, guid: ac289bc259926e1cebaf0b457dd62518, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: stripe_skunk
     prefab: {fileID: 109479249297774135, guid: b06e1828fb0c9413f810f3fd6224943f, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: sun_manticore
+    prefab: {fileID: 2415245517147339556, guid: 7441efa1c599ccab7a916904f72f369a, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 1
@@ -126,8 +273,29 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: twin_adders
+    prefab: {fileID: 6597129259400460832, guid: 8ae8ab5fa72bf860297f7317751cc242, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 0
+  - group: beasts
+    id: tyrant_king
+    prefab: {fileID: 6051152019795705225, guid: 47be58f0e82b6393e936b47e7c7fad2b, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: white_unicorn
     prefab: {fileID: 977060787513657034, guid: 607a75fc26efed89c9a21cb56ac18887, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: wild_aurochs
+    prefab: {fileID: 6914378703731400615, guid: ddebad7b78af696c7b364e119aef7efb, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 1

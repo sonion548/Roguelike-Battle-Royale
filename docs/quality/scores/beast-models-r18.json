@@ -1,0 +1,235 @@
+{
+ "batch": "beast-models",
+ "round": 18,
+ "items": [
+  {
+   "id": "model/white_unicorn",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.5,
+    "color": 8.7,
+    "detail": 8.4,
+    "technical": 8.8
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/white_unicorn_model.png",
+    "check.py white_unicorn",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/white_unicorn_head/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/white_unicorn_body/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/white_unicorn_face/all.png"
+   ],
+   "good": "Horn, arched neck and big two-tone mane read at once; from behind and above the blue mane, tail and rump star separate it from everything else. Clean mesh, 7501 tris.",
+   "improve": [
+    "form: bevel or bend the free ends of the mane locks; the upper white lock by the ear ends in a flat plank edge seen from the front and side.",
+    "color: tint the back and flanks a pale blue-grey (about 10% darker than the legs) so the white facets do not burn out in sunlight.",
+    "detail: from the front the pupils vanish and the eyes look blank; move each slit pupil about 1 cm towards the nose so it shows in the front view.",
+    "technical: move or delete the 3 coinciding tail/mane faces near (-0.15,-0.42,1.42) to avoid flicker."
+   ]
+  },
+  {
+   "id": "model/mist_kelpie",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 7.9,
+    "technical": 8.4
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/mist_kelpie_model.png",
+    "check.py mist_kelpie",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/mist_kelpie_head/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/mist_kelpie_face/all.png"
+   ],
+   "good": "Glowing-ribbed neck sail, fetlock fins, hip fins and kelp tail make an original water horse, readable from every side including the game camera.",
+   "improve": [
+    "silhouette: thicken or fan the neck sail to a double row about 10 cm apart; from straight behind and above it shrinks to one thin line.",
+    "form: straighten the back part of the neck sail; from behind it kinks to one side halfway down.",
+    "color: lighten the kelp tail's upper side slightly or add a cyan vein so the tail is not one flat green from behind.",
+    "detail: the violet upper lid covers half the eye and looks sleepy from the front; raise it about 40% and slope it down to the nose for a fierce look.",
+    "technical: close the 6 open edges at the eye (-0.07,-0.85,1.77) and trim the 8941 tris to about 7500, mostly in ribs and kelp bobbles."
+   ]
+  },
+  {
+   "id": "model/river_otter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.5,
+    "form": 8.2,
+    "color": 8.4,
+    "detail": 7.6,
+    "technical": 8.1
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/river_otter_model.png",
+    "check.py river_otter",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/river_otter_head/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/river_otter_face/all.png"
+   ],
+   "good": "Long low body, thick tapering tail and dark back stripe are clearly an otter from above; small fangs and whiskers give character.",
+   "improve": [
+    "silhouette: thicken the tail root about 20% and broaden the paws 25% so the long body has an accent when seen from above.",
+    "form: the cream cheek tufts are flat slabs standing off the head; split each in 2-3 tapered tufts and sink their front edge into the cheek.",
+    "color: widen the dark back stripe contrast or add a lighter flank band; from behind it is nearly one brown.",
+    "detail: the eyes are bulbs outside the skull, with a yellow sliver and the glint on the lid from the front; sink them 40% and turn iris and pupil 25 degrees forward.",
+    "technical: flip the 40 inside-out eye faces, close the 6 open eye edges, and remove the coinciding ear and body/fur faces."
+   ]
+  },
+  {
+   "id": "model/crag_wing",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.7,
+    "color": 9,
+    "detail": 8.6,
+    "technical": 7
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/crag_wing_model.png",
+    "check.py crag_wing",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/crag_wing_head/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/crag_wing_wing/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/crag_big/crop.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/c.png"
+   ],
+   "good": "Superb outline: long beak, striped crest, clawed fan wings with yellow hem; warm red/cream against blue plates. The best looking of the batch.",
+   "improve": [
+    "form: give the lower beak a slight curve so the gap to the upper beak is even; now it opens like a flat scissor.",
+    "detail: add 1-2 darker blotches or veins per wing panel; the wide panels are plain from above.",
+    "technical: a burnt-black triangle sits on the upper side of BOTH wings beside the outermost yellow hem, visible while flying; fix the buried corner vertex or skip AO there."
+   ]
+  },
+  {
+   "id": "model/sun_manticore",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.2,
+    "form": 8.7,
+    "color": 9,
+    "detail": 8.8,
+    "technical": 7.7
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/sun_manticore_model.png",
+    "check.py sun_manticore",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/sun_manticore_head/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/mant_chip/quarter.png"
+   ],
+   "good": "The longer tail pays off: the high banded hook with yellow bulb and black sting towers over the back and is readable from the game camera. Three-layer flame mane is excellent.",
+   "improve": [
+    "form: thin the tail about 15% towards the bulb; the segments keep nearly the same width up to the tip.",
+    "detail: vary the back stripe with 2-3 notches or darker points; between mane and tail it is one plain red field.",
+    "technical: 3 yellow mane tips float loose, e.g. above the crown at (-0.21,-0.38,1.44); weld them to their tufts. Also seat the 2 loose tooth pieces at (0.04,-0.86,1.32)."
+   ]
+  },
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 7.9,
+    "timing": 8.6,
+    "polish": 7.9
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/sun_manticore_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/sun_manticore.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/b.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/sun_manticore_sheet.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/m2.py: sting against nose per frame"
+   ],
+   "good": "Bounding gallop with real gather and stretch, clear tail wind-up at frames 4-7 and a snappy strike; the roar and proud idle fit the mood.",
+   "improve": [
+    "weight: in the death let the tail fall last and lie on the ground; at the end its bones still hover 31-37 cm above it as a stiff hook.",
+    "readability: at frames 10-12 the sting stops at y -0.90, 0.5 m behind the nose (y -1.44), so it seems to sting its own brow; reach 0.3 m past the nose or strike beside the head.",
+    "timing: hold the hit pose 2 frames longer (10-14) and recover over 6 frames instead of springing up between 12 and 14.",
+    "polish: lift the neck out of the ground in the death (now -7 cm) and lower the feet from 11 cm to the ground."
+   ]
+  },
+  {
+   "id": "animation/snap_mole",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.3,
+    "readability": 8.5,
+    "timing": 8.2,
+    "polish": 7.4
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/snap_mole_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/snap_mole.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/b.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/snap_mole_sheet.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/c.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/a.txt"
+   ],
+   "good": "The ambush bite is funny and clear: crouch, leap with the jaw wide open, belly flop. Paddling run suits a mole.",
+   "improve": [
+    "weight: the death ends balanced on the claws of one stiff paw, chest 16 cm and hips 18 cm up on a 35 cm animal; fold that arm and drop the body to the ground.",
+    "readability: raise the run's body bob to about 4 cm and swing the paws wider; from behind, the frames look almost the same.",
+    "timing: the attack lies nearly frozen from frame 12 to 22; add a head shake or tug with the prey, or cut 5 frames.",
+    "polish: in the last 10 death frames settle turf hat and tail (now 32 cm up) on the ground with one small bounce; keep the jaw above ground at frame 12 (-6 cm)."
+   ]
+  },
+  {
+   "id": "animation/starling_cloud",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.6,
+    "timing": 8.7,
+    "polish": 8.6
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/starling_cloud_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/starling_cloud.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/b.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/starling_cloud_sheet.png"
+   ],
+   "good": "Birds have their own flap phase, the flock ripples in a V, gathers to a spear for the attack, and in the death they tumble down one after another. Perched sit is charming.",
+   "improve": [
+    "weight: let each bird bounce once (5 cm) as it lands in the death; now they stop dead flat.",
+    "readability: send the tip of the spear 0.4 m further forward at frame 10 so the hit stands out from the normal flock.",
+    "timing: spread the return to formation over frames 14-22 bird by bird instead of all together at 14-16.",
+    "polish: in the sit turn 3-4 birds 20-40 degrees and lift tails out of the ground (-3.5 cm); they all stand at one angle."
+   ]
+  },
+  {
+   "id": "animation/old_mountain",
+   "type": "animation",
+   "criteria": {
+    "weight": 7,
+    "readability": 8.6,
+    "timing": 8.6,
+    "polish": 7.1
+   },
+   "benchmark": "stylised low-poly companion pets of top commercial battle royales and hero games (level of quality only)",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/old_mountain_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18/old_mountain.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/b.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/old_mountain_sheet.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/c.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic18_mine/b.txt"
+   ],
+   "good": "Two-fisted slam is excellent: slow rise, hang overhead, drop from 2.5 m to the ground in 4 frames, long recovery. The knuckle run is heavy.",
+   "improve": [
+    "weight: the death ends hanging on one upper arm: chest 57, hips 87, feet 60 cm above the ground. Rotate and lower it until shoulder, hip and leg lie on the ground.",
+    "readability: lean the run 8-10 degrees further forward so it differs more from the walk.",
+    "timing: hold the slam's lowest pose (frames 18-20) one frame longer and let the back trees whip 2 frames later.",
+    "polish: after impact in the death let the boulders settle: legs and top arm drop 3-5 frames after the torso with a 5 cm bounce; now they freeze in the standing pose."
+   ]
+  }
+ ]
+}

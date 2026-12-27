@@ -130,9 +130,9 @@ def river_otter(true=False):
     block(b, [(.034, -.690, .446), (0, -.704, .448), (.036, -.692, .430), (.016, -.704, .414), (0, -.702, .406), (0, -.708, .432), (.030, -.65, .444), (.018, -.65, .41)], "black", "Head", shade=.45, angle=30)
     lips(b, (-.565, .386), (-.666, .376), .062, .038)
     fang(b, .026, -.668, .380, .022, .0070, "Head", out=.003, sink=.008)
-    p, _ = H.hit((.32, -.76, .468), (-.60, .50, 0))
-    n = V((.56, -.81, .18)).normalized()
-    eye(b, p - n * .008, n, .046, .046, 0, "e_gold", "black", round_=.34, lid=COAT, open_=True, disc_=True)
+    p, n = H.hit((.32, -.74, .474), (-.60, .50, 0))
+    n = (n + V((.10, -.45, .05))).normalized()
+    eye(b, p - n * .007, n, .052, .052, 0, "e_gold", "black", round_=.30, disc_=True)
     for s in (1, -1):  # small round cups that lean back
         c, u, w, n = V((s * .080, -.480, .500)), V((s * .85, .30, .10)).normalized(), V((s * .25, .34, .90)).normalized(), V((s * .35, -.85, .30)).normalized()
         for r, d, col, sh in ((.024, .0, COAT, .50), (.015, .006, DARK, .40)):
@@ -142,7 +142,8 @@ def river_otter(true=False):
         for i, (dy, dz) in enumerate(((.02, .03), (.05, .0), (.08, -.03))):
             b.add(sweep([V((s * .060, -.655, .404 - i * .007)), V((s * .125, -.645 + dy * .5, .404 + dz * .6)), V((s * .180, -.620 + dy, .394 + dz))], [(.0045, .0045), (.0035, .0035), (.001, .001)], n=3), "cloth_white", "Head", shade=.7, name="fur")
         p, n = H.hit((s * .3, -.50, .43), (-s, .02, 0))
-        tuft(H, p, n, (s * .3, 1, -.3), .085, .085, .014, PALE, "Head", lift=.18, shade=.48)
+        for dz, L in ((.022, .070), (0, .088), (-.022, .066)):  # three slim locks instead of one slab
+            tuft(H, p + V((0, 0, dz)), n, (s * .3, 1, -.3 + dz * 9), L, .040, .012, PALE, "Head", lift=.14, shade=.48)
     grow(b, ("Head", "Jaw"), (0, -.44, .42), 1.16)
     even(b, .03)
     return b

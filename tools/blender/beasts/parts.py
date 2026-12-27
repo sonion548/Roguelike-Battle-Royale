@@ -175,7 +175,7 @@ def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1)
     m = kit.frame(V(p), n, V(up).cross(n)) @ kit.Matrix.Rotation(math.radians(tilt), 4, "Z") if hasattr(kit, "Matrix") else kit.frame(V(p), n, V(up).cross(n))
     out = [(-.5, .04), (-.28, .30), (.02, .42), (.32, .34), (.5, .12), (.26, -.30), (-.08, -.44), (-.36, -.26)]
     if disc_:  # round like a button: for small heads that bend away behind an almond
-        out = [(.5 * C(TAU * i / 10) * h / w, .5 * S(TAU * i / 10)) for i in range(10)]
+        out = [(.5 * C(TAU * i / 10) * h / w, -.5 * S(TAU * i / 10)) for i in range(10)]
 
     def disc(k, z0, dome, pts=out, deep=.010):  # deep: how far its edge goes on into the head, so nothing stands off
         m = len(pts)
@@ -184,7 +184,7 @@ def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1)
     a = dict(mirror=True, ao=0, occlude=False, name="eye")
     b.add(disc(1.30, 0, .010, deep=.050).xf(m), rim, bone, shade=.22, angle=60, **a)
     b.add(disc(1.0, .008, .018).xf(m), color, bone, shade=.60, angle=60, **a)
-    pupil = [(round_ * C(q) * h / w, round_ * S(q)) for q in (TAU * i / 8 for i in range(8))] if round_ else [(0, .46), (.075, .10), (.06, -.18), (0, -.42), (-.06, -.18), (-.075, .10)]
+    pupil = [(round_ * C(q) * h / w, -round_ * S(q)) for q in (TAU * i / 8 for i in range(8))] if round_ else [(0, .46), (.075, .10), (.06, -.18), (0, -.42), (-.06, -.18), (-.075, .10)]
     b.add(disc(1.0, .0245, .004, pupil).xf(m), slit, bone, shade=.12, angle=60, **a)
     if lid:  # an upper lid over the top quarter: a calm look
         b.add(disc(1.12, .016, .016, [(-.5, .14), (-.46, .30), (-.24, .50), (.04, .60), (.34, .56), (.5, .42), (.44, .38), (.02, .33)] if open_ else [(-.5, .10), (-.46, .30), (-.24, .50), (.04, .58), (.34, .50), (.5, .26), (.46, .14), (.02, .19)]).xf(m), lid, bone, shade=.36, angle=40, **a)
@@ -308,7 +308,8 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", t
                         w[n] = w.get(n, 0) + u * x
                     q = at(v)
                     if r == 4:  # the strip keeps its width where the skin sags between two fingers
-                        q = at(1) + (at(.75) - at(1)).normalized() * trim
+                        d = at(.75) - at(1)
+                        q = at(1) + d.normalized() * min(trim, .7 * d.length)  # never past the row before it: that would fold the skin over
                     col.append(corner(q, w))
             grid.append(col)
     for A, B in zip(grid, grid[1:]):
@@ -350,7 +351,7 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", t
         faces[fan:] = [f[::-1] for f in faces[fan:]]
     g = sheet(P, faces, tags, .012, (-.3, -.5, .8))
     look = {tuple(p): w for p, w in zip(g.v, W + W)}
-    add(g, {"": inner, "under": inner, "trim": outer, "trimunder": outer}, lambda p: look[tuple(p)], shade={"": .28, "under": .20, "trim": .46, "trimunder": .40}, angle=10)
+    add(g, {"": inner, "under": inner, "trim": outer, "trimunder": outer}, lambda p: look[tuple(p)], shade={"": .28, "under": .20, "trim": .46, "trimunder": .40}, angle=10, ao=1.0 if claw != OUTSIDE else .25)
 
 
 def vent(F, y, z, d, u, L, w, hot, dark):

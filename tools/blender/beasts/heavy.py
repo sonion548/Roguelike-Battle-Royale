@@ -605,7 +605,7 @@ def mist_kelpie(true=False):
                 for t in (1, 3):
                     q = pts[t] + V((s * .012, .024 * (-1) ** t, 0))
                     b.add(kit_ball(.017).move(*q), "leaf_lime", F.weight(pts[0]), shade=.54, angle=40, name="tail")
-    b = horse("mist_kelpie", dict(COAT=COAT, SOCK=DEEP, BELLY="scale_teal", NOSE=DEEP, HAIR=KELP, HTIP="leaf_lime", GOLD="crystal_green", EYE="e_teal", LID=DEEP), horn=False, bare=True, wing=wet)
+    b = horse("mist_kelpie", dict(COAT=COAT, SOCK=DEEP, BELLY="scale_teal", NOSE=DEEP, HAIR=KELP, HTIP="leaf_lime", GOLD="crystal_green", EYE="e_teal", LID=None), horn=False, bare=True, wing=wet)
     return b
 
 
