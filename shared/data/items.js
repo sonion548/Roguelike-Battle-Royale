@@ -226,7 +226,7 @@ const list = [
   { id: 'colossus_heart', rarity: 'legendary', name: 'Colossus Heart', desc: '+18% maximum health. Every hit deals extra damage equal to 0.8% of your maximum health.', stats: { hp: 0.18 } },
   { id: 'last_star', rarity: 'legendary', name: 'Last Star', desc: 'Every 15s the last star falls on the strongest enemy within 40m: 600% damage within 6m.' },
   { id: 'moonlit_blade', rarity: 'legendary', name: 'Moonlit Blade', desc: 'Every primary attack throws a crescent at the nearest enemy within 24m for 48% damage.' },
-  { id: 'kings_ransom', rarity: 'legendary', name: "King's Ransom", desc: 'You deal 45% more damage while you have a barrier, and every kill or player brought below half health gives one of 20%. A small one of 10% grows after 6s without being hurt.' },
+  { id: 'kings_ransom', rarity: 'legendary', name: "King's Ransom", desc: 'You deal 35% more damage while you have a barrier, and every kill or player brought below half health gives one of 18%. A small one of 10% grows after 6s without being hurt.' },
   { id: 'clockmakers_eye', rarity: 'legendary', name: "Clockmaker's Eye", desc: '35% chance that using an ability costs no cooldown at all.' },
   { id: 'ocean_in_a_bottle', rarity: 'legendary', name: 'Ocean in a Bottle', desc: 'Your special floods the ground around you: 120% damage per second within 9m for 5s, slowing enemies by 35% and healing you for 3% per second.' },
   { id: 'wrath_engine', rarity: 'legendary', name: 'Wrath Engine', desc: 'Every hit makes you 2.5% stronger for 4s, up to 60%.' },

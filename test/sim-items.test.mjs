@@ -46,7 +46,7 @@ is('pinch_of_salt', 1.14, (m, me, foe) => applyStatus(m, foe, 'bleed', 3, 0.2, m
 is('weathervane', 1.12, (m, me, foe) => { foe.y += 4; });
 is('beetle_case', 1.1, (m, me) => addBarrier(m, me, 30, me));
 is('pearl_divers_knife', 1.3, (m, me, foe) => addBarrier(m, foe, 60, foe));
-is('kings_ransom', 1.45, (m, me) => addBarrier(m, me, 30, me));
+is('kings_ransom', 1.35, (m, me) => addBarrier(m, me, 30, me));
 is('brass_knuckle', 1.15);
 is('long_feather', 1.15, (m, me, foe) => put(m, foe, 0, 30));
 is('last_bell', 1.45, (m, me, foe) => { foe.hp = foe.maxHp * 0.25; });

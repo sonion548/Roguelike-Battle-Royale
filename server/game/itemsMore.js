@@ -748,8 +748,8 @@ export const MORE_HOOKS = {
     cast: (m, p, e, n) => e.slot === 0 && near(m, p, 24, (u) => fly(m, p, 'shadow_bolt', 0.48 * n, u)),
   },
   kings_ransom: {
-    mod: (m, p, u, n) => p.barrier > 1 ? 1 + 0.45 * n : 1,
-    ...kb((m, p, e, n) => shield(m, p, 0.2 * n)),
+    mod: (m, p, u, n) => p.barrier > 1 ? 1 + 0.35 * n : 1,
+    ...kb((m, p, e, n) => shield(m, p, 0.18 * n)),
     second: (m, p, e, n) => m.time - p.lastHurt > 6 && shield(m, p, 0.05, 0.1),
   },
   clockmakers_eye: {
