@@ -1,0 +1,76 @@
+{
+ "batch": "beastcaller",
+ "round": 37,
+ "items": [
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.3,
+    "hierarchy": 8.7,
+    "style": 8.2,
+    "states": 8.5,
+    "accessibility": 8.4
+   },
+   "benchmark": "Ability icons of a well-reviewed hero game: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic44/abilities.png (seen as delivered, enlarged, at 44 px and in grey)"
+   ],
+   "good": "One big animal with an oversized digging claw behind a mound; solid silhouette, strong contrast, same flat style as the row.",
+   "improve": [
+    "clarity: the long level snout with a ball on the end reads as an anteater or a seal at 44 px, and it sits on the earth instead of digging. Shorten the snout about 25%, tilt it down, and let the claws cut into the mound.",
+    "style: the paw is a rounded box with four parallel prongs, like a glove or a fork laid on the chest. Taper it to a wrist and fan the claws, each one curved and of a different length.",
+    "style: a stray dark sliver is left between the paw and the mound, and the mouth is a loose dash inside the jaw. Remove the sliver and cut the mouth in from the edge.",
+    "accessibility: the gaps between the claws nearly close at 44 px; use three claws with gaps about 50% wider. The single tilted square is not readable as earth: use two or three clods beside the claws or none."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.3,
+    "style": 8.0,
+    "performance": 8.4
+   },
+   "benchmark": "Combat effects of a well-reviewed stylised hero game in a browser budget: the action, direction and reach are clear in a quarter of a second.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic44/fx/cone_fire_18.png (whole and enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Cone, Tuft",
+    "unity/Assets/Scripts/Fx/FxMeshes.cs Fan, FanRim",
+    "unity/Assets/Shaders/Fx.shader shapes 8 and 10"
+   ],
+   "good": "Unmistakably fire, with drawn tongues in hard colour steps; the ground shape shows the exact width and reach.",
+   "improve": [
+    "style: the orange rim is one closed, nearly straight band and reads as a flat kite or a paper tray on the grass. Break it into licks with gaps, thin it towards the hand and keep only the front edge strong.",
+    "impact: on the screen the flames heap up on the near side and the far right corner is nearly bare, although the tallest tuft already stands at 86% of the range. Raise the two outer corner tufts from about 1.0 to 1.5 m and add one at the front edge between them and the middle.",
+    "readability: the flames in the middle share one yellow-orange and melt into a lump. Fewer, larger tufts, the rear row darker red, the front row bright.",
+    "performance: rim, ground, all tufts and the jet are laid over each other five times a second; drop the rearmost tufts at low particle density."
+   ]
+  },
+  {
+   "id": "effect/pull",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.3,
+    "style": 7.8,
+    "performance": 8.8
+   },
+   "benchmark": "Combat effects of a well-reviewed stylised hero game in a browser budget: the action, direction and reach are clear in a quarter of a second.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic44/fx/pull_18.png (0.06 s)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic44/late/pull_18.png (0.25 s)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Haul, Tether",
+    "unity/Assets/Scripts/Fx/BeamPool.cs (wave and knots)"
+   ],
+   "good": "Late frame is clean: a tapering cord with a dark rim and arrowheads that clearly give the direction; dust at the place where the target is torn loose.",
+   "improve": [
+    "style: at 0.06 s the cord folds sharply just before the last head and shows through it as a tangle. Fade the wave to zero over the last 20% of the cord and cap its height by the distance on the screen.",
+    "readability: at 0.06 s the middle arrowhead looks torn off the cord: it sits near a still point of the wave, but points along the straight line while the cord crosses it steeply. Turn each head to the local direction of the cord, or lower the wave until the two agree.",
+    "impact: nothing marks the arrival or the grip; add a short flash or a closing loop around the target at the start of the cord.",
+    "style: at 0.25 s the dark rims of the heads are already a washed grey while the cord is still deep purple. Fade both at the same rate, or shrink them instead of fading."
+   ]
+  }
+ ]
+}
