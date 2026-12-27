@@ -1,0 +1,237 @@
+{
+ "batch": "beastcaller",
+ "round": 27,
+ "items": [
+  {
+   "id": "icon/beastcaller_stampede:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.2,
+    "hierarchy": 8.4,
+    "style": 7.8,
+    "states": 8.3,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "One large centered subject, strong bolts, high contrast at 44 px.",
+   "improve": [
+    "clarity: at 44 px it reads as a boot or trouser leg on three steel blocks. Draw one hoof as a single dark wedge, wider at the bottom, with one small notch, seen three-quarter from the front, and remove the three separate metal blocks.",
+    "clarity: nothing strikes the ground; put a cracked ground line and two dust puffs under the hoof, and start the bolts at the crack.",
+    "style: taper the straight brown leg to a narrow ankle above the fur; now it is a rectangle."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.6,
+    "style": 8.6,
+    "states": 8.7,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "Winged horse, star and spade are three separate shapes, all readable at 44 px; the pale mane lifts the head off the wing.",
+   "improve": [
+    "clarity: the orange dots on the spade blade mean nothing at 44 px; replace them with a small heap of brown earth on the blade.",
+    "style: the neck ends in a ragged blue stump; end it in a clean feather or cloud edge.",
+    "accessibility: lighten the dark spade blade about 25% against the teal ground."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.3,
+    "hierarchy": 8.3,
+    "style": 7.8,
+    "states": 8.5,
+    "accessibility": 8.2
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "Wings, hair and talons say harpy, the second one says there are several, and the cave names the ability.",
+   "improve": [
+    "style: the den is a shrunken noisy model render beside flat outlined art; redraw it as 3 or 4 flat planes: one pale arch, one dark mouth, one green patch.",
+    "style: the harpy is a doll in a blue t-shirt with a smudged mouth; cover the chest in 3 rows of feathers and draw the open mouth as one plain dark shape with two fangs.",
+    "accessibility: enlarge the den about 30%; at 44 px it is a gray pebble."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.9,
+    "hierarchy": 8.5,
+    "style": 8.3,
+    "states": 8.7,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/abilities.png (sixth icon, also enlarged)"
+   ],
+   "good": "Bold two-tone shape; the split ground and thrown clods point at digging.",
+   "improve": [
+    "clarity: the limb lies level and its claws curl away to the left, so it reads as a glove or a shrimp above two stones. Turn the paw about 50 degrees so that all claws point down into the gap.",
+    "clarity: join the two mounds into one ground line with a clear hole or tunnel mouth, so the ability says under the earth, not claw attack.",
+    "style: replace the two knuckle bars with clear gaps between the toes."
+   ]
+  },
+  {
+   "id": "icon/nyx_smoke:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.8,
+    "hierarchy": 8.5,
+    "style": 7.9,
+    "states": 8.5,
+    "accessibility": 8.6
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/nyx_smoke_2_2.png (large and 44 px, also enlarged)"
+   ],
+   "good": "The figure is bright, large and readable at 44 px, with the smoke in Nyx's violet.",
+   "improve": [
+    "clarity: the pose is a sprint. Tip the body to about 60 degrees forward, throw both arms ahead and lift the free foot behind, so that it is a fall.",
+    "style: four equal balls and a hard loop look like a caterpillar or a snail; draw one cloud with lumps of three sizes and a wisp that curls round the ankle.",
+    "accessibility: the two pale speed lines also say running fast; replace them with a small impact star at the caught foot."
+   ]
+  },
+  {
+   "id": "effect/poison_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.7,
+    "readability": 8.1,
+    "style": 7.6,
+    "performance": 8.4
+   },
+   "benchmark": "Stylised hero-game spell effects at browser budget: one clear shape, the edge of the area plain, the element known from color and shape alone.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/fx/poison_burst_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Burst, Element.Poison"
+   ],
+   "good": "Violet against green separates it from the grass, and the glossy bubbles are its own idea.",
+   "improve": [
+    "style: the puffs are smooth see-through balls that look like grapes. Break each outline with a noise cut-out edge, or use two hard shade steps, so that a puff reads as gas.",
+    "readability: the green puffs and the ring nearly match the meadow; make the ring violet at full strength and tint the green toward acid yellow, about 30% brighter than the grass.",
+    "impact: everything lies under knee height in a loose row with a hole in the middle; add one central plume about 1.2 r high in the first 0.15 s, and let the puffs roll outward from it."
+   ]
+  },
+  {
+   "id": "effect/explode",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.7,
+    "readability": 8.8,
+    "style": 8.5,
+    "performance": 8.6
+   },
+   "benchmark": "Stylised hero-game spell effects at browser budget: one clear shape, the edge of the area plain, the element known from color and shape alone.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/fx/explode_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Crown and Burst, Element.Fire"
+   ],
+   "good": "Bright core, dark smoke heart, pointed tongues, debris and a hard ring: a blast at first sight, and the radius is plain.",
+   "improve": [
+    "style: it is the same picture as fire_burst with a stronger camera shake; give it its own dark smoke column and twice the debris.",
+    "impact: the outer tongues are thin and see-through at the tips; keep alpha near 1 for the first 40% of their life."
+   ]
+  },
+  {
+   "id": "effect/fire_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.7,
+    "readability": 8.7,
+    "style": 8.5,
+    "performance": 8.6
+   },
+   "benchmark": "Stylised hero-game spell effects at browser budget: one clear shape, the edge of the area plain, the element known from color and shape alone.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/fx/fire_burst_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Crown and Burst, Element.Fire"
+   ],
+   "good": "The tongues radiate evenly, the gold core sits inside the orange, and the ring shows the reach.",
+   "improve": [
+    "style: hard to tell from explode; drop the smoke and debris here and curl the tongues upward, so that it is fire and not a bomb.",
+    "readability: the core is one flat gold mass; add two or three darker orange gaps between the lobes."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.6,
+    "readability": 7.2,
+    "style": 7.7,
+    "performance": 8.5
+   },
+   "benchmark": "Stylised hero-game spell effects at browser budget: one clear shape, the edge of the area plain, the element known from color and shape alone.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/fx/cone_fire_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Cone"
+   ],
+   "good": "The pointed tongues give a direction, and the colors are clearly fire.",
+   "improve": [
+    "readability: neither the width nor the reach can be seen. Only two thin tongues leave the ball. Draw 7 tongues over the true half angle, at least 1.1 m wide at the far third, all ending at the range, and add a short scorched wedge or a curved front edge on the ground.",
+    "impact: the round yellow puffs pile up at the caster and hide the staff and aim; start them at 20% of the range at a third of the size, and let them grow with distance.",
+    "style: the puffs are flat yellow discs; fade them from gold to deep orange to smoke along the cone, as in the bursts."
+   ]
+  },
+  {
+   "id": "effect/water_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.7,
+    "readability": 8.8,
+    "style": 8.8,
+    "performance": 8.6
+   },
+   "benchmark": "Stylised hero-game spell effects at browser budget: one clear shape, the edge of the area plain, the element known from color and shape alone.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/fx/water_burst_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Crown and Burst, Element.Water"
+   ],
+   "good": "Bent sheets, white drops and a foam ring make a real splash; unmistakable next to fire, and the best of the five.",
+   "improve": [
+    "style: the foam skirt is gray, like dust; tint it pale cyan and make it about 30% smaller.",
+    "impact: the outer sheets are lost against the sky; put a white rim on their upper edge."
+   ]
+  },
+  {
+   "id": "effect/true_form",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.4,
+    "readability": 8.9,
+    "style": 8.3,
+    "performance": 7.4
+   },
+   "benchmark": "Stylised hero-game spell effects at browser budget: one clear shape, the edge of the area plain, the element known from color and shape alone.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/row/hunt_0_18.png (also enlarged)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic27/row/hunt_2_18.png (also enlarged)",
+    "unity/Assets/Scripts/Entities/ActorView.cs (true form block)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Tuft, Tongue",
+    "unity/Assets/Scripts/Fx/BeamPool.cs"
+   ],
+   "good": "The orange ring tells at once which beast of each pair is in its true form, on dark and pale beasts alike.",
+   "improve": [
+    "performance: by the code each beast emits 2 tufts of 12 line renderers about 15 times a second, each living about 0.5 s: near 180 live lines a beast, over 500 for three, every one rebuilt each frame. Nothing scales with Particles.Density. Draw a tuft as one flame quad with a flame-shaped texture, or cut to 2 lines a tongue and one tuft each 0.12 s, scaled by Density. (Counted from code, not measured on a graphics card.)",
+    "style: the foot flames are faint, scattered blades that look like dry orange grass; use fewer, about 1.5 times larger, evenly spaced round the ring, solid at the base.",
+    "impact: the back flames hide behind wings and bristles; root them on the shoulders and neck, and let them lean back with the movement."
+   ]
+  }
+ ]
+}

@@ -151,6 +151,18 @@ namespace Game
             return Solid("Rock", v.ToArray(), t);
         }
 
+        // An upright plate, 1 wide and 1 high, with its foot (or its middle) at the origin; it is turned towards the eye.
+        public static Mesh Plate(float foot)
+        {
+            var m = New("Plate");
+            m.SetVertices(new[] { new Vector3(-0.5f, foot, 0), new Vector3(-0.5f, foot + 1f, 0), new Vector3(0.5f, foot + 1f, 0), new Vector3(0.5f, foot, 0) });
+            m.SetUVs(0, new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) });
+            m.SetNormals(new[] { Vector3.back, Vector3.back, Vector3.back, Vector3.back });
+            m.SetColors(White(4));
+            m.SetTriangles(new[] { 0, 1, 2, 0, 2, 3 }, 0);
+            return m;
+        }
+
         // A pointed crystal that stands on its foot, 1 high, every side with its own light.
         public static Mesh Crystal()
         {

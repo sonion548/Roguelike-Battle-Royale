@@ -246,12 +246,14 @@ True Form: `BEAST_RULES.truth` in `shared/data/beasts.js`, `enrage` in `server/g
 Duels against bots of equal skill (60 matches each, health 156): wins 85% against Kestrel, 78% Maren, 67% Blackjack, 52% Rivet, 42% Cinder, 38% Nyx, 23% Warden; 55% on average.
 Round robin of all eight against each other (60 matches a pair, average wins): Warden 60%, Nyx 54, Rivet 52, Beastcaller 50, Kestrel 47, Blackjack 46, Cinder 46, Maren 46.
 Therefore the Warden now has 210 health instead of 220 (about 48% afterwards). Worst pairs since: Warden against Kestrel 20%, against Cinder 25%, against Beastcaller 76%.
-**Critic round 22** (`beastcaller-r22`, `beast-models-r22`): 22 of 56 passed. The 34 others were redone on 27 December (effects: swing, gust, finishing blow, poison, shock, slam, true form;
-the beast row; five ability icons; 21 upgrade pictures; the Manticore's sting) and go to round 23.
+**Critic rounds 22 to 26** (`beastcaller-r22` to `r26`, `kits-beastcaller-r3`): **all 42 beasts pass, model and movement** (`beast-models`: 86 of 86), **all his upgrades pass**. Pictures, effects and the beast row were
+redone until they passed; the last ones are in `beastcaller-r27` (`node tools/quality/gate.mjs beastcaller` lists what is left).
+**Effects since 27 December:** swing with a blade shape, gust as three walls of wind, finishing blow as crossed cuts, slam with cracks and rocks, shock bolts, poison as lumpy puffs, fire, explosion and splash with pointed tongues (`Crown()` in `FxPlayer.cs`),
+pulls as a barbed tether (`Haul()`). The eight ability pictures of the Beastcaller come from `tools/icons/abilities.py`. The "you were eliminated" banner no longer shows behind the result card.
 **Beastcaller: open.** The design wanted a separate model for each true form; now it is the same model, 1.4 times as big, glowing like embers. Nobody has listened to his sounds. The mouse wheel and True Form were not tried in a real match by a person. He is too strong against Kestrel and Maren and too weak against Warden.
 The gate now rounds an average to six decimals, because 8.5 was calculated as 8.499999999999998 and failed; no grade was changed.
-Step 3 graded (`kits-beastcaller-r2`, `tournament-r4`): 98 of 109 passed, coliseum 8.80. **Redone, need a fresh grade:** Wild Aurochs, Caravan, Sun Manticore (den), Herd, Walking Den, Dust Hare (ride and burrow), Digging Together, Striped Skunk (lick),
-Storm Eagle. **Not redone:** `icon/nyx_smoke:2:2` (8.00: the boot reads as a mug). **Known, not fixed:** Moonlit Den and No One Stays Behind do little for a caller with only the hawk.
+Step 3 graded (`kits-beastcaller-r2`, `tournament-r4`): 98 of 109 passed, coliseum 8.80. **Redone and passed in `kits-beastcaller-r3`:** Wild Aurochs, Caravan, Sun Manticore (den), Herd, Walking Den, Dust Hare (ride and burrow), Digging Together, Striped Skunk (lick),
+Storm Eagle. `icon/nyx_smoke:2:2` has a new picture (a figure tripping out of the smoke). To watch: Sun Manticore is strong on a den without other guests, Caravan is the weakest of its tier one against one. **Known, not fixed:** Moonlit Den and No One Stays Behind do little for a caller with only the hawk.
 **Tournament** (owner's decision, 27 December: a mode of its own, 8 or more, also for teams): `cup` = 16 players, `cup2`/`cup3`/`cup4` = 8 teams of 2, 3, 4.
 Rules in `server/game/tournament.js`, map `coliseum` in `worldgen.js` (eight pits around the coliseum, all fights of a stage at once), tests in `test/sim-tournament.test.mjs`.
 Per stage two powerups and one item; one fight decides, the final takes two wins; whoever is out may watch. Own XP, record and leaderboard (`cup`), no mastery.

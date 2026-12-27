@@ -275,18 +275,18 @@ namespace Game
             }
             if (_true && _emit <= 0f && !e.Dead)
             {
-                _emit = 0.06f;
+                _emit = 0.1f / Mathf.Max(0.4f, Match.Fx.Particles.Density);
                 bool close = (Match.Eye - e.Position).sqrMagnitude < 900f;
-                for (int i = 0; i < Mathf.Clamp(Mathf.CeilToInt(dt / 0.06f), 1, 5); i++) // (as many at a low frame rate) tongues of fire, drawn out upwards, in a ring round its feet
+                for (int i = 0; i < Mathf.Clamp(Mathf.CeilToInt(dt / 0.1f), 1, 4); i++) // (as many at a low frame rate) tongues of fire, drawn out upwards, in a ring round its feet
                 {
                     float around = Random.value * 6.283f, wide = _height * Random.Range(0.45f, 0.7f);
                     var from = e.Position + new Vector3(Mathf.Cos(around) * wide, 0.1f, Mathf.Sin(around) * wide);
                     var up = new Vector3(-Mathf.Sin(around) * 0.3f, 1f, Mathf.Cos(around) * 0.3f);
-                    if (close) Match.Fx.Tuft(from, from + up * Random.Range(0.35f, 0.8f));
+                    if (close) Match.Fx.Tuft(from, _height * Random.Range(0.45f, 0.8f));
                     if (close) // and some on its back
                     {
                         var back = e.Position + Quaternion.Euler(0f, _bodyYaw, 0f) * new Vector3((i % 2 == 0 ? 0.08f : -0.08f) + Random.Range(-0.03f, 0.03f), 0.8f, 0.24f - 0.18f * ((i + Time.frameCount) % 4)) * _height; // four places from the shoulders to the hips
-                        Match.Fx.Tuft(back, back + Vector3.up * Random.Range(0.3f, 0.6f));
+                        Match.Fx.Tuft(back, _height * Random.Range(0.35f, 0.55f));
                     }
                     if (i == 0) Match.Fx.Particles.Emit(Puff.Spark, from, up * 3f, Palette.Gold, 0.12f, 0.7f);
                 }

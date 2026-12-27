@@ -3,7 +3,7 @@ Shader "Game/Fx"
 {
     Properties
     {
-        _Shape("0 soft dot, 1 ring, 2 streak, 3 solid, 4 torn puff, 5 shell, 6 ground mark, 7 blade", Float) = 0
+        _Shape("0 soft dot, 1 ring, 2 streak, 3 solid, 4 torn puff, 5 shell, 6 ground mark, 7 blade, 8 flames, 9 cartoon puff", Float) = 0
         _Color("Tint", Color) = (1, 1, 1, 1)
         _Boost("Brightness", Range(0, 6)) = 1.5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend("Destination blend (One = additive)", Float) = 1
@@ -64,6 +64,41 @@ Shader "Game/Fx"
                 {
                     half facing = abs(dot(normalize(i.normalWS), GetWorldSpaceNormalizeViewDir(i.positionWS)));
                     a = 0.25 + 0.75 * facing * facing;
+                }
+                else if (_Shape > 8.5)
+                {
+                    // A cartoon puff: five round lumps in one, each with a light top and a dark foot in hard steps, and a frayed edge.
+                    float2 seed = float2(unity_ObjectToWorld._m03, unity_ObjectToWorld._m23);
+                    half best = -1, lit = 0;
+                    for (int k = 0; k < 5; k++)
+                    {
+                        float turn = k * 1.257 + seed.x * 3.0 + seed.y;
+                        float2 c = k == 0 ? float2(0, 0.1) : float2(cos(turn) * 0.46, sin(turn) * 0.26 - 0.08);
+                        float2 d = (q - c) / (k == 0 ? 0.6 : 0.44 + 0.07 * sin(k * 5.1 + seed.y * 7.0));
+                        half in_ = 1.0 - length(d);
+                        if (in_ > best) { best = in_; lit = d.y * 0.35 - d.x * 0.15 + q.y * 1.1; }
+                    }
+                    half fray = GameNoise(i.uv * 9.0 + seed * 3.0) * 0.6 + GameNoise(i.uv * 19.0 - seed) * 0.4;
+                    half gone = best - fray * (0.42 + 0.7 * (1.0 - i.color.a));
+                    half step1 = smoothstep(-0.08, 0.0, lit + (fray - 0.5) * 0.35), step2 = smoothstep(0.46, 0.54, lit + (fray - 0.5) * 0.35);
+                    half3 rgb = i.color.rgb * _Boost * (0.55 + 0.27 * step1 + 0.36 * step2);
+                    return half4(rgb, smoothstep(0.0, 0.05, gone) * saturate(i.color.a * 4.0) * 0.96);
+                }
+                else if (_Shape > 7.5)
+                {
+                    // Three tongues of fire on one plate, the middle one highest, in three hard steps from red to nearly white.
+                    float seed = unity_ObjectToWorld._m03 * 5.0 + unity_ObjectToWorld._m23 * 3.0;
+                    float y = i.uv.y, x = q.x + (GameNoise(float2(y * 3.0 + i.color.a * 4.0, seed)) - 0.5) * 0.45 * y;
+                    half best = 0;
+                    for (int k = -1; k <= 1; k++)
+                    {
+                        float high = (k == 0 ? 0.98 : 0.62) - 0.16 * frac(seed * 1.7 + k * 0.37), up = y / high;
+                        float wide = 0.5 * sqrt(saturate(1.0 - up)) * saturate(0.55 + up * 2.0);
+                        best = max(best, wide > 0.01 ? (1.0 - abs(x - k * (0.42 + 0.12 * up)) / wide) * saturate((1.0 - up) * 2.5) : 0);
+                    }
+                    half3 rgb = lerp(half3(0.95, 0.22, 0.04), half3(1.0, 0.52, 0.06), smoothstep(0.26, 0.32, best));
+                    rgb = lerp(rgb, half3(1.0, 0.80, 0.22), smoothstep(0.60, 0.66, best));
+                    return half4(rgb * _Boost, smoothstep(0.02, 0.08, best) * saturate(i.color.a * 3.0));
                 }
                 else if (_Shape > 6.5)
                 {
