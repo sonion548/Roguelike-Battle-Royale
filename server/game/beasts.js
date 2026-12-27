@@ -307,7 +307,7 @@ function waitFor(p, time) {
     const role = p.specs[s].K.needs;
     if (!role || (role === 'any' && hawkOnly(p))) continue;
     const list = p.pack.members.filter((q) => !q.guest && (role === 'any' || BEASTS[q.id].role === role));
-    if (list.some((q) => q.unit)) continue;
+    if (list.some((q) => q.unit) || (role === 'mount' && p.pack.members.some((q) => q.guest && q.id === 'long_elk'))) continue; // (Caravan: the second elk)
     p.charges[s] = 0;
     p.cds[s] = Math.max(p.cds[s], Math.min(...list.map((q) => backAt(p, q, time) - time)));
   }

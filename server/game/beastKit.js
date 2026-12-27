@@ -116,7 +116,7 @@ function shelter(m, b, j, dt) {
     u.licked = 0;
     if (P.share) m.fx('barrier', u.id, u.x, u.y, u.z, u.x, u.y, u.z, 1);
   }
-  if (P.breaks && u.licked > P.nerve) {
+  if (P.breaks && u.licked > P.nerve + (c.p.pack.members.some((q) => q.guest && q.id === 'stripe_skunk') ? 1 : 0)) {
     m.fx('interrupt', u.id, u.x, u.y + 1, u.z, u.x, u.y + 1, u.z, 1);
     if (P.rise) rise(m, c, u);
     return done(m, b);
@@ -124,6 +124,7 @@ function shelter(m, b, j, dt) {
   // Herd: with nobody else to guard, both stand before the same one
   const twin = P.herd && u === c.p && c.p.pack.members.find((q) => q.guest && q.id === b.member.id && q.unit && q.unit.job && q.unit.job.u === u);
   u.shelter = { b, share: P.share + (twin ? P.herd : 0), twin: twin ? twin.unit : null, until: m.time + 0.12 };
+  if (P.herd && m.time >= (j.shoveT || 0)) shoveOff(m, c, b, u, j);
   j.left -= dt;
   if ((j.tick -= dt) <= 1e-6) {
     j.tick += 0.5;
@@ -142,6 +143,18 @@ function shelter(m, b, j, dt) {
   if (P.rise) rise(m, c, u);
   done(m, b);
 }
+// Herd: whoever comes too near is shoved away.
+function shoveOff(m, c, b, u, j) {
+  const buf = m.grab();
+  m.query(u.x, u.z, 3.5, buf);
+  for (const q of buf) {
+    if (!isHostile(m, c.p, q) || q.dead || far(q, u) > 3.5 || Math.abs(q.y - u.y) > 2.5) continue;
+    knock(m, q, u.x, u.z, 9, 3);
+    j.shoveT = m.time + 1.5;
+  }
+  m.free(buf);
+  if (j.shoveT > m.time) m.fx('slam', b.id, u.x, u.y, u.z, u.x, u.y, u.z, 2);
+}
 // Back on Your Feet: when the licking ends, however it ends.
 function rise(m, c, u) {
   applyStatus(m, u, 'power', 5, c.P.rise, c.p, c.slot);
@@ -150,7 +163,7 @@ function rise(m, c, u) {
 }
 // Called for every blow against somebody a guard stands with. Returns what is left of it.
 export function sheltered(m, u, src, amount, slot, dot) {
-  if (!dot && m.time - u.lickT > 0.3) u.licked++, (u.lickT = m.time); // (one volley is one blow)
+  if (!dot && amount > (u.barrier || 0) && m.time - u.lickT > 0.3) u.licked++, (u.lickT = m.time); // (one volley is one blow)
   const { b, share, twin, until } = u.shelter;
   if (b.dead || until < m.time) {
     u.shelter = null;
@@ -170,12 +183,17 @@ export function sheltered(m, u, src, amount, slot, dot) {
 export function castRide(m, c) {
   // `bare`: the second hop, on the Dust Hare
   const hare = c.P.bare && guestsOf(m, c.p, 2).find((q) => q.id === 'dust_hare');
-  const b = hare ? call(m, c.p, hare, c.p.x, c.p.z, CARRY, null) : helper(c.p, 'mount');
+  const b = hare ? call(m, c.p, hare, c.p.x, c.p.z, CARRY, null) : helper(c.p, 'mount') || secondElk(m, c.p);
   if (!b) return;
   const u = (!c.P.bare && mateAt(m, c, c.P.range)) || c.p;
   const job = { step: fetchRider, c, u, dir: u === c.p ? moveDir(c, c.P.dir) : null };
   give(m, b, CARRY, job);
   if (far(b, u) < 5 && Math.abs(b.y - u.y) < 3) mount(m, b, b.job);
+}
+// Caravan: the first elk has fallen, the second carries him.
+function secondElk(m, p) {
+  const q = guestsOf(m, p, 2).find((e) => e.id === 'long_elk' && !e.unit);
+  return q && call(m, p, q, p.x, p.z, CARRY, null);
 }
 function fetchRider(m, b, j, dt) {
   const { u } = j;
@@ -353,8 +371,8 @@ function trample(m, b, j, was, now) {
     const c2 = { ...c, from: b, deploy: b, ox: b.x, oy: b.y + 1, oz: b.z, P: { ...subParams({ onHit: own ? P.onHit.concat(paramsOf(own).onHit) : P.onHit, onKill: P.onKill }), execute: P.execute, proc: 0.5 } };
     hit(m, c2, u, j.dmg, u.x, u.y + 1, u.z, 1, b.x, b.z);
     if (u.dead) continue;
-    if (own?.knock) shoveAlong(m, u, run, force(m, c, u, false, own.knock, 4));
-    else if (j.role === 'guard' && P.aside) {
+    if (own?.knock) (run.driven ||= new Set()).add(u.id), shoveAlong(m, u, run, { v: own.knock, up: 4 }); // (its push is its own, the guards leave that one alone)
+    else if (j.role === 'guard' && P.aside && !run.driven?.has(u.id)) {
       // out of the lane, to the nearer side
       const s = off >= 0 ? 1 : -1;
       const f = force(m, c, u, false, P.aside, 3);

@@ -718,7 +718,7 @@ export function tryCast(m, p, slot, fresh = true) {
     if (spec.pat && wait >= P.patient.late.after) spec = spec.pat;
   }
   if (slot === 0) p.ready0 = false;
-  if (spec.next && !next) (p.follows || (p.follows = [null, null, null, null]))[slot] = { spec: spec.next, from: m.time + 0.3, until: m.time + P.follow.window, left: (P.follow.times || 1) - 1 };
+  if (spec.next && !next) (p.follows || (p.follows = [null, null, null, null]))[slot] = { spec: spec.next, from: m.time + 0.3, until: m.time + P.follow.window + (spec.kind === 'ride' ? P.dur : P.under || 0), left: (P.follow.times || 1) - 1 }; // (from where a beast sets him down)
   let mul = 1;
   let through = 0;
   const cast = patient ? { patient } : {}; // what `every` and `perCast` remember of this press

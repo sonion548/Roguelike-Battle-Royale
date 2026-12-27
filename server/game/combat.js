@@ -381,7 +381,7 @@ function noteHurt(m, u, src, slot, dealt) {
 }
 
 export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
-  if (u.dead || u.life === LIFE.DEAD || u.falling || m.frozen || !(amount > 0)) return 0;
+  if (u.dead || u.life === LIFE.DEAD || u.falling || m.frozen || (u.fight && u.fight.winner >= 0) || !(amount > 0)) return 0; // (a decided pit is safe from burns as well)
   if (src && apart(src, u)) return 0;
   const { crit, dot, slot, raw, depth, deploy, use } = o; // `o` is reused by nested calls, so copy it first
   if (!raw) {

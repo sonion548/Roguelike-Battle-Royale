@@ -63,8 +63,8 @@ function check(id, fn, x, o) {
 {
   // name: the bite, what it leaves behind, a charge or leap
   const ATTACKERS = {
-    'Bristle Boar': [0.5, null, 1.1], 'Marsh Lynx': [0.25, 'bleed'], 'Yapping Jackal': [0.15, 'vuln'], 'Twin Adders': [0.25, 'poison'], 'Tusk Ram': [0.55, 'stun', 1.4],
-    Emberhorn: [0.6, 'burn?'], 'Glass Panther': [0.55, null, 2.2], Stormmane: [0.8, null, 2.25], 'Three-Jawed Wyrm': [1.1, null],
+    'Bristle Boar': [0.5, null, 1.1], 'Marsh Lynx': [0.25, 'bleed'], 'Yapping Jackal': [0.15, 'vuln'], 'Twin Adders': [0.25, 'poison'], 'Domehead': [0.55, 'stun', 1.4],
+    'Ember Drake': [0.6, 'burn?'], 'Glass Raptor': [0.55, null, 2.2], 'Storm Griffin': [0.8, null, 2.25], 'Three-Headed Hydra': [1.1, null],
   };
   for (const [n, [bite, status, rush]] of Object.entries(ATTACKERS)) check([`point:${n}`, `hawk:${n}`], ({ m, p, foe, blows }, f) => {
     const b = beast(p, f.u.mods.beast);
@@ -84,16 +84,16 @@ function check(id, fn, x, o) {
     assert.equal(member(p, b.def.id).length, 0);
     assert.ok(b.dead);
   });
-  assert.equal(beast(scene(['point:Three-Jawed Wyrm']).p, 'three_jawed_wyrm').def.hp, 2, 'twice his health');
+  assert.equal(beast(scene(['point:Three-Headed Hydra']).p, 'hydra').def.hp, 2, 'twice his health');
 
   // a panther is unseen until it is close
-  const g = scene(['point:Glass Panther'], 25);
+  const g = scene(['point:Glass Raptor'], 25);
   run(g.m, 4.5);
-  const cat = beast(g.p, 'glass_panther');
+  const cat = beast(g.p, 'glass_raptor');
   assert.ok(hasStatus(cat, 'stealth') && g.m.hiddenFrom(cat, g.foe));
 
   // all four at once stay with him, and a fifth ability slot of the row is still free for the hound
-  const all = scene(['point:Bristle Boar', 'point:Tusk Ram', 'point:Glass Panther', 'point:Stormmane']);
+  const all = scene(['point:Bristle Boar', 'point:Domehead', 'point:Glass Raptor', 'point:Storm Griffin']);
   assert.equal(all.p.pack.members.filter((q) => q.unit && BEASTS[q.id].role === 'attack').length, 5);
 }
 const bitesIn = (id, secs, half = false, extra = []) => {
@@ -129,7 +129,7 @@ check('hawk:Shared Prey', (s) => {
 });
 check('hawk:Storm Eagle', (s) => {
   for (let i = 0; i < 5; i++) press(s, 0, 1.6);
-  assert.ok(has(s.blows, 2.6), s.blows.map((q) => q[1].toFixed(2)).join());
+  assert.ok(has(s.blows, 3.2), s.blows.map((q) => q[1].toFixed(2)).join());
 });
 
 // ---- right mouse: guests, one call each ------------------------------------------------------------------
@@ -141,14 +141,14 @@ const GUARDS = {
   },
   'Shell Crab': (s) => assert.ok(s.p.barrier > s.p.maxHp * 0.11 && s.p.barrier <= s.p.maxHp * 0.1401, `${s.p.barrier / s.p.maxHp}`), // (it melts slowly)
   'Striped Skunk': (s) => assert.ok(hasStatus(s.foe, 'weak')),
-  'Quill Badger': (s) => {
+  'Plateback': (s) => {
     hurt(s.m, s.foe, s.p, 5, direct());
     run(s.m, 0.3);
     assert.ok(has(s.blows, 0.5), 'a quill for 50%');
   },
   'Lantern Moth': (s) => assert.ok(hasStatus(s.foe, 'vuln')),
-  'Dawn Stag': (s) => assert.ok(s.p.hp > s.p.maxHp * 0.44),
-  'Frost Bear': (s) => {
+  'Dawn Phoenix': (s) => assert.ok(s.p.hp > s.p.maxHp * 0.44),
+  'Frost Wyvern': (s) => {
     assert.ok(hasStatus(s.foe, 'chill'));
     assert.ok(has(s.blows, 0.6), 'a paw for 60%');
   },
@@ -156,12 +156,12 @@ const GUARDS = {
     assert.ok(has(s.blows, 1.6), 'arrives with 160%');
     assert.equal(s.p.ward?.by, beast(s.p, 'old_mountain'), 'and stops shots');
   },
-  'White Hind': (s) => {
+  'White Unicorn': (s) => {
     hurt(s.m, s.foe, s.p, 1e5, direct({ raw: true }));
     assert.equal(s.p.life, LIFE.ALIVE);
     assert.ok(near(s.p.hp / s.p.maxHp, 0.35, 0.02));
     run(s.m, 0.1);
-    assert.equal(beast(s.p, 'white_hind'), undefined, 'she went instead');
+    assert.equal(beast(s.p, 'white_unicorn'), undefined, 'she went instead');
     run(s.m, 0.8);
     hurt(s.m, s.foe, s.p, 1e5, direct({ raw: true }));
     assert.notEqual(s.p.life, LIFE.ALIVE, 'once');
@@ -175,7 +175,7 @@ for (const [n, fn] of Object.entries(GUARDS)) check([`shelter:${n}`, `lick:${n}`
   press(s, 1, 1.4);
   assert.ok(beast(s.p, id), 'comes with the call');
   fn(s, f.alt);
-  if (n === 'White Hind') return;
+  if (n === 'White Unicorn') return;
   run(s.m, 8);
   assert.equal(beast(s.p, id), undefined, 'leaves after it');
   assert.ok(!s.p.ward, 'the shield of stone leaves too');
@@ -245,10 +245,10 @@ check('lick:Whole Litter', (s) => {
 const RIDES = {
   'River Otter': (s) => assert.ok(hasStatus(s.p, 'haste') && hasStatus(s.p, 'armor')),
   'Thistle Hedgehog': (s) => assert.ok(s.blows.length >= 2 && hasStatus(s.foe, 'chill'), 'quills'),
-  'Rhino Calf': (s) => assert.ok(has(s.blows, 0.9), 'rammed'),
-  'Mist Heron': (s) => assert.ok(hasStatus(s.p, 'stealth') && s.m.hiddenFrom(s.p, s.foe)),
-  'Shadow Fox': (s) => assert.ok(s.m.deploys.some((d) => d.owner === s.p && d.kind === 'decoy') || s.m.deploys.some((d) => d.owner === s.p), 'a double'),
-  'Comet Horse': (s) => assert.ok(hasStatus(s.p, 'haste') && beast(s.p, 'comet_horse')),
+  'Three-Horn Calf': (s) => assert.ok(has(s.blows, 0.9), 'rammed'),
+  'Mist Kelpie': (s) => assert.ok(hasStatus(s.p, 'stealth') && s.m.hiddenFrom(s.p, s.foe)),
+  'Nine-Tailed Fox': (s) => assert.ok(s.m.deploys.some((d) => d.owner === s.p && d.kind === 'decoy') || s.m.deploys.some((d) => d.owner === s.p), 'a double'),
+  'Comet Pegasus': (s) => assert.ok(hasStatus(s.p, 'haste') && beast(s.p, 'comet_pegasus')),
 };
 for (const [n, fn] of Object.entries(RIDES)) check([`ride:${n}`, `burrow:${n}`], (s, f) => {
   const id = f.u.mods.beast;
@@ -277,7 +277,7 @@ check(['ride:Dust Hare', 'burrow:Dust Hare'], (s) => {
   run(s.m, 1);
   assert.ok(near(s.p.x - x, 7, 0.2), `${s.p.x - x} m further`);
 }, 40);
-check('ride:Cliff Goat', (s) => {
+check('ride:Crag Wing', (s) => {
   aim(s.p, { x: 30, y: 0, z: 0 });
   s.p.input.mx = 1;
   let top = 0;
@@ -286,7 +286,7 @@ check('ride:Cliff Goat', (s) => {
   assert.ok(top > 4.4, `${top} m high`);
   assert.ok(has(s.blows, 1.1), 'lands with a kick');
 }, 12);
-check('burrow:Cliff Goat', (s) => {
+check('burrow:Crag Wing', (s) => {
   press(s, 2, 1.4);
   assert.ok(has(s.blows, 1.1));
 }, 12);
@@ -303,8 +303,8 @@ check('burrow:Mole Town', (s) => {
 check('burrow:Digging Together', (s) => {
   s.p.hp = s.p.maxHp * 0.5;
   press(s, 2, 1.3);
-  assert.ok(has(s.blows, 0.6));
-  assert.ok(near(s.p.hp / s.p.maxHp, 0.53, 0.02));
+  assert.equal(s.blows.filter((q) => Math.abs(q[1] - 0.8) < 0.01).length, 2, `the hound and the digger: ${s.blows.map((q) => q[1].toFixed(2))}`);
+  assert.ok(near(s.p.hp / s.p.maxHp, 0.56, 0.02));
   assert.ok(dist(s.p.pack.members[0].unit, s.p) < 5, 'they came along');
 }, 12);
 const far1 = (id) => {
@@ -315,14 +315,23 @@ const far1 = (id) => {
   press(s, 2, 2.2);
   return s;
 };
-check(['ride:Sky Serpent', 'burrow:Sky Serpent'], (_, f) => {
-  const s = far1(`${f.a.id.slice(ME.length + 1)}:Sky Serpent`);
+check(['ride:Sky Dragon', 'burrow:Sky Dragon'], (_, f) => {
+  const s = far1(`${f.a.id.slice(ME.length + 1)}:Sky Dragon`);
   assert.ok(s.p.x > 24, `${s.p.x} m`);
   assert.ok(s.mate.x > 20, `the mate ${s.mate.x} m`);
 });
 check('ride:Caravan', (s) => {
   assert.equal(s.p.charges[2], 2, 'twice in a row');
   assert.ok(far1('ride:Caravan').mate.x > 8, 'the mate comes too');
+  aim(s.p, { x: 30, y: 0, z: 0 });
+  press(s, 2, 0.4);
+  assert.ok(s.p.pack.members.some((q) => q.guest && q.id === 'long_elk' && q.unit), 'the second elk is there');
+  const t = scene(['ride:Caravan'], 40);
+  hurt(t.m, t.foe, t.p.pack.members.find((q) => q.id === 'long_elk' && !q.guest).unit, 9999, direct());
+  aim(t.p, { x: 30, y: 0, z: 0 });
+  t.p.input.mx = 1;
+  press(t, 2, 1.5);
+  assert.ok(t.p.x > 8, `the second one carries him: ${t.p.x}`);
 });
 check('ride:Fresh Legs', (s) => {
   aim(s.p, { x: 30, y: 0, z: 0 });
@@ -341,8 +350,8 @@ check('ride:Slipstream', (s) => {
 
 // ---- F: the wild ones ------------------------------------------------------------------------------------------------
 const HERD = {
-  'Wild Aurochs': [1.1], 'Mud Hog': [0.5, 'chill'], 'Starling Cloud': [0.4, 'weak'], 'Nettle Bees': [0.4, 'poison'], 'Boulder Tortoise': [0.8],
-  'Ghost Bison': [1.7], 'Grave Vultures': [0.5], 'Last Mammoth': [2.6, 'stun'], 'Sun Lion': [1.3],
+  'Wild Aurochs': [1.1], 'Mud Hog': [0.5, 'chill'], 'Starling Cloud': [0.4, 'weak'], 'Nettle Bees': [0.4, 'poison'], 'Club-Tail': [0.8],
+  'Bone Dragon': [1.7], 'Harpies': [0.5], 'Tyrant King': [2.6, 'stun'], 'Sun Manticore': [1.3],
 };
 for (const [n, [dmg, status]] of Object.entries(HERD)) check(`stampede:${n}`, (s, f) => {
   let there = false;
@@ -351,11 +360,18 @@ for (const [n, [dmg, status]] of Object.entries(HERD)) check(`stampede:${n}`, (s
   assert.ok(there, 'runs along');
   assert.ok(has(s.blows, dmg) || has(s.blows, dmg * 1.3), `for ${dmg}: ${s.blows.map((q) => q[1].toFixed(2))}`);
   if (status) assert.ok(ill, status);
-  if (n === 'Boulder Tortoise') assert.ok(s.p.barrier > s.p.maxHp * 0.08);
-  if (n === 'Sun Lion') assert.ok(hasStatus(s.p, 'power'));
+  if (n === 'Club-Tail') assert.ok(s.p.barrier > s.p.maxHp * 0.08);
+  if (n === 'Sun Manticore') assert.ok(hasStatus(s.p, 'power'));
   run(s.m, 5);
   assert.equal(beast(s.p, f.u.mods.beast), undefined, 'and is gone');
 });
+{
+  // the push of the aurochs is not eaten by the Mossback's
+  const s = scene(['stampede:Wild Aurochs'], 10);
+  const x = s.foe.x;
+  press(s, 3, 3);
+  assert.ok(s.foe.x - x > 2, `down the lane with the Mossback running along: ${(s.foe.x - x).toFixed(1)}m`);
+}
 const total = (ups, secs = 2.5) => {
   const s = scene(ups, 12);
   press(s, 3, secs);
@@ -375,8 +391,8 @@ check('stampede:No One Stays Behind', (s) => {
   assert.ok(s.p.pack.members[0].unit && !s.p.pack.members[0].unit.dead, 'it got up again');
 });
 const DEN = {
-  'Wild Aurochs': [0.7], 'Mud Hog': [0.55, 'chill'], 'Starling Cloud': [0.3, 'weak'], 'Nettle Bees': [0.25, 'poison'], 'Boulder Tortoise': [0.9],
-  'Ghost Bison': [0.75], 'Grave Vultures': [0.55], 'Last Mammoth': [2.5], 'Sun Lion': [1.25],
+  'Wild Aurochs': [0.7], 'Mud Hog': [0.55, 'chill'], 'Starling Cloud': [0.3, 'weak'], 'Nettle Bees': [0.25, 'poison'], 'Club-Tail': [0.9],
+  'Bone Dragon': [0.75], 'Harpies': [0.55], 'Tyrant King': [2.5], 'Sun Manticore': [0.8 * 1.2],
 };
 for (const [n, [dmg, status]] of Object.entries(DEN)) check(`den:${n}`, (s, f) => {
   put(s.m, s.foe, 8, 3);
@@ -388,7 +404,7 @@ for (const [n, [dmg, status]] of Object.entries(DEN)) check(`den:${n}`, (s, f) =
   assert.ok([1, 1.1, 1.3, 1.4, 1.43].some((k) => has(s.blows, dmg * k)), `for ${dmg}: ${[...new Set(s.blows.map((q) => q[1].toFixed(2)))]}`);
   if (status) assert.ok(ill, status);
   const den = s.m.deploys.find((d) => d.owner === s.p);
-  if (n === 'Boulder Tortoise') assert.equal(den.armor, 0.4);
+  if (n === 'Club-Tail') assert.equal(den.armor, 0.4);
   hurt(s.m, s.foe, den, 1e6, direct());
   run(s.m, 0.3);
   assert.equal(beast(s.p, f.u.mods.beast), undefined, 'and goes with it');
@@ -435,7 +451,7 @@ assert.deepEqual(wrong, []);
   assert.equal(mine.length, 4);
   for (const a of mine) assert.ok(MATCH_STATS.includes(a.test.stat) && ABILITIES[a.unlocks], a.id);
   // a ride and a stampede fill their counters, a guard too
-  const s = scene(['stampede:Last Mammoth'], 40);
+  const s = scene(['stampede:Tyrant King'], 40);
   press(s, 2, 2);
   press(s, 1, 1);
   hurt(s.m, s.foe, s.p, 40, direct());

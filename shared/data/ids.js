@@ -10,11 +10,11 @@ export const MONSTER_IDS = ['gloop', 'stalker', 'spitter', 'wisp', 'golem', 'war
 // The Beastcaller's animals, see beasts.js.
 export const BEAST_IDS = [
   'scrub_hound', 'mossback', 'long_elk', 'loam_digger', 'bristle_boar', 'marsh_lynx', 'yap_jackal', 'twin_adders',
-  'tusk_ram', 'emberhorn', 'glass_panther', 'stormmane', 'three_jawed_wyrm', 'moss_toad', 'shell_crab',
-  'stripe_skunk', 'quill_badger', 'lantern_moth', 'dawn_stag', 'frost_bear', 'old_mountain', 'white_hind',
-  'dust_hare', 'river_otter', 'thistle_hog', 'cliff_goat', 'rhino_calf', 'mist_heron', 'shadow_fox', 'sky_serpent',
-  'comet_horse', 'snap_mole', 'stone_worm', 'wild_aurochs', 'mud_hog', 'starling_cloud', 'nettle_bees',
-  'boulder_tortoise', 'ghost_bison', 'grave_vultures', 'mammoth', 'sun_lion',
+  'domehead', 'ember_drake', 'glass_raptor', 'storm_griffin', 'hydra', 'moss_toad', 'shell_crab',
+  'stripe_skunk', 'plateback', 'lantern_moth', 'dawn_phoenix', 'frost_wyvern', 'old_mountain', 'white_unicorn',
+  'dust_hare', 'river_otter', 'thistle_hog', 'crag_wing', 'three_horn', 'mist_kelpie', 'nine_tails', 'sky_dragon',
+  'comet_pegasus', 'snap_mole', 'stone_worm', 'wild_aurochs', 'mud_hog', 'starling_cloud', 'nettle_bees',
+  'club_tail', 'bone_dragon', 'harpies', 'tyrant_king', 'sun_manticore',
 ];
 
 // Looks of flying things (`projectile` in ability params).

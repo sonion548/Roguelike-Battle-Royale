@@ -101,7 +101,7 @@ function aid(m, b, j, dt) {
   }
 }
 const SHOVE = { knock: 11, knockUp: 4 };
-// Somebody who is guarded was struck: a Quill Badger answers, at most three times a second.
+// Somebody who is guarded was struck: a Plateback answers, at most three times a second.
 export function struckNear(m, u, src) {
   for (const b of u.aids) {
     const { thorns } = b.def.aid || {};
@@ -113,7 +113,7 @@ export function struckNear(m, u, src) {
     m.after(0, () => src.dead || hit(m, c, src, thorns, src.x, src.y + 1, src.z, 0, b.x, b.z));
   }
 }
-// A killing blow against somebody with a White Hind at their side: she goes instead.
+// A killing blow against somebody with a White Unicorn at their side: she goes instead.
 export function hindSaves(m, u) {
   const b = u.aids && u.aids.find((q) => !q.dead && q.def.aid?.saves);
   if (!b) return false;
@@ -145,7 +145,8 @@ export function rideOff(m, c, u, d, len, dur) {
   let side = 1;
   for (const q of list) {
     const R = BEASTS[q.id].ride;
-    if (c.P.bare && !(R && R.ram)) continue; // (on the hop of the Dust Hare only the Rhino Calf comes along again)
+    if (c.P.bare && !(R && R.ram)) continue; // (on the hop of the Dust Hare only the Three-Horn Calf comes along again)
+    if (q.id === 'long_elk' && !(q.unit && q.unit.job)) call(m, p, q, u.x + d.z * 1.4 * side, u.z - d.x * 1.4 * side, CARRY, { step: beside, u, side, left: dur + 0.35 }); // Caravan
     if (!R || R.nest || q.id === 'stone_worm') continue; // (those wait where he comes up)
     const x = u.x + d.z * 1.4 * side;
     const z = u.z - d.x * 1.4 * side;
@@ -162,7 +163,10 @@ export function rideOff(m, c, u, d, len, dur) {
     side = -side;
     if (R.veil) applyStatus(m, u, 'stealth', dur + R.veil, 0, p, 2);
   }
-  if (c.P.slip && !c.P.bare) setFrenzy(m, p, c.P.slip, 4 + dur);
+  if (c.P.slip && !c.P.bare) {
+    setFrenzy(m, p, c.P.slip, 4 + dur);
+    applyStatus(m, p, 'haste', 4 + dur, 0.15, p, 2);
+  }
 }
 // The ride is over, or he comes up out of the ground. from: where it began.
 export function rideDone(m, c, u) {
@@ -243,7 +247,7 @@ function gallop(m, b, j, dt) {
 // Digging Together: the attackers come up beside him, and each strikes whoever stands there.
 function digAlong(m, c, u) {
   const { p, P } = c;
-  const list = p.pack.members.filter((q) => q.unit && q.unit.def.role === 'attack');
+  const list = p.pack.members.filter((q) => q.unit && (q.unit.def.role === 'attack' || q.id === 'loam_digger'));
   list.forEach((q, i) => {
     const a = (i / list.length) * 6.283 + u.yaw;
     const at = { x: u.x + Math.sin(a) * 1.8, z: u.z + Math.cos(a) * 1.8 };
@@ -285,7 +289,7 @@ export function denGuests(m, p, dt) {
   }
 }
 export function roar(m, p, b) {
-  const { power, dur } = b.def.run.roar;
+  const { power, dur } = (b.home && b.def.run.roar.den) || b.def.run.roar; // (weaker out of the den)
   applyStatus(m, p, 'power', dur, power, p, 3);
   setFrenzy(m, p, power, dur);
   m.fx('buff', b.id, b.x, b.y, b.z, b.x, b.y, b.z, 4);

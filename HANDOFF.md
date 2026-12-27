@@ -1,7 +1,7 @@
 # Handoff: everything the next chat needs
 
 Written 27 December 2026. Branch: `claude/dazzling-wright-jiytpa`, which continues `claude/keen-fermat-m5z4w0` (no pull request; the owner hasn't asked for one). A new chat may start on an older branch: if a section named here is missing, merge the newest `claude/` branch first.
-Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (next: Beastcaller step 3).
+Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (now: Beastcaller step 4, the models).
 
 ## 0. The 250 items (26 December)
 
@@ -217,7 +217,11 @@ Each line is about one chat. The order gets the owner a game to play with friend
 10. **Bots**: done, they use all 56 abilities about as often as the cooldowns allow. A different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
 11. Duel resets: done, with a check in `sim-rules`.
 
-**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`; owner agreed Stampede as fourth ability and that most upgrades are beasts. **Steps 1 and 2 of 5 (animals, the 8 abilities, bots, balance) are done on the server; nobody can pick him yet (`COMING_IDS`). Next: step 3**, 96 upgrades and achievements, in a chat of its own.
+**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`; owner agreed Stampede as fourth ability and that most upgrades are beasts. **Steps 1 to 3 of 5 (animals, the 8 abilities, bots, 96 upgrades, achievements, balance) are done on the server; nobody can pick him yet (`COMING_IDS`). Now: step 4, the models.**
+Owner's wishes, 27 December: normal animals in the low tiers, dragons, dinosaurs and mythical creatures in the high ones; the first models were rejected twice. The Ember Drake (`tools/blender/beasts/hero.py`) is the look
+the owner likes; a very strict critic marks it first (`beast-models-r1`), then the other 41 follow in the same style. No beast is in the game yet: no skeletons, clips, export or Unity side.
+Step 3 graded (`kits-beastcaller-r2`, `tournament-r4`): 98 of 109 passed, coliseum 8.80. **Redone, need a fresh grade:** Wild Aurochs, Caravan, Sun Manticore (den), Herd, Walking Den, Dust Hare (ride and burrow), Digging Together, Striped Skunk (lick),
+Storm Eagle. **Not redone:** `icon/nyx_smoke:2:2` (8.00: the boot reads as a mug). **Known, not fixed:** Moonlit Den and No One Stays Behind do little for a caller with only the hawk.
 **Tournament** (owner's decision, 27 December: a mode of its own, 8 or more, also for teams): `cup` = 16 players, `cup2`/`cup3`/`cup4` = 8 teams of 2, 3, 4.
 Rules in `server/game/tournament.js`, map `coliseum` in `worldgen.js` (eight pits around the coliseum, all fights of a stage at once), tests in `test/sim-tournament.test.mjs`.
 Per stage two powerups and one item; one fight decides, the final takes two wins; whoever is out may watch. Own XP, record and leaderboard (`cup`), no mastery.

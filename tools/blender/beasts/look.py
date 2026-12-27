@@ -6,7 +6,7 @@ import bpy
 import stage
 import kit
 from palette import C
-from trial import TRIAL
+from hero import TRIAL
 
 a = sys.argv[1:]
 out = a.pop(0)

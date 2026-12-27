@@ -1,4 +1,4 @@
-# Beastcaller (character 8): design; steps 1 and 2 of 5 are built
+# Beastcaller (character 8): design; steps 1 to 3 of 5 are built, step 4 is under way
 
 The owner's idea, 27 December. **Bold** = the owner's own words or wish; the rest is a proposal.
 
@@ -49,32 +49,20 @@ better attack.** One at a time, so that it stays readable; the rage of the other
 **Where beasts come from (owner's decision, 27 December): attack beasts are upgrades of the left mouse button, support beasts of the right mouse button,
 movement beasts of the third ability.** The fourth ability recruits nobody; its upgrades change what the whole pack does.
 
-**Most upgrades are beasts, some buff all beasts of that type (owner's decision, 27 December).** For the first three abilities every tier has two beasts and
-one pack upgrade: 8 beasts and 4 pack upgrades per ability. Epic and Legendary beasts are mythical.
+**Most upgrades are beasts (owner's decision): 76 of 96.** Second decision, 27 December: **normal animals in the lower tiers, dragons, dinosaurs and mythical creatures in the higher ones.**
+The exact texts and numbers are in `shared/data/characters/beastcaller.js` and `shared/data/beasts.js`. The fourth ability has beasts too: wild ones that come for one stampede or live in the den.
 
-| Tier | Attack beasts (left mouse) | Buffs all attack beasts |
-|---|---|---|
-| Common | Bristle Boar: short charge, knocks back. Marsh Lynx: quick, bleeding claws | Sharp Teeth: 15% more damage |
-| Rare | Twin Adders: small, poison. Tusk Ram: stuns whoever it runs into | Closing In: they surround the target, and each one biting it makes the others faster |
-| Epic | Emberhorn: leaves a burning trail. Glass Panther: unseen until it strikes | Blood Scent: more damage to wounded enemies, and rage fills faster |
-| Legendary | Stormmane: leaps, lightning at the landing. Three-Jawed Wyrm: bites three enemies at once | Alpha: each click commands two, and two can be in true form at once |
+| Tier | Left mouse (stay with him) | Right mouse (come for one call) | Shift (come for one ride) | F (wild) |
+|---|---|---|---|---|
+| Common | Bristle Boar, Marsh Lynx, Yapping Jackal | Moss Toad, Shell Crab, Striped Skunk | Dust Hare, River Otter, Thistle Hedgehog | Wild Aurochs, Mud Hog, Starling Cloud |
+| Rare | Twin Adders, Domehead | Plateback, Lantern Moth | Crag Wing, Three-Horn Calf | Nettle Bees, Club-Tail |
+| Epic | Ember Drake, Glass Raptor | Dawn Phoenix, Frost Wyvern | Mist Kelpie, Nine-Tailed Fox (Burrow also: Snapping Mole) | Bone Dragon, Harpies |
+| Legendary | Storm Griffin, Three-Headed Hydra | Old Mountain, White Unicorn (Herd: a second Mossback) | Sky Dragon, Comet Pegasus (Burrow also: Stone Worm) | Tyrant King, Sun Manticore |
 
-| Tier | Support beasts (right mouse) | Buffs all support beasts |
-|---|---|---|
-| Common | Moss Toad: small healing circle. Shell Crab: a short barrier | Thick Hide: 25% more health |
-| Rare | Quill Badger: hurts whoever hits the target. Lantern Moth: shows hidden enemies nearby | Watchful: they come by themselves when the target drops below 35% health |
-| Epic | Dawn Stag: strong heal, removes slows and burns. Frost Bear: slows everyone near the target | Shared Blood: what heals the target heals him by half |
-| Legendary | Old Mountain: a stone giant, a wall that shots do not pass. White Hind: saves the target from one deadly hit | Herd: two guard at once |
-
-| Tier | Movement beasts (Shift) | Buffs all movement beasts |
-|---|---|---|
-| Common | Dust Hare: a second, shorter dash. River Otter: fast through water, slides on land | Light Load: 15% further |
-| Rare | Cliff Goat: leaps high, up onto roofs. Rhino Calf: pushes enemies aside on the way | Fresh Legs: shorter cooldown after a recall |
-| Epic | Mist Heron: glides, unseen while in the air. Shadow Fox: leaves a copy that runs on | Slipstream: rider and beasts are faster for 3 s |
-| Legendary | Sky Serpent: carries him and teammates beside him far. Comet Horse: one long ride, he can command while riding | Caravan: teammates nearby are carried along |
+From the start: Scrub Hound, Mossback, Long-Legged Elk, Loam Digger. Together 42 beasts.
 
 **Alternates share the 8 beasts of their slot** and have 4 pack upgrades of their own: an alternate is another way to command the same animals. Otherwise he would need
-48 beasts. The fourth ability has 12 upgrades for the whole pack in both versions.
+many more beasts.
 
 With four upgrades per ability and one Legendary he owns at most the first beast plus four more per type.
 
@@ -108,6 +96,10 @@ With four upgrades per ability and one Legendary he owns at most the first beast
      he wins 66 to 79% (critic): items help his beasts less than they help others. Weak against Warden and Nyx (about 20%), strong against Kestrel (about 70%).
      He has no upgrades yet and the others do, so real duels say nothing until step 3; measure again then.
    - Stand-ins until step 4: the bone looks like `rock`, the hawk like `dove`, the den like `repair_beacon`.
-3. 96 upgrades, tests (`checkCombos` including pairs of one tier), achievements.
-4. Models: him, 28 beasts (8 per type and the 4 he starts with), a hawk and a bone as shots, the den, true forms for the 9 attack beasts; clips; icons for 96 upgrades and 8 abilities; portrait; sounds.
+3. **Done 27 December.** 96 upgrades, a test for each (`test/sim-beastcaller-upgrades.test.mjs`), combinations, four achievements. Critic: 97 of 107 passed; the 9 upgrades under 8.5 and the bugs found were redone
+   (not graded again yet). Balance with upgrades, 200 matches against each of the seven: 50% of matches on average; Warden 20%, Kestrel 77% are the edges. Measured before the critic's changes and the new names, not since.
+   - Not built: **mastery** (rage, True Form). It belongs to steps 4 and 5.
+4. **Under way.** The first two attempts at the animals were thrown away (owner: they look terrible). The style target is now the Ember Drake in `tools/blender/beasts/hero.py`: chunky, hard facets, layered plates with a
+   bright edge, glow, like the heroes. `flesh.py` melts muscles into one closed skin; `look.py out.png <name>` renders it. `gaits.py` (clips) and `sheet.py` still belong to the deleted first draft and must be adapted.
+   Models: him, 42 beasts, a hawk and a bone as shots, the den, true forms for the 9 attack beasts; clips; icons for 96 upgrades and 8 abilities; portrait; sounds.
 5. HUD: row of beasts with health and rage. Critic for every item.

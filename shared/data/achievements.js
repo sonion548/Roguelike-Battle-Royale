@@ -90,7 +90,7 @@ export const ACHIEVEMENTS = [
   A('blackjack', 2, 'Card Collector', 'As Blackjack, grow your deck to 16 cards in one match.', { scope: 'match', stat: 'deckSize', min: 16 }),
   A('blackjack', 3, 'Three of a Kind', 'As Blackjack, hit the jackpot of your slot machine twice.', { scope: 'char', stat: 'jackpots', min: 2 }),
 
-  A('beastcaller', 0, 'Long Arm', 'As Beastcaller, defeat 3 players with beasts that stand 15 metres or more away from you.', { scope: 'char', stat: 'farBeastKills', min: 3 }),
+  A('beastcaller', 0, 'Long Arm', 'As Beastcaller, defeat 3 players with the bites of beasts that stand 15 metres or more away from you.', { scope: 'char', stat: 'farBeastKills', min: 3 }),
   A('beastcaller', 1, 'Broad Back', 'As Beastcaller, let your guards take 500 damage that was meant for you or a teammate.', { scope: 'char', stat: 'sheltered', min: 500 }),
   A('beastcaller', 2, 'In the Saddle', 'As Beastcaller, travel 150 metres on your mounts in one match. Teammates you send for count too.', { scope: 'match', stat: 'ridden', min: 150 }),
   A('beastcaller', 3, 'The Whole Herd', 'As Beastcaller, start a Stampede with 6 beasts in it. Wild ones count too.', { scope: 'match', stat: 'herd', min: 6 }),
