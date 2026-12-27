@@ -74,7 +74,7 @@ def soften(b, rounds=5):
     if fix:
         w = {k: fix(k, x) for k, x in w.items()}
     rounds = KIT.get("rounds", rounds)
-    hard = {k for k, x in w.items() if x.get("Jaw", 0) + x.get("Head", 0) > .3}  # the skull stays as it is
+    hard = {k for k, x in w.items() if sum(v for n, v in x.items() if n.endswith(("Jaw", "Head"))) > .3}  # the skull stays as it is
     for _ in range(rounds):
         new = {}
         for k, x in w.items():
@@ -170,10 +170,11 @@ def choose(name):
     return KIT
 
 
-def solve(lay, move=None, more=None, aim=None, paws=None, topple=None):
+def solve(lay, move=None, more=None, aim=None, paws=None, topple=None, world=None, shift=None):
     """World matrix per bone (relative to rest). move = shift of the hips; more = {bone: turn}; aim = {left bone without side: direction in the chest's space, both sides};
     paws = {bone of the foot: (shift from its rest place, pitch)}"""
     more, aim, paws = more or {}, aim or {}, paws or {}
+    world, places = world or {}, shift or {}  # world = {bone: whole turn against its rest, whatever its parent does}; shift = {bone: moved by}
     M = {None: Matrix.Identity(4)}
     around = lambda q, a, at: Matrix.Translation(at) @ q.to_matrix().to_4x4() @ Matrix.Translation(-a)  # noqa: E731
     todo = dict(lay)
@@ -182,8 +183,12 @@ def solve(lay, move=None, more=None, aim=None, paws=None, topple=None):
         at = M[p] @ a
         if n == "Hips" and move:
             at = at + V(move)
+        if n in places:
+            at = at + V(places[n])
         if n in more:
             q = more[n] @ q
+        if n in world:
+            q = world[n]
         side = 1 if n.startswith("Left") else -1
         k = n[4 if side > 0 else 5:] if n[:4] in ("Left", "Righ") else None
         if k in aim and isinstance(aim[k], Q):  # a whole turn instead of a direction
@@ -238,7 +243,7 @@ def key(arm, lay, M, frame, last):
         last[n] = q
         pb.rotation_quaternion, pb.location = q, m.to_translation()
         pb.keyframe_insert("rotation_quaternion", frame=frame)
-        if n in ("Root", "Hips"):
+        if n in ("Root", "Hips") or n in KIT.get("free", ()):
             pb.keyframe_insert("location", frame=frame)
 
 
@@ -399,7 +404,7 @@ def bake(arm, lay):
         a.use_fake_user = True
         arm.animation_data.action = a
         last = {}
-        step = 6 if n in ("Idle", "Sit") else 1
+        step = 6 if n in ("Idle", "Sit") and not KIT.get("dense") else 1
         for f in range(0, frames + 1 if frames > 1 else 1, step):
             key(arm, lay, solve(lay, **fn(f / frames)), f, last)
     return acts
