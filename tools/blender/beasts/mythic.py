@@ -128,9 +128,16 @@ def white_unicorn(true=False):
     F.skin(1600, cell=.0125, dense=lambda P: np.where((np.abs(P[:, 0]) > .08) & (P[:, 2] < .68), .5, 0))
     F.zone("sock", lambda P: np.where(P[:, 2] < .6, .30 + .05 * np.cos(P[:, 1] * 44) - P[:, 2], -1))
     F.zone("belly", lambda P: np.where(P[:, 1] > -.20, np.minimum(.900 - P[:, 2], .12 - np.abs(P[:, 0])), -1), "")
-    F.put({"": COAT, "sock": "hair_white", "belly": "skin_pale"}, shade={"": .56, "sock": .36, "belly": .36}, angle=17, grad=("z", -.12, .10))
+    F.zone("low", lambda P: np.where(P[:, 1] > -.44, np.minimum(row(P, [-.44, -.30, -.10, .12, .30, .45], [1.10, .96, .925, .925, .95, .90]) + ragged(P, .03) - P[:, 2], P[:, 2] - .80), -1), "")
+    F.put({"": COAT, "sock": "hair_white", "belly": "skin_pale", "low": COAT}, shade={"": .56, "sock": .36, "belly": .36, "low": .34}, angle=17, grad=("z", -.12, .10))
     b = F.b
     sign(F, (((.31, 1.10), (.23, .96)), ((.38, 1.09), (.30, .93)), ((.45, 1.06), (.38, .92))), .034)
+    for s in (1, -1):  # gold on the shoulder: a small sun, three rays
+        for a, z_ in (((-.215, 1.165), (-.155, 1.235)), ((-.195, 1.135), (-.105, 1.150)), ((-.215, 1.105), (-.150, 1.055))):
+            paint(F, a, z_, .026, GOLD, n=5, side=s, lift=.006)
+        for y, z, a, L in ((-.02, 1.07, 60, .15), (.10, 1.07, 72, .14), (-.10, 1.07, 82, .15)):
+            if s > 0:
+                fur(F, y, z, a, (.05, .95, -.35), L, .100, COAT, r=.7, T=.012, lift=.05, shade=.50)
     # golden hooves in one piece, feathers of hair over them
     for y, B in ((-.300, "LeftHand"), (.390, "LeftFoot")):
         x = .135 if y < 0 else .150
@@ -143,26 +150,46 @@ def white_unicorn(true=False):
                 p, n = F.hit(V((s * x, y + (.03 if y < 0 else .035), .165)) + o * .2, -o)
                 tuft(F, p, n, (o.x * .3, o.y * .3, -1), L, .055, .016, "hair_white", B_, lift=.24, shade=.56)
     # the mane falls to the left, crest upright; long streaming locks
-    for i, (y, z, L) in enumerate(((-.60, 1.79, .26), (-.555, 1.72, .32), (-.50, 1.64, .37), (-.44, 1.555, .40), (-.37, 1.47, .42), (-.30, 1.39, .40), (-.225, 1.31, .34))):
+    #   each lock starts on the crest, follows the neck down in an S and lifts off it at the end
+    crest = ((-.615, 1.80, .30), (-.575, 1.745, .36), (-.525, 1.68, .42), (-.47, 1.605, .46), (-.41, 1.53, .48), (-.345, 1.455, .46), (-.28, 1.385, .42), (-.21, 1.32, .34))
+    for i, (y, z, L) in enumerate(crest):
         p, n = F.hit((.0, y + .25, z + .25), (0, -.7, -.7))
         w = F.weight(p)
-        tuft(F, p, n, (.10, .75, .45), L * .60, .150, .050, HAIR, w, lift=.34, tip=HTIP, cut=.35, shade=.48)
-        for x, k, c, W in ((.045, 1.0, HAIR, .150), (.075, .70, HTIP, .110)):
-            q = p + V((x * .6, -.015, -.012))
-            tuft(F, q, (.75, .25, .45), (.34, .42 + .10 * (i % 2), -.95), L * k, W, .040, c, w, lift=.20, tip=HTIP if c == HAIR else None, cut=.45, shade=.44 + .08 * (i % 2))
-        tuft(F, p + V((-.03, -.01, -.012)), (-.8, .25, .45), (-.34, .60, -.80), L * .74, .135, .036, HAIR if i % 2 else HTIP, w, lift=.20, tip=HTIP, cut=.4, shade=.44)
+        for s, k, col, W, sh in ((1, 1.0, HAIR if i % 3 != 1 else HTIP, .215, .62), (-1, .72, HAIR if i % 3 != 2 else HTIP, .190, .56)):
+            pts, flip = [p - n * .035 + V((-s * .02, 0, 0)), p + n * .030 + V((s * .055, 0, .010))], 1 if i % 2 else -1
+            for t, dy in ((.30, .02), (.55, .055), (.80, .060), (1.0, .125)):
+                yy, zz = p.y + dy + .014 * flip * S(t * 6.0) - .03 * t, p.z - L * k * t
+                q, _ = F.hit((s * .6, yy, zz), (-s, 0, 0))
+                pts.append(V((s * (max(abs(q.x), .075) + .012 + .016 * t * t + .010 * (i % 2)), yy, zz)))
+            u = (0, .1, 1)  # carried round the bend it points away from the neck, so the lock lies flat
+            r = [(W * .30, .018), (W * .44, .022), (W * .48, .018), (W * .42, .015), (W * .28, .012), (.002, .002)]
+            c = pts[4].lerp(pts[5], .12)
+            b.add(sweep([*pts[:5], c], r[:5] + [(W * .24, .011)], n=6, up=u), col, w, shade=sh + .06 * (i % 2), angle=16, name="tail")
+            b.add(sweep([pts[4].lerp(pts[5], .06), pts[5]], [(W * .25, .0115), (.002, .002)], n=6, up=u), HTIP, w, shade=.60, angle=16, name="tail")
+        tuft(F, p, n, (0, .70, .55), .15, .120, .045, HAIR, w, lift=.34, shade=.54, name="tail")
     for y, z, a, L in ((-.42, 1.18, 180, .16), (-.40, 1.14, 150, .15), (-.36, 1.02, 180, .15)):  # hair on the chest
         fur(F, y + .1, z, a, (0, .1, -1), L, .100, HTIP, tilt=1.6, lift=.18, shade=.50)
     # the tail: a fall of hair in two waves
-    T = [(0, .64, 1.17), (0, .78, 1.21), (0, .92, 1.07), (0, .97, .86), (0, .95, .66), (0, 1.02, .50)]
-    r = [(.050, .046), (.080, .070), (.098, .088), (.096, .084), (.062, .054), (.002, .002)]
-    b.add(sweep(T[:4], r[:4], n=7), HAIR, {"Tail1": .8, "Tail2": .2}, shade=.42, angle=18, name="tail")
-    b.add(sweep([T[3], T[4], T[5]], r[3:], n=7), HAIR, "Tail2", shade=.46, angle=18, name="tail")
-    for i, (o, L, W) in enumerate((((.7, .5, .1), .40, .085), ((-.7, .5, .1), .38, .085), ((0, 1, .2), .44, .095), ((.6, -.5, 0), .34, .080), ((-.6, -.5, 0), .32, .080))):
-        for j, (at, B) in enumerate((((0, .86, 1.12), "Tail1"), ((0, .955, .90), "Tail2"))):
-            n = V(o).normalized()
-            p = V(at) + n * .072
-            tuft(F, p, n, (o[0] * .25, .18 + .1 * o[1], -1), L * (1, .9)[j], W * 1.35, .034, HTIP if (i + j) % 2 else HAIR, B if j else {"Tail1": .6, "Tail2": .4}, lift=.14, tip=HTIP, cut=.4, shade=.48, name="tail")
+    T = [(0, .62, 1.165), (0, .72, 1.215), (0, .83, 1.200), (0, .92, 1.120), (0, .975, .990), (0, .995, .840), (0, 1.00, .690), (0, 1.03, .550), (0, 1.09, .430)]
+    r = [(.046, .044), (.062, .056), (.076, .066), (.088, .076), (.094, .080), (.088, .072), (.068, .054), (.040, .032), (.002, .002)]
+    b.add(sweep(T[:4], r[:4], n=7), HAIR, {"Tail1": .9, "Tail2": .1}, shade=.44, angle=20, name="tail")
+    b.add(sweep(T[3:8], r[3:8], n=7), HAIR, "Tail2", shade=.46, angle=20, name="tail")
+    b.add(sweep([V(T[7]) - V((0, .004, -.012)), T[8]], [(.041, .033), r[8]], n=7), HTIP, "Tail2", shade=.60, angle=20, name="tail")
+    for i, (a, k, L) in enumerate(((60, 1, .50), (-60, 1, .46), (125, 2, .52), (-125, 2, .50), (0, 2, .56), (180, 3, .44))):  # waved locks round it
+        q = math.radians(a)
+        o = V((S(q), C(q), 0))
+        pts = []
+        for j in range(6):
+            t = j / 5
+            m_ = V(T[k]).lerp(V(T[k + 1]), 0) if j == 0 else None
+            f = k + t * L / .155
+            a0 = min(7, int(f))
+            c = V(T[a0]).lerp(V(T[min(8, a0 + 1)]), min(1, f - a0))
+            pts.append((m_ or c) + o * (.055 + .055 * t + .022 * S(t * 7 + i)) + V((0, 0, -.02 * t)))
+        B = {"Tail1": .6, "Tail2": .4} if k == 1 else "Tail2"
+        u = tuple(o)
+        b.add(sweep(pts[:5], [(.034, .020), (.052, .028), (.054, .028), (.046, .024), (.030, .017)], n=5, up=u), HTIP if i in (2, 5) else HAIR, B, shade=.54, angle=18, name="tail")
+        b.add(sweep([pts[4].lerp(pts[3], .05), pts[5]], [(.031, .0175), (.002, .002)], n=5, up=u), HTIP, B, shade=.62, angle=18, name="tail")
     unicorn_head(b, COAT, HAIR, HTIP, GOLD)
     grow(b, ("Head", "Jaw"), (0, -.58, 1.68), 1.10)
     even(b, .03)
@@ -194,17 +221,23 @@ def unicorn_head(b, COAT, HAIR, HTIP, GOLD):
         block(b, [(.050, -.652, 1.820), (.082, -.630, 1.810), (.058, -.650, 1.880), (.092, -.628, 1.870), (.075, -.641, 1.930), (.065, -.63, 1.85)], "petal_pink", "Head", side=s, shade=.40, name="ear")
     # the horn: five edges that wind round it, a gold thread in the groove
     a, z = V((0, -.735, 1.775)), V((0, -.985, 2.215))
-    b.add(sweep([a.lerp(z, t) for t in (0, .2, .4, .6, .8, 1)], [(.038 * (1 - t) + .001,) * 2 for t in (0, .2, .4, .6, .8, 1)], n=5, twist=1.0), "bone", "Head", shade=.72, angle=10, name="horn")
+    b.add(sweep([a.lerp(z, t) for t in (0, .2, .4, .6, .8, 1)], [(.044 * (1 - t) + .001,) * 2 for t in (0, .2, .4, .6, .8, 1)], n=6, twist=1.0), "hair_white", "Head", shade=.80, angle=10, name="horn")
     d = (z - a).normalized()
     u = V((1, 0, 0))
     v = d.cross(u)
-    turns = [(t, TAU * 2.6 * t) for t in (i / 20 for i in range(20))]
-    b.add(sweep([a.lerp(z, t) + (u * C(q) + v * S(q)) * (.036 * (1 - t) + .001) for t, q in turns], [(.009 * (1 - t) + .002,) * 2 for t, q in turns], n=4), GOLD, "Head", shade=.60, angle=30, name="horn")
+    turns = [(t, TAU * 3.5 * t) for t in (i / 35 for i in range(35))]
+    b.add(sweep([a.lerp(z, t) + (u * C(q) + v * S(q)) * (.041 * (1 - t) + .001) for t, q in turns], [(.0085 * (1 - t) + .002,) * 2 for t, q in turns], n=4), "e_gold", "Head", shade=.60, angle=30, name="horn")
     b.add(sweep([a - d * .015, a + d * .02], [(.054, .054), (.044, .044)], n=8), GOLD, "Head", shade=.50, angle=30, name="horn")
     # forelock on both sides of the horn
-    for x, L, c, d_ in ((.030, .24, HAIR, (.22, -.95, -.6)), (-.030, .21, HAIR, (-.22, -.95, -.6)), (.055, .16, HTIP, (.45, -.70, -.60)), (-.055, .15, HTIP, (-.45, -.70, -.60)), (0, .20, HAIR, (0, .9, .3))):
+    for x, L, c, d_ in ((0, .20, HAIR, (0, .9, .3)), (.03, .18, HAIR, (.3, .9, .2)), (-.03, .18, HAIR, (-.3, .9, .2))):
         q, n = H.hit((x, -.665, 2.2), (0, 0, -1))
-        tuft(H, q, n, d_, L, .060, .020, c, "Head", lift=.16, tip=HTIP if c == HAIR else None, cut=.45, shade=.48)
+        tuft(H, q, n, d_, L, .070, .024, c, "Head", lift=.16, tip=HTIP if c == HAIR else None, cut=.45, shade=.48, name="tail")
+    for x0, x1, L in ((.012, .016, .15), (-.016, -.026, .12)):  # and fall over the brow, close to it
+        pts = []
+        for t in (0, .35, .7, 1):
+            q, n = H.hit((x0 + (x1 - x0) * t, -.700 - L * t, 2.2), (0, 0, -1))
+            pts.append(q + n * (.012 + .012 * t))
+        b.add(sweep(pts, [(.024, .014), (.030, .015), (.022, .011), (.001, .001)], n=5, up=(0, 0, 1)), HAIR, "Head", shade=.52, angle=18, name="tail")
 
 
 # ------------------------------------------------------------------------------------------------ calf with three horns

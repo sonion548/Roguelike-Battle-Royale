@@ -1,0 +1,203 @@
+{
+ "batch": "beast-models",
+ "round": 15,
+ "items": [
+  {
+   "id": "model/nine_tails",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.3,
+    "form": 8.5,
+    "color": 8.9,
+    "detail": 8.6,
+    "technical": 8.2
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/crit15/nine_tails_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/heads.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/check.log"
+   ],
+   "good": "The nine-part fan is unmistakable from the player's side; sharp face with slit yellow eyes, fangs, cream ruff and brow marks is fierce and well finished.",
+   "improve": [
+    "Tail tips: smooth violet spikes, they read as crystal or paint, not fire; split each into 2-3 tongues of different length and add a pale lilac core on the inner third.",
+    "Back view: all nine tails are one red-brown; darken the four rear tails about 15% or put a lighter streak down the middle of each.",
+    "Body, side view: chest and flank are one large flat plane down to the elbow; add a shoulder facet and 3-4 locks behind it.",
+    "Technical: 9 faces inside out (6 fur, 1 tail, 1 eye, 1 mark), 6 tail faces on each other near (-0.52,0.64,0.93)."
+   ]
+  },
+  {
+   "id": "model/white_unicorn",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.2,
+    "color": 8.2,
+    "detail": 8.0,
+    "technical": 7.7
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/crit15/white_unicorn_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/tails.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/heads.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/check.log"
+   ],
+   "good": "Noble upright carriage with a long spiral horn that reads at once; white, blue and gold is a clean palette of its own.",
+   "improve": [
+    "Mane: rows of short stiff spikes, like shingles, not water; replace with 7-9 broad S-curved locks 35-50 cm long that fall to one side, blue at the root and white only in the last 20%.",
+    "Tail: a bent blue tube with a hard elbow 10 cm behind the rump, ending above the hock; smooth arc, 25-30% longer, 5-6 separate wavy locks.",
+    "Horn: plain cream, no light in it; pale gold to near white towards the tip, emissive grooves, gold spiral twice as wide with 4-5 turns.",
+    "Trunk and rump (what the player sees): bare white with a hard facet step behind the back; add blue-grey shade to belly and flanks, a shoulder and a haunch plane, and small markings that carry the horn's gold.",
+    "Forelock: flat spikes standing out sideways like a wreath; let 2-3 locks fall over the brow.",
+    "Technical: hair tip floats at (-0.08,-0.86,1.84), 24 open body edges near (-0.12,0.46,0.27), 29 faces inside out."
+   ]
+  },
+  {
+   "id": "model/three_horn",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.5,
+    "color": 8.9,
+    "detail": 8.8,
+    "technical": 8.8
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/crit15/three_horn_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/heads.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/check.log"
+   ],
+   "good": "The painted collar with bone rim, orange fields and studs is a memorable shield from front and back; the mesh is symmetrical and clean.",
+   "improve": [
+    "Youth: the trunk is long and adult; shorten it 10-12% between the legs or enlarge head and eyes 8-10%.",
+    "Lower jaw, side view: a straight loose slab with a dark gap behind; raise its rear 2-3 cm into the cheek and curve the lower edge.",
+    "Collar back (player's view): plain dark red with thin ribs; repeat 5-6 orange or cream fields there at half contrast.",
+    "Tail: a bare thin cone; 15-20% thicker at the root, brown saddle carried to the tip.",
+    "2 open edges near (0.07,-0.80,0.60)."
+   ]
+  },
+  {
+   "id": "model/river_otter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.4,
+    "color": 8.4,
+    "detail": 8.2,
+    "technical": 8.1
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/crit15/river_otter_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/tails.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/heads.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/check.log"
+   ],
+   "good": "Forelegs are now solid and the low flowing line holds; broad whiskered face with cream cheeks is spirited and likeable.",
+   "improve": [
+    "Tail tip: cut off square with two or three thin spikes sticking out 4-5 cm, like claws; remove the spikes and close the end with a rounded cap over the last 6-8 cm.",
+    "Tail colour: a dead straight ring separates light and dark at two thirds; make it a zigzag 5-6 cm deep and let the dark back stripe run into it.",
+    "Back view: isolated dark patches on the tail root read as two eyes and a nose; join them into one centre stripe.",
+    "Back fur, side view: 3-4 locks stand off as thin loose blades; press the tips 1-2 cm closer to the body.",
+    "Technical: 12 fur and 22 eye faces inside out, body/fur coplanar near (-0.12,-0.28,0.39), ear/ear near (-0.09,-0.47,0.51)."
+   ]
+  },
+  {
+   "id": "animation/nine_tails",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.4,
+    "readability": 8.4,
+    "timing": 8.4,
+    "polish": 8.2
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/crit15/nine_tails_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/a.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/extra.png"
+   ],
+   "good": "From behind, the fan bursts from a folded bundle at frame 5 to a full wheel at frame 7; the gallop has clear gather, push and stretch with tails trailing.",
+   "improve": [
+    "Attack1 frames 6-9: the mouth is widest with the head thrown up (7) and already shut when the head comes down (8), so it looks like a yelp; keep the jaw 30-35 degrees open until frame 8, snap shut at 9, head 10-12 cm further forward and lower.",
+    "Attack1 frames 8-11: the fan only reaches upright; tip it 25-30 degrees further so the flames pass over the shoulders, then let it swing back past rest once.",
+    "Attack1 frames 9-13: almost one pose for 5 frames; let the weight settle 3-4 cm and stagger the tails by 1-2 frames from middle to outside.",
+    "Death frames 25-37: the tails stand up in a stiff fan over the dead body; let them sink to the ground one after another over 8-10 frames.",
+    "Idle frames 0-40: nearly still; a slow wave of 8-10 degrees through the tails and one ear flick."
+   ]
+  },
+  {
+   "id": "animation/white_unicorn",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 8.3
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/crit15/white_unicorn_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/b.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/extra.png"
+   ],
+   "good": "The thrust has everything: forelegs lift, neck drops, horn levels and the whole body drives in low; gallop with real suspension and folded legs.",
+   "improve": [
+    "Attack1 frames 12-13: the rebound throws the head to vertical with both straight forelegs hanging about 5 cm off the ground; halve the head lift, and either plant the hooves or bend the knees 25-30 degrees.",
+    "Mane in all clips: hardly moves; lag it 2 frames, 12-15 degrees in Run and forward over the neck at Attack1 frame 10.",
+    "Run frames 0-11: neck and head nearly fixed; nod 6-8 degrees against the body.",
+    "Idle: nearly still over frames 0-40; add a tail swish and a shift of weight."
+   ]
+  },
+  {
+   "id": "animation/three_horn",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.9,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/crit15/three_horn_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/c.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/extra.png"
+   ],
+   "good": "Heavy and instantly understood: head tucks, body shoves forward behind the shield, then the toss lifts the front off the ground; readable from behind through the collar.",
+   "improve": [
+    "Attack1 frames 9-11: from lowest to highest in two frames without hold; keep the top pose through 12 and drop the landing 3-4 cm at 14.",
+    "Attack1 frame 10: skin at the front of the thigh stretches to 3.2 times; spread the weights between thigh and belly.",
+    "Death frames 25-37: rolls to its back line without bounce and the collar sinks 7 cm into the ground; stop the head 7 cm higher, one small rebound.",
+    "Hit frame 4: only the head lifts; push the body back 5-6 cm."
+   ]
+  },
+  {
+   "id": "animation/thistle_hog",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.3,
+    "readability": 7.9,
+    "timing": 8.2,
+    "polish": 7.8
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/crit15/thistle_hog_attack.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/d.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/extra.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out15/hog.png"
+   ],
+   "good": "The roll now goes round once, forwards, without the old snap back, and frames 11-14 are a convincing tucked landing.",
+   "improve": [
+    "Attack1 frames 8-11: not a ball; belly bare, nose pointing out of the curl, body an open C or L exactly at the top of the leap, and it shows the player the bare belly at 8-9. Bring the tuck of frame 13 forward to frame 8: chin on the belly (head 60-70 degrees more), hind feet to the nose, hold through 13.",
+    "Attack1 frames 6-7: from level on the ground to 45 degrees nose down in the air in one frame; add a crouch of 3-4 cm at 5 and lift-off with the nose up at 6, moving the roll 1 frame later.",
+    "Attack1 frames 14-15: nearly straight from curl to stand; touch down on the forepaws at 14, squash 3-4 cm at 15, level at 16.",
+    "Attack1 frames 16-20: the shake is only a small head tilt; roll the body 10-12 degrees left, right, left with quills 1 frame late.",
+    "Attack1 frame 9: chest skin stretched 4.3 times and brown skin bare between the quills; spread the bend over Spine, Chest and Neck, flare the quills 10-15 degrees."
+   ]
+  }
+ ]
+}

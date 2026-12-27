@@ -302,7 +302,8 @@ export class Sandbox {
         show({ hud: false });
         this.pose(this.add(KIND.PLAYER, d.CHAR_IDS.length + d.COMING_IDS.indexOf(this.id), 0.9, 4.5, { yaw: Math.PI + 0.4 }));
         [['scrub_hound', -2.4, 5], ['domehead', -4.6, 7], ['glass_raptor', 2.8, 4.5], ['ember_drake', 4.6, 7], ['mossback', -6.5, 9.5], ['long_elk', 7.2, 9], ['loam_digger', 0.9, 7.5],
-          ['bristle_boar', -1.2, 7], ['marsh_lynx', -3, 9], ['yap_jackal', 2.8, 8], ['stripe_skunk', -1.2, 3.6], ['dust_hare', 2, 3.4], ['river_otter', -2.3, 3.3], ['thistle_hog', 0, 2.8], ['moss_toad', 1, 2.7]]
+          ['bristle_boar', -1.2, 7], ['marsh_lynx', -3, 9], ['yap_jackal', 2.8, 8], ['stripe_skunk', -1.2, 3.6], ['dust_hare', 2, 3.4], ['river_otter', -2.3, 3.3], ['thistle_hog', 0, 2.8], ['moss_toad', 1, 2.7],
+          ['nine_tails', -5, 5], ['white_unicorn', 5, 10], ['three_horn', 4.4, 5]]
           .forEach(([b, x, z]) => this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), x, z, { yaw: Math.PI + 0.5 })));
         break;
       case 'status': {

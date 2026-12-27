@@ -18,6 +18,7 @@ namespace Game
             { "beastcaller", 6.9f },
             { "scrub_hound", 6.7f }, { "mossback", 4.2f }, { "long_elk", 10f }, { "loam_digger", 4.4f }, { "domehead", 4.1f }, { "glass_raptor", 5f }, { "ember_drake", 13f }, // the drake flies: one beat of its wings at full speed
             { "bristle_boar", 5.4f }, { "marsh_lynx", 8.1f }, { "yap_jackal", 6.9f }, { "stripe_skunk", 2.9f }, { "dust_hare", 3.8f }, { "river_otter", 3.5f }, { "thistle_hog", 1.6f }, { "moss_toad", 2.1f },
+            { "nine_tails", 7.5f }, { "white_unicorn", 9.7f }, { "three_horn", 3.9f },
             { "stalker", 3.8f }, { "spitter", 3f }, { "golem", 3.2f }, { "warlord", 5.2f },
         };
 

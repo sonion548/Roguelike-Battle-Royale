@@ -457,19 +457,21 @@ def tumble(name, hip, middle_):
     cy, cz = middle_[0] - hip[0], middle_[1] - hip[1]
 
     def fn(t):
-        dig, back = ease(t, 0, .16) * (1 - ease(t, .22, .30)), ease(t, .68, .96)
-        s = max(0, min(1, (t - .25) / .39))
+        dig, back = ease(t, 0, .14) * (1 - ease(t, .20, .27)), ease(t, .68, .96)
+        up = ease(t, .19, .25) * (1 - ease(t, .26, .32))  # nose up for a moment, then over
+        s, air = max(0, min(1, (t - .275) / .355)), max(0, min(1, (t - .22) / .39))
         u = .65 * s + .35 * s * s * (3 - 2 * s)
-        curl = ease(t, .27, .40) * (1 - ease(t, .54, .65))
-        squash = ease(t, .62, .67) * (1 - ease(t, .69, .78))
-        shake = ease(t, .68, .72) * (1 - ease(t, .90, .99))
+        curl = ease(t, .23, .335) * (1 - ease(t, .55, .625))
+        squash = ease(t, .57, .625) * (1 - ease(t, .64, .72))
+        shake = ease(t, .64, .70) * (1 - ease(t, .90, .99))
+        beat = lambda late: S(TAU * 1.5 * (t - late - .66) / .30) if t - late > .66 else 0  # noqa: E731  left, right, left
         a = TAU * u
-        y, z = -.34 * u * (1 - back) + .08 * dig, .33 * S(math.pi * s ** .75) - .045 * dig - .045 * squash
+        y, z = -.34 * u * (1 - back) + .08 * dig, .34 * S(math.pi * air ** .72) - .045 * dig - .045 * squash
         y, z = y + cy - (cy * C(a) - cz * S(a)), z + cz - (cy * S(a) + cz * C(a))
-        q = pose(y=y, z=z, pitch=360 * u - 8 * dig, spine=32 * curl - 5 * squash, chest=32 * curl, neck=58 * curl + 12 * dig + 6 * squash, head=74 * curl + 10 * dig, tail=40 * curl,
-                 roll=11 * S(TAU * 3 * (t - .68) / .30) * shake, yaw=-10 * S(TAU * 3 * (t - .70) / .30) * shake, twist=-6 * S(TAU * 3 * (t - .68) / .30) * shake)
-        for n, rest, tuck in (("LeftHand", arm[2], (-.09, .13)), ("RightHand", arm[2], (-.09, .13)), ("LeftFoot", leg_[2], (.05, .13)), ("RightFoot", leg_[2], (.05, .13))):
-            f = ease(t, .22, .34) * (1 - ease(t, .56, .65))
+        q = pose(y=y, z=z, pitch=360 * u - 8 * dig - 16 * up, spine=40 * curl - 5 * squash, chest=30 * curl, neck=62 * curl + 12 * dig + 6 * squash, head=100 * curl + 10 * dig, tail=40 * curl,
+                 roll=17 * beat(0) * shake, yaw=-8 * beat(.02) * shake, twist=-12 * beat(.045) * shake)
+        for n, rest, tuck in (("LeftHand", arm[2], (-.09, .13)), ("RightHand", arm[2], (-.09, .13)), ("LeftFoot", leg_[2], (.0, .10)), ("RightFoot", leg_[2], (.0, .10))):
+            f = ease(t, .23, .33) * (1 - (ease(t, .53, .60) if "Hand" in n else ease(t, .56, .63)))
             ly, lz = tuck[0] - hip[0], tuck[1] - hip[1]
             wy, wz = hip[0] + y + ly * C(a) - lz * S(a), hip[1] + z + ly * S(a) + lz * C(a)
             ground = -.34 * u * (1 - back)
@@ -524,8 +526,9 @@ def fan(fn, swing, lag=.10, back=0, shut=0, wave=1, keys=None):
     def out(t):
         q = fn(t)
         more = q["more"]
-        kb, ks, kl = (*(keys(t) if keys else (0, 0)), 0)[:3]  # kl: closes the left half alone, for lying on it
         for n, s, l in (("Tail", 0, 0), ("LeftTail", 1, lag), ("RightTail", -1, lag * 1.7)):
+            late = max(0, t - (l * .55 if t < .97 else l * .55 * (1 - t) / .03))
+            kb, ks, kl = (*(keys(late) if keys else (0, 0)), 0)[:3]  # kl: closes the left half alone, for lying on it
             u = swing * S(TAU * wave * (t - l))
             v = swing * S(TAU * wave * (t - l - .16))
             one, two_ = ("Tail1", "Tail2") if not s else (n, n[:-4] + "Fan")
@@ -547,13 +550,13 @@ def steps(*rows):
 
 
 # the fox gathers itself, tails shut, then bites with the whole fan thrown forward; the unicorn thrusts with the horn; the calf runs its head into things
-foxbite = keys4(1.0, (0, {}), (.26, dict(y=.12, z=-.10, pitch=4, neck=10, head=6, jaw=-4, chest=4)), (.40, dict(y=-.20, z=.02, pitch=-8, neck=-6, head=-8, jaw=40, fy=-.10, fz=.16)), (.52, dict(y=-.30, z=-.05, pitch=5, neck=10, head=8, jaw=2, fy=-.12, fz=0)), (.66, dict(y=-.26, neck=14, head=-4, yaw=14, tilt=12)), (1, dict(bones.BASE)))
-thrust = keys4(1.0, (0, {}), (.28, dict(y=.14, z=-.06, pitch=-6, neck=26, head=30, fy=-.06, fz=.22, chest=-4)), (.44, dict(y=-.24, z=-.09, pitch=9, neck=44, head=24, fy=-.20, fz=0)), (.54, dict(y=-.30, z=-.08, pitch=8, neck=40, head=16)), (.68, dict(y=-.20, z=.00, pitch=-6, neck=-8, head=-16, yaw=10, tilt=8)), (1, dict(bones.BASE)))
+foxbite = keys4(1.0, (0, {}), (.24, dict(y=.12, z=-.10, pitch=4, neck=10, head=6, jaw=-4, chest=4)), (.38, dict(y=-.24, z=.02, pitch=-7, neck=2, head=-4, jaw=38, fy=-.12, fz=.16)), (.50, dict(y=-.38, z=-.05, pitch=6, neck=22, head=2, jaw=34, fy=-.18, fz=0)), (.565, dict(y=-.40, z=-.07, pitch=7, neck=26, head=10, jaw=-4)), (.66, dict(y=-.34, z=-.09, neck=22, yaw=16, tilt=14)), (.76, dict(y=-.26, z=-.06, neck=12, head=4, yaw=-12, tilt=-10)), (1, dict(bones.BASE)))
+thrust = keys4(1.0, (0, {}), (.28, dict(y=.14, z=-.06, pitch=-6, neck=26, head=30, fy=-.06, fz=.22, chest=-4)), (.44, dict(y=-.24, z=-.09, pitch=9, neck=44, head=24, fy=-.20, fz=0)), (.54, dict(y=-.30, z=-.08, pitch=8, neck=40, head=16)), (.68, dict(y=-.20, z=-.03, pitch=-1, neck=-4, head=-10, yaw=10, tilt=8)), (1, dict(bones.BASE)))
 ram4 = keys4(1.0, (0, {}), (.24, dict(y=.13, z=-.07, pitch=5, neck=16, head=26)), (.42, dict(y=-.26, z=-.05, pitch=6, neck=12, head=24, chest=4)), (.50, dict(y=-.32, z=-.02, pitch=2, neck=4, head=14)), (.62, dict(y=-.24, z=.04, pitch=-11, neck=-18, head=-24, jaw=20, fz=.10, yaw=10, tilt=10)), (.78, dict(y=-.12, z=-.03, pitch=2, neck=4, head=4, fz=0, jaw=0, yaw=0, tilt=0)), (1, dict(bones.BASE)))
 
-_fox = four_clips(1.0, fan(run4(.78, .17, .050, 15, (0, .10, .46, .58), .24, 30, (.075, -.04), 6, 0, 7), 9, .10, 44, 20), 13, fan(foxbite, 3, .1, keys=steps((0, 0, 0), (.26, 24, 26), (.46, -34, -8), (.60, -26, -10), (1, 0, 0))), 16,
-                  fan(walk4(.37, .085, 1.0, 5), 5, .12, 12, 6), fan(idle4(1.0, 1.0, 20), 5, .14), .14, .05, fan(sit4(1.0, -.42, 44, -.24), 5, .14, -30))
-_fox |= dict(Hit=(11, fan(hurt_more(1.0, 16, .11, 12), 0, keys=steps((0, 0, 0), (.3, 30, 20), (1, 0, 0))), 0), Death=(38, fan(fall4(1.0, .14, .05), 0, keys=steps((0, 0, 0, 0), (.3, 10, 14, 50), (.55, 40, 10, 92), (1, 46, 10, 96))), 0),
+_fox = four_clips(1.0, fan(run4(.78, .17, .050, 15, (0, .10, .46, .58), .24, 30, (.075, -.04), 6, 0, 7), 9, .10, 44, 20), 13, fan(foxbite, 3, .1, keys=steps((0, 0, 0), (.24, 26, 28), (.50, -64, -6), (.62, -52, -10), (.80, 16, 8), (.90, -5, -2), (1, 0, 0))), 16,
+                  fan(walk4(.37, .085, 1.0, 5), 5, .12, 12, 6), fan(idle4(1.0, 1.0, 20), 9, .14), .14, .05, fan(sit4(1.0, -.42, 44, -.24), 5, .14, -30))
+_fox |= dict(Hit=(11, fan(hurt_more(1.0, 16, .11, 12), 0, keys=steps((0, 0, 0), (.3, 30, 20), (1, 0, 0))), 0), Death=(38, fan(fall4(1.0, .14, .05), 0, keys=steps((0, 0, 0, 0), (.3, 10, 14, 50), (.52, 30, 10, 92), (.88, 84, 6, 92), (1, 82, 6, 92))), 0),
              Jump=(14, fan(_fox["Jump"][1], 0, keys=steps((0, 0, 0), (1, 30, 14))), 0), Fall=(30, fan(_fox["Fall"][1], 6, .1, -10, -4), 1))
 
 PETS |= {

@@ -94,11 +94,11 @@ def river_otter(true=False):
     F = Flesh("river_otter")
     F.mass([(0, .38, .245, .092, .098), (0, .24, .308, .112, .108), (0, .04, .298, .128, .128), (0, -.18, .285, .114, .122), (0, -.28, .310, .108, .110)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .05, 5)
     F.mass([(0, -.28, .320, .102, .106), (0, -.39, .385, .090, .092), (0, -.45, .420, .086, .084)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
-    F.mass([(0, .38, .240, .090, .082), (0, .54, .195, .088, .072), (0, .70, .175, .080, .050), (0, .84, .185, .066, .032), (0, .90, .200, .054, .024)], ["Hips", "Tail1", "Tail1", "Tail2", "Tail2"], .04)
+    F.mass([(0, .38, .240, .090, .082), (0, .54, .195, .088, .072), (0, .70, .175, .080, .050), (0, .84, .185, .066, .034), (0, .905, .198, .050, .028), (0, .945, .206, .026, .017)], ["Hips", "Tail1", "Tail1", "Tail2", "Tail2", "Tail2"], .04)
     tips = legs(F, "river_otter")
     F.skin(1100, cell=.0080, dense=lambda P: np.where(P[:, 2] < .06, .6, 0))
     F.zone("pale", lambda P: np.where(P[:, 1] < .42, row(P, [-.50, -.36, -.24, .0, .20, .42], [.42, .36, .270, .225, .220, .20]) + .008 * np.sin(P[:, 1] * 40) - P[:, 2], -1) - np.where(P[:, 2] < .19, 9 * np.maximum(0, np.abs(P[:, 0]) - .075), 0))
-    F.zone("dark", lambda P: np.maximum(np.where(P[:, 1] < .5, P[:, 2] - row(P, [-.45, -.28, .04, .24, .42], [.49, .385, .385, .400, .345]) + .022 * np.abs((P[:, 1] * 9) % 1 - .5) * 2, -1), P[:, 1] - .70))
+    F.zone("dark", lambda P: np.maximum(np.where(P[:, 1] < .5, P[:, 2] - row(P, [-.45, -.28, .04, .24, .42], [.49, .385, .385, .400, .345]) + .022 * np.abs((P[:, 1] * 9) % 1 - .5) * 2, -1), np.maximum(P[:, 1] - .72 - .06 * (np.abs((np.arctan2(P[:, 0], P[:, 2] - .185) / TAU * 5) % 1 - .5) * 4 - 1), np.where((P[:, 1] > .38) & (P[:, 2] > .19), .030 + .012 * np.sin(P[:, 1] * 45) - np.abs(P[:, 0]), -1))))
     F.put({"": COAT, "pale": PALE, "dark": DARK}, shade={"": .60, "pale": .46, "dark": .52}, angle=17, grad=("z", -.08, .08))
     b = F.b
     feet(b, tips)
@@ -110,10 +110,9 @@ def river_otter(true=False):
     # wet fur: long flat locks in rows that all run backwards
     for i, y in enumerate((-.38, -.28, -.18, -.08, .02)):
         for a in ((0, 44) if i % 2 else (22, 64)):
-            fur(F, y, .30 if y > -.3 else .36, a, (.06 * S(math.radians(a)), 1, -.05), .165 if y < .1 else .085, .060, DARK if a < 30 else COAT, r=.5, T=.009, lift=.035 if y < .1 else -.06, shade=.50 if a < 30 else .62)
-    for i, y in enumerate((.44, .54, .64, .74, .83)):
-        for a in ((0,) if i % 2 else (40,)):
-            fur(F, y, .19, a, (.05 * S(math.radians(a)), 1, 0), .13, .055, DARK, r=.4, T=.009, lift=.03, shade=.50)
+            fur(F, y, .30 if y > -.3 else .36, a, (.06 * S(math.radians(a)), 1, -.05), .165 if y < .1 else .085, .060, DARK if a < 30 else COAT, r=.5, T=.009, lift=.010 if y < .1 else -.06, shade=.50 if a < 30 else .62)
+    for i, y in enumerate((.42, .51, .60, .69)):  # one stripe down the tail; its end stays smooth
+        fur(F, y, .19, 0, (0, 1, 0), .12, .060, DARK, r=.4, T=.008, lift=.0, shade=.50)
     for y, a, L in ((.20, 48, .10), (.27, 40, .11), (.33, 58, .10)):
         fur(F, y, .27, a, (.02, 1, -.12), L, .058, COAT, r=.5, T=.010, lift=.05, shade=.60)
     H = Flesh("head", b)
