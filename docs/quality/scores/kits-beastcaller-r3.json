@@ -1,0 +1,226 @@
+{
+ "batch": "kits-beastcaller",
+ "round": 3,
+ "items": [
+  {
+   "id": "upgrade/beastcaller_stampede:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +7.5 points alone, +3.4 on a built kit; siblings +4.6/+4.4 and +6.4/+5.6",
+    "measured: 110% blow first, enemy driven 2.9 m down the lane",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "Sets the order of the stampede: it hits first and carries the prey along the lane into the rest.",
+   "improve": [
+    "fun: let prey driven into a wall be dazed for 0.4 s, so the angle of the lane pays.",
+    "distinct: aim the push to the middle of the lane, so that edge hits also stay in the herd."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.7,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +10.7 alone, +4.9 built; siblings +14.5/+8.3 and +26.8/+18.6",
+    "measured: two rides in a row, 27.6 m; falls back on the second elk when the first is dead (test)",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "Two rides, a spare mount and a team lift: a real mobility capstone for groups.",
+   "improve": [
+    "balance: weakest of its tier in a 1v1; give 15% less damage taken for 2 s after the second ride.",
+    "fun: make a second ride within 2 s go 3 m further."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9.1
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +22.9 alone, +16.5 built; siblings +16.3/+6.7 and +12.5/+5.9; with two more den cards +14.7 against +3.8 and +15.7",
+    "14 s against one enemy: 41.6 x base damage, Tyrant King 32.3, Walking Den 27.6, none 19.9; in the crowd scene the Tyrant King deals twice as much",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "The roar turns placing the den into an attack signal; clearly the choice against one enemy while the Tyrant King rules crowds.",
+   "improve": [
+    "balance: on a den without other guests it is 10 points ahead; bite for 70%.",
+    "distinct: let the roar also reach teammates within 8 m for half."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 8.6,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +14.9 alone, +8.3 built; siblings +21.8/+14.7 and +9.9/+4",
+    "measured: 10 of 50 damage gets through (test); shove from 3 m to 4.4 m; with a teammate each takes half",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "Two bears that make room every 1.5 s: a visible wall, not just a number.",
+   "improve": [
+    "clarity: say that with a teammate each of you gets the usual half, not 80%.",
+    "fun: let the shove also turn aside slow projectiles."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.7,
+    "works": 8.9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +12.5 alone, +5.9 built, +15.7 with two more den cards (best of the tier there)",
+    "measured: at most 5.6 m behind a running player, stays 13 s",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "Changes how the ability is played: a fixed base becomes a moving one, and it grows with every guest.",
+   "improve": [
+    "fun: let it stamp for 60% within 3 m when it stops.",
+    "works: it slides straight to him; give it a jump or a warp when a wall holds it for more than 1 s."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9.1
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +1.3 alone, +3.1 built; siblings +1.5/+4.8 and +1.8/+2.0",
+    "measured: 7.3 m hop at 2.2 s after arriving, none at 2.7 s",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "An honest second step: surface, read the fight, hop on. The window runs from arrival as the text says.",
+   "improve": [
+    "distinct: same card as on Run With Me; let this hare kick up earth that slows by 30% for 1 s where it starts.",
+    "fun: allow the hop over low walls to be steered by 30 degrees."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 8.8,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +9.8 alone, +3.4 built; siblings +4.8/+2.8 and +8.1/+3.8",
+    "measured: licking goes on after 1 blow (44% healed) and ends with the second; weak on all enemies within 5.5 m",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "Two halves with one idea: they aim badly, so the lick survives a blow.",
+   "improve": [
+    "clarity: \"one blow more\" is easy to miss; write \"The licking only ends with the second blow.\"",
+    "fun: a visible stink cloud of 5.5 m that enemies can choose to leave."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +1.4 alone, +2.4 built; siblings -0.7/+0.1 and -1.0/-0.6",
+    "measured: hound and digger strike for 80% each and heal 6%; with five attackers 7 strikes and about 20% healed",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "Makes the escape an ambush, already works with one hound and grows with the pack.",
+   "improve": [
+    "balance: cap the healing at 15% so that a full pack is not also a full heal.",
+    "fun: stagger the strikes by 0.08 s, so one hears how many came."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +34 alone, +36.5 built without attackers (siblings +41/+48 and +46/+65); with two attackers +18.1 against +20.3 and +26",
+    "420 rounds for the last; measured: 320% on every fourth whistle; best of the tier at 28 m (187 against 119)",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "A rhythm to play around and the only capstone for those who stay at range.",
+   "improve": [
+    "balance: slightly behind close up; make the splash 3.5 m.",
+    "fun: let the eagle keep its count for 6 s instead of 3 s of rest, so it can be saved for an ambush."
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9.1
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 840 each: +7.6 alone, +3.3 built; siblings +9.8/+5.1 and +6.9/+3.9",
+    "measured: 7.3 m hop at 2.2 s after arriving, none at 2.7 s",
+    "test/sim-beastcaller-upgrades.test.mjs passes"
+   ],
+   "good": "A leap and then a choice: chase, dodge or go back. Even with its siblings.",
+   "improve": [
+    "distinct: same card as on Burrow; let this hare hop twice as high, over people.",
+    "fun: refund 1 s of cooldown when the hop is not used."
+   ]
+  }
+ ]
+}

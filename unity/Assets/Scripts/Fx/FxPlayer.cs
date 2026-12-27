@@ -8,7 +8,6 @@ namespace Game
         static readonly Color SmokeDark = new Color(0.16f, 0.13f, 0.13f, 0.5f);
         static readonly Color Scorch = new Color(0.07f, 0.05f, 0.05f, 0.8f);
         static readonly Color Volt = new Color(0.62f, 0.36f, 1f);
-        static readonly Color Bile = new Color(0.13f, 0.34f, 0.08f);
         static readonly Color Churned = new Color(0.27f, 0.19f, 0.13f, 0.75f);
         static readonly Color Rime = new Color(0.86f, 0.96f, 1f, 0.75f);
         static readonly Color Damp = new Color(0.1f, 0.3f, 0.4f, 0.45f);
@@ -163,8 +162,9 @@ namespace Game
                 case Element.Fire:
                     Mark(p, r * 0.95f, Scorch, 6f);
                     P.Burst(Puff.Smoke, p, n / 2, r * 1.3f, r * 0.3f, SmokeDark, 0.9f + r * 0.3f, 1.5f, 2.4f);
-                    P.Burst(Puff.Flame, p, n + 6, r * 2.8f, r * 0.3f, Palette.FireCore, 0.9f + r * 0.34f, 0.62f, 1.6f);
-                    P.Burst(Puff.Flame, p, n / 2, r * 1.1f, r * 0.2f, Palette.FireCore, 0.8f + r * 0.4f, 0.8f, 3.2f);
+                    Crown(p, r, 1.1f, Palette.Fire, Palette.Gold, 0.42f, 0f);
+                    P.Burst(Puff.Flame, p, n + 6, r * 3.2f, r * 0.3f, Palette.FireCore, 0.6f + r * 0.2f, 0.5f, 1.6f);
+                    P.Burst(Puff.Flame, p, n / 2, r * 1.1f, r * 0.2f, Palette.FireCore, 0.6f + r * 0.3f, 0.7f, 3.2f);
                     P.Burst(Puff.Glow, p, 4, r * 0.6f, r * 0.2f, c, r * 1.1f, 0.28f);
                     P.Burst(Puff.Spark, p, n, r * 3.5f + 4f, 0.1f, Palette.Shock, 0.12f, 0.9f, 4f);
                     if (r > 1.5f) Debris.Throw(p, n / 4, r, SmokeDark, 0.7f);
@@ -179,7 +179,8 @@ namespace Game
                     break;
                 case Element.Water:
                     Mark(p, r * 0.9f, Damp, 2.5f);
-                    P.Burst(Puff.Wisp, p, n, r * 2f, r * 0.2f, c, 0.6f + r * 0.2f, 0.5f, 3.4f);
+                    Crown(p, r, 0.75f, c, Palette.Foam, 0.45f, r * 0.35f);
+                    P.Burst(Puff.Wisp, p, n / 2, r * 2f, r * 0.2f, c, 0.4f + r * 0.12f, 0.45f, 3.4f);
                     Ring(p, r * 0.1f, r * 0.7f, Palette.Foam, 0.55f);
                     P.Burst(Puff.Spark, p, n + 6, r * 2f + 3f, r * 0.2f, Palette.Foam, 0.13f, 0.7f, 5f);
                     P.Skirt(Ground(p), n / 2, r * 1.8f, r * 0.3f, Palette.Alpha(Palette.Foam, 0.4f), 0.6f + r * 0.1f, 0.6f);
@@ -205,14 +206,21 @@ namespace Game
                 case Element.Poison:
                     Mark(p, r, new Color(0.17f, 0.10f, 0.22f, 0.85f), 3f);
                     for (int i = 0; i < 6; i++) P.Emit(Puff.Wisp, Ground(p) + new Vector3(Random.Range(-0.3f, 0.3f) * r, 0.35f, Random.Range(-0.3f, 0.3f) * r), Vector3.up * 0.8f, Color.Lerp(c, Palette.Poison, 0.5f), 0.7f + r * 0.2f, 1f); // bright in the middle
-                    int clouds = Mathf.CeilToInt((8 + r * 2f) * P.Density);
-                    for (int i = 0; i < clouds; i++) // low clouds all over the ground it reaches
+                    for (int i = 0; i < 7; i++) // separate round puffs, lit from above, all over the ground it reaches
                     {
-                        var side = Random.insideUnitCircle * (r * 0.85f);
-                        var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * Random.Range(0.15f, 0.5f);
-                        P.Emit(i % 3 == 0 ? Puff.Smoke : Puff.Wisp, at, new Vector3(side.x * 0.4f, Random.Range(0.2f, 0.7f), side.y * 0.4f), i % 3 == 0 ? new Color(0.36f, 0.13f, 0.56f, 0.75f) : Palette.Alpha(Color.Lerp(Bile, c, Random.value * 0.2f), 0.95f), 1.1f + r * 0.35f, Random.Range(0.7f, 1.1f));
+                        float around = i * 2.4f, wide = r * 0.85f * Mathf.Sqrt((i + 0.5f) / 7f), big = (0.32f + r * 0.13f) * Random.Range(0.75f, 1.15f), life = Random.Range(0.7f, 1f);
+                        bool violet = i % 3 == 1;
+                        var at = Ground(p + new Vector3(Mathf.Cos(around) * wide, 0f, Mathf.Sin(around) * wide)) + Vector3.up * big * 0.6f;
+                        for (int k = 0; k < 4; k++) // four lumps make one puff
+                        {
+                            var off = k == 0 ? Vector3.zero : (Quaternion.Euler(0f, k * 120f + i * 40f, 0f) * Vector3.forward * 0.62f + Vector3.up * (k == 1 ? 0.42f : -0.05f)) * big;
+                            float size = big * (k == 0 ? 0.85f : 0.58f);
+                            _orbs.Show(_ball, at + off, Quaternion.identity, size * 0.4f, size, violet ? new Color(0.27f, 0.12f, 0.42f, 0.92f) : new Color(0.27f, 0.42f, 0.09f, 0.92f), life);
+                            if (k < 2) _orbs.Show(_ball, at + off + (Vector3.up * 0.4f - _eye.forward * 0.25f) * size, Quaternion.identity, size * 0.3f, size * 0.72f, violet ? new Color(0.42f, 0.22f, 0.62f, 0.9f) : new Color(0.46f, 0.64f, 0.15f, 0.9f), life);
+                        }
+                        P.Emit(Puff.Wisp, at, Vector3.up * 0.9f, Palette.Alpha(violet ? Volt : c, 0.45f), big * 1.8f, 1f);
                     }
-                    for (int i = 0; i < 11; i++) // bubbles that swell and burst: the hard edge that the clouds do not have
+                    for (int i = 0; i < 6; i++) // bubbles that swell and burst: the hard edge that the clouds do not have
                     {
                         var side = Random.insideUnitCircle * (r * 0.8f);
                         float big = Mathf.Lerp(0.12f, 0.5f, Random.value * Random.value) * (0.7f + r * 0.2f);
@@ -274,7 +282,31 @@ namespace Game
             for (int i = 0; i < 5; i++) Particles.Emit(Puff.Spark, p + tip * range * Random.Range(0.8f, 1f), (tip + Random.insideUnitSphere) * Random.Range(1f, 3f), Color.Lerp(c, Color.white, 0.5f), 0.05f, 0.25f);
         }
 
-        // One tongue of fire: a pointed blade of colour with a brighter one inside.
+        // Tongues of fire: each a pointed blade of colour with a brighter one inside.
+        // Pointed tongues thrown out all round, long ones and short ones in turn: the shape of a blast of fire, or (bent) of a splash.
+        void Crown(Vector3 p, float r, float steep, Color c, Color core, float life, float arch)
+        {
+            if (r < 0.8f) return;
+            int n = Mathf.Clamp(Mathf.RoundToInt((6 + r * 1.5f) * Particles.Density), 4, 13);
+            float turn = Random.value * 360f;
+            for (int i = 0; i < n; i++)
+            {
+                var way = Quaternion.Euler(0f, turn + i * 360f / n, 0f) * Vector3.forward;
+                float far = r * (i % 2 == 0 ? 1f : 0.68f) * Random.Range(0.85f, 1.1f);
+                Vector3 from = p + way * r * 0.12f, to = p + (way + Vector3.up * steep * Random.Range(0.4f, 1f)) * far;
+                _beams.Show(from, to, c, 0.35f + r * 0.2f, life * Random.Range(0.8f, 1.2f), 0f, arch, true);
+                _beams.Show(from, Vector3.Lerp(from, to, 0.7f), core, 0.18f + r * 0.1f, life * 0.8f, 0f, arch * 0.6f, true);
+            }
+        }
+
+        public void Tuft(Vector3 from, Vector3 to) // three together, the middle one highest
+        {
+            var side = _eye.right * (to - from).magnitude * 0.32f;
+            Tongue(from, to);
+            Tongue(from - side * 0.6f, Vector3.Lerp(from, to, 0.62f) - side);
+            Tongue(from + side * 0.6f, Vector3.Lerp(from, to, 0.5f) + side);
+        }
+
         public void Tongue(Vector3 from, Vector3 to)
         {
             float wide = (to - from).magnitude * 0.75f;
@@ -331,11 +363,18 @@ namespace Game
                 }
                 return;
             }
+            for (int i = 0; i < 5; i++) // tongues of fire along the breath
+            {
+                var way = Quaternion.AngleAxis(-22f + i * 11f + Random.Range(-4f, 4f), Vector3.up) * dir + Vector3.up * Random.Range(-0.05f, 0.14f);
+                Vector3 start = p + way * range * Random.Range(0.08f, 0.2f), end = p + way * range * Random.Range(0.6f, 1f);
+                _beams.Show(start, end, Palette.Fire, 0.7f, 0.26f, 0f, 0.15f, true);
+                _beams.Show(start, Vector3.Lerp(start, end, 0.7f), Palette.Gold, 0.36f, 0.2f, 0f, 0.1f, true);
+            }
             int n = Mathf.CeilToInt(28 * Particles.Density);
             for (int i = 0; i < n; i++)
             {
                 var v = (dir + Random.insideUnitSphere * 0.32f) * (range * Random.Range(1.7f, 3f));
-                Particles.Emit(fire ? Puff.Flame : Puff.Wisp, p + dir * 0.6f, v, fire ? Palette.FireCore : c, Random.Range(0.8f, 1.7f), Random.Range(0.32f, 0.62f));
+                Particles.Emit(fire ? Puff.Flame : Puff.Wisp, p + dir * 0.6f, v, fire ? Palette.FireCore : c, Random.Range(0.5f, 1.1f), Random.Range(0.32f, 0.62f));
                 if (fire && i % 4 == 0) Particles.Emit(Puff.Spark, p + dir, v * 1.3f, Palette.Shock, 0.1f, 0.5f);
             }
         }

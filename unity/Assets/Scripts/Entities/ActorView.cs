@@ -277,16 +277,16 @@ namespace Game
             {
                 _emit = 0.06f;
                 bool close = (Match.Eye - e.Position).sqrMagnitude < 900f;
-                for (int i = 0; i < (close ? 2 : 1) * Mathf.Clamp(Mathf.CeilToInt(dt / 0.06f), 1, 5); i++) // (as many at a low frame rate) tongues of fire, drawn out upwards, in a ring round its feet
+                for (int i = 0; i < Mathf.Clamp(Mathf.CeilToInt(dt / 0.06f), 1, 5); i++) // (as many at a low frame rate) tongues of fire, drawn out upwards, in a ring round its feet
                 {
                     float around = Random.value * 6.283f, wide = _height * Random.Range(0.45f, 0.7f);
                     var from = e.Position + new Vector3(Mathf.Cos(around) * wide, 0.1f, Mathf.Sin(around) * wide);
                     var up = new Vector3(-Mathf.Sin(around) * 0.3f, 1f, Mathf.Cos(around) * 0.3f);
-                    if (close) Match.Fx.Tongue(from, from + up * Random.Range(0.35f, 0.8f));
-                    if (close && i % 2 == 0) // and some on its back
+                    if (close) Match.Fx.Tuft(from, from + up * Random.Range(0.35f, 0.8f));
+                    if (close) // and some on its back
                     {
-                        var back = e.Position + Quaternion.Euler(0f, _bodyYaw, 0f) * new Vector3((i % 4 == 0 ? 0.1f : -0.1f) + Random.Range(-0.03f, 0.03f), 0.8f, 0.24f - 0.18f * ((i / 2 + Time.frameCount) % 4)) * _height; // four places from the shoulders to the hips
-                        Match.Fx.Tongue(back, back + Vector3.up * Random.Range(0.3f, 0.6f));
+                        var back = e.Position + Quaternion.Euler(0f, _bodyYaw, 0f) * new Vector3((i % 2 == 0 ? 0.08f : -0.08f) + Random.Range(-0.03f, 0.03f), 0.8f, 0.24f - 0.18f * ((i + Time.frameCount) % 4)) * _height; // four places from the shoulders to the hips
+                        Match.Fx.Tuft(back, back + Vector3.up * Random.Range(0.3f, 0.6f));
                     }
                     if (i == 0) Match.Fx.Particles.Emit(Puff.Spark, from, up * 3f, Palette.Gold, 0.12f, 0.7f);
                 }
@@ -294,8 +294,8 @@ namespace Game
                 if (_pulse <= 0f) // a ring of light on the ground says from any side which one it is
                 {
                     _pulse = 0.55f;
-                    Match.Fx.Ring(e.Position, _height * 0.75f, _height * 0.95f, Palette.Alpha(Palette.Ember, 0.9f), 0.7f);
-                    Match.Fx.Ring(e.Position, _height * 0.66f, _height * 0.86f, Palette.Alpha(Palette.Fire, 0.9f), 0.7f);
+                    for (int i = 0; i < 3; i++) // it stays: the next one comes before this one is gone
+                        Match.Fx.Ring(e.Position, _height * (0.92f - 0.07f * i), _height * (0.96f - 0.07f * i), i == 1 ? Palette.Gold : Palette.Fire, 1.1f);
                 }
                 var at = e.Position + new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(0.1f, _height), Random.Range(-0.5f, 0.5f));
                 Match.Fx.Particles.Emit(Puff.Glow, at, Vector3.up * 1.6f, Random.value < 0.5f ? Palette.Gold : Palette.FireCore, 0.32f, 0.6f);
