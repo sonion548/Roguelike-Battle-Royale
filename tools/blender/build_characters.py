@@ -16,8 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "characters"), os.path.join(HERE, "monsters"), HERE]
 CHARACTERS = ["warden", "kestrel", "cinder", "rivet", "nyx", "maren", "blackjack", "beastcaller"]
 MONSTERS = ["gloop", "stalker", "spitter", "wisp", "golem", "warlord"]
-PROJECTILES = ["card_spade", "card_heart", "card_club", "card_diamond", "card_crown", "card_joker", "dice", "coin", "chip", "crown", "dove"]  # characters/cards.py
-DEPLOY = ["bandit"]  # the slot machine, characters/cards.py
+PROJECTILES = ["card_spade", "card_heart", "card_club", "card_diamond", "card_crown", "card_joker", "dice", "coin", "chip", "crown", "dove", "beast_bone", "hawk", "storm_eagle"]  # characters/cards.py
+DEPLOY = ["bandit", "beast_den"]  # the slot machine, characters/cards.py; the Beastcaller's things: characters/hunt.py
 CARDS = re.findall(r"'(\w+)'", open(os.path.join(HERE, "..", "..", "shared", "data", "ids.js")).read().split("CARD_IDS = [")[1].split("]")[0])  # Blackjack's deck
 PORTRAITS = os.path.join(HERE, "..", "..", "public", "assets", "portraits")
 
