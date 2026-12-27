@@ -1,0 +1,238 @@
+{
+ "batch": "beast-models",
+ "round": 11,
+ "items": [
+  {
+   "id": "model/bristle_boar",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 8.6,
+    "detail": 8.4,
+    "technical": 8.4
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: equal outline, better finished hooves",
+   "evidence": [
+    "critic_out7/c_bristle_boar.png",
+    "critic_out7/heads.png",
+    "crit7/bristle_boar_model.png"
+   ],
+   "good": "Tall comb with ember tips; heavy shoulder wedge, tusks and snout.",
+   "improve": [
+    "Remove the dark patch behind and above each eye.",
+    "Hooves: taper the boxes about 20% to the top, bevel, deepen the cleft.",
+    "Rump: 3-4 fur locks per side behind the stripes."
+   ]
+  },
+  {
+   "id": "model/marsh_lynx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.3,
+    "form": 8,
+    "color": 8.2,
+    "detail": 8.2,
+    "technical": 8
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner cat face and stronger colour contrast",
+   "evidence": [
+    "critic_out7/c_marsh_lynx.png",
+    "critic_out7/heads.png",
+    "crit7/marsh_lynx_model.png"
+   ],
+   "good": "Ear tufts, ruff and dark socks identify a lynx; spots are clear.",
+   "improve": [
+    "Eyes: sink about 40%, turn forward, add upper lid.",
+    "Tail: replace the hexagonal stick by a thicker bob with fur tufts.",
+    "Rump: remove the lump behind the thigh and bridge the hip bumps.",
+    "Back of the skull: 5-6 locks over the bald ball.",
+    "Coat: warmer or darker back, about 15% contrast to the flank.",
+    "Ears: base about 25% wider."
+   ]
+  },
+  {
+   "id": "model/yap_jackal",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 8.5,
+    "technical": 8.3
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: equal colour blocking, cleaner forehead",
+   "evidence": [
+    "critic_out7/c_yap_jackal.png",
+    "critic_out7/heads.png",
+    "crit7/yap_jackal_model.png"
+   ],
+   "good": "Huge ears and long toothed jaw; dark saddle against orange coat.",
+   "improve": [
+    "Remove the ragged dark patch above each eye.",
+    "Tail root: blend the orange spikes into the dark brush.",
+    "Ears: thicken the rims slightly, one notch."
+   ]
+  },
+  {
+   "id": "model/stripe_skunk",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.1,
+    "color": 8.6,
+    "detail": 8,
+    "technical": 8.4
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: equal outline, more finished face",
+   "evidence": [
+    "critic_out7/c_stripe_skunk.png",
+    "critic_out7/heads.png",
+    "crit7/stripe_skunk_model.png"
+   ],
+   "good": "Plume tail is unmistakable from behind; strong black and white scheme.",
+   "improve": [
+    "Eyes: sink the protruding discs about 50%, add a slanted upper lid.",
+    "Ears: replace the flat coins by cupped, tapered ears tilted 15 degrees outward.",
+    "Head: cheek tufts and a brow plane; lower jaw set back.",
+    "Rump: 3-4 locks over the smooth ball below the tail."
+   ]
+  },
+  {
+   "id": "model/mossback",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.5,
+    "technical": 8.7
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: equal mass and charm",
+   "evidence": [
+    "critic_out7/c_mossback.png",
+    "critic_out7/heads.png",
+    "crit7/mossback_model.png"
+   ],
+   "good": "Layered moss, fern and mushrooms from behind; calm seated eyes and friendly face.",
+   "improve": [
+    "Tongue: start it 3 cm further back so it rests on the lower lip in the side view.",
+    "Fill the smooth moss strip behind the mushrooms with 3-4 clumps.",
+    "Forehead: 2-3 short locks between the ears."
+   ]
+  },
+  {
+   "id": "animation/bristle_boar",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.8,
+    "timing": 8.5,
+    "polish": 8.3
+   },
+   "benchmark": "pet animation in well-reviewed stylised hero games: equal attack weight, slightly more follow-through",
+   "evidence": [
+    "critic_out7/bristle_boar.png",
+    "crit7/bristle_boar_motion.png",
+    "critic_out7/a2.png"
+   ],
+   "good": "Tusk toss from the ground to a full rear; clear pawing before the charge.",
+   "improve": [
+    "Attack2 frame 20: raise the head 8 cm; the jaw is 8.2 cm under ground.",
+    "Run: nod the head 6-8 degrees against the body.",
+    "Attack1 frame 10: keep the hind hooves planted.",
+    "Comb: 2 frames of lag after the toss."
+   ]
+  },
+  {
+   "id": "animation/marsh_lynx",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.3,
+    "readability": 7.9,
+    "timing": 8.3,
+    "polish": 8.4
+   },
+   "benchmark": "pet animation in well-reviewed stylised hero games: clearer claw arc and extension",
+   "evidence": [
+    "critic_out7/marsh_lynx.png",
+    "crit7/marsh_lynx_motion.png",
+    "critic_out7/back.png"
+   ],
+   "good": "Feline bound with a long stretch; sharp drop from wind-up to strike.",
+   "improve": [
+    "Attack1 frames 3-4: paw to cheek height, about 20 cm higher.",
+    "Attack1 frames 5-7: carry the paw across the midline and 25 cm forward before landing.",
+    "Chest yaw 12-15 degrees into the swipe, with head counter-turn.",
+    "Hold the extended claw pose at frame 6 for 2 frames; return by 14.",
+    "Tail flick against the swipe."
+   ]
+  },
+  {
+   "id": "animation/yap_jackal",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.4,
+    "readability": 8.6,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "benchmark": "pet animation in well-reviewed stylised hero games: equal rhythm, less jaw contrast",
+   "evidence": [
+    "critic_out7/yap_jackal.png",
+    "crit7/yap_jackal_motion.png"
+   ],
+   "good": "Two separate barks with the whole front lifting; light, quick gallop.",
+   "improve": [
+    "Attack1: close the mouth at frames 3 and 8, open about 10 degrees wider at 5 and 10.",
+    "Ears: fold back 15 degrees at each bark, 1-2 frames late.",
+    "Tail: kick up on each bark."
+   ]
+  },
+  {
+   "id": "animation/stripe_skunk",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.4,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "benchmark": "pet animation in well-reviewed stylised hero games: equal readability, slightly lighter impact",
+   "evidence": [
+    "critic_out7/stripe_skunk.png",
+    "crit7/stripe_skunk_motion.png",
+    "critic_out7/back.png"
+   ],
+   "good": "Double stamp with a big opposing tail swing readable from behind; tail trails in the run.",
+   "improve": [
+    "Attack1 frames 3 and 9: front feet 5 cm higher.",
+    "Attack1 landing: chest dips 3 cm for 2 frames.",
+    "Plume tip: 2 frames later than its base.",
+    "Sit: lower the hips about 8 cm before the clip is used."
+   ]
+  },
+  {
+   "id": "animation/loam_digger",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 8.2
+   },
+   "benchmark": "pet animation in well-reviewed stylised hero games: equal weight, small skin faults",
+   "evidence": [
+    "critic_out7/loam_digger.png",
+    "crit7/loam_digger_motion.png",
+    "critic_out7/a2.png"
+   ],
+   "good": "Rake rears high then drops into a separate bite; alternating dig with nose low and hips high.",
+   "improve": [
+    "Attack2 frame 12: lower the elbow about 6 cm; shoulder skin stretches 4.65 times and bulges beside the head.",
+    "Run frame 5: raise the hind foot 3 cm out of the ground.",
+    "Hit: add 5 degrees of body roll."
+   ]
+  }
+ ]
+}

@@ -3,6 +3,7 @@
 Everything is symmetric about X = 0 and only the left side (+X) is described. Metres, Z up, facing -Y.
 F = Flesh(name); F.mass([(x, y, z, half width, half height), ...], bones, melt); F.carve(...); F.skin(tris); F.zone(tag, field) paints with a crisp edge.
 """
+from collections import Counter
 import math
 import os
 import sys
@@ -306,8 +307,9 @@ def halves(verts, tris, tags=None):
     import bmesh
     bm = bmesh.new()
     vs = [bm.verts.new((0 if abs(p[0]) < .006 else p[0], p[1], p[2])) for p in verts]
+    flaps = Counter(frozenset(map(int, t)) for t in tris)
     for n, t in enumerate(tris):
-        if len({int(i) for i in t}) == 3:
+        if len({int(i) for i in t}) == 3 and flaps[frozenset(map(int, t))] == 1:  # two faces on top of each other are a flap without thickness: drop both
             bm.faces.new([vs[int(i)] for i in t]).material_index = tags[n] if tags else 0
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-6, plane_co=(0, 0, 0), plane_no=(1, 0, 0), clear_inner=True)
     for v in bm.verts:

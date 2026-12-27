@@ -382,9 +382,9 @@ def small(name, spine_, neck, nose, hinge, tail, big, width, clips):
 
 # the boar throws its tusks up; before a charge it paws the ground with its head low; the jackal shouts twice; the skunk stamps and spreads its tail
 toss = keys4(1.0, (0, {}), (.30, dict(y=.11, z=-.07, pitch=5, neck=20, head=16, jaw=6)), (.48, dict(y=-.20, z=-.05, neck=14, head=6, pitch=4)), (.60, dict(y=-.27, z=.03, pitch=-9, neck=-20, head=-22, yaw=16, tilt=14, jaw=16)), (.74, dict(y=-.18, neck=-10, head=-10)), (1, dict(bones.BASE)))
-paw_ = keys4(1.0, (0, {}), (.12, dict(z=-.06, pitch=7, neck=16, head=14, sy=.14, sz=.10)), (.22, dict(sy=.20, sz=0)), (.30, dict(sy=-.02, sz=.10)), (.40, dict(sy=.18, sz=0, y=.05)), (.50, dict(sy=0, y=-.04, z=-.07, pitch=9, neck=18, head=16)), (.88, dict(neck=18, head=16)), (1, dict(bones.BASE)))
-swipe = keys4(1.0, (0, {}), (.24, dict(y=.09, z=-.04, pitch=-13, roll=-6, neck=-4, head=6, jaw=16, sy=-.24, sz=.44, twist=12, tail=-14)), (.42, dict(y=-.16, z=-.05, pitch=5, roll=9, sy=-.10, sz=.02, twist=-16, yaw=-10, jaw=22)), (.56, dict(y=-.18, sy=-.04, sz=0)), (1, dict(bones.BASE)))
-bark = keys4(1.0, (0, {}), (.14, dict(y=.06, z=-.04, pitch=-2, neck=8, head=10, jaw=2)), (.26, dict(y=-.08, z=.01, pitch=-6, neck=-14, head=-12, jaw=40, fz=.05, tail=-16)), (.40, dict(jaw=6, neck=2, head=4, y=.01, z=-.02, fz=0, pitch=-1)), (.52, dict(y=-.10, z=.02, pitch=-7, neck=-18, head=-14, jaw=44, fz=.06, tail=-22)), (.70, dict(jaw=10, neck=-4, head=0, fz=0)), (1, dict(bones.BASE)))
+paw_ = keys4(1.0, (0, {}), (.12, dict(z=-.06, pitch=7, neck=16, head=14, sy=.14, sz=.10)), (.22, dict(sy=.20, sz=0)), (.30, dict(sy=-.02, sz=.10)), (.40, dict(sy=.18, sz=0, y=.05)), (.50, dict(sy=0, y=-.04, z=-.05, pitch=7, neck=12, head=12)), (.88, dict(neck=12, head=12)), (1, dict(bones.BASE)))
+swipe = keys4(1.0, (0, {}), (.22, dict(y=.09, z=-.03, pitch=-15, roll=-8, neck=0, head=4, jaw=16, sy=-.26, sz=.66, sx=.10, twist=16, yaw=6, sway=26)), (.36, dict(y=-.14, z=-.05, pitch=-2, roll=8, sy=-.40, sz=.36, sx=-.20, twist=-15, yaw=12, jaw=26, sway=-24)), (.50, dict(y=-.17, z=-.06, pitch=1, roll=10, sy=-.36, sz=.26, sx=-.30, twist=-18, yaw=12, sway=-28)), (.66, dict(y=-.16, z=-.04, pitch=3, roll=3, sy=-.16, sz=0, sx=-.08, twist=-4, yaw=2, jaw=6, sway=-6)), (1, dict(bones.BASE)))
+bark = keys4(1.0, (0, {}), (.14, dict(y=.06, z=-.04, pitch=-2, neck=8, head=10, jaw=-8)), (.26, dict(y=-.08, z=.01, pitch=-6, neck=-14, head=-12, jaw=46, fz=.05, tail=-16)), (.40, dict(jaw=-6, neck=2, head=4, y=.01, z=-.02, fz=0, pitch=-1)), (.52, dict(y=-.10, z=.02, pitch=-7, neck=-18, head=-14, jaw=48, fz=.06, tail=-26)), (.70, dict(jaw=10, neck=-4, head=0, fz=0)), (1, dict(bones.BASE)))
 stamp = keys4(.6, (0, {}), (.18, dict(z=.04, pitch=-12, fz=.20, tail=16, neck=6)), (.32, dict(z=-.05, pitch=4, fz=0, tail=-26, end=-10, neck=10, head=8, jaw=14)), (.50, dict(z=.04, pitch=-12, fz=.20, tail=12, jaw=6)), (.64, dict(z=-.06, pitch=5, fz=0, tail=-30, end=-12, jaw=18)), (1, dict(bones.BASE)))
 
 PETS |= {
@@ -396,4 +396,51 @@ PETS |= {
                         four_clips(1.0, run4(.74, .17, .050, 14, (0, .10, .47, .59), .25, 30, (.075, -.04), 6, -26, 7), 13, bark, 20, walk4(.37, .085, 1.0, 5), idle4(1.0, 1.0, 20), .14, .05, sit4(1.0, -.44, 46, -.25)) | dict(Hit=(11, hurt_more(1.0, 16, .11, 12), 0))),
     "stripe_skunk": small("stripe_skunk", ((0, .29, .31), (0, .14, .31), (0, 0, .30), (0, -.22, .30)), ((0, -.23, .30), (0, -.33, .34)), (0, -.61, .31), (0, -.43, .305), ((0, .33, .33), (0, .455, .52), (0, .42, 1.05)), 1.20, .06,
                           four_clips(.48, run4(.30, .06, .024, 13, (0, .12, .46, .58), .28, 26, (.02, -.02), 6, 14, 6), 11, stamp, 20, walk4(.18, .035, .5, 5), idle4(.5, 1.2, 16), .14, .04, sit4(.5, -.12, 22, -.07)) | dict(Hit=(11, hurt_more(.5, 16, .13, 12), 0))),
+}
+
+
+# ---------------------------------------------------------------- low.py: hare and toad hop, otter bounds, hedgehog trots
+import low  # noqa: E402,F401  (adds its legs to the plan)
+
+
+def hop4(reach, lift, bounce, k, tuck=34, duty=.34, rock=9, bend=10):
+    """Both hind feet push together, the body flies in an arc, the fore feet catch it."""
+    def fn(t):
+        a = TAU * t
+        air = max(0, S(TAU * (t - .30))) if .30 < t < .80 else 0
+        q = pose(z=bounce * (1.25 * air - .30), pitch=-rock * C(a - .9), spine=bend * S(a + .2), chest=-.3 * bend * S(a + .2), neck=.5 * rock * C(a - .9), head=.4 * rock * C(a - .9), jaw=3, tail=8 * S(a - .6))
+        q["paws"] = {n: foot((t - ph) % 1, reach * m, duty, lift * m, tuck, b * k) for n, ph, m, b in (("LeftFoot", 0, 1, .05), ("RightFoot", .02, 1, .05), ("LeftHand", .72, .7, -.03), ("RightHand", .77, .7, -.03))}
+        return q
+    return fn
+
+
+def kicks(k):  # the hare spins its weight to the front and kicks with both hind feet
+    return keys4(k, (0, {}), (.26, dict(y=.05, z=-.12, pitch=-8, neck=10, jaw=4)), (.44, dict(y=-.12, z=.10, pitch=20, neck=-16, head=-8, hy=.10, hz=.34, hp=50, tail=20)), (.56, dict(y=-.14, z=.12, pitch=24, neck=-20, head=-8, hy=.42, hz=.42, hp=74, spine=-8)), (.76, dict(y=-.04, z=-.08, pitch=2, neck=4, hy=0, hz=0)), (1, dict(bones.BASE)))
+
+
+def croak(k):  # the toad sinks, then throws its mouth open and rises on its front legs
+    return keys4(k, (0, {}), (.26, dict(z=-.13, pitch=3, neck=6, head=4, jaw=0)), (.42, dict(z=.09, y=-.05, pitch=-11, neck=-7, head=-9, jaw=34)), (.62, dict(z=.07, y=-.04, pitch=-9, neck=-6, head=-7, jaw=28)), (.78, dict(z=-.06, pitch=1, jaw=6, neck=0, head=0)), (1, dict(bones.BASE)))
+
+
+def snap(k):  # the otter coils to one side and darts forward
+    return keys4(k, (0, {}), (.26, dict(y=.16, z=-.04, yaw=20, twist=8, neck=-8, jaw=14, sway=-24, spine=8)), (.46, dict(y=-.32, z=.02, yaw=-6, twist=-6, neck=6, head=-8, jaw=36, sway=18, spine=-6)), (.56, dict(y=-.34, jaw=0, head=6)), (.74, dict(y=-.18, yaw=-14, tilt=12, sway=-14)), (1, dict(bones.BASE)))
+
+
+def bristle(k):  # the hedgehog tucks its nose in and jumps with its back first
+    return keys4(k, (0, {}), (.26, dict(y=.10, z=-.06, pitch=-8, neck=10, head=12, spine=6)), (.46, dict(y=-.24, z=.46, pitch=10, neck=14, head=14, spine=10, fy=.10, fz=.34, fp=30, hy=.04, hz=.40, hp=40)), (.60, dict(y=-.26, z=-.02, pitch=-6, neck=-6, head=-4, fy=0, fz=0, hy=0, hz=0)), (.80, dict(y=-.10, z=-.02, pitch=0, neck=0, head=0)), (1, dict(bones.BASE)))
+
+
+def low_(k, name, run, frames, attack, long_, walk, idle, edge, up, sit, **more):
+    return four_clips(k, run, frames, attack, long_, walk, idle, edge, up, sit, **more) | dict(Hit=(11, hurt_more(k, 14, .12, 12), 0))
+
+
+PETS |= {
+    "dust_hare": small("dust_hare", ((0, .34, .56), (0, .18, .56), (0, .02, .53), (0, -.20, .54)), ((0, -.20, .57), (0, -.36, .74)), (0, -.635, .73), (0, -.48, .705), ((0, .39, .58), (0, .46, .66), (0, .48, .80)), 1.16, .06,
+                       low_(.75, "hare", hop4(.62, .17, .15, .75, bend=16), 14, kicks(.75), 18, walk4(.28, .06, .7, 4), idle4(.8, 1.2, 18, 8), .15, .05, sit4(.75, -.20, 34, -.10), rise=1.1)),
+    "river_otter": small("river_otter", ((0, .34, .26), (0, .18, .29), (0, 0, .29), (0, -.27, .31)), ((0, -.28, .33), (0, -.45, .42)), (0, -.725, .425), (0, -.565, .385), ((0, .40, .24), (0, .64, .18), (0, .93, .21)), 1.16, .05,
+                         low_(.48, "otter", run4(.36, .07, .055, 24, (0, .06, .46, .53), .26, 28, (.03, -.02), 9, 0, 8), 12, snap(.6), 14, walk4(.20, .035, .5, 6), idle4(.5, 1.2, 20, 8), .16, .04, sit4(.48, -.05, 26, -.05))),
+    "thistle_hog": small("thistle_hog", ((0, .22, .20), (0, .09, .23), (0, -.02, .235), (0, -.15, .215)), ((0, -.16, .21), (0, -.24, .205)), (0, -.46, .186), (0, -.325, .165), ((0, .25, .17), (0, .31, .14), (0, .35, .13)), 1.18, .05,
+                         low_(.36, "hog", run4(.20, .045, .022, 7, (0, .50, .50, 0), .38, 24, (.01, -.01), 3, 0, 5), 10, bristle(.42), 17, walk4(.13, .025, .35, 6), idle4(.4, 1.4, 20, 10), .17, .10, sit4(.36, -.04, 16, -.03))),
+    "moss_toad": small("moss_toad", ((0, .24, .22), (0, .12, .30), (0, -.02, .33), (0, -.17, .35)), ((0, -.18, .36), (0, -.25, .36)), (0, -.50, .38), (0, -.24, .325), ((0, .30, .19), (0, .35, .15), (0, .38, .13)), 1.08, .08,
+                       low_(.5, "toad", hop4(.44, .15, .17, .5, tuck=44, duty=.42, rock=11, bend=6), 15, croak(.6), 20, walk4(.17, .04, .5, 3), idle4(.6, 2.0, 8), .27, .07, sit4(.5, -.05, 14, -.02))),
 }

@@ -288,7 +288,7 @@ def sit(t=0):
 
 
 # ---- clips of the game, built from a few numbers that glide from key to key
-BASE = dict(y=0, z=0, pitch=0, roll=0, spine=0, chest=0, neck=0, head=0, yaw=0, jaw=0, fold=1, flap=0, tips=0, tail=0, end=0, sway=0, fy=0, fz=0, fp=0, hy=0, hz=0, hp=0, wide=0, arm=0, arm2=0, elbow=0, fall=0, edge=.16, up=0, drop=0, sy=0, sz=0, ly=0, lz=0, tilt=0, twist=0)  # tilt: the head rolls about its own length
+BASE = dict(y=0, z=0, pitch=0, roll=0, spine=0, chest=0, neck=0, head=0, yaw=0, jaw=0, fold=1, flap=0, tips=0, tail=0, end=0, sway=0, fy=0, fz=0, fp=0, hy=0, hz=0, hp=0, wide=0, arm=0, arm2=0, elbow=0, fall=0, edge=.16, up=0, drop=0, sx=0, sy=0, sz=0, ly=0, lz=0, tilt=0, twist=0)  # tilt: the head rolls about its own length
 REST = {}  # directions of the left wing's bones when it is spread
 
 
@@ -305,7 +305,7 @@ def wings(fold, flap, tips):
 def pose(**q):
     q = {**BASE, **q}
     x = lambda n: q["wide"] if n[0] == "L" else -q["wide"]  # noqa: E731
-    own = {"LeftHand": (0, q["sy"], q["sz"]), "LeftFoot": (0, q["ly"], q["lz"]), "RightHand": (q["drop"], 0, 0), "RightFoot": (q["drop"], 0, 0)}
+    own = {"LeftHand": (q["sx"], q["sy"], q["sz"]), "LeftFoot": (0, q["ly"], q["lz"]), "RightHand": (q["drop"], 0, 0), "RightFoot": (q["drop"], 0, 0)}
     add = lambda v, n: tuple(a + c for a, c in zip(v, own[n]))  # noqa: E731
     return dict(topple=(q["fall"], q["edge"], q["up"]) if q["fall"] else None, move=(0, q["y"], q["z"]), aim=wings(q["fold"], q["flap"], q["tips"]) if REST else {},
                 paws={n: (add((x(n), q["fy"], q["fz"]), n), q["fp"]) if "Hand" in n else (add((x(n), q["hy"], q["hz"]), n), q["hp"]) for n in FEET},
