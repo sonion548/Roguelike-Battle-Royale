@@ -1,0 +1,97 @@
+{
+  "batch": "beastcaller",
+  "round": 33,
+  "items": [
+    {
+      "id": "icon/beastcaller_burrow",
+      "type": "ui",
+      "criteria": {
+        "clarity": 8.2,
+        "hierarchy": 8.6,
+        "style": 8.2,
+        "states": 8.5,
+        "accessibility": 8.3
+      },
+      "benchmark": "Ability icons of a well-reviewed hero roguelike: subject and action readable in half a second at 44 px and still at 28 px.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic33/abilities.png",
+        "own enlargement and 64, 40 and 28 px versions: /tmp/claude-0/s/089238629380/scratchpad/c33tmp/crop.png"
+      ],
+      "good": "Clearly a digging animal now: solid nose, whiskers, big paws and flying clods; strong contrast and one centred mass.",
+      "improve": [
+        "clarity and accessibility: the paws are separate domes with a gap and four needle-thin spikes, so they read as jellyfish or brushes and turn into a grey comb at 28 px. Three broad, slightly curved claws per paw, joined directly to the palm.",
+        "clarity and style: the ground is a ruler-straight bar on which the mole leans as on a counter, and the V-shaped notch in its chest explains nothing. Replace the bar with a broken mound that swallows the lower body, and let the claws cut into it.",
+        "hierarchy and states: four equal square clods in the corners are decoration; two larger ones leaving the hole would show the direction and survive the cooldown shade better."
+      ]
+    },
+    {
+      "id": "effect/cone_fire",
+      "type": "effect",
+      "criteria": {
+        "impact": 8.2,
+        "readability": 7.8,
+        "style": 7.8,
+        "performance": 8.6
+      },
+      "benchmark": "Flame cones in polished stylised hero games: one connected body of fire with a danger edge that is unmistakable on the first frame.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic33/fx/cone_fire_18.png",
+        "enlargement /tmp/claude-0/s/089238629380/scratchpad/c33tmp/crop.png",
+        "FxPlayer.cs Cone and Tuft, FxMeshes.Fan(40), Fx.shader shapes 8 and 10, cinder.js arc 40"
+      ],
+      "good": "The flames now differ in height and mirror, the fan mesh matches the 40 degree arc, and the hot orange stands out well from grass.",
+      "improve": [
+        "readability: the bright rim shows only as a short yellow wedge at the near side; the far side and the front vanish behind tufts and orange haze. Draw the rim over the flames' feet, at a constant 0.25 to 0.3 m width, and drop the haze outside it. The beams run to 21 degrees plus their own width, outside the 20 degree edge: keep them within 15.",
+        "style: the tufts still stand in three ruler-straight rows like cut-outs, and their feet end in a horizontal blurred line above the ground. Offset each foot by up to 0.4 m along and across, and put a glow or char patch under each instead of only fading the plate.",
+        "impact: the first third is empty, so the fire does not come from the caster. Add one bright tapering tongue from the hand to the first row."
+      ]
+    },
+    {
+      "id": "effect/pull",
+      "type": "effect",
+      "criteria": {
+        "impact": 8.2,
+        "readability": 8.1,
+        "style": 8.2,
+        "performance": 9.0
+      },
+      "benchmark": "Hook and tether effects in polished hero games: one glance shows who is tied to whom and which way the drag goes.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic33/fx/pull_18.png (debug direction, away from the camera)",
+        "enlargement /tmp/claude-0/s/089238629380/scratchpad/c33tmp/crop.png",
+        "FxPlayer.cs Haul and Tether, abilities.js calls of fx 'pull'"
+      ],
+      "good": "The direction is unmistakable, the dark rim separates the heads from grass, the number of heads follows the length on screen, and it is cheap.",
+      "improve": [
+        "readability: the tip of the near arrowhead still touches the tail of the far one, and hardly any cord is free between them. Allow about 2.2 m on screen per head instead of 1.6, or scale the heads to 0.75 when there are two or more.",
+        "impact and style: the cord is a pale lilac wisp that fades out before the hand while the heads are hard-edged. Give it the same dark rim and a solid core at least 0.3 m wide along the full length, so both ends are visibly tied."
+      ]
+    },
+    {
+      "id": "system/item-balance",
+      "type": "system",
+      "criteria": {
+        "works": 8.8,
+        "robust": 8.3,
+        "pacing": 8.4,
+        "fairness": 7.7
+      },
+      "benchmark": "Item pools of long-supported roguelikes: a rarity is a promise of strength, and no item is a wasted pick for the character it is offered to.",
+      "evidence": [
+        "diff of shared/data/items.js, server/game/itemsMore.js, itemCharge.js: all 12 texts agree with the code",
+        "node --test test/sim-items.test.mjs: passes",
+        "own mirror duels, 640 matches (1920 rounds) per changed item, before -> after (/tmp/claude-0/s/089238629380/scratchpad/c33tmp/old.txt, new.txt): colossus_heart 87.8 -> 80.4, angels_debt 81.4 -> 75.7, hydra_tooth 85.1 -> 80.1, queens_gambit 77.2 -> 73.9, heavy_crown 72.2 -> 69.4, crown_of_thorns 76.8 -> 72.8, tide_table 69.1 -> 63.6, gamblers_knot 66.6 -> 62.7, leaky_battery 52.1 -> 53.4, bottled_echo 49.7 -> 50.5, second_shadow_ring 51.8 -> 53.4, matched_pistols 50.5 -> 51.5; no item 49.9",
+        "all rares, epics (160 matches each) and legendaries (240): averages 58.3, 61.7, 70.8, as HANDOFF.md says",
+        "60 and 120 s firing tests: the four strengthened items trigger; Matched Pistols never does with the Beastcaller's default Shelter"
+      ],
+      "good": "Texts, code, charge bar and tests agree on every changed number, all eight cuts work without killing the item, and the averages in HANDOFF.md can be reproduced.",
+      "improve": [
+        "fairness: equally strong neighbours were left alone. Absolute Zero 83%, Titan Engine 83%, Mountain King 82%, Moonlit Blade 81% beat the weakened Colossus Heart (80%); epics Spite Doll 74% and Ghost Lantern 73%; rares Second Wind 70% and Hot Potato 69% are nearly as good as an average legendary. Trim these by 10 to 20% as well.",
+        "fairness: the four stronger items gained only 1 to 2 points, within or near the noise. Matched Pistols (epic, 51.5%) and Bottled Echo (rare, 50.5%) are still wasted picks in a duel: give each a small constant bonus such as 10 to 12% secondary damage.",
+        "works: Matched Pistols needs a damaging secondary, so it does nothing for a Beastcaller with Shelter. Let a secondary that deals no damage ready itself by chance on use, or do not offer it there.",
+        "robust: the 60,000 duel script is not in the repository (tools/bench/duels.mjs compares characters only). Commit it with the item table, so that the next change can be compared.",
+        "pacing: everything was measured in duels; economy, camp and team items have no figure at all. Add one battle royale measurement (placement with and without the item)."
+      ]
+    }
+  ]
+}

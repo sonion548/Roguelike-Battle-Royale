@@ -266,7 +266,7 @@ export const ITEM_HOOKS = {
     hurt: (m, p, e, n) => {
       if (e.dot || !ready(m, p, 'titan_engine', 3)) return;
       m.fx('slam', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 6);
-      m.after(0, () => burst(m, itemCtx(p), p.x, p.y, p.z, 6, 2.2 * n));
+      m.after(0, () => burst(m, itemCtx(p), p.x, p.y, p.z, 6, 1.8 * n));
     },
   },
   void_crown: {
@@ -285,8 +285,8 @@ export const ITEM_HOOKS = {
     },
   },
   oathbreaker_seal: {
-    mod: (m, p, u, n) => 1 + 0.6 * n * Math.min(1, (1 - p.hp / p.maxHp) * 1.25),
-    hit: (m, p, e, n) => healUnit(m, p, e.dealt * 0.12 * n * (1 - p.hp / p.maxHp), p),
+    mod: (m, p, u, n) => 1 + 0.5 * n * Math.min(1, (1 - p.hp / p.maxHp) * 1.25),
+    hit: (m, p, e, n) => healUnit(m, p, e.dealt * 0.1 * n * (1 - p.hp / p.maxHp), p),
   },
 };
 

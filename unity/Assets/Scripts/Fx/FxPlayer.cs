@@ -19,7 +19,7 @@ namespace Game
         readonly BeamPool _beams;
         readonly TelegraphPool _telegraphs;
         readonly IEffectRenderer _authored;
-        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan, _chevron, _double, _cross, _shield;
+        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan, _fanRim, _chevron, _double, _cross, _shield;
         readonly WorldData _world;
         readonly AudioDirector _audio;
         readonly CameraShake _shake;
@@ -42,6 +42,7 @@ namespace Game
             _ball = FxMeshes.Ball(8, 12);
             _plate = FxMeshes.Plate(0f);
             _fan = FxMeshes.Fan(40f);
+            _fanRim = FxMeshes.FanRim(40f, 0.028f);
             _chevron = FxMeshes.Chevron();
             _double = FxMeshes.Double();
             _cross = FxMeshes.Cross();
@@ -51,7 +52,7 @@ namespace Game
             _rings = new ShapePool(assets.fxBlend, 1f, 1.8f, "Rings", parent);
             _flames = new ShapePool(assets.fxBlend, 8f, 1.12f, "Flames", parent);
             _burning = new ShapePool(assets.fxBlend, 10f, 1.15f, "Burning ground", parent) { Queue = -1 };
-            _solids = new ShapePool(assets.fxBlend, 3f, 1.25f, "Solids", parent);
+            _solids = new ShapePool(assets.fxBlend, 3f, 1.25f, "Solids", parent) { Queue = 1 };
             _puffs = new ShapePool(assets.fxBlend, 9f, 1.25f, "Puffs", parent);
             _orbs = new ShapePool(assets.fxBlend, 5f, 1.3f, "Orbs", parent);
             _slashes = new ShapePool(assets.fxBlend, 7f, 1.5f, "Slashes", parent);
@@ -313,7 +314,7 @@ namespace Game
             if (look.sqrMagnitude < 0.01f) look = _eye.up;
             high *= Random.Range(0.75f, 1.25f);
             if (Random.value < 0.5f) look = -look; // the other side of the plate: mirrored
-            _flames.Show(_plate, foot + Vector3.down * high * 0.1f, Quaternion.LookRotation(look), high * 0.7f, high, Color.white, 0.5f);
+            _flames.Show(_plate, foot + Vector3.down * high * 0.14f, Quaternion.LookRotation(look), high * 0.7f, high, Color.white, 0.5f);
         }
 
         // A finishing blow: two cuts crossed over the victim, always facing the player.
@@ -365,17 +366,20 @@ namespace Game
                 return;
             }
             var ahead = Quaternion.LookRotation(Vector3.ProjectOnPlane(dir, Vector3.up).sqrMagnitude > 0.01f ? Vector3.ProjectOnPlane(dir, Vector3.up) : _eye.forward);
-            _burning.Show(_fan, Ground(p), ahead, range * 0.6f, range, Color.white, 0.5f); // the ground that burns, exactly as wide and as far as it hurts
+            _burning.Show(_fan, Ground(p), ahead, range * 0.6f, range, Color.white, 0.5f);
+            _solids.Show(_fanRim, Ground(p), ahead, range * 0.6f, range, new Color(1f, 0.55f, 0.04f), 0.5f); // its edge lies over the feet of the flames // the ground that burns, exactly as wide and as far as it hurts
             for (int i = 0; i < 7; i++) // tongues of fire over the whole width
             {
-                var way = ahead * Quaternion.Euler(0f, -21f + i * 7f, 0f) * Vector3.forward;
+                var way = ahead * Quaternion.Euler(0f, -15f + i * 5f, 0f) * Vector3.forward;
                 Vector3 start = p + way * range * 0.18f, end = Ground(p) + way * range * 0.98f + Vector3.up * 0.5f;
                 _beams.Show(start, end, Palette.Fire, 0.95f, 0.3f, 0f, 0.2f, true);
                 _beams.Show(start, Vector3.Lerp(start, end, 0.75f), Palette.Gold, 0.45f, 0.24f, 0f, 0.15f, true);
             }
-            for (int row = 0; row < 3; row++) // three rows of flames, each wider and higher than the one before
-                for (int i = 0; i < 3 + row; i++)
-                    Tuft(Ground(p) + ahead * Quaternion.Euler(0f, -17f + 34f * i / (2f + row), 0f) * Vector3.forward * range * (0.36f + 0.26f * row), 0.7f + 0.35f * row);
+            for (int i = 0; i < 14; i++) // flames all over it, sown evenly like the seeds of a sunflower, higher with the distance
+            {
+                float far = 0.18f + 0.74f * Mathf.Sqrt((i + 0.5f) / 14f), across = Mathf.Repeat(i * 0.618f, 1f) - 0.5f;
+                Tuft(Ground(p) + ahead * Quaternion.Euler(0f, across * 34f, 0f) * Vector3.forward * range * far, 0.45f + 0.95f * far);
+            }
             int n = Mathf.CeilToInt((fire ? 9 : 24) * Particles.Density);
             for (int i = 0; i < n; i++)
             {
@@ -404,7 +408,7 @@ namespace Game
             }
             Vector3 a = from - _eye.position, b = to - _eye.position;
             float seen = Vector3.Angle(a, b) * Mathf.Deg2Rad * (a.magnitude + b.magnitude) * 0.5f; // how long the cord looks, in metres
-            Tether(from, to, Mathf.Clamp(Mathf.FloorToInt(seen / 1.6f), 1, 4), c); // never so many that the heads cover each other
+            Tether(from, to, Mathf.Clamp(Mathf.FloorToInt(seen / 2.1f), 1, 4), c); // never so many that the heads cover each other
             for (int i = 0; i < 3; i++) // puffs of dust where it is torn loose
                 _puffs.Show(_card, Ground(from) + Quaternion.Euler(0f, 60f + i * 120f, 0f) * Vector3.forward * 0.55f + Vector3.up * 0.2f, _eye.rotation, 0.3f, 0.75f, new Color(0.80f, 0.68f, 0.48f), 0.5f);
         }
@@ -413,10 +417,8 @@ namespace Game
         {
             var way = (to - from).normalized;
             var bright = Color.Lerp(c, Color.white, 0.55f);
-            _beams.Show(from, to, Color.Lerp(c, Color.black, 0.3f), 1.2f, 0.5f, 0f, 0.25f, true);
-            _beams.Show(from, to, Color.Lerp(c, Color.white, 0.15f), 0.8f, 0.48f, 0f, 0.25f, true);
-            _beams.Show(from, to, Color.Lerp(c, Color.white, 0.15f), 0.6f, 0.48f, 0f, 0.25f, true); // (twice, so that it is not see-through)
-            _beams.Show(from, to, bright, 0.24f, 0.42f, 0f, 0.25f, true);
+            _beams.Show(from, to, Color.Lerp(c, Color.black, 0.5f), 0.34f, 0.5f, 0f, 0.25f, false, true); // a cord with a dark rim
+            _beams.Show(from, to - way * 0.05f, Color.Lerp(c, Color.white, 0.3f), 0.18f, 0.5f, 0f, 0.25f, false, true);
             for (int i = 0; i < heads; i++)
             {
                 float s = (i + 0.3f) / heads, near = Mathf.Max(1f, Vector3.Distance(_eye.position, from)), far = Mathf.Max(1f, Vector3.Distance(_eye.position, to));

@@ -224,6 +224,28 @@ namespace Game
             return Solid("Chevron", v, new[] { 0, 1, 4, 0, 4, 5, 1, 2, 3, 1, 3, 4 });
         }
 
+        // The outline of such a fan, `wide` thick: both sides and the front, slightly uneven.
+        public static Mesh FanRim(float degrees, float wide)
+        {
+            var inner = new List<Vector3>();
+            var outer = new List<Vector3>();
+            float half = degrees * 0.5f * Mathf.Deg2Rad;
+            void Point(float a, float r, Vector3 into)
+            {
+                var p = new Vector3(Mathf.Sin(a) * r, 0.05f, Mathf.Cos(a) * r);
+                outer.Add(p);
+                inner.Add(p + into.normalized * wide * (outer.Count % 2 == 0 ? 0.75f : 1.2f));
+            }
+            for (int k = 0; k <= 8; k++) Point(-half, 0.12f + 0.11f * k * 0.98f, new Vector3(Mathf.Cos(half), 0f, Mathf.Sin(half)));
+            for (int i = 0; i <= 12; i++) { float a = -half + 2f * half * i / 12f; Point(a, 1f, new Vector3(-Mathf.Sin(a), 0f, -Mathf.Cos(a))); }
+            for (int k = 8; k >= 0; k--) Point(half, 0.12f + 0.11f * k * 0.98f, new Vector3(-Mathf.Cos(half), 0f, Mathf.Sin(half)));
+            var v = new List<Vector3>(outer);
+            v.AddRange(inner);
+            var t = new List<int>();
+            for (int i = 0; i < outer.Count - 1; i++) t.AddRange(new[] { i, i + 1, outer.Count + i, i + 1, outer.Count + i + 1, outer.Count + i });
+            return Solid("Fan rim", v.ToArray(), t.ToArray());
+        }
+
         // An upright plate, 1 wide and 1 high, with its foot (or its middle) at the origin; it is turned towards the eye.
         public static Mesh Plate(float foot)
         {

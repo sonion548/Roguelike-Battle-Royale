@@ -11,13 +11,16 @@ namespace Game
 
         sealed class Item { public LineRenderer Line; public float Age, Life, Width; public Color Color; }
 
-        readonly Material _material, _solid; // light, and colour that also covers a bright ground
+        readonly Material _material, _solid, _flat; // light, and colour that also covers a bright ground
         readonly Transform _parent;
         readonly List<Item> _live = new List<Item>();
         readonly Stack<Item> _free = new Stack<Item>();
 
         public BeamPool(Material source, Material blend, Transform parent)
         {
+            _flat = new Material(blend); // even colour from edge to edge
+            _flat.SetFloat("_Shape", 3f);
+            _flat.SetFloat("_Boost", 1.1f);
             _solid = new Material(blend);
             _solid.SetFloat("_Shape", 2f);
             _solid.SetFloat("_Boost", 1.4f);
@@ -27,7 +30,7 @@ namespace Game
             _parent.SetParent(parent, false);
         }
 
-        public void Show(Vector3 from, Vector3 to, Color color, float width, float life, float jag = 0f, float arch = 0f, bool cut = false)
+        public void Show(Vector3 from, Vector3 to, Color color, float width, float life, float jag = 0f, float arch = 0f, bool cut = false, bool flat = false)
         {
             var i = _free.Count > 0 ? _free.Pop() : Create();
             i.Age = 0f;
@@ -35,13 +38,13 @@ namespace Game
             i.Width = width;
             i.Color = color;
             i.Line.enabled = true;
-            int points = jag > 0f ? JaggedPoints : cut ? 9 : 2;
+            int points = jag > 0f ? JaggedPoints : cut || flat ? 9 : 2;
             i.Line.positionCount = points;
             for (int p = 0; p < points; p++)
             {
                 bool end = p == 0 || p == points - 1;
                 i.Line.SetPosition(p, Vector3.Lerp(from, to, p / (points - 1f)) + (end ? Vector3.zero : Random.insideUnitSphere * jag + Vector3.up * (arch * Mathf.Sin(p / (points - 1f) * Mathf.PI))));
-            i.Line.sharedMaterial = cut ? _solid : _material;
+            i.Line.sharedMaterial = flat ? _flat : cut ? _solid : _material;
             i.Line.widthCurve = cut ? Pointed : Even; // a cut is thick in the middle and pointed at both ends
             }
             Apply(i);

@@ -114,7 +114,7 @@ for (const id of ['chipped_mug', 'clay_whale']) {
 {
   const [m, me, foe] = duo({ angels_debt: 1 });
   hurt(m, foe, me, me.maxHp * 3, direct());
-  assert.ok(alive(me) && near(me.hp, me.maxHp * 0.15, 0.05), "Angel's Debt saves a life");
+  assert.ok(alive(me) && near(me.hp, me.maxHp * 0.1, 0.05), "Angel's Debt saves a life");
   clearStatus(me, 'invuln');
   hurt(m, foe, me, me.maxHp * 3, direct());
   assert.ok(!alive(me), 'once');
