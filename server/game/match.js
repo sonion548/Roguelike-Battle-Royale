@@ -36,7 +36,7 @@ import { bleed, dropItem, dropLoot, endRise, goDown, interact, updatePickups } f
 import { runHooks } from './items.js';
 import { createCamps, monsterDied, updateCamps, updateMonsters } from './monsters.js';
 import { clearOffers, pick, queueOffer, sendOffer, updateOffers } from './offers.js';
-import { allowMove, allowShove, createPlayer, moveBot, moveHuman, readInput, standAt, trackPush } from './players.js';
+import { acked, allowMove, allowShove, createPlayer, fling, moveBot, moveHuman, readInput, standAt, trackPush } from './players.js';
 import { buildSnapshot, targetMsg } from './snapshot.js';
 import { SpatialHash } from './spatial.js';
 import { recompute } from './stats.js';
@@ -452,7 +452,7 @@ export class Match {
         if (p.human && p.life !== LIFE.DEAD) readInput(this, p, msg);
         break;
       case 'moveAck':
-        if (Number.isInteger(msg.id) && msg.id > p.ackedMove && msg.id <= p.moveSeq) p.ackedMove = msg.id;
+        if (Number.isInteger(msg.id) && msg.id > p.ackedMove && msg.id <= p.moveSeq) acked(this, p, msg.id);
         break;
       case 'pick':
         pick(this, p, msg.offerId, msg.index, msg.over);
@@ -886,6 +886,7 @@ export class Match {
     if (!p.human) return 0;
     const id = ++p.moveSeq;
     if (kind === 'teleport') p.tpId = id;
+    if (p.sent.length < 32) p.sent.push({ id, at: this.time });
     const r = (v) => Math.round(v * 1000) / 1000;
     this.sendTo(p, { t: 'move', id, kind, x: r(x), y: r(y), z: r(z), dur: r(dur), fly: !!fly, turn: yaw !== undefined, yaw: r(yaw || 0) });
     return id;
@@ -904,10 +905,13 @@ export class Match {
       addImpulse(p, x, y, z);
       return;
     }
-    const up = y + JUMP_SPEED * p.stats.jump; // it may come on top of a jump
+    p.lift = y + (p.flung && this.time - p.flungAt < 0.5 ? p.lift : 0); // two at once lift higher
+    const up = p.lift + JUMP_SPEED * p.stats.jump; // it may come on top of a jump
     allowMove(p, 0, y > 0 ? (up * up) / (2 * GRAVITY) : 0, 1.3);
-    allowShove(p, x, z, (x * x + z * z) / 44 + 1.5, 1.3); // braking in the air at 24 m/s2, a little to spare
-    trackPush(this, p, this.sendMove(p, 'impulse', x, y, z, 0, false), x, y, z);
+    allowShove(p, x, z, y > 0 ? (2 * (y + Math.max(0, p.vy))) / GRAVITY + 0.1 : 0, 1.3);
+    const id = this.sendMove(p, 'impulse', x, y, z, 0, false);
+    if (y > 0) fling(p, id, this.time);
+    trackPush(this, p, id, x, y, z);
   }
   // yaw: turns the player as well (arriving behind somebody)
   teleport(p, x, y, z, yaw) {
