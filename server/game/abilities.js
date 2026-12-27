@@ -24,6 +24,7 @@
 //   push: { path: [EFFECT...] },                              append to any effect list, e.g. 'attack.onHit'
 //   onCast|onHit|onCrit|onKill|onEnd|onTick|onAlly|onCatch: [EFFECT...]     shorthand for push
 //   other: { slot, cdMul?, dmgMul?, onHit?: [EFFECT...] }     also change another slot; takes any effect list (or a list of these)
+//   beast: '<beast id>'                                       Beastcaller: the animal this upgrade recruits (its slot decides what for)
 //   cards: { cardId: copies }                                 Blackjack: playing cards this upgrade adds to his deck
 //   with: { otherUpgradeId: { set, add, mul, onHit... } }     extra changes when that upgrade of this ability is owned too
 // }
@@ -158,15 +159,23 @@
 // The animals: shared/data/beasts.js. An ability with `pack: '<beast id>'` brings that one along. Kinds with `needs` work only
 // while a beast of that role is out; when the last one falls, the button waits until one is back (beasts.js, waitFor).
 // (projectile) dives false: flies over everybody else to the enemy aimed at; on its way back it strikes all
-// point       everything of `projectile`; besides, each click sends the next attacker where he points and holding sends all
+// point       everything of `projectile`; besides, each click sends the next attacker where he points and holding sends all. clicks 1 (beasts per
+//             click), alpha 0 (> 0: the Scrub Hound leads: x1.6 health, x1.5 damage, all within 10 m of it bite that much faster), swarm 0 (they surround
+//             their prey, + bite speed for each other beast on it), scent 0 (+damage to enemies below half health, and 20% faster towards them)
 // shelter     range 24, dur 5: a guard goes to the teammate aimed at, else to him: share 0 (of their damage it takes itself),
-//             heal, healPct over dur, breaks false (a direct hit on them ends it)
-// ride        everything of `dash` (dist 12, dur 0.9, dir), range 24 (teammates), call 34 (m/s on its way to the rider), up 0 = as high as a leap
-// burrow      dist 14, under 1 (s below ground: untouchable, unseen, helpless), range 24; onEnd where they come up
+//             heal, healPct over dur, breaks false (a direct hit on them ends it; nerve 0 = so many blows it stands),
+//             herd 0 (+share while a second Mossback stands with him), watch 0 (comes by itself below that share of health, every 20 s), blood 0 (this part of
+//             the healing goes to him and his beasts too), litter 0 (... to everybody and every beast within 8 m), rise 0 (+damage and speed for 5 s afterwards)
+// ride        everything of `dash` (dist 12, dur 0.9, dir), range 24 (teammates), call 34 (m/s on its way to the rider), up 0 = as high as a leap; caravan 0 (teammates within
+//             so many m come along), fresh 0 (calling the pack back takes that many s off its cooldown, every 6 s), slip 0 (beasts run and bite faster for 4 s),
+//             bare true: the hop on the Dust Hare, no guests
+// burrow      dist 14, under 1 (s below ground: untouchable, unseen, helpless), range 24; onEnd where they come up;
+//             caravan as above, dig 0 (the attackers come up with him and each strikes everyone within 3 m)
 // stampede    wide 7, len 26, gather 0.45 (s before they start), run 24 (m/s); dmg per attacker, x more 0.6 for each further one; guardDmg,
 //             aside 0 (push out of the lane); mountDmg, slow 0, slowDur 2; birds 0 (a hawk of its own for a caller with Hawk Whistle and no attacker)
+//             thunder 0 (+damage per beast in it, and 5 x that in metres of width), turn 0 (it comes back through the lane at this share), rally false (the fallen run too)
 // den         everything of `deploy`; fallen beasts are back at once, those that fall while it stands after revive 4 s, with half 0.4 (of their health), but only as long as the den stands, within denR 12: mend 0
-//             (health per second), wild 0 (+damage of bites)
+//             (health per second), wild 0 (+damage of bites), howl 0 (+speed of bites), milk 0 (share of their damage that heals him), pace 0 (m/s: it follows him)
 //
 // ---- BLACKJACK --------------------------------------------------------------------------------
 // His kinds roll dice, flip coins and deal cards; the code is in deck.js and luck.js. All of them know the parameters of
@@ -263,7 +272,7 @@
 //   step {dist 5, dur, dir 'move'}    a short dash (dir 'move' | 'aim' | 'back' = away from your aim)            launch {r, v, up}  throws YOU away from the point
 //   lift {r 4, frac 0.5}              downed allies nearby (round the deployable, if it puts one down) are that far revived; 1 = on their feet
 //   recast {mul 0.5, delay 0.2, slot 'self'}            fire the ability again for free
-//   gold {n}                          hop {v 9} small jump
+//   gold {n}                          hop {v 9} small jump              feed {pct 0.02}  heals you and all your beasts by that share
 //
 // ---- STATUS (power meaning, default) -----------------------------------------------------------
 //   burn (damage coefficient per s, 0.4; refreshes, strongest wins)   poison (coefficient per s, 0.25; stacks to 5,
@@ -280,8 +289,9 @@
 import { ANIM } from '../../shared/protocol.js';
 import { MUZZLE_HEIGHT, EYE_HEIGHT, BTN, DT, LIFE, clamp } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS, FX_IDS } from '../../shared/data/ids.js';
+import { BEASTS } from '../../shared/data/beasts.js';
 import { STATUS_IDS, applyStatus, countMulti, force, hit, payToll, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, keepInPit, hasStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
-import { pointedAt, pointing, recall } from './beasts.js';
+import { pointedAt, pointing, recall, syncPack } from './beasts.js';
 import { castBurrow, castRide, castShelter, castStampede } from './beastKit.js';
 import { expireDeploy, spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
 import { addMarks, auraTick, behindSpot, burningNear, dragTo, endAura, flatHit, isBehind, marksOn, mayTick, pushLength, shove, stripBarrier, takeMarks, updateAttached, wallNear } from './mechanics.js';
@@ -340,12 +350,12 @@ export const KINDS = {
   deploy: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: DEPLOY },
   summon: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, speed: 8, deploy: 'drone', attack: {} } },
   // Beastcaller: see beasts.js (what a click commands) and beastKit.js
-  point: { anim: 'Attack1', fx: 'shoot', cast: castProjectile, def: { ...SHOT } },
-  shelter: { anim: 'Cast', fx: 'none', cast: castShelter, needs: 'guard', def: { range: 24, dur: 5, share: 0, heal: 0, healPct: 0, breaks: false } },
-  ride: { anim: 'Dash', fx: 'none', cast: castRide, needs: 'mount', def: { ...STEP, dist: 12, dur: 0.9, hitR: 0, range: 24, call: 34 } },
-  burrow: { anim: 'Dash', fx: 'none', cast: castBurrow, needs: 'mount', def: { dist: 14, under: 1, range: 24 } },
-  stampede: { anim: 'Attack2', fx: 'none', cast: castStampede, needs: 'any', def: { more: 0.6, guardDmg: 0, mountDmg: 0, birds: 0, aside: 0, slow: 0, slowDur: 2, wide: 7, len: 26, gather: 0.45, run: 24 } },
-  den: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, revive: 4, half: 0.4, mend: 0, wild: 0, denR: 12 } },
+  point: { anim: 'Attack1', fx: 'shoot', cast: castProjectile, def: { ...SHOT, clicks: 1, alpha: 0, swarm: 0, scent: 0 } },
+  shelter: { anim: 'Cast', fx: 'none', cast: castShelter, needs: 'guard', def: { range: 24, dur: 5, share: 0, heal: 0, healPct: 0, breaks: false, herd: 0, watch: 0, blood: 0, nerve: 0, rise: 0, litter: 0 } },
+  ride: { anim: 'Dash', fx: 'none', cast: castRide, needs: 'mount', def: { ...STEP, dist: 12, dur: 0.9, hitR: 0, range: 24, call: 34, bare: false, caravan: 0, fresh: 0, slip: 0 } },
+  burrow: { anim: 'Dash', fx: 'none', cast: castBurrow, needs: 'mount', def: { dist: 14, under: 1, range: 24, bare: false, caravan: 0, dig: 0 } },
+  stampede: { anim: 'Attack2', fx: 'none', cast: castStampede, needs: 'any', def: { more: 0.6, guardDmg: 0, mountDmg: 0, birds: 0, aside: 0, slow: 0, slowDur: 2, wide: 7, len: 26, gather: 0.45, run: 24, thunder: 0, turn: 0, rally: false } },
+  den: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, revive: 4, half: 0.4, mend: 0, wild: 0, denR: 12, howl: 0, milk: 0, pace: 0 } },
   // Blackjack: see deck.js and luck.js
   deal: { anim: 'Attack1', fx: 'deal', cast: castDeal, def: { ...SHOT, projectile: 'card_spade', hand: 1, reload: 1.4, finale: 0, blackjack: 0, gap: 0, colours: false, pocket: 0, kicker: 0, bluff: 0, deuces: false, raise: 0, sweep: 0, showdown: 0, pay: 1, floor: 0, grow: 0, growHand: 0 } },
   dice: { anim: 'Attack2', fx: 'none', cast: castDice, def: { ...SHOT, projectile: 'dice', dice: 2, pip: 0.2, pipR: 0.2, again: 0.6, shaved: false, parity: false, ride: false, rides: false, hot: 0, pips: 0, insure: 0, giant: 0, rain: 0, natural: false } },
@@ -403,6 +413,7 @@ export const EFFECTS = {
   lift: { r: 4, frac: 0.5 },
   recast: { mul: 0.5, delay: 0.2, slot: 'self' },
   gold: { n: 5 },
+  feed: { pct: 0.02 },
   hop: { v: 9 },
   luck: { what: '', n: 0, v: 0, r: 0, dmg: 0 },
 };
@@ -584,6 +595,7 @@ export function rebuildSpecs(p) {
       }
     }
   }
+  syncPack(p);
 }
 
 // ---- casting ---------------------------------------------------------------------------------
@@ -2202,6 +2214,10 @@ function runEffect(m, e, c, tgt, x, y, z, k = 1, info = null) {
       if (p.isPlayer && c.depth === 0 && s >= 0) repeatCast(m, p, s, c.mul * e.mul, e.delay);
       break;
     }
+    case 'feed':
+      healUnit(m, p, p.maxHp * e.pct * k, src);
+      for (const b of m.beasts) if (b.owner === p && !b.dead) healUnit(m, b, b.maxHp * e.pct * k, null);
+      break;
     case 'gold':
       if (p.isPlayer) m.giveGold(p, e.n);
       break;
@@ -2387,6 +2403,9 @@ export function validateCharacter(ch) {
             else if (k2 === 'with') {
               const ids = Object.values(a.upgrades).flat().map((q) => q.id);
               for (const id in u.mods.with) if (ids.filter((q) => q === id).length !== 1) errs.push(`${uw}: with '${id}' must name exactly one upgrade of this ability`);
+            } else if (k2 === 'beast') {
+              if (!BEASTS[u.mods.beast]) errs.push(`${uw}: unknown beast '${u.mods.beast}'`);
+              else if (BEASTS[u.mods.beast].role !== ['attack', 'guard', 'mount', 'wild'][slot]) errs.push(`${uw}: ${u.mods.beast} belongs to another ability`);
             } else if (k2 === 'cards') {
               for (const id in u.mods.cards) if (!(ch.cards && ch.cards[id]) || !(u.mods.cards[id] > 0)) errs.push(`${uw}: unknown card '${id}'`);
             } else if (!['set', 'add', 'mul', 'push', 'other'].includes(k2)) errs.push(`${uw}: unknown mod '${k2}'`);

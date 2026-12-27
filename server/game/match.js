@@ -703,6 +703,7 @@ export class Match {
       if (src === killer) {
         this.stats(killer, slot >= 0 ? SLOT_KILLS[slot] : 'killsItems', 1);
         if (deploy) this.deployKill(killer, deploy);
+        if (deploy && deploy.isBeast && Math.hypot(deploy.x - killer.x, deploy.z - killer.z) >= 15) this.stats(killer, 'farBeastKills', 1);
       }
       this.killStats(killer, u, src === killer);
     }
@@ -860,7 +861,9 @@ export class Match {
   }
 
   hiddenFrom(u, viewer) {
-    if (!u.isPlayer || u.team === viewer.team) return false;
+    if (u.team === viewer.team) return false;
+    if (u.isBeast) return !!(u.sm & M_STEALTH) && Math.hypot(u.x - viewer.x, u.z - viewer.z) > 5.5;
+    if (!u.isPlayer) return false;
     if (u.buriedT > this.time) return true;
     if (!(u.sm & M_STEALTH)) return false;
     const dx = u.x - viewer.x;

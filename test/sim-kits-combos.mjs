@@ -30,7 +30,7 @@ const ALIKE = {
   'rivet_turret 1:0 1:1': 'only distance shows it: see Taller Tripod in sim-rivet',
   'rivet_turret 1:0 1:2': 'the same',
 };
-const ANY = [['duel', 7], ['finish', 7], ['far', 7], ['crowd', 7], ['lone', 7], ['duel', 8], ['tease', 7], ['flee', 7], ['skirmish', 7], ['siege', 7]]; // scenes and seeds for check 3, until one shows a difference
+const ANY = [['duel', 7], ['finish', 7], ['far', 7], ['crowd', 7], ['lone', 7], ['duel', 8], ['tease', 7], ['flee', 7], ['skirmish', 7], ['siege', 7], ['brawl', 7]]; // scenes and seeds for check 3, until one shows a difference
 
 // Two settings of one path are fine if they agree, or if one of the two upgrades says what they do together (`with`).
 function clashes(ability, a, b) {

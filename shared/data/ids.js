@@ -8,7 +8,14 @@ export const COMING_IDS = ['beastcaller'];
 export const MONSTER_IDS = ['gloop', 'stalker', 'spitter', 'wisp', 'golem', 'warlord'];
 
 // The Beastcaller's animals, see beasts.js.
-export const BEAST_IDS = ['scrub_hound', 'mossback', 'long_elk', 'loam_digger'];
+export const BEAST_IDS = [
+  'scrub_hound', 'mossback', 'long_elk', 'loam_digger', 'bristle_boar', 'marsh_lynx', 'yap_jackal', 'twin_adders',
+  'tusk_ram', 'emberhorn', 'glass_panther', 'stormmane', 'three_jawed_wyrm', 'moss_toad', 'shell_crab',
+  'stripe_skunk', 'quill_badger', 'lantern_moth', 'dawn_stag', 'frost_bear', 'old_mountain', 'white_hind',
+  'dust_hare', 'river_otter', 'thistle_hog', 'cliff_goat', 'rhino_calf', 'mist_heron', 'shadow_fox', 'sky_serpent',
+  'comet_horse', 'snap_mole', 'stone_worm', 'wild_aurochs', 'mud_hog', 'starling_cloud', 'nettle_bees',
+  'boulder_tortoise', 'ghost_bison', 'grave_vultures', 'mammoth', 'sun_lion',
+];
 
 // Looks of flying things (`projectile` in ability params).
 export const PROJECTILE_IDS = [

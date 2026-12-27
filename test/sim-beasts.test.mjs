@@ -29,7 +29,7 @@ const send = (m, p, u, all) => (aim(p, u), command(m, p, all));
 for (const id of BEAST_IDS) {
   const b = BEASTS[id];
   assert.equal(b.id, id);
-  assert.ok(['attack', 'guard', 'mount'].includes(b.role) && b.name && b.desc && b.hp > 0 && b.speed > 7);
+  assert.ok(['attack', 'guard', 'mount', 'wild'].includes(b.role) && b.name && b.desc && b.hp > 0 && b.speed > 7);
 }
 
 { // follows, and keeps up with somebody who runs
@@ -148,16 +148,16 @@ for (const id of BEAST_IDS) {
   assert.equal(p.pack.members[0].unit.hp, p.pack.members[0].unit.maxHp);
 }
 
-{ // a pack that is too big takes turns: four out, the one that waited comes when one falls
-  const { m, p, foe } = scene(5, 60);
+{ // a pack that is too big takes turns: five out, the one that waited comes when one falls
+  const { m, p, foe } = scene(6, 60);
   assert.equal(out(p).length, RULES.most.attack);
-  const last = p.pack.members[4];
+  const last = p.pack.members[5];
   assert.equal(last.unit, null);
   hurt(m, foe, p.pack.members[1].unit, 1e4, direct());
   run(m, 0.1);
   assert.ok(last.unit && !p.pack.members[1].unit);
   run(m, RULES.back + 1);
-  assert.equal(out(p).length, 4, 'nobody comes back while the field is full');
+  assert.equal(out(p).length, RULES.most.attack, 'nobody comes back while the field is full');
   hurt(m, foe, p.pack.members[0].unit, 1e4, direct());
   run(m, 0.1);
   assert.ok(p.pack.members[1].unit, 'whoever fell first is next');

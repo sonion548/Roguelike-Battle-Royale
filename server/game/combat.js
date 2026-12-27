@@ -5,6 +5,7 @@ import { addImpulse } from '../../shared/movement.js';
 import { runEffects } from './abilities.js';
 import { beastFell, beastHurt } from './beasts.js';
 import { sheltered } from './beastKit.js';
+import { hindSaves, struckNear } from './beastGuests.js';
 import { PIT_ROOM } from '../../shared/worldgen.js';
 import { runCalmHooks, runHooks } from './items.js';
 import { disturb } from './interact.js';
@@ -391,6 +392,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
     if (u.isMonster && src) amount *= u.guard(m, deploy && deploy.isBeast ? deploy : src); // a beast is where its bite is
     if (u.oath && src && !dot) amount = shareOath(m, u, src, amount);
     if (u.shelter && src) amount = sheltered(m, u, src, amount, slot, dot);
+    if (u.aids && src && !dot) struckNear(m, u, src);
     if (u.isPlayer && u.life === LIFE.ALIVE && !dot) {
       const g = u.hooks.guard;
       for (let i = 0; i < g.length; i++) {
@@ -449,7 +451,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
     if (u.isMonster) m.killMonster(u, src, slot, depth, deploy);
     else if (u.isDeploy) m.destroyDeploy(u, src);
     else if (u.isBeast) beastFell(m, u, src);
-    else if (u.life === LIFE.ALIVE && (auraSave(m, u) || cheatDeath(m, u))) return dealt; // a buff with `saves` ended instead, or the Ace of Hearts
+    else if (u.life === LIFE.ALIVE && (auraSave(m, u) || hindSaves(m, u) || cheatDeath(m, u))) return dealt; // a buff with `saves` ended instead, or the Ace of Hearts
     else if (m.settling) {
       // Everyone who falls in the same tick falls together, after all of them have acted: see Match.settleFalls
       u.falling = { src, slot, depth, deploy, over: u.hp / u.maxHp };

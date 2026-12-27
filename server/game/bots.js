@@ -117,6 +117,7 @@ export class BotBrain {
     this.kit = studyKit(this.p);
     const k = this.kit.main;
     this.ideal = this.kit.melee ? Math.max(1.6, k.reach * 0.72) : Math.min(24, Math.max(6, k.reach * (0.3 + 0.2 * (1 - this.aggression))));
+    if (this.kit.slots[0].kind === 'point') this.ideal = 26 + 4 * (1 - this.aggression); // his beasts do the walking: he keeps away
   }
 
   // ---- falling in ----------------------------------------------------------------------------
@@ -1308,7 +1309,7 @@ export class BotBrain {
           const over = kit.melee && !k.ground ? 1 : 0;
           return this.press(k, c.x + nx * over + (u.vx || 0) * k.delay * 0.5 * this.skill, c.y + 0.4, c.z + nz * over + (u.vz || 0) * k.delay * 0.5 * this.skill);
         }
-        const crowded = !kit.melee && !this.dive && gap < Math.min(6, this.ideal * 0.5);
+        const crowded = !kit.melee && !this.dive && gap < (p.pack ? 10 : Math.min(6, this.ideal * 0.5));
         if ((hurtNow && real && rng.chance(0.05 + 0.1 * this.skill)) || (crowded && rng.chance(0.25))) {
           let x = nz * this.side - nx * (crowded ? 1.2 : 0.2);
           let z = -nx * this.side - nz * (crowded ? 1.2 : 0.2);

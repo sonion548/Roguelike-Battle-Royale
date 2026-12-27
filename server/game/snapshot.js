@@ -135,7 +135,7 @@ export function buildSnapshot(m, p) {
   }
   for (const u of m.beasts) {
     const d2 = near(u, VIEW.beast);
-    if (d2 < 0) continue;
+    if (d2 < 0 || (u.sm && m.hiddenFrom(u, v))) continue;
     if (u.pkT !== tick) packBeast(m, u);
     add(u, d2);
   }

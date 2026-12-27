@@ -18,6 +18,7 @@
 //           movement always does; the other abilities are on cooldown, but for a utility or special the primary strikes in between
 //   flee    one enemy runs away at full speed; one press every 2.5 s, right at the start
 //   team    a wounded ally 4 m away                       combo   all four abilities when ready, for 20 s
+//   siege   like duel at a walk, but what fights for me is shot at: turrets and beasts wear out; a Beastcaller calls his back now and then
 //   roam    items only: run in circles, open a chest, gain a level, take a killing blow at 8 s
 // Everybody is put back in place every 2.5 s so knockback and dashes cannot end the scene early.
 import { fileURLToPath } from 'node:url';
@@ -179,6 +180,8 @@ export function runScene(lab, scene, slot, secs = 10) {
       inp.jump = i % 24 < 2;
       inp.btn = BTN.PRIMARY | (slot === 0 ? (i % 60 === 30 ? BTN.UTILITY : 0) : i % 20 < 2 ? BUTTON[slot] : 0);
     }
+    if (siege && me.pack && slot === 3 && i < 90) inp.btn = 0; // (his special waits until some have fallen)
+    if (siege && me.pack && i % 40 > 37) inp.btn |= BTN.RELOAD; // he calls his beasts back now and then
     const px = me.x;
     const pz = me.z;
     const fp = foes.map((f) => [f.x, f.z]);
@@ -202,6 +205,7 @@ export function runScene(lab, scene, slot, secs = 10) {
     if (siege) Object.assign(a.input, { ax: me.x, ay: me.y + 1, az: me.z, yaw: Math.atan2(me.x - a.x, me.z - a.z), btn: BTN.PRIMARY }); // and he is under fire
     if (siege && i % 25 === 0) applyStatus(m, me, 'chill', 1.2, 0.3, foes[0], 1);
     if (siege && i % 10 === 0) for (const d of m.deploys) if (d.owner === me && !d.trap && !d.dead) hurt(m, foes[0], d, 270, { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false });
+    if (siege && me.pack && i % 10 === 0) for (const b of m.beasts) if (!b.dead && b.def.role !== 'mount') hurt(m, foes[0], b, me.maxHp * 0.16, { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false }); // his beasts too
     if (scene === 'brawl' && i % 12 === 0) hurt(m, foes[(i / 12) % 4], me, 9, { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false });
     if (duel && i % 12 === 0) hurt(m, a, me, 7, { slot: -1, crit: false, dot: false, depth: 0, deploy: false, raw: false });
     if (o.damage > 0 && !o.firstHit) o.firstHit = i * DT;

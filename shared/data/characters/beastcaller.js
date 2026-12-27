@@ -1,24 +1,70 @@
 // The Beastcaller: hardly fights himself, his beasts do. Where do they stand, and who gets to him? Design: docs/design/beastcaller.md.
-// NOT PLAYABLE YET (ids.js, COMING_IDS): upgrades, mastery, achievements, models and icons are steps 3 to 5.
-// Vocabulary: see the comment at the top of server/game/abilities.js. `pack` = the animal an ability brings along from the start.
+// NOT PLAYABLE YET (ids.js, COMING_IDS): mastery, models, icons and HUD are steps 4 and 5.
+// Vocabulary: see the comment at the top of server/game/abilities.js. `pack` = the animal an ability brings along from the start, `beast` in an
+// upgrade = the one it recruits (shared/data/beasts.js holds what each does; the numbers in the texts here must match it).
+// Of the 96 upgrades 76 are animals (and two are birds of Hawk Whistle). Both abilities of a slot recruit the same ones; the rest change what the whole pack does.
+
+const up = (id, name, desc, mods) => ({ id, name, desc, mods });
 
 export default {
   id: 'beastcaller', name: 'Beastcaller', title: 'The Antlered One', desc: 'He points. They do the rest.',
   hp: 135, speed: 7.2, damage: 16,
-  todo: ['upgrades', 'mastery', 'achievements', 'models'],
+  todo: ['mastery', 'models'],
   abilities: [
     [
       {
         id: 'beastcaller_point', name: 'Point', slot: 0, cd: 0.55, charges: 1, kind: 'point', pack: 'scrub_hound',
         desc: 'Click to send the next beast at the enemy or place you point at; hold to send them all. Your Scrub Hound bites twice a second for 60% damage. You throw a bone yourself for 25% damage.',
         params: { projectile: 'rock', dmg: 0.25, speed: 48, range: 36, r: 0.25, lock: 0.12 },
-        upgrades: {},
+        upgrades: {
+          1: [
+            up('boar', 'Bristle Boar', 'A boar joins your pack for good. Every 6s it charges up to 11m: 90% damage, and it throws the enemy back about 2m. In between it bites for 40%.', { beast: 'bristle_boar' }),
+            up('lynx', 'Marsh Lynx', 'A lynx joins your pack for good, faster than anybody can run. Its claws hit for 20% every 0.6s, and each hit bleeds for 5% per second over 2.5s, up to 8 times at once.', { beast: 'marsh_lynx' }),
+            up('jackal', 'Yapping Jackal', 'A jackal joins your pack for good. It stays 5m away and barks at its prey: that enemy takes 12% more damage from everyone.', { beast: 'yap_jackal' }),
+          ],
+          2: [
+            up('adders', 'Twin Adders', 'Two adders join your pack for good, small and hard to hit. They bite for 20% and leave poison: 8% per second each over 3s, up to 5 times at once. Poisoned enemies heal half as much.', { beast: 'twin_adders' }),
+            up('ram', 'Tusk Ram', 'A ram joins your pack for good. Every 7s it lowers its head for half a second and charges up to 13m: 110% damage and a stun of 0.7s. In between it hits for 45%.', { beast: 'tusk_ram' }),
+            up('closing', 'Closing In', 'Your beasts surround their prey. Each one bites 12% faster for every other beast at the same enemy.', { set: { swarm: 0.12 } }),
+          ],
+          3: [
+            up('ember', 'Emberhorn', 'A burning bull joins your pack for good. It bites for 50% and leaves a trail of fire behind while it hunts: 35% damage per second.', { beast: 'emberhorn' }),
+            up('panther', 'Glass Panther', 'A panther joins your pack for good. Enemies cannot see it until it is right next to them, and its first bite deals 180% damage. After 4s without a fight it is unseen again. Otherwise it bites for 45%.', { beast: 'glass_panther' }),
+            up('scent', 'Blood Scent', 'Your beasts bite 40% harder at enemies below half health and run 20% faster towards them.', { set: { scent: 0.4 } }),
+          ],
+          4: [
+            up('storm', 'Stormmane', 'A mythical lion joins your pack for good. Every 5s it leaps up to 16m, and lightning strikes where it lands: 180% damage within 3.5m. In between it bites for 65%.', { beast: 'stormmane' }),
+            up('wyrm', 'Three-Jawed Wyrm', 'A mythical wyrm joins your pack for good. It bites up to three enemies at once for 90% each and has 130% of your health.', { beast: 'three_jawed_wyrm' }),
+            up('alpha', 'Alpha', 'Your Scrub Hound becomes the leader: 60% more health, 50% more damage, and all beasts within 10m of it, itself included, bite 20% faster. Each click sends two beasts.', { set: { alpha: 0.2, clicks: 2 } }),
+          ],
+        },
       },
       {
         id: 'beastcaller_hawk', name: 'Hawk Whistle', slot: 0, cd: 0.9, charges: 1, kind: 'point', unlock: 'beastcaller_ach0',
         desc: 'A hawk dives at the enemy you point at, over everybody in between, for 65% damage. On its way back it strikes all it meets for 33%. It cannot be killed, and in a Stampede it flies ahead down the middle for 120%. You have no hound; beasts you recruit are sent as with Point.',
         params: { projectile: 'dove', dmg: 0.65, speed: 36, range: 34, r: 0.45, homing: 5, seek: 'aim', returns: true, returnMul: 0.5, dives: true, lock: 0.2 },
-        upgrades: {},
+        upgrades: {
+          1: [
+            up('boar', 'Bristle Boar', 'A boar joins your pack for good. Every 6s it charges up to 11m: 90% damage, and it throws the enemy back about 2m. In between it bites for 40%.', { beast: 'bristle_boar' }),
+            up('lynx', 'Marsh Lynx', 'A lynx joins your pack for good, faster than anybody can run. Its claws hit for 20% every 0.6s, and each hit bleeds for 5% per second over 2.5s, up to 8 times at once.', { beast: 'marsh_lynx' }),
+            up('jackal', 'Yapping Jackal', 'A jackal joins your pack for good. It stays 5m away and barks at its prey: that enemy takes 12% more damage from everyone.', { beast: 'yap_jackal' }),
+          ],
+          2: [
+            up('adders', 'Twin Adders', 'Two adders join your pack for good, small and hard to hit. They bite for 20% and leave poison: 8% per second each over 3s, up to 5 times at once. Poisoned enemies heal half as much.', { beast: 'twin_adders' }),
+            up('ram', 'Tusk Ram', 'A ram joins your pack for good. Every 7s it lowers its head for half a second and charges up to 13m: 110% damage and a stun of 0.7s. In between it hits for 45%.', { beast: 'tusk_ram' }),
+            up('second', 'Its Sister', 'A second hawk follows the first on every whistle, at 45% of the damage.', { set: { echo: 1, echoMul: 0.45, echoDelay: 0.18 } }),
+          ],
+          3: [
+            up('ember', 'Emberhorn', 'A burning bull joins your pack for good. It bites for 50% and leaves a trail of fire behind while it hunts: 35% damage per second.', { beast: 'emberhorn' }),
+            up('panther', 'Glass Panther', 'A panther joins your pack for good. Enemies cannot see it until it is right next to them, and its first bite deals 180% damage. After 4s without a fight it is unseen again. Otherwise it bites for 45%.', { beast: 'glass_panther' }),
+            up('share', 'Shared Prey', 'Every whistle with which the hawk hits brings something home: you and all your beasts heal by 2% of maximum health.', { onHit: [{ do: 'feed', pct: 0.02, perCast: 1 }] }),
+          ],
+          4: [
+            up('storm', 'Stormmane', 'A mythical lion joins your pack for good. Every 5s it leaps up to 16m, and lightning strikes where it lands: 180% damage within 3.5m. In between it bites for 65%.', { beast: 'stormmane' }),
+            up('wyrm', 'Three-Jawed Wyrm', 'A mythical wyrm joins your pack for good. It bites up to three enemies at once for 90% each and has 130% of your health.', { beast: 'three_jawed_wyrm' }),
+            up('eagle', 'Storm Eagle', 'Every 5th whistle calls a mythical eagle in place of the hawk: 230% damage to everyone within 3m of the enemy it dives at.', { set: { finisher: { every: 5, set: { projectile: 'dove', splash: 3, r: 0.8 }, mul: { dmg: 3.54 } } } }),
+          ],
+        },
       },
     ],
     [
@@ -26,13 +72,55 @@ export default {
         id: 'beastcaller_shelter', name: 'Shelter', slot: 1, cd: 12, charges: 1, kind: 'shelter', pack: 'mossback',
         desc: 'Your Mossback stands in front of the teammate you aim at within 24m, or in front of you. For 5s it takes half of their damage on itself and heals them by 16% of maximum health.',
         params: { range: 24, dur: 5, share: 0.5, healPct: 0.16, lock: 0.15 },
-        upgrades: {},
+        upgrades: {
+          1: [
+            up('toad', 'Moss Toad', 'With every call a toad comes along. Its croak heals the one you protect and all teammates within 4m by 9% of maximum health over 5s.', { beast: 'moss_toad' }),
+            up('crab', 'Shell Crab', 'With every call a crab comes along and lends its shell: a barrier of 14% of maximum health.', { beast: 'shell_crab' }),
+            up('skunk', 'Striped Skunk', 'With every call a skunk comes along. Enemies within 5.5m of the one you protect deal 20% less damage.', { beast: 'stripe_skunk' }),
+          ],
+          2: [
+            up('badger', 'Quill Badger', 'With every call a badger comes along. Whoever hits the one you protect gets a quill back for 50% damage, up to three times a second and from any distance.', { beast: 'quill_badger' }),
+            up('moth', 'Lantern Moth', 'With every call a great moth comes along. In its light, within 10m, hidden enemies are seen and all enemies take 15% more damage.', { beast: 'lantern_moth' }),
+            up('watch', 'Watchful', 'They need no call: if you or a teammate within 24m falls below 35% health in a fight, your guards come by themselves, at most every 20s and without using up the ability.', { set: { watch: 0.35 } }),
+          ],
+          3: [
+            up('stag', 'Dawn Stag', 'With every call a shining stag comes along. It heals 15% of maximum health at once and takes away burns, poison, slows and all other ills, when it comes and again when it goes.', { beast: 'dawn_stag' }),
+            up('bear', 'Frost Bear', 'With every call a white bear comes along. Enemies within 5.5m are 35% slower, and it strikes the nearest one for 60% damage every second.', { beast: 'frost_bear' }),
+            up('blood', 'Shared Blood', 'Your Mossback heals half as much again. Half of its healing also goes to every beast on the field, and to you when it guards a teammate.', { set: { blood: 0.5 }, mul: { healPct: 1.5 } }),
+          ],
+          4: [
+            up('mountain', 'Old Mountain', 'With every call a mythical stone giant comes along. Its arrival deals 160% damage within 4.5m and throws enemies back. Then it stops the next 14 shots, from every side.', { beast: 'old_mountain' }),
+            up('hind', 'White Hind', 'With every call a mythical hind comes along and heals 6% over 5s. A deadly blow takes her instead: the one you protect stays up with 35% of their health. After that she rests for 45s.', { beast: 'white_hind' }),
+            up('herd', 'Herd', 'A second Mossback comes with every call. Together they take 80% of the damage. If you protect a teammate, one of them stands before you as well.', { beast: 'mossback', set: { herd: 0.3 } }),
+          ],
+        },
       },
       {
         id: 'beastcaller_lick', name: 'Lick Wounds', slot: 1, cd: 13, charges: 1, kind: 'shelter', pack: 'mossback', unlock: 'beastcaller_ach1',
         desc: 'Your Mossback licks the wounds of the teammate you aim at within 24m, or yours: 35% of maximum health over 5s. The next blow against them ends it.',
         params: { range: 24, dur: 5, share: 0, healPct: 0.35, breaks: true, lock: 0.15 },
-        upgrades: {},
+        upgrades: {
+          1: [
+            up('toad', 'Moss Toad', 'With every call a toad comes along. Its croak heals the one you protect and all teammates within 4m by 9% of maximum health over 5s.', { beast: 'moss_toad' }),
+            up('crab', 'Shell Crab', 'With every call a crab comes along and lends its shell: a barrier of 14% of maximum health.', { beast: 'shell_crab' }),
+            up('skunk', 'Striped Skunk', 'With every call a skunk comes along. Enemies within 5.5m of the one you protect deal 20% less damage.', { beast: 'stripe_skunk' }),
+          ],
+          2: [
+            up('badger', 'Quill Badger', 'With every call a badger comes along. Whoever hits the one you protect gets a quill back for 50% damage, up to three times a second and from any distance.', { beast: 'quill_badger' }),
+            up('moth', 'Lantern Moth', 'With every call a great moth comes along. In its light, within 10m, hidden enemies are seen and all enemies take 15% more damage.', { beast: 'lantern_moth' }),
+            up('stubborn', 'Stubborn Tongue', 'Your Mossback does not give up so soon: the licking only ends with the third blow.', { set: { nerve: 2 } }),
+          ],
+          3: [
+            up('stag', 'Dawn Stag', 'With every call a shining stag comes along. It heals 15% of maximum health at once and takes away burns, poison, slows and all other ills, when it comes and again when it goes.', { beast: 'dawn_stag' }),
+            up('bear', 'Frost Bear', 'With every call a white bear comes along. Enemies within 5.5m are 35% slower, and it strikes the nearest one for 60% damage every second.', { beast: 'frost_bear' }),
+            up('feet', 'Back on Your Feet', 'When the licking ends, whether by itself or by a blow, the one you healed deals 20% more damage and runs 20% faster for 5s. If it is you, your beasts deal more as well.', { set: { rise: 0.2 } }),
+          ],
+          4: [
+            up('mountain', 'Old Mountain', 'With every call a mythical stone giant comes along. Its arrival deals 160% damage within 4.5m and throws enemies back. Then it stops the next 14 shots, from every side.', { beast: 'old_mountain' }),
+            up('hind', 'White Hind', 'With every call a mythical hind comes along and heals 6% over 5s. A deadly blow takes her instead: the one you protect stays up with 35% of their health. After that she rests for 45s.', { beast: 'white_hind' }),
+            up('litter', 'Whole Litter', 'Four pups help: the licking heals 50% more, and all your beasts and every teammate within 8m heal half as much.', { set: { litter: 0.5 }, mul: { healPct: 1.5 } }),
+          ],
+        },
       },
     ],
     [
@@ -40,13 +128,55 @@ export default {
         id: 'beastcaller_ride', name: 'Run With Me', slot: 2, cd: 8, charges: 1, kind: 'ride', pack: 'long_elk',
         desc: 'Your Long-Legged Elk leaps 12m with you, over low walls and rocks. Aim at a teammate within 24m and it runs to them, frees them from roots and carries them up to 12m: the way they are running, or to you if they stand.',
         params: { dist: 12, dur: 0.9, dir: 'move', range: 24, lock: 0.1 },
-        upgrades: {},
+        upgrades: {
+          1: [
+            up('hare', 'Dust Hare', 'A hare waits where you arrive. Press again within 2.5s and it carries you 7m further.', { beast: 'dust_hare', set: { follow: { window: 2.5, set: { dist: 7, dur: 0.5, bare: true } } } }),
+            up('otter', 'River Otter', 'An otter runs along and slides on with you: for 2.5s after you arrive you are 35% faster and take 20% less damage.', { beast: 'river_otter' }),
+            up('hog', 'Thistle Hedgehog', 'A hedgehog stays where you started and spreads its quills: for 4s enemies within 3.2m take 60% damage per second and are 30% slower.', { beast: 'thistle_hog' }),
+          ],
+          2: [
+            up('goat', 'Cliff Goat', 'A goat shows the way: you leap twice as high, up onto roofs, and land with a kick: 110% damage within 3.2m.', { beast: 'cliff_goat', set: { up: 18.5 } }),
+            up('rhino', 'Rhino Calf', 'A young rhino runs ahead of you the whole way: enemies in its path take 90% damage and are thrown aside.', { beast: 'rhino_calf' }),
+            up('fresh', 'Fresh Legs', 'Calling your beasts back (R) also makes this ability ready 3s sooner and heals the beasts by 12% of their health, at most every 6s.', { set: { fresh: 3 } }),
+          ],
+          3: [
+            up('heron', 'Mist Heron', 'A heron brings fog: you cannot be seen during the leap and for 1.6s after it, unless you attack.', { beast: 'mist_heron' }),
+            up('fox', 'Shadow Fox', 'A fox takes your shape and runs on in that direction for 4s. Monsters go for it, and so may people.', { beast: 'shadow_fox' }),
+            up('slip', 'Slipstream', 'Each ride drags the pack along: for about 5s all your beasts run and bite 35% faster.', { set: { slip: 0.35 } }),
+          ],
+          4: [
+            up('serpent', 'Sky Serpent', 'A mythical serpent carries you 26m in place of 12m, together with every teammate within 6m of you.', { beast: 'sky_serpent', set: { dist: 26, dur: 1.5, caravan: 6 } }),
+            up('comet', 'Comet Horse', 'You arrive on the back of a mythical horse and ride on for 4s: 60% faster, able to do everything, with a trail of star fire behind you that burns for 70% damage per second.', { beast: 'comet_horse' }),
+            up('caravan', 'Caravan', 'A second elk joins: you can ride twice in a row, and teammates within 6m of you are carried along.', { beast: 'long_elk', set: { caravan: 6 }, add: { charges: 1 } }),
+          ],
+        },
       },
       {
         id: 'beastcaller_burrow', name: 'Burrow', slot: 2, cd: 10, charges: 1, kind: 'burrow', pack: 'loam_digger', unlock: 'beastcaller_ach2',
         desc: 'Your Loam Digger pulls you underground for 1s, where no enemy can touch you, and brings you up where you aim within 14m, even behind a wall. The earth moves there. A teammate you aim at within 24m comes up beside you.',
         params: { dist: 14, under: 1, range: 24, lock: 0.1 },
-        upgrades: {},
+        upgrades: {
+          1: [
+            up('hare', 'Dust Hare', 'A hare waits where you arrive. Press again within 2.5s and it carries you 7m further.', { beast: 'dust_hare', set: { follow: { window: 2.5, set: { kind: 'ride', dist: 7, dur: 0.5, bare: true } } } }),
+            up('otter', 'River Otter', 'An otter runs along and slides on with you: for 2.5s after you arrive you are 35% faster and take 20% less damage.', { beast: 'river_otter' }),
+            up('hog', 'Thistle Hedgehog', 'A hedgehog stays where you started and spreads its quills: for 4s enemies within 3.2m take 60% damage per second and are 30% slower.', { beast: 'thistle_hog' }),
+          ],
+          2: [
+            up('goat', 'Cliff Goat', 'A goat comes up with you: enemies within 3.2m take 110% damage and are thrown into the air.', { beast: 'cliff_goat' }),
+            up('rhino', 'Rhino Calf', 'A young rhino runs ahead of you the whole way: enemies in its path take 90% damage and are thrown aside.', { beast: 'rhino_calf' }),
+            up('dig', 'Digging Together', 'Your attack beasts dig along and come up beside you. Each strikes everyone within 3m for 60% damage, and for each one you heal by 3%.', { set: { dig: 0.6 } }),
+          ],
+          3: [
+            up('heron', 'Mist Heron', 'A heron brings fog: you cannot be seen for 1.6s after you come up, unless you attack.', { beast: 'mist_heron' }),
+            up('fox', 'Shadow Fox', 'A fox takes your shape and runs on in your direction for 4s. Monsters go for it, and so may people.', { beast: 'shadow_fox' }),
+            up('moles', 'Mole Town', 'Moles live where you come up: for 4s they snap at enemies within 4m, for 80% damage per second, and hold them back by 40%.', { beast: 'snap_mole' }),
+          ],
+          4: [
+            up('serpent', 'Sky Serpent', 'A mythical serpent carries you 28m deep under the earth in place of 14m, together with every teammate within 6m of you.', { beast: 'sky_serpent', set: { dist: 28, caravan: 6 } }),
+            up('comet', 'Comet Horse', 'You arrive on the back of a mythical horse and ride on for 4s: 60% faster, able to do everything, with a trail of star fire behind you that burns for 70% damage per second.', { beast: 'comet_horse' }),
+            up('worm', 'Stone Worm', 'A mythical worm breaks through the ground where you come up: 260% damage within 4.8m, and everyone there is thrown high into the air.', { beast: 'stone_worm' }),
+          ],
+        },
       },
     ],
     [
@@ -54,13 +184,55 @@ export default {
         id: 'beastcaller_stampede', name: 'Stampede', slot: 3, cd: 20, charges: 1, kind: 'stampede',
         desc: 'All your beasts that are not busy with somebody run through a lane 7m wide and 26m long. The first attacker tramples for 220% damage and each further one for less, guards strike for 110% and push aside, runners strike for 110% and slow by 40% for 2s. They stay at the far end: you are alone.',
         params: { dmg: 2.2, more: 0.6, guardDmg: 1.1, mountDmg: 1.1, birds: 1.2, aside: 11, slow: 0.4, slowDur: 2, wide: 7, len: 26, gather: 0.45, run: 24, lock: 0.45 },
-        upgrades: {},
+        upgrades: {
+          1: [
+            up('aurochs', 'Wild Aurochs', 'A wild aurochs runs at the front of every stampede: 110% damage, and it drives enemies about 3m down the lane.', { beast: 'wild_aurochs' }),
+            up('mud', 'Mud Hog', 'A mud hog runs along for 50% damage. The whole lane stays muddy for 4s: enemies in it are 35% slower.', { beast: 'mud_hog' }),
+            up('starlings', 'Starling Cloud', 'A cloud of starlings flies along for 40% damage. Whoever it meets sees nothing but feathers and deals 25% less damage for 4s.', { beast: 'starling_cloud' }),
+          ],
+          2: [
+            up('bees', 'Nettle Bees', 'A swarm of bees flies along for 40% damage and stays with everyone it meets: 35% damage per second over 5s, and they heal half as much.', { beast: 'nettle_bees' }),
+            up('tortoise', 'Boulder Tortoise', 'A giant tortoise runs along for 80% damage. Behind its shell all beasts take 60% less damage during the stampede, and you get a barrier of 18% of maximum health.', { beast: 'boulder_tortoise' }),
+            up('thunder', 'Thunder of Hooves', 'For each beast in the stampede all of them deal 6% more damage and the lane is 0.3m wider.', { set: { thunder: 0.06 } }),
+          ],
+          3: [
+            up('bison', 'Ghost Bison', 'About a second later the ghost of a bison runs through the same lane: 170% damage and a root of 0.7s for everyone who is still there.', { beast: 'ghost_bison' }),
+            up('vultures', 'Grave Vultures', 'Vultures fly along for 50% damage. The whole stampede deals 50% more to enemies below 35% health, and each one it brings down takes 40% off its cooldown.', { beast: 'grave_vultures', set: { execute: 0.5 }, onKill: [{ do: 'cd', frac: 0.4 }] }),
+            up('turn', 'And Back Again', 'At the end of the lane the herd turns round and runs back to you, for 55% of the damage. You are not alone any more.', { set: { turn: 0.55 } }),
+          ],
+          4: [
+            up('mammoth', 'Last Mammoth', 'The last mammoth leads the herd: 260% damage and a stun of 0.8s for everyone in the lane.', { beast: 'mammoth' }),
+            up('lion', 'Sun Lion', 'A mythical lion runs along for 130% damage. Its roar opens the stampede: for 7s you and your beasts deal 30% more damage, and they run and bite 30% faster.', { beast: 'sun_lion' }),
+            up('rally', 'No One Stays Behind', 'Beasts that have fallen get up with 60% of their health and run along. Each further attacker now deals 90% of the one before it, in place of 60%.', { set: { rally: true, more: 0.9 } }),
+          ],
+        },
       },
       {
         id: 'beastcaller_den', name: 'The Den', slot: 3, cd: 28, charges: 1, kind: 'den', unlock: 'beastcaller_ach3',
         desc: 'A den for 10s. Fallen beasts return from it at once with 40% of their health, those that fall while it stands after 4s. Once the den is gone or torn down, beasts take their usual 12s again. Beasts within 12m of it heal 8% of their health per second and bite 15% harder. Enemies can tear it down.',
         params: { deploy: 'repair_beacon', range: 6, hp: 1.4, dur: 10, max: 1, radius: 0.9, height: 1.4, revive: 4, half: 0.4, mend: 0.08, wild: 0.15, denR: 12, lock: 0.3 },
-        upgrades: {},
+        upgrades: {
+          1: [
+            up('aurochs', 'Wild Aurochs', 'A wild aurochs lives in the den. It attacks everyone who comes near: 55% damage every second, and each blow pushes them away.', { beast: 'wild_aurochs' }),
+            up('mud', 'Mud Hog', 'A mud hog lives in the den and attacks everyone who comes near: 45% damage, and they are 30% slower for 1.5s.', { beast: 'mud_hog' }),
+            up('starlings', 'Starling Cloud', 'Starlings live in the den and fall upon everyone who comes near: 25% damage twice a second, and they deal 20% less damage.', { beast: 'starling_cloud' }),
+          ],
+          2: [
+            up('bees', 'Nettle Bees', 'Bees live in the den and swarm around everyone who comes near: 20% damage twice a second, and poison of 10% per second each, up to 5 times at once.', { beast: 'nettle_bees' }),
+            up('tortoise', 'Boulder Tortoise', 'A giant tortoise lives in the den. While it lives the den takes 40% less damage. It hits hard and slowly: 70% damage, and it has 160% of your health.', { beast: 'boulder_tortoise' }),
+            up('straw', 'Warm Straw', 'Beasts return from the den with 80% of their health in place of 40%, and near it they heal 12% per second in place of 8%.', { set: { half: 0.8, mend: 0.12 } }),
+          ],
+          3: [
+            up('bison', 'Ghost Bison', 'The ghost of a bison lives in the den. Every 3.5s it charges at an enemy near the den: 130% damage and a hard push. In between it hits for 60%.', { beast: 'ghost_bison' }),
+            up('vultures', 'Grave Vultures', 'Vultures live in the den. They peck at everyone who comes near for 45% damage, and twice as hard at enemies below 35% health.', { beast: 'grave_vultures' }),
+            up('moon', 'Moonlit Den', 'Near the den your beasts bite 30% faster, and a fifth of the damage they deal there heals you.', { set: { howl: 0.3, milk: 0.2 } }),
+          ],
+          4: [
+            up('mammoth', 'Last Mammoth', 'The last mammoth lives in the den. Every 1.8s it stamps on all enemies in front of it: 200% damage and a push. It has 240% of your health.', { beast: 'mammoth' }),
+            up('lion', 'Sun Lion', 'A mythical lion lives in the den and bites for 100%. When the den goes up it roars: for 7s you and your beasts deal 30% more damage, and they run and bite 30% faster.', { beast: 'sun_lion' }),
+            up('walking', 'Walking Den', 'The den lies on the back of something very old. It follows you and stays 4s longer.', { set: { pace: 6.5 }, add: { dur: 4 } }),
+          ],
+        },
       },
     ],
   ],
