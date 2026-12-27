@@ -363,3 +363,37 @@ PETS |= {
                                     ((.17, -.26, .44), (.278, -.222, .238), (.286, -.305, .105), (.290, -.47, .03)), ((.145, .37, .41), (.230, .285, .223), (.236, .375, .100), (.238, .25, .03))),
                         clips=four_clips(.72, run4(.50, .11, .050, 17, (0, .12, .45, .58), .28, 26, (.03, -.02), 5, -6, 6), 12, rake, 18, walk4(.28, .06, .8, 5), idle4(.8, 1.2, 14, 12), .26, .11, sit4(.8, -.20, 28, -.12)) | dict(Attack2=(30, digs, 1), Hit=(11, hurt_more(.9, 22, .13, 12), 0), Death=(38, digger_death, 0))),
 }
+
+
+# ---------------------------------------------------------------- small.py: legs after the plan of the hound
+
+def plan(name):
+    """The bones of the stretched legs; and how far the toes reach in front of the ankles."""
+    from small import LEGS, moved
+    f, h = LEGS[name]["fore"], LEGS[name]["hind"]
+    return ([moved(p, f, -.20) for p in ((.105, -.215, .690), (.152, -.092, .432), (.158, -.200, .130), (.160, -.300, .030))],
+            [moved(p, h, .40) for p in ((.095, .390, .660), (.150, .238, .402), (.158, .435, .205), (.161, .310, .030))], dict(Hand=.17 * f[0], Foot=.21 * h[0]))
+
+
+def small(name, spine_, neck, nose, hinge, tail, big, width, clips):
+    arm, leg_, toe = plan(name)
+    return dict(fix=middle(width, 0, .60), rounds=9, toe=toe, layout=four(spine_, neck, nose, hinge, tail, arm, leg_, big), clips=clips)
+
+
+# the boar throws its tusks up; before a charge it paws the ground with its head low; the jackal shouts twice; the skunk stamps and spreads its tail
+toss = keys4(1.0, (0, {}), (.30, dict(y=.11, z=-.07, pitch=5, neck=20, head=16, jaw=6)), (.48, dict(y=-.20, z=-.05, neck=14, head=6, pitch=4)), (.60, dict(y=-.27, z=.03, pitch=-9, neck=-20, head=-22, yaw=16, tilt=14, jaw=16)), (.74, dict(y=-.18, neck=-10, head=-10)), (1, dict(bones.BASE)))
+paw_ = keys4(1.0, (0, {}), (.12, dict(z=-.06, pitch=7, neck=16, head=14, sy=.14, sz=.10)), (.22, dict(sy=.20, sz=0)), (.30, dict(sy=-.02, sz=.10)), (.40, dict(sy=.18, sz=0, y=.05)), (.50, dict(sy=0, y=-.04, z=-.07, pitch=9, neck=18, head=16)), (.88, dict(neck=18, head=16)), (1, dict(bones.BASE)))
+swipe = keys4(1.0, (0, {}), (.24, dict(y=.09, z=-.04, pitch=-13, roll=-6, neck=-4, head=6, jaw=16, sy=-.24, sz=.44, twist=12, tail=-14)), (.42, dict(y=-.16, z=-.05, pitch=5, roll=9, sy=-.10, sz=.02, twist=-16, yaw=-10, jaw=22)), (.56, dict(y=-.18, sy=-.04, sz=0)), (1, dict(bones.BASE)))
+bark = keys4(1.0, (0, {}), (.14, dict(y=.06, z=-.04, pitch=-2, neck=8, head=10, jaw=2)), (.26, dict(y=-.08, z=.01, pitch=-6, neck=-14, head=-12, jaw=40, fz=.05, tail=-16)), (.40, dict(jaw=6, neck=2, head=4, y=.01, z=-.02, fz=0, pitch=-1)), (.52, dict(y=-.10, z=.02, pitch=-7, neck=-18, head=-14, jaw=44, fz=.06, tail=-22)), (.70, dict(jaw=10, neck=-4, head=0, fz=0)), (1, dict(bones.BASE)))
+stamp = keys4(.6, (0, {}), (.18, dict(z=.04, pitch=-12, fz=.20, tail=16, neck=6)), (.32, dict(z=-.05, pitch=4, fz=0, tail=-26, end=-10, neck=10, head=8, jaw=14)), (.50, dict(z=.04, pitch=-12, fz=.20, tail=12, jaw=6)), (.64, dict(z=-.06, pitch=5, fz=0, tail=-30, end=-12, jaw=18)), (1, dict(bones.BASE)))
+
+PETS |= {
+    "bristle_boar": small("bristle_boar", ((0, .50, .62), (0, .30, .62), (0, .06, .63), (0, -.34, .70)), ((0, -.34, .70), (0, -.56, .69)), (0, -1.07, .55), (0, -.75, .56), ((0, .57, .68), (0, .645, .59), (0, .67, .44)), 1.08, .10,
+                          four_clips(.95, run4(.62, .13, .045, 10, (0, .13, .46, .60), .27, 28, (.05, -.03), 6, 0, 6), 13, toss, 16, walk4(.34, .07, .9, 5), idle4(.9, 1.2, 12, 6), .24, .06, sit4(.9, -.26, 30, -.14)) | dict(Attack2=(33, paw_, 0), Hit=(11, hurt_more(.9, 14, .12, 10), 0))),
+    "marsh_lynx": small("marsh_lynx", ((0, .48, .72), (0, .26, .70), (0, .04, .67), (0, -.28, .72)), ((0, -.28, .74), (0, -.46, .88)), (0, -.80, .89), (0, -.60, .855), ((0, .53, .76), (0, .64, .80), (0, .76, .87)), 1.24, .08,
+                        four_clips(1.0, run4(.80, .17, .055, 18, (0, .08, .46, .56), .23, 32, (.075, -.04), 6, -8, 7), 13, swipe, 14, walk4(.40, .08, 1.0, 3), idle4(1.0, 1.0, 16), .16, .06, sit4(1.0, -.44, 44, -.24)) | dict(Hit=(11, hurt_more(1.0, 16, .11, 12), 0))),
+    "yap_jackal": small("yap_jackal", ((0, .40, .74), (0, .20, .73), (0, .02, .71), (0, -.26, .79)), ((0, -.26, .81), (0, -.42, 1.03)), (0, -.85, 1.01), (0, -.55, 1.00), ((0, .44, .76), (0, .58, .70), (0, .82, .44)), 1.14, .06,
+                        four_clips(1.0, run4(.74, .17, .050, 14, (0, .10, .47, .59), .25, 30, (.075, -.04), 6, -26, 7), 13, bark, 20, walk4(.37, .085, 1.0, 5), idle4(1.0, 1.0, 20), .14, .05, sit4(1.0, -.44, 46, -.25)) | dict(Hit=(11, hurt_more(1.0, 16, .11, 12), 0))),
+    "stripe_skunk": small("stripe_skunk", ((0, .29, .31), (0, .14, .31), (0, 0, .30), (0, -.22, .30)), ((0, -.23, .30), (0, -.33, .34)), (0, -.61, .31), (0, -.43, .305), ((0, .33, .33), (0, .455, .52), (0, .42, 1.05)), 1.20, .06,
+                          four_clips(.48, run4(.30, .06, .024, 13, (0, .12, .46, .58), .28, 26, (.02, -.02), 6, 14, 6), 11, stamp, 20, walk4(.18, .035, .5, 5), idle4(.5, 1.2, 16), .14, .04, sit4(.5, -.12, 22, -.07)) | dict(Hit=(11, hurt_more(.5, 16, .13, 12), 0))),
+}
