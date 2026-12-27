@@ -45,6 +45,7 @@ export function spawnProjectile(m, c, P, x, y, z, dx, dy, dz, dmg, target = null
   pr.back = false;
   pr.trail = P.trail ? 1.5 : -1;
   pr.target = target;
+  pr.only = null; // `dives`: passes over everybody else on the way out
   pr.seekT = 0;
   pr.hits.length = 0;
   pr.dead = false;
@@ -266,7 +267,7 @@ function stepProjectile(m, pr, dt) {
     let bt = 1e9;
     for (let i = 0; i < buf.length; i++) {
       const u = buf[i];
-      if (!isHostile(m, owner, u) || pr.hits.includes(u.id)) continue;
+      if (!isHostile(m, owner, u) || pr.hits.includes(u.id) || over(pr, u)) continue;
       const t = raySphereCapsule(u, pr.x, pr.y, pr.z, dx, dy, dz, len, pr.r + extra);
       if (t >= 0 && t < bt) {
         bt = t;
@@ -377,6 +378,7 @@ function lead(pr, u) {
   ahead.height = u.height;
   return ahead;
 }
+const over = (pr, u) => !!pr.only && !pr.back && pr.only !== u && !pr.only.dead && pr.only.life === LIFE.ALIVE;
 // `seek`: homing that respects the aim. It goes for the enemy nearest to the line it was fired along, turns hard towards
 // one with that status and gently towards any other, and not at all while it is going to hit by itself.
 function sniff(m, pr, owner, dt) {
@@ -387,7 +389,7 @@ function sniff(m, pr, owner, dt) {
   let best = null;
   let bs = aim ? 0.4 : 0.6; // metres aside per metre ahead: about 30 degrees
   for (const u of buf) {
-    if (!isHostile(m, owner, u) || u.life === LIFE.DOWNED || pr.hits.includes(u.id) || m.hiddenFrom(u, owner)) continue;
+    if (!isHostile(m, owner, u) || u.life === LIFE.DOWNED || pr.hits.includes(u.id) || over(pr, u) || m.hiddenFrom(u, owner)) continue;
     const a = lead(pr, u);
     const t = (a.x - L.x) * L.dx + (a.z - L.z) * L.dz;
     if (t < 0.5 || (a.x - pr.x) * L.dx + (a.z - pr.z) * L.dz < 0) continue;

@@ -61,11 +61,11 @@ function scene(alt = [], x = 12, o = {}) {
   assert.ok(bones > 0 && bones / all < 0.25, `${((bones / all) * 100).toFixed(0)}% are his own`);
 }
 
-{ // Hawk Whistle: no hound, one press = 75% out and 38% back, and nothing that can be killed
+{ // Hawk Whistle: no hound, one press = 65% out and 33% back, and nothing that can be killed
   const { m, p, foe } = scene([0]);
   assert.equal(unit(p, 'attack'), undefined);
   press(m, p, BTN.PRIMARY, 2);
-  assert.ok(near(1e5 - foe.hp, (0.75 + 0.375) * p.dmg, 0.03), `${((1e5 - foe.hp) / p.dmg).toFixed(2)}`);
+  assert.ok(near(1e5 - foe.hp, (0.65 + 0.325) * p.dmg, 0.03), `${((1e5 - foe.hp) / p.dmg).toFixed(2)}`);
 }
 
 { // Shelter: himself without a target under the crosshair, the teammate with one; half goes to the Mossback, 16% is healed
@@ -212,7 +212,7 @@ function scene(alt = [], x = 12, o = {}) {
   assert.equal(near6, 0, 'beside the lane');
 }
 
-{ // The Den: a fallen beast is back at once with 40% of its health, one that falls now after 6 s; the den heals, and can be torn down
+{ // The Den: a fallen beast is back at once with 40% of its health, one that falls now after 4 s; the den heals, and can be torn down
   const { m, p, foe } = scene([3], 40);
   const kill = () => hurt(m, foe, unit(p, 'attack'), 1e5, direct());
   kill();
@@ -224,7 +224,7 @@ function scene(alt = [], x = 12, o = {}) {
   run(m, 3);
   assert.ok(b.hp > b.maxHp * 0.6);
   kill();
-  run(m, 5.8);
+  run(m, 3.8);
   assert.equal(unit(p, 'attack'), undefined);
   run(m, 0.4);
   assert.ok(unit(p, 'attack'));
@@ -233,6 +233,68 @@ function scene(alt = [], x = 12, o = {}) {
   kill();
   run(m, 2);
   assert.equal(unit(p, 'attack'), undefined, 'no den, no quick return');
+}
+
+{ // torn down before a beast is back: it takes its usual time and comes back whole, never better than out of the den
+  const { m, p, foe } = scene([3], 40);
+  press(m, p, BTN.SPECIAL, 1);
+  hurt(m, foe, unit(p, 'attack'), 1e5, direct());
+  run(m, 1);
+  hurt(m, foe, m.deploys.find((d) => d.owner === p), 220 / 0.9, direct());
+  run(m, 9);
+  assert.equal(unit(p, 'attack'), undefined);
+  run(m, 2.5);
+  assert.equal(unit(p, 'attack').hp, unit(p, 'attack').maxHp);
+}
+
+{ // the hawk flies over whoever is in between, and flies in a Stampede even if every beast has fallen
+  const { m, p, mate, foe } = scene([0], 16);
+  mate.team = 1; // a second enemy, a little beside the line
+  m.teams[0].members.splice(1, 1);
+  put(m, mate, 8, 0.7);
+  mate.maxHp = mate.hp = 1e5;
+  aim(p, foe);
+  p.input.btn = BTN.PRIMARY;
+  let first = null;
+  const ev = m.hitEvent.bind(m);
+  m.hitEvent = (src, u, ...a) => ((first ||= u), ev(src, u, ...a));
+  press(m, p, BTN.PRIMARY, 2.5);
+  assert.equal(first, foe, 'the one he points at is struck first');
+  for (const q of p.pack.members) hurt(m, foe, q.unit, 1e5, direct());
+  put(m, mate, 0, 40);
+  const h = foe.hp;
+  press(m, p, BTN.SPECIAL, 2);
+  assert.ok(near(h - foe.hp, 1.2 * p.dmg, 0.05), `${(h - foe.hp) / p.dmg}`);
+}
+
+{ // Stampede waits while no beast is out: it is never wasted
+  const { m, p, foe } = scene([], 15);
+  for (const q of p.pack.members) hurt(m, foe, q.unit, 1e5, direct());
+  run(m, 0.1);
+  assert.ok(p.charges[3] === 0 && p.cds[3] > 11 && p.cds[3] < 12.1);
+}
+
+{ // the elk brings a mate who stands close to him, not past him; with an enemy under the crosshair he rides himself
+  const { m, p, mate } = scene([], 60);
+  put(m, mate, 0, 5);
+  aim(p, mate);
+  press(m, p, BTN.UTILITY, 2);
+  assert.ok(mate.z > 0.5 && dist(mate, p) < 3, `${mate.z}`);
+  const s2 = scene([], 14);
+  put(s2.m, s2.mate, 18, 0.8);
+  aim(s2.p, s2.foe);
+  press(s2.m, s2.p, BTN.UTILITY, 0.4);
+  assert.ok(s2.p.dash && !s2.mate.dash);
+}
+
+{ // a stunned Mossback protects nobody
+  const { m, p, foe } = scene();
+  press(m, p, BTN.SECONDARY, 0.5);
+  applyStatus(m, unit(p, 'guard'), 'stun', 2, 0, foe);
+  run(m, 0.4);
+  const h = p.hp;
+  hurt(m, foe, p, 10, direct());
+  assert.ok(near(h - p.hp, 10, 0.02));
 }
 
 { // whole bot matches with him in them: beasts stay sound and never outlive him, and he uses all eight abilities

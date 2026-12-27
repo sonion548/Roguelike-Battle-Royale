@@ -216,14 +216,19 @@ export function dropPack(p) {
   }
 }
 
+// When a fallen beast returns. A den brings it back sooner, but only while it stands: at once if the beast fell before.
+function backAt(p, q, time) {
+  const { den } = p.pack;
+  if (!den || den.dead || !q.back) return q.back;
+  return Math.min(q.back, q.since < time - den.age ? 0 : q.since + den.P.revive);
+}
 // Fills free places on the field. Whoever has waited longest comes first, so a pack that is too big takes turns.
 function fill(m, p) {
   const out = { attack: 0, guard: 0, mount: 0 };
   const taken = [];
   for (const q of p.pack.members) if (q.unit) out[BEASTS[q.id].role]++, taken.push(q.unit.place);
   const { den } = p.pack;
-  if (den) for (const q of p.pack.members) if (!q.unit && q.back > m.time) q.back = Math.min(q.back, Math.max(m.time, q.since < m.time - den.age ? 0 : q.since + den.P.revive)); // at once if it fell before
-  const ready = p.pack.members.filter((q) => !q.unit && q.back <= m.time).sort((a, b) => a.since - b.since);
+  const ready = p.pack.members.filter((q) => !q.unit && backAt(p, q, m.time) <= m.time).sort((a, b) => a.since - b.since);
   for (const q of ready) {
     const { role } = BEASTS[q.id];
     if (out[role] >= RULES.most[role]) continue;
@@ -232,22 +237,25 @@ function fill(m, p) {
     while (taken.includes(i)) i++;
     taken.push(i);
     spawn(m, p, q, i);
-    if (den && q.since > 0) {
+    if (den && q.back > m.time) {
       // out of the den, and what it is there for can be used again
       Object.assign(q.unit, { x: den.x + Math.sin(i * 2) * 1.6, y: den.y, z: den.z + Math.cos(i * 2) * 1.6, hp: q.unit.maxHp * den.P.half });
       if (role !== 'attack') p.cds[q.slot] = 0;
     }
   }
 }
+// Hawk Whistle without recruits: the hawk takes the place of the attackers, and it is always there.
+export const hawkOnly = (p) => !!p.specs[0].P.dives && !p.pack.members.some((q) => BEASTS[q.id].role === 'attack');
+
 // An ability that needs a beast waits as long as none of that kind is out: the cooldown shows the seconds until one returns.
 function waitFor(p, time) {
   for (let s = 1; s < 4; s++) {
     const role = p.specs[s].K.needs;
-    if (!role) continue;
-    const list = p.pack.members.filter((q) => BEASTS[q.id].role === role);
+    if (!role || (role === 'any' && hawkOnly(p))) continue;
+    const list = p.pack.members.filter((q) => role === 'any' || BEASTS[q.id].role === role);
     if (list.some((q) => q.unit)) continue;
     p.charges[s] = 0;
-    p.cds[s] = Math.max(p.cds[s], Math.min(...list.map((q) => q.back - time)));
+    p.cds[s] = Math.max(p.cds[s], Math.min(...list.map((q) => backAt(p, q, time) - time)));
   }
 }
 
@@ -461,7 +469,7 @@ export function sendPack(m, p) {
   const list = k.members;
   const msg = {
     t: 'pack', beasts: list.map((b) => b.id), units: list.map((b) => (b.unit ? b.unit.id : 0)), hp: list.map((b) => (b.unit ? Math.max(1, Math.ceil(b.unit.hp)) : 0)), maxHp: list.map((b) => (b.unit ? b.unit.maxHp : 0)),
-    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, b.back - m.time)))), light: q ? list.indexOf(q) : -1, stay: k.stay,
+    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), light: q ? list.indexOf(q) : -1, stay: k.stay,
   };
   const key = JSON.stringify(msg);
   if (key === k.sent) return;

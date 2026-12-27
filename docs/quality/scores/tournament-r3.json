@@ -1,0 +1,95 @@
+{
+ "batch": "tournament",
+ "round": 11,
+ "items": [
+  {
+   "id": "system/tournament",
+   "type": "system",
+   "criteria": {
+    "works": 9.1,
+    "robust": 9,
+    "pacing": 8.3,
+    "fairness": 8.8
+   },
+   "benchmark": "Knock-out modes of leading arena games.",
+   "evidence": [
+    "d1.mjs: 8 whole bot tournaments (16 solo, duos, trios, squads, with leavers): all finished, brackets and places sound, 0 hits between pits, 0 while locked",
+    "d2.mjs: 14 more: median fight 16, 17, 18 and 16 s from first stage to final; shortest rounds of the final 6 s",
+    "test/sim-tournament.test.mjs passes",
+    "browser run cup_*.png"
+   ],
+   "good": "Fights of a stage run side by side without touching each other, leavers do not stop anything, and nobody waits for long.",
+   "improve": [
+    "Pacing: a round of the final is not longer than one of the first stage (median 16 s each) and has the shortest ones (2 of 31 under 8 s), though the comment on HEALTH_FINAL wants the opposite. Raise it from 0.7 to about 1.2.",
+    "Fairness: an equal double knock-out is decided by chance outside the final; compare the share of health taken before that."
+   ]
+  },
+  {
+   "id": "system/movement-validation",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9.2,
+    "pacing": 8.8,
+    "fairness": 8.7
+   },
+   "benchmark": "Server-authoritative movement of leading competitive shooters.",
+   "evidence": [
+    "c1.mjs honest: 12 runs of 150 s, 5 characters, 25 to 90 ms, 30 to 144 fps: 0 or 1 corrections without gaps in the connection, 0 to 6 with 1% stalls of 200 to 400 ms",
+    "c1.mjs cheat: speed x1.1 to x3 gets 15 to 3 m in 10 s (honest 99), flying 0.45 m, ignoring a stun 2.2 m instead of 1.6",
+    "test/sim-movecheck.test.mjs passes"
+   ],
+   "good": "Cheating is worse than playing honestly in every variant tried, and honest players, the Beastcaller with ride and burrow included, are left alone.",
+   "improve": [
+    "Fairness: after a stall of 200 to 400 ms an honest player is still put back now and then (Kestrel 6 times in 150 s at 60 ms and 30 fps); accept a path that a run and one dash could have covered in the gap.",
+    "Pacing: blend corrections under 1.5 m over 0.1 s instead of a jump."
+   ]
+  },
+  {
+   "id": "map/coliseum",
+   "type": "map",
+   "criteria": {
+    "works": 8.2,
+    "robust": 7,
+    "pacing": 8.8,
+    "fairness": 8.6,
+    "looks": 9
+   },
+   "benchmark": "Arena maps of leading arena games: closed for every ability in the game.",
+   "evidence": [
+    "e1.mjs, map.png: view from above, 38 to 44% of sight lines blocked in all four pits",
+    "shots.png: browser build in the coliseum and in pits 1 and 2",
+    "a6.mjs: Cinder with Far Horizon 54 to 85.8 m, Blackjack with Long Sleeves 54 to 81.7 m from the middle of an outer pit, 85.4 and 81.2 m in the coliseum",
+    "test/sim-coliseum.test.mjs passes"
+   ],
+   "good": "A handsome building that reads at once, symmetrical cover, three dressings with the same amount of it, and nobody climbs out any more.",
+   "improve": [
+    "Robust: abilities that go through walls still leave every pit. Cinder with Far Horizon (31 m, so even from the start place at 40 m) and Blackjack with Long Sleeves land on the bank or in the stands, out of sight and reach of the opponent, while the storm takes 37% of their health in 5 s and they cannot walk back. Clamp targets with phase to the pit (53 m from its middle) in groundTarget, and let the test use every such ability, Burrow too.",
+    "Works: put anybody who is outside the ring back to its inner edge, as a safety net.",
+    "Pacing: a low piece of cover in the open middle of the coliseum (radius 10 m).",
+    "Fairness: pit 3 blocks 44% of the sight lines, pit 2 38%; take one large rock away in pit 3."
+   ]
+  },
+  {
+   "id": "icon/nyx_smoke:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "silhouette": 8.3,
+    "color": 8.3,
+    "detail": 8.3,
+    "clarity": 8.6
+   },
+   "benchmark": "Upgrade icons of leading roguelikes: readable at 48 px at first sight.",
+   "evidence": [
+    "icons.png: 420, 112, 48 and 32 px next to the other 11 of the ability, rendered from source with ic.py"
+   ],
+   "good": "Somebody tumbling head first over smoke is understood at 112 px and fits the name; the outline matches the set.",
+   "improve": [
+    "Silhouette: four equal cream tubes, three of them at the hip end: arm and leg cannot be told apart. Taper the arms, add feet and hands, and open the angle between the legs.",
+    "Color: the dark floor bar nearly has the colour of the tile and reads as a stray plank; make it mid grey or leave it out. Give the figure one coloured part (e.g. a red scarf) against the all cream body.",
+    "Detail: the head is a blank ball while the neighbours have faces; add dazed eyes or a star.",
+    "Clarity: the figure hides most of the smoke, and it is gone at 32 px; bring a wisp in front around the foot, which also shows the root."
+   ]
+  }
+ ]
+}

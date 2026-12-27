@@ -3,6 +3,7 @@
 // Per stage: pick (powerups + item) -> countdown -> fight, until every pit is decided -> end.
 // Upgrades and items carry over; health, cooldowns, fallen teammates and everything on the ground is reset, as in a duel.
 // m.fights: { teams: [a, b], pit, need, winner, draw, replayed, storm }. p.fight is a player's own one (null once they are out).
+import { PIT_ROOM } from '../../shared/worldgen.js';
 import { LIFE } from '../../shared/constants.js';
 import { NOTHING, refresh, resetPlayer, showCards } from './duel.js';
 import { queueOffer, sendOffer } from './offers.js';
@@ -143,6 +144,8 @@ export function updateTournament(m, dt) {
   for (const f of m.fights) if (f.winner < 0 && !f.draw) judge(m, f);
   const open = m.fights.filter((f) => f.winner < 0 && !f.draw);
   if (m.phase === 'fight') {
+    // A safety net: nobody stands beyond the wall of their pit, however they got there.
+    for (const p of m.players) if (p.fight && p.life !== LIFE.DEAD && Math.hypot(p.x - p.fight.pit.x, p.z - p.fight.pit.z) > PIT_ROOM + 5) m.teleport(p, p.x, p.y, p.z);
     for (const f of m.fights) {
       if (f.winner < 0) {
         stepStorm(m, dt, f.storm, membersOf(m, f));

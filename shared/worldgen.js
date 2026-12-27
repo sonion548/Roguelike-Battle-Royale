@@ -946,6 +946,7 @@ function coliseumBiome(w, x, z, h) {
   return BIOME.HIGHLAND;
 }
 
+export const PIT_ROOM = 53; // metres from the middle within which a fight takes place, in the coliseum too
 const PIT_FACE = 56; // metres from the middle of a pit to its invisible wall
 const PIT_POSTS = 150;
 function genColiseum(w) {

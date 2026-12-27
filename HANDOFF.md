@@ -223,8 +223,13 @@ Rules in `server/game/tournament.js`, map `coliseum` in `worldgen.js` (eight pit
 Per stage two powerups and one item; one fight decides, the final takes two wins; whoever is out may watch. Own XP, record and leaderboard (`cup`), no mastery.
 Client: `BracketPanel.cs`, one card with four sizes in the menu. Sandbox: `?debug=hud:cup`, `hud:cup-draft`, `hud:cup-team`. Built and played in the browser (solo and duos, whole tournaments, no errors).
 **In this order:** (1) Unity build: done, version 202612270149, holds both `Hud.cs` fixes.
-(2) Critic: second grade of the seven redone items on 27 December (`tournament-r2`, stored as round 10 so that it counts as the latest). Passed: `ui/tournament-bracket` 8.62, `clip/warden_Slam` 8.70,
-`cardart/spades_J` 8.70. Four were under 8.5, are **redone and need a grade by a fresh critic** (take them along with the critic of Beastcaller step 2):
+(2a) **Critic of the Beastcaller's abilities (`kits-beastcaller-r1`) and of the four redone Tournament items (`tournament-r3`, stored as round 11), 27 December:** passed: Point 8.58, Stampede 8.58,
+Lick Wounds 8.54, Shelter 8.50, `system/movement-validation` 8.93, `system/tournament` 8.80. **Redone since, need a grade by a fresh critic** (take them along with step 3): `ability/beastcaller_den` (was 7.76: too tough to tear down,
+beasts came back whole when it was gone), `_ride` (8.18: carried a close teammate past him, took a teammate although an enemy was aimed at), `_hawk` (8.24: stopped by whoever stood in between, missing in a Stampede without beasts),
+`_burrow` (8.28: left the pits), `map/coliseum` (8.32: through-wall abilities left the pits; now `keepInPit()` in `combat.js`), `icon/nyx_smoke:2:2` (8.38: new idea, a boot caught in the smoke, `smoketrip`). The fixes also touched
+three that had passed, so grade them again too: `ability/beastcaller_shelter`, `_lick` (a stunned Mossback protects nobody; aiming at a teammate) and `_stampede` (waits while no beast is out). Wishes not done: cover in the middle of the coliseum, one rock less in pit 3.
+(2b) Before that: second grade of the seven redone items on 27 December (`tournament-r2`, stored as round 10 so that it counts as the latest). Passed: `ui/tournament-bracket` 8.62, `clip/warden_Slam` 8.70,
+`cardart/spades_J` 8.70. Four were under 8.5 and redone (graded in 2a):
 `system/tournament` (was 7.00: a waiting winner could walk over and hit players of another fight; now `apart()` in `combat.js` stops all damage between fights; the final has more health),
 `system/movement-validation` (was 7.30: a correction above a tent locked the player inside; now `pushOut()` in `players.js`; whoever half resists a push is only moved the second time within 4 pushes),
 `map/coliseum` (was 8.30: the banks of the eight outer pits could be climbed; now an invisible ring like in the coliseum), `icon/nyx_smoke:2:2` (was 8.40: new falling figure `fallman`).

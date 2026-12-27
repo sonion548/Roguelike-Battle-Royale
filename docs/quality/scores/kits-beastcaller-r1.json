@@ -1,0 +1,206 @@
+{
+ "batch": "kits-beastcaller",
+ "round": 1,
+ "items": [
+  {
+   "id": "ability/beastcaller_point",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8,
+    "works": 8.6
+   },
+   "benchmark": "Pet-commander primaries of leading hero games: one click must feel like an order, and the pet must arrive.",
+   "evidence": [
+    "a1.mjs: 1.63x/s on a still target, 1.25x/s strafing, 1.42x/s fleeing",
+    "g1.mjs: 27, 44 and 79 dps with 1, 2 and 4 hounds",
+    "a7.mjs: walls 1 to 6 m high",
+    "duel bots without upgrades or items, 6 matches per opponent (b2.mjs): 66% of 195 rounds; Kestrel and Maren 100%, Warden 0%, Nyx 37%"
+   ],
+   "good": "Every number in the text is right; click and hold behave as told, the bone means a click never does nothing, and the hound stays useful against a moving target.",
+   "improve": [
+    "Balance: flatten the matchups before upgrades (Warden 0 to 20%, Kestrel and Maren about 100%): e.g. halve area damage taken at his heel, and let the hound lose 20% speed for 0.5 s when struck so ranged characters can peel it.",
+    "Works: sent to a place behind a wall 2 m high and 16 m wide, the hound still stood at its foot after 3 s, although with an enemy as target it jumps the same wall; give GO orders the same jump.",
+    "Fun: holding sends everybody but gives no other gain; let all of them start with a short lunge.",
+    "Clarity: say in the text that R calls them back."
+   ]
+  },
+  {
+   "id": "ability/beastcaller_hawk",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.5,
+    "clarity": 8.2,
+    "balance": 8.5,
+    "works": 7.8
+   },
+   "benchmark": "Returning homing shots in polished hero games: distinct path out and back, no dead promises in the text.",
+   "evidence": [
+    "a1.mjs: 1.24x/s still, strafing and fleeing; 0.75 + 0.38 per throw",
+    "a1.mjs: Stampede with hawk and Mossback and elk dead: 0 damage, 18.4 s cooldown running",
+    "h1.mjs: enemy standing in between takes everything (1.13x), the aimed one 0",
+    "duel bots without upgrades or items, 6 matches per opponent (b2.mjs) with hawk: 72%"
+   ],
+   "good": "A safe alternative with a clear price: about a quarter less damage and nothing on the field to lose; hits both ways reliably up to 33 m.",
+   "improve": [
+    "Works: \"It dives along in a Stampede for 140%\" is false when no beast is out: castStampede adds birds only to units[0]. Let the hawk fly the lane by itself.",
+    "Clarity: in a Stampede the hawk is only added to the damage of the first animal (one hit of 250%); launch a visible hawk ahead of the pack with its own hit.",
+    "Distinct/fun: it homes, so there is nothing to aim; reward a well-chosen angle, e.g. full 75% on the way back if it strikes a second enemy.",
+    "Fun: let it fly over the first body, as \"dives at the enemy you point at\" promises."
+   ]
+  },
+  {
+   "id": "ability/beastcaller_shelter",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.6,
+    "clarity": 8.4,
+    "balance": 8.5,
+    "works": 8.3
+   },
+   "benchmark": "Ally-protection abilities of leading team hero games.",
+   "evidence": [
+    "a2.mjs: 40 dps for 5 s: he loses 89 of 200, Mossback 122 to 30, alive",
+    "a2.mjs: reaches a mate at 6, 15, 23.5 m after 0.35, 0.65, 0.95 s",
+    "g1.mjs: Maren shooting for 3 s: all shots stop at the Mossback",
+    "a2.mjs: stun and root on the guard; test/sim-beastcaller.test.mjs"
+   ],
+   "good": "The numbers are right, it turns towards the attacker and really is a body in the way; the guard can be killed, so there is an answer to it.",
+   "improve": [
+    "Works: a stunned or rooted Mossback on its way to a teammate is moved there after 1.2 s all the same (appear() in shelter()), and a stunned one goes on taking half. Pause the job while it is stunned.",
+    "Clarity: a teammate 1 m off the line, behind the enemy he aims at, gets it instead of him. An enemy nearer to the crosshair should win, or a double tap should mean himself.",
+    "Balance: say in the text that its body also stops shots.",
+    "Distinct: a short shove when it arrives."
+   ]
+  },
+  {
+   "id": "ability/beastcaller_lick",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.6,
+    "clarity": 8.5,
+    "balance": 8.6,
+    "works": 8.7
+   },
+   "benchmark": "Interruptible heals in team hero games.",
+   "evidence": [
+    "a2.mjs: healing ends at the first blow, burn does not end it, a blow fully absorbed by a barrier does",
+    "test/sim-beastcaller.test.mjs run: 35% in peace",
+    "duel bots without upgrades or items, 6 matches per opponent (b2.mjs) with Lick Wounds: 66%, the same as with Shelter"
+   ],
+   "good": "A clear opposite of Shelter: more than twice the healing, but only for somebody who gets out of the fight.",
+   "improve": [
+    "Fun: one stray pellet costs the whole 13 s; give back half of the remaining cooldown when it is broken in the first second.",
+    "Distinct: while licked, 10% speed to break away with.",
+    "Clarity: tell that burns do not end it, and that a blow into a barrier does.",
+    "Balance: a threshold (e.g. 3% of maximum health) instead of any hit at all.",
+    "Works: enemy nearer to the crosshair should beat the teammate behind him (see Shelter)."
+   ]
+  },
+  {
+   "id": "ability/beastcaller_ride",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.7,
+    "clarity": 7.7,
+    "balance": 8.5,
+    "works": 7.6
+   },
+   "benchmark": "Ally-mobility abilities of leading hero games: the escape button must never do the wrong thing.",
+   "evidence": [
+    "a3.mjs: himself 11.8 m in 0.95 s, 2.4 m up; 0.85 s delay after a Stampede; roots freed",
+    "a5.mjs: standing mate at 3, 5, 8, 12, 18 m ends at -8.6, -6.6, -3.6, 0.4, 6.4 m",
+    "i1.mjs: aiming at an enemy 16 m away while running sideways, mate at 20 m and 1 m off the line: the mate is carried, he stays",
+    "a7.mjs: over walls of 1 and 2 m, not 3.5 m"
+   ],
+   "good": "Distance, height and freeing from roots are as told, it works for a rider the elk has to fetch, and carrying a runner the way he runs feels right.",
+   "improve": [
+    "Works: \"or to you\" is false below 12 m: the leap is always 12 m, so a mate standing 3 m away ends 8.6 m behind him. Limit the length to the distance minus 1.5 m.",
+    "Clarity: his escape goes to a teammate who happens to stand near the line behind the aimed enemy (radius 0.9 m + 5% of the distance, enemies ignored). Prefer himself when an enemy is nearer to the crosshair or he is running and hurt, or let a double tap mean himself.",
+    "Balance/fun: teammates who hold the opposite direction for the first 0.1 s should be able to refuse.",
+    "Distinct: let him send the hound while riding."
+   ]
+  },
+  {
+   "id": "ability/beastcaller_burrow",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.8,
+    "clarity": 8.5,
+    "balance": 8.4,
+    "works": 7
+   },
+   "benchmark": "Untargetable burrow moves of leading games: strong, warned of, and never out of bounds.",
+   "evidence": [
+    "a3.mjs: 1 s, burn does nothing, up at 14 m; mate comes up at 1.6 m",
+    "a7.mjs: behind walls of 1 to 6 m and out of a wall aimed into",
+    "a4.mjs, a6.mjs: Tournament pit, from the edge aimed outward: 55.7 m to 69.7, 83.7 and 97.7 m from its middle, on the bank; walking back is impossible",
+    "a3.mjs: storm takes 2.4 health during the second"
+   ],
+   "good": "The most distinct of his movement abilities: a warning where he comes up, a second to think for both sides, and a rescue for a teammate.",
+   "improve": [
+    "Works: it leaves the closed pits of the Tournament (spot() uses groundTarget with phase and only the limit of the whole map). Clamp the exit to the pit of p.fight (radius 53), and to the wall in the coliseum.",
+    "Clarity: the text says nothing can touch him, but the storm does; pause it or say so.",
+    "Balance: the digger at the exit can be struck while he is safe; tell this as its weakness.",
+    "Distinct: a small knock-up where he comes up would make \"the earth moves\" matter.",
+    "Fun: let him shift the exit by a few metres while below."
+   ]
+  },
+  {
+   "id": "ability/beastcaller_stampede",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.3,
+    "balance": 8.6,
+    "works": 8
+   },
+   "benchmark": "Signature ultimates of leading hero games.",
+   "evidence": [
+    "a1.mjs: 4.4x with the three starters, 5.72x and 6.99x with 2 and 4 hounds",
+    "g1.mjs: 4.4x at 2 m and at 25.5 m, 0 against somebody who sidesteps at once",
+    "a7.mjs: tall wall stops it; alone for 5 s, recall brings them in 2.8 s",
+    "a1.mjs: all beasts dead: lane drawn, 0 damage, 18.4 s of cooldown running"
+   ],
+   "good": "The idea of the character in one button: readable lane, a real dodge, every animal adds its part, and being alone afterwards is a real price.",
+   "improve": [
+    "Works: with no beast out it can be pressed, draws the lane, does nothing and costs 20 s; make it wait like the other abilities (needs) or refuse the cast.",
+    "Clarity: \"All your beasts\" is not so: a Mossback that shelters stays out (3.3x instead of 4.4x, nobody is pushed). Say it.",
+    "Balance: walls stop the whole herd; one jump over what is up to 3.5 m high would keep it useful between rocks."
+   ]
+  },
+  {
+   "id": "ability/beastcaller_den",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.7,
+    "clarity": 7.5,
+    "balance": 7.3,
+    "works": 7
+   },
+   "benchmark": "Destroyable ultimates placed on the ground: the enemy must have a real choice to break them.",
+   "evidence": [
+    "h1.mjs: every one of the 7 characters 4 m away with all buttons for the whole 9.5 s: the den keeps 263 to 575 of 640 health",
+    "a2.mjs: hound falling 0 or 2 s after the den: back after 6 s with 41%; falling 3.8, 4.3, 5 or 8 s after it: also after 6 s, with 100%",
+    "a2.mjs: den destroyed 1 s after the hound fell: back after 6 s with 100%",
+    "duel bots without upgrades or items, 6 matches per opponent (b2.mjs) with The Den: 73%"
+   ],
+   "good": "A good opposite of Stampede: holds a place, brings the pack back and gives Shelter or the ride again; healing, bonus and radius are as told.",
+   "improve": [
+    "Works/balance: \"Enemies can tear it down\" is not true for a single enemy: 640 health for 10 s. About 220 (hp 1.4) makes it a choice of 3 to 5 s.",
+    "Works: a beast that falls while it stands but returns after it has gone comes back at his side with full health, better than out of the den. Remember the promise on the member and use 40% there too, or cancel the short wait when the den goes.",
+    "Clarity: the text gives 40% for one case only; say what happens to the others and when the den is destroyed.",
+    "Fun: a howl and a run out of the den for each beast that returns."
+   ]
+  }
+ ]
+}

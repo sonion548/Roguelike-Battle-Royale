@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { BTN, DT, LIFE, MODES } from '../../shared/constants.js';
 import { ABILITIES, CHARACTERS, CHAR_IDS, ITEMS, ITEM_IDS, MONSTER_IDS, defaultLoadout } from '../../shared/data/index.js';
 import { applyStatus, clearStatuses, hurt, payToll, STATUS_IDS } from './combat.js';
+import { updateBeasts } from './beasts.js';
 import { runHooks } from './items.js';
 import { Match } from './match.js';
 import { spawnMonster } from './monsters.js';
@@ -63,6 +64,7 @@ export function createLab(opts, seed = 7) {
   for (const id in opts.items || {}) me.items.set(id, opts.items[id]);
   recompute(me);
   me.charges = me.specs.map((s, i) => s.charges + me.stats.charge[i]);
+  if (me.pack) updateBeasts(m, DT); // his beasts are there from the first press
   const lab = { m, me, ally, foes, log: [], out: newOut() };
   // The lab has no human, so catch events where they are produced; deaths respawn instead of ending the match.
   m.push = (e) => lab.log.push({ t: m.time, ...e });

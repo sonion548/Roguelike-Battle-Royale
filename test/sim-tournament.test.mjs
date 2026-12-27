@@ -1,9 +1,10 @@
 // The knock-out bracket: stages, pits, storms, places, leaving, watching, and what the players are told.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LIFE, MODES } from '../shared/constants.js';
-import { CHARACTERS } from '../shared/data/index.js';
+import { BTN, LIFE, MODES } from '../shared/constants.js';
+import { ABILITIES, CHARACTERS } from '../shared/data/index.js';
 import { hurt, isHostile } from '../server/game/combat.js';
+import { takeUpgrade } from '../server/game/offers.js';
 import { Match } from '../server/game/match.js';
 import { xpFor } from '../server/progress.js';
 
@@ -215,4 +216,38 @@ test('a winner who waits cannot touch the fights of others, nor be touched', () 
   assert.ok(!isHostile(m, a, b) && !isHostile(m, b, a) && isHostile(m, b, c));
   assert.ok(!isHostile(m, a, { team: b.team, owner: b, isDeploy: true, dead: false }), 'nor their machines');
   assert.ok(hurt(m, c, b, 5, o) > 0);
+});
+
+test('no ability leaves the pit: through the wall, from the very edge, in a pit outside and in the coliseum', () => {
+  const jobs = [['cinder', 'cinder_flamestep', 'far'], ['blackjack', 'blackjack_sleight', 'long'], ['beastcaller', 'beastcaller_burrow', '']];
+  for (const [char, id, up] of jobs) for (const middle of [false, true]) {
+    const ab = ABILITIES[id];
+    const loadout = CHARACTERS[char].abilities.map((l) => (l.includes(ab) ? id : l[0].id));
+    const m = new Match({ id: 'wall', mode: MODES.cup, seed: 3, send() {}, players: Array.from({ length: MODES.cup.players }, (_, i) => ({ id: i + 1, name: `P${i}`, human: false, charId: char, loadout, mastery: false, team: i })) });
+    for (const p of m.players) p.brain = { think() {}, choose: () => [0, 0] };
+    m.start();
+    for (let i = 0; i < 2400 && m.phase !== 'fight'; i++) m.tick();
+    const p = m.players[0];
+    if (middle) p.fight.pit = m.world.pits[0];
+    const { pit } = p.fight;
+    if (up) {
+      const at = [1, 2, 3, 4].map((t) => [t, ab.upgrades[t].findIndex((u) => u.id === up)]).find((q) => q[1] >= 0);
+      p.level = 20;
+      assert.ok(takeUpgrade(m, p, 2, at[0], at[1]));
+    }
+    for (const a of [0, 1.9, 4]) for (const from of [40, 52]) {
+      const [sx, cz] = [Math.sin(a), Math.cos(a)];
+      m.teleport(p, pit.x + sx * from, m.world.groundAt(pit.x + sx * from, pit.z + cz * from, 1e3), pit.z + cz * from);
+      p.hp = p.maxHp;
+      m.tick();
+      p.charges[2] = 1;
+      p.lock = 0;
+      Object.assign(p.input, { ax: p.x + sx * 40, ay: p.y, az: p.z + cz * 40, mx: sx, mz: cz, btn: BTN.UTILITY });
+      m.tick();
+      Object.assign(p.input, { mx: 0, mz: 0, btn: 0 });
+      assert.equal(p.charges[2], 0, `${id} was used`);
+      for (let i = 0; i < 30; i++) m.tick();
+      assert.ok(Math.hypot(p.x - pit.x, p.z - pit.z) < 55.5, `${id} ${up} ends ${Math.hypot(p.x - pit.x, p.z - pit.z).toFixed(1)} m from the middle`);
+    }
+  }
 });

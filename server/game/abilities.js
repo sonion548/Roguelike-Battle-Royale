@@ -157,14 +157,15 @@
 // ---- BEASTCALLER ------------------------------------------------------------------------------
 // The animals: shared/data/beasts.js. An ability with `pack: '<beast id>'` brings that one along. Kinds with `needs` work only
 // while a beast of that role is out; when the last one falls, the button waits until one is back (beasts.js, waitFor).
+// (projectile) dives false: flies over everybody else to the enemy aimed at; on its way back it strikes all
 // point       everything of `projectile`; besides, each click sends the next attacker where he points and holding sends all
 // shelter     range 24, dur 5: a guard goes to the teammate aimed at, else to him: share 0 (of their damage it takes itself),
 //             heal, healPct over dur, breaks false (a direct hit on them ends it)
 // ride        everything of `dash` (dist 12, dur 0.9, dir), range 24 (teammates), call 34 (m/s on its way to the rider), up 0 = as high as a leap
 // burrow      dist 14, under 1 (s below ground: untouchable, unseen, helpless), range 24; onEnd where they come up
 // stampede    wide 7, len 26, gather 0.45 (s before they start), run 24 (m/s); dmg per attacker, x more 0.6 for each further one; guardDmg,
-//             aside 0 (push out of the lane); mountDmg, slow 0, slowDur 2; birds 0 (what a hawk adds for a caller who owns no attacker)
-// den         everything of `deploy`; fallen beasts are back at once, those that fall while it stands after revive 6 s, with half 0.4 (of its health), within denR 12: mend 0
+//             aside 0 (push out of the lane); mountDmg, slow 0, slowDur 2; birds 0 (a hawk of its own for a caller with Hawk Whistle and no attacker)
+// den         everything of `deploy`; fallen beasts are back at once, those that fall while it stands after revive 4 s, with half 0.4 (of their health), but only as long as the den stands, within denR 12: mend 0
 //             (health per second), wild 0 (+damage of bites)
 //
 // ---- BLACKJACK --------------------------------------------------------------------------------
@@ -279,8 +280,8 @@
 import { ANIM } from '../../shared/protocol.js';
 import { MUZZLE_HEIGHT, EYE_HEIGHT, BTN, DT, LIFE, clamp } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS, FX_IDS } from '../../shared/data/ids.js';
-import { STATUS_IDS, applyStatus, countMulti, force, hit, payToll, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, hasStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
-import { pointing, recall } from './beasts.js';
+import { STATUS_IDS, applyStatus, countMulti, force, hit, payToll, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, keepInPit, hasStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
+import { pointedAt, pointing, recall } from './beasts.js';
 import { castBurrow, castRide, castShelter, castStampede } from './beastKit.js';
 import { expireDeploy, spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
 import { addMarks, auraTick, behindSpot, burningNear, dragTo, endAura, flatHit, isBehind, marksOn, mayTick, pushLength, shove, stripBarrier, takeMarks, updateAttached, wallNear } from './mechanics.js';
@@ -313,7 +314,7 @@ const DEPLOY = {
 
 const BUFF = { dur: 5, pulse: 0.5, r: 0, grow: 0, dps: 0, heal: 0, press: false, saves: false, endR: 5, endDmg: 0, endTop: 1, endBy: 'held', endKnock: 0, endFx: 'slam', endStep: 0 };
 
-const SHOT = { projectile: 'firebolt', speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, grip: 1, fuse: 0, implode: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, rally: 0, rallyMul: 0.5, returns: false, returnMul: 1, trail: null, endAim: false, recall: false, pierceRamp: 0, widen: 0, hug: false, seek: '', rehit: 0, rehitMul: 1, orbit: 0, orbitDmg: 0.6, fuel: 0, cross: 0, wings: 0, wingSpread: 70, wingMul: 0.3 };
+const SHOT = { projectile: 'firebolt', dives: false, speed: 45, range: 60, r: 0.3, count: 1, spread: 8, scatter: 0, burst: 1, burstGap: 0.08, gravity: 0, pierce: 0, ricochet: 0, ricochetR: 12, bounce: 0, grip: 1, fuse: 0, implode: 0, homing: 0, splash: 0, splashDmg: 0, split: 0, splitDmg: 0.35, rally: 0, rallyMul: 0.5, returns: false, returnMul: 1, trail: null, endAim: false, recall: false, pierceRamp: 0, widen: 0, hug: false, seek: '', rehit: 0, rehitMul: 1, orbit: 0, orbitDmg: 0.6, fuel: 0, cross: 0, wings: 0, wingSpread: 70, wingMul: 0.3 };
 const STEP = { unroot: false, dist: 8, dur: 0.2, dir: 'move', up: 0, hitR: 1.3, stopOnHit: false, carry: 0, steer: 0, rehit: 0, r: 0, landDmg: 0, trail: null };
 const BLINK = { range: 9, toAim: false, dir: 'aim', phase: false, back: false, behind: 0, to: '', cut: 0, take: 0, r: 0 };
 
@@ -343,8 +344,8 @@ export const KINDS = {
   shelter: { anim: 'Cast', fx: 'none', cast: castShelter, needs: 'guard', def: { range: 24, dur: 5, share: 0, heal: 0, healPct: 0, breaks: false } },
   ride: { anim: 'Dash', fx: 'none', cast: castRide, needs: 'mount', def: { ...STEP, dist: 12, dur: 0.9, hitR: 0, range: 24, call: 34 } },
   burrow: { anim: 'Dash', fx: 'none', cast: castBurrow, needs: 'mount', def: { dist: 14, under: 1, range: 24 } },
-  stampede: { anim: 'Attack2', fx: 'none', cast: castStampede, def: { more: 0.6, guardDmg: 0, mountDmg: 0, birds: 0, aside: 0, slow: 0, slowDur: 2, wide: 7, len: 26, gather: 0.45, run: 24 } },
-  den: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, revive: 6, half: 0.4, mend: 0, wild: 0, denR: 12 } },
+  stampede: { anim: 'Attack2', fx: 'none', cast: castStampede, needs: 'any', def: { more: 0.6, guardDmg: 0, mountDmg: 0, birds: 0, aside: 0, slow: 0, slowDur: 2, wide: 7, len: 26, gather: 0.45, run: 24 } },
+  den: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, revive: 4, half: 0.4, mend: 0, wild: 0, denR: 12 } },
   // Blackjack: see deck.js and luck.js
   deal: { anim: 'Attack1', fx: 'deal', cast: castDeal, def: { ...SHOT, projectile: 'card_spade', hand: 1, reload: 1.4, finale: 0, blackjack: 0, gap: 0, colours: false, pocket: 0, kicker: 0, bluff: 0, deuces: false, raise: 0, sweep: 0, showdown: 0, pay: 1, floor: 0, grow: 0, growHand: 0 } },
   dice: { anim: 'Attack2', fx: 'none', cast: castDice, def: { ...SHOT, projectile: 'dice', dice: 2, pip: 0.2, pipR: 0.2, again: 0.6, shaved: false, parity: false, ride: false, rides: false, hot: 0, pips: 0, insure: 0, giant: 0, rain: 0, natural: false } },
@@ -906,6 +907,7 @@ export function groundTarget(m, c, range, full = false, dir = null, phase = fals
     gt.x = clamp(p.x + vx * dist, -lim, lim);
     gt.z = clamp(p.z + vz * dist, -lim, lim);
     gt.y = m.world.groundAt(gt.x, gt.z, Math.max(p.y, c.ay) + 1);
+    if (phase && keepInPit(p, gt)) gt.y = m.world.groundAt(gt.x, gt.z, 1e3);
     if (k === 1 || dist < 0.5 || phase) break;
     const rx = gt.x - p.x;
     const ry = gt.y + 1.2 - ey;
@@ -938,6 +940,7 @@ function volley(m, c) {
   const far = Math.sqrt((c.ax - c.ox) ** 2 + (c.ay - c.oy) ** 2 + (c.az - c.oz) ** 2);
   const send = (x, z, dx, dy, dz, dmg) => {
     const pr = spawnProjectile(m, c, P, x, c.oy, z, dx, dy, dz, dmg);
+    if (P.dives) pr.only = pointedAt(m, c.p, c);
     if (P.endAim === 'pass') pr.at = clamp(far, 3, P.range);
     else if (P.endAim) pr.left = clamp(far + 0.3 + (P.endAim === true ? 0 : P.endAim), 3, P.range);
     return pr;

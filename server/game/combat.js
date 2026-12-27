@@ -5,6 +5,7 @@ import { addImpulse } from '../../shared/movement.js';
 import { runEffects } from './abilities.js';
 import { beastFell, beastHurt } from './beasts.js';
 import { sheltered } from './beastKit.js';
+import { PIT_ROOM } from '../../shared/worldgen.js';
 import { runCalmHooks, runHooks } from './items.js';
 import { disturb } from './interact.js';
 import { afterHit, auraHurt, auraSave, extraMul, isBehind, shareOath } from './mechanics.js';
@@ -106,6 +107,16 @@ export function speedMul(u) {
   return k;
 }
 
+// Tournament: brings a place back to the pit in which u fights. True if it was outside.
+export function keepInPit(u, q) {
+  if (!u.fight) return false;
+  const { pit } = u.fight;
+  const d = Math.hypot(q.x - pit.x, q.z - pit.z);
+  if (d <= PIT_ROOM) return false;
+  q.x = pit.x + ((q.x - pit.x) / d) * PIT_ROOM;
+  q.z = pit.z + ((q.z - pit.z) / d) * PIT_ROOM;
+  return true;
+}
 // Tournament: whoever fights in another pit is out of reach, also for shots, areas and machines.
 const fightOf = (u) => u.fight || (u.owner && u.owner.fight) || null;
 export function apart(a, u) {

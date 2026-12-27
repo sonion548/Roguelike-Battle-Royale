@@ -6,31 +6,35 @@
 import { LIFE } from '../../shared/constants.js';
 import { stepMove } from '../../shared/movement.js';
 import { BEASTS } from '../../shared/data/index.js';
-import { groundTarget, moveDir, runEffects, startMove, subParams } from './abilities.js';
-import { CARRY, GO, GUARD, HEEL, RUN, clearOrder } from './beasts.js';
-import { applyStatus, clearStatus, force, healUnit, hit, holdStill, hurt, isHostile, knock, M_ROOT } from './combat.js';
+import { castProjectile, groundTarget, moveDir, runEffects, startMove, subParams, variant } from './abilities.js';
+import { CARRY, GO, GUARD, HEEL, RUN, clearOrder, hawkOnly, pointedAt } from './beasts.js';
+import { applyStatus, clearStatus, force, healUnit, hit, holdStill, hurt, isHostile, knock, M_ROOT, M_STUN } from './combat.js';
 
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const upright = (u) => u.life === LIFE.ALIVE && !u.dropping;
 
-// The teammate under the crosshair, or null.
+// How far beside the line of aim somebody is, in units of what still counts as aimed at; 9 = behind him.
+function aside(c, u) {
+  const ex = u.x - c.ox;
+  const ey = u.y + u.height * 0.5 - c.oy;
+  const ez = u.z - c.oz;
+  const t = ex * c.dx + ey * c.dy + ez * c.dz;
+  return t <= 0 ? 9 : Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - t * t)) / (u.radius + 0.7 + t * 0.035);
+}
+// The teammate under the crosshair, or null: an enemy who is nearer to it, or in front of them, means that he is fighting.
 export function mateAt(m, c, range) {
   const { p } = c;
   let best = null;
   let bs = 1;
   for (const u of m.teams[p.team].members) {
     if (u === p || !upright(u) || far(u, p) > range) continue;
-    const ex = u.x - c.ox;
-    const ey = u.y + u.height * 0.5 - c.oy;
-    const ez = u.z - c.oz;
-    const t = ex * c.dx + ey * c.dy + ez * c.dz;
-    if (t <= 0) continue;
-    const off = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - t * t)) / (u.radius + 0.9 + t * 0.05);
+    const off = aside(c, u);
     if (off >= bs || !m.world.los(c.ox, c.oy, c.oz, u.x, u.y + u.height * 0.7, u.z)) continue;
     bs = off;
     best = u;
   }
-  return best;
+  const foe = best && pointedAt(m, p, c);
+  return foe && (aside(c, foe) <= bs || far(foe, p) < far(best, p)) ? null : best;
 }
 // His beast of that role that is out: one without a job first, then the nearest.
 function helper(p, role) {
@@ -92,9 +96,16 @@ function shelter(m, b, j, dt) {
   const x = u.x + Math.sin(a) * 1.5;
   const z = u.z + Math.cos(a) * 1.5;
   j.t += dt;
+  if (b.sm & M_STUN) {
+    // stunned: it protects nobody, and the time runs on
+    walk(m, b, b.x, b.z, 0, dt);
+    if (j.on) j.left -= dt;
+    if (j.left <= 0 || j.t > P.dur + 3) done(m, b);
+    return;
+  }
   walk(m, b, x, z, j.on ? 15 : 28, dt);
   if (far(b, u) < 4) j.farT = 0;
-  else if ((j.farT = (j.farT || 0) + dt) > 1.2) appear(m, b, x, z, u.y), (j.farT = 0);
+  else if (!(b.sm & M_ROOT) && (j.farT = (j.farT || 0) + dt) > 1.2) appear(m, b, x, z, u.y), (j.farT = 0);
   if (far(b, u) > 4) return;
   if (far(b, u) < 2.5) b.yaw = a;
   if (!j.on) {
@@ -154,19 +165,23 @@ function mount(m, b, j) {
   const { p, P } = c;
   if (u.dash) return done(m, b);
   let d = j.dir;
+  let len = P.dist;
   if (!d) {
     // a teammate: the way they are running, or to him if they stand
     const vx = u.human ? u.rvx : u.vx;
     const vz = u.human ? u.rvz : u.vz;
-    const ex = Math.hypot(vx, vz) > 1.5 ? vx : p.x - u.x;
-    const ez = Math.hypot(vx, vz) > 1.5 ? vz : p.z - u.z;
+    const runs = Math.hypot(vx, vz) > 1.5;
+    const ex = runs ? vx : p.x - u.x;
+    const ez = runs ? vz : p.z - u.z;
+    if (!runs) len = Math.min(len, Math.max(1, far(p, u) - 1.6)); // not past him
     const l = Math.hypot(ex, ez) || 1;
     d = { x: ex / l, z: ez / l };
   }
   if (u.sm & M_ROOT) clearStatus(u, 'root');
-  const v = P.dist / P.dur;
-  startMove(m, c, d.x * v, P.up || 14 * P.dur, d.z * v, P.dur, false, true, u);
-  m.playAnim(u, 'Dash', P.dur);
+  const dur = P.dur * Math.max(0.4, len / P.dist);
+  const v = len / dur;
+  startMove(m, c, d.x * v, P.up || 14 * dur, d.z * v, dur, false, true, u);
+  m.playAnim(u, 'Dash', dur);
   m.fx('leap', u.id, u.x, u.y, u.z, u.x + d.x * 3, u.y, u.z + d.z * 3, 1);
   Object.assign(j, { step: carry, t: 0, yaw: Math.atan2(d.x, d.z) });
 }
@@ -229,8 +244,12 @@ export function castStampede(m, c) {
     const dmg = role === 'attack' ? P.dmg * P.more ** run.teeth++ : role === 'guard' ? P.guardDmg : P.mountDmg;
     give(m, b, RUN, { step: stampede, run, role, side, dmg, struck: new Set(), off: false });
   });
-  // a caller with a hawk instead of a hound: it dives ahead of the first beast
-  if (units.length && !p.pack.members.some((q) => BEASTS[q.id].role === 'attack')) units[0].job.dmg += P.birds;
+  // a caller with a hawk instead of a hound: it flies down the lane ahead of the pack, through everybody
+  if (hawkOnly(p)) m.after(P.gather * 0.6, () => {
+    if (p.life !== LIFE.ALIVE) return;
+    const bird = variant(p.specs[0], { set: { dmg: P.birds, r: 1.6, pierce: 99, homing: 0, seek: '', dives: false, returns: false, range: P.len, speed: P.run * 1.3, proc: 0.5 } });
+    castProjectile(m, { ...c, spec: c.spec, P: bird.P, ox: run.x, oy: run.y + 1.2, oz: run.z, dx: run.dx, dy: 0, dz: run.dz, ax: run.x + run.dx * 40, ay: run.y + 1.2, az: run.z + run.dz * 40 });
+  });
   m.fx('telegraph_line', p.id, run.x, run.y, run.z, run.x + run.dx * P.len, run.y, run.z + run.dz * P.len, P.wide);
 }
 function stampede(m, b, j, dt) {

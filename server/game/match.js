@@ -28,7 +28,7 @@ import { DEPLOY_IDS, ITEMS, MONSTER_SCALING } from '../../shared/data/index.js';
 import { handleCasting, runEffects, tickCooldowns, updateAuras, updateChannel, updateDash } from './abilities.js';
 import { chooseBeast, clearBeasts, dropPack, sendPack, updateBeasts } from './beasts.js';
 import { BotBrain } from './bots.js';
-import { clearStatus, clearStatuses, isHostile, tickStatuses, M_STEALTH } from './combat.js';
+import { clearStatus, clearStatuses, isHostile, tickStatuses, M_STEALTH, keepInPit } from './combat.js';
 import { sendDeck, tickDeck } from './deck.js';
 import { endRound, sendRound, settleRound, startRound, updateDuel } from './duel.js';
 import { sendBracket, sendStorms, startTournament, updateTournament } from './tournament.js';
@@ -950,6 +950,7 @@ export class Match {
     p.x = clamp(x, -lim, lim);
     p.z = clamp(z, -lim, lim);
     p.y = y;
+    if (keepInPit(p, p)) p.y = y = this.world.groundAt(p.x, p.z, 1e3) + 0.05;
     p.vx = p.vy = p.vz = 0;
     p.grounded = true;
     standAt(p, y);

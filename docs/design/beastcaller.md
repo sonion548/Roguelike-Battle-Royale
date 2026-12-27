@@ -103,8 +103,9 @@ With four upgrades per ability and one Legendary he owns at most the first beast
    - When the last guard or mount has fallen, its button waits until one is back; the ordinary cooldown shows the seconds. Nobody can recall a guard at work or a mount with a rider.
    - An elk sent to a teammate carries them the way they are running, or to him if they stand, and frees them from roots. A teammate taken by Burrow comes up beside him.
    - Changed by measuring: hound 70% of his health and 14 m/s (was 45%, 10.6: it was in reach of its prey only 11 to 27% of the time), his base damage 16, Shelter takes 50% (was 40%), and in the Den
-     beasts that fall while it stands return after 6 s (at once was worth 30 points of rounds won).
-   - Rounds won by bots when nobody has upgrades: 46% with the standard kit, 51% with all alternates (other characters 28 to 60%). Weak against Warden and Nyx (about 20%), strong against Kestrel (about 70%).
+     beasts that fall while it stands return after 4 s (at once was worth 30 points of rounds won).
+   - Rounds won by bots when nobody has upgrades: 47% with the standard kit, 44% with all alternates, 57% with only the hawk, 53% with only the den (other characters 28 to 60%). Without items too
+     he wins 66 to 79% (critic): items help his beasts less than they help others. Weak against Warden and Nyx (about 20%), strong against Kestrel (about 70%).
      He has no upgrades yet and the others do, so real duels say nothing until step 3; measure again then.
    - Stand-ins until step 4: the bone looks like `rock`, the hawk like `dove`, the den like `repair_beacon`.
 3. 96 upgrades, tests (`checkCombos` including pairs of one tier), achievements.
