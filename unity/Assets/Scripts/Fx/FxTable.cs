@@ -80,6 +80,10 @@ namespace Game
             { "clank", new FxDef(FxShape.Clank, Palette.Steel, Sfx.Block) },
             { "monster_slam", new FxDef(FxShape.Burst, Palette.Dust, Sfx.Slam, 0.35f, Element.Earth) },
             { "monster_die", new FxDef(FxShape.Burst, Palette.Leaf, Sfx.MonsterDie, 0f, Element.Poison) },
+            { "beast_true", new FxDef(FxShape.Burst, Palette.Gold, Sfx.TrueForm, 0.25f, Element.Fire) },
+            { "beast_call", new FxDef(FxShape.SoundOnly, Palette.Bone, Sfx.Whistle) },
+            { "hawk_cry", new FxDef(FxShape.SoundOnly, Palette.Bone, Sfx.HawkCry) },
+            { "stampede", new FxDef(FxShape.SoundOnly, Palette.Dust, Sfx.Hooves) },
             // Blackjack
             { "shuffle", new FxDef(FxShape.Cards, Palette.Bone, Sfx.Shuffle) },
             { "deal", new FxDef(FxShape.SoundOnly, Palette.Bone, Sfx.CardThrow) },

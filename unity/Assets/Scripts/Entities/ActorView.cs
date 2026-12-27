@@ -13,6 +13,7 @@ namespace Game
         static readonly Color GuardRim = Palette.Alpha(Palette.Gold, 0.9f);
         static readonly Color ShellRim = Palette.Alpha(Palette.Steel, 1f);
         static readonly Color PowerRim = Palette.Alpha(Palette.Ember, 0.6f);
+        static readonly Color TrueRim = Palette.Alpha(Palette.Gold, 1f); // a beast in its true form
         static readonly Color PlainRim = new Color(1f, 0.92f, 0.78f, 0.18f);
 
         Rig _rig;
@@ -22,13 +23,15 @@ namespace Game
         float _actionLeft, _bodyYaw, _twist, _height, _stepped, _emit, _opacity;
         bool _backwards, _wasAir;
         Extra _glider, _marker;
+        float _voiceAt;
+        float _scale = 1f, _growFrom, _growTo, _growth;
         DeckCard _deck; // only Blackjack has one
 
         public ActorView(MatchContext match) : base(match, "Actor") { }
 
         public override float Height => _height;
         public override Vector3 Centre => Entity.Position + Vector3.up * (_height * 0.55f);
-        float Scale => Entity.Kind == Kind.Monster && Entity.Size > 0f ? Entity.Size : 1f; // the halves of a split Gloop are smaller
+        float Scale => Entity.Kind != Kind.Player && Entity.Size > 0f ? Entity.Size : 1f; // the halves of a split Gloop are smaller, a beast in its true form is larger
         bool IsYou => Entity.Id == Match.You;
 
         protected override void OnBind()
@@ -39,12 +42,13 @@ namespace Game
             var info = Match.Catalog.Character(id);
             _gait = new Gait(id, info != null ? info.speed * 1.15f : 5f, Scale, e.Kind == Kind.Beast ? 2.4f : 4f);
             _height = e.Kind == Kind.Player ? 1.8f : MonsterHeight(id) * Scale;
-            Root.localScale = Vector3.one * Scale;
+            Root.localScale = Vector3.one * (_scale = Scale);
             _seq = e.AnimSeq;
             _bodyYaw = e.Yaw * Mathf.Rad2Deg;
             _actionLeft = _twist = _stepped = _reload = 0f;
             _flags = -1;
             _opacity = 1f;
+            _growTo = _scale;
             _wasAir = false;
             _deck = DeckCard.For(Match, _rig, Root);
             _deck?.Show((int)e.Size, false);
@@ -84,6 +88,7 @@ namespace Game
             UpdateFacing(flat, speed, dt);
             Root.SetPositionAndRotation(e.Position, Quaternion.Euler(0f, _bodyYaw, 0f));
             bool dealt = e.AnimSeq != _seq && e.AnimId == Anim.Attack1;
+            if (e.Kind == Kind.Beast && _scale != Scale) Grow(dt);
             UpdateAnimation(speed, dt);
             _deck?.Show((int)e.Size, dealt);
             UpdateLook(dt);
@@ -91,6 +96,16 @@ namespace Game
             Footsteps(speed, dt);
             _rig.SetDistance((Match.Eye - e.Position).magnitude);
             _rig.Tick(dt);
+        }
+
+        // Into the true form in a third of a second, with a little too much at the end.
+        void Grow(float dt)
+        {
+            _growth = _growTo != Scale ? 0f : Mathf.Min(1f, _growth + dt / 0.35f);
+            if (_growTo != Scale) { _growFrom = _scale; _growTo = Scale; _flags = -1; }
+            _scale = _growth >= 1f ? Scale : Mathf.LerpUnclamped(_growFrom, _growTo, _growth * _growth * (3f - 2f * _growth) + 0.22f * Mathf.Sin(_growth * Mathf.PI) * _growth);
+            Root.localScale = Vector3.one * _scale;
+            _height = MonsterHeight(Match.Catalog.DefId(Entity.Kind, Entity.Def)) * _scale;
         }
 
         public override void LateTick(float dt)
@@ -164,6 +179,11 @@ namespace Game
             _reload = 0f;
             _actionLeft = length * 0.92f;
             _rig.UpperAction(anim);
+            if (Entity.Kind == Kind.Beast && anim == Anim.Attack1 && Time.time > _voiceAt)
+            {
+                _voiceAt = Time.time + Random.Range(1.2f, 3f); // it bites twice a second, but does not bark every time
+                Match.Audio.Play(_height > 1.15f || Scale > 1f ? Sfx.Snarl : Sfx.Bark, Entity.Position, 0.45f);
+            }
             var v = Entity.Velocity;
             if (!_rig.HasUpperLayer || v.x * v.x + v.z * v.z < 1f) _rig.Action(anim);
         }
@@ -223,6 +243,13 @@ namespace Game
             _rig.SetOpacity(_opacity);
 
             _emit -= dt;
+            if (True(e) && _emit <= 0f && !e.Dead)
+            {
+                _emit = 0.05f;
+                var at = e.Position + new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(0.1f, _height), Random.Range(-0.5f, 0.5f));
+                Match.Fx.Particles.Emit(Puff.Glow, at, Vector3.up * 1.6f, Random.value < 0.5f ? Palette.Gold : Palette.FireCore, 0.32f, 0.6f);
+                return;
+            }
             if (_emit > 0f || (_flags & (Flag.Burn | Flag.Poison | Flag.Bleed | Flag.Chill | Flag.Stun | Flag.Dropping)) == 0) return;
             _emit = 0.07f;
             var p = e.Position + new Vector3(Random.Range(-0.35f, 0.35f), Random.Range(0.3f, _height), Random.Range(-0.35f, 0.35f));
@@ -235,8 +262,11 @@ namespace Game
             else fx.Emit(Puff.Glow, e.Position + Vector3.up * (_height + 0.25f) + Random.insideUnitSphere * 0.4f, Vector3.zero, Palette.Shock, 0.25f, 0.4f);
         }
 
+        static bool True(Entity e) => e.Kind == Kind.Beast && e.Size > 1.01f;
+
         static Color RimFor(Entity e)
         {
+            if (True(e)) return TrueRim;
             if (e.Has(Flag.Invuln)) return GuardRim;
             if (e.Has(Flag.Guard)) return ShellRim;
             if (e.Has(Flag.Burn)) return BurnRim;

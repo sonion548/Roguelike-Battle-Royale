@@ -35,10 +35,10 @@ function scene(alt = [], x = 12, o = {}) {
   return { m, p, mate, foe };
 }
 
-{ // well formed, and out of reach for everybody until it is finished
+{ // well formed, and everybody can pick him
   assert.deepEqual(validateCharacter(CHARACTERS[ME]), []);
-  assert.ok(COMING_IDS.includes(ME) && !CHAR_IDS.includes(ME));
-  assert.equal(makeCatalog(data).charIds.includes(ME), false);
+  assert.ok(CHAR_IDS.includes(ME) && !COMING_IDS.includes(ME));
+  assert.equal(makeCatalog(data).charIds.includes(ME), true);
   assert.deepEqual(sanitizeLoadout(ME, ALT, []), defaultLoadout(ME), 'alternates are locked');
 }
 
@@ -312,3 +312,49 @@ function scene(alt = [], x = 12, o = {}) {
   assert.equal(used.size, 8, `only ${[...used]}`);
 }
 console.log('sim-beastcaller: ok');
+
+{ // Mastery, True Form: rage from biting, one beast at a time, 8 s, larger and stronger, then itself again. Without the mastery nothing of it.
+  const { BEAST_RULES } = data;
+  const T = BEAST_RULES.truth;
+  const start = (mastery) => {
+    const s = scene([], 6);
+    s.p.mastery = mastery;
+    recruit(s.p, 'marsh_lynx', 0);
+    run(s.m, 0.2);
+    press(s.m, s.p, 0, 0.1);
+    return s;
+  };
+  const go = (s, secs, each) => run(s.m, secs, () => { for (const q of s.p.pack.members) if (q.unit) q.unit.prey ??= s.foe; each && each(); });
+  const plain = start(false);
+  let grown = false;
+  go(plain, 40, () => { grown ||= plain.p.pack.members.some((q) => q.unit && q.unit.trueT > 0); });
+  assert.equal(grown, false, 'only with the mastery');
+
+  const s = start(true);
+  const { m, p } = s;
+  const hound = unit(p, 'attack');
+  hound.member.rage = 1;
+  const other = p.pack.members.find((q) => q.id === 'marsh_lynx');
+  other.rage = 1;
+  const max = hound.maxHp;
+  hound.prey = s.foe;
+  other.unit.prey = s.foe;
+  run(m, 0.1);
+  const on = p.pack.members.filter((q) => q.unit && q.unit.trueT > 0);
+  assert.equal(on.length, 1, 'one at a time');
+  const b = on[0].unit;
+  assert.ok(b.trueT > 7.7 && b.trueT <= T.dur);
+  assert.ok(b.radius > b.def.radius && b.maxHp > b.owner.maxHp * b.share * 1.45);
+  assert.equal(on[0].rage, 0, 'the rage is used up');
+  b.trueT = 0.05;
+  for (const q of p.pack.members) q.rage = 0;
+  run(m, 0.2);
+  assert.equal(b.radius, b.def.radius);
+  if (b === hound) assert.equal(b.maxHp, max);
+
+  // left alone it gets there by biting
+  let at = 0;
+  let t = 0;
+  go(s, 40, () => { t += DT; if (!at && p.pack.members.some((q) => q.unit && q.unit.trueT > 0)) at = t; });
+  assert.ok(at > 6 && at < 35, `first true form after ${at.toFixed(1)}s of biting`);
+}

@@ -234,7 +234,7 @@ namespace Game
                 {
                     var tile = Ui.Panel(_kit, "kit-tile");
                     Ui.Icon(tile, GlyphData.ForAbility(Session.Equipped(c, i)), "kit-glyph");
-                    Ui.Text(tile, Catalog.SlotKey(i, c.cards.Length > 0), "key-cap");
+                    Ui.Text(tile, Catalog.SlotKey(i, Catalog.UsesR(c)), "key-cap");
                 }
             }
 

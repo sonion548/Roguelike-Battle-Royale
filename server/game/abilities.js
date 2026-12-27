@@ -952,7 +952,7 @@ function volley(m, c) {
   const far = Math.sqrt((c.ax - c.ox) ** 2 + (c.ay - c.oy) ** 2 + (c.az - c.oz) ** 2);
   const send = (x, z, dx, dy, dz, dmg) => {
     const pr = spawnProjectile(m, c, P, x, c.oy, z, dx, dy, dz, dmg);
-    if (P.dives) pr.only = pointedAt(m, c.p, c);
+    if (P.dives) (pr.only = pointedAt(m, c.p, c)), m.fx('hawk_cry', c.p.id, pr.x, pr.y, pr.z, pr.x, pr.y, pr.z, 1);
     if (P.endAim === 'pass') pr.at = clamp(far, 3, P.range);
     else if (P.endAim) pr.left = clamp(far + 0.3 + (P.endAim === true ? 0 : P.endAim), 3, P.range);
     return pr;

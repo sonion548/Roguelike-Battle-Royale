@@ -681,7 +681,7 @@ splat = keys4(1.0, (0, {}), (.18, dict(z=-.10, pitch=4, neck=10)), (.36, dict(y=
 clubbing = keys4(1.0, (0, {}), (.20, dict(z=-.05, spin=16, sway=34, yaw=-22, twist=6, tail=4, neck=6)), (.32, dict(z=-.06, spin=19, sway=42, yaw=-28, twist=8, tail=8, neck=8)), (.46, dict(z=-.02, spin=-20, sway=-30, yaw=30, twist=-8, tail=2, jaw=20)), (.54, dict(spin=-28, sway=-46, yaw=38, twist=-10, tail=6, jaw=14)),
                  (.66, dict(spin=-26, sway=-58, yaw=24)), (.80, dict(spin=-8, sway=16, yaw=8, twist=-2)), (.90, dict(spin=1, sway=-6, yaw=0)), (1, dict(bones.BASE)))
 # the manticore crouches, its tail draws back and strikes forward over its head
-sting = keys4(1.0, (0, {}), (.26, dict(y=.10, z=-.10, pitch=-6, neck=8, head=4, jaw=14, tail=-18, end=-12)), (.36, dict(y=.11, z=-.12, pitch=-7, neck=12, jaw=26, tail=-22, end=-16)), (.43, dict(y=-.08, z=-.02, pitch=8, neck=34, head=-10, jaw=30, tail=58, end=-84)), (.50, dict(y=-.32, z=-.02, pitch=20, neck=56, head=-8, jaw=34, tail=96, end=-152, fy=-.18)), (.62, dict(y=-.34, z=-.03, pitch=21, neck=57, jaw=26, tail=98, end=-154, fy=-.18)),
+sting = keys4(1.0, (0, {}), (.26, dict(y=.10, z=-.10, pitch=-6, neck=8, head=4, jaw=14, tail=-18, end=-12)), (.36, dict(y=.11, z=-.12, pitch=-7, neck=12, jaw=26, tail=-22, end=-16)), (.43, dict(y=-.08, z=-.02, pitch=8, neck=34, head=-10, jaw=30, tail=58, end=-84)), (.50, dict(y=-.32, z=-.02, pitch=20, neck=42, head=36, jaw=34, tail=106, end=-172, fy=-.18)), (.62, dict(y=-.34, z=-.03, pitch=21, neck=43, jaw=26, tail=108, end=-174, fy=-.18)),
               (.74, dict(y=-.18, z=-.05, pitch=6, neck=14, tail=20, end=-20, jaw=10)), (.85, dict(y=-.03, pitch=-1, neck=-2, head=0, tail=-6, end=4, jaw=8, fy=0)), (1, dict(bones.BASE)))
 roar4 = keys4(1.0, (0, {}), (.18, dict(y=.09, z=-.06, pitch=2, neck=18, head=14, jaw=4)), (.32, dict(y=-.08, z=.01, pitch=-7, neck=-12, head=-14, jaw=38, chest=-4, tail=8)), (.45, dict(y=-.09, z=.02, pitch=-8, neck=-14, head=-16, jaw=42, yaw=10, chest=-4, tail=12)), (.58, dict(y=-.09, z=.02, pitch=-8, neck=-14, head=-16, jaw=41, yaw=-10, chest=-4, tail=8)), (.80, dict(neck=4, jaw=10)), (1, dict(bones.BASE)))
 # the kelpie rises like a wave and breaks over its enemy
@@ -698,7 +698,7 @@ PETS |= {
                       layout=four(((0, .39, .54), (0, .20, .54), (0, -.05, .52), (0, -.37, .41)), ((0, -.38, .43), (0, -.575, .572)), (0, -.865, .585), (0, -.665, .545), ((0, .47, .51), (0, .75, .49), (0, 1.19, .60)), heavy.STEGO["fore"], heavy.STEGO["hind"], 1.42),
                       clips=four_clips(.70, run4(.34, .085, .028, 6, (0, .15, .48, .63), .33, 22, (.02, -.02), 4, 4, 6), 13, clubbing, 20, walk4(.22, .05, .7, 5), idle4(.7, 1.0, 18, 6), .16, .04, sit4(.66, -.17, 4, -.03)) | dict(Hit=(11, hurt_more(.66, 14, .12, 9), 0), Death=(38, fall4(.70, .20, .06, 0, 10), 0))),
     "sun_manticore": small("sun_manticore", ((0, .52, .87), (0, .30, .86), (0, .04, .85), (0, -.32, .94)), ((0, -.32, .98), (0, -.54, 1.18)), (0, -.98, 1.15), (0, -.66, 1.13), ((0, .60, .94), (0, 1.122, 1.2155), (0, .919, 2.071)), 1.16, .10,
-                           four_clips(1.2, run4(.94, .22, .065, 16, (0, .09, .46, .57), .24, 32, (.075, -.04), 6, -6, 7), 14, sting, 20, walk4(.48, .10, 1.2, 4), idle4(1.2, 1.1, 18), .22, .15, sit4(1.2, -.48, 40, -.24)) | dict(Attack2=(34, roar4, 0), Hit=(11, hurt_more(1.2, 14, .12, 12), 0))),
+                           four_clips(1.2, run4(.94, .22, .065, 16, (0, .09, .46, .57), .24, 32, (.075, -.04), 6, -6, 7), 14, sting, 20, walk4(.48, .10, 1.2, 4), idle4(1.2, 1.1, 18), .22, .15, sit4(1.2, -.70, 46, -.24)) | dict(Attack2=(34, roar4, 0), Hit=(11, hurt_more(1.2, 14, .12, 12), 0))),
     "mist_kelpie": PETS["white_unicorn"] | dict(clips=PETS["white_unicorn"]["clips"] | dict(Attack1=(22, breaker, 0))),
 }
 
@@ -1347,7 +1347,7 @@ LYING = {
     "glass_raptor": (0, 0, 0, -12), "domehead": (0, 0, 0, -12), "scrub_hound": (0, .06, .03, -14), "loam_digger": (0, .05, .03, -16), "long_elk": (0, 0, 0, -24), "bristle_boar": (.08, .08, .06, -10),
     "marsh_lynx": (.03, .03, .03, -14), "yap_jackal": (.05, .05, .04, -12), "dust_hare": (0, 0, 0, -20), "river_otter": (0, .02, .02, -12), "thistle_hog": (.07, .07, .06, 0), "nine_tails": (.05, .05, .05, -8),
     "white_unicorn": (0, 0, 0, -10), "comet_pegasus": (0, 0, 0, -10), "mist_kelpie": (0, 0, 0, -10), "three_horn": (.14, .12, .10, -16, 0, -25), "mud_hog": (.04, .04, .03, -48), "wild_aurochs": (.06, .06, .07, -26, 0, 45),
-    "storm_griffin": (.10, .10, .10, -13), "club_tail": (0, 0, 0, -11), "plateback": (.05, .05, .04, -9), "sun_manticore": (.20, .20, .13, -25), "snap_mole": (.20, .06, .14, -30), "sky_dragon": (0, 0, 0, -11, 0, -25),
+    "storm_griffin": (.10, .10, .10, -13), "club_tail": (0, 0, 0, -11), "plateback": (.05, .05, .04, -9), "sun_manticore": (.03, .03, .13, -25), "snap_mole": (.20, .06, .14, -30), "sky_dragon": (0, 0, 0, -11, 0, -25),
     "crag_wing": (0, 0, 0, 0, -14), "frost_wyvern": (0, 0, 0, 0, -13), "tyrant_king": (0, 0, 0, -15), "harpies": (0, 0, 0, 0, -20)}
 for n_, k_ in LYING.items():
     f_, fn_, loop_ = PETS[n_]["clips"]["Death"]

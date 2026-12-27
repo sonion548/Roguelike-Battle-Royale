@@ -85,12 +85,14 @@ export const PROTOCOL_VERSION = 1;
 //    reels    0 bomb, 1 heart, 2 bolt, 3 crown, 4 star, -1 still spinning; [] before the first spin
 //    rolling  Rolling Jackpot: bonus of the next spin
 //    stand, standCards, limit   Hit or Stand: total and cards of the running hand (0 = none), and 21 (High Roller: more)
-// {t:'pack', beasts:[beast ids], units:[entity ids], hp:[n], maxHp:[n], orders:[n], back:[n], light, stay (bool)}
+// {t:'pack', beasts:[beast ids], units:[entity ids], hp:[n], maxHp:[n], orders:[n], back:[n], rage:[n], light, stay (bool)}
 //    only to a Beastcaller, whenever something in it changes and after a reconnect: every beast he owns, in the order of the row.
 //    units    0 = not on the field: fallen (back = seconds until it returns) or waiting (back 0): guards and mounts from upgrades and all wild
 //             beasts only come when their ability is used
 //    orders   0 = at his heel, 1 = sent to a place, 2 = sent at an enemy, 3 = shelters or heals somebody, 4 = runs in
 //             the stampede, 5 = carries somebody or digs
+//    rage     only with the mastery, otherwise []: 0 to 20 (= full, waits until no other beast has its true form), 21 = in its true form now
+//             (then SNAP.SIZE of the beast is above 1: it is drawn that much larger)
 //    light    place in the row of the beast the next click commands, -1 = none can be sent
 // {t:'fallen', by, charId, hp, maxHp, what:[names], dmg:[numbers]}: a player put you out; what = what hurt you most in this
 //    fight, up to 3 of that player's abilities ('items and devices' for the rest); hp = what they had left

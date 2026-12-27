@@ -1,0 +1,84 @@
+{
+ "batch": "beast-models",
+ "round": 20,
+ "items": [
+  {
+   "id": "model/river_otter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 8.6,
+    "detail": 8.2,
+    "technical": 8.4
+   },
+   "benchmark": "Stylised low-poly pets of a well-reviewed commercial hero game: same readable masses; those keep the player's mark clean from behind, the main view, where this one folds.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic20/river_otter_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c20r_o.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c20r_z.png",
+    "views.py river_otter (4143 triangles), check.py river_otter"
+   ],
+   "good": "Unmistakable otter from every side: long low body, thick rudder tail, broad muzzle, whiskers, cream throat. Alert and slightly fierce, not sad.",
+   "improve": [
+    "silhouette: shorten the lower legs about 10% and taper the last quarter of the tail to a rounder point; it now ends in a flat cut-off wedge.",
+    "form: move the eyes about 2 cm inwards and forwards; from the front only slivers show and the black lids stick out of the sides of the head.",
+    "color: lighten the brown flank one step against the dark back so that the back stripe reads better from above at 15 m.",
+    "detail: the rearmost teal mark folds over the thigh into a blotch with a spur when seen from behind; move all three 3 cm forwards and project them on a smooth thigh.",
+    "technical: press the raised tuft on the middle of the back down (it stands off with a dark gap) and close the open edges of 4 paint and 6 eye faces."
+   ]
+  },
+  {
+   "id": "model/sun_manticore",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.2,
+    "color": 9.0,
+    "detail": 7.8,
+    "technical": 6.6
+   },
+   "benchmark": "Showpiece mounts and pets of a commercial stylised hero game: equal in idea and colour, but none ships with loose pieces hanging in the air beside the face.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic20/sun_manticore_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c20r_f.png (front close-up, right half is the same picture mirrored)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c20r_m.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c20r_z.png",
+    "check.py sun_manticore: 5 floating pieces, left/right 128 mm on 712 corners of the mane"
+   ],
+   "good": "Strong, original idea: three wreaths of sun rays and a high banded sting. Reads at once from above and behind; warm palette with a clear teal mark; proud, fierce face.",
+   "improve": [
+    "form: thicken the first tail bead and its root about 40% so that it grows out of the rump; it is pinched to a thin neck even in Idle.",
+    "detail: on the animal's right side the rays are blunt stumps while the left has full points; build the left half of each wreath and mirror it to the right.",
+    "technical: about ten ray tips on the right side float free of their rays; make ray and tip one sweep with a colour change, until check.py reports FLOATING 0."
+   ]
+  },
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.5,
+    "timing": 8.7,
+    "polish": 7.3
+   },
+   "benchmark": "Creature attacks of a commercial stylised action game: the wind-up and strike are as clear, but there the tail stays attached at the hit frame and a sitting animal touches the ground.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic20/sun_manticore_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic20/sun_manticore.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c20r_mo.png (20 extra frames, mostly from behind)",
+    "/tmp/claude-0/s/089238629380/scratchpad/c20r_mz.png (tail root close up)",
+    "c20low.py: lowest point per body part and path of the sting",
+    "lie.py sun_manticore"
+   ],
+   "good": "Tail draws back, then whips over the head: a clear threat from behind. Bounding run with two airborne moments, planted feet, a death that drops, bounces and lies still on the ground.",
+   "improve": [
+    "weight: in Death lower the feet and hands at the end; the under-side legs stay about 10 cm above the ground while the body lies at 2-5 cm.",
+    "readability: let the sting pass the nose by 25 cm and dip to about 0.6 m at frame 10-12; it stops 13 cm behind the nose at 0.94 m, pointing at its own head.",
+    "timing: hold the drawn-back tail one or two frames longer (frame 7 to 9) and let the tip lag the root by 1-2 frames in the strike.",
+    "polish: at Attack1 frames 10-13 the first tail bead tears off the rump to a thin spike; spread the 96 degrees over Hips and Tail1 with blended weights.",
+    "polish: in Sit the rump hovers 12 cm above the ground, so it reads as a squat; lower the hips until they touch and fold the hind legs."
+   ]
+  }
+ ]
+}

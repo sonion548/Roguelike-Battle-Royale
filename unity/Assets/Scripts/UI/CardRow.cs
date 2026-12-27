@@ -104,7 +104,7 @@ namespace Game
             Ui.Icon(middle, ability == null ? c.icon : UpgradeGlyphs.Icons.ContainsKey(c.id) ? c.id : GlyphData.ForAbility(ability), ability != null ? "card-glyph upgrade" : "card-glyph").Color = color;
             var names = Ui.Box(middle, "card-names");
             Ui.Text(names, c.name, "card-name");
-            if (ability != null) Ui.Text(names, $"{_catalog.SlotKey(c.slot, _run.Deck != null)}: {ability.name}", "text small muted");
+            if (ability != null) Ui.Text(names, $"{_catalog.SlotKey(c.slot, _run.Deck != null || _run.Pack != null)}: {ability.name}", "text small muted");
             Ui.Text(card, c.desc, "card-desc");
         }
 

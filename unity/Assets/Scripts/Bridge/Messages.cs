@@ -142,6 +142,16 @@ namespace Game
     // Every card a Blackjack owns.
     [Serializable] public class DeckMsg { public string[] ids; public int[] copies; public string added = ""; }
 
+    // Every beast a Beastcaller owns, in the order of the row; see shared/protocol.js.
+    [Serializable]
+    public class PackMsg
+    {
+        public string[] beasts = Array.Empty<string>();
+        public int[] units = Array.Empty<int>(), hp = Array.Empty<int>(), maxHp = Array.Empty<int>(), orders = Array.Empty<int>(), back = Array.Empty<int>(), rage = Array.Empty<int>();
+        public int light = -1;
+        public bool stay;
+    }
+
     // His magazine and his luck; see shared/protocol.js.
     [Serializable]
     public class HandMsg
@@ -191,5 +201,6 @@ namespace Game
     [Serializable] public class SimpleOut { public string t; }
     [Serializable] public class PartyOut { public string t = "party"; public string op; public string code = ""; public int member; }
     [Serializable] public class PickOut { public string t = "pick"; public int offerId; public int index; public int over; }
+    [Serializable] public class LightOut { public string t = "light"; public int i; public bool stay; }
     [Serializable] public class SpectateOut { public string t = "spectate"; public int dir; }
 }

@@ -10,7 +10,8 @@ namespace Game
         const float MaxCounts = 250f; // browsers sometimes report one huge jump after locking the pointer
 
         readonly InputActionMap _map = new InputActionMap("Game");
-        readonly InputAction _move, _look, _jump, _primary, _secondary, _utility, _r, _f, _interact, _scores, _menu;
+        readonly InputAction _move, _look, _jump, _primary, _secondary, _utility, _r, _f, _interact, _scores, _menu, _wheel;
+        float _wheelRest;
         readonly InputAction[] _cards = new InputAction[4]; // three cards, and 4 for back
         readonly GameSettings _settings;
         bool _held;
@@ -39,6 +40,7 @@ namespace Game
                 _cards[i] = Button("Card " + (i + 1), $"<Keyboard>/{i + 1}");
                 _cards[i].AddBinding($"<Keyboard>/numpad{i + 1}");
             }
+            _wheel = _map.AddAction("Next beast", InputActionType.Value, "<Mouse>/scroll/y");
             _map.Enable();
         }
 
@@ -74,6 +76,17 @@ namespace Game
         public Vector2 Move => Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f);
         public bool Jump => _jump.IsPressed();
         public bool JumpPressed => _jump.WasPressedThisFrame();
+        // -1, 0 or 1 per notch: a trackpad sends many small steps, so it rests a moment after each.
+        public int Wheel
+        {
+            get
+            {
+                float v = _wheel.ReadValue<float>();
+                if (Mathf.Abs(v) < 0.01f || Time.unscaledTime < _wheelRest) return 0;
+                _wheelRest = Time.unscaledTime + 0.12f;
+                return v > 0f ? -1 : 1;
+            }
+        }
         public bool Interact => _interact.IsPressed();
         public bool Scores => _scores.IsPressed();
         public bool MenuPressed => _menu.WasPressedThisFrame();
@@ -93,7 +106,7 @@ namespace Game
             }
         }
 
-        // Characters with a magazine reload with R, as everywhere; their special is on F.
+        // Characters with a magazine reload with R, as everywhere, and a Beastcaller calls his beasts back with it; their special is on F.
         public bool Magazine { get; set; }
 
         public int Buttons

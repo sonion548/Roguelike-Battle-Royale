@@ -84,6 +84,24 @@ for line in open(os.path.join(HERE, "items.txt")):
         ITEM[name] = body
 
 
+BEAST = {}  # traced from the models by tools/blender/beasts/icons.py
+for line in open(os.path.join(HERE, "beasts.txt")):
+    if line[0] != "#":
+        name, body = line.rstrip().split(": ", 1)
+        BEAST[name] = body
+
+
+def traced(body):
+    out = []
+    for part in body.split("|"):
+        g = Polygon()
+        for ring in part[7:].split("Z"):  # rings inside are holes
+            v = [float(q) / 10 for q in ring.split()]
+            g = g.symmetric_difference(Polygon(list(zip(v[::2], v[1::2]))).buffer(0))
+        out.append((g, part[:6]))
+    return out
+
+
 def tinted(parts, tint):
     """The most used colour becomes the asked one."""
     area = {}
@@ -115,6 +133,8 @@ def layers(name, seen=()):
         a = Flat()
         CARDS[name](a)
         return fit([(A.scale(g, 9, 9, origin=(0, 0)), c) for z, g, c in sorted(a.parts, key=lambda t: t[0])])
+    if name in BEAST:
+        return fit(traced(BEAST[name]))
     out, mark = [], 0
     for part in (ITEM[name[5:]] if name.startswith("item_") else SOURCE[name]).split("; "):
         t = part.split()
@@ -289,8 +309,9 @@ if __name__ == "__main__":
     names = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     assert {n[0] for n in names} == set(ITEM), sorted({n[0] for n in names} ^ set(ITEM))
     items += [(i, name, rarity, [("item_" + i, 12, 12, 1.0, 0)]) for i, name, rarity in names]
+    items += [(b, b[6:], "beast", [(b, 12, 12, 1.0, 0)]) for b in BEAST if b not in ("beast_bone", "beast_den", "beast_hawk", "beast_storm_eagle")]  # his row in the HUD
     need = sorted({m for _, _, _, where in items for m, *_ in where})
-    missing = sorted({n.partition("~")[0] for n in need} - set(SOURCE) - set(CARDS) - {"item_" + i for i in ITEM})
+    missing = sorted({n.partition("~")[0] for n in need} - set(SOURCE) - set(CARDS) - set(BEAST) - {"item_" + i for i in ITEM})
     assert not missing, "no such picture: " + " ".join(missing)
     motifs = {n: motif(n) for n in need}
     f = lambda v: f"{v:.3g}"

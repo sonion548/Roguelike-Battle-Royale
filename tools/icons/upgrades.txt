@@ -280,3 +280,43 @@ softseat | shouthead ^cards | hand ^distance
 softace | doubledown | cards =blast
 fivecards | angry ^cards | healheart ^chips
 trophy | opentable | kingstack
+## beastcaller_point
+beast_bristle_boar | beast_marsh_lynx | beast_yap_jackal
+beast_twin_adders | beast_domehead | packring
+beast_ember_drake | beast_glass_raptor | scentpaw
+beast_storm_griffin | beast_hydra | beast_scrub_hound ^crown
+## beastcaller_hawk
+beast_bristle_boar -beast_hawk | beast_marsh_lynx -beast_hawk | beast_yap_jackal -beast_hawk
+beast_twin_adders -beast_hawk | beast_domehead -beast_hawk | 2xbeast_hawk
+beast_ember_drake -beast_hawk | beast_glass_raptor -beast_hawk | beast_hawk -healheart
+beast_storm_griffin -beast_hawk | beast_hydra -beast_hawk | beast_storm_eagle
+## beastcaller_shelter
+beast_moss_toad | beast_shell_crab | beast_stripe_skunk
+beast_plateback | beast_lantern_moth | beast_mossback ^eye
+beast_dawn_phoenix | beast_frost_wyvern | beast_mossback -healheart
+beast_old_mountain | beast_white_unicorn | 2xbeast_mossback
+## beastcaller_lick
+beast_moss_toad -healheart | beast_shell_crab -healheart | beast_stripe_skunk -healheart
+beast_plateback -healheart | beast_lantern_moth -healheart | beast_mossback -shield
+beast_dawn_phoenix -healheart | beast_frost_wyvern -healheart | paw ^up
+beast_old_mountain -healheart | beast_white_unicorn -healheart | pups
+## beastcaller_ride
+beast_dust_hare | beast_river_otter | beast_thistle_hog
+beast_crag_wing | beast_three_horn | whistle -healheart
+beast_mist_kelpie | beast_nine_tails | bluepaw -wind
+beast_sky_dragon | beast_comet_pegasus | 2xbeast_long_elk
+## beastcaller_burrow
+beast_dust_hare -shovel | beast_river_otter -shovel | beast_thistle_hog -shovel
+beast_crag_wing -shovel | beast_three_horn -shovel | digpaw
+beast_mist_kelpie -shovel | beast_nine_tails -shovel | beast_snap_mole
+beast_sky_dragon -shovel | beast_comet_pegasus -shovel | beast_stone_worm
+## beastcaller_stampede
+beast_wild_aurochs | beast_mud_hog | beast_starling_cloud
+beast_nettle_bees | beast_club_tail | hoofbolt
+beast_bone_dragon | beast_harpies | returnherd
+beast_tyrant_king | beast_sun_manticore | risen
+## beastcaller_den
+beast_wild_aurochs -beast_den | beast_mud_hog -beast_den | beast_starling_cloud -beast_den
+beast_nettle_bees -beast_den | beast_club_tail -beast_den | strawden
+beast_bone_dragon -beast_den | beast_harpies -beast_den | moonden
+beast_tyrant_king -beast_den | beast_sun_manticore -beast_den | walkden

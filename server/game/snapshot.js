@@ -11,6 +11,8 @@ import { statusFlags } from './combat.js';
 import { openProgress } from './interact.js';
 import { canMove, currentSpeed } from './players.js';
 import { CARD_IDS } from '../../shared/data/ids.js';
+import { BEAST_RULES } from '../../shared/data/beasts.js';
+import { isTrue } from './beasts.js';
 
 const VIEW = { player: 190, monster: 130, beast: 130, projectile: 150, zone: 140, deploy: 130, pickup: 90 };
 const NEAR = 75;
@@ -73,7 +75,7 @@ function packMonster(m, u) {
 function packBeast(m, b) {
   const moving = b.vx * b.vx + b.vz * b.vz > 0.5;
   const anim = b.dead ? 10 : b.animT > 0 ? b.anim : !b.grounded ? 2 : moving ? 1 : 0;
-  pack(b, m.tickNo, KIND.BEAST, b.defIdx, b.x, b.y, b.z, b.yaw, 0, b.dead ? 0 : b.hp, b.maxHp, b.barrier, b.team, statusFlags(b), anim, b.animSeq, 1);
+  pack(b, m.tickNo, KIND.BEAST, b.defIdx, b.x, b.y, b.z, b.yaw, 0, b.dead ? 0 : b.hp, b.maxHp, b.barrier, b.team, statusFlags(b), anim, b.animSeq, isTrue(b) ? BEAST_RULES.truth.size : 1);
 }
 
 export function buildSnapshot(m, p) {

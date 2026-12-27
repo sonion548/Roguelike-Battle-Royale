@@ -300,6 +300,9 @@ function dig(m, b, j, dt) {
 export function castStampede(m, c) {
   const { p, P } = c;
   if (!p.pack) return;
+  // A repeated stampede (Echo Bell) while the herd still runs: it turns round once more at the end of its lane, with the weaker blows.
+  const on = p.pack.members.map((q) => q.unit?.job).find((j) => j && j.step === stampede && !j.run.again && j.run.c.depth < c.depth);
+  if (on) return void (on.run.again = c.mul / (on.run.c.mul || 1));
   // No One Stays Behind: whoever has fallen gets up for it
   if (P.rally) for (const q of p.pack.members) if (!q.guest && !q.unit) spawn(m, p, q, p.pack.members.indexOf(q)).hp *= 0.6;
   const l = Math.hypot(c.dx, c.dz) || 1;
@@ -329,6 +332,7 @@ export function castStampede(m, c) {
     castProjectile(m, { ...c, spec: c.spec, P: bird.P, ox: run.x, oy: run.y + 1.2, oz: run.z, dx: run.dx, dy: 0, dz: run.dz, ax: run.x + run.dx * 40, ay: run.y + 1.2, az: run.z + run.dz * 40 });
   });
   m.fx('telegraph_line', p.id, run.x, run.y, run.z, run.x + run.dx * P.len, run.y, run.z + run.dz * P.len, run.wide);
+  m.fx('stampede', p.id, run.x, run.y, run.z, run.x, run.y, run.z, 1);
 }
 function stampede(m, b, j, dt) {
   const { run } = j;
@@ -352,7 +356,8 @@ function stampede(m, b, j, dt) {
     leaveZone(m, run.c, mud, b.x, b.y, b.z);
   }
   if (left >= 0.6 && b.stuckT <= 0.5 && j.t <= j.gather + P.len / P.run + 0.8) return;
-  if (P.turn && !j.back) Object.assign(j, { back: true, t: j.gather, dmg: j.dmg * P.turn, struck: new Set() }), (b.stuckT = 0);
+  if (P.turn && !j.back && !j.echo) Object.assign(j, { back: true, t: j.gather, dmg: j.dmg * P.turn, struck: new Set() }), (b.stuckT = 0);
+  else if (run.again && !j.echo) Object.assign(j, { echo: true, back: !j.back, t: j.gather, dmg: (j.back ? j.dmg / P.turn : j.dmg) * run.again, struck: new Set() }), (b.stuckT = 0);
   else if (j.back) done(m, b);
   else done(m, b, GO, { x: b.x, y: b.y, z: b.z });
 }

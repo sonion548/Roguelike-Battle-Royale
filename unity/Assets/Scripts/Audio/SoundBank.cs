@@ -8,7 +8,8 @@ namespace Game
         Revive, Block, LevelUp, Kill, Hurt, HitMark, CritMark, MonsterDie, ChestOpen, Gold, Item, Jump, Land, Step,
         StepSand, StepSnow, StepStone, Growl, WindLoop, StormLoop,
         UiMove, UiClick, UiBack, UiDeny, CardOffer, CardPick, StormWarning, Countdown, Fight, Victory, Defeat,
-        CardThrow, Shuffle, Dice, Coin, Reel, Jackpot, Bust, Count
+        CardThrow, Shuffle, Dice, Coin, Reel, Jackpot, Bust, Count,
+        Whistle, HawkCry, Bark, Snarl, Hooves, TrueForm
     }
 
     // Computed stand-ins, used for every effect that has no rendered takes in Assets/Audio (see tools/audio).
@@ -70,6 +71,12 @@ namespace Game
                 case Sfx.Fight: return R(s, T(Tri, 880, 880, .4f, .45f), T(Sin, 110, 55, .4f, .7f));
                 case Sfx.Victory: return R(s, T(Tri, 392, 392, .3f, .35f), T(Tri, 494, 494, .3f, .35f, 0, 1, .16f), T(Tri, 587, 587, .3f, .35f, 0, 1, .32f), T(Tri, 784, 784, 1.1f, .45f, 0, 1, .48f, .003f, 5), T(Sin, 196, 196, 1.2f, .4f, 0, 1, .48f));
                 case Sfx.Defeat: return R(s, T(Tri, 330, 311, .5f, .35f), T(Tri, 247, 220, .9f, .4f, 0, 1, .32f));
+                case Sfx.Whistle: return R(s, T(Sin, 1500, 2300, .3f, .5f, 0, 1, 0, .02f), T(Sin, 2300, 1700, .3f, .5f, 0, 1, .25f));
+                case Sfx.HawkCry: return R(s, T(Saw, 2600, 1700, .4f, .3f, .2f, .6f, 0, .02f, 30));
+                case Sfx.Bark: return R(s, T(Saw, 420, 220, .1f, .5f, .4f, .5f));
+                case Sfx.Snarl: return R(s, T(Saw, 160, 80, .25f, .5f, .5f, .4f, 0, .02f, 22));
+                case Sfx.Hooves: return R(s, T(Sin, 90, 50, .1f, .6f, .5f, .3f), T(Sin, 90, 50, .1f, .6f, .5f, .3f, .15f), T(Sin, 90, 50, .1f, .6f, .5f, .3f, .32f));
+                case Sfx.TrueForm: return R(s, T(Saw, 60, 140, .9f, .5f, .4f, .4f, 0, .1f, 12));
                 case Sfx.Growl: return R(s, T(Saw, 90, 55, .4f, .4f, .4f, .3f, 0, .05f, 14));
                 default: return null; // the wind loops have no stand-in
             }

@@ -44,7 +44,7 @@ namespace Game
 
     [Serializable] public class ItemInfo { public string id; public string name; public string desc; public string rarity; public string icon; }
     [Serializable] public class BoostInfo { public string id; public string name; }
-    [Serializable] public class MonsterInfo { public string id; public string name; public bool boss; public float height; }
+    [Serializable] public class MonsterInfo { public string id; public string name; public bool boss; public float height; public string role = ""; }
     [Serializable] public class AchievementInfo { public string id; public string name; public string desc; public string charId; public string unlocks; public float goal; public bool lifetime; }
     [Serializable] public class RarityInfo { public string id; public string name; public string color; }
     [Serializable] public class ChestInfo { public int id; public string name; public int cost; public float open; }
@@ -78,6 +78,15 @@ namespace Game
         public float muzzleHeight = 1.3f;
         public string[] slotNames = Array.Empty<string>();
         public string[] slotKeys = Array.Empty<string>();
+        public bool Attacks(string beast)
+        {
+            foreach (var b in beasts) if (b.id == beast) return b.role == "attack";
+            return false;
+        }
+
+        // Blackjack reloads with R, the Beastcaller calls his beasts back: their special is on F.
+        public static bool UsesR(CharacterInfo c) => c != null && (c.cards.Length > 0 || c.id == "beastcaller");
+
         // With a magazine R reloads and the special moves to F (Controls.Magazine).
         public string SlotKey(int slot, bool magazine) => magazine && slot == 3 ? "F" : slot < slotKeys.Length ? slotKeys[slot] : "";
         public string[] tierNumerals = Array.Empty<string>();

@@ -56,6 +56,16 @@ cat > "$WORK/all.json" <<'JSON'
     {"sound": "pig/oink", "pitch": -10}, {"sound": "land/dirt", "at": 0.25, "gain": -4}]}},
   {"name": "Growl", "n": 3, "recipe": {"name": "growl", "says": "a short low growl", "layers": [
     {"sound": "lion/roar", "pitch": -3, "cut": [0, 0.9], "decay": 0.5, "lowpass": 4000}]}},
+  {"name": "Whistle", "sound": "whistle/person", "n": 3},
+  {"name": "HawkCry", "n": 3, "recipe": {"name": "hawk_cry", "says": "a bird of prey cries once, high and falling", "layers": [
+    {"sound": "cat/hiss", "pitch": 7, "highpass": 1800, "gain": -9, "cut": [0, 0.5], "decay": 0.3}, {"sound": "elephant/trumpet", "pitch": 12, "cut": [0, 0.8], "decay": 0.45}]}},
+  {"name": "Bark", "sound": "dog/bark", "n": 4},
+  {"name": "Snarl", "n": 4, "recipe": {"name": "snarl", "says": "a large animal snaps", "layers": [
+    {"sound": "bear/growl", "pitch": 1, "cut": [0, 0.7], "decay": 0.35}, {"sound": "dog/bark", "pitch": -7, "gain": -5}]}},
+  {"name": "Hooves", "n": 2, "recipe": {"name": "hooves", "says": "a herd runs past over earth", "layers": [
+    {"sound": "horse/trot", "pitch": -4, "cut": [0, 2.0], "decay": 1.4}, {"sound": "horse/trot", "pitch": -7, "at": 0.11, "gain": -2, "cut": [0.2, 2.0], "decay": 1.3}, {"sound": "cow/moo", "pitch": -3, "at": 0.3, "gain": -16, "cut": [0, 1.0], "decay": 0.5}]}},
+  {"name": "TrueForm", "n": 2, "recipe": {"name": "true_form", "says": "an animal becomes something larger and roars", "layers": [
+    {"sound": "whoosh/long", "pitch": -4, "gain": -6, "cut": [0.2, 1.2], "decay": 0.6}, {"sound": "lion/roar", "pitch": -5, "at": 0.12, "cut": [0, 1.9], "decay": 1.2}, {"sound": "fire/whoosh", "pitch": -5, "at": 0.1, "gain": -9}]}},
   {"name": "ChestOpen", "sound": "chest/open", "n": 2},
   {"name": "Gold", "sound": "coin/cup", "n": 4},
   {"name": "Item", "want": "an item pickup on a marimba", "n": 1},

@@ -17,6 +17,7 @@ namespace Game
         readonly Vitals _vitals;
         readonly AbilityBar _abilities;
         readonly DeckPanel _deck;
+        readonly BeastRow _beasts;
         readonly ItemStrip _items;
         readonly TopRight _corner;
         readonly TeamPanel _team;
@@ -48,6 +49,7 @@ namespace Game
             _vitals = new Vitals(_live, run);
             _abilities = new AbilityBar(_live, run, context.Catalog);
             _deck = new DeckPanel(_live, _root, run, context.Catalog);
+            _beasts = new BeastRow(_live, run, context.Catalog);
             _items = new ItemStrip(_live, context.Catalog);
             _prompt = new Prompt(_live, run, context.Catalog);
             _corner = new TopRight(_root, run, context.Catalog);
@@ -123,6 +125,7 @@ namespace Game
             _vitals.Tick();
             _abilities.Tick(dt);
             _deck.Tick(scores);
+            _beasts.Tick(dt);
             _corner.Tick(dt);
             _team.Tick();
             _prompt.Tick(dt);

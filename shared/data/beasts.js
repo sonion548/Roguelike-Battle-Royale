@@ -26,6 +26,8 @@ export const BEAST_RULES = {
   stay: 5, // seconds they wait where they were sent once nobody is left there
   wait: 2.5, // the same for guards and mounts after a stampede
   heal: 0.04, // of their health per second, after 6 s without a scratch
+  // True Form, the mastery: rage from every second of biting and from every whole life lost; one beast of a pack at a time
+  truth: { dur: 8, bite: 0.07, hurt: 0.7, hp: 1.5, dmg: 1.4, reach: 0.6, jaws: 4, size: 1.4, wide: 1.2 },
   all: 0.35, // seconds of holding the button until all of them are sent
 };
 

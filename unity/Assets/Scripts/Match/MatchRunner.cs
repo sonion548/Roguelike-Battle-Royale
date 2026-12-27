@@ -208,6 +208,29 @@ namespace Game
             ShuffleLeft = m.reload;
         }
 
+        // Beastcaller only; null for everybody else.
+        public PackMsg Pack { get; private set; }
+
+        public void OnPack(PackMsg m)
+        {
+            Pack = m;
+            if (m.stay != _s.Settings.KeepBeast) _s.Bridge.Send(new LightOut { i = Mathf.Max(0, m.light), stay = _s.Settings.KeepBeast });
+        }
+
+        // The wheel moves the light to the next attacker that is out.
+        void ChooseBeast(int step)
+        {
+            int n = Pack.beasts.Length;
+            for (int k = 1; k < n; k++)
+            {
+                int i = ((Pack.light + step * k) % n + n) % n;
+                if (Pack.units[i] == 0 || !_s.Catalog.Attacks(Pack.beasts[i])) continue;
+                Pack.light = i; // shown at once, the server answers with the same
+                _s.Bridge.Send(new LightOut { i = i, stay = _s.Settings.KeepBeast });
+                return;
+            }
+        }
+
         public string FallenText { get; private set; } = "";
 
         public void OnFallen(FallenMsg m)
@@ -291,7 +314,12 @@ namespace Game
 
             if (active) Camera.Turn(_controls.Look);
             if (active && !Alive && !Context.Mode.Watchable) active = false;
-            _controls.Magazine = Hand != null;
+            _controls.Magazine = Hand != null || Pack != null;
+            if (active && Alive && Pack != null && Pack.light >= 0)
+            {
+                int step = _controls.Wheel;
+                if (step != 0) ChooseBeast(step);
+            }
             _player.Tick(dt, active && Alive, Camera, Aim);
             Context.Entities.Tick(_clock, dt, Alive ? Context.You : -1);
             ShuffleLeft = Mathf.Max(0f, ShuffleLeft - dt);

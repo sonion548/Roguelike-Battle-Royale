@@ -10,7 +10,7 @@ export function overall(item) {
   const v = Object.values(item.criteria || {});
   if (item.score === 'ungraded' || !v.length || v.some((x) => typeof x !== 'number' || !(x >= 0 && x <= 10))) return null;
   if (!item.evidence?.length) return null;
-  const mean = v.reduce((a, b) => a + b, 0) / v.length;
+  const mean = Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 1e6) / 1e6; // (8.499999999999998 is 8.5)
   return Math.min(mean, Math.min(...v) + MAX_ABOVE_WEAKEST);
 }
 

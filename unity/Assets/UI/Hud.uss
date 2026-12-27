@@ -249,3 +249,23 @@
 .deck-row-name { flex-grow: 1; }
 
 .storm-guide { position: absolute; left: 0; right: 0; top: 34%; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 34px; text-shadow: 0 3px 10px rgba(15, 26, 32, 0.95); }
+
+/* ---- the Beastcaller's pack: a row above the abilities */
+.beast-row { position: absolute; left: 0; right: 0; bottom: 172px; flex-direction: row; justify-content: center; align-items: flex-end; }
+.beast-rest { margin-left: 14px; }
+.beast { width: 62px; height: 66px; margin: 0 4px; padding: 3px; align-items: center; background-color: rgba(15, 26, 32, 0.62); border-width: 2px; border-color: rgba(241, 231, 210, 0.22); border-radius: 8px; }
+.beast.small { width: 44px; height: 48px; margin: 0 3px; opacity: 0.9; }
+.beast.lit { border-color: #F6C04D; background-color: rgba(246, 192, 77, 0.24); translate: 0 -6px; }
+.beast.weak { border-color: #E2404A; }
+.beast.true-form { border-color: #FF8A2A; background-color: rgba(255, 138, 42, 0.42); }
+.beast-icon { position: absolute; left: 4px; right: 4px; top: 2px; bottom: 12px; }
+.beast.away .beast-icon { opacity: 0.38; }
+.beast-back { position: absolute; left: 0; right: 0; top: 10px; -unity-text-align: middle-center; font-size: 26px; color: #F1E7D2; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); -unity-text-outline-width: 1px; -unity-text-outline-color: #0F1A20; }
+.small .beast-back { font-size: 19px; top: 5px; }
+.beast-order { position: absolute; left: -8px; right: -8px; top: -21px; -unity-text-align: middle-center; font-size: 14px; color: #F1E7D2; -unity-text-outline-width: 1px; -unity-text-outline-color: #0F1A20; }
+.beast-health { position: absolute; left: 4px; right: 4px; bottom: 3px; height: 6px; }
+.beast-health .bar-fill { background-color: #46C46C; }
+.beast.weak .beast-health .bar-fill { background-color: #E2404A; }
+.beast-rage { position: absolute; left: 4px; right: 4px; bottom: 10px; height: 4px; }
+.beast-rage .bar-fill { background-color: #FF8A2A; }
+.drafting .beast-row { opacity: 0; }

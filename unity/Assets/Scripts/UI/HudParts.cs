@@ -116,7 +116,7 @@ namespace Game
         {
             var me = _run.Shown;
             if (_build != _run.ShownBuild) ApplyBuild();
-            bool magazine = _run.Watching ? _run.Target.deckSize > 0 : _run.Hand != null;
+            bool magazine = _run.Watching ? Catalog.UsesR(_catalog.Character(_run.Target.charId)) : _run.Hand != null || _run.Pack != null;
             if (magazine != _magazine) _tiles[3].Key.text = _catalog.SlotKey(3, _magazine = magazine);
             for (int i = 0; i < 4; i++)
             {

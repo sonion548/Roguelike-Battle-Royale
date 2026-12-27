@@ -18,8 +18,12 @@ px = int(opt.get("px", 520))
 os.makedirs(out, exist_ok=True)
 C.reset()
 mat = C.material()
-b = TRIAL[name]()
-ob = b.mesh(mat, ao=.45, up=.12)
+if name in TRIAL:
+    b = TRIAL[name]()
+    ob = b.mesh(mat, ao=.45, up=.12)
+else:  # what he throws and builds: characters/hunt.py
+    import cards
+    ob, b = cards.build(name)
 vs = [v.co for v in ob.data.vertices]
 lo, hi = [min(v[i] for v in vs) for i in range(3)], [max(v[i] for v in vs) for i in range(3)]
 print("SIZE height %.3f length %.3f span %.3f lowest %.3f tris %d" % (hi[2], hi[1] - lo[1], hi[0] - lo[0], lo[2], sum(b.report().values())))
@@ -36,14 +40,14 @@ print("BONES IN WEIGHTS", sorted(bones), "ARMATURES IN FILE", len(bpy.data.armat
 if "save" in opt:
     os.makedirs(os.path.dirname(opt["save"]), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(opt["save"]), compress=True)
-g = kit.box(8, 8, .02, 0).move(0, 0, -.011)
+g = kit.box(8, 8, .02, 0).move(0, 0, min(0, lo[2] - .12) - .011)
 me = bpy.data.meshes.new("F")
 me.from_pydata(g.v, [], g.f)
 bpy.context.scene.collection.objects.link(bpy.data.objects.new("F", me))
 stage.lights()
 bpy.context.scene.render.threads = 2
 stage.setup_render(px, px, int(opt.get("n", 14)))
-c = V((0, (lo[1] + hi[1]) / 2, hi[2] / 2))
+c = V((0, (lo[1] + hi[1]) / 2, (min(0, lo[2]) + hi[2]) / 2))
 w = max(hi[0] - lo[0], hi[1] - lo[1]) * 1.06
 r = 9
 if "cam" in opt:  # cam=y,z,width: the same camera for two versions

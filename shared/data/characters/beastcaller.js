@@ -1,5 +1,4 @@
 // The Beastcaller: hardly fights himself, his beasts do. Where do they stand, and who gets to him? Design: docs/design/beastcaller.md.
-// NOT PLAYABLE YET (ids.js, COMING_IDS): mastery, models, icons and HUD are steps 4 and 5.
 // Vocabulary: see the comment at the top of server/game/abilities.js. `pack` = the animal an ability brings along from the start, `beast` in an
 // upgrade = the one it recruits (shared/data/beasts.js holds what each does; the numbers in the texts here must match it).
 // Of the 96 upgrades 76 are animals (and two are birds of Hawk Whistle). Both abilities of a slot recruit the same ones; the rest change what the whole pack does.
@@ -9,13 +8,12 @@ const up = (id, name, desc, mods) => ({ id, name, desc, mods });
 export default {
   id: 'beastcaller', name: 'Beastcaller', title: 'The Antlered One', desc: 'He points. They do the rest.',
   hp: 162, speed: 7.2, damage: 8.5,
-  todo: ['mastery', 'models'],
   abilities: [
     [
       {
         id: 'beastcaller_point', name: 'Point', slot: 0, cd: 0.55, charges: 1, kind: 'point', pack: 'scrub_hound',
         desc: 'Click to send the next beast at the enemy or place you point at; hold to send them all. Your Scrub Hound bites twice a second for 60% damage and hangs on to its prey: 30% slower for 0.8s. You throw a bone yourself for 25% damage.',
-        params: { projectile: 'rock', dmg: 0.25, speed: 48, range: 36, r: 0.25, lock: 0.12 },
+        params: { projectile: 'beast_bone', dmg: 0.25, speed: 48, range: 36, r: 0.25, lock: 0.12 },
         upgrades: {
           1: [
             up('boar', 'Bristle Boar', 'A boar joins your pack for good. Every 6s it charges up to 11m: 110% damage, and it throws the enemy back about 2m. In between it bites for 50%.', { beast: 'bristle_boar' }),
@@ -43,7 +41,7 @@ export default {
         id: 'beastcaller_hawk', name: 'Hawk Whistle', slot: 0, cd: 0.9, charges: 1, kind: 'point', unlock: 'beastcaller_ach0',
         desc: 'A hawk dives at the enemy you point at, over everybody in between, for 80% damage and beats its wings in their face: 40% slower for 1.2s. On its way back it does the same to all it meets, for half the damage. It cannot be killed, and in a Stampede it flies ahead down the middle for 120%. You have no hound; beasts you recruit are sent as with Point.',
         onHit: [{ do: 'status', id: 'chill', dur: 1.2, power: 0.4 }],
-        params: { projectile: 'dove', dmg: 0.8, speed: 36, range: 34, r: 0.45, homing: 5, seek: 'aim', returns: true, returnMul: 0.5, dives: true, lock: 0.2 },
+        params: { projectile: 'hawk', dmg: 0.8, speed: 36, range: 34, r: 0.45, homing: 5, seek: 'aim', returns: true, returnMul: 0.5, dives: true, lock: 0.2 },
         upgrades: {
           1: [
             up('boar', 'Bristle Boar', 'A boar joins your pack for good. Every 6s it charges up to 11m: 110% damage, and it throws the enemy back about 2m. In between it bites for 50%.', { beast: 'bristle_boar' }),
@@ -63,7 +61,7 @@ export default {
           4: [
             up('storm', 'Storm Griffin', 'A mythical griffin joins your pack for good. Every 5s it leaps up to 16m, and lightning strikes where it lands: 225% damage within 3.5m. In between it bites for 80%.', { beast: 'storm_griffin' }),
             up('hydra', 'Three-Headed Hydra', 'A mythical hydra joins your pack for good. It bites up to three enemies at once for 110% each and has twice your health.', { beast: 'hydra' }),
-            up('eagle', 'Storm Eagle', 'Every 4th whistle calls a mythical eagle in place of the hawk: 320% damage to everyone within 3m of the enemy it dives at.', { set: { finisher: { every: 4, set: { projectile: 'dove', splash: 3, r: 0.8 }, mul: { dmg: 4 } } } }),
+            up('eagle', 'Storm Eagle', 'Every 4th whistle calls a mythical eagle in place of the hawk: 320% damage to everyone within 3m of the enemy it dives at.', { set: { finisher: { every: 4, set: { projectile: 'storm_eagle', splash: 3, r: 0.8 }, mul: { dmg: 4 } } } }),
           ],
         },
       },
@@ -211,7 +209,7 @@ export default {
       {
         id: 'beastcaller_den', name: 'The Den', slot: 3, cd: 28, charges: 1, kind: 'den', unlock: 'beastcaller_ach3',
         desc: 'A den for 9s. Fallen beasts of your pack return from it at once with 40% of their health, those that fall while it stands after 4s. Once the den is gone or torn down, beasts take their usual 12s again. Beasts within 12m of it heal 6% of their health per second and bite 10% harder. Enemies can tear it down.',
-        params: { deploy: 'repair_beacon', range: 6, hp: 1.1, dur: 9, max: 1, radius: 0.9, height: 1.4, revive: 4, half: 0.4, mend: 0.06, wild: 0.1, denR: 12, lock: 0.3 },
+        params: { deploy: 'beast_den', range: 6, hp: 1.1, dur: 9, max: 1, radius: 0.9, height: 1.4, revive: 4, half: 0.4, mend: 0.06, wild: 0.1, denR: 12, lock: 0.3 },
         upgrades: {
           1: [
             up('aurochs', 'Wild Aurochs', 'A wild aurochs lives in the den. It attacks everyone who comes near: 70% damage every second, and each blow pushes them away.', { beast: 'wild_aurochs' }),
@@ -237,4 +235,8 @@ export default {
       },
     ],
   ],
+  mastery: {
+    id: 'beastcaller_mastery', name: 'True Form',
+    desc: 'Your attack beasts gain rage when they bite and when they are hurt. At full rage a beast takes its true form for 8s: larger, with 50% more health and 40% more damage, and it strikes up to 4 enemies at once. One beast at a time.',
+  },
 };

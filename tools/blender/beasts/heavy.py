@@ -451,12 +451,13 @@ def plate_head(b, SKIN, BACK, PALE):
 def sun_manticore(true=False):
     """The one idea: its mane is the sun. Three wreaths of flat rays burn round the face, and the last one glows in the sting above its back."""
     COAT, DARK, PALE = "thatch", "scale_red", "cloth_cream"
+    import kit
     RAY = ("cloth_crimson", "cloth_orange", "petal_yellow")
     F = Flesh("sun_manticore")
     F.mass([(0, .56, .87, .135, .140), (0, .38, .87, .180, .175), (0, .08, .85, .178, .185), (0, -.20, .86, .225, .250), (0, -.36, .92, .185, .225)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
     F.mass([(0, -.32, .96, .170, .200), (0, -.46, 1.10, .150, .165), (0, -.54, 1.18, .140, .145)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
     F.mass([(.155, .46, .88, .070, .085), (.170, .38, .76, .075, .115)], "Hips", .06)
-    F.mass([(0, .58, .93, .060, .060), (0, .70, .96, .056, .056)], ["Hips", "Tail1"], .04)
+    F.mass([(0, .50, .91, .100, .098), (0, .60, .935, .088, .088), (0, .72, .965, .074, .074)], ["Hips", {"Hips": .8, "Tail1": .2}, {"Hips": .5, "Tail1": .5}], .04)
     tips = legs(F, "sun_manticore")
     F.skin(1600, cell=.0120, dense=lambda P: np.where(P[:, 2] < .13, .7, np.where((np.abs(P[:, 0]) > .08) & (P[:, 2] < .50), .5, 0)))
     F.zone("belly", lambda P: np.minimum(.75 + ragged(P, .02) - P[:, 2], .12 - np.abs(P[:, 0])))
@@ -477,9 +478,13 @@ def sun_manticore(true=False):
     # the tail of a scorpion: beads of armour that rise over the back, each one tucked under the next
     P = [V(p) for p in ((0, .70, .96), (0, .84, 1.01), (0, .96, 1.13), (0, 1.02, 1.29), (0, 1.02, 1.46), (0, .95, 1.62), (0, .82, 1.72), (0, .67, 1.73))]
     P = [V((0, .60 + (p.y - .60) * 1.45, .94 + (p.z - .94) * 1.45)) for p in P]
+
+    def root(p):  # the first bead bends with the rump, so that nothing opens when the tail strikes
+        k = max(0, min(1, (p[1] - .62) / .26))
+        return {"Hips": 1 - k, "Tail1": k}
     for i, (p, q) in enumerate(zip(P, P[1:])):
-        r = (.066, .070, .072, .072, .070, .066, .060)[i]
-        w = {"Tail1": 1} if i < 2 else {"Tail2": 1}  # the joint is exactly where the third bead begins
+        r = (.082, .076, .072, .072, .070, .066, .060)[i]
+        w = root if i < 2 else {"Tail2": 1}  # the joint is exactly where the third bead begins
         d = q - p
         b.add(sweep([p - d * .10, p + d * .15, p + d * .62, p + d * 1.02], [r * .62, r, r * 1.08, r * .66], n=8), DARK, w, shade=.50, angle=24, grad=("z", -.06, .08), name="tail")
         b.add(sweep([p + d * .56, p + d * .70, p + d * .84], [r * 1.09, r * 1.17, r * .98], n=8), "gold", w, shade=.50, angle=24, name="tail")
@@ -499,6 +504,8 @@ def sun_manticore(true=False):
     for ring, (back, r0, L, W, n_, lean, col) in enumerate(((.115, .085, .46, .150, 15, .52, RAY[0]), (.050, .090, .37, .125, 15, .34, RAY[1]), (-.010, .100, .26, .095, 13, .16, RAY[2]))):
         for i in range(n_):
             a = TAU * (i + (.5 if ring % 2 else 0)) / n_
+            if S(a) < -.01:  # the left half, and its mirror image
+                continue
             o = V((1, 0, 0)) * S(a) + up * C(a)
             k = (1.0 if i % 2 == 0 else .80) * (1 - .16 * max(0, -C(a)))
             low = max(0, -C(a))  # below, the rays lie on the chest instead of diving into it
@@ -507,8 +514,12 @@ def sun_manticore(true=False):
             f = ax.cross(o)
             m = p + d * L * k * .55
             pts = [p, p + d * L * k * .28, m, p + d * L * k * .80 + f * .02]
-            b.add(sweep(pts, [(W * .36, .026), (W * .50, .026), (W * .42, .020), (W * .24, .014)], n=4, up=tuple(ax)), col, "Neck", shade=.46 + .06 * (i % 2), angle=16, name="tail")
-            b.add(sweep([pts[3] - d * .004, p + d * L * k + f * .045], [(W * .245, .0145), (.001, .001)], n=4, up=tuple(ax)), ("cloth_orange", "petal_yellow", "e_gold")[ring], "Neck", shade=.50, angle=16, name="tail")
+            g = sweep(pts + [p + d * L * k + f * .045], [(W * .36, .026), (W * .50, .026), (W * .42, .020), (W * .24, .014), (.001, .001)], n=4, up=tuple(ax))
+            tip = [q for q in g.f if any((g.v[j] - pts[3]).dot(d) > L * k * .08 for j in q)]  # one piece in two colours
+            for s in (1, -1) if S(a) > .01 else (1,):
+                v = [V((s * q.x, q.y, q.z)) for q in g.v]
+                for fs, c_, sh in (([q for q in g.f if q not in tip], col, .46 + .06 * (i % 2)), (tip, ("cloth_orange", "petal_yellow", "e_gold")[ring], .50)):
+                    b.add(kit.Geo(v, [tuple(q)[::s] for q in fs]), c_, "Neck", shade=sh, angle=16, name="tail")
     lion_head(b, COAT, DARK, PALE)
     grow(b, ("Head", "Jaw"), (0, -.54, 1.18), 1.16)
     even(b, .03)

@@ -67,6 +67,10 @@ namespace Game
             { "chip", new ProjectileLook(ProjectileShape.Ball, 0.34f, Palette.Blood, 0.14f, Puff.Glow, 8f) },
             { "crown", new ProjectileLook(ProjectileShape.Upright, 0.5f, Palette.Gold, 0.2f, Puff.Spark, 20f, 200f) },
             { "dove", new ProjectileLook(ProjectileShape.Upright, 0.7f, Palette.Bone, 0.1f, Puff.Glow, 10f) },
+            // Beastcaller. The bone turns over and over; hawk and eagle look where they fly.
+            { "beast_bone", new ProjectileLook(ProjectileShape.Dart, 0.55f, Palette.Bone, 0.12f, Puff.Glow, 6f, 760f) },
+            { "hawk", new ProjectileLook(ProjectileShape.Dart, 1.25f, Palette.Bone, 0.14f, Puff.Glow, 8f) },
+            { "storm_eagle", new ProjectileLook(ProjectileShape.Dart, 2.6f, Palette.Shock, 0.5f, Puff.Spark, 45f) },
             { "frost_shard", new ProjectileLook(ProjectileShape.Dart, 0.8f, Palette.Frost, 0.16f, Puff.Glow, 16f) },
         };
 

@@ -1,9 +1,9 @@
 // Id lists. Snapshots send the INDEX into these arrays (SNAP.DEF), so only ever append to them.
 
-export const CHAR_IDS = ['warden', 'kestrel', 'cinder', 'rivet', 'nyx', 'maren', 'blackjack'];
+export const CHAR_IDS = ['warden', 'kestrel', 'cinder', 'rivet', 'nyx', 'maren', 'blackjack', 'beastcaller'];
 
 // Characters the simulation knows but nobody can pick yet: not in menus, bots or accounts. When one is finished its name moves up.
-export const COMING_IDS = ['beastcaller'];
+export const COMING_IDS = [];
 
 export const MONSTER_IDS = ['gloop', 'stalker', 'spitter', 'wisp', 'golem', 'warlord'];
 
@@ -24,6 +24,7 @@ export const PROJECTILE_IDS = [
   'wisp_flame', 'seeker', 'spark', 'frost_shard',
   // Blackjack. Cards: one look per suit; SNAP.BARRIER = tier of the card (0 starting card, 1-4, 5 = golden edge)
   'card_spade', 'card_heart', 'card_club', 'card_diamond', 'card_crown', 'card_joker', 'dice', 'coin', 'chip', 'crown', 'dove',
+  'beast_bone', 'hawk', 'storm_eagle', // Beastcaller
 ];
 
 // Looks of ground areas (`zone`). In snapshots SIZE = radius, ANIM 0 = telegraph / arming, 1 = active,
@@ -36,6 +37,7 @@ export const ZONE_IDS = [
 // Looks of placed or summoned objects (`deploy`).
 export const DEPLOY_IDS = [
   'turret', 'drone', 'mine', 'snare', 'repair_beacon', 'banner', 'decoy', 'flame_totem', 'tide_spring', 'rampart', 'bandit',
+  'beast_den', // Beastcaller
   'shadow', // Nyx: a dark double of herself, stands and moves on the ground; ANIM.SEQ counts its cuts and throws
 ];
 
@@ -49,6 +51,8 @@ export const FX_IDS = [
   'telegraph_line', 'telegraph_cone', 'warn', 'interrupt', 'chest_open', 'frost_ring', 'blood', 'flare', 'clank', 'freeze_shots',
   // Blackjack, see protocol.js
   'shuffle', 'hand', 'joker', 'finale', 'twentyone', 'dice', 'dice_small', 'jackpot', 'coin', 'trick', 'reel', 'count', 'stand', 'bust', 'deal',
+  'beast_true', // Beastcaller: a = the beast that takes its true form, v = radius
+  'beast_call', 'hawk_cry', 'stampede', // Beastcaller, sounds: he whistles them back, the hawk or eagle takes off, the herd runs
 ];
 
 // Blackjack's playing cards. SNAP sends the position in this list + 1: the card on top of his deck (players) and the card

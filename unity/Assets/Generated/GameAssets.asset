@@ -714,6 +714,13 @@ MonoBehaviour:
     animated: 0
     upperLayer: 0
   - group: deploy
+    id: beast_den
+    prefab: {fileID: 1251471296360221804, guid: f065fcc6f82f6a8d584912410304935d, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: deploy
     id: decoy
     prefab: {fileID: 6914989776507402670, guid: 07295b4f31f77f0e090da772fb462e34, type: 3}
     mesh: {fileID: 0}
@@ -2569,6 +2576,13 @@ MonoBehaviour:
     animated: 0
     upperLayer: 0
   - group: projectiles
+    id: beast_bone
+    prefab: {fileID: 9164898111650142044, guid: e808c416c53049eaeb7e4e0084c9b691, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: projectiles
     id: bolt
     prefab: {fileID: 5413985771761933043, guid: d92e8fb35236f562bb2ce2adef7a654b, type: 3}
     mesh: {fileID: 0}
@@ -2667,6 +2681,13 @@ MonoBehaviour:
     animated: 0
     upperLayer: 0
   - group: projectiles
+    id: hawk
+    prefab: {fileID: 2710694951349399469, guid: ca62779705ff2eba9b86dfc2355744f1, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: projectiles
     id: rock_shard
     prefab: {fileID: 2917906238468900447, guid: c7452d7f28005e805867d41d3ab13cbf, type: 3}
     mesh: {fileID: 0}
@@ -2683,6 +2704,13 @@ MonoBehaviour:
   - group: projectiles
     id: spit_glob
     prefab: {fileID: 6763554564033303975, guid: 9fa1b686fd22ab3f7a34d60a96d94ccd, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: projectiles
+    id: storm_eagle
+    prefab: {fileID: 2861083334736134381, guid: 9eecf841409b9072b82812c93964899e, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 0
@@ -3003,6 +3031,12 @@ MonoBehaviour:
     animated: 0
     upperLayer: 0
   sounds:
+  - sfx: Bark
+    takes:
+    - {fileID: 8300000, guid: 15de68c4b4a46d4a3bbd007db62f6c86, type: 3}
+    - {fileID: 8300000, guid: 74671531472e3c50cb87bc4d4ed91cb8, type: 3}
+    - {fileID: 8300000, guid: 5912ab314d1b0790e9621f68955a8510, type: 3}
+    - {fileID: 8300000, guid: e6a9c23cecd6e5f4da576904b0260248, type: 3}
   - sfx: Beam
     takes:
     - {fileID: 8300000, guid: deaee017cbb4720deb0cfd6268f82c7b, type: 3}
@@ -3102,6 +3136,11 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 7a7c82d33a9f7ffb5a93835246fd21a7, type: 3}
     - {fileID: 8300000, guid: e7a3c710311e6410f830155ee7904590, type: 3}
     - {fileID: 8300000, guid: 0ed6b19e9a7436fd1bc6542bebc93fb1, type: 3}
+  - sfx: HawkCry
+    takes:
+    - {fileID: 8300000, guid: b07687327be44ff99bf783c6fc87f8be, type: 3}
+    - {fileID: 8300000, guid: a8a1f2b0eac639632be1ff9924446290, type: 3}
+    - {fileID: 8300000, guid: 6a4feaa714115f7d38f8e96b649c1ad8, type: 3}
   - sfx: Heal
     takes:
     - {fileID: 8300000, guid: d4685b92dd2de2ced8d01957da97002f, type: 3}
@@ -3111,6 +3150,10 @@ MonoBehaviour:
     - {fileID: 8300000, guid: ee9c9068ca122df6eb90adf6b06fc087, type: 3}
     - {fileID: 8300000, guid: d560280b0ae83ae43bdef81f721ec2ee, type: 3}
     - {fileID: 8300000, guid: 152ac3e48b3f8bc19a764d29d49887b1, type: 3}
+  - sfx: Hooves
+    takes:
+    - {fileID: 8300000, guid: 09717a08cd167affcbb070db32e0f6e3, type: 3}
+    - {fileID: 8300000, guid: 9e58cc68d6db1a24ea00a77c43012218, type: 3}
   - sfx: Hurt
     takes:
     - {fileID: 8300000, guid: 95e8df0bdce830b6ba749da5c9f94358, type: 3}
@@ -3179,6 +3222,12 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 9087fa2cde14aa0bfa2dcfa5f9938428, type: 3}
     - {fileID: 8300000, guid: fe67e9b385df9d9d6a32a05695a6d46a, type: 3}
     - {fileID: 8300000, guid: 1795cae61ca598875a15aac4b05e8718, type: 3}
+  - sfx: Snarl
+    takes:
+    - {fileID: 8300000, guid: 43e232368edb62c22b5bc4b3f11ae7aa, type: 3}
+    - {fileID: 8300000, guid: ae86650d5f64689c2999b3793b4a218c, type: 3}
+    - {fileID: 8300000, guid: 364906ba41eda205a8e229b17f628f64, type: 3}
+    - {fileID: 8300000, guid: 7c16499ef98d84fe28950256fc40862e, type: 3}
   - sfx: StepSand
     takes:
     - {fileID: 8300000, guid: 28caf6c4f7773c37a9b03266c52bba05, type: 3}
@@ -3215,6 +3264,10 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 212337b0b940b12aeac9a39d69554673, type: 3}
     - {fileID: 8300000, guid: ac21515af25e05fd78dc282d4aaff57c, type: 3}
     - {fileID: 8300000, guid: 7c321dacf2ed0f29387dad656ad886e6, type: 3}
+  - sfx: TrueForm
+    takes:
+    - {fileID: 8300000, guid: c1bd8b8a4b26d910c83c2166dbdfef4c, type: 3}
+    - {fileID: 8300000, guid: 50eb0faad21e29040964e60b5f65e438, type: 3}
   - sfx: UiBack
     takes:
     - {fileID: 8300000, guid: 7b454ed2286f1f930bc5319b943fc339, type: 3}
@@ -3240,6 +3293,11 @@ MonoBehaviour:
     - {fileID: 8300000, guid: d878e0b6401aef440b2886c9020db682, type: 3}
     - {fileID: 8300000, guid: f48064732297106809416ae54352a382, type: 3}
     - {fileID: 8300000, guid: c04593f20a0fc72aba6741cc859fef53, type: 3}
+  - sfx: Whistle
+    takes:
+    - {fileID: 8300000, guid: f00d16ca727dd2b749243b9b9e25bb84, type: 3}
+    - {fileID: 8300000, guid: 95218faeec4797ff79c2ffcdb71014e4, type: 3}
+    - {fileID: 8300000, guid: 038b1046a7f6ae054ae60557ce3fc533, type: 3}
   - sfx: WindLoop
     takes:
     - {fileID: 8300000, guid: fd25280df914e359dbad6faf248c0083, type: 3}

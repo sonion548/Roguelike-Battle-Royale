@@ -22,6 +22,7 @@ namespace Game
             Row(play, "Mouse sensitivity", 0.1f, 3f, s.Sensitivity, s.SetSensitivity, v => v.ToString("0.00"));
             Switch(play, "Invert vertical look", s.InvertY, s.SetInvertY);
             Row(play, "Screen shake", 0f, 1f, s.Shake, s.SetShake, Ui.Percent);
+            Switch(play, "Beastcaller: keep the chosen beast", s.KeepBeast, s.SetKeepBeast);
             Switch(play, "Reduce flashes", s.ReduceFlashes, s.SetReduceFlashes);
 
             var media = Ui.Box(this, "column settings-column");
@@ -53,6 +54,7 @@ namespace Game
         {
             ("W A S D", "Move"), ("Space", "Jump"), ("Left mouse button", "Main attack"), ("Right mouse button", "Second ability"),
             ("Shift", "Movement ability"), ("R", "Special ability"), ("F, and R reloads", "Special, Blackjack"),
+            ("F, and R calls back", "Special, Beastcaller"), ("Mouse wheel", "Choose a beast"),
             ("E", "Open, take, revive"), ("1 2 3", "Choose a card"), ("Tab", "Players or bracket"), ("Esc", "Menu"),
         };
 

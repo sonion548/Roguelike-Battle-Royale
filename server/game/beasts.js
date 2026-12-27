@@ -38,7 +38,7 @@ export function newPack(p) {
 export function recruit(p, id, slot, key = '') {
   if (!p.pack) p.pack = { members: [], light: null, stay: false, held: 0, sent: '', frenzy: 0, frenzyT: -9, watchT: 0, freshT: 0 };
   const { role } = BEASTS[id];
-  const q = { id, slot, key, guest: role === 'wild' || (role !== 'attack' && /:/.test(key)), unit: null, back: 0, since: 0 };
+  const q = { id, slot, key, guest: role === 'wild' || (role !== 'attack' && /:/.test(key)), unit: null, back: 0, since: 0, rage: 0 };
   p.pack.members.push(q);
   return q;
 }
@@ -136,7 +136,7 @@ export function recall(m, p) {
   let n = 0;
   // (one that shelters or carries somebody finishes that first)
   for (const q of p.pack.members) if (q.unit && q.unit.order !== GUARD && q.unit.order !== CARRY && !q.guest) order(m, q.unit, HEEL), (q.unit.calledT = m.time + 1.5), n++;
-  if (n) m.fx('buff', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 1);
+  if (n) m.fx('buff', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 1), m.fx('beast_call', p.id, p.x, p.y + 1.6, p.z, p.x, p.y + 1.6, p.z, 1);
   const { fresh } = p.specs[2].P;
   if (n && fresh && m.time >= p.pack.freshT) {
     p.pack.freshT = m.time + 6;
@@ -203,7 +203,7 @@ export function spawn(m, p, q, i, at = null) {
     id: m.newId(), isBeast: true, def, defIdx: BEAST_IDS.indexOf(q.id), owner: p, member: q, team: p.team, fight: p.fight, life: LIFE.ALIVE,
     hp: 1, maxHp: 0, share: def.hp, barrier: 0, armor: 0, mass: def.mass, cc: 1, radius: def.radius, height: def.height, yaw: p.yaw, grounded: true, dead: false, deadT: 0,
     order: HEEL, job: null, prey: null, post: null, seenT: 0, idleT: 0, calledT: 0, thinkT: m.rng.next() * THINK, atkT: 0.3, place: i, side: 1, sideT: 0, stuckT: 0, farT: 0,
-    lastHurt: -99, foe: null, foeT: -99, bitT: -9, rushT: m.time + 1, trail: 0, home: null, anim: 0, animT: 0, animSeq: 0, stamp: 0, stormT: 0, kills: 0,
+    lastHurt: -99, foe: null, foeT: -99, bitT: -9, rushT: m.time + 1, trail: 0, home: null, trueT: 0, hp0: 0, anim: 0, animT: 0, animSeq: 0, stamp: 0, stormT: 0, kills: 0,
   });
   initStatuses(b);
   fit(b);
@@ -219,22 +219,51 @@ export function leave(m, b) {
   b.member.unit = null;
   m.fx('land', b.id, b.x, b.y, b.z, b.x, b.y, b.z, 1);
 }
+// ---- True Form (mastery) ----
+const TRUTH = RULES.truth;
+export const isTrue = (b) => b.trueT > 0;
+const rages = (b) => b.owner.mastery && b.def.role === 'attack';
+function enrage(b, v) {
+  if (rages(b) && !isTrue(b)) b.member.rage = Math.min(1, b.member.rage + v);
+}
+function truth(m, b, dt) {
+  if (!rages(b)) return;
+  if (b.hp < b.hp0) enrage(b, ((b.hp0 - b.hp) / b.maxHp) * TRUTH.hurt);
+  if (isTrue(b)) {
+    if ((b.trueT -= dt) > 0) return;
+    b.trueT = 0;
+    reshape(b);
+    m.fx('land', b.id, b.x, b.y, b.z, b.x, b.y, b.z, 1.5);
+  } else if (b.member.rage >= 1 && b.prey && !m.frozen && !b.owner.pack.members.some((q) => q.unit && isTrue(q.unit))) {
+    b.member.rage = 0;
+    b.trueT = TRUTH.dur;
+    reshape(b);
+    m.fx('beast_true', b.id, b.x, b.y, b.z, b.x, b.y, b.z, 3);
+  }
+}
+function reshape(b) {
+  const k = isTrue(b) ? TRUTH.wide : 1;
+  b.radius = b.def.radius * k;
+  b.height = b.def.height * k;
+  fit(b);
+}
 // Alpha: the Scrub Hound leads.
 const leads = (b) => b.member.key === '0' && b.owner.specs[0].P.alpha > 0;
 // Its health follows his; the share it has left stays.
 function fit(b) {
-  const max = Math.round(b.owner.maxHp * b.share * (leads(b) ? 1.6 : 1));
+  const max = Math.round(b.owner.maxHp * b.share * (leads(b) ? 1.6 : 1) * (isTrue(b) ? TRUTH.hp : 1));
   if (max === b.maxHp) return;
   b.hp = b.maxHp ? (b.hp / b.maxHp) * max : max;
   b.maxHp = max;
 }
-// Where it walks at his heel: two by two behind him.
+// Where it walks at his heel: left and right of him, the later ones further out and back. Never behind him: there is the camera.
 function place(p, i) {
-  const back = 2 + Math.floor(i / 2) * 1.5;
-  const side = (i % 2 ? -1 : 1) * 1.3;
+  const back = 0.3 + Math.floor(i / 2) * 1.2;
+  const side = (i % 2 ? -1 : 1) * (2.1 + Math.floor(i / 2) * 1.1);
   const s = Math.sin(p.yaw);
   const c = Math.cos(p.yaw);
-  return [p.x - s * back + c * side, p.z - c * back - s * side];
+  // (a little ahead of a runner, or it would always trail him by a second)
+  return [p.x - s * back + c * side + p.vx * 0.3, p.z - c * back - s * side + p.vz * 0.3];
 }
 
 export function beastFell(m, b, src) {
@@ -266,7 +295,7 @@ export function dropPack(p) {
   for (const q of p.pack.members) {
     if (q.unit) q.unit.dead = true, (q.unit.deadT = 9);
     q.unit = null;
-    q.back = q.since = 0;
+    q.back = q.since = q.rage = 0;
   }
 }
 
@@ -318,7 +347,9 @@ export function updateBeasts(m, dt) {
     if (!p.pack) continue;
     if (p.life === LIFE.DEAD || p.left) dropPack(p);
     else if (!p.dropping) {
-      p.pack.den = m.deploys.find((d) => !d.dead && d.owner === p && d.P.denR > 0) || null;
+      const dens = m.deploys.filter((d) => !d.dead && d.owner === p && d.P.denR > 0);
+      p.pack.den = dens.find((d) => !d.c.echo) || dens[0] || null;
+      p.pack.dens = dens; // (with an Echo Bell there are two)
       fill(m, p);
       denGuests(m, p, dt);
       watch(m, p);
@@ -337,10 +368,12 @@ export function updateBeasts(m, dt) {
     fit(b);
     if (b.sm) tickStatuses(m, b, dt);
     if (!b.dead) act(m, b, dt);
+    if (!b.dead) truth(m, b, dt);
+    b.hp0 = b.hp;
     if (b.dead || m.frozen) continue;
     if (b.def.attack?.ambush && !(b.sm & M_STEALTH) && m.time - Math.max(b.bitT, b.lastHurt) > 4) applyStatus(m, b, 'stealth', 1e6, 0, b.owner);
-    const den = b.owner.pack.den;
-    if (den && far(b, den) < den.P.denR) b.hp = Math.min(b.maxHp, b.hp + b.maxHp * den.P.mend * dt);
+    const den = denOf(b);
+    if (den) b.hp = Math.min(b.maxHp, b.hp + b.maxHp * den.mend * dt);
     if (m.time - b.lastHurt > 6 && b.hp < b.maxHp) b.hp = Math.min(b.maxHp, b.hp + b.maxHp * RULES.heal * dt);
     if ((b.stormT += dt) >= 1) {
       b.stormT -= 1;
@@ -436,6 +469,8 @@ function act(m, b, dt) {
     tz += Math.cos(a) * stop;
     stop = 0.3;
   }
+  // Something beside his path stops it: for a moment it runs in his track, where the way is free.
+  if (b.order === HEEL && !b.prey && (b.stuckT > 0.1 || b.sideT > 0 || far(b, p) > 5)) (tx = p.x - Math.sin(p.yaw) * 1.6), (tz = p.z - Math.cos(p.yaw) * 1.6);
   let speed = b.def.speed;
   let ex = tx - b.x;
   let ez = tz - b.z;
@@ -599,14 +634,20 @@ export function setFrenzy(m, p, v, dur) {
 }
 const frenzy = (m, p) => (p.pack.frenzyT > m.time ? p.pack.frenzy : 0);
 const denOf = (b) => {
-  const { den } = b.owner.pack;
-  return den && !den.dead && far(b, den) < den.P.denR ? den.P : null;
+  let sum = null; // what all dens near it do together; the one an Echo Bell plants does its share
+  for (const den of b.owner.pack.dens || []) {
+    if (den.dead || far(b, den) >= den.P.denR) continue;
+    const k = den.c.echo ? den.c.mul : 1;
+    sum ||= { wild: 0, howl: 0, milk: 0, mend: 0 };
+    for (const q in sum) sum[q] += (den.P[q] || 0) * k;
+  }
+  return sum;
 };
 // How much harder a blow of this beast is.
 function fury(m, b, u) {
   const P = b.owner.specs[0].P;
   const den = denOf(b);
-  return (1 + (den ? den.wild : 0)) * (P.scent && u && u.hp < u.maxHp * 0.5 ? 1 + P.scent : 1) * (leads(b) ? 1.5 : 1);
+  return (1 + (den ? den.wild : 0)) * (P.scent && u && u.hp < u.maxHp * 0.5 ? 1 + P.scent : 1) * (leads(b) ? 1.5 : 1) * (isTrue(b) ? TRUTH.dmg : 1);
 }
 // ... and how much faster it bites.
 function haste(m, b) {
@@ -624,7 +665,7 @@ export function biteCtx(b, P = paramsOf(b.def.attack || NONE)) {
   const p = b.owner;
   return { p, spec: p.specs[b.member.slot], P, slot: b.member.slot, mul: 1, depth: 0, ox: b.x, oy: b.y + b.height * 0.7, oz: b.z, dx: Math.sin(b.yaw), dy: 0, dz: Math.cos(b.yaw), ax: 0, ay: 0, az: 0, deploy: b, from: b, cast: {} };
 }
-const inReach = (b, u, A) => far(b, u) <= b.radius + u.radius + A.reach && Math.abs(u.y - b.y) <= 1.8;
+const inReach = (b, u, A) => far(b, u) <= b.radius + u.radius + A.reach + (isTrue(b) ? TRUTH.reach : 0) && Math.abs(u.y - b.y) <= 1.8;
 function bite(m, b, u) {
   const A = b.def.attack;
   if (b.atkT > 0 || !inReach(b, u, A)) return;
@@ -634,6 +675,7 @@ function bite(m, b, u) {
   b.anim = 4;
   b.animSeq++;
   b.animT = Math.min(0.4, every);
+  enrage(b, A.every * TRUTH.bite); // (a faster bite gives rage faster)
   let dmg = A.dmg * fury(m, b, u);
   if (A.ambush && b.sm & M_STEALTH) {
     clearStatus(b, 'stealth');
@@ -648,11 +690,12 @@ function bite(m, b, u) {
     if (den && den.milk && got > 0) healUnit(m, b.owner, got * den.milk, b.owner, 3);
   };
   strike(u);
-  if (!A.jaws) return;
+  const jaws = Math.max(A.jaws || 1, isTrue(b) ? TRUTH.jaws : 1);
+  if (jaws < 2) return;
   const buf = m.grab();
-  m.query(b.x, b.z, b.radius + A.reach + 1.5, buf);
+  m.query(b.x, b.z, b.radius + A.reach + 2.1, buf);
   let n = 1;
-  for (const q of buf) if (n < A.jaws && q !== u && fair(m, b, q) && inReach(b, q, A)) n++, strike(q);
+  for (const q of buf) if (n < jaws && q !== u && fair(m, b, q) && inReach(b, q, A)) n++, strike(q);
   m.free(buf);
 }
 
@@ -664,7 +707,7 @@ export function sendPack(m, p) {
   const list = k.members;
   const msg = {
     t: 'pack', beasts: list.map((b) => b.id), units: list.map((b) => (b.unit ? b.unit.id : 0)), hp: list.map((b) => (b.unit ? Math.max(1, Math.ceil(b.unit.hp)) : 0)), maxHp: list.map((b) => (b.unit ? b.unit.maxHp : 0)),
-    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), light: q ? list.indexOf(q) : -1, stay: k.stay,
+    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), rage: p.mastery ? list.map((b) => (b.unit && isTrue(b.unit) ? 21 : Math.floor(b.rage * 20))) : [], light: q ? list.indexOf(q) : -1, stay: k.stay,
   };
   const key = JSON.stringify(msg);
   if (key === k.sent) return;

@@ -125,6 +125,7 @@ namespace Game
             e.Target += m => { if (Playing) _run.OnTarget(m); };
             e.Fallen += m => { if (Playing) _run.OnFallen(m); };
             e.Deck += m => { if (Playing) _run.OnDeck(m); else _pendingDeck = m; };
+            e.Pack += m => { if (Playing) _run.OnPack(m); else _pendingPack = m; };
             e.Hand += m => { if (Playing) _run.OnHand(m); else _pendingHand = m; };
             e.Result += OnResult;
             e.View += m => ApplyView(m).Forget();
@@ -144,6 +145,7 @@ namespace Game
         BuildMsg _pendingBuild;
         DeckMsg _pendingDeck;
         HandMsg _pendingHand;
+        PackMsg _pendingPack;
         ResultMsg _pendingResult;
 
         bool Playing => _run != null && _run.Loaded && !_loading;
@@ -303,6 +305,7 @@ namespace Game
             if (_pendingBuild != null) _run.OnBuild(_pendingBuild);
             if (_pendingDeck != null) _run.OnDeck(_pendingDeck);
             if (_pendingHand != null) _run.OnHand(_pendingHand);
+            if (_pendingPack != null) _run.OnPack(_pendingPack);
             if (_pendingStorm != null) _run.OnStorm(_pendingStorm);
             if (_pendingChests != null) _run.OnChests(_pendingChests);
             if (_pendingRound != null) _run.OnRound(_pendingRound);
@@ -321,6 +324,7 @@ namespace Game
             _pendingBuild = null;
             _pendingDeck = null; // or the next character would get Blackjack's cards and keys
             _pendingHand = null;
+            _pendingPack = null;
             _pendingResult = null;
         }
 

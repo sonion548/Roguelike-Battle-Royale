@@ -12,6 +12,7 @@ namespace Game
 
         public float Sensitivity { get; private set; }
         public bool InvertY { get; private set; }
+        public bool KeepBeast { get; private set; } // Beastcaller: the chosen beast stays the next one after a click
         public float Master { get; private set; }
         public float Effects { get; private set; }
         public float Music { get; private set; }
@@ -23,6 +24,7 @@ namespace Game
         {
             Sensitivity = PlayerPrefs.GetFloat("sensitivity", 1f);
             InvertY = PlayerPrefs.GetInt("invertY", 0) == 1;
+            KeepBeast = PlayerPrefs.GetInt("keepBeast", 0) == 1;
             Master = PlayerPrefs.GetFloat("volMaster", 0.8f);
             Effects = PlayerPrefs.GetFloat("volEffects", 0.9f);
             Music = PlayerPrefs.GetFloat("volMusic", 0.5f);
@@ -33,6 +35,7 @@ namespace Game
 
         public void SetSensitivity(float v) { Sensitivity = v; Save("sensitivity", v); }
         public void SetInvertY(bool v) { InvertY = v; Save("invertY", v); }
+        public void SetKeepBeast(bool v) { KeepBeast = v; Save("keepBeast", v); }
         public void SetMaster(float v) { Master = v; Save("volMaster", v); }
         public void SetEffects(float v) { Effects = v; Save("volEffects", v); }
         public void SetMusic(float v) { Music = v; Save("volMusic", v); }

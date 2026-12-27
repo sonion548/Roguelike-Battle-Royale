@@ -16,6 +16,7 @@ const FINE = {
   'kestrel_volley 1:1 3:0': 'a narrow fan comes back past fewer of the test dummies',
   'cinder_flamestep 2:2 3:2': 'the longer step lands behind the test dummies, not among them',
   'rivet_bouncer 1:0 2:0': 'it goes off at the first test dummy, not among them, so its nails reach fewer',
+  'beastcaller_ride 1:0 1:2': 'the hare carries him 7 m further, and whoever follows him leaves the quills sooner (24 seeds: 25.7 against 31.4 damage)',
 };
 // Sets in which an upgrade shows nothing on this stage, with the reason and the test that shows it instead.
 const UNSEEN = [

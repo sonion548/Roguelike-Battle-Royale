@@ -34,6 +34,7 @@ for (const char of CHAR_IDS) {
       let heal = 0;
       let hidden = 0;
       let barrier = 0;
+      let mended = 0;
       let quick = 0; // a special that only makes you faster
       let pressed = false;
       foe.maxHp = mate.maxHp = 1e6;
@@ -41,9 +42,11 @@ for (const char of CHAR_IDS) {
       mate.hp = 1e5;
       me.maxHp = 1e6;
       me.hp = 1e5;
+      if (me.pack) run(m, 0.2); // his beasts come out first
       const before = (me.rec.healing || 0);
-      run(m, 24, () => {
-        harm += Math.max(0, 1e6 - foe.hp);
+      run(m, { stampede: 4.2, den: 6 }[ability.kind] || 24, () => { // (after the stampede his beasts only bite on as always)
+        if (ability.kind !== 'den') harm += Math.max(0, 1e6 - foe.hp);
+        else for (const { unit: b } of me.pack.members) if (b) (mended += Math.max(0, b.hp - b.maxHp / 2) / b.maxHp), (b.hp = b.maxHp / 2), (b.lastHurt = m.time); // a den heals his beasts
         foe.hp = 1e6;
         put(m, foe, 5, 0);
         if (!me.dash) put(m, me, me.x, me.z, me.y);
@@ -55,7 +58,7 @@ for (const char of CHAR_IDS) {
         barrier = me.rec.barrier || 0;
       });
       heal = (me.rec.healing || 0) - before;
-      return { harm, heal, hidden, barrier, quick: harm + heal + hidden + barrier > 0 ? 0 : quick };
+      return { harm, heal, mended, hidden, barrier, quick: harm + heal + hidden + barrier > 0 ? 0 : quick };
     };
     const a = total(false);
     const b = total(true);
