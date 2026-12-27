@@ -245,7 +245,10 @@ Client: `BracketPanel.cs`, one card with four sizes in the menu. Sandbox: `?debu
 16. Mastery count and Northflank texts: done.
 
 **E. Before it is finished**
-17. **Loot, monsters, systems:** round 2 (`loot-monsters-systems-r2.json`): 30 of 38 passed. The other 8 were redone the same day (tests in `test/sim-redo.test.mjs`): duel (two items
+17. **Critic round of 27 December** (70 items, 60 passed: `characters-r8`, `items-icons-r6`, `kits-maren-r3`, `loot-monsters-systems-r6`, `server-matchmaking-r3`). Redone since, not graded
+    again: `warden_Slam`, movement check (new idea: a push gives room only in its own direction, `allowShove`; a stop fades as the client brakes), icons `cinder_phoenix:1:1` and
+    `nyx_smoke:2:2`, `river_stone`, cards spades 3, 10, J, clubs 8, 10, Q (all Queen frames). Older rounds:
+    **Loot, monsters, systems:** round 2 (`loot-monsters-systems-r2.json`): 30 of 38 passed. The other 8 were redone the same day (tests in `test/sim-redo.test.mjs`): duel (two items
     answered each other without end and could take the server down), movement check (a cheater could fly all match), loot drops, Stone Heart, Warlord, chests, levelling, spectating.
     Round 3: 6 of the 8 passed. Movement check (holding the jump key pulled honest players back to the ground) and Warlord (did not heal after killing its challengers) were redone again;
     round 4 (also the 16 achievements of Nyx, Kestrel, Rivet and Maren): 16 of 18 passed. Movement check and Nyx's Knife Edge redone once more, graded with the server batch in round 5: Knife Edge passed, movement 8.25 (head-on pushes), fixed again: this item has failed five rounds, one more grade needed.

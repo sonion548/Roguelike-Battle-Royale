@@ -255,8 +255,17 @@ export function dropLoot(m, u) {
   for (let i = 1; i < list.length; i++) if (rank(list[i]) > rank(list[best])) best = i;
   const out = [list.splice(best, 1)[0], ...list.slice(0, 2)];
   out.forEach((id, i) => {
-    const a = (i / out.length) * 6.283;
-    const at = clearSpot(m, u.x, u.z, u.x + Math.cos(a) * 1.8, u.z + Math.sin(a) * 1.8, u.y);
+    // Not on top of something that already lies there: next to a wall, or where two fell on one spot.
+    let at = null;
+    for (let k = 0; k < 9; k++) {
+      const a = (i / out.length) * 6.283 + k * 0.7;
+      const d = 1.8 + (k > 4 ? 1.2 : 0);
+      const c = clearSpot(m, u.x, u.z, u.x + Math.cos(a) * d, u.z + Math.sin(a) * d, u.y);
+      at = at || { x: c.x, z: c.z };
+      if (m.pickups.some((q) => q.left > 0 && Math.hypot(q.x - c.x, q.z - c.z) < 1)) continue;
+      at = { x: c.x, z: c.z };
+      break;
+    }
     dropItem(m, id, at.x, at.z, u.y);
   });
 }

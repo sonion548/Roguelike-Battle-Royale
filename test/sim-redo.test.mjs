@@ -11,6 +11,7 @@ import { dropLoot } from '../server/game/interact.js';
 import { spawnMonster, updateCamps } from '../server/game/monsters.js';
 import { Match } from '../server/game/match.js';
 import { botRoster } from '../server/game/pacing.js';
+import { ITEM_IDS } from '../shared/data/index.js';
 
 const solo = (human = false, seed = 3) => {
   const players = botRoster('solo', seed).map((p, i) => ({ ...p, human: human && i === 0 }));
@@ -197,4 +198,18 @@ test('an ability holds four upgrades of any tier, one of them Legendary, and a f
   rebuildSpecs(b);
   syncDeck(m, b);
   assert.equal(b.deck.all.length, n);
+});
+
+test('two players fall on the same spot: no item lies on another', () => {
+  const m = arena(['kestrel', 'maren', 'rivet'], { seed: 9 });
+  m.pickups.length = 0;
+  for (const p of m.players.slice(0, 2)) {
+    p.items.clear();
+    for (const id of ITEM_IDS.slice(0, 3)) p.items.set(id, 1);
+    put(m, p, 5, 5);
+    dropLoot(m, p);
+  }
+  const k = m.pickups;
+  assert.equal(k.length, 6);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < i; j++) assert.ok(Math.hypot(k[i].x - k[j].x, k[i].z - k[j].z) > 0.9, 'two items on one spot');
 });
