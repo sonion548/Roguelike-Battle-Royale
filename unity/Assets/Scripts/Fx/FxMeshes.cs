@@ -151,6 +151,31 @@ namespace Game
             return Solid("Rock", v.ToArray(), t);
         }
 
+        // A fan flat on the ground, 1 long: bright at its front edge, torn towards the hand.
+        public static Mesh Fan(float degrees)
+        {
+            const int n = 14, rows = 5;
+            var v = new Vector3[(n + 1) * (rows + 1)];
+            var uv = new Vector2[v.Length];
+            var t = new List<int>();
+            for (int i = 0; i <= n; i++)
+            for (int k = 0; k <= rows; k++)
+            {
+                float a = (i / (float)n - 0.5f) * degrees * Mathf.Deg2Rad, r = 0.08f + 0.92f * k / rows;
+                int at = i * (rows + 1) + k;
+                v[at] = new Vector3(Mathf.Sin(a) * r, 0.06f, Mathf.Cos(a) * r);
+                uv[at] = new Vector2(0.3f + 0.7f * i / n, k / (float)rows);
+                if (i < n && k < rows) t.AddRange(new[] { at, at + 1, at + rows + 1, at + 1, at + rows + 2, at + rows + 1 });
+            }
+            var m = New("Fan");
+            m.SetVertices(v);
+            m.SetUVs(0, uv);
+            m.SetColors(White(v.Length));
+            m.SetTriangles(t, 0);
+            m.RecalculateNormals();
+            return m;
+        }
+
         // An upright plate, 1 wide and 1 high, with its foot (or its middle) at the origin; it is turned towards the eye.
         public static Mesh Plate(float foot)
         {

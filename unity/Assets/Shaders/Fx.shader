@@ -76,11 +76,11 @@ Shader "Game/Fx"
                         float2 c = k == 0 ? float2(0, 0.1) : float2(cos(turn) * 0.46, sin(turn) * 0.26 - 0.08);
                         float2 d = (q - c) / (k == 0 ? 0.6 : 0.44 + 0.07 * sin(k * 5.1 + seed.y * 7.0));
                         half in_ = 1.0 - length(d);
-                        if (in_ > best) { best = in_; lit = d.y * 0.35 - d.x * 0.15 + q.y * 1.1; }
+                        if (in_ > best) { best = in_; lit = d.y * 0.2 - d.x * 0.08 + q.y * 1.1; }
                     }
                     half fray = GameNoise(i.uv * 9.0 + seed * 3.0) * 0.6 + GameNoise(i.uv * 19.0 - seed) * 0.4;
                     half gone = best - fray * (0.42 + 0.7 * (1.0 - i.color.a));
-                    half step1 = smoothstep(-0.08, 0.0, lit + (fray - 0.5) * 0.35), step2 = smoothstep(0.46, 0.54, lit + (fray - 0.5) * 0.35);
+                    half step1 = smoothstep(-0.35, 0.15, lit + (fray - 0.5) * 0.3), step2 = smoothstep(0.30, 0.75, lit + (fray - 0.5) * 0.3);
                     half3 rgb = i.color.rgb * _Boost * (0.55 + 0.27 * step1 + 0.36 * step2);
                     return half4(rgb, smoothstep(0.0, 0.05, gone) * saturate(i.color.a * 4.0) * 0.96);
                 }
@@ -96,8 +96,8 @@ Shader "Game/Fx"
                         float wide = 0.5 * sqrt(saturate(1.0 - up)) * saturate(0.55 + up * 2.0);
                         best = max(best, wide > 0.01 ? (1.0 - abs(x - k * (0.42 + 0.12 * up)) / wide) * saturate((1.0 - up) * 2.5) : 0);
                     }
-                    half3 rgb = lerp(half3(0.95, 0.22, 0.04), half3(1.0, 0.52, 0.06), smoothstep(0.26, 0.32, best));
-                    rgb = lerp(rgb, half3(1.0, 0.80, 0.22), smoothstep(0.60, 0.66, best));
+                    half3 rgb = lerp(half3(0.86, 0.14, 0.03), half3(1.0, 0.42, 0.04), smoothstep(0.24, 0.30, best));
+                    rgb = lerp(rgb, half3(1.0, 0.74, 0.16), smoothstep(0.70, 0.76, best));
                     return half4(rgb * _Boost, smoothstep(0.02, 0.08, best) * saturate(i.color.a * 3.0));
                 }
                 else if (_Shape > 6.5)

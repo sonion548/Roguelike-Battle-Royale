@@ -26,6 +26,7 @@ function shield(m, p, share, cap = 1) {
 }
 function nth(p, key, k) {
   const c = (p.itemCd[key] || 0) + 1;
+  p.itemGoal[key] = k;
   p.itemCd[key] = c >= k ? 0 : c;
   return c >= k;
 }
@@ -74,7 +75,9 @@ const big = (m, p, r, fn) => pick(m, p, r, (u) => u.maxHp, fn);
 // A cooldown that only starts once there is somebody to use it on.
 function rdyFoe(m, p, key, cd, r, fn) {
   if (m.time < (p.itemCd[key] || 0) || p.sm & M_STEALTH) return;
-  if (near(m, p, r, fn)) p.itemCd[key] = m.time + cd;
+  if (!near(m, p, r, fn)) return;
+  p.itemCd[key] = m.time + cd;
+  p.itemPause[key] = cd;
 }
 // Seeking projectiles that rise from the owner, or from `from`.
 const FLIGHT = new Map();
@@ -129,6 +132,7 @@ const still = (p, key) => {
 };
 function walked(p, key, metres) {
   const sum = (p.itemCd[key] || 0) + way(p, key);
+  p.itemGoal[key] = metres;
   p.itemCd[key] = sum >= metres ? Math.min(metres, sum - metres) : sum;
   return sum >= metres;
 }

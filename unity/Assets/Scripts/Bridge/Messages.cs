@@ -142,6 +142,15 @@ namespace Game
     // Every card a Blackjack owns.
     [Serializable] public class DeckMsg { public string[] ids; public int[] copies; public string added = ""; }
 
+    // What the player's own items wait for; see shared/protocol.js.
+    [Serializable]
+    public class ChargeMsg
+    {
+        public string[] ids = Array.Empty<string>();
+        public float[] left = Array.Empty<float>(), full = Array.Empty<float>();
+        public int[] n = Array.Empty<int>(), of = Array.Empty<int>();
+    }
+
     // Every beast a Beastcaller owns, in the order of the row; see shared/protocol.js.
     [Serializable]
     public class PackMsg

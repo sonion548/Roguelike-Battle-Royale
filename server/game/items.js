@@ -264,7 +264,7 @@ export const ITEM_HOOKS = {
   },
   titan_engine: {
     hurt: (m, p, e, n) => {
-      if (e.dot || !ready(m, p, 'titan', 3)) return;
+      if (e.dot || !ready(m, p, 'titan_engine', 3)) return;
       m.fx('slam', p.id, p.x, p.y, p.z, p.x, p.y, p.z, 6);
       m.after(0, () => burst(m, itemCtx(p), p.x, p.y, p.z, 6, 2.2 * n));
     },

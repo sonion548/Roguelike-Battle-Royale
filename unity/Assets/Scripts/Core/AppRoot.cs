@@ -125,6 +125,7 @@ namespace Game
             e.Target += m => { if (Playing) _run.OnTarget(m); };
             e.Fallen += m => { if (Playing) _run.OnFallen(m); };
             e.Deck += m => { if (Playing) _run.OnDeck(m); else _pendingDeck = m; };
+            e.Charge += m => { if (Playing) _run.OnCharge(m); };
             e.Pack += m => { if (Playing) _run.OnPack(m); else _pendingPack = m; };
             e.Hand += m => { if (Playing) _run.OnHand(m); else _pendingHand = m; };
             e.Result += OnResult;

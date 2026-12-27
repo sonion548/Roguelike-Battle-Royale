@@ -19,7 +19,7 @@ namespace Game
         readonly BeamPool _beams;
         readonly TelegraphPool _telegraphs;
         readonly IEffectRenderer _authored;
-        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card;
+        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan;
         readonly WorldData _world;
         readonly AudioDirector _audio;
         readonly CameraShake _shake;
@@ -41,6 +41,7 @@ namespace Game
             _gustMesh = FxMeshes.Gust(76f, 0.26f);
             _ball = FxMeshes.Ball(8, 12);
             _plate = FxMeshes.Plate(0f);
+            _fan = FxMeshes.Fan(40f);
             _card = FxMeshes.Plate(-0.5f);
             _marks = new ShapePool(assets.fxBlend, 6f, 1f, "Marks", parent);
             _rings = new ShapePool(assets.fxBlend, 1f, 1.8f, "Rings", parent);
@@ -76,7 +77,7 @@ namespace Game
                 case FxShape.Swing: Slash(from, line, r, tint ?? def.Color); break;
                 case FxShape.Muzzle: Muzzle(from, line, def.Color); break;
                 case FxShape.Cone: Cone(from, line, r, def.Color, def.Element); break;
-                case FxShape.Line when id == "pull": Haul(from, to, def.Color); break;
+                case FxShape.Line when id == "pull": Haul(from, to, size, def.Color); break;
                 case FxShape.Line: Beam(from, to, Mathf.Clamp(size, 0.08f, 0.8f), def.Color); break;
                 case FxShape.Lightning: Lightning(from, to, def.Color); break;
                 case FxShape.Trail: Streak(from, to, def.Color); break;
@@ -210,6 +211,7 @@ namespace Game
                     break;
                 case Element.Poison:
                     Mark(p, r, new Color(0.17f, 0.10f, 0.22f, 0.85f), 3f);
+                    Ring(p, r * 0.35f, r, new Color(0.50f, 0.20f, 0.80f), 0.7f);
                     int puffs = Mathf.Clamp(Mathf.RoundToInt(10 * P.Density), 5, 10);
                     for (int i = 0; i < puffs; i++) // violet all round, bright green in the middle, where one stands up highest
                     {
@@ -354,6 +356,7 @@ namespace Game
                 return;
             }
             var ahead = Quaternion.LookRotation(Vector3.ProjectOnPlane(dir, Vector3.up).sqrMagnitude > 0.01f ? Vector3.ProjectOnPlane(dir, Vector3.up) : _eye.forward);
+            _slashes.Show(_fan, Ground(p), ahead, range * 0.55f, range, Palette.Fire, 0.42f); // the ground that burns, exactly as wide and as far as it hurts
             for (int i = 0; i < 7; i++) // tongues of fire over the whole width
             {
                 var way = ahead * Quaternion.Euler(0f, -21f + i * 7f, 0f) * Vector3.forward;
@@ -361,34 +364,54 @@ namespace Game
                 _beams.Show(start, end, Palette.Fire, 0.95f, 0.3f, 0f, 0.2f, true);
                 _beams.Show(start, Vector3.Lerp(start, end, 0.75f), Palette.Gold, 0.45f, 0.24f, 0f, 0.15f, true);
             }
-            for (int i = 0; i < 5; i++) Tuft(Ground(p) + ahead * Quaternion.Euler(0f, -20f + i * 10f, 0f) * Vector3.forward * range * Random.Range(0.45f, 0.9f), Random.Range(0.6f, 1.1f));
+            for (int i = 0; i < 9; i++) // flames that grow with the distance
+            {
+                float k = 0.3f + 0.65f * ((i * 4) % 9) / 8f;
+                Tuft(Ground(p) + ahead * Quaternion.Euler(0f, -18f + i * 4.5f, 0f) * Vector3.forward * range * k, 0.5f + 1.1f * k);
+            }
             int n = Mathf.CeilToInt((fire ? 9 : 24) * Particles.Density);
             for (int i = 0; i < n; i++)
             {
                 var v = (dir + Random.insideUnitSphere * (fire ? 0.2f : 0.32f)) * (range * Random.Range(1.7f, 3f));
-                Particles.Emit(fire ? Puff.Flame : Puff.Wisp, p + v.normalized * range * 0.25f, v, fire ? Palette.FireCore : c, Random.Range(0.3f, 0.7f), Random.Range(0.32f, 0.62f));
-                if (fire && i % 4 == 0) Particles.Emit(Puff.Spark, p + dir, v * 1.3f, Palette.Shock, 0.1f, 0.5f);
+                if (!fire) Particles.Emit(Puff.Wisp, p + v.normalized * range * 0.25f, v, c, Random.Range(0.3f, 0.7f), Random.Range(0.32f, 0.62f));
+                if (fire) Particles.Emit(Puff.Spark, p + dir, v * 1.3f, Palette.Shock, 0.1f, 0.5f);
             }
         }
 
-        // Something drags the target in: a dark tether with barbs that all point the way it goes, and dust where it is torn loose.
-        void Haul(Vector3 from, Vector3 to, Color c)
+        // Something drags the target in: a thick tether with big arrowheads that point the way it goes, and dust where it is torn loose.
+        // from = to: everybody around is drawn to the middle, `r` metres wide.
+        void Haul(Vector3 from, Vector3 to, float r, Color c)
         {
             var line = to - from;
-            if (line.sqrMagnitude < 0.25f) return;
-            var way = line.normalized;
-            var side = Vector3.Cross(way, _eye.forward).normalized;
-            var bright = Color.Lerp(c, Color.white, 0.45f);
-            _beams.Show(from, to, c, 0.34f, 0.42f, 0f, 0.25f, true);
-            _beams.Show(from, to, bright, 0.13f, 0.34f, 0f, 0.25f, true);
-            int n = Mathf.Clamp(Mathf.RoundToInt(line.magnitude / 1.6f), 2, 7);
-            for (int i = 0; i < n; i++)
+            if (line.sqrMagnitude < 0.25f)
             {
-                float k = (i + 0.7f) / n;
-                var tip = Vector3.Lerp(from, to, k) + Vector3.up * (0.25f * Mathf.Sin(k * Mathf.PI));
-                for (int s = -1; s <= 1; s += 2) _beams.Show(tip, tip + (side * s - way * 1.9f) * 0.3f, bright, 0.16f, 0.24f + 0.14f * k, 0f, 0f, true);
+                r = Mathf.Clamp(r, 1.5f, 8f);
+                Ring(from, r, r * 0.15f, c, 0.45f);
+                float turn = Random.value * 90f;
+                for (int i = 0; i < 6; i++)
+                {
+                    var rim = Quaternion.Euler(0f, turn + i * 60f, 0f) * Vector3.forward * r;
+                    Tether(from + rim + Vector3.up * 0.3f, from + rim * 0.15f + Vector3.up * 0.8f, 1, c);
+                }
+                return;
             }
+            Tether(from, to, Mathf.Clamp(Mathf.RoundToInt(line.magnitude / 2.5f), 2, 4), c);
             Particles.Skirt(Ground(from), 6, 2.4f, 0.3f, Palette.Alpha(Palette.Dust, 0.6f), 0.5f, 0.5f);
+        }
+
+        void Tether(Vector3 from, Vector3 to, int heads, Color c)
+        {
+            var way = (to - from).normalized;
+            var side = Vector3.Cross(way, _eye.forward).normalized;
+            var bright = Color.Lerp(c, Color.white, 0.55f);
+            _beams.Show(from, to, c, 0.7f, 0.45f, 0f, 0.25f, true);
+            _beams.Show(from, to, bright, 0.24f, 0.36f, 0f, 0.25f, true);
+            for (int i = 0; i < heads; i++)
+            {
+                float k = (i + 0.8f) / heads;
+                var tip = Vector3.Lerp(from, to, k) + Vector3.up * (0.25f * Mathf.Sin(k * Mathf.PI));
+                for (int s = -1; s <= 1; s += 2) _beams.Show(tip + way * 0.12f, tip + side * (s * 0.55f) - way * 0.7f, bright, 0.36f, 0.28f + 0.14f * k, 0f, 0f, true);
+            }
         }
 
         void Beam(Vector3 from, Vector3 to, float width, Color c)

@@ -169,6 +169,8 @@ namespace Game
     {
         readonly VisualElement _root;
         readonly Catalog _catalog;
+        readonly Dictionary<string, (CutPanel tile, Bar bar)> _tiles = new Dictionary<string, (CutPanel, Bar)>();
+        readonly HashSet<string> _waiting = new HashSet<string>();
 
         public ItemStrip(VisualElement parent, Catalog catalog)
         {
@@ -179,6 +181,7 @@ namespace Game
         public void Apply(BuildMsg build)
         {
             _root.Clear();
+            _tiles.Clear();
             for (int i = 0; i < build.items.Length; i++)
             {
                 var item = _catalog.Item(build.items[i]);
@@ -188,6 +191,33 @@ namespace Game
                 tile.Accent = color;
                 Ui.Icon(tile, item.id, "item-glyph").Color = color;
                 if (i < build.itemCount.Length && build.itemCount[i] > 1) Ui.Text(tile, "x" + build.itemCount[i], "item-count");
+                var bar = Ui.Bar(tile, "item-wait");
+                bar.Show(false);
+                _tiles[item.id] = (tile, bar);
+            }
+        }
+
+        // A bar at the foot of an item that recharges (then it is dim, too) or counts hits, metres or uses.
+        public void Tick(MatchRunner run)
+        {
+            _waiting.Clear();
+            var c = run.Charge;
+            float past = Time.time - run.ChargeAt;
+            for (int i = 0; i < c.ids.Length && !run.Watching; i++)
+            {
+                if (!_tiles.TryGetValue(c.ids[i], out var t)) continue;
+                bool counts = c.of[i] > 0;
+                float left = c.left[i] - past;
+                if (!counts && left <= 0f) continue;
+                _waiting.Add(c.ids[i]);
+                t.bar.Set(counts ? (float)c.n[i] / c.of[i] : 1f - left / Mathf.Max(0.1f, c.full[i]));
+                t.tile.Toggle("resting", !counts);
+            }
+            foreach (var t in _tiles)
+            {
+                bool on = _waiting.Contains(t.Key);
+                t.Value.bar.Show(on);
+                if (!on) t.Value.tile.Toggle("resting", false);
             }
         }
     }

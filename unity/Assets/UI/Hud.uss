@@ -48,6 +48,9 @@
 .items { position: absolute; right: 40px; bottom: 38px; width: 470px; flex-direction: row; flex-wrap: wrap-reverse; justify-content: flex-end; }
 .item { width: 58px; height: 58px; margin: 6px 0 0 6px; align-items: center; justify-content: center; --cut: 9; --accent-width: 4; }
 .item-glyph { width: 34px; height: 34px; }
+.item-wait { position: absolute; left: 6px; right: 6px; bottom: 3px; height: 6px; }
+.item-wait .bar-fill { background-color: #FFC53A; }
+.resting .item-glyph { opacity: 0.4; }
 .item-count { position: absolute; right: 4px; bottom: 0; font-size: 16px; -unity-font-definition: url("Fonts/Barlow-Bold.ttf"); }
 
 /* ---- top right */

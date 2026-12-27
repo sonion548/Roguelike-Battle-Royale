@@ -5,6 +5,7 @@ import { addBarrier, applyStatus, clearStatus, hasStatus, healUnit, hit, hurt, s
 import { ITEM_HOOKS, runHooks } from '../server/game/items.js';
 import { spawnProjectile } from '../server/game/entities.js';
 import { itemCtx } from '../server/game/items.js';
+import { sendCharge } from '../server/game/itemCharge.js';
 import { alive, arena, attack, direct, near, put, run } from './arena.mjs';
 
 assert.equal(ITEM_IDS.length, 253);
@@ -146,5 +147,26 @@ for (const id of ['chipped_mug', 'clay_whale']) {
   run(m, 0.2);
   assert.deepEqual(ids(), ['glass_raptor']);
   assert.ok(!m.beasts.includes(dog) || dog.dead);
+}
+{ // What the HUD shows on an item: counts and pauses, sent only when they change.
+  const m = arena(['maren', 'warden'], { items: [{ warm_egg: 1, bent_nail: 1, titan_engine: 1 }] });
+  const [me, foe] = m.players;
+  put(m, me, 0, 0);
+  put(m, foe, 0, 12);
+  foe.hp = foe.maxHp = 1e6;
+  const got = [];
+  m.sendTo = (p, msg) => p === me && msg.t === 'charge' && got.push(msg);
+  sendCharge(m, me);
+  assert.equal(got.length, 0, 'nothing to say yet');
+  for (let i = 0; i < 3; i++) hit(m, attack(me), foe, 0.1, foe.x, foe.y + 1, foe.z, 1);
+  hurt(m, foe, me, 10, direct());
+  sendCharge(m, me);
+  sendCharge(m, me);
+  assert.equal(got.length, 1);
+  const at = (id) => { const i = got.at(-1).ids.indexOf(id); return i < 0 ? null : ['left', 'full', 'n', 'of'].map((k) => got.at(-1)[k][i]); };
+  assert.deepEqual([at('warm_egg'), at('bent_nail'), at('titan_engine')], [[0, 0, 3, 25], [0, 0, 3, 8], [3, 3, 0, 0]]);
+  run(m, 3.2);
+  sendCharge(m, me);
+  assert.equal(at('titan_engine'), null, 'ready again');
 }
 console.log('sim-items: 253 items ok');

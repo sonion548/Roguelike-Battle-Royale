@@ -208,6 +208,16 @@ namespace Game
             ShuffleLeft = m.reload;
         }
 
+        // What the player's items wait for; `ChargeAt` = when it was said, so that the seconds can be counted down here.
+        public ChargeMsg Charge { get; private set; } = new ChargeMsg();
+        public float ChargeAt { get; private set; }
+
+        public void OnCharge(ChargeMsg m)
+        {
+            Charge = m;
+            ChargeAt = Time.time;
+        }
+
         // Beastcaller only; null for everybody else.
         public PackMsg Pack { get; private set; }
 

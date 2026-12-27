@@ -20,7 +20,7 @@ export function createPlayer(m, id, info, team) {
     charId, defIdx: ALL.indexOf(charId), loadout, abilities: loadout.map((a) => ABILITIES[a]), mastery: !!info.mastery, masteryHooks: null, team,
     radius: PLAYER_RADIUS, height: PLAYER_HEIGHT, mass: 1, life: LIFE.ALIVE, dropping: false, dropT: 0, hp: 1, maxHp: 0, modeHealth: 1, barrier: 0, armor: 0, dmg: 1,
     stats: { charge: [0, 0, 0, 0] }, hooks: newHooks(), items: new Map(), boosts: new Map(), upgrades: [[], [], [], []], specs: [],
-    itemCd: {}, empower: [], auras: [], ramp: new Map(), over: [0, 0, 0, 0], ambush: 0, ambushUntil: 0, stealthEnd: -99,
+    itemCd: {}, itemPause: {}, itemGoal: {}, chargeSent: '', empower: [], auras: [], ramp: new Map(), over: [0, 0, 0, 0], ambush: 0, ambushUntil: 0, stealthEnd: -99,
     cds: [0, 0, 0, 0], charges: [1, 1, 1, 1], lock: 0, lockMul: 1, lockMulT: 0, channel: null, dash: null,
     gold: 0, level: 1, xp: 0, kills: 0, damage: 0, rec: {}, travelled: 0, streak: [], killerId: 0, diedAt: 0, fight: null, drafted: 0, damageBefore: 0, place: 0, done: false,
     lastHurt: -99, lastFight: -99, lastAttack: -99, hitters: new Map(), hurtBy: new Map(), lastHitBy: null, lastHitSlot: -1, lastHitT: -99, ccTime: -99, ccCount: 0, downedBy: null, bleedT: 0, bleedMax: 35, timesDown: 0, reviveP: 0, helpedAt: -99, helping: null, helpAt: -99, stopT: 0, riseT: 0, opening: null, eHeld: false, interactT: 0,

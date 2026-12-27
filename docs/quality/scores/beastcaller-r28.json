@@ -1,0 +1,200 @@
+{
+ "batch": "beastcaller",
+ "round": 28,
+ "items": [
+  {
+   "id": "icon/beastcaller_stampede:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.5,
+    "hierarchy": 8.5,
+    "style": 7.9,
+    "states": 8.4,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "One big subject, strong gold bolts, dust at the base, very high contrast at 44 px.",
+   "improve": [
+    "clarity: at 44 px it is a pair of brown boots or a trouser leg with a fur cuff, not a hoof. Draw the two toes as one wedge, split by a narrow dark notch over the lower half only, with a flat sole; now there are two separate blocks leaning apart.",
+    "clarity: remove the two tan rectangles on the toes; they read as pockets or buckles. Use one pale rim along the top of the hoof.",
+    "style: the shin is a straight slab as wide as the fur; narrow it to about half the hoof width at the ankle and bend it, so that it is an animal's leg.",
+    "clarity: the dust balls hang beside the toes; add a short cracked ground line under the sole so that it strikes something."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.2,
+    "style": 8.1,
+    "states": 8.5,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "The den is now a clear little hut with a door and antlers, readable at 44 px; the harpy has wings, fangs and talons.",
+   "improve": [
+    "style: the front harpy's wing tip runs through the rear one's chin and her face is a dark blot. Shift the rear harpy up and left or away from the wing, and give her two plain eyes and no fringe shadow.",
+    "hierarchy: harpies and den split the picture along a diagonal with an empty corner at the lower left; drop the rear harpy and place one larger harpy on the den's roof.",
+    "style: a huge head on a tiny pale bare torso looks like a doll; widen the chest to the width of the face and cover it with 3 rows of feathers instead of the brown zigzag."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.5,
+    "style": 8.2,
+    "states": 8.5,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "Fanged face, blue wings and yellow talons survive at 44 px; the second one says plural.",
+   "improve": [
+    "style: the rear harpy's face is a black smudge cut by the front wing. Move her clear of the wing and draw only two eyes and a mouth at that size.",
+    "style: the torso is a tiny pale doll's body with a brown zigzag like a necklace; make it as wide as the face, feathered, with talons spread to grab rather than tucked in as if sitting."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.2,
+    "hierarchy": 8.4,
+    "style": 7.7,
+    "states": 8.6,
+    "accessibility": 8.3
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/abilities.png (also enlarged, and at 44 and 32 px)"
+   ],
+   "good": "One tilted mass over a ground line with flying clods: motion and contrast are good.",
+   "improve": [
+    "clarity: the big shape is a blunt slab cut off square at the top, with two slits, and thin spikes beneath. It reads as a mitten, a fork or a squid, not as something digging. Draw one animal instead: a round back and hind foot sticking up out of the hole, or a mole head with nose and two broad paws coming out of it.",
+    "clarity: the claws are three different shapes, one detached at the left with a ragged end; if the paw stays, use three equal thick claws joined to it.",
+    "style: the square cut end floats in the air; round it off or let it run out of the picture.",
+    "clarity: the gap between the mounds is a flat-bottomed notch; make it a dark round tunnel mouth that the animal is partly inside."
+   ]
+  },
+  {
+   "id": "icon/nyx_smoke:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.6,
+    "style": 8.3,
+    "states": 8.5,
+    "accessibility": 8.7
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/nyx_smoke_2_2.png (also enlarged)"
+   ],
+   "good": "Clearly a fall: body tipped, arms ahead, a leg kicked up, violet smoke round the foot; holds at 44 px.",
+   "improve": [
+    "style: the smoke is still four smooth balls in a row; merge them into one cloud with a flat foot and let a wisp hold the ankle, which would also say rooted.",
+    "style: the forward arm and the far arm merge into one thick knot; shade the far arm one step darker."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.3,
+    "readability": 6.9,
+    "style": 7.1,
+    "performance": 8.5
+   },
+   "benchmark": "Ability effects of a well-reviewed stylised hero battle royale: area, element and direction clear in one glance.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/fx/cone_fire_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Cone"
+   ],
+   "good": "The code now aims 7 tongues over the whole 40 degrees to 98% of the range, with ground flames; tufts are cheap single quads.",
+   "improve": [
+    "readability: in the picture only one faint orange smear reaches out, with two tufts below it; neither edge nor end of the 40 degree arc can be read. Lay one fan-shaped ground sheet (40 degrees, 10 m, hot front edge, hard steps) under it, as the gust branch already does with its front mesh.",
+    "style: flat, hard-edged orange discs pile up beside the staff head like balloons. Replace the round flame particles in the cone with the flame plate, laid along the direction, small at the caster and growing to the end.",
+    "impact: the tongues are thin, blurred and see-through, over the grass they nearly vanish; make them solid at the core with a dark red rim, at least 1.2 m wide at the far third.",
+    "style: three different languages (soft smear, flat disc, outlined petal) in one effect; keep the outlined flame only."
+   ]
+  },
+  {
+   "id": "effect/poison_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.4,
+    "readability": 8.1,
+    "style": 7.8,
+    "performance": 8.4
+   },
+   "benchmark": "Ability effects of a well-reviewed stylised hero battle royale: area, element and direction clear in one glance.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/fx/poison_burst_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Burst, Fx.shader shape 9"
+   ],
+   "good": "A tall center plume, stepped shading and violet against green: seen at once, with real body.",
+   "improve": [
+    "style: hard polygon-like facets and crisp jagged outlines make the puffs look like purple rocks and a yellow bush, next to low-poly trees with the same look. Lower the noise frequency and strength inside the shading steps so the lumps stay round, and fray only the outline as it fades.",
+    "readability: the central plume is the hue of the sunlit tree crowns behind it; use a sicklier, paler yellow with a violet foot, or put violet on top.",
+    "readability: the ring that shows the radius is yellow-green on green grass and barely visible; make it violet, full strength.",
+    "impact: three separate lumps with grass showing between them; close the circle with a low violet skirt and make the bubbles visible (none can be seen in the still)."
+   ]
+  },
+  {
+   "id": "effect/pull",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.0,
+    "readability": 7.2,
+    "style": 7.7,
+    "performance": 8.7
+   },
+   "benchmark": "Ability effects of a well-reviewed stylised hero battle royale: area, element and direction clear in one glance.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/fx/pull_18.png (also enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Haul",
+    "server/game/entities.js:114"
+   ],
+   "good": "Barbs along a tether are an original idea that says hooked, and dust marks where it tears loose; very cheap.",
+   "improve": [
+    "readability: bug. The imploding projectile (server/game/entities.js:114) sends 'pull' with from equal to to and the radius as size; Haul returns at once for a length under 0.5 m, so that pull shows nothing. Handle it: 6 to 8 short tethers from the radius inwards plus a shrinking ring.",
+    "impact: the tether is a pale lavender thread that fades into the grass and is thinner than the staff. Double the width (about 0.7 m), use a solid dark violet core with a bright rim, and add a claw or hook shape at the target's end.",
+    "readability: the barbs are thin, faint and swept like a fishbone or feather, so the direction cannot be read. Use 3 or 4 solid chevrons, twice as large, that run along the line towards the caster.",
+    "impact: the whole line appears at once; let it snap short from the target's end over 0.2 s, so that it is seen to haul."
+   ]
+  },
+  {
+   "id": "effect/true_form",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.5,
+    "readability": 9.0,
+    "style": 8.0,
+    "performance": 8.5
+   },
+   "benchmark": "Ability effects of a well-reviewed stylised hero battle royale: area, element and direction clear in one glance.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/row/hunt_0_18.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic28/row/hunt_2_18.png (also enlarged)",
+    "unity/Assets/Scripts/Entities/ActorView.cs, unity/Assets/Scripts/Fx/FxPlayer.cs Tuft"
+   ],
+   "good": "Which beasts are empowered is unmistakable at any distance: orange ring, foot flames and flames on the back. One quad per tuft, about 10 alive per beast, scaled by density.",
+   "improve": [
+    "style: the flames are cream-white with a thin orange rim, so they look like crocus petals or corn cobs. Show the red and orange steps over at least half of the width, keep the pale core to the lower third, and lower the 1.12 boost.",
+    "style: every tuft has the same three upright pointed lobes and a straight cut base; bend the tips with the movement, vary the number and height of the tongues, and fade or round the foot into the ground.",
+    "impact: the tufts bunch up on one side of the ring with bare gaps elsewhere, since the angle is random; step the angle by about 137 degrees per tuft."
+   ]
+  }
+ ]
+}

@@ -21,6 +21,7 @@ namespace Game
         public event Action<FallenMsg> Fallen;
         public event Action<DeckMsg> Deck;
         public event Action<PackMsg> Pack;
+        public event Action<ChargeMsg> Charge;
         public event Action<HandMsg> Hand;
         public event Action<ResultMsg> Result;
         public event Action<NetMsg> Net;
@@ -55,6 +56,7 @@ namespace Game
                 case "fallen": Raise(Fallen, json); break;
                 case "deck": Raise(Deck, json); break;
                 case "pack": Raise(Pack, json); break;
+                case "charge": Raise(Charge, json); break;
                 case "hand": Raise(Hand, json); break;
                 case "result": Raise(Result, json); break;
                 case "_net": Raise(Net, json); break;

@@ -26,6 +26,7 @@ import { generateWorld } from '../../shared/worldgen.js';
 import { addImpulse, startDash } from '../../shared/movement.js';
 import { DEPLOY_IDS, ITEMS, MONSTER_SCALING } from '../../shared/data/index.js';
 import { handleCasting, runEffects, tickCooldowns, updateAuras, updateChannel, updateDash } from './abilities.js';
+import { sendCharge } from './itemCharge.js';
 import { chooseBeast, clearBeasts, dropPack, sendPack, updateBeasts } from './beasts.js';
 import { BotBrain } from './bots.js';
 import { clearStatus, clearStatuses, isHostile, tickStatuses, M_STEALTH, keepInPit } from './combat.js';
@@ -231,6 +232,7 @@ export class Match {
     sendOffer(this, p);
     if (p.deck) p.deck.sent = p.deck.sentDeck = ''; // both messages again
     if (p.pack) p.pack.sent = '';
+    p.chargeSent = '-';
     return true;
   }
 
@@ -313,6 +315,7 @@ export class Match {
         this.sendTo(p, buildSnapshot(this, p));
         if (p.deck) sendDeck(this, p);
         if (p.pack) sendPack(this, p);
+        if (this.tickNo % 5 === 0) sendCharge(this, p);
         if (p.life === LIFE.DEAD && this.tickNo % 4 === 0) {
           const t = targetMsg(this, p);
           if (t) this.sendTo(p, t);

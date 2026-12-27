@@ -85,6 +85,10 @@ export const PROTOCOL_VERSION = 1;
 //    reels    0 bomb, 1 heart, 2 bolt, 3 crown, 4 star, -1 still spinning; [] before the first spin
 //    rolling  Rolling Jackpot: bonus of the next spin
 //    stand, standCards, limit   Hit or Stand: total and cards of the running hand (0 = none), and 21 (High Roller: more)
+// {t:'charge', ids:[item ids], left:[s], full:[s], n:[n], of:[n]}
+//    what the player's own items are waiting for, whenever a pause starts or ends or a count moves on, and after a reconnect.
+//    of 0 = it recharges: ready in left of full seconds (count down yourself). of > 0 = it counts: n of `of` hits, metres or uses.
+//    An item that is not in the list has nothing to show. Pauses under 3 s are left out.
 // {t:'pack', beasts:[beast ids], units:[entity ids], hp:[n], maxHp:[n], orders:[n], back:[n], rage:[n], light, stay (bool)}
 //    only to a Beastcaller, whenever something in it changes and after a reconnect: every beast he owns, in the order of the row.
 //    units    0 = not on the field: fallen (back = seconds until it returns) or waiting (back 0): guards and mounts from upgrades and all wild

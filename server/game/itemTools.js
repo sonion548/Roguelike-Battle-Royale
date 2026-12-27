@@ -12,6 +12,7 @@ export function itemCtx(p, depth = 1) {
 export const ready = (m, p, key, cd) => {
   if (m.time < (p.itemCd[key] || 0)) return false;
   p.itemCd[key] = m.time + cd;
+  p.itemPause[key] = cd; // for the HUD
   return true;
 };
 export const each = (m, p, x, z, r, fn) => {

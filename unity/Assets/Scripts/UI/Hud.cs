@@ -128,6 +128,7 @@ namespace Game
             _abilities.Tick(dt);
             _deck.Tick(scores);
             _beasts.Tick(dt);
+            _items.Tick(_run);
             _corner.Tick(dt);
             _team.Tick();
             _prompt.Tick(dt);
