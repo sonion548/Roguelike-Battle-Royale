@@ -1,0 +1,21 @@
+{
+ "batch": "beast-models",
+ "round": 6,
+ "items": [
+  {
+   "id": "model/ember_drake",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 9,
+    "detail": 8.8,
+    "technical": 8.5
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  }
+ ]
+}

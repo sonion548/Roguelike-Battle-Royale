@@ -1,0 +1,20 @@
+{
+ "batch": "beast-models",
+ "round": 8,
+ "items": [
+  {
+   "id": "animation/domehead",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 9,
+    "timing": 8.3,
+    "polish": 8.2
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  }
+ ]
+}

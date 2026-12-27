@@ -1,0 +1,129 @@
+{
+ "batch": "beast-models",
+ "round": 9,
+ "items": [
+  {
+   "id": "model/loam_digger",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.4,
+    "color": 8.8,
+    "detail": 8.7,
+    "technical": 8.4
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "animation/mossback",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.7,
+    "timing": 8.5,
+    "polish": 8.2
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "animation/scrub_hound",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "animation/beastcaller",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.6,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "model/mossback",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.2,
+    "form": 7.9,
+    "color": 8.8,
+    "detail": 8.8,
+    "technical": 8.3
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": [
+    "shorter, deeper snout and forehead step; broader shoulders; shorter neck; tufted rump (done, waits for a new grade)"
+   ]
+  },
+  {
+   "id": "model/long_elk",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 7.4,
+    "color": 8.3,
+    "detail": 7.7,
+    "technical": 8.5
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": [
+    "ribcage and haunches, closed mouth, dark eyes, line of hair on the back, tufted rump (done, waits for a new grade)"
+   ]
+  },
+  {
+   "id": "animation/long_elk",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.1,
+    "readability": 7.6,
+    "timing": 8.2,
+    "polish": 7.3
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": [
+    "real sideways sweep, death on the ground, tucked leap (done, waits for a new grade)"
+   ]
+  },
+  {
+   "id": "animation/loam_digger",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.3,
+    "readability": 7.9,
+    "timing": 8.3,
+    "polish": 8.3
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": [
+    "bigger rake, lunge, digging clip (done, waits for a new grade)"
+   ]
+  }
+ ]
+}

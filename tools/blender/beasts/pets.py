@@ -318,20 +318,43 @@ def four_clips(k, run, frames, attack, long_, walk, idle, edge, up, sit, rise=1.
 
 # the bear rises on its hind legs and comes down with both paws; the elk sweeps its antlers up; the badger rakes with its left shovel, then bites
 slam = keys4(1.0, (0, {}), (.30, dict(y=.10, z=.05, pitch=-24, chest=-6, neck=14, head=10, jaw=16, fy=-.06, fz=.42, fp=30)), (.42, dict(pitch=-27, z=.06, jaw=30, fz=.48)), (.54, dict(y=-.12, z=-.07, pitch=5, chest=5, neck=8, head=-6, jaw=26, fy=-.16, fz=0, fp=0)), (.66, dict(z=-.09, jaw=6, neck=12)), (1, dict(bones.BASE)))
-gore = keys4(1.0, (0, {}), (.32, dict(y=.12, z=-.08, pitch=4, neck=46, head=26)), (.46, dict(y=-.16, z=-.05, neck=38, head=12, pitch=5)), (.58, dict(y=-.28, z=.02, pitch=-7, neck=-14, head=-22, jaw=10)), (.72, dict(y=-.20, neck=-10, head=-14)), (1, dict(bones.BASE)))
-rake = keys4(1.0, (0, {}), (.26, dict(y=.08, z=-.03, pitch=-10, neck=-6, head=6, jaw=18, sy=-.10, sz=.26)), (.42, dict(y=-.12, z=-.03, pitch=4, neck=6, sy=-.20, sz=.03, yaw=-10, jaw=28)), (.54, dict(y=-.18, sy=-.02, sz=0, neck=10, yaw=8, jaw=30)), (.62, dict(jaw=0, yaw=10)), (1, dict(bones.BASE)))
+gore = keys4(1.0, (0, {}), (.28, dict(y=.10, z=-.10, pitch=6, neck=66, head=14, yaw=52, tilt=24, twist=8, sy=.05)), (.38, dict(y=.06, neck=72, head=16, yaw=48)), (.54, dict(y=-.24, z=-.06, pitch=2, neck=52, head=0, yaw=-50, tilt=-26, twist=-10, jaw=10, sy=-.16)),
+             (.64, dict(y=-.24, neck=6, head=-10, yaw=-44, tilt=-14)), (.80, dict(y=-.10, z=-.02, pitch=0, neck=0, head=0, yaw=-12, tilt=0, twist=0, sy=-.04)), (1, dict(bones.BASE)))
+rake = keys4(1.0, (0, {}), (.18, dict(y=.10, z=-.05, pitch=-16, roll=-8, neck=-4, head=8, jaw=18, sy=-.20, sz=.50, twist=12)), (.26, dict(sz=.52)), (.40, dict(y=-.10, z=-.05, pitch=5, roll=10, neck=6, sy=.14, sz=.02, yaw=-10, jaw=16, twist=-14)),
+             (.52, dict(y=-.30, z=-.02, roll=0, sy=-.10, sz=0, neck=4, head=-12, yaw=0, jaw=36, twist=0)), (.60, dict(y=-.31, head=6, jaw=0, neck=12)), (.70, dict(y=-.24, yaw=22, tilt=14)), (.80, dict(y=-.14, yaw=-20, tilt=-12)), (.90, dict(y=-.04, yaw=8, tilt=4)), (1, dict(bones.BASE)))
+
+
+def digs(t):
+    """Nose down, both shovels in turn throw the earth back under the belly."""
+    on = min(1, t / .15, (1 - t) / .15)
+    a = TAU * t * 3
+    q = pose(y=-.06 * on, z=-.10 * on, pitch=9 * on, neck=18 * on, head=12 * on, jaw=4, roll=7 * S(a) * on, twist=8 * S(a) * on, tail=-14 * on, sway=10 * S(a) * on)
+    for n, ph in (("LeftHand", 0), ("RightHand", math.pi)):
+        q["paws"][n] = ((0, (-.10 - .17 * C(a + ph)) * on, .17 * max(0, S(a + ph)) * on), 30 * max(0, S(a + ph)) * on)
+    return q
+
+
+def spring(k):
+    """The elk's leap: crouch, forelegs folded tight under the chest, hind legs stretched out behind."""
+    up = dict(z=.34, pitch=-13, spine=-4, neck=6, head=4, fy=.10, fz=.62, fp=62, hy=.26, hz=.16, hp=52, tail=-24)
+    return keys4(k, (0, dict(z=-.15, pitch=-5, neck=10)), (.30, up), (.62, dict(z=.36, pitch=-3, fy=.02, fz=.58, hy=.20, hz=.30, hp=48)), (1, dict(z=.28, pitch=3, spine=2, fy=-.12, fz=.30, fp=2, hy=-.02, hz=.37, hp=20)))
+
+
+def hurt_more(k, neck, y, twist):
+    return keys4(k, (0, {}), (.24, dict(y=y, z=-.07, pitch=-6, neck=-neck, head=-neck * .3, yaw=22, tilt=10, twist=twist, jaw=16, tail=-20)), (.55, dict(y=y * .6, neck=-3, head=8, yaw=9, tilt=4, twist=twist * .4, jaw=8)), (1, dict(bones.BASE)))
+
 
 PETS |= {
     "mossback": dict(fix=middle(.13, .05, .75), rounds=9, toe=dict(Hand=.16, Foot=.20),
-                     layout=four(((0, .62, .84), (0, .34, .82), (0, .06, .82), (0, -.38, .96)), ((0, -.40, .98), (0, -.72, 1.00)), (0, -1.24, .95), (0, -.87, .92), ((0, .80, .90), (0, .88, .875), (0, .97, .83)),
-                                 ((.19, -.32, .80), (.272, -.222, .405), (.275, -.325, .145), (.278, -.47, .03)), ((.17, .50, .70), (.265, .325, .385), (.272, .500, .165), (.276, .30, .03)), 1.12),
+                     layout=four(((0, .62, .84), (0, .34, .82), (0, .06, .82), (0, -.38, .96)), ((0, -.38, .98), (0, -.66, 1.00)), (0, -1.10, .95), (0, -.78, .92), ((0, .80, .90), (0, .88, .875), (0, .97, .83)),
+                                 ((.22, -.32, .80), (.292, -.222, .405), (.286, -.325, .145), (.288, -.47, .03)), ((.17, .50, .70), (.265, .325, .385), (.272, .500, .165), (.276, .30, .03)), 1.12),
                      clips=four_clips(1.15, run4(.72, .16, .050, 9, (0, .16, .44, .62), .30, 26, (.04, -.02), 4, 0, 7), 17, slam, 22, walk4(.44, .10, 1.2, 5), idle4(1.2, 1.3, 14), .30, .07, sit4(1.2, -.40, 38, -.20))),
     "long_elk": dict(fix=middle(.09, .05, .62), rounds=9, toe=dict(Hand=.09, Foot=.16),
-                     layout=four(((0, .56, 1.24), (0, .32, 1.22), (0, .06, 1.20), (0, -.34, 1.32)), ((0, -.36, 1.34), (0, -.66, 1.78)), (0, -1.15, 1.66), (0, -.80, 1.74), ((0, .62, 1.27), (0, .70, 1.23), (0, .77, 1.15)),
+                     layout=four(((0, .56, 1.24), (0, .32, 1.22), (0, .06, 1.20), (0, -.34, 1.32)), ((0, -.36, 1.34), (0, -.66, 1.78)), (0, -1.09, 1.69), (0, -.79, 1.755), ((0, .64, 1.28), (0, .74, 1.24), (0, .84, 1.11)),
                                  ((.11, -.255, 1.08), (.145, -.300, .57), (.145, -.272, .18), (.145, -.36, .02)), ((.10, .42, 1.12), (.150, .265, .80), (.150, .485, .515), (.150, .37, .02)), 1.08),
-                     clips=four_clips(1.5, run4(1.10, .30, .075, 8, (0, .10, .46, .58), .22, 40, (.08, -.05), 5, -10, 6), 15, gore, 20, walk4(.62, .16, 1.5, 4), idle4(1.5, .8, 16, 6), .19, .05, sit4(1.4, -.10, 8, -.03), 1.15, 10, -84)),
+                     clips=four_clips(1.5, run4(1.10, .30, .075, 8, (0, .10, .46, .58), .22, 40, (.08, -.05), 5, -10, 6), 15, gore, 20, walk4(.62, .16, 1.5, 4), idle4(1.5, .8, 16, 6), .25, -.045, sit4(1.4, -.10, 8, -.03), 1.15, 10, -66) | dict(Jump=(14, spring(1.5), 0), Hit=(11, hurt_more(1.4, 26, .10, 10), 0))),
     "loam_digger": dict(fix=middle(.11, .0, .55), rounds=9, toe=dict(Hand=.24, Foot=.12),
                         layout=four(((0, .48, .53), (0, .28, .53), (0, .05, .53), (0, -.32, .52)), ((0, -.34, .52), (0, -.58, .525)), (0, -1.12, .45), (0, -.78, .45), ((0, .55, .52), (0, .69, .49), (0, .88, .465)),
                                     ((.17, -.26, .44), (.278, -.222, .238), (.286, -.305, .105), (.290, -.47, .03)), ((.145, .37, .41), (.230, .285, .223), (.236, .375, .100), (.238, .25, .03))),
-                        clips=four_clips(.72, run4(.50, .10, .035, 12, (0, .12, .45, .58), .28, 26, (.03, -.02), 5, -6, 6), 12, rake, 18, walk4(.28, .06, .8, 5), idle4(.8, 1.2, 14, 12), .26, .11, sit4(.8, -.20, 28, -.12))),
+                        clips=four_clips(.72, run4(.50, .10, .035, 12, (0, .12, .45, .58), .28, 26, (.03, -.02), 5, -6, 6), 12, rake, 18, walk4(.28, .06, .8, 5), idle4(.8, 1.2, 14, 12), .26, .11, sit4(.8, -.20, 28, -.12)) | dict(Attack2=(30, digs, 1), Hit=(11, hurt_more(.9, 22, .13, 12), 0))),
 }

@@ -301,7 +301,7 @@ export class Sandbox {
       case 'coming': // a character that nobody can pick yet, from in front and from behind, with the animals that have a model
         show({ hud: false });
         this.pose(this.add(KIND.PLAYER, d.CHAR_IDS.length + d.COMING_IDS.indexOf(this.id), 0.9, 4.5, { yaw: Math.PI + 0.4 }));
-        ['scrub_hound', 'domehead', 'glass_raptor', 'ember_drake'].forEach((b, i) => this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), [-2.4, -4.6, 2.8, 4.6][i], [5, 7, 4.5, 7][i], { yaw: Math.PI + 0.5 })));
+        ['scrub_hound', 'domehead', 'glass_raptor', 'ember_drake', 'mossback', 'long_elk', 'loam_digger'].forEach((b, i) => this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), [-2.4, -4.6, 2.8, 4.6, -6.5, 7.2, 0.9][i], [5, 7, 4.5, 7, 9.5, 9, 7.5][i], { yaw: Math.PI + 0.5 })));
         break;
       case 'status': {
         show({ hud: false });

@@ -1,0 +1,94 @@
+{
+ "batch": "beast-models",
+ "round": 7,
+ "items": [
+  {
+   "id": "model/scrub_hound",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.3,
+    "color": 8.6,
+    "detail": 8.7,
+    "technical": 8.4
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "model/domehead",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 8.5,
+    "technical": 8.6
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "model/glass_raptor",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 8.8,
+    "technical": 8.6
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "model/beastcaller",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.2,
+    "form": 8.6,
+    "color": 8.7,
+    "detail": 9,
+    "technical": 8.6
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "animation/glass_raptor",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.8,
+    "timing": 8.6,
+    "polish": 8.3
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  },
+  {
+   "id": "animation/ember_drake",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.9,
+    "timing": 8.5,
+    "polish": 8.4
+   },
+   "evidence": [
+    "report of a fresh critic, 27 December: rendered stills from several sides and frames, not seen moving in the game"
+   ],
+   "improve": []
+  }
+ ]
+}

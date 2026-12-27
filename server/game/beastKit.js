@@ -271,6 +271,9 @@ export function castBurrow(m, c) {
   m.fx('land', u.id, u.x, u.y, u.z, u.x, u.y, u.z, 1.5);
   m.fx('telegraph', p.id, at.x, at.y, at.z, at.x, at.y, at.z, 1.5); // the earth moves where they come up
   give(m, b, CARRY, { step: dig, u, left: P.under });
+  b.anim = 5; // Attack2: digs with both paws
+  b.animSeq++;
+  b.animT = P.under;
   appear(m, b, at.x, at.z, at.y);
   m.after(P.under, () => {
     if (mate && upright(p)) at = spot(); // he may have moved
