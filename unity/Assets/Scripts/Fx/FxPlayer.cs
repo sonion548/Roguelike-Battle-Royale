@@ -204,6 +204,7 @@ namespace Game
                     break;
                 case Element.Poison:
                     Mark(p, r, new Color(0.17f, 0.10f, 0.22f, 0.85f), 3f);
+                    for (int i = 0; i < 6; i++) P.Emit(Puff.Wisp, Ground(p) + new Vector3(Random.Range(-0.3f, 0.3f) * r, 0.35f, Random.Range(-0.3f, 0.3f) * r), Vector3.up * 0.8f, Color.Lerp(c, Palette.Poison, 0.5f), 0.7f + r * 0.2f, 1f); // bright in the middle
                     int clouds = Mathf.CeilToInt((8 + r * 2f) * P.Density);
                     for (int i = 0; i < clouds; i++) // low clouds all over the ground it reaches
                     {
@@ -211,10 +212,10 @@ namespace Game
                         var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * Random.Range(0.15f, 0.5f);
                         P.Emit(i % 3 == 0 ? Puff.Smoke : Puff.Wisp, at, new Vector3(side.x * 0.4f, Random.Range(0.2f, 0.7f), side.y * 0.4f), i % 3 == 0 ? new Color(0.36f, 0.13f, 0.56f, 0.75f) : Palette.Alpha(Color.Lerp(Bile, c, Random.value * 0.2f), 0.95f), 1.1f + r * 0.35f, Random.Range(0.7f, 1.1f));
                     }
-                    for (int i = 0; i < 7; i++) // bubbles that swell and burst: the hard edge that the clouds do not have
+                    for (int i = 0; i < 11; i++) // bubbles that swell and burst: the hard edge that the clouds do not have
                     {
                         var side = Random.insideUnitCircle * (r * 0.8f);
-                        float big = Random.Range(0.2f, 0.38f) * (0.7f + r * 0.2f);
+                        float big = Mathf.Lerp(0.12f, 0.5f, Random.value * Random.value) * (0.7f + r * 0.2f);
                         float life = Random.Range(0.35f, 0.75f);
                         var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * big * 0.9f;
                         _orbs.Show(_ball, at, Quaternion.identity, big * 0.2f, big, Palette.Alpha(i % 3 == 0 ? new Color(0.55f, 0.26f, 0.80f) : c, 0.95f), life);
@@ -279,7 +280,7 @@ namespace Game
             float wide = (to - from).magnitude * 0.75f;
             _beams.Show(from, to, Palette.Fire, wide, 0.55f, 0f, 0f, true);
             _beams.Show(from, Vector3.Lerp(from, to, 0.8f), Palette.Ember, wide * 0.75f, 0.5f, 0f, 0f, true); // (twice, so that the middle is not see-through)
-            _beams.Show(from, Vector3.Lerp(from, to, 0.6f), Palette.Gold, wide * 0.5f, 0.45f, 0f, 0f, true);
+            for (int i = 0; i < 2; i++) _beams.Show(from, Vector3.Lerp(from, to, 0.65f), i == 0 ? Palette.Gold : Palette.FireCore, wide * (0.55f - 0.15f * i), 0.45f, 0f, 0f, true);
         }
 
         // A finishing blow: two cuts crossed over the victim, always facing the player.
@@ -323,10 +324,10 @@ namespace Game
                     var start = Ground(p) + way * range * Random.Range(0.12f, 0.4f) + Vector3.up * Random.Range(0.2f, 1.1f);
                     _beams.Show(start, start + way * range * Random.Range(0.25f, 0.45f), Color.Lerp(c, Color.white, 0.6f), 0.16f, 0.3f, 0f, 0f, true);
                 }
-                for (int i = 0; i < 12; i++) // puffs of dust, thrown up one by one
+                for (int i = 0; i < 26; i++) // small ragged puffs of dust, thrown up one by one
                 {
-                    var way = Quaternion.AngleAxis(-36f + i * 6.5f, Vector3.up) * dir;
-                    Particles.Emit(Puff.Smoke, Ground(p) + way * range * (0.25f + 0.13f * (i % 4)) + Vector3.up * 0.15f, way * (range * 0.8f) + Vector3.up * 0.8f, Palette.Alpha(Palette.Dust, 0.75f), 0.65f, 0.5f);
+                    var way = Quaternion.AngleAxis(-37f + i * 2.9f, Vector3.up) * dir;
+                    Particles.Emit(Puff.Wisp, Ground(p) + way * range * Random.Range(0.2f, 0.75f) + Vector3.up * 0.15f, way * (range * 0.8f) + Vector3.up * 0.8f, Palette.Alpha(Palette.Dust, 0.8f), Random.Range(0.25f, 0.5f), 0.5f);
                 }
                 return;
             }

@@ -52,7 +52,7 @@ PARTS = {
     "nettle_bees+one": (48, 16, ("Bee0",)),
 }
 VIEW |= PARTS
-LIFT = {"comet_pegasus+one": 1.3, "storm_griffin+whole": 1.6} | dict(hawk=1.4, wild_aurochs=2.0, mist_kelpie=1.7, long_elk=1.2, storm_griffin=1.4)  # dark animals on a dark plate
+LIFT = {"comet_pegasus+one": 1.9, "storm_griffin+whole": 1.6} | dict(hawk=1.4, wild_aurochs=2.0, mist_kelpie=1.7, long_elk=1.2, storm_griffin=1.4)  # dark animals on a dark plate
 WINDOW = {n: w for n, w in WINDOW.items() if n not in PARTS}
 WINDOW |= dict(storm_griffin=(.60, .44, .80), mist_kelpie=(.5, .68, .68))
 

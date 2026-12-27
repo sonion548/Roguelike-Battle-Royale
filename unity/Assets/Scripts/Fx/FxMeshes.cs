@@ -96,14 +96,14 @@ namespace Game
         // A curved wall on the ground at radius 1 towards +Z, highest in the middle: the front of a gust.
         public static Mesh Gust(float degrees, float height)
         {
-            const int n = 20;
+            const int n = 44;
             var v = new Vector3[(n + 1) * 2];
             var uv = new Vector2[v.Length];
             var c = new Color[v.Length];
             var t = new int[n * 6];
             for (int i = 0; i <= n; i++)
             {
-                float k = i / (float)n, a = (k - 0.5f) * degrees * Mathf.Deg2Rad, high = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(k * Mathf.PI)), 0.7f);
+                float k = i / (float)n, a = (k - 0.5f) * degrees * Mathf.Deg2Rad, high = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(k * Mathf.PI)), 0.7f) * (1f + 0.05f * Mathf.Sin(i * 2.4f) + 0.03f * Mathf.Sin(i * 5.3f)); // (a wavy crest)
                 var dir = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
                 v[i * 2] = dir * 0.97f;
                 v[i * 2 + 1] = dir * (1f - 0.10f * high) + Vector3.up * (height * high); // it leans back

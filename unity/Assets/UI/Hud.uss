@@ -253,20 +253,20 @@
 /* ---- the Beastcaller's pack: a row above the abilities */
 .beast-row { position: absolute; left: 0; right: 0; bottom: 172px; flex-direction: row; justify-content: center; align-items: flex-end; }
 .beast-rest { margin-left: 14px; }
-.beast { width: 66px; height: 78px; margin: 0 4px; padding: 0; align-items: center; --fill: rgba(46, 70, 80, 0.96); --edge: rgba(241, 231, 210, 0.42); --cut: 10; }
-.beast.small { width: 56px; margin: 0 3px; }
+.beast { width: 70px; height: 88px; margin: 0 4px; padding: 0; align-items: center; --fill: rgba(46, 70, 80, 0.96); --edge: rgba(241, 231, 210, 0.42); --cut: 10; }
+.beast.small { width: 64px; margin: 0 3px; }
 .beast.lit { --fill: rgb(92, 88, 52); --edge: #F6C04D; --accent: #F6C04D; }
 .beast.weak { --edge: #E2404A; }
 .beast.true-form { --fill: rgb(38, 51, 58); --edge: #FF8A2A; }
-.beast-icon { position: absolute; left: 3px; right: 3px; top: 14px; height: 46px; }
+.beast-icon { position: absolute; left: 3px; right: 3px; top: 20px; height: 44px; }
 .beast.away .beast-icon { opacity: 0.6; }
 .beast-back { position: absolute; left: -5px; top: -7px; width: 32px; height: 32px; margin: 0; padding: 0; border-radius: 16px; border-width: 2px; border-color: #F1E7D2; background-color: #0F1A20; -unity-text-align: middle-center; font-size: 21px; color: #FFFFFF; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); }
-.beast-order { position: absolute; left: 2px; right: 10px; top: 1px; height: 17px; -unity-text-align: middle-left; font-size: 14px; margin: 0; padding: 0 0 0 5px; color: #F1E7D2; -unity-font-definition: url("Fonts/Barlow-Bold.ttf"); }
-.small .beast-order { font-size: 13px; }
+.beast-order { position: absolute; left: 1px; right: 0; top: 1px; height: 21px; -unity-text-align: middle-left; font-size: 18px; margin: 0; padding: 0 0 0 5px; color: #F1E7D2; -unity-font-definition: url("Fonts/Barlow-Bold.ttf"); }
+.small .beast-order { font-size: 17px; }
 .beast-time { position: absolute; right: -7px; top: -9px; width: 26px; height: 26px; margin: 0; padding: 0; border-radius: 13px; -unity-text-align: middle-center; font-size: 17px; color: #0F1A20; background-color: #FF8A2A; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); }
-.beast-health { position: absolute; left: 5px; right: 5px; bottom: 2px; height: 6px; }
+.beast-health { position: absolute; left: 5px; right: 5px; bottom: 3px; height: 8px; }
 .beast-health .bar-fill { background-color: #46C46C; }
 .beast.weak .beast-health .bar-fill { background-color: #E2404A; }
-.beast-rage { position: absolute; left: 5px; right: 5px; bottom: 11px; height: 5px; }
+.beast-rage { position: absolute; left: 5px; right: 5px; bottom: 14px; height: 6px; }
 .beast-rage .bar-fill { background-color: #FF8A2A; }
 .drafting .beast-row { opacity: 0; }
