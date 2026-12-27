@@ -311,6 +311,20 @@ export class Sandbox {
         d.BEAST_IDS.slice(+this.id * 9, +this.id * 9 + 9).sort((a, b) => d.BEASTS[a].height - d.BEASTS[b].height)
           .forEach((b, i) => this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), (i % 3 - 1) * (2.2 + 1.5 * Math.floor(i / 3)), 4 + 4 * Math.floor(i / 3), { yaw: Math.PI + 0.6 })));
         break;
+      case 'hunt': { // the Beastcaller's things: true forms beside the plain beasts, his shots, the den, his row in the HUD
+        show({ hud: true });
+        const list = d.BEAST_IDS.filter((b) => d.BEASTS[b].role === 'attack').slice(+this.id * 3, +this.id * 3 + 3);
+        list.forEach((b, i) => {
+          this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), i * 3.4 - 4.6, 6, { yaw: Math.PI + 0.6 }));
+          this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), i * 3.4 - 3, 8.5, { yaw: Math.PI + 0.6, size: d.BEAST_RULES.truth.size }));
+        });
+        this.add(KIND.DEPLOY, d.DEPLOY_IDS.indexOf('beast_den'), 6.2, 8, { yaw: Math.PI + 0.3 });
+        ['beast_bone', 'hawk', 'storm_eagle'].forEach((q, i) => this.add(KIND.PROJECTILE, d.PROJECTILE_IDS.indexOf(q), i * 1.6 - 1.2, 3.6, { y: this.you.y + 1.9, yaw: Math.PI + 0.7, size: i === 2 ? 0.8 : 0.4 }));
+        this.repeat(3, () => this.fx('beast_true', this.at(-3, 8.5), this.at(-3, 8.5), 3));
+        const all = ['scrub_hound', ...list, 'mossback', 'long_elk', 'wild_aurochs'];
+        this.send({ t: 'pack', beasts: all, units: all.map((b, i) => (i === 3 || i === 6 ? 0 : 90 + i)), hp: [70, 20, 100, 0, 200, 90, 0], maxHp: all.map((b, i) => [73, 100, 140, 0, 240, 100, 0][i]), orders: [2, 0, 1, 0, 3, 0, 0], back: [0, 0, 0, 7, 0, 0, 0], rage: [8, 21, 20, 3, 0, 0, 0], light: 0, stay: false });
+        break;
+      }
       case 'status': {
         show({ hud: false });
         const e = this.id === 'guard' ? this.add(KIND.MONSTER, 0, 1.4, 5, { yaw: Math.PI, team: -1 }) : this.add(KIND.PLAYER, 1, 1.4, 5, { yaw: Math.PI });

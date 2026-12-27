@@ -24,6 +24,7 @@ namespace Game
         bool _backwards, _wasAir;
         Extra _glider, _marker;
         float _voiceAt;
+        bool _true;
         float _scale = 1f, _growFrom, _growTo, _growth;
         DeckCard _deck; // only Blackjack has one
 
@@ -49,6 +50,7 @@ namespace Game
             _flags = -1;
             _opacity = 1f;
             _growTo = _scale;
+            _true = false;
             _wasAir = false;
             _deck = DeckCard.For(Match, _rig, Root);
             _deck?.Show((int)e.Size, false);
@@ -243,9 +245,21 @@ namespace Game
             _rig.SetOpacity(_opacity);
 
             _emit -= dt;
-            if (True(e) && _emit <= 0f && !e.Dead)
+            if (True(e) != _true)
             {
-                _emit = 0.05f;
+                _true = !_true;
+                _rig.SetTint(_true ? new Color(1.3f, 1.12f, 0.86f) : Color.white);
+            }
+            if (_true)
+            {
+                float beat = 0.5f + 0.5f * Mathf.Sin(Time.time * 7f);
+                _rig.SetRim(Palette.Alpha(Color.Lerp(Palette.Ember, Palette.Gold, beat), 1.7f + 0.9f * beat));
+            }
+            if (_true && _emit <= 0f && !e.Dead)
+            {
+                _emit = 0.035f;
+                float around = Random.value * 6.283f, wide = _height * 0.75f; // embers rise in a ring round its feet
+                Match.Fx.Particles.Emit(Puff.Flame, e.Position + new Vector3(Mathf.Cos(around) * wide, 0.1f, Mathf.Sin(around) * wide), Vector3.up * 2.2f, Palette.FireCore, 0.4f, 0.55f);
                 var at = e.Position + new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(0.1f, _height), Random.Range(-0.5f, 0.5f));
                 Match.Fx.Particles.Emit(Puff.Glow, at, Vector3.up * 1.6f, Random.value < 0.5f ? Palette.Gold : Palette.FireCore, 0.32f, 0.6f);
                 return;

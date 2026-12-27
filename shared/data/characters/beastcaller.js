@@ -7,7 +7,7 @@ const up = (id, name, desc, mods) => ({ id, name, desc, mods });
 
 export default {
   id: 'beastcaller', name: 'Beastcaller', title: 'The Antlered One', desc: 'He points. They do the rest.',
-  hp: 162, speed: 7.2, damage: 8.5,
+  hp: 156, speed: 7.2, damage: 8.5,
   abilities: [
     [
       {
