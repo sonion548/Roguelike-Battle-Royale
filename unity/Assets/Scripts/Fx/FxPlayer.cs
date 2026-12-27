@@ -23,12 +23,14 @@ namespace Game
         readonly AudioDirector _audio;
         readonly CameraShake _shake;
         readonly Transform _eye;
+        readonly GameSettings _settings;
 
         public readonly Particles Particles;
         public readonly DebrisPool Debris;
 
-        public FxPlayer(GameAssets assets, WorldData world, AudioDirector audio, CameraShake shake, Transform eye, Transform parent)
+        public FxPlayer(GameAssets assets, WorldData world, AudioDirector audio, CameraShake shake, Transform eye, Transform parent, GameSettings settings)
         {
+            _settings = settings;
             _eye = eye;
             _world = world;
             _audio = audio;
@@ -144,7 +146,10 @@ namespace Game
 
         void Burst(Vector3 p, float r, Color c, Element element)
         {
-            _flashes.Show(_ball, p, Quaternion.identity, r * 0.2f, r * 0.62f, Palette.Alpha(Color.Lerp(c, Color.white, 0.55f), 0.9f), 0.16f);
+            // Only a spark in the middle: the ring shows how far it reaches. It must never hide the fight, least of all up close.
+            float seen = _settings.ReduceFlashes ? 0f : Mathf.Clamp01((Vector3.Distance(_eye.position, p) - 3f) / 5f);
+            if (seen > 0f)
+                _flashes.Show(_ball, p, Quaternion.identity, Mathf.Min(r * 0.1f, 0.5f), Mathf.Min(r * 0.25f, 1.2f), Palette.Alpha(Color.Lerp(c, Color.white, 0.2f), 0.45f * seen), 0.1f);
             Ring(p, r * 0.25f, r * 1.05f, c, 0.38f);
             int n = Mathf.Clamp(Mathf.RoundToInt(6f + r * 3f), 8, 30);
             var P = Particles;

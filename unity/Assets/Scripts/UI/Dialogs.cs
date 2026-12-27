@@ -259,7 +259,7 @@ namespace Game
                 r.won ? cup ? $"Winner of the {match.Mode.name}" : $"Last of {r.total} standing" : $"of {r.total} in {match.Mode.name}";
             _stats.Clear();
             Stat("Eliminations", r.kills.ToString());
-            Stat("Damage", r.damage.ToString("N0"));
+            Stat("Damage to players", r.damage.ToString("N0"));
             Stat("Level", r.level.ToString());
             Stat("Time", IntText.Clock(r.seconds));
             _xp.text = r.pending ? "Saving" : $"+{r.xp:N0} experience";

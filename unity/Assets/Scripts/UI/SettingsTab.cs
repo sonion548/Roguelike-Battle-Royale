@@ -38,7 +38,23 @@ namespace Game
             }
             Ui.Text(media, "Low turns off shadows and glow. Choose it if the game does not feel smooth.", "text small muted");
             ShowQuality();
+
+            var keys = Ui.Box(this, "column settings-column");
+            Ui.Text(keys, "Controls", "h3");
+            foreach (var (key, what) in Keys)
+            {
+                var line = Ui.Box(keys, "row between setting-key");
+                Ui.Text(line, what, "text");
+                Ui.Text(line, key, "text strong");
+            }
         }
+
+        static readonly (string, string)[] Keys =
+        {
+            ("W A S D", "Move"), ("Space", "Jump"), ("Left mouse button", "Main attack"), ("Right mouse button", "Second ability"),
+            ("Shift", "Movement ability"), ("R", "Special ability"), ("F, and R reloads", "Special, Blackjack"),
+            ("E", "Open, take, revive"), ("1 2 3", "Choose a card"), ("Tab", "Players or bracket"), ("Esc", "Menu"),
+        };
 
         void ShowQuality()
         {

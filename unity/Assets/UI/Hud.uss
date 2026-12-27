@@ -247,3 +247,5 @@
 .deck-row-suit { width: 20px; height: 20px; margin-right: 8px; }
 .deck-row-rank { width: 34px; font-size: 20px; color: #F1E7D2; }
 .deck-row-name { flex-grow: 1; }
+
+.storm-guide { position: absolute; left: 0; right: 0; top: 34%; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 34px; text-shadow: 0 3px 10px rgba(15, 26, 32, 0.95); }

@@ -319,6 +319,8 @@ namespace Game
             _pendingOffer = null;
             _pendingRound = null;
             _pendingBuild = null;
+            _pendingDeck = null; // or the next character would get Blackjack's cards and keys
+            _pendingHand = null;
             _pendingResult = null;
         }
 

@@ -11,6 +11,7 @@ namespace Game
     {
         readonly MatchRunner _run;
         readonly UiContext _context;
+        readonly Label _guide;
         readonly VisualElement _root, _live, _vignette, _storm, _spectate;
         readonly Label _spectateName, _spectateNote, _spectateHint, _click;
         readonly Vitals _vitals;
@@ -39,6 +40,7 @@ namespace Game
             var s = context.Services;
             _root = Ui.Box(context.Root.HudLayer, "hud");
             _storm = Ui.Box(_root, "vignette storm-vignette");
+            _guide = Ui.Text(_root, "", "storm-guide");
             _vignette = Ui.Box(_root, "vignette hurt-vignette");
             _overlay = new WorldOverlay(_root, run, s);
             _live = Ui.Box(_root, "layer");
@@ -113,7 +115,7 @@ namespace Game
             bool cup = _run.Context.Mode.cup;
             bool waiting = !alive && _run.Context.Mode.Watchable;
             _waited = waiting ? _waited + dt : 0f;
-            _spectate.Show(waiting && !covered && !tree && !_run.Decided && (_run.Context.Mode.br || _waited > 1f) && !_announcer.Busy); // "Knocked out" comes first
+            _spectate.Show(waiting && _run.Context.ViewId != _run.Context.You && !covered && !tree && !_run.Decided && (_run.Context.Mode.br || _waited > 1f) && !_announcer.Busy); // "Knocked out" comes first
             if (waiting) Spectating();
 
             _overlay.Tick(dt);
@@ -137,6 +139,25 @@ namespace Game
             _vignette.style.opacity = Mathf.Max(_hurt, low);
             float outside = _run.Storm.Active ? Mathf.Clamp01(-_run.Storm.Margin(_run.ViewPosition) * 0.2f) : 0f;
             _storm.style.opacity = outside;
+            StormGuide(alive);
+        }
+
+        int _guideShown = -1;
+
+        // Outside the circle: how far it is and where to turn.
+        void StormGuide(bool alive)
+        {
+            var storm = _run.Storm;
+            float margin = storm.Active && alive ? storm.Margin(_run.ViewPosition) : 0f;
+            _guide.Show(margin < -1f);
+            if (margin >= -1f) return;
+            float x = storm.Circle.x - _run.ViewPosition.x, z = storm.Circle.y - _run.ViewPosition.z;
+            float turn = Mathf.DeltaAngle(_run.Camera.Yaw, Mathf.Atan2(x, z) * Mathf.Rad2Deg);
+            int side = Mathf.Abs(turn) < 30f ? 0 : Mathf.Abs(turn) > 140f ? 3 : turn < 0f ? 1 : 2;
+            int metres = Mathf.CeilToInt(-margin), key = metres * 4 + side;
+            if (key == _guideShown) return;
+            _guideShown = key;
+            _guide.text = $"Safe in {metres} m, " + (side == 0 ? "straight ahead" : side == 1 ? "to your left" : side == 2 ? "to your right" : "behind you");
         }
 
         bool _decided; // this stage's own fight, already announced

@@ -57,7 +57,8 @@ namespace Game
             _xp.Show(!_run.Watching);
             _xp.Set(me[MeField.XpNext] > 0f ? me[MeField.Xp] / me[MeField.XpNext] : 1f);
             if (_gold.Set((int)me[MeField.Gold])) Pop(_gold);
-            _root.Toggle("low", hp / max < 0.3f);
+            var you = _run.You;
+            _root.Toggle("low", hp / max < 0.3f || _run.Alive && you != null && you.Has(Flag.Downed));
         }
 
         static void Pop(VisualElement e)
@@ -254,10 +255,10 @@ namespace Game
             _stormRow.Show(s.Active && !waiting);
             if (!s.Active || waiting) return;
             float margin = s.Margin(_run.ViewPosition);
-            string text = margin < 0f ? "In the storm" : s.Shrinking ? "Closing" : "Storm in";
+            string text = margin < 0f ? "Leave the storm" : s.Shrinking ? "Closing" : "Storm in";
             if (_storm.text != text) _storm.text = text;
             _stormRow.Toggle("danger", margin < 0f);
-            string clock = IntText.Clock(s.TimeLeft);
+            string clock = margin < 0f ? $"{Mathf.CeilToInt(-margin)} m" : IntText.Clock(s.TimeLeft);
             if (_clock.text != clock) _clock.text = clock;
         }
     }

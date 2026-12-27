@@ -144,7 +144,7 @@ export class Match {
           p.z = s.z + Math.sin(a) * r;
           p.y = this.world.groundAt(p.x, p.z, 1e3) + DROP_HEIGHT;
           p.dropping = true;
-          p.gold = 10;
+          p.gold = 25; // one small chest: nobody has to start with nothing to do
           p.input.x = p.x;
           p.input.y = p.y;
           p.input.z = p.z;

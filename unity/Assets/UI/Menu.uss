@@ -133,3 +133,4 @@
 .result-actions { margin-top: 24px; }
 
 .result-fallen { white-space: normal; margin-top: 10px; }
+.setting-key { padding: 3px 0; }

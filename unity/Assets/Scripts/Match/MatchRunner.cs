@@ -102,7 +102,7 @@ namespace Game
             Storm = new StormWall(assets.storm, _scene.Root) { Quiet = !Context.Mode.br };
             Storm.PhaseChanged += OnStormPhase;
             Context.Shake = new CameraShake();
-            Context.Fx = new FxPlayer(assets, world, _s.Audio, Context.Shake, _s.Camera.transform, Context.Root);
+            Context.Fx = new FxPlayer(assets, world, _s.Audio, Context.Shake, _s.Camera.transform, Context.Root, _s.Settings);
             Chests.Fx = Context.Fx;
             Camps = new CampMarkers(world, Context);
             Camera = new CameraRig(_s.Camera, _s.Bridge, Context.Shake, new CameraBlockers(world, _s.Models));
