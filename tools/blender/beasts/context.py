@@ -1,0 +1,34 @@
+"""context.py out.png beast [hero=warden] [px=1100]: the beast beside a finished hero, seen as in the game (camera behind and above) and from the front, large and at game size."""
+import importlib
+import math
+import sys
+
+import flesh  # noqa: F401  (paths)
+import bpy
+import stage
+import kit
+from palette import C
+from hero import TRIAL
+
+a = sys.argv[1:]
+opt = dict(q.split("=") for q in a if "=" in q)
+out, beast = [q for q in a if "=" not in q]
+px = int(opt.get("px", 1100))
+C.reset()
+mat = C.material()
+h = importlib.import_module(opt.get("hero", "warden")).build()
+h = (h if hasattr(h, "mesh") else h[0]).mesh(mat, ao=.45, up=.12)
+d = TRIAL[beast]().mesh(mat, ao=.45, up=.12)
+g = kit.box(30, 30, .02, 0).move(0, 0, -.011)
+me = bpy.data.meshes.new("F")
+me.from_pydata(g.v, [], g.f)
+bpy.context.scene.collection.objects.link(bpy.data.objects.new("F", me))
+stage.lights()
+bpy.context.scene.render.threads = 2
+for ob, x, y, t in ((h, -.95, 0, 0), (d, .95, .15, 0)):
+    ob.location, ob.rotation_euler = (x, y, 0), (0, 0, math.radians(t))
+for name, cam, look, w, k in (("front", (-2.2, -9, 2.6), (.1, 0, .95), 4.6, 1), ("back", (1.6, 8.5, 4.2), (.1, 0, .85), 4.6, 1), ("far", (1.6, 8.5, 4.2), (.1, 0, .85), 16, .5)):
+    stage.setup_render(int(px * k), int(px * k * .62), 14)
+    stage.camera(cam, look, ortho=w)
+    bpy.context.scene.render.filepath = out.replace(".png", f"_{name}.png")
+    bpy.ops.render.render(write_still=True)

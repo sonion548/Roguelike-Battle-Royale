@@ -1,0 +1,45 @@
+{
+ "batch": "beast-models",
+ "round": 2,
+ "items": [
+  {
+   "id": "model/ember_drake",
+   "type": "model",
+   "criteria": {
+    "silhouette": 7.8,
+    "form": 7.4,
+    "color": 7.7,
+    "detail": 7.1,
+    "technical": 6.0
+   },
+   "benchmark": "Best stylised creatures of leading hero games (quality level only): one idea readable from the play camera, big-medium-small plate rhythm, clean colour borders, no stray geometry",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/a.png (5 sides)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/head.png, head2.png, m1.png (head)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/m2.png (feet, wing, belly)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/m3.png (black outline)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/m4.png (150/60/30 px high frame)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/m5.png (beside warden and nyx)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/m6.png, m7.png (close-ups)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/top.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/d.log (plate positions and bones)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic3/q.log (hidden triangles)"
+   ],
+   "good": "Head has a real character: heavy brow, readable eyes, few big teeth. Split toes, hind legs, red value steps and the glowing throat are at hero level.",
+   "improve": [
+    "Two slate forearm plates float inside the hind legs (centre x -+0.21, y 0.17, z 0.31) but follow the front forearms: aim the ray at the forearm and check the hit point.",
+    "Orange wing rim is a staircase: give it its own row of faces 6cm wide parallel to the edge.",
+    "Wing fingers: membrane covers finger 2, light shows between finger and skin near the tips, claw joins are stepped; keep bone 1cm proud and end the skin at the claw root.",
+    "Furnace is invisible from the play camera: add 3 glowing cracks per side between the back plates and vein glow at the wing roots.",
+    "Front legs are still columns: elbow 7cm back, forearm 20% thicker at the top, wrist 15% thinner.",
+    "Neck and hip plates are a crowd of equal pieces: remove a third, make the centre row 40% larger, 1.5cm gaps.",
+    "Shoulder pair and collar: clear the overlaps, remove dark slivers, 2cm clearance.",
+    "Brow slabs are two flat blank boards: 20% shorter, 2cm thick bevelled edge, one notch.",
+    "Tail skin has three folded notches at y 0.9-1.2 and is bare: smooth it and continue the ridge with 3 spines.",
+    "Horns merge with the wings from the side and kink sharply: lower the tips 8cm, spread 5cm, one more ring.",
+    "Wing root is a pipe pushed into the back with a loose plate on it: add a shoulder muscle and skin transition.",
+    "1038 of 7220 triangles are never visible: use them for the rim, elbows and horns."
+   ]
+  }
+ ]
+}

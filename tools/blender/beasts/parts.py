@@ -43,8 +43,8 @@ def plate(b, p, n, d, L, W, T, color, w, edge=None, shade=.45, lift=.18, off=.0,
 
     def body(k, t, dn):
         o = p + n * dn
-        return drop(hull([o + x * W * .36 * k, o - x * W * .36 * k, o + d * L * .45 + x * W * .5 * k, o + d * L * .45 - x * W * .5 * k, o + d * L * (.5 + .5 * k), o + n * t * .9, o + d * L * .48 + n * t * 1.2, o - n * T * .45,
-                          o + d * L * .45 - n * T * .35]), n, -.35)
+        return drop(hull([o + x * W * .36 * k, o - x * W * .36 * k, o + d * L * .45 + x * W * .5 * k, o + d * L * .45 - x * W * .5 * k, o + d * L * (.5 + .5 * k), o + n * t * .9, o + d * L * .48 + n * t * 1.2, o - n * T * .9,
+                          o + d * L * .45 - n * T * 1.0, o + d * L * .85 - n * T * .6]), n, -.35)
     if edge:
         b.add(body(1.0, T * .5, 0), edge, w, shade=shade + .04, angle=14, name=name)
         b.add(body(.78, T * .75, T * .38), color, w, shade=shade, angle=14, name=name)
@@ -52,17 +52,36 @@ def plate(b, p, n, d, L, W, T, color, w, edge=None, shade=.45, lift=.18, off=.0,
         b.add(body(1.0, T, 0), color, w, shade=shade, angle=14, name=name)
 
 
-def lay(F, a, z, W, T, color, w, edge=None, off=.0, side=1, **k):
-    """A plate that follows the body from a to z (points beside the animal, x is ignored): it cannot hang off like a shield."""
-    def at(q):
-        return F.hit((side * .9, q[0], q[1]), (-side, 0, 0))
-    (p, n), (q, m) = at(a), at(z)
-    c, _ = at(((a[0] + z[0]) / 2, (a[1] + z[1]) / 2))
-    d = q - p
-    nn = (n + m).normalized()
-    nn = (nn - d.normalized() * nn.dot(d.normalized())).normalized()
-    bulge = max(0, (c - (p + q) / 2).dot(nn))
-    plate(F.b, p + nn * (off + bulge * .7), nn, d, d.length, W, T, color, w, edge, lift=0, **k)
+def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="plate"):
+    """A plate moulded on the body from a to z (points (y, z) beside the animal): every corner lies on the skin, so no light shows behind it."""
+    A, Z = V((0, *a)), V((0, *z))
+    d = Z - A
+    t = V((0, -d.z, d.y)).normalized()
+    out = [(0, .34), (.0, -.34), (.42, -.5), (.72, -.36), (1, 0), (.72, .36), (.42, .5)]
+
+    def at(k, h):
+        v = []
+        for u, q in out:
+            u = .47 + (u - .47) * k
+            o = A + d * u + t * W * q * k
+            p, n = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
+            assert side * p.x > .05, f"plate {a} {z} misses its limb"
+            v.append(p + V((side, 0, 0)) * h * .6 + n * h * .4)
+        return v
+    r0, r1, r2 = at(1, -.012), at(.97, T * .62), at(rim, T)
+    o = A + d * .45
+    p, n = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
+    m = len(out)
+    fl = (lambda q: q) if side > 0 else (lambda q: q[::-1])
+    ring = lambda i: (i, (i + 1) % m, m + (i + 1) % m, m + i)  # noqa: E731
+    # the winding follows the outline; turn it if the first face looks inwards
+    g = Geo(r0 + r1 + r2, [ring(i) for i in range(m)] + [tuple(m + k for k in ring(i)) for i in range(m)])
+    c = Geo(r2 + [p + V((side, 0, 0)) * T * 1.35], [(i, (i + 1) % m, m) for i in range(m)])
+    q = c.f[0]
+    if (c.v[q[1]] - c.v[q[0]]).cross(c.v[q[2]] - c.v[q[0]]).x * side < 0:
+        g, c = Geo(g.v, [f[::-1] for f in g.f]), Geo(c.v, [f[::-1] for f in c.f])
+    F.b.add(g, edge or color, w, shade=shade + .04, angle=14, name=name)
+    F.b.add(c, color, w, shade=shade, angle=14, name=name)
 
 
 def band(F, c, axis, a0, a1, width, lift, color, n=6, thick=.02, shade=.45, bone=None, name="band", far=.8, taper=0.0):
@@ -123,7 +142,7 @@ def claw(b, p, d, L, r, color, bone, mirror=True):
     b.add(sweep([p - d * r * 1.6, p + d * L * .45 + V((0, 0, r * .35)), V((p.x + d.x * L, p.y + d.y * L, .006))], [(r, r * 1.1), (r * .80, r * .90), (.002, .002)], n=5, up=(0, 0, 1)), color, bone, mirror=mirror, shade=.55, angle=16, name="claw")
 
 
-def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest"):
+def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", glow=None):
     """Arm (Wing1), forearm (Wing2), four fingers (Wing3) that can fold. The skin hangs a little below the bones; only its rim is bright."""
     b, k = F.b, span
     s0, root = V(s0), V(root)
@@ -144,21 +163,18 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest"):
     for t in tips:
         add(sweep([finger(t, u) for u in (0, .30, .62, .88)], [(.034, .034), (.027, .027), (.019, .019), (.012, .012)], n=5), bone, W3, shade=.46)
         e, d = finger(t, .86), (finger(t, 1) - finger(t, .85)).normalized()
-        add(sweep([e, e + d * .06 * k, e + d * .15 * k + V((0, 0, -.02))], [(.019, .019), (.014, .014), (.001, .001)], n=5), tip, W3, shade=.56)
+        add(sweep([e, e + d * .06 * k, e + d * .15 * k + V((0, 0, -.02))], [(.0135, .0135), (.0115, .0115), (.001, .001)], n=5), tip, W3, shade=.56)
     lines = [lambda u, t=t: finger(t, u) for t in tips] + [lambda u: wr.lerp(el, min(1, u * 1.6)) if u < .625 else el.lerp(root, (u - .625) / .375)]
-    low = V((.004, .010, -.018))
+    low = V((.3, .5, -.8)).normalized() * .034
     for i in range(4):
         A, B = lines[i], lines[i + 1]
 
         def memb(u, v, A=A, B=B):
-            v = v * .96
+            v = v * .90
             p = A(v).lerp(B(v), u)
             sag = S(math.pi * u)
-            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.05)) * sag * v + low
-        g = kit.patch(memb, 3, 6, .010, 0, out=(-.3, -.5, .8))
-        near = [sum((g.v[j] - A(0)).length for j in q) / len(q) for q in g.f]  # the last row between two fingers glows
-        edge = [min((sum((g.v[j] for j in q), V((0, 0, 0))) / len(q) - memb(u / 6, 1)).length for u in range(7)) for q in g.f]
-        g.tag = ["rim" if e < .105 * k and x > .2 * k else "" for x, e in zip(near, edge)]
+            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.05)) * sag * v + low * min(1, v * 4)
+        rim = 1 - .070 / max(.2, (A(.9) - A(0)).length)
 
         def wt(p, last=i == 3):
             if not last:
@@ -166,6 +182,25 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest"):
             t = max(0, min(1, ((p - el).length) / max(1e-6, (wr - el).length)))
             q = max(0, min(1, (p - root).length / .30))
             return {W3: max(.01, t * q * .8), W2: max(.01, (1 - t) * q), chest: max(.01, 1 - q)}
-        add(g, {"": inner, "rim": outer}, wt, shade={"": .26 + .05 * (i % 2), "rim": .46}, angle=10)
-    add(kit.patch(lambda u, v: s0.lerp(el, u).lerp(root.lerp(el, u * .999), v) + V((0, 0, -.04)) * S(math.pi * u) * v + low, 3, 3, .010, 0, out=(-.3, -.5, .8)), inner, lambda p: {W1: max(.02, min(1, (p - root).length / .35)), chest: max(.02, 1 - (p - root).length / .35)},
-        shade=.24, angle=10)
+        add(kit.patch(lambda u, v: memb(u, v * rim), 3, 4, .010, 0, out=(-.3, -.5, .8)), inner, wt, shade=.26 + .05 * (i % 2), angle=10)
+        add(kit.patch(lambda u, v: memb(u, rim + (1 - rim) * v), 3, 1, .010, 0, out=(-.3, -.5, .8)), outer, wt, shade=.46, angle=10)
+    def arm(u, v):
+        return s0.lerp(el, u).lerp(root.lerp(el, u * .999), v) + V((0, 0, -.04)) * S(math.pi * u) * v + low * min(1, u * 4)
+
+    def aw(p):
+        return {W1: max(.02, min(1, (p - root).length / .35)), chest: max(.02, 1 - (p - root).length / .35)}
+    add(kit.patch(lambda u, v: arm(.30 + .70 * u, v), 2, 3, .010, 0, out=(-.3, -.5, .8)), inner, aw, shade=.24, angle=10)
+    add(kit.patch(lambda u, v: arm(.30 * u, v), 1, 3, .010, 0, out=(-.3, -.5, .8)), glow or inner, aw, shade=.42 if glow else .24, angle=10)
+
+
+def vent(F, y, z, d, u, L, w, hot, dark):
+    """A glowing crack in the skin with a dark lip: from (0, y, z) outwards along d, running along u."""
+    d = V(d).normalized()
+    p, n = F.hit(V((0, y, z)) + d * .8, -d)
+    u = (V(u) - n * V(u).dot(n)).normalized()
+    t = n.cross(u).normalized()
+    for k, kw, c, o in ((1.0, 1.0, dark, .004), (.82, .55, hot, .012)):
+        q = p + n * o
+        b = F.b
+        b.add(drop(hull([q + u * L * .5 * k, q - u * L * .5 * k, q + t * w * kw + u * L * .12, q - t * w * kw - u * L * .12, q + n * .008, q - n * .02]), n, -.3), c, F.weight(p), shade=.45, angle=12, ao=0 if c == hot else 1,
+              occlude=c != hot, name="glow")
