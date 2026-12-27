@@ -40,8 +40,8 @@ def layout(b):
         "LeftLowerArm": ("LeftUpperArm", (.270, -.060, .500), (.268, -.174, .180)),
         "LeftHand": ("LeftLowerArm", (.268, -.174, .180), (.272, -.360, .050)),
         "LeftUpperLeg": ("Hips", (.150, .420, .670), (.222, .246, .410)),
-        "LeftLowerLeg": ("LeftUpperLeg", (.222, .246, .410), (.228, .555, .225)),
-        "LeftFoot": ("LeftLowerLeg", (.228, .555, .225), (.232, .360, .050)),
+        "LeftLowerLeg": ("LeftUpperLeg", (.222, .246, .410), (.226, .510, .225)),
+        "LeftFoot": ("LeftLowerLeg", (.226, .510, .225), (.232, .360, .050)),
         "LeftWing1": ("Chest", tuple(s0), tuple(el)),
         "LeftWing2": ("LeftWing1", tuple(el), tuple(wr)),
     }
@@ -56,7 +56,39 @@ def layout(b):
     return out
 
 
+def soften(b, rounds=5):
+    """The skin of trunk and legs follows its bones softly: every corner takes on part of its neighbours' shares, so nothing tears open at a hip or folds hard."""
+    key, near = {}, {}
+    faces = [f for n, a, z in b.parts if n == "body" for f in b.f[a:z]]
+    at = lambda i: tuple(round(c, 4) for c in b.v[i])  # noqa: E731
+    for f in faces:
+        for i in f:
+            key.setdefault(at(i), []).append(i)
+        for i in f:
+            near.setdefault(at(i), set()).update(at(j) for j in f if j != i)
+    w = {k: dict(b.w[ids[0]]) for k, ids in key.items()}
+    hard = {k for k, x in w.items() if x.get("Jaw", 0) + x.get("Head", 0) > .3}  # the skull stays as it is
+    for _ in range(rounds):
+        new = {}
+        for k, x in w.items():
+            if k in hard:
+                new[k] = x
+                continue
+            m = {}
+            for q in near[k]:
+                for n, y in w[q].items():
+                    m[n] = m.get(n, 0) + y / len(near[k])
+            y = {n: .5 * x.get(n, 0) + .5 * m.get(n, 0) for n in set(x) | set(m)}
+            top = sorted(y.items(), key=lambda t: (-t[1], t[0]))[:4]
+            new[k] = {n: v / sum(v for _, v in top) for n, v in top}
+        w = new
+    for k, ids in key.items():
+        for i in ids:
+            b.w[i] = w[k]
+
+
 def build(b, mat):
+    soften(b)
     ob = b.mesh(mat, ao=.45, up=.12)
     lay = layout(b)
     arm = bpy.data.objects.new(b.name.capitalize() + "Rig", bpy.data.armatures.new(b.name.capitalize() + "Rig"))
@@ -194,7 +226,22 @@ def walk(t):
         "Tail1": turn("z", 7 * S(a - .6)) @ turn("x", 2 * S(2 * a)), "Tail2": turn("z", 10 * S(a - 1.5))})
 
 
-CLIPS = dict(Open=(1, lambda t: dict(paws={n: ((0, 0, 0), 0) for n in FEET})), Roar=(1, lambda t: still(jaw=26, head=7)), Folded=(1, lambda t: still(wings=FOLD)),
+def look(deg):
+    return dict(aim=FOLD, paws={n: ((0, 0, 0), 0) for n in FEET}, more={"Neck": turn("z", deg * .28), "Neck2": turn("z", deg * .30), "Head": turn("z", deg * .42)})
+
+
+def sit(t=0):
+    """Rump on the ground, chest up, front legs straight, hind legs folded beside the belly, tail along the ground."""
+    b = S(TAU * t)
+    hind = {n: ((.045 if n[0] == "L" else -.045, -.17, 0), 0) for n in ("LeftFoot", "RightFoot")}
+    fore = {n: ((0, .02, 0), 0) for n in ("LeftHand", "RightHand")}
+    return dict(move=(0, -.12, -.337), aim=FOLD, paws={**hind, **fore}, more={
+        "Hips": turn("x", -36), "Spine": turn("x", 3), "Chest": turn("x", 6 - .8 * b), "Neck": turn("x", 8), "Neck2": turn("x", 8), "Head": turn("x", 9 + b),
+        "Tail1": turn("x", 46) @ turn("z", 10 + 6 * b), "Tail2": turn("x", -12) @ turn("z", 14 + 9 * b)})
+
+
+CLIPS = dict(LookLeft=(1, lambda t: look(48)), LookRight=(1, lambda t: look(-48)), Sit=(72, sit),
+             Open=(1, lambda t: dict(paws={n: ((0, 0, 0), 0) for n in FEET})), Roar=(1, lambda t: still(jaw=26, head=7)), Folded=(1, lambda t: still(wings=FOLD)),
              IdleFolded=(72, idle), WalkFolded=(28, walk))
 
 
@@ -251,7 +298,7 @@ def measure(ob, arm, acts, b):
     wing = [i for i, m in enumerate(main) if "Wing2" in m or "Wing3" in m]
     for n, act in acts.items():
         worst, low, deep, wide = (0, None), 9, 0, 0
-        at = None
+        at, thin = None, (9, None)
         frames = CLIPS[n][0]
         for f in range(0, frames, max(1, frames // 7)):
             show(arm, act, f)
@@ -259,15 +306,20 @@ def measure(ob, arm, acts, b):
             for e in me.edges:
                 i, j = e.vertices
                 a, c = (rest[i] - rest[j]).length, (v[i] - v[j]).length
+                if a > .02 and c / a < thin[0]:
+                    thin = (c / a, main[i], tuple(round(x, 2) for x in rest[i]), f)
                 if a > .02 and c / a > worst[0]:
                     worst = (c / a, main[i], tuple(round(x, 2) for x in rest[i]), f)
-            low, wide = min(low, min(p.z for p in v)), max(wide, 2 * max(p.x for p in v))
+            z = min(range(len(v)), key=lambda i: v[i].z)
+            if v[z].z < low:
+                low, floor = v[z].z, (main[z], tuple(round(x, 2) for x in rest[z]), f)
+            wide = max(wide, 2 * max(p.x for p in v))
             t = BVHTree.FromPolygons(v, body)
             for i in wing:
                 p, q, _, d = t.find_nearest(v[i])
                 if d > deep and d < .3 and inside(t, v[i]):
                     deep, at = d, (main[i], tuple(round(x, 2) for x in v[i]), f)
-        print(f"{n}: longest stretch x{worst[0]:.2f} at {worst[1]}, lowest {low * 100:.1f} cm, width {wide:.2f} m, wing inside the body {deep * 100:.1f} cm", at, worst[2:])
+        print(f"{n}: longest stretch x{worst[0]:.2f} at {worst[1]} {worst[2:]}, shortest x{thin[0]:.2f} at {thin[1]} {thin[2:]}, lowest {low * 100:.1f} cm {floor}, width {wide:.2f} m, wing inside the body {deep * 100:.1f} cm", at or "")
 
 
 if __name__ == "__main__":

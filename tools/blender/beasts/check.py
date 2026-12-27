@@ -1,4 +1,4 @@
-"""check.py beast...: left = right, nothing floats, no holes, no faces lying on each other. Prints one line per check with the worst places."""
+"""check.py beast...: left = right, nothing floats, no holes, no faces lying on each other, none turned inside out. Prints one line per check with the worst places."""
 import sys
 from collections import Counter, defaultdict
 
@@ -93,3 +93,16 @@ for name in sys.argv[1:]:
                 spot[(label[i], label[k])] = tuple(round(c, 2) for c in P[i])
                 break
     print("  FACES ON EACH OTHER", dict(pairs.most_common(8)), {k: spot[k] for k in list(spot)[:6]})
+    # 5 faces that can be seen from their back: an engine would show a hole there
+    turned = Counter()
+    for i, f in enumerate(b.f):
+        n = (b.v[f[1]] - b.v[f[0]]).cross(b.v[f[2]] - b.v[f[0]])
+        if n.length < 6e-5:  # needle points: the test itself is not exact there
+            continue
+        n.normalize()
+        for d in (V((1, .3, .4)), V((-1, .3, .4)), V((.3, -1, .3)), V((-.3, 1, .5)), V((.1, .2, 1)), V((.2, -.1, -1))):
+            d = d.normalized()
+            if n.dot(d) < -.1 and allf.ray_cast(P[i] + d * .0008, d)[0] is None:
+                turned[label[i]] += 1
+                break
+    print("  INSIDE OUT", dict(turned))

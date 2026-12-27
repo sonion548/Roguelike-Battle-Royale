@@ -1,6 +1,6 @@
 """The style target of all beasts: the Ember Drake, a living furnace. Same language as the heroes: chunky, hard facets, layered plates, few bright accents."""
 from parts import *  # noqa: F401,F403
-from parts import Flesh, even, V, np, math, S, C, TAU, lerp, sweep, hull, ball, kit, grow, block, plate, shell, band, vent, spine, eye, fang, claw, bat_wing, drop, Geo
+from parts import Flesh, even, V, np, math, S, C, TAU, lerp, sweep, hull, ball, kit, grow, block, plate, shell, band, vent, spine, eye, fang, claw, bat_wing, drop, Geo, tiles
 
 RED, TOP, DARK, HOT, GOLD, BONE = "cloth_crimson", "cloth_red", "coal", "e_fire", "gold", "bone"
 
@@ -16,8 +16,8 @@ def ember_drake(true=False):
     F.mass([(.270, -.055, .495, .086, .106), (.274, -.105, .375, .100, .114), (.268, -.172, .185, .047, .054)], ["LeftLowerArm", "LeftLowerArm", {"LeftLowerArm": .5, "LeftHand": .5}], .03)
     F.mass([(.268, -.176, .175, .052, .060), (.272, -.204, .092, .096, .078)], "LeftHand", .03)
     F.mass([(.130, .43, .68, .120, .195), (.212, .345, .545, .126, .198), (.222, .240, .41, .081, .106)], [{"Hips": .6, "LeftUpperLeg": .4}, "LeftUpperLeg", {"LeftUpperLeg": .5, "LeftLowerLeg": .5}], .06)
-    F.mass([(.222, .252, .41, .078, .101), (.226, .445, .305, .064, .073), (.228, .555, .228, .050, .057)], ["LeftLowerLeg", "LeftLowerLeg", {"LeftLowerLeg": .5, "LeftFoot": .5}], .03)
-    F.mass([(.228, .555, .228, .052, .059), (.230, .512, .126, .058, .064), (.232, .472, .084, .086, .070)], "LeftFoot", .03)
+    F.mass([(.222, .252, .41, .078, .101), (.226, .425, .305, .064, .073), (.226, .510, .228, .046, .054)], ["LeftLowerLeg", "LeftLowerLeg", {"LeftLowerLeg": .5, "LeftFoot": .5}], .03)
+    F.mass([(.226, .510, .228, .047, .054), (.230, .490, .126, .056, .062), (.232, .472, .084, .086, .070)], "LeftFoot", .03)
     toes = []
     for X, y0, B, k in ((.272, -.200, "LeftHand", 1.37), (.232, .472, "LeftFoot", 1.05)):
         for a in (-26, 0, 28):
@@ -55,7 +55,7 @@ def ember_drake(true=False):
     ys = np.linspace(-.60, 1.26, 125)
     zs = np.array([F.hit((0, float(y), 1.5 if y < -.4 else 1.3), (0, 0, -1))[0].z for y in ys])
     zs = np.convolve(np.pad(zs, 4, mode="edge"), np.ones(9) / 9, "valid")
-    ks = (.90, 1.12, 1.36, 1.50, 1.36, 1.22, 1.08, .95, .83, .72, .62, .52, .43, .35)
+    ks = (.90, 1.12, 1.32, 1.32, 1.26, 1.17, 1.06, .95, .83, .72, .62, .52, .43, .35)
     way = np.concatenate([[0], np.cumsum(np.hypot(np.diff(ys), np.diff(zs)))])
     a0, a1 = float(np.interp(-.535, ys, way)), float(np.interp(1.200, ys, way))
     gaps = np.array([.45 + .55 * (p + q) / 3 for p, q in zip(ks, ks[1:])])
@@ -71,7 +71,7 @@ def ember_drake(true=False):
         t = e.cross(V((1, 0, 0))).normalized()
         L, w, th, W = .175 * k, .058 * k, .028 * k, F.weight(p)
         o = p + nn * .012 * k
-        m = o + e * L * .42
+        m = o + e * L * (.68 if i == 3 else .42)  # the fourth stands behind the wing arm: a longer black foot, or a fleck of orange peeks past the arm from the side
         b.add(drop(hull([o + t * w, o - t * w, o + V((th, 0, 0)), o - V((th, 0, 0)), o - nn * .02 * k + t * w * .8, o - nn * .02 * k - t * w * .8, m + t * w * .56, m - t * w * .56, m + V((th * .62, 0, 0)), m - V((th * .62, 0, 0))]), e, -.9), DARK, W, shade=.5, angle=12, name="crest")
         b.add(drop(hull([m + t * w * .56, m - t * w * .56, m + V((th * .62, 0, 0)), m - V((th * .62, 0, 0)), o + e * L + V((0, L * .12, 0))]), e, -.9), HOT, W, shade=.45, angle=12, name="crest")
     def trunk(o, side):
@@ -82,20 +82,19 @@ def ember_drake(true=False):
         return V((side * (x * math.sqrt(1 - h * h) + .010), o.y, o.z)), n
     for s in (1, -1):
         L = "Left" if s > 0 else "Right"
-        # four large scales on the flank, laid like roof tiles from the shoulder to the hip: they lie on the trunk and slip under shoulder and thigh
-        for a, z, w, T, sh, B in (((.215, .800), (.330, .540), .190, .006, .30, {"Spine": .4, "Hips": .6}), ((.135, .805), (.250, .530), .195, .016, .38, {"Spine": .75, "Hips": .25}),
-                                  ((.055, .810), (.170, .525), .200, .026, .46, {"Spine": .85, "Chest": .15}), ((-.030, .815), (.085, .525), .200, .036, .54, {"Spine": .5, "Chest": .5})):
-            shell(F, a, z, w, T, RED, B, DARK, side=s, shade=sh, rim=.88, drop_=True, on=trunk, flat=.1)
+        # three flat scales on the flank between the legs, all alike; they bend with the trunk
+        tiles(b, trunk, (-.005, .085, .175), .800, .535, .165, .020, RED, DARK, lambda p: {"Chest": float(np.interp(p.y, [-.05, .13], [.6, 0])), "Hips": float(np.interp(p.y, [.10, .30], [0, .7])),
+              "Spine": float(np.interp(p.y, [-.05, .10, .13, .30], [.4, 1, 1, .3]))}, side=s)
         # pauldron: three plates, each over a third of the next; the joint between chest and arm runs through them
         shell(F, (-.245, .655), (-.140, .445), .180, .028, DARK, L + "UpperArm", None, side=s, shade=.46, drop_=True, wrap=(.13, -.20, .17))
-        shell(F, (-.275, .800), (-.205, .555), .250, .036, RED, {"Chest": .45, L + "UpperArm": .55}, DARK, side=s, shade=.50, drop_=True, wrap=(.13, -.20, .17))
-        shell(F, (-.275, .945), (-.225, .660), .310, .044, RED, {"Chest": .8, L + "UpperArm": .2}, BONE, side=s, shade=.54, rim=.88, drop_=True, wrap=(.13, -.20, .17), sink=.030)
+        shell(F, (-.275, .800), (-.205, .555), .250, .022, RED, {"Chest": .45, L + "UpperArm": .55}, DARK, side=s, shade=.50, drop_=True, wrap=(.13, -.20, .17))
+        shell(F, (-.275, .945), (-.225, .660), .310, .056, RED, {"Chest": .8, L + "UpperArm": .2}, BONE, side=s, shade=.54, drop_=True, wrap=(.13, -.20, .17), sink=.034, border=.022)
         shell(F, (.335, .630), (.250, .420), .175, .030, DARK, L + "UpperLeg", None, side=s, shade=.46, drop_=True)
         shell(F, (.400, .785), (.315, .515), .250, .046, RED, {"Hips": .4, L + "UpperLeg": .6}, DARK, side=s, shade=.52, drop_=True)
         shell(F, (-.080, .440), (-.150, .290), .115, .024, DARK, L + "LowerArm", side=s, shade=.44)
     # ---- the tail ends in three swept blades round a dark core
     b.add(hull([(0, 1.235, .515), (.046, 1.25, .575), (-.046, 1.25, .575), (0, 1.24, .620), (.050, 1.335, .650), (-.050, 1.335, .650), (0, 1.35, .600), (0, 1.32, .700), (.020, 1.385, .690), (-.020, 1.385, .690)]), DARK, "Tail2", shade=.5, angle=12, name="crest")
-    for d, L, w in (((0, .80, .60), .305, .058), ((.72, .66, .20), .185, .045), ((-.72, .66, .20), .185, .045)):
+    for d, L, w in (((0, .80, .60), .305, .058),):  # one blade only: a pair beside it looked like a cross on the hips from behind
         o, d = V((d[0] * .02, 1.345, .655)), V(d).normalized()
         t = V((0, -d.z, d.y)).normalized() if abs(d.x) < .1 else d.cross(V((0, -.2, 1))).normalized()
         q = d.cross(t).normalized()
@@ -127,7 +126,9 @@ def muzzle(b, start):
         t = t * t * (3 - 2 * t)
         q = V((p.x * (1 - .24 * t), -.86 + (p.y + .86) * .84 if p.y < -.86 else p.y, 1.215 + (p.z - 1.215) * (1 - .13 * t)))
         k = b.w[i].get("Jaw", 0)
-        b.v[i] = jaw_turn(q, SHUT, k) if k else q
+        q = jaw_turn(q, SHUT, k) if k else q
+        lift = math.exp(-((q.y + .735) / .085) ** 2 - ((q.z - 1.180) / .045) ** 2) * min(1, abs(q.x) / .06)  # the corners of the mouth turn up a little
+        b.v[i] = q + V((0, 0, .048 * lift))
 
 
 def head(b, true):
@@ -159,7 +160,9 @@ def head(b, true):
     J.put({"": RED, "chin": DARK}, shade={"": .34, "chin": .46}, angle=15, grad=("z", -.08, .06))
     for s in (1, -1):  # nostrils lie in the skin, facing forward and out
         q = [H.hit((s * (.062 + x), -1.40, 1.300 + z), (0, 1, 0)) for x, z in ((-.014, -.006), (.014, -.010), (.017, .008), (.000, .013))]
-        b.add(Geo([p + n * .002 for p, n in q], [(0, 1, 2), (0, 2, 3)] if s > 0 else [(2, 1, 0), (3, 2, 0)]), "black", "Head", shade=.15, ao=0, occlude=False)
+        c, m = H.hit((s * .066, -1.40, 1.301), (0, 1, 0))
+        ring = [(k, (k + 1) % 4, 4) for k in range(4)]
+        b.add(Geo([p + n * .003 for p, n in q] + [c + m * .010], ring if s > 0 else [f[::-1] for f in ring]), "black", "Head", shade=.15, ao=0, occlude=False)
     # mouth: dark roof, fire in the throat, tongue, a fold of skin in the corner
     block(b, [(.100, -.72, 1.185), (.082, -.90, 1.172), (.060, -1.08, 1.172), (0, -.72, 1.16), (0, -1.09, 1.18), (0, -.9, 1.20)], "black", "Head", shade=.35, under=(0, 0, -1), ao=.3)
     block(b, [(.085, -.70, 1.215), (.095, -.76, 1.160), (.070, -.84, 1.176), (.070, -.84, 1.130), (0, -.85, 1.150), (.03, -.68, 1.16)], "bark_dark", {"Head": .5, "Jaw": .5}, shade=.25, under=(0, -1, 0), ao=.3)
