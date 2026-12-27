@@ -2401,6 +2401,62 @@ MonoBehaviour:
     animated: 0
     upperLayer: 0
   - group: props
+    id: arena_arch
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 6f68484d80ce1e873b52aa4b6ff905c2, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: props
+    id: arena_arch_lod1
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: bf1a45f30d4f57fef8ec6af3d4b0a790, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: props
+    id: arena_awning
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: a572f22bcd3b6e9d5890b18dbc7bdc96, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: props
+    id: arena_awning_lod1
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 2c949634f890b77d38b770bbca00e4a9, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: props
+    id: arena_gate
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: b6bb0e136d6264c93878f42ca4e7e576, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: props
+    id: arena_gate_lod1
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 81dd455be0717899eab0f27c4661007b, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: props
+    id: arena_stand
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 049473aa19833f0f08067a3e46b241d8, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: props
+    id: arena_stand_lod1
+    prefab: {fileID: 0}
+    mesh: {fileID: 4300000, guid: 67cf72666a60757e199764e3738af19f, type: 2}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 0
+    upperLayer: 0
+  - group: props
     id: banner
     prefab: {fileID: 0}
     mesh: {fileID: 4300000, guid: 64e695648b0e8e9f2ba046ea6bdb2732, type: 2}
