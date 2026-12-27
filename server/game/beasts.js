@@ -259,9 +259,9 @@ function fit(b) {
 // Where it walks at his heel: left and right of him, the later ones further out and back. Never behind him: there is the camera.
 // A tall one keeps further out and a step ahead, or its flank would fill half the picture.
 function place(p, i, height = 1) {
-  const tall = Math.max(0, height - 1.1);
-  const back = 0.3 + Math.floor(i / 2) * 1.2 - tall * 2.6;
-  const side = (i % 2 ? -1 : 1) * (2.1 + Math.floor(i / 2) * 1.1 + tall * 1.5);
+  const tall = Math.max(0, height - 1.4);
+  const back = 0.3 + Math.floor(i / 2) * 1.2 - tall * 3.5;
+  const side = (i % 2 ? -1 : 1) * (2.1 + Math.floor(i / 2) * 1.1 + tall * 2.2);
   const s = Math.sin(p.yaw);
   const c = Math.cos(p.yaw);
   // (a little ahead of a runner, or it would always trail him by a second)
