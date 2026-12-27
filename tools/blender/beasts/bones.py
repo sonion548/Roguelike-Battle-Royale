@@ -186,7 +186,10 @@ def solve(lay, move=None, more=None, aim=None, paws=None, topple=None):
             q = more[n] @ q
         side = 1 if n.startswith("Left") else -1
         k = n[4 if side > 0 else 5:] if n[:4] in ("Left", "Righ") else None
-        if k in aim:
+        if k in aim and isinstance(aim[k], Q):  # a whole turn instead of a direction
+            t = aim[k]
+            q = M["Chest"].to_quaternion() @ (t if side > 0 else Q((t.w, t.x, -t.y, -t.z)))
+        elif k in aim:
             d = V(aim[k]).normalized()
             d.x *= side
             d = M["Chest"].to_quaternion() @ d
@@ -299,9 +302,25 @@ BASE = dict(y=0, z=0, pitch=0, roll=0, spine=0, chest=0, neck=0, head=0, yaw=0, 
 REST = {}  # directions of the left wing's bones when it is spread
 
 
+FOLDED = {"Wing1": (.17, .95, .17), "Wing2": (.05, -.97, -.20), "Wing3a": (-.03, .96, -.28), "Wing3b": (-.03, .97, -.23), "Wing3c": (-.02, .98, -.18), "Wing3d": (-.02, .99, -.13)}
+
+
+def frame(d, n):
+    """The turn that takes x to d and z to n."""
+    d = V(d).normalized()
+    n = V(n)
+    n = (n - d * n.dot(d)).normalized()
+    return Matrix((d, n.cross(d), n)).transposed().to_quaternion()
+
+
 def wings(fold, flap, tips):
     """fold 0 = spread, 1 = along the back; flap = degrees the arm is lifted, tips = the same for hand and fingers."""
     out = {}
+    if "N" in REST:  # feathers: folded, their upper side faces outwards and they lie along the flank
+        for k, d in FOLDED.items():
+            z = frame(d, (.95, 0, .30)) @ frame(REST[k], REST["N"]).inverted()
+            out[k] = turn("y", -(flap if k == "Wing1" else (flap + tips) / 2 if k == "Wing2" else tips)) @ Q().slerp(z, max(0, min(1, fold)))
+        return out
     for k, d in FOLD.items():
         a, z = REST[k], V(d).normalized()
         v = a.lerp(z, max(0, min(1, fold))) if fold < 1 else z
@@ -371,6 +390,8 @@ GAME = ("Idle", "Run", "Attack1", "Attack2", "Hit", "Death", "Jump", "Fall", "Wa
 def bake(arm, lay):
     for k in FOLD if "LeftWing1" in lay else ():
         REST[k] = (lay["Left" + k][2] - lay["Left" + k][1]).normalized()
+    if KIT is not None and "bones" in sys.modules:  # pets.py has its own copy of this file when this one runs as the program
+        sys.modules["bones"].REST.update(REST)
     acts = {}
     for n, (frames, fn, _) in KIT["clips"].items():
         arm.animation_data_create()

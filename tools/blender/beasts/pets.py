@@ -224,6 +224,32 @@ def dog_fall(t):
     return pose(z=.28 + .01 * S(a), pitch=3, spine=2, neck=2 * S(a), fy=-.12, fz=.26 + .015 * S(a), fp=2, hy=-.02, hz=.32 + .015 * S(a + 1), hp=20, tail=-14 + 7 * S(a), sway=6 * S(a))
 
 
+def feathered(layout):
+    """Adds the bones of feather_wing() to a layout."""
+    def lay(b):
+        s0, el, wr, tips = b.joints["wing"]
+        n = (tips[0] - wr).cross(tips[2] - wr).normalized()
+        bones.REST["N"] = n if n.z > 0 or n.y < 0 else -n
+        return both({**{k: v for k, v in layout(b).items() if not k.startswith("Right")}, "LeftWing1": ("Chest", tuple(s0), tuple(el)), "LeftWing2": ("LeftWing1", tuple(el), tuple(wr)),
+                     **{"LeftWing3" + c: ("LeftWing2", tuple(wr), tuple(t)) for c, t in zip("abcd", tips)}})
+    return lay
+
+
+def beating(fn, w):
+    """w(t) = (fold, flap, tips) of the wings, laid over any movement."""
+    return lambda t: {**fn(t), "aim": bones.wings(*w(t))}
+
+
+def flights(clips, power=1.0):
+    """Wings for the clips of a four-legged animal: carried on the back, shaken out now and then, beating once per stride at full speed, spread in the air."""
+    bump = lambda t, m, r: max(0, 1 - abs(t - m) / r) ** 2 * (3 - 2 * max(0, 1 - abs(t - m) / r))  # noqa: E731
+    beat = lambda t: (.20 + .26 * max(0, S(TAU * t - 2.4)), 6 + 32 * power * C(TAU * t + .7), -2 + 40 * power * C(TAU * t - .15))  # noqa: E731
+    w = dict(Idle=lambda t: (1 - .30 * bump(t, .62, .11), 8 * bump(t, .62, .11), 10 * bump(t, .65, .11)), Run=beat, Hit=lambda t: (1 - .34 * bump(t, .3, .3), 14 * bump(t, .3, .3), 0),
+             Walk=lambda t: (1, 2 * S(2 * TAU * t), 0), Jump=lambda t: (max(.04, .7 - 3 * t), 46 - 74 * bump(t, .52, .42), 40 - 80 * bump(t, .62, .42)), Fall=lambda t: (.05, 10 + 4 * S(TAU * t), 4 + 6 * S(TAU * t - .7)))
+    return {n: (f, beating(fn, w[n]) if n in w else fn, l) for n, (f, fn, l) in clips.items()}
+
+
+
 PETS = {
     "scrub_hound": dict(fix=belly_four, rounds=9, layout=hound, toe=dict(Hand=.17, Foot=.21), clips=dict(Idle=(90, dog_idle, 1), Run=(13, gallop, 1), Attack1=(14, dog_bite, 0), Hit=(11, dog_hurt, 0), Death=(36, dog_death, 0), Jump=(14, dog_leap, 0), Fall=(30, dog_fall, 1), Walk=(26, pad, 1), Sit=(90, dog_sit, 1))),
     "domehead": dict(fix=belly_two, rounds=9, layout=runner(((0, -.27, .87), (0, -.39, .97), (0, -.48, 1.02)), 1.12, (0, -.60, .955), (0, -.93, .96)), toe=dict(Hand=.1, Foot=.33), clips=two_clips(two_run(.54, .13, 9, .030, 3.0), 13, ram, 20, two_death(.17, .065)) | dict(Attack2=(33, charge, 0))),
@@ -551,6 +577,11 @@ def steps(*rows):
 
 # the fox gathers itself, tails shut, then bites with the whole fan thrown forward; the unicorn thrusts with the horn; the calf runs its head into things
 foxbite = keys4(1.0, (0, {}), (.24, dict(y=.12, z=-.10, pitch=4, neck=10, head=6, jaw=-4, chest=4)), (.38, dict(y=-.24, z=.02, pitch=-7, neck=2, head=-4, jaw=38, fy=-.12, fz=.16)), (.50, dict(y=-.38, z=-.05, pitch=6, neck=22, head=2, jaw=34, fy=-.18, fz=0)), (.565, dict(y=-.40, z=-.07, pitch=7, neck=26, head=10, jaw=-4)), (.66, dict(y=-.34, z=-.09, neck=22, yaw=16, tilt=14)), (.76, dict(y=-.26, z=-.06, neck=12, head=4, yaw=-12, tilt=-10)), (1, dict(bones.BASE)))
+# the griffin rears with raised wings, throws both talons down and drives the beak in after them; the pegasus rears too and strikes with its hooves
+talons = keys4(1.0, (0, {}), (.30, dict(y=.12, z=.07, pitch=-26, chest=-6, neck=16, head=12, jaw=10, fy=-.10, fz=.50, fp=24, fold=.12, flap=34, tips=30)), (.42, dict(y=.06, z=.08, pitch=-24, jaw=20, fy=-.24, fz=.52, fp=-10, flap=40, tips=42)),
+               (.54, dict(y=-.26, z=-.07, pitch=7, chest=5, neck=20, head=2, jaw=20, fy=-.32, fz=0, fp=0, flap=-26, tips=-30)), (.62, dict(y=-.28, z=-.08, neck=30, head=12, jaw=0, flap=-30, tips=-34)), (.76, dict(y=-.16, z=-.04, pitch=2, neck=8, head=2, fold=.6, flap=-8, tips=-8)), (1, dict(bones.BASE)))
+hoofbeat = keys4(1.2, (0, {}), (.32, dict(y=.14, z=.09, pitch=-30, chest=-4, neck=20, head=14, jaw=8, fy=-.04, fz=.56, fp=60, fold=.14, flap=32, tips=30)), (.44, dict(y=.06, pitch=-26, fy=-.26, fz=.60, fp=10, flap=38, tips=42)),
+                 (.56, dict(y=-.20, z=-.07, pitch=7, chest=4, neck=10, head=4, jaw=0, fy=-.24, fz=0, fp=0, flap=-24, tips=-28)), (.74, dict(y=-.14, z=-.03, pitch=1, neck=-3, head=-5, fold=.6, flap=-6, tips=-6)), (1, dict(bones.BASE)))
 thrust = keys4(1.0, (0, {}), (.28, dict(y=.14, z=-.06, pitch=-6, neck=26, head=30, fy=-.06, fz=.22, chest=-4)), (.44, dict(y=-.24, z=-.09, pitch=9, neck=44, head=24, fy=-.20, fz=0)), (.54, dict(y=-.30, z=-.08, pitch=8, neck=40, head=16)), (.68, dict(y=-.20, z=-.03, pitch=-1, neck=-4, head=-10, yaw=10, tilt=8)), (1, dict(bones.BASE)))
 ram4 = keys4(1.0, (0, {}), (.24, dict(y=.13, z=-.07, pitch=5, neck=16, head=26)), (.42, dict(y=-.26, z=-.05, pitch=6, neck=12, head=24, chest=4)), (.50, dict(y=-.32, z=-.02, pitch=2, neck=4, head=14)), (.62, dict(y=-.24, z=.04, pitch=-11, neck=-18, head=-24, jaw=20, fz=.10, yaw=10, tilt=10)), (.78, dict(y=-.12, z=-.03, pitch=2, neck=4, head=4, fz=0, jaw=0, yaw=0, tilt=0)), (1, dict(bones.BASE)))
 
@@ -568,4 +599,14 @@ PETS |= {
                           clips=four_clips(1.4, run4(1.08, .28, .070, 9, (0, .10, .46, .58), .22, 40, (.08, -.05), 5, 26, 7), 15, thrust, 18, walk4(.56, .15, 1.4, 5), idle4(1.4, .8, 18, 8), .22, .0, sit4(1.3, -.10, 8, -.03), 1.15) | dict(Jump=(14, spring(1.4), 0), Hit=(11, hurt_more(1.3, 24, .10, 10), 0))),
     "three_horn": small("three_horn", ((0, .48, .62), (0, .28, .64), (0, .04, .63), (0, -.32, .66)), ((0, -.32, .67), (0, -.50, .73)), (0, -1.02, .64), (0, -.62, .64), ((0, .52, .60), (0, .72, .53), (0, 1.02, .43)), 1.10, .12,
                         four_clips(.95, run4(.54, .12, .045, 8, (0, .14, .46, .62), .30, 26, (.04, -.02), 6, 0, 6), 14, ram4, 18, walk4(.32, .07, .9, 5), idle4(.9, 1.2, 14, 6), .28, .06, sit4(.9, -.24, 26, -.12)) | dict(Attack2=(33, paw_, 0), Hit=(11, hurt_more(.9, 12, .12, 9), 0))),
+    "storm_griffin": dict(fix=middle(.09, .05, .48), rounds=9, toe=dict(Hand=.13, Foot=.15),
+                          layout=feathered(four(((0, .50, .87), (0, .28, .86), (0, .02, .85), (0, -.31, .92)), ((0, -.31, .97), (0, -.51, 1.21)), (0, -.80, 1.16), (0, -.665, 1.20), ((0, .56, .90), (0, .88, .79), (0, 1.26, .80)),
+                                                ((.115, -.283, .835), (.172, -.135, .505), (.178, -.260, .150), (.180, -.42, .02)), ((.095, .42, .79), (.160, .229, .47), (.168, .461, .238), (.170, .28, .02)), 1.18)),
+                          clips=flights(four_clips(1.15, run4(.86, .22, .065, 11, (0, .11, .48, .61), .24, 32, (.06, -.04), 6, 4, 6), 14, talons, 20, walk4(.46, .12, 1.15, 5), idle4(1.15, 1.0, 20, 5), .24, .10, sit4(1.1, -.20, 18, -.06), 1.1), 1.0)),
+    "comet_pegasus": dict(fix=middle(.09, .05, .60), rounds=9, toe=dict(Hand=.09, Foot=.16),
+                          layout=None, clips=None),
 }
+# the pegasus has the unicorn's bones and gaits, and wings
+PETS["comet_pegasus"]["layout"] = feathered(PETS["white_unicorn"]["layout"])
+PETS["comet_pegasus"]["clips"] = flights({n: c for n, c in PETS["white_unicorn"]["clips"].items()} | dict(Attack1=(22, hoofbeat, 0)), .9)
+
