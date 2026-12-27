@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &6595386501708021331
+--- !u!1 &3739564705193476551
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,8 +8,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3045765391524790166}
-  - component: {fileID: 6938891746246544379}
+  - component: {fileID: 5259332462717239015}
+  - component: {fileID: 7230551202806815287}
   m_Layer: 0
   m_Name: Far
   m_TagString: Untagged
@@ -17,13 +17,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3045765391524790166
+--- !u!4 &5259332462717239015
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6595386501708021331}
+  m_GameObject: {fileID: 3739564705193476551}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: 0}
@@ -32,13 +32,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 881536508844698055}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!137 &6938891746246544379
+--- !u!137 &7230551202806815287
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6595386501708021331}
+  m_GameObject: {fileID: 3739564705193476551}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -110,8 +110,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 6484627388767881224}
   m_AABB:
-    m_Center: {x: -0.0330168, y: 0.57509637, z: 0.020748168}
-    m_Extent: {x: 0.5461515, y: 0.6370518, z: 0.7815943}
+    m_Center: {x: -0.0330168, y: 0.5756895, z: 0.020748168}
+    m_Extent: {x: 0.5436176, y: 0.6364587, z: 0.7815943}
   m_DirtyAABB: 0
 --- !u!1 &7698465866619100901
 GameObject:
@@ -142,7 +142,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3045765391524790166}
+  - {fileID: 5259332462717239015}
   m_Father: {fileID: 778879058654776461}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &956341048779909990
