@@ -68,7 +68,7 @@ def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="
             assert side * p.x > .05, f"plate {a} {z} misses its limb"
             v.append(p + V((side, 0, 0)) * h * .6 + n * h * .4)
         return v
-    r0, r1, r2 = at(1, -.012), at(.97, T * .62), at(rim, T)
+    r0, r1, r2 = at(1.03, -.016), at(.97, T * .55), at(rim, T)
     o = A + d * .45
     p, n = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
     m = len(out)
@@ -142,7 +142,7 @@ def claw(b, p, d, L, r, color, bone, mirror=True):
     b.add(sweep([p - d * r * 1.6, p + d * L * .45 + V((0, 0, r * .35)), V((p.x + d.x * L, p.y + d.y * L, .006))], [(r, r * 1.1), (r * .80, r * .90), (.002, .002)], n=5, up=(0, 0, 1)), color, bone, mirror=mirror, shade=.55, angle=16, name="claw")
 
 
-def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", glow=None):
+def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest"):
     """Arm (Wing1), forearm (Wing2), four fingers (Wing3) that can fold. The skin hangs a little below the bones; only its rim is bright."""
     b, k = F.b, span
     s0, root = V(s0), V(root)
@@ -152,8 +152,8 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", g
 
     def add(g, c, w, **q):
         b.add(g, c, w, mirror=True, angle=q.pop("angle", 14), name="wing", **q)
-    add(sweep([s0 - V((.07, 0, .05)), s0.lerp(el, .40) + V((0, .02, .02)), el], [(.098, .105), (.062, .066), (.046, .048)], n=6), bone, W1, shade=.46)
-    add(sweep([el, el.lerp(wr, .45) + V((0, -.03, 0)), wr], [(.050, .050), (.046, .048), (.042, .042)], n=6), bone, W2, shade=.46)
+    add(sweep([s0 - V((.07, 0, .05)), s0.lerp(el, .40) + V((0, .02, .02)), el], [(.128, .138), (.084, .090), (.054, .056)], n=6), bone, W1, shade=.46)
+    add(sweep([el, el.lerp(wr, .45) + V((0, -.03, 0)), wr], [(.056, .056), (.050, .052), (.044, .044)], n=6), bone, W2, shade=.46)
     add(ball(.060, .060, .060, 6, 4).move(*wr), joint, W2, shade=.5)
     add(sweep([wr + V((0, .02, 0)), wr + V((.0, -.09, .09)) * k, wr + V((.04, -.18, .05)) * k], [(.036, .036), (.025, .025), (.001, .001)], n=5), tip, W2, shade=.56)
 
@@ -173,7 +173,7 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", g
             v = v * .90
             p = A(v).lerp(B(v), u)
             sag = S(math.pi * u)
-            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.05)) * sag * v + low * min(1, v * 4, max(0, (.9 - v) / .3)) * (min(1, .25 + u * 1.5) if i == 0 else 1)
+            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.075)) * sag * min(1, v * 1.3) + low * min(1, v * 4, max(0, (.9 - v) / .3)) * (min(1, .25 + u * 1.5) if i == 0 else 1)
         rim = 1 - .070 / max(.2, (A(.9) - A(0)).length)
 
         def wt(p, last=i == 3):
@@ -184,13 +184,20 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", g
             return {W3: max(.01, t * q * .8), W2: max(.01, (1 - t) * q), chest: max(.01, 1 - q)}
         add(kit.patch(lambda u, v: memb(u, v * rim), 3, 4, .010, 0, out=(-.3, -.5, .8)), inner, wt, shade=.26 + .05 * (i % 2), angle=10)
         add(kit.patch(lambda u, v: memb(u, rim + (1 - rim) * v), 3, 1, .010, 0, out=(-.3, -.5, .8)), outer, wt, shade=.46, angle=10)
+    def flank(v):
+        """The skin grows out of the flank: its inner edge runs along the body, 1.5 cm deep."""
+        o = s0.lerp(root, v)
+        p, n = F.hit((.9, o.y, o.z), (-1, 0, 0))
+        return (p - n * .015) if v > .12 else o.lerp(p, v / .12 * .9)
+
     def arm(u, v):
-        return s0.lerp(el, u).lerp(root.lerp(el, u * .999), v) + V((0, 0, -.04)) * S(math.pi * u) * v + low * min(1, u * 4)
+        e = max(0, 1 - u / .35)
+        q = s0.lerp(el, u).lerp(root.lerp(el, u * .999), v) + V((0, 0, -.05)) * S(math.pi * u) * S(math.pi * v) + low * min(1, u * 4) * (1 - e)
+        return q.lerp(flank(v), e) if e else q
 
     def aw(p):
         return {W1: max(.02, min(1, (p - root).length / .35)), chest: max(.02, 1 - (p - root).length / .35)}
-    add(kit.patch(lambda u, v: arm(.30 + .70 * u, v), 2, 3, .010, 0, out=(-.3, -.5, .8)), inner, aw, shade=.24, angle=10)
-    add(kit.patch(lambda u, v: arm(.30 * u, v), 1, 3, .010, 0, out=(-.3, -.5, .8)), glow or inner, aw, shade=.42 if glow else .24, angle=10)
+    add(kit.patch(arm, 4, 4, .010, 0, out=(-.3, -.5, .8)), inner, aw, shade=.26, angle=10)
 
 
 def vent(F, y, z, d, u, L, w, hot, dark):

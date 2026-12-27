@@ -1,0 +1,70 @@
+{
+ "batch": "beast-models",
+ "round": 5,
+ "items": [
+  {
+   "id": "model/ember_drake",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.2,
+    "color": 8.1,
+    "detail": 8.0,
+    "technical": 8.0
+   },
+   "benchmark": "Premium creature skins and mounts in popular stylised hero games: they give the rear view one calm graphic read and finish every contact point; here the back breaks into small orange marks and the strap, nostrils and shoulder badge look attached afterwards.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/d.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/dh.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/dc_front.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/dc_back.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/dc_far.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/ember_drake_sheet.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/ember_drake_macro.png",
+    "graded hero.py as committed in d796d91 (7243 triangles, 0 zero-area faces); all renders predate the uncommitted edit of 2026-12-27 06:42 UTC"
+   ],
+   "good": "Side and rear silhouettes read as a dragon at once; horns, brow, frill, throat scutes and wing outline are strong and belong beside the Warden. Will strain in motion: shoulder plates 1 and 2 across Chest/UpperArm, thigh plate across Hips/UpperLeg, strap against elbow and folded wing, triangular membrane at the wing root (Chest/Wing1), three-plate neck rows when the head turns, lowest scute on the breathing chest.",
+   "improve": [
+    "Tail tip, 'three swept blades' loop in ember_drake (+0.12): all blades lie in the y/z plane and are only 4.8 cm thick, so the game camera sees them edge-on as one splinter. Keep the 37 cm upper blade, replace the two small ones by a left/right pair, directions (+-.70,.70,.10), 24 cm long, 11 cm wide, so the furnace tail reads as a three-pronged flame from behind.",
+    "Pauldron, third shell() in the plate loop (+0.12): the complete bone rim plus lighter red makes a round badge, not armour. Change its end (-.265,.705) to (-.245,.630), width .275 to .33, colour RED to DARK, and leave the BONE edge only on the lower and rear sides; it must cover the upper third of the next red plate, so the shoulder reads as one overlapping group.",
+    "Back ridge, plate() and spine() loops (+0.12): behind the wings, orange rims, orange spine tips and four rump cracks compete in the same 40 cm and become speckles at game size. Give spines at y=.17 to .65 bone tips, drop the HOT edge on the plates at y=.265 and .415, and enlarge the first of them by 20%. Keep the four rump cracks as the only fire there.",
+    "Strap, band() at y=.100 (+0.10): it cuts through the third flank vent, red skin pokes through its top left, and its grey arch stands bare in front of a back plate. Move strap, boss and pennant to y=.150 so the back plate covers its top, use lift .020 and n=20; make the pennant 10 cm wide and 19 cm long (now about 7 by 15), otherwise the teal owner sign is a sliver.",
+    "Snout, head() nostril quads and the bare side between eye and lip (+0.10): nostrils are flat black stickers, one projects beyond the outline, and the largest quiet area of the face has no structure. Carve sockets 2 cm deep with radius .020, seat the black faces 3 mm below the rim, and add two raised folds 1.2 cm high from behind the nostril towards the lower eye corner.",
+    "Forelegs, fourth and fifth F.mass (+0.06): from the front they are straight posts. Widen the forearm bulge .100 to .122 and narrow the wrist .040 to .036, so there is a clear forearm wedge above the big paw.",
+    "Front teeth, fang() calls (+0.05): from three quarters the lower fang sits exactly behind the upper one and both merge into a diamond. Move the lower pair from y=-1.030 to -1.085 and x .040 to .034, and the upper pair from y=-1.075 to -1.045, leaving at least 1 cm of dark gap."
+   ]
+  },
+  {
+   "id": "model/scrub_hound",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.1,
+    "form": 7.6,
+    "color": 7.8,
+    "detail": 7.3,
+    "technical": 7.2
+   },
+   "benchmark": "Wolf and hound companions in popular stylised hero games: large, varied hair clumps that flow into each other and a clean, expressive eye; here the mane is a set of equal yellow-tipped studs and the head has visible intersection errors.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/h.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/hh.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/hc_front.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/hc_back.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/hc_far.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/scrub_hound_sheet.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic6/scrub_hound_macro.png",
+    "5180 triangles, 0 zero-area faces, 0 loose vertices, 23 edges shared by more than two faces"
+   ],
+   "good": "A recognisable, friendly but wild dog: long muzzle, torn ear, blaze, lean belly, correct hind-leg bend. The side silhouette works and teal paint ties it to its owner. Will strain in motion: rigid mane locks on Neck when the head lowers, collar and hanging teeth against the lower jaw, breeches tufts at the knee, elbow tuft, tail locks fanning open at Tail1/Tail2, tongue against a closing jaw.",
+   "improve": [
+    "Mane, the two fur() loops (+0.30): the one idea fails; locks of similar size with a hard dark-to-yellow ring read as studs or corn, not dry scrub. Vary length per lock by +-35%, reduce thickness T .030 to .018, group locks in clumps of two or three with one dominant, and give every third lock no straw tip. Start straw at 65% of the length instead of 48%. On the centre line raise L from .150/.190/.215 to .22/.28/.30 and lift .52 to .80, so a high broken crest stands over the shoulders.",
+    "Eyes and brows, eye() and brow block in hound_head (+0.15): the black rim is buried in the skin, leaving one stray black dot behind the eye; slit and spark project past the face outline; the brow is a thin floating sliver. Seat the rim 4 mm above the skin all round, flatten the slit and spark stack from 31 to 14 mm, and make the brow 2.5 cm deep, overlapping the top 15% of the iris.",
+    "Mouth and ears, hound_head (+0.15): the lower jaw pierces the tongue as a tan patch, and brown triangles cut through both pink inner ears. Raise the front half of the tongue 1.2 cm and let its tip hang 4 cm over one side; replace the pink hull by a three-corner face set 3 mm inside the front ear surface, with an even 1.2 cm brown border. The torn ear needs one clean notch, not two crossing wedges.",
+    "Leg markings, zone 'pale' (+0.13): cream wraps the whole outer leg between brown thigh and brown foot and reads as shorts and socks, with loose brown triangles at the hock. Exclude the outer side (|x| > .135) at y > .15 and on the forelegs, keep cream only inside and at the back, and let the dark sock rise to z=.30 in two long points.",
+    "Shoulder, chest and thigh, F.mass and leg() (+0.12): the trunk is a smooth narrow tube and the front legs are straight posts. Widen the chest .155 to .178, add a shoulder-blade mass at (.125,-.17,.76) 7 cm wide and 12 cm high, widen the thigh .074 to .090, and narrow the wrist .033 to .029. This also gives the empty rear view width.",
+    "Tail, third F.mass and the brush loop (+0.10): the root pinches to 4 cm and then turns into a bundle of straight sticks. Set root radius .042 to .056, begin locks at y=.54, bend the last third upwards another 25 degrees, and vary lock length .13 to .28 with one central tip longest.",
+    "Chest bib and collar (+0.08): the bib is two slabs with tiny tan chips sticking out, and the teeth start above the rope without attachment. Use five overlapping locks in a V, 9 to 16 cm long, roots sunk 2 cm; hang the teeth 2.5 cm lower with a small leather loop at each root, the middle tooth 30% larger."
+   ]
+  }
+ ]
+}
