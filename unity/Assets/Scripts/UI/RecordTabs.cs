@@ -76,12 +76,12 @@ namespace Game
         static readonly string[] Keys = { "wins", "kills", "xp" };
         static readonly string[] Titles = { "Wins", "Eliminations", "Experience" };
 
-        static readonly string[] Modes = { "all", "br", "duel" };
-        static readonly string[] ModeTitles = { "All modes", "Battle royale", "1v1" };
+        static readonly string[] Modes = { "all", "br", "duel", "cup" };
+        static readonly string[] ModeTitles = { "All modes", "Battle royale", "1v1", "Tournament" };
         static readonly string[] Periods = { "all", "month", "week" };
         static readonly string[] PeriodTitles = { "All time", "30 days", "7 days" };
 
-        readonly CutButton[] _buttons = new CutButton[3], _modes = new CutButton[3], _periods = new CutButton[3];
+        readonly CutButton[] _buttons = new CutButton[3], _modes = new CutButton[4], _periods = new CutButton[3];
         readonly ScrollView _list;
         readonly Label _note;
         int _by, _mode, _period;

@@ -44,7 +44,10 @@ const overclock = (m, p, e, n) => {
   for (let s = 0; s < 4; s++) refund(p, s, 2 * n);
   boost(m, p, 'swift', 'overclock_core', 4, 0.3 * n);
 };
-const outOfStorm = (m, p) => Math.hypot(p.x - m.storm.x, p.z - m.storm.z) <= m.storm.r;
+const outOfStorm = (m, p) => {
+  const s = m.stormOf(p);
+  return Math.hypot(p.x - s.x, p.z - s.z) <= s.r;
+};
 
 export { itemCtx };
 

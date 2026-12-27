@@ -26,6 +26,9 @@
 .mode.active { --fill: #2B414B; --accent: #FF7A3D; --accent-width: 8; --edge: rgba(255, 122, 61, 0.6); translate: 12px 0; }
 .mode-name { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 29px; }
 .mode-blurb { font-size: 19px; }
+.cup-sizes { margin: -3px 0 9px 24px; }
+.cup-size { --fill: rgba(21, 34, 41, 0.9); --cut: 8; padding: 6px 14px; margin-right: 8px; min-height: 38px; }
+.cup-size.active { --fill: #2B414B; --edge: #FF7A3D; }
 .mode-pip { width: 19px; height: 19px; margin-left: 3px; }
 .party { padding: 18px 24px; margin-top: 12px; }
 .party-code { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 30px; letter-spacing: 5px; color: #F6C04D; }

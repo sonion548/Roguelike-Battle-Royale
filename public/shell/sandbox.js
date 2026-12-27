@@ -16,7 +16,7 @@ export const SCREENS = [
 ];
 export const HUDS = [
   'full', 'low', 'barrier', 'downed', 'spectate', 'storm', 'team', 'upgrade', 'draft-powerup', 'draft-item', 'duel',
-  'countdown', 'round-end', 'scoreboard', 'chest', 'open', 'interrupt', 'need', 'loot', 'choice', 'signs', 'revive', 'item', 'announce', 'feed', 'hurt',
+  'countdown', 'round-end', 'cup', 'cup-draft', 'cup-team', 'scoreboard', 'chest', 'open', 'interrupt', 'need', 'loot', 'choice', 'signs', 'revive', 'item', 'announce', 'feed', 'hurt',
   'numbers', 'drop', 'last-mate', 'deck', 'deck-shuffle', 'deck-open',
 ];
 
@@ -135,8 +135,9 @@ export class Sandbox {
 
   match() {
     const duel = this.id === 'duel' || this.id === 'countdown' || this.id === 'round-end' || this.id === 'results-duel' || this.id.startsWith('draft') || this.kind === 'arena';
-    const mode = duel ? 'duel' : this.id === 'team' || this.id === 'revive' || this.id === 'last-mate' ? 'squad' : 'solo';
-    const map = duel ? 'arena' : 'island';
+    const cup = this.id.startsWith('cup');
+    const mode = cup ? (this.id === 'cup-team' ? 'cup4' : 'cup') : duel ? 'duel' : this.id === 'team' || this.id === 'revive' || this.id === 'last-mate' ? 'squad' : 'solo';
+    const map = cup ? 'coliseum' : duel ? 'arena' : 'island';
     this.mode = MODES[mode];
     this.world = generateWorld(map, ISLAND_SEED);
     this.loops = [];
@@ -172,6 +173,7 @@ export class Sandbox {
   place() {
     if (this.kind === 'at') return this.id.split('/').map(Number); // at:x/z:yaw/pitch
     const w = this.world;
+    if (w.pits) return [w.pits[1].x - 36, w.pits[1].z];
     const want = this.kind === 'biome' ? BIOME[this.id.toUpperCase()] : undefined;
     if (this.kind === 'camp' || this.kind === 'chest') {
       const list = this.kind === 'camp' ? w.camps.filter((c) => !this.id || c.tier === Number(this.id)) : w.chests.filter((c) => !this.id || c.type === Number(this.id));
@@ -443,7 +445,13 @@ export class Sandbox {
       this.send(id === 'draft-item' ? ITEM : POWERUP);
     } else if (id === 'duel') this.send({ t: 'round', n: 3, scoreYou: 1, scoreFoe: 1, phase: 'fight', left: 80 });
     else if (id === 'round-end') this.repeat(4, () => this.send({ t: 'round', n: 3, scoreYou: 2, scoreFoe: 1, phase: 'end', left: 3, last: 'won', foeItems: [], foeItemCount: [], foeUpgrades: [], foeBoosts: [] }));
-    else if (id === 'countdown') this.repeat(4, () => this.send({ t: 'round', n: 3, scoreYou: 1, scoreFoe: 1, phase: 'countdown', left: 3 }));
+    else if (id.startsWith('cup')) {
+      const n = this.mode.players / this.mode.teamSize;
+      const bracket = [...Array.from({ length: n }, (_, i) => i + 1), ...Array.from({ length: n / 2 }, (_, i) => (i === 2 ? -1 : 2 * i + 1)), ...new Array(n / 2 - 1).fill(-1)];
+      this.send({ t: 'round', n: 1, scoreYou: 0, scoreFoe: 0, phase: id === 'cup-draft' ? 'pick' : 'wait', left: 25, last: id === 'cup-draft' ? '' : 'won', foeItems: [], foeItemCount: [], foeUpgrades: [], foeBoosts: [],
+        stage: n === 16 ? 'Round of 16' : 'Quarter-final', toWin: 1, foeTeam: 2, fights: 1, bracket });
+      if (id === 'cup-draft') this.send(POWERUP);
+    } else if (id === 'countdown') this.repeat(4, () => this.send({ t: 'round', n: 3, scoreYou: 1, scoreFoe: 1, phase: 'countdown', left: 3 }));
     else if (id === 'scoreboard') {
       setTimeout(() => this.view({ held: 'scores' }), 600);
       for (let i = 0; i < 19; i++) this.event('kill', { a: 1 + (i * 7) % 11, b: 50 - i });

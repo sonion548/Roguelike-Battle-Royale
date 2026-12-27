@@ -47,12 +47,21 @@ export const MODES = {
   duo: { id: 'duo', name: 'Duos', blurb: '25 teams of two.', teamSize: 2, players: 50, map: 'island', br: true },
   trio: { id: 'trio', name: 'Trios', blurb: '16 teams of three.', teamSize: 3, players: 48, map: 'island', br: true },
   squad: { id: 'squad', name: 'Squads', blurb: '12 teams of four.', teamSize: 4, players: 48, map: 'island', br: true },
-  duel: { id: 'duel', name: '1v1 Duel', blurb: 'Small arena. First to 4 rounds. Draft a powerup and an item every round.', teamSize: 1, players: 2, map: 'arena', br: false, roundsToWin: 4 },
+  duel: { id: 'duel', name: '1v1 Duel', blurb: 'Small arena. First to 4 rounds. Draft a powerup and an item every round.', teamSize: 1, players: 2, map: 'arena', br: false, roundsToWin: 4, duel: true },
+  // Knock-out brackets: `players / teamSize` must be 8 or 16 teams.
+  cup: { id: 'cup', name: 'Tournament', blurb: '16 players, 1v1 fights. Lose one and you are out. The last two meet in the coliseum.', teamSize: 1, players: 16, map: 'coliseum', br: false, cup: true },
+  cup2: { id: 'cup2', name: 'Tournament Duos', blurb: '8 teams of two in a knock-out bracket. The last two meet in the coliseum.', teamSize: 2, players: 16, map: 'coliseum', br: false, cup: true },
+  cup3: { id: 'cup3', name: 'Tournament Trios', blurb: '8 teams of three in a knock-out bracket. The last two meet in the coliseum.', teamSize: 3, players: 24, map: 'coliseum', br: false, cup: true },
+  cup4: { id: 'cup4', name: 'Tournament Squads', blurb: '8 teams of four in a knock-out bracket. The last two meet in the coliseum.', teamSize: 4, players: 32, map: 'coliseum', br: false, cup: true },
 };
+// What records and leaderboards are kept for: 'br' | 'duel' | 'cup'.
+export const MODE_KINDS = ['br', 'duel', 'cup'];
+export const modeKind = (mode) => (MODES[mode].br ? 'br' : MODES[mode].cup ? 'cup' : 'duel');
 
 export const MAPS = {
   island: { id: 'island', size: 1024, cell: 4, stormRadius: 480 },
   arena: { id: 'arena', size: 144, cell: 2, stormRadius: 54 },
+  coliseum: { id: 'coliseum', size: 512, cell: 2, stormRadius: 54 }, // stormRadius of one pit
 };
 
 // Storm phases for the island: wait (s), shrink (s), radius as a fraction of the start radius,

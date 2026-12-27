@@ -27,7 +27,7 @@
 //       both: {matchId, at, mode, charId, place, total, won, kills, damage, level, seconds, xp, counted, outcome}
 //   board({by, kind, days}, limit)             -> [{id, name, wins, matches, kills, xp, bestPlace}]
 //   around({by, kind, days}, userId, n)        -> {rank, rows} with n rows before and after, or null when not on the board
-//       by: wins | kills | xp      kind: all | br | duel      days: 0 = all time
+//       by: wins | kills | xp      kind: all | br | duel | cup      days: 0 = all time
 //
 // profile = {id, name, isGuest, createdAt, hasRecovery, mergedAt ('' = never), wins, matches, kills, bestPlace (0 = none), xp,
 //            lifetime: {} (see mergeLifetime in shared/data/achievements.js; progress.js adds `attempts` and `duels`),

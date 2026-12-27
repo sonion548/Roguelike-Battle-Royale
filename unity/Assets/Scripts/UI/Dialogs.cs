@@ -243,12 +243,12 @@ namespace Game
 
         public void Fill(ResultMsg r, MatchContext match)
         {
-            bool duel = !match.Mode.br;
+            bool duel = match.Mode.duel, cup = match.Mode.cup;
             _headline.text = r.won ? "Victory" : duel ? "Defeat" : $"#{r.place}";
             _headline.Toggle("won", r.won);
             _card.Accent = r.won ? Palette.Gold : Palette.Mist;
             _sub.text = duel ? (r.won ? "The island is yours" : "Your rival won the duel") :
-                r.won ? $"Last of {r.total} standing" : $"of {r.total} in {match.Mode.name}";
+                r.won ? cup ? $"Winner of the {match.Mode.name}" : $"Last of {r.total} standing" : $"of {r.total} in {match.Mode.name}";
             _stats.Clear();
             Stat("Eliminations", r.kills.ToString());
             Stat("Damage", r.damage.ToString("N0"));
@@ -268,11 +268,11 @@ namespace Game
             var me = match.Player(match.You);
             string who = Catalog.Character(me?.charId)?.name ?? "";
             int wins = Mathf.Clamp(r.masteryWins, 0, Catalog.masteryWins);
-            _mastery.text = duel ? "Mastery counts battle royale wins only, so it did not change." :
+            _mastery.text = duel || cup ? "Mastery counts battle royale wins only, so it did not change." :
                 wins >= Catalog.masteryWins ? $"{who} mastered" : $"{who} mastery: {wins} of {Catalog.masteryWins} battle royale wins";
-            _mastery.Toggle("muted", duel);
-            _mastery.Show(!duel || r.note.Length == 0);
-            _pips.Show(!duel);
+            _mastery.Toggle("muted", duel || cup);
+            _mastery.Show(!(duel || cup) || r.note.Length == 0);
+            _pips.Show(match.Mode.br);
             for (int i = 0; i < _pips.childCount; i++) _pips[i].Toggle("on", i < wins);
             _spectate.Show(!r.won && !duel);
         }

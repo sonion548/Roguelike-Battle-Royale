@@ -105,6 +105,18 @@
 
 .spectate { position: absolute; left: 50%; top: 34px; translate: -50% 0; padding: 18px 40px; align-items: center; }
 
+/* ---- tournament */
+.bracket { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 18px 30px 24px; align-items: center; }
+.bracket-title { margin-bottom: 8px; }
+.bracket-columns { align-items: stretch; height: 600px; }
+.bracket-column { width: 214px; margin: 0 6px; }
+.bracket-head { -unity-text-align: middle-center; height: 26px; }
+.bracket-cell { flex-grow: 1; flex-basis: 0; justify-content: center; }
+.bracket-slot { height: 32px; padding: 0 10px; font-size: 18px; -unity-text-align: middle-left; background-color: #22353E; border-left-width: 4px; border-left-color: #3B5561; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bracket-slot.won { border-left-color: #FFB53D; -unity-font-style: bold; }
+.bracket-slot.lost { opacity: 0.45; }
+.bracket-slot.own { background-color: #7A3E22; color: #FFFFFF; }
+
 /* ---- duel */
 .duel { position: absolute; left: 50%; top: 34px; translate: -50% 0; width: 560px; padding: 12px 34px; flex-direction: row; justify-content: space-between; }
 .duel-side { width: 150px; align-items: center; }

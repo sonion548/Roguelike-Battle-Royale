@@ -18,7 +18,7 @@ namespace Game
         {
             _run = run;
             pickingMode = PickingMode.Ignore;
-            _span = run.Context.Mode.br ? 300f : run.Context.World.Size;
+            _span = run.Context.Mode.br ? 300f : run.Context.Mode.cup ? 150f : run.Context.World.Size;
             _image = Ui.Box(this, "minimap-image");
             _image.style.backgroundImage = new StyleBackground(Paint(run.Context.World));
             _image.usageHints = UsageHints.DynamicTransform;

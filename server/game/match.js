@@ -30,6 +30,7 @@ import { BotBrain } from './bots.js';
 import { clearStatus, clearStatuses, isHostile, tickStatuses, M_STEALTH } from './combat.js';
 import { sendDeck, tickDeck } from './deck.js';
 import { endRound, sendRound, settleRound, startRound, updateDuel } from './duel.js';
+import { sendBracket, sendStorms, startTournament, updateTournament } from './tournament.js';
 import { expireDeploy, updateDeploys, updateProjectiles, updateZones } from './entities.js';
 import { bleed, dropItem, dropLoot, endRise, goDown, interact, updatePickups } from './interact.js';
 import { runHooks } from './items.js';
@@ -151,7 +152,8 @@ export class Match {
       });
     }
     for (const p of this.players) if (p.human) this.sendIntro(p, true);
-    if (!this.mode.br) startRound(this);
+    if (this.mode.cup) startTournament(this);
+    else if (!this.mode.br) startRound(this);
     else if (this.teams.length < 2) this.finish(0);
   }
 
@@ -221,7 +223,9 @@ export class Match {
     p.known.clear();
     p.ack = 0;
     this.sendIntro(p, false);
-    if (!this.mode.br) sendRound(this, p);
+    if (this.mode.cup) {
+      if (this.fights) sendBracket(this, p), sendStorms(this, p);
+    } else if (!this.mode.br) sendRound(this, p);
     sendOffer(this, p);
     if (p.deck) p.deck.sent = p.deck.sentDeck = ''; // both messages again
     return true;
@@ -287,9 +291,10 @@ export class Match {
     updateDeploys(this, DT);
     if (this.pickups.length) updatePickups(this, DT);
     updateOffers(this);
-    if (this.mode.br || this.phase === 'fight') updateStorm(this, DT);
+    if (!this.mode.cup && (this.mode.br || this.phase === 'fight')) updateStorm(this, DT);
     this.settleFalls();
-    if (!this.mode.br) updateDuel(this, DT);
+    if (this.mode.cup) updateTournament(this, DT);
+    else if (!this.mode.br) updateDuel(this, DT);
     this.secT += DT;
     if (this.secT >= 1) {
       this.secT -= 1;
@@ -425,7 +430,9 @@ export class Match {
     p.left = true;
     clearOffers(p);
     if (this.winner < 0) {
-      if (!this.mode.br) {
+      if (this.mode.cup) {
+        if (p.life !== LIFE.DEAD) this.die(p, this.phase === 'fight' ? this.creditFor(p) : null);
+      } else if (!this.mode.br) {
         const foe = this.players.find((q) => q.team !== p.team);
         p.life = LIFE.DEAD;
         this.finish(foe ? foe.team : p.team);
@@ -475,7 +482,7 @@ export class Match {
   // ---- spectating ----------------------------------------------------------------------------
 
   viewOf(p) {
-    if (p.life !== LIFE.DEAD || p.deadT < 2.5 || !this.mode.br) return p;
+    if (p.life !== LIFE.DEAD || p.deadT < 2.5 || !(this.mode.br || this.mode.cup)) return p;
     let v = this.byId.get(p.viewId);
     if (!v || v.life === LIFE.DEAD) {
       if (v && v !== p && this.time - v.diedAt < 1.5) return v; // see how it ended, then follow whoever won
@@ -690,7 +697,7 @@ export class Match {
       }
       this.killStats(killer, u, src === killer);
     }
-    if (this.mode.br && this.teams[u.team].members.some((q) => q !== u && q.life === LIFE.ALIVE)) {
+    if (this.teams[u.team].members.some((q) => q !== u && q.life === LIFE.ALIVE)) {
       this.resetAction(u);
       goDown(this, u);
       u.downedBy = killer;
@@ -740,6 +747,13 @@ export class Match {
       const q = this.byId.get(id);
       if (q && q !== killer && this.time - t < 15) this.stats(q, 'assists', 1);
     }
+    if (this.mode.cup) { // who is out, and what comes next: tournament.js
+      u.diedAt = this.time;
+      this.aliveCount--;
+      const mates = this.teams[u.team].members;
+      if (!mates.some((q) => q.life === LIFE.ALIVE)) for (const q of mates) if (q.life === LIFE.DOWNED) this.die(q, q.downedBy);
+      return;
+    }
     if (!this.mode.br) {
       endRound(this, u);
       return;
@@ -762,6 +776,11 @@ export class Match {
     }
     if (this.teamsLeft <= 1) this.finish(this.teams.findIndex((t) => !t.out));
     else if (this.teamsLeft === 10) this.announce(this.mode.teamSize === 1 ? '10 players left' : '10 teams left');
+  }
+
+  // The storm that matters to a player: in a tournament every pit has its own.
+  stormOf(p) {
+    return (p.fight && p.fight.storm) || this.storm;
   }
 
   // Duel: wipe everything between rounds.

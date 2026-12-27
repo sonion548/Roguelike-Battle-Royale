@@ -1,11 +1,12 @@
 // The leaderboard with a short cache: the table changes slowly and everyone looks at it. Ranks come from
 // the same cached table as the rows, so that the two never disagree.
+import { MODE_KINDS } from '../shared/constants.js';
 import { ApiError } from './errors.js';
 
 const TOP = 100;
 const NEAR = 3; // rows shown before and after your own
 const BYS = ['wins', 'kills', 'xp'];
-const KINDS = ['all', 'br', 'duel'];
+const KINDS = ['all', ...MODE_KINDS];
 const PERIODS = { all: 0, month: 30, week: 7 };
 const NO_ROW = { rank: -1, name: '', wins: 0, matches: 0, kills: 0, xp: 0, bestPlace: -1 };
 

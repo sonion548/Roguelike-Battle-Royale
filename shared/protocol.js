@@ -48,6 +48,10 @@ export const PROTOCOL_VERSION = 1;
 //    foeItemCount:[n per item], foeUpgrades:['abilityId:tier:option'], foeBoosts:[boost ids, repeated]}
 //    last = how the previous round went for you: '' | 'won' | 'lost' | 'draw' (a draw is replayed at once, with the
 //    same n). foe* = the opponent's cards as of the last time both had picked, so you can draft against them.
+//    Tournaments (MODES[..].cup) add {stage:'Semi-final', toWin, foeTeam, fights, bracket:[team ids]}: foeTeam -1 = you are out;
+//    fights = still going on in this stage; bracket = the teams of the first stage in order, then those of the second and so
+//    on up to the winner, -1 = not known yet. phase 'wait' = your fight is over, others still fight (you may get offers).
+//    Also sent whenever a fight ends elsewhere.
 // {t:'target', id, name, charId, scope:'team'|'all', count, index, hp, maxHp, barrier, level, gold, kills, and the
 //    kit fields of ME: cd, cdMax, charges, items, itemCount, upgrades}
 //    5/s while you are dead and watch someone else. scope 'team': you can only switch between your `count` living

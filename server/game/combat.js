@@ -218,7 +218,7 @@ const dotOpts = { slot: -1, crit: false, dot: true, depth: 1, deploy: false, raw
 export function hit(m, c, u, coef, x, y, z, proc = 1, sx, sz, tick = false) {
   const P = c.P;
   const p = c.p;
-  if (u.dead || u.life === LIFE.DEAD || u.falling || u.sm & M_INVULN || u.dropping || m.frozen) return 0;
+  if (u.dead || u.life === LIFE.DEAD || u.falling || u.sm & M_INVULN || u.dropping || m.frozen || (u.fight && u.fight.winner >= 0)) return 0; // a decided pit is safe
   const fresh = m.time - (u.lastHurt ?? -99) > 3; // nobody has hurt it for a while (condition `fresh`)
   let crit = false;
   let dealt = 0;

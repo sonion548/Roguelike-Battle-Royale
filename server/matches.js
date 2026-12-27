@@ -2,6 +2,8 @@
 // finished results to the account layer. A Match never sees a socket and never sees the database.
 import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { DT, MODES } from '../shared/constants.js';
+
+const isDuel = (mode) => !!MODES[mode].duel;
 import { cleanResult, publicResult } from './progress.js';
 import { pickBotNames } from './botnames.js';
 import { WorldStock } from './prepare.js';
@@ -45,25 +47,25 @@ export class MatchHost {
     if (MODES[mode].br && !this.stopping) this.worlds.need();
   }
 
-  _count(br) {
+  _count(duel) {
     let n = 0;
-    for (const rec of this.matches.values()) if (MODES[rec.mode].br === br) n++;
+    for (const rec of this.matches.values()) if (isDuel(rec.mode) === duel) n++;
     return n;
   }
 
   // Whether a new match may start. Duels have places of their own, because one costs a small part of a
   // battle royale. Nothing starts while the running matches already use most of the time there is.
   hasRoom(mode) {
-    const { br } = MODES[mode];
-    return !this.stopping && this._count(br) < (br ? this.config.maxMatches : this.config.maxDuels) && this.stats.tickMs < this.config.maxTickMs;
+    const duel = isDuel(mode);
+    return !this.stopping && this._count(duel) < (duel ? this.config.maxDuels : this.config.maxMatches) && this.stats.tickMs < this.config.maxTickMs;
   }
 
   // Somebody waits for a place: ends a match in which every human is out and has had a while to watch.
   // Their results are already saved. Returns whether a match was closed.
   makeRoom(mode) {
-    const { br } = MODES[mode];
+    const duel = isDuel(mode);
     for (const rec of this.matches.values()) {
-      if (MODES[rec.mode].br !== br || this._living(rec) || clock() - rec.watchedSince < this.config.watchedMs) continue;
+      if (isDuel(rec.mode) !== duel || this._living(rec) || clock() - rec.watchedSince < this.config.watchedMs) continue;
       for (const h of rec.humans.values()) {
         if (!h.left) this.sendToUser(h.userId, { t: 'error', code: 'match_closed', msg: 'Everyone here is out, so this match made room for waiting players.' });
       }
@@ -300,7 +302,7 @@ export class MatchHost {
 
   // What the account layer needs to tell a real duel from one that was thrown away. foeId '' = a bot.
   _duelInfo(rec, h) {
-    if (MODES[rec.mode].br) return null;
+    if (!isDuel(rec.mode)) return null;
     const round = h.replay.round?.msg;
     const foe = [...rec.humans.values()].find((x) => x !== h);
     return { you: round?.scoreYou ?? 0, foe: round?.scoreFoe ?? 0, foeId: foe?.userId || '', foeNet: netTag(foe?.address) };

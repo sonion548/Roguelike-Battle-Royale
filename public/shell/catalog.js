@@ -55,7 +55,7 @@ export function buildCatalog(data) {
     tierColors: K.TIER_COLORS.map((c) => c || '#ffffff'),
     rarities: K.RARITIES.map((id) => ({ id, name: K.RARITY_LABELS[id], color: K.RARITY_COLORS[id] })),
     modes: Object.values(K.MODES).map((m) => ({
-      id: m.id, name: m.name, blurb: m.blurb, teamSize: m.teamSize, players: m.players, map: m.map, br: m.br,
+      id: m.id, name: m.name, blurb: m.blurb, teamSize: m.teamSize, players: m.players, map: m.map, br: m.br, duel: !!m.duel, cup: !!m.cup,
       roundsToWin: m.roundsToWin || 0,
     })),
     chests: K.CHEST_TYPES.map((c) => ({ id: c.id, name: c.name, cost: c.cost, open: num(c.open) })),

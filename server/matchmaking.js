@@ -12,7 +12,7 @@ const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH = 5;
 const PARTY_MAX = Math.max(...Object.values(MODES).map((m) => m.teamSize));
 // Team modes: one team. Duel: both sides, so two friends can fight each other.
-const partyLimit = (mode) => (MODES[mode].br ? MODES[mode].teamSize : MODES[mode].players);
+const partyLimit = (mode) => (MODES[mode].duel ? MODES[mode].players : MODES[mode].teamSize);
 const clock = () => performance.now(); // monotonic
 
 // Fits groups (arrays of players who must stay together) into teams, largest first.
@@ -127,7 +127,7 @@ export class Matchmaker {
   // still young, then a new lobby. While no match can start, the rules for joining a running one are wider.
   _place(mode, group) {
     const def = MODES[mode];
-    if (!def.br && group.length > 1) { // friends who want to fight each other
+    if (def.duel && group.length > 1) { // friends who want to fight each other
       this._enter(this._open(mode, this.config.fullStartMs, true), group);
       return;
     }
@@ -137,7 +137,7 @@ export class Matchmaker {
     if (lobby && !(full && clock() >= lobby.deadline)) this._enter(lobby, group);
     else if (this._lateJoin(mode, group, false)) return;
     else if (full && !this.host.makeRoom(mode) && this._lateJoin(mode, group, true)) return;
-    else this._enter(lobby || this._open(mode, def.br ? this.config.queueMs : this.config.duelQueueMs), group);
+    else this._enter(lobby || this._open(mode, def.duel ? this.config.duelQueueMs : this.config.queueMs), group);
   }
 
   _lateJoin(mode, group, wide) {
@@ -171,7 +171,7 @@ export class Matchmaker {
   _enter(lobby, group) {
     const def = MODES[lobby.mode];
     const now = clock();
-    if (def.br && lobby.groups.length) {
+    if (!def.duel && lobby.groups.length) {
       // Give people who arrive one after another a little more time, but not for ever.
       const cap = Math.max(lobby.deadline, lobby.created + this.config.queueCapMs);
       lobby.deadline = Math.min(cap, Math.max(lobby.deadline, now + Math.min(this.config.queueJoinMs, this.config.queueMs)));
@@ -213,8 +213,8 @@ export class Matchmaker {
     const now = clock();
     const left = Math.max(0, Math.ceil((lobby.deadline - now) / 1000));
     const full = !this.host.hasRoom(lobby.mode);
-    const { br } = MODES[lobby.mode];
-    const ahead = full ? this._overdue(now).filter((l) => MODES[l.mode].br === br && l.created < lobby.created).length : 0;
+    const { duel } = MODES[lobby.mode];
+    const ahead = full ? this._overdue(now).filter((l) => MODES[l.mode].duel === duel && l.created < lobby.created).length : 0;
     return {
       t: 'queued', mode: lobby.mode, humans: this._humans(lobby), need: MODES[lobby.mode].players,
       eta: left === 0 && full ? -1 : left, reason: full ? 'full' : '', ahead,
@@ -242,11 +242,11 @@ export class Matchmaker {
 
   update() {
     for (const lobby of this._overdue()) {
-      const { br } = MODES[lobby.mode];
+      const { br, duel } = MODES[lobby.mode];
       // Somebody whose connection just dropped still has a place. A battle royale starts and lets them
       // catch up; a duel waits, because it would be over before it began. The hold ends by itself.
       const online = lobby.groups.flat().filter((e) => this.isOnline(e.userId)).length;
-      if (br ? online === 0 : online < this._humans(lobby)) continue;
+      if (!duel ? online === 0 : online < this._humans(lobby)) continue;
       if (this.host.hasRoom(lobby.mode) || (this.host.makeRoom(lobby.mode) && this.host.hasRoom(lobby.mode))) this._start(lobby);
       else if (br) this._spreadOut(lobby);
     }

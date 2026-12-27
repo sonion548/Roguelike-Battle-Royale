@@ -314,7 +314,7 @@ export class BotBrain {
     if (!m.mode.br && m.phase === 'fight' && t > this.hintT) {
       this.hintT = t + 2.5 + 2 * rng.next();
       for (const u of m.players) {
-        if (u.team === p.team || u.life !== LIFE.ALIVE || m.hiddenFrom(u, p) || this.contactOf(u)) continue;
+        if (u.team === p.team || u.fight !== p.fight || u.life !== LIFE.ALIVE || m.hiddenFrom(u, p) || this.contactOf(u)) continue;
         const e = dist(u, p) * 0.3;
         this.note(u, u.x + (rng.next() - 0.5) * e, u.y, u.z + (rng.next() - 0.5) * e, false);
       }
@@ -470,7 +470,7 @@ export class BotBrain {
     this.threatened = threat ? td : 1e9;
 
     // --- the storm
-    const s = m.storm;
+    const s = m.stormOf(p);
     const eta = stormEta(s, p.x, p.z);
     const toSafe = Math.max(0, Math.hypot(p.x - s.nx, p.z - s.nz) - s.nr * 0.8);
     const lateBy = toSafe / 7.5 + 5 + 16 * this.caution - eta;
@@ -582,7 +582,7 @@ export class BotBrain {
     let dx = p.x - from.x;
     let dz = p.z - from.z;
     const d = Math.sqrt(dx * dx + dz * dz) || 1;
-    const s = m.storm;
+    const s = m.stormOf(p);
     const sx = s.nx - p.x;
     const sz = s.nz - p.z;
     const sd = Math.sqrt(sx * sx + sz * sz) || 1;
@@ -715,7 +715,7 @@ export class BotBrain {
   // Into the next circle: not all to the middle, and not all to the same edge.
   rotate() {
     const { m, p, rng } = this;
-    const s = m.storm;
+    const s = m.stormOf(p);
     const lead = this.leader();
     if (lead && lead !== p && lead.brain && lead.brain.goal.kind === 'storm') {
       const g = lead.brain.goal;
@@ -754,7 +754,7 @@ export class BotBrain {
   pickGoal() {
     const { m, p, rng } = this;
     const t = m.time;
-    const s = m.storm;
+    const s = m.stormOf(p);
     const lead = this.leader();
     const follow = lead && lead !== p ? lead : null;
     const human = follow && follow.human ? follow : null;
@@ -919,7 +919,7 @@ export class BotBrain {
     i.yaw = this.yaw;
     this.faceAlong(i);
     // Hurry with a movement ability when the storm is on us or the way is long.
-    if (!there && g.kind === 'storm' && stormEta(m.storm, p.x, p.z) <= 0) this.leapAlong(i.mx, i.mz);
+    if (!there && g.kind === 'storm' && stormEta(m.stormOf(p), p.x, p.z) <= 0) this.leapAlong(i.mx, i.mz);
   }
 
   run(dt) {
@@ -1147,7 +1147,7 @@ export class BotBrain {
       }
     }
     // Do not dance into the storm.
-    const s = m.storm;
+    const s = m.stormOf(p);
     const ox = p.x - s.x;
     const oz = p.z - s.z;
     const od = Math.sqrt(ox * ox + oz * oz);
@@ -1265,7 +1265,8 @@ export class BotBrain {
           const l = Math.sqrt(x * x + z * z) || 1;
           x /= l;
           z /= l;
-          if (Math.hypot(p.x + x * k.move - m.storm.x, p.z + z * k.move - m.storm.z) < m.storm.r - 2) {
+          const st = m.stormOf(p);
+          if (Math.hypot(p.x + x * k.move - st.x, p.z + z * k.move - st.z) < st.r - 2) {
             this.leapAlong(x, z);
             return;
           }

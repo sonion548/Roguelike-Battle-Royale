@@ -463,6 +463,7 @@ export function generateWorld(mapId, seed, useCache = false) {
   if (useCache && worldCache.has(key)) return worldCache.get(key);
   const w = new World(mapId, seed);
   if (mapId === 'island') genIsland(w);
+  else if (mapId === 'coliseum') genColiseum(w);
   else genArena(w);
   w.buildGrid();
   if (useCache) {
@@ -809,6 +810,38 @@ function buildOutpost(w, rng, cx, cz) {
   w.addChest(cx + rng.range(-2, 2), cz + rng.pick([-8, 8]), rng.range(0, 6.28), 0);
 }
 
+// Cover, rocks and the trees on the rim of a pit.
+function dressPit(w, rng, cx, cz) {
+  const a0 = rng.range(0, Math.PI / 3);
+  for (let k = 0; k < 6; k++) {
+    const a = a0 + (k / 6) * Math.PI * 2;
+    w.addProp('boulder', cx + Math.cos(a) * 21, cz + Math.sin(a) * 21, 0, rng.range(1.0, 1.4), rng.range(0, 6.28));
+  }
+  w.addProp('wall', cx + 30, cz - 4, 1, 1);
+  w.addProp('wall', cx + 30, cz + 4, 1, 1);
+  w.addProp('wall', cx - 30, cz - 4, 1, 1);
+  w.addProp('wall', cx - 30, cz + 4, 1, 1);
+  w.addProp('wall', cx - 4, cz + 33, 0, 1);
+  w.addProp('wall', cx + 4, cz + 33, 0, 1);
+  w.addProp('wall', cx - 4, cz - 33, 0, 1);
+  w.addProp('wall', cx + 4, cz - 33, 0, 1);
+  for (const [px, pz] of [[7, 7], [-7, 7], [7, -7], [-7, -7]]) w.addProp('pillar', cx + px, cz + pz, 0, 1.1, rng.range(0, 6.28));
+  for (let k = 0; k < 8; k++) {
+    const a = rng.range(0, 6.28);
+    const r = rng.range(12, 46);
+    const x = Math.cos(a) * r;
+    const z = Math.sin(a) * r;
+    if (Math.abs(x) > 34 && Math.abs(z) < 8) continue;
+    if (rng.chance(0.5)) w.addProp('crate', cx + x, cz + z, 0, rng.range(0.9, 1.25));
+    else w.addProp('rock', cx + x, cz + z, 0, rng.range(0.8, 1.2), rng.range(0, 6.28));
+  }
+  for (let k = 0; k < 40; k++) {
+    const a = (k / 40) * Math.PI * 2 + rng.range(-0.05, 0.05);
+    const r = rng.range(64, 70);
+    w.addProp(rng.chance(0.7) ? 'pine' : 'boulder', cx + Math.cos(a) * r, cz + Math.sin(a) * r, 0, rng.range(0.9, 1.5), rng.range(0, 6.28));
+  }
+}
+
 function genArena(w) {
   const s = w.seed;
   const rng = new RNG(s ^ 0x51ed270b);
@@ -817,34 +850,42 @@ function genArena(w) {
     const floor = 3 + (fbm(x * 0.03, z * 0.03, s + 1, 3) - 0.5) * 1.4;
     return floor + smoothstep(55, 63, d) * 20;
   });
-  const a0 = rng.range(0, Math.PI / 3);
-  for (let k = 0; k < 6; k++) {
-    const a = a0 + (k / 6) * Math.PI * 2;
-    w.addProp('boulder', Math.cos(a) * 21, Math.sin(a) * 21, 0, rng.range(1.0, 1.4), rng.range(0, 6.28));
-  }
-  w.addProp('wall', 30, -4, 1, 1);
-  w.addProp('wall', 30, 4, 1, 1);
-  w.addProp('wall', -30, -4, 1, 1);
-  w.addProp('wall', -30, 4, 1, 1);
-  w.addProp('wall', -4, 33, 0, 1);
-  w.addProp('wall', 4, 33, 0, 1);
-  w.addProp('wall', -4, -33, 0, 1);
-  w.addProp('wall', 4, -33, 0, 1);
-  for (const [px, pz] of [[7, 7], [-7, 7], [7, -7], [-7, -7]]) w.addProp('pillar', px, pz, 0, 1.1, rng.range(0, 6.28));
-  for (let k = 0; k < 8; k++) {
-    const a = rng.range(0, 6.28);
-    const r = rng.range(12, 46);
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r;
-    if (Math.abs(x) > 34 && Math.abs(z) < 8) continue;
-    if (rng.chance(0.5)) w.addProp('crate', x, z, 0, rng.range(0.9, 1.25));
-    else w.addProp('rock', x, z, 0, rng.range(0.8, 1.2), rng.range(0, 6.28));
-  }
-  for (let k = 0; k < 40; k++) {
-    const a = (k / 40) * Math.PI * 2 + rng.range(-0.05, 0.05);
-    const r = rng.range(64, 70);
-    w.addProp(rng.chance(0.7) ? 'pine' : 'boulder', Math.cos(a) * r, Math.sin(a) * r, 0, rng.range(0.9, 1.5), rng.range(0, 6.28));
-  }
+  dressPit(w, rng, 0, 0);
   w.pois.push({ name: 'The Pit', kind: 'arena', x: 0, z: 0, r: 55 });
   w.spawns = [{ x: -40, z: 0 }, { x: 40, z: 0 }];
+}
+
+// The tournament: the coliseum in the middle and eight pits around it, far enough apart that no fight reaches another.
+const PIT_RING = 185;
+function genColiseum(w) {
+  const s = w.seed;
+  const rng = new RNG(s ^ 0x2c9277b5);
+  w.pits = [{ x: 0, z: 0 }];
+  for (let k = 0; k < 8; k++) w.pits.push({ x: Math.round(Math.cos((k * Math.PI) / 4) * PIT_RING), z: Math.round(Math.sin((k * Math.PI) / 4) * PIT_RING) });
+  w._setHeights((x, z) => {
+    let d = 1e9;
+    for (const p of w.pits) d = Math.min(d, Math.sqrt((x - p.x) ** 2 + (z - p.z) ** 2));
+    const floor = 3 + (fbm(x * 0.03, z * 0.03, s + 1, 3) - 0.5) * 1.4;
+    return floor + smoothstep(55, 63, d) * 20;
+  });
+  w.pits.forEach((p, k) => {
+    if (k) dressPit(w, rng, p.x, p.z);
+    w.pois.push({ name: k ? `Pit ${k}` : 'The Coliseum', kind: 'arena', x: p.x, z: p.z, r: 55 });
+  });
+  // The coliseum: open sand, two rings of columns, a wall of banners and towers that look down on it.
+  for (let k = 0; k < 12; k++) {
+    const a = ((k + 0.5) / 12) * Math.PI * 2;
+    w.addProp('pillar', Math.cos(a) * 26, Math.sin(a) * 26, 0, 1.25, rng.range(0, 6.28));
+    w.addProp('banner', Math.cos(a) * 49, Math.sin(a) * 49, 0, 1.4, -a);
+  }
+  for (let k = 0; k < 4; k++) {
+    const a = ((k + 0.5) / 4) * Math.PI * 2;
+    w.addProp('stone', Math.cos(a) * 12, Math.sin(a) * 12, 0, 1.1, -a);
+    w.addProp('wall', Math.cos(a) * 38, Math.sin(a) * 38, k % 2, 1);
+  }
+  for (let k = 0; k < 24; k++) {
+    const a = (k / 24) * Math.PI * 2;
+    w.addProp(k % 3 ? 'pillar' : 'tower', Math.cos(a) * 67, Math.sin(a) * 67, k % 3 ? 0 : Math.round(a / (Math.PI / 2)) % 2, k % 3 ? 1.5 : 1);
+  }
+  w.spawns = w.pits.flatMap((p) => [{ x: p.x - 40, z: p.z }, { x: p.x + 40, z: p.z }]);
 }

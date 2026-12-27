@@ -1,0 +1,172 @@
+// The knock-out bracket: stages, pits, storms, places, leaving, watching, and what the players are told.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { LIFE, MODES } from '../shared/constants.js';
+import { CHARACTERS } from '../shared/data/index.js';
+import { Match } from '../server/game/match.js';
+import { xpFor } from '../server/progress.js';
+
+const CHARS = Object.keys(CHARACTERS);
+function cup(mode, humans = []) {
+  const def = MODES[mode];
+  const sent = [];
+  const done = new Map();
+  const players = Array.from({ length: def.players }, (_, i) => ({
+    id: i + 1, name: `P${i + 1}`, human: humans.includes(i + 1), charId: CHARS[i % CHARS.length], loadout: [], mastery: false, team: Math.floor(i / def.teamSize),
+  }));
+  const m = new Match({ id: 'cup', mode, seed: 7, players, send: (pid, msg) => sent.push({ pid, ...msg }), onPlayerDone: (pid, r) => done.set(pid, r), onEnd() {} });
+  m.start();
+  return { m, sent, done, of: (pid, t) => sent.filter((q) => q.pid === pid && q.t === t) };
+}
+const until = (m, ok, sec = 200) => {
+  for (let i = 0; i < sec * 20 && !m.over; i++) {
+    if (ok()) return true;
+    m.tick();
+  }
+  return ok();
+};
+const kill = (m, p) => {
+  p.hp = 0;
+  m.die(p, null);
+};
+const foeTeam = (m, p) => p.fight.teams.find((t) => t !== p.team);
+
+for (const mode of ['cup', 'cup2', 'cup3', 'cup4']) {
+  test(`${mode}: a whole bracket of bots`, () => {
+    const { m } = cup(mode);
+    const n = m.totalTeams;
+    assert.ok(n === 8 || n === 16);
+    let far = 0;
+    until(m, () => {
+      if (m.phase === 'fight') for (const p of m.players) if (p.life === LIFE.ALIVE && p.fight && Math.hypot(p.x - p.fight.pit.x, p.z - p.fight.pit.z) > 80) far++;
+      return m.winner >= 0;
+    }, 900);
+    assert.ok(m.winner >= 0, 'somebody wins');
+    assert.equal(far, 0, 'nobody leaves their pit');
+    assert.ok(m.bracket.every((t) => t >= 0), 'the bracket is full');
+    assert.equal(m.bracket.at(-1), m.winner);
+    const places = m.teams.map((t) => t.place).sort((a, b) => a - b);
+    assert.deepEqual(places, n === 16 ? [1, 2, 3, 3, 5, 5, 5, 5, 9, 9, 9, 9, 9, 9, 9, 9] : [1, 2, 3, 3, 5, 5, 5, 5]);
+    for (let at = 0, k = n; k > 1; at += k, k >>= 1) {
+      const next = m.bracket.slice(at + k, at + k + k / 2);
+      next.forEach((t, i) => assert.ok([m.bracket[at + 2 * i], m.bracket[at + 2 * i + 1]].includes(t), 'only winners go on'));
+    }
+  });
+}
+
+test('the final is in the middle and takes two wins; health and fallen friends come back', () => {
+  const { m } = cup('cup2');
+  while (m.fights.length > 1) {
+    until(m, () => m.phase === 'fight');
+    for (const f of m.fights) for (const p of m.teams[f.teams[1]].members) if (p.life !== LIFE.DEAD) kill(m, p);
+    const [lost] = m.teams[m.fights[0].teams[0]].members;
+    if (m.fights.length === 2) kill(m, lost);
+    const { stage } = m;
+    until(m, () => m.stage > stage);
+    if (m.fights.length === 1) assert.equal(lost.life, LIFE.ALIVE, 'a fallen teammate is back for the next fight');
+  }
+  assert.deepEqual({ ...m.fights[0].pit }, { x: 0, z: 0 });
+  assert.equal(m.fights[0].need, 2);
+  const [a, b] = m.fights[0].teams;
+  for (const wins of [1, 2]) {
+    until(m, () => m.phase === 'fight');
+    for (const p of m.teams[b].members) if (p.life !== LIFE.DEAD) kill(m, p);
+    until(m, () => m.phase === 'end');
+    assert.equal(m.score[a], wins);
+    until(m, () => m.phase !== 'end' || m.winner >= 0);
+    assert.equal(m.winner >= 0, wins === 2);
+  }
+  assert.equal(m.teams[b].place, 2);
+});
+
+test('both down in the same tick: whoever dealt more damage goes on, exactly one of them', () => {
+  const { m } = cup('cup');
+  until(m, () => m.phase === 'fight');
+  const f = m.fights[0];
+  const [a, b] = f.teams.map((t) => m.teams[t].members[0]);
+  b.damage = b.damageBefore + 500;
+  a.damage = a.damageBefore + 10;
+  kill(m, a);
+  kill(m, b);
+  m.tick();
+  assert.equal(f.winner, b.team);
+  assert.equal(m.teams[a.team].place, 9);
+});
+
+test('every pit has its own storm, and a decided pit is safe', () => {
+  const { m, of } = cup('cup', [1]);
+  const me = m.byPid.get(1);
+  for (const o of [0, 1, 2]) until(m, () => me.offer) && m.handle(1, { t: 'pick', offerId: me.offer.id, index: o % 3, over: 0 });
+  until(m, () => m.phase === 'fight');
+  const storm = of(1, 'storm').at(-1);
+  assert.deepEqual([storm.x, storm.z], [me.fight.pit.x, me.fight.pit.z], 'the storm closes on my own pit');
+  kill(m, m.teams[foeTeam(m, me)].members[0]);
+  m.tick();
+  const last = of(1, 'round').at(-1);
+  assert.deepEqual([last.phase, last.last, last.stage], ['wait', 'won', 'Round of 16']);
+  assert.ok(last.fights >= 1);
+  me.x += 300;
+  const { hp } = me;
+  for (let i = 0; i < 40; i++) m.tick();
+  assert.ok(me.hp >= hp, 'no storm, no damage once it is decided');
+});
+
+test('winners who wait may draft early, and get the cards of a stage only once', () => {
+  const { m, of } = cup('cup', [1]);
+  const me = m.byPid.get(1);
+  const choose = () => me.offer && m.handle(1, { t: 'pick', offerId: me.offer.id, index: 0, over: 0 });
+  until(m, () => (choose(), m.phase === 'fight'));
+  assert.equal(new Set(of(1, 'offer').map((o) => o.offerId)).size, 3);
+  kill(m, m.teams[foeTeam(m, me)].members[0]);
+  until(m, () => m.stage === 1 || me.offer, 60);
+  if (m.stage === 0) assert.equal(me.level, 5, 'the level of the next stage already counts');
+  until(m, () => (choose(), m.stage === 1 && m.phase === 'countdown'));
+  assert.equal(new Set(of(1, 'offer').map((o) => o.offerId)).size, 6);
+});
+
+test('losing: the result comes at once, then you watch those who still fight', () => {
+  const { m, done, of } = cup('cup', [1]);
+  const me = m.byPid.get(1);
+  until(m, () => m.phase === 'fight', 60);
+  kill(m, me);
+  m.tick();
+  assert.equal(done.get(1).place, 9);
+  assert.equal(done.get(1).won, false);
+  until(m, () => m.viewOf(me) !== me, 10);
+  assert.notEqual(m.viewOf(me), me);
+  until(m, () => m.stage === 1);
+  assert.equal(me.life, LIFE.DEAD, 'out is out');
+  assert.equal(of(1, 'round').at(-1).foeTeam, -1);
+  assert.ok(until(m, () => m.winner >= 0, 900));
+});
+
+test('leaving: the other side goes on, in any phase', () => {
+  const { m, done } = cup('cup', [1, 2]);
+  const me = m.byPid.get(1);
+  const foe = foeTeam(m, me);
+  m.handle(1, { t: 'leave' });
+  m.tick();
+  const f = m.fights.find((q) => q.teams.includes(me.team));
+  assert.equal(f.winner, foe, 'gone while drafting');
+  assert.equal(done.get(1).place, 9);
+  assert.ok(until(m, () => m.stage === 1));
+});
+
+test('a teammate who leaves while waiting does not come back, the team plays on', () => {
+  const { m } = cup('cup2', [1, 3]);
+  const me = m.byPid.get(1);
+  until(m, () => m.phase === 'fight', 60);
+  for (const p of m.teams[foeTeam(m, me)].members) if (p.life !== LIFE.DEAD) kill(m, p);
+  m.tick();
+  m.handle(1, { t: 'leave' });
+  assert.ok(until(m, () => m.stage === 1));
+  assert.equal(me.life, LIFE.DEAD);
+  assert.equal(m.teams[me.team].members[1].life, LIFE.ALIVE);
+});
+
+test('XP grows with every stage', () => {
+  const r = (place, won = false) => xpFor({ mode: 'cup', place, total: 16, won, kills: 0, seconds: 100, level: 3 });
+  const list = [r(9), r(5), r(3), r(2), r(1, true)];
+  for (let i = 1; i < 5; i++) assert.ok(list[i] > list[i - 1], list.join());
+  assert.equal(xpFor({ mode: 'cup', place: 9, total: 16, won: false, kills: 0, seconds: 5, level: 3 }), 0);
+});

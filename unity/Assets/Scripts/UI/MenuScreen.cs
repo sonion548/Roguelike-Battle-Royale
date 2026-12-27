@@ -98,6 +98,10 @@ namespace Game
     public sealed class PlayTab : MenuTab
     {
         readonly List<(ModeInfo mode, CutButton card)> _modes = new List<(ModeInfo, CutButton)>();
+        readonly List<(ModeInfo mode, CutButton size)> _cups = new List<(ModeInfo, CutButton)>();
+        readonly CutButton _cupCard;
+        readonly Label _cupBlurb;
+        ModeInfo _cup; // the size that the card stands for
         readonly Label _charName, _charTitle, _partyCode, _partyNote, _online;
         readonly VisualElement _kit, _members, _joinRow;
         readonly CutButton _partyButton, _play;
@@ -110,6 +114,7 @@ namespace Game
             Ui.Text(left, "Choose a mode", "h2");
             foreach (var m in Catalog.modes)
             {
+                if (m.cup) continue; // one card for all sizes, below
                 var card = Ui.Button(left, "", () => Session.ChooseMode(m.id), "mode");
                 var head = Ui.Box(card, "row between");
                 Ui.Text(head, m.name, "mode-name");
@@ -117,6 +122,21 @@ namespace Game
                 for (int i = 0; i < m.teamSize; i++) Ui.Icon(size, "alive", "mode-pip");
                 Ui.Text(card, m.blurb, "text muted mode-blurb");
                 _modes.Add((m, card));
+            }
+            var cups = Array.FindAll(Catalog.modes, m => m.cup);
+            if (cups.Length > 0)
+            {
+                _cupCard = Ui.Button(left, "", () => Session.ChooseMode(_cup.id), "mode");
+                Ui.Text(Ui.Box(_cupCard, "row between"), "Tournament", "mode-name");
+                _cupBlurb = Ui.Text(_cupCard, "", "text muted mode-blurb");
+                var sizes = Ui.Box(left, "row cup-sizes");
+                foreach (var m in cups)
+                {
+                    var size = Ui.Button(sizes, "", () => Session.ChooseMode(m.id), "cup-size");
+                    for (int i = 0; i < m.teamSize; i++) Ui.Icon(size, "alive", "mode-pip");
+                    _cups.Add((m, size));
+                }
+                _cup = cups[0];
             }
 
             var party = Ui.Panel(left, "party");
@@ -176,14 +196,33 @@ namespace Game
             });
         }
 
+        // Whether the party has room in this mode and nobody in it is ready for another one.
+        bool Allowed(ModeInfo mode)
+        {
+            var p = Session.Party;
+            bool fits = p.members.Length <= (mode.duel ? mode.players : mode.teamSize); // two friends can duel each other
+            return !Session.InParty || fits && (p.mode.Length == 0 || p.mode == mode.id);
+        }
+
         public override void Refresh()
         {
             foreach (var (mode, card) in _modes)
             {
                 card.Toggle("active", mode.id == Session.ModeId);
-                var p = Session.Party;
-                bool fits = p.members.Length <= (mode.br ? mode.teamSize : mode.players); // two friends can duel each other
-                card.SetEnabled(!Session.InParty || fits && (p.mode.Length == 0 || p.mode == mode.id));
+                card.SetEnabled(Allowed(mode));
+            }
+            foreach (var (mode, size) in _cups)
+            {
+                bool active = mode.id == Session.ModeId;
+                size.Toggle("active", active);
+                size.SetEnabled(Allowed(mode));
+                if (active || !Allowed(_cup) && Allowed(mode)) _cup = mode;
+            }
+            if (_cupCard != null)
+            {
+                _cupCard.Toggle("active", _cup.id == Session.ModeId);
+                _cupCard.SetEnabled(Allowed(_cup));
+                _cupBlurb.text = _cup.blurb;
             }
             var c = Session.Character;
             if (c != null)

@@ -98,6 +98,12 @@ namespace Game
         public int[] foeItemCount = Array.Empty<int>();
         public string[] foeUpgrades = Array.Empty<string>();
         public string[] foeBoosts = Array.Empty<string>();
+        // Tournaments only.
+        public string stage = "";
+        public int toWin;
+        public int foeTeam = -1;       // -1: you are out
+        public int fights;             // still going on in this stage
+        public int[] bracket = Array.Empty<int>();
     }
 
     // The player you watch while you are dead.

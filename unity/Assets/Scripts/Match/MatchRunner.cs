@@ -174,15 +174,17 @@ namespace Game
 
         public void OnRound(RoundMsg m)
         {
+            bool changed = Round == null || Round.phase != m.phase; // a tournament also reports every fight that ends elsewhere
             Round = m;
             RoundLeft = m.left;
-            if (m.phase == "fight") _s.Audio.Play(Sfx.Fight);
+            if (Context.Mode.cup) Context.ReadBracket(m.bracket);
+            if (m.phase == "fight" && changed && !(Context.Mode.cup && m.foeTeam < 0)) _s.Audio.Play(Sfx.Fight);
             if (m.phase == "pick")
             {
                 Context.Fx.Clear();
                 Camera.Cut();
             }
-            else if (Offer != null) CloseOffer();
+            else if (Offer != null && (!Context.Mode.cup || m.phase == "countdown")) CloseOffer(); // tournament winners draft while others fight
             Signals.Round?.Invoke(m);
         }
 
@@ -275,7 +277,7 @@ namespace Game
             RoundLeft = Mathf.Max(0f, RoundLeft - dt);
 
             if (active) Camera.Turn(_controls.Look);
-            if (active && !Alive && !Context.Mode.br) active = false;
+            if (active && !Alive && !Context.Mode.Watchable) active = false;
             _controls.Magazine = Hand != null;
             _player.Tick(dt, active && Alive, Camera, Aim);
             Context.Entities.Tick(_clock, dt, Alive ? Context.You : -1);
@@ -332,7 +334,7 @@ namespace Game
                 if (_controls.PrimaryPressed) Spectate(1);
                 if (_controls.SecondaryPressed) Spectate(-1);
             }
-            if (!Decided && Result != null && Context.Mode.br && !Alive && Me[MeField.Left] > 0f && Me[MeField.Teams] <= 1f) Decide();
+            if (!Decided && Result != null && Context.Mode.Watchable && !Alive && Me[MeField.Left] > 0f && Me[MeField.Teams] <= 1f) Decide();
             if (!Alive && Offer != null && Context.Mode.br) CloseOffer(); // the dead choose nothing
             if (_player.Warped && Alive) Camera.Cut();
             var target = Viewed;

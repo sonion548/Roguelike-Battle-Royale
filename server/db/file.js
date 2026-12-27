@@ -2,7 +2,7 @@
 // Every change is written to a temporary file and renamed, so a crash never leaves a half-written file.
 import { mkdir, open, readFile, rename, unlink } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { MODES } from '../../shared/constants.js';
+import { MODES, modeKind } from '../../shared/constants.js';
 import { MAX_SESSIONS_PER_USER, RESULT_RETENTION_DAYS } from './retention.js';
 
 const DAY = 86400000;
@@ -60,7 +60,7 @@ export class FileStore {
       t.wins += r.won ? 1 : 0;
       t.kills += r.kills;
       t.xp += r.xp;
-      if (br) t.bestPlace = t.bestPlace ? Math.min(t.bestPlace, r.place) : r.place;
+      if (br || kind === 'cup') t.bestPlace = t.bestPlace ? Math.min(t.bestPlace, r.place) : r.place;
       const c = u.chars[r.charId];
       if (br && r.won && c) c.masteryWins = Math.min(c.wins, c.masteryWins + 1);
     }
@@ -356,12 +356,12 @@ export class FileStore {
       for (const [k, r] of Object.entries(this.db.results)) {
         const t = sums.get(k.slice(k.lastIndexOf(':') + 1));
         const { br } = MODES[r.mode] || {};
-        if (!t || r.at < since || r.counted === false || (kind !== 'all' && kind !== (br ? 'br' : 'duel'))) continue;
+        if (!t || r.at < since || r.counted === false || (kind !== 'all' && kind !== (MODES[r.mode] ? modeKind(r.mode) : 'duel'))) continue;
         t.matches++;
         t.wins += r.won ? 1 : 0;
         t.kills += r.kills;
         t.xp += r.xp;
-        if (br) t.bestPlace = t.bestPlace ? Math.min(t.bestPlace, r.place) : r.place;
+        if (br || kind === 'cup') t.bestPlace = t.bestPlace ? Math.min(t.bestPlace, r.place) : r.place;
       }
       rows = [...sums.values()];
     }

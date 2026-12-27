@@ -26,6 +26,7 @@ namespace Game
         readonly DuelHeader _duel;
         readonly FoePanel _foe;
         readonly Scoreboard _scores;
+        readonly BracketPanel _bracket;
         float _hurt;
 
         public bool WantsPointer => _cards.IsDraft;
@@ -60,6 +61,7 @@ namespace Game
             _cards = new CardRow(_root, run, context.Catalog);
             _foe = new FoePanel(_root, run, context.Catalog);
             _scores = new Scoreboard(_root, run, context.Catalog);
+            _bracket = new BracketPanel(_root, run);
 
             var sig = run.Signals;
             sig.Number = _overlay.Number;
@@ -91,7 +93,8 @@ namespace Game
             bool alive = _run.Alive;
             _live.Show(alive || _run.Watching);
             _crosshair.Show(alive);
-            bool waiting = !alive && _run.Context.Mode.br;
+            bool cup = _run.Context.Mode.cup;
+            bool waiting = !alive && _run.Context.Mode.Watchable;
             _spectate.Show(waiting && !_run.Decided);
             if (waiting) Spectating();
 
@@ -107,7 +110,8 @@ namespace Game
             _duel.Tick();
             _cards.Tick(dt, _context.Controls, active);
             _root.Toggle("drafting", _cards.IsDraft || _foe.Drafting);
-            _scores.Tick(scores);
+            _scores.Tick(scores && !cup);
+            _bracket.Tick(scores);
 
             _hurt = Mathf.MoveTowards(_hurt, 0f, dt * 2.2f);
             float health = me[MeField.MaxHp] > 0f ? me[MeField.Hp] / me[MeField.MaxHp] : 1f;
@@ -117,10 +121,22 @@ namespace Game
             _storm.style.opacity = outside;
         }
 
+        bool _decided; // this stage's own fight, already announced
+
         void OnRound(RoundMsg m)
         {
             _duel.Apply(m);
             _foe.Apply(m);
+            _bracket.Apply(m);
+            if (_run.Context.Mode.cup)
+            {
+                bool decided = m.phase == "wait" || m.phase == "end";
+                if (decided && !_decided && m.last.Length > 0)
+                    _announcer.Show(m.toWin > 1 ? m.last == "won" ? "Round won" : "Round lost" : m.last == "won" ? "You are through" : "Knocked out");
+                else if (m.phase == "countdown" && m.foeTeam >= 0) _announcer.Show(m.stage);
+                _decided = decided;
+                return;
+            }
             if (m.phase == "end" && m.last.Length > 0)
                 _announcer.Show(m.last == "won" ? "Round won" : m.last == "lost" ? "Round lost" : "Draw. The round is played again");
         }
@@ -317,20 +333,21 @@ namespace Game
         readonly MatchRunner _run;
         readonly VisualElement _root;
         readonly NumberLabel _you, _foe, _count;
-        readonly Label _phase, _foeName;
+        readonly Label _phase, _foeName, _goal;
+        readonly VisualElement _left, _right;
         int _lastBeep = -1;
 
         public DuelHeader(VisualElement parent, MatchRunner run)
         {
             _run = run;
             _root = Ui.Panel(parent, "duel");
-            var left = Ui.Box(_root, "duel-side");
+            var left = _left = Ui.Box(_root, "duel-side");
             Ui.Text(left, "You", "text small muted");
             _you = Ui.Number(left, "duel-score");
             var middle = Ui.Box(_root, "duel-middle");
             _phase = Ui.Text(middle, "", "h3");
-            Ui.Text(middle, run.Context.Mode.roundsToWin > 0 ? $"First to {run.Context.Mode.roundsToWin}" : "", "text small muted");
-            var right = Ui.Box(_root, "duel-side");
+            _goal = Ui.Text(middle, run.Context.Mode.roundsToWin > 0 ? $"First to {run.Context.Mode.roundsToWin}" : "", "text small muted");
+            var right = _right = Ui.Box(_root, "duel-side");
             _foeName = Ui.Text(right, "Rival", "text small muted");
             _foe = Ui.Number(right, "duel-score");
             _count = Ui.Number(parent, "countdown");
@@ -343,6 +360,17 @@ namespace Game
         {
             _you.Set(m.scoreYou);
             _foe.Set(m.scoreFoe);
+            if (_run.Context.Mode.cup)
+            {
+                bool playing = m.foeTeam >= 0;
+                _left.Show(playing);
+                _right.Show(playing);
+                if (playing) _foeName.text = BracketPanel.TeamName(_run.Context, m.foeTeam);
+                _phase.text = m.phase == "pick" && playing ? $"{m.stage}: draft" : m.stage;
+                _goal.text = (m.phase == "wait" || !playing) && m.fights > 0 ? m.fights == 1 ? "1 fight still going" : $"{m.fights} fights still going" :
+                    m.toWin > 1 ? $"First to {m.toWin}" : playing ? "Lose and you are out" : "";
+                return;
+            }
             _phase.text = m.phase == "pick" ? $"Round {m.n}: draft" : m.phase == "end" ? "Round over" : $"Round {m.n}";
         }
 

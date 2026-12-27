@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
 import { MIGRATIONS } from './migrations.js';
-import { MODES } from '../../shared/constants.js';
+import { MODES, MODE_KINDS, modeKind } from '../../shared/constants.js';
 import { MAX_SESSIONS_PER_USER, RESULT_RETENTION_DAYS } from './retention.js';
 
 const MIGRATION_LOCK = 727274001; // arbitrary, only has to be unique to this app
@@ -86,18 +86,18 @@ export function isTransient(err) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const BY = { wins: ['wins', 'kills'], kills: ['kills', 'wins'], xp: ['xp', 'wins'] };
-const BR_MODES = Object.keys(MODES).filter((m) => MODES[m].br);
+const modesOf = (kind) => Object.keys(MODES).filter((m) => modeKind(m) === kind);
 const SLOW_QUERY_MS = 120000; // migrations
 
 // FROM clause for one board: a query with one row for each ranked player.
 function boardSource({ by, kind, days }, params) {
-  if (!BY[by] || !['all', 'br', 'duel'].includes(kind)) throw new Error(`unknown leaderboard ${by} ${kind}`);
+  if (!BY[by] || !['all', ...MODE_KINDS].includes(kind)) throw new Error(`unknown leaderboard ${by} ${kind}`);
   const p = (v) => `$${params.push(v)}`;
   if (days) {
-    const modes = kind === 'all' ? '' : `AND (r.mode = ANY(${p(BR_MODES)}::text[])) = ${kind === 'br'}`;
+    const modes = kind === 'all' ? '' : `AND r.mode = ANY(${p(modesOf(kind))}::text[])`;
     return `(SELECT u.id, u.name, t.* FROM (
       SELECT r.user_id, count(*) FILTER (WHERE r.won)::int AS wins, count(*)::int AS matches, sum(r.kills)::int AS kills,
-        sum(r.xp)::bigint AS xp, coalesce(min(r.place) FILTER (WHERE r.mode = ANY(${p(BR_MODES)}::text[])), 0) AS best_place
+        sum(r.xp)::bigint AS xp, coalesce(min(r.place) FILTER (WHERE r.mode = ANY(${p(modesOf(kind === 'cup' ? 'cup' : 'br'))}::text[])), 0) AS best_place
       FROM match_results r WHERE r.counted AND r.created_at > now() - make_interval(days => ${p(days)}) ${modes} GROUP BY r.user_id
     ) t JOIN users u ON u.id = t.user_id WHERE NOT u.is_guest)`;
   }

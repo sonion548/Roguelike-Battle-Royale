@@ -27,16 +27,18 @@ namespace Game
 
         public void Apply(RoundMsg m)
         {
-            bool draft = Drafting = m.phase == "pick";
+            bool draft = Drafting = m.phase == "pick" && !(_run.Context.Mode.cup && m.foeTeam < 0);
             _root.Show(draft);
             if (!draft) return;
+            var foes = new List<string>();
             foreach (var r in _run.Context.Roster)
-                if (r.team != _run.Context.Team) _title.text = $"{r.name} plays {_catalog.Character(r.charId)?.name}";
+                if (_run.Context.Mode.cup ? r.team == m.foeTeam : r.team != _run.Context.Team) foes.Add($"{r.name} plays {_catalog.Character(r.charId)?.name}");
+            _title.text = string.Join(", ", foes);
             _cards.Clear();
             for (int i = 0; i < m.foeItems.Length; i++) AddItem(m.foeItems[i], i < m.foeItemCount.Length ? m.foeItemCount[i] : 1);
             foreach (var u in m.foeUpgrades) AddUpgrade(u);
             foreach (var pair in Counted(m.foeBoosts)) AddBoost(pair.Key, pair.Value);
-            _empty.Show(_cards.childCount == 0);
+            _empty.Show(_cards.childCount == 0 && foes.Count == 1);
         }
 
         static Dictionary<string, int> Counted(string[] ids)

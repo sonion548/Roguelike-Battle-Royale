@@ -1,5 +1,5 @@
 // What a finished match does to an account, and saving it exactly once even while the database is away.
-import { MASTERY_WINS, MODES } from '../shared/constants.js';
+import { MASTERY_WINS, MODES, modeKind } from '../shared/constants.js';
 import { countsForMastery, hasMastery, masteryWins } from '../shared/data/achievements.js';
 import { isDataError } from './db/postgres.js';
 
@@ -19,11 +19,12 @@ const NOTES = {
   foe: 'You already had enough duels with this opponent today. More of them are just for fun.',
   address: 'You already had enough duels with players on this network today. More of them are just for fun.',
   duelWin: '1v1 wins do not count towards mastery.',
+  cupWin: 'Tournament wins do not count towards mastery.',
 };
 
 const whole = (v, min, max) => (Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : min);
 const today = (now) => new Date(now).toISOString().slice(0, 10);
-export const kindOf = (mode) => (MODES[mode].br ? 'br' : 'duel');
+export const kindOf = modeKind;
 const newTotals = () => ({ wins: 0, matches: 0, kills: 0, bestPlace: 0, xp: 0 });
 
 // The simulation is trusted, but one NaN must not poison a career total.
@@ -46,6 +47,11 @@ export function cleanResult(r, { mode, charId, total, duel }) {
 }
 
 export function xpFor(r) {
+  if (MODES[r.mode].cup) { // per stage survived; leaving at once is worth nothing
+    if (r.seconds < RULES.minDuelSeconds) return 0;
+    const stages = Math.round(Math.log2(r.total / Math.max(1, r.place === 1 ? 1 : (r.place - 1) * 2)));
+    return Math.min(700, 30 + 45 * stages + (r.won ? 150 : 0) + 10 * r.kills);
+  }
   if (!MODES[r.mode].br) return Math.min(300, 30 + (r.won ? 70 : 0) + 10 * r.kills);
   if (r.seconds < RULES.minRoyaleSeconds && !r.kills && !r.won) return 0;
   const placement = r.total > 1 ? Math.round((150 * (r.total - r.place)) / (r.total - 1)) : 0;
@@ -55,7 +61,7 @@ export function xpFor(r) {
 // '' when the result counts, otherwise the reason why it does not.
 // `log` is the player's record of today's rewarded duels: {day, foes: {id: n}, nets: {address hash: n}}.
 export function whyNot(r, log) {
-  if (MODES[r.mode].br) return '';
+  if (!MODES[r.mode].duel) return '';
   const { you, foe, foeId, foeNet } = r.duel;
   const finished = Math.max(you, foe) >= MODES[r.mode].roundsToWin;
   const realForfeit = you + foe >= 1 && r.seconds >= RULES.forfeitSeconds;
@@ -65,8 +71,7 @@ export function whyNot(r, log) {
   return '';
 }
 
-function add(t, r, xp) {
-  const br = MODES[r.mode].br;
+function add(t, r, xp, br = MODES[r.mode].br) {
   const old = t || newTotals();
   return {
     ...old,
@@ -113,7 +118,7 @@ export function resultReducer(catalog, r, now = Date.now()) {
     const profile = {
       ...p, ...add(p, r, xp),
       chars: { ...p.chars, [r.charId]: char },
-      modes: { ...p.modes, [record.kind]: add(p.modes[record.kind], r, xp) },
+      modes: { ...p.modes, [record.kind]: add(p.modes[record.kind], r, xp, !MODES[r.mode].duel) },
     };
     const lifetime = catalog.mergeLifetime(saved, r);
     const done = catalog.completedAchievements(r, lifetime, p.achievements);
@@ -133,7 +138,7 @@ export function resultReducer(catalog, r, now = Date.now()) {
     }
     const masteryCounted = countsForMastery(r);
     const outcome = {
-      xp, unlocked, masteryWins: char.masteryWins, masteryCounted, counted: true, note: r.won && !masteryCounted ? NOTES.duelWin : '',
+      xp, unlocked, masteryWins: char.masteryWins, masteryCounted, counted: true, note: r.won && !masteryCounted ? (MODES[r.mode].cup ? NOTES.cupWin : NOTES.duelWin) : '',
     };
     return { profile, record, outcome };
   };
@@ -211,7 +216,7 @@ export function mergeReducer(catalog, now = Date.now()) {
 // Account data for the client: fixed fields and typed arrays only, as Unity's JsonUtility needs.
 export function publicProfile(p, catalog) {
   const life = lifetimeOf(p, catalog);
-  const kinds = { br: p.modes?.br || newTotals(), duel: p.modes?.duel || newTotals() };
+  const kinds = { br: p.modes?.br || newTotals(), duel: p.modes?.duel || newTotals(), cup: p.modes?.cup || newTotals() };
   return {
     id: p.id, name: p.name, guest: p.isGuest, createdAt: p.createdAt, hasRecovery: !!p.hasRecovery,
     wins: p.wins, matches: p.matches, kills: p.kills, bestPlace: p.bestPlace || -1, xp: p.xp,

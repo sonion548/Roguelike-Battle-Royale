@@ -59,7 +59,12 @@ namespace Game
         public int players;
         public string map;
         public bool br;
+        public bool duel;
+        public bool cup;   // tournament
         public int roundsToWin;
+
+        // Whoever is out may watch the others.
+        public bool Watchable => br || cup;
     }
 
     [Serializable]

@@ -65,6 +65,19 @@ namespace Game
             if (killer != victim && Player(killer) != null) _kills[killer] = KillsOf(killer) + 1;
         }
 
+        // Tournament: whoever lost a fight that has a winner is out for good.
+        public void ReadBracket(int[] bracket)
+        {
+            int teams = Mode.players / Mode.teamSize;
+            for (int at = 0, n = teams; n > 1; at += n, n /= 2)
+                for (int i = 0; i < n && at + n + i / 2 < bracket.Length; i++)
+                {
+                    int next = bracket[at + n + i / 2];
+                    if (next < 0 || next == bracket[at + i]) continue;
+                    foreach (var r in Roster) if (r.team == bracket[at + i]) _out.Add(r.id);
+                }
+        }
+
         public int RosterVersion { get; private set; }
 
         public void SetRoster(RosterEntry[] roster)

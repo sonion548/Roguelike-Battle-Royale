@@ -20,13 +20,19 @@ function refillChests(m, s) {
 }
 
 export function initStorm(m) {
-  const r = m.world.stormRadius;
-  m.storm = { x: 0, z: 0, r, sx: 0, sz: 0, sr: r, nx: 0, nz: 0, nr: r, phase: 0, state: 'wait', t: 0, dmgT: 0, over: 0, sendT: 0, phases: m.mode.br ? STORM_PHASES : ARENA_PHASES };
-  planNext(m);
+  m.storm = newStorm(m);
 }
 
-function planNext(m) {
-  const s = m.storm;
+// at: the middle of the ground it closes in on.
+export function newStorm(m, at = { x: 0, z: 0 }) {
+  const r = m.world.stormRadius;
+  const { x, z } = at;
+  const s = { x, z, r, sx: x, sz: z, sr: r, nx: x, nz: z, nr: r, phase: 0, state: 'wait', t: 0, dmgT: 0, over: 0, sendT: 0, phases: m.mode.br ? STORM_PHASES : ARENA_PHASES };
+  planNext(m, s);
+  return s;
+}
+
+function planNext(m, s) {
   const ph = s.phases[s.phase];
   s.t = ph.wait;
   s.state = 'wait';
@@ -36,11 +42,7 @@ function planNext(m) {
   s.nr = m.world.stormRadius * ph.frac;
   s.nx = s.x;
   s.nz = s.z;
-  if (!m.mode.br) {
-    s.nx = 0;
-    s.nz = 0;
-    return;
-  }
+  if (!m.mode.br) return;
   const room = Math.max(0, s.r - s.nr) * 0.8;
   for (let k = 0; k < 40; k++) {
     const a = m.rng.next() * 6.283;
@@ -54,8 +56,7 @@ function planNext(m) {
   }
 }
 
-export function stormMsg(m) {
-  const s = m.storm;
+export function stormMsg(m, s = m.storm) {
   const r2 = (v) => Math.round(v * 100) / 100;
   return { t: 'storm', x: r2(s.x), z: r2(s.z), r: r2(s.r), nx: r2(s.nx), nz: r2(s.nz), nr: r2(s.nr), phase: s.phase + 1, state: s.state, left: r2(Math.max(0, s.t)) };
 }
@@ -63,6 +64,15 @@ export function stormMsg(m) {
 export function updateStorm(m, dt) {
   const s = m.storm;
   s.sendT -= dt;
+  const changed = stepStorm(m, dt, s, m.players);
+  if (changed || s.sendT <= 0) {
+    s.sendT = 1;
+    m.broadcast(stormMsg(m));
+  }
+}
+
+// Moves one storm and hurts those of `players` who are in it. Returns whether it started or stopped moving.
+export function stepStorm(m, dt, s, players) {
   let changed = false;
   if (s.phase < s.phases.length) {
     const ph = s.phases[s.phase];
@@ -85,7 +95,7 @@ export function updateStorm(m, dt) {
         changed = true;
         if (s.phase + 1 < s.phases.length) {
           s.phase++;
-          planNext(m);
+          planNext(m, s);
           if (m.mode.br && s.phase >= REFILL_FROM) refillChests(m, s);
         } else {
           s.phase = s.phases.length;
@@ -94,22 +104,19 @@ export function updateStorm(m, dt) {
       }
     }
   } else s.over += dt;
-  if (changed || s.sendT <= 0) {
-    s.sendT = 1;
-    m.broadcast(stormMsg(m));
-  }
 
   s.dmgT += dt;
-  if (s.dmgT < 1) return;
+  if (s.dmgT < 1) return changed;
   s.dmgT -= 1;
   const ph = s.phases[Math.min(s.phase, s.phases.length - 1)];
   const pct = ph.pct + s.over * 0.01; // nobody out-heals the final storm for long
-  for (const p of m.players) {
+  for (const p of players) {
     if (p.life === LIFE.DEAD || p.dropping || !outside(s, p)) continue;
     m.stats(p, 'stormSeconds', 1);
     hurt(m, null, p, p.life === LIFE.DOWNED ? 100 * pct + ph.flat : p.maxHp * pct + ph.flat, opts);
-    if (m.frozen) return;
+    if (m.frozen) break;
   }
+  return changed;
 }
 
 export function outside(s, p) {

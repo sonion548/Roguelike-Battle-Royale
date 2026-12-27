@@ -27,31 +27,7 @@ export function startRound(m, again = false) {
   m.players.forEach((p, i) => {
     if (p.left) return;
     const s = m.world.spawns[(i + m.round) % m.world.spawns.length];
-    p.damageBefore = p.damage;
-    p.falling = null;
-    p.riseT = 0;
-    p.brokenAt = -99;
-    p.life = LIFE.ALIVE;
-    p.level = ROUND_LEVEL(m.round);
-    clearStatuses(p);
-    p.empower.length = 0;
-    p.auras.length = 0;
-    p.ward = p.twice = p.imbues = p.follows = null; // effects of the last round that wait for something
-    p.hushT = p.heavyT = 0;
-    p.channel = null;
-    p.dash = null;
-    p.dashT = 0;
-    p.lock = 0;
-    p.lockMulT = 0;
-    p.itemCd = { purse: p.itemCd.purse }; // Ravenous Purse counts for the whole match
-    p.lastHitBy = null;
-    p.hitters.clear();
-    p.deadT = 0;
-    p.lastHurt = -99;
-    p.lastFight = -99;
-    recompute(p);
-    refresh(p);
-    resetDeck(m, p); // every card he owns, freshly shuffled
+    resetPlayer(m, p, ROUND_LEVEL(m.round));
     m.teleport(p, s.x, m.world.groundAt(s.x, s.z, 1e3) + 0.05, s.z);
     p.yaw = Math.atan2(-s.x, -s.z);
     clearOffers(p);
@@ -63,7 +39,36 @@ export function startRound(m, again = false) {
   if (!again) sendRound(m);
 }
 
-function refresh(p) {
+// Fit for the next round: alive, healthy, nothing left of the last one.
+export function resetPlayer(m, p, level) {
+  p.damageBefore = p.damage;
+  p.falling = null;
+  p.riseT = 0;
+  p.brokenAt = -99;
+  p.life = LIFE.ALIVE;
+  p.level = level;
+  clearStatuses(p);
+  p.empower.length = 0;
+  p.auras.length = 0;
+  p.ward = p.twice = p.imbues = p.follows = null; // effects of the last round that wait for something
+  p.hushT = p.heavyT = 0;
+  p.channel = null;
+  p.dash = null;
+  p.dashT = 0;
+  p.lock = 0;
+  p.lockMulT = 0;
+  p.itemCd = { purse: p.itemCd.purse }; // Ravenous Purse counts for the whole match
+  p.lastHitBy = null;
+  p.hitters.clear();
+  p.deadT = 0;
+  p.lastHurt = -99;
+  p.lastFight = -99;
+  recompute(p);
+  refresh(p);
+  resetDeck(m, p); // every card he owns, freshly shuffled
+}
+
+export function refresh(p) {
   p.hp = p.maxHp;
   p.barrier = 0;
   for (let s = 0; s < 4; s++) {
@@ -73,12 +78,12 @@ function refresh(p) {
 }
 
 // What the other side can be told about a player's cards: a copy from the moment both had picked.
-function showCards(p) {
+export function showCards(p) {
   const boosts = [];
   for (const [id, n] of p.boosts) for (let i = 0; i < n; i++) boosts.push(id);
   p.shown = { items: [...p.items.keys()], itemCount: [...p.items.values()], upgrades: upgradeCodes(p), boosts };
 }
-const NOTHING = { items: [], itemCount: [], upgrades: [], boosts: [] };
+export const NOTHING = { items: [], itemCount: [], upgrades: [], boosts: [] };
 
 export function sendRound(m, only = null) {
   for (const p of m.players) {
