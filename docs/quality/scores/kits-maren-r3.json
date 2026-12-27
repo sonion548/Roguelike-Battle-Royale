@@ -1,0 +1,50 @@
+{
+ "batch": "kits-maren",
+ "round": 3,
+ "items": [
+  {
+   "id": "upgrade/maren_spring:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 8.3,
+    "balance": 8.6,
+    "works": 9.4
+   },
+   "benchmark": "well-reviewed action roguelikes: the card is literally true and siblings are real alternatives",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/mar.mjs (every case in the simulation)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/fightm.mjs: 80 bot fights per option, 1v1 and duo",
+    "node server/game/lab.js upgrade maren_spring:3:2"
+   ],
+   "good": "300% damage when pressed again, when it dries up and when it is broken, 14.1% healing measured; works with Come Along (erupts, then erupts again where you called it) and with Twin Springs. Holding the button does not waste it. A real decision: healing now or a burst. Duo bots 37 wins to 28.",
+   "improve": [
+    "The text is the longest on the ability: \"Press again to burst it: 300% damage in 7m, heals you and allies within 12m by 14%. It also bursts when it ends or breaks.\" and show the Come Along line only to who has it",
+    "A one second ring on the ground before it dries up would let both sides play around the last burst"
+   ]
+  },
+  {
+   "id": "upgrade/maren_spring:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9.2
+   },
+   "benchmark": "well-reviewed action roguelikes: the card is literally true and siblings are real alternatives",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/mar.mjs (every case in the simulation)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/fightm.mjs: 80 bot fights per option, 1v1 and duo",
+    "node server/game/lab.js upgrade maren_spring:3:2"
+   ],
+   "good": "A fallen ally within 8 m of the spring stands up as it rises, 10 damage become 7 near it. Distinct from the damage option and the second spring, and still worth something alone. Duo bots 37 wins to 28.",
+   "improve": [
+    "Alone only the dry 30% remain: let it also save the owner once (stay at 1 health while within 8 m) or end one slow or root",
+    "Show the 8 m circle of the lift in the aiming ring so that the player sees who will be raised"
+   ]
+  }
+ ]
+}

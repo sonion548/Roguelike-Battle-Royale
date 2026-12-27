@@ -1,0 +1,160 @@
+{
+ "batch": "characters",
+ "round": 8,
+ "items": [
+  {
+   "id": "clip/warlord_Run",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.7,
+    "polish": 8.1
+   },
+   "benchmark": "leading stylised hero shooters: third-person clips with clear key poses and no body parts through each other",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/warlord_Run.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/wl.png, wl2.png (front, back, side)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/m1.txt (loop seam 0.000, foot slip 0.06 m/s mean)"
+   ],
+   "good": "Heavy bounding run with a real airborne moment, hips travel 0.19 m, big knee lift, cape answers the steps; planted feet do not slide.",
+   "improve": [
+    "On the back swing the left forearm comes out through the cape (0.0 s and 0.1 s from behind): push the cape bone 0.1 m back while that arm is behind the body, or swing the arm 0.1 m further out",
+    "The sword arm barely moves (0.04 m sideways): let the blade dip about 10 degrees on every footfall",
+    "The toes scrape for one frame at lift-off (4.3 m/s): lift the toe bone one frame earlier"
+   ]
+  },
+  {
+   "id": "clip/warden_Attack2",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.7,
+    "polish": 8.6
+   },
+   "benchmark": "leading stylised hero shooters: third-person clips with clear key poses and no body parts through each other",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/warden_Attack2.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/atk2.png (12 key times)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/m1.txt"
+   ],
+   "good": "A clear hammer throw: raised, whole body behind it, empty hand held long enough to be read, hammer caught again in front of the body. Release at 0.13 s feels immediate.",
+   "improve": [
+    "A dark triangle of folded cape shows at 0.50 to 0.57 s: turn the cape 10 degrees less there",
+    "The hammer only appears 0.6 m from the hand for two frames on its return: bring it in from 2 m over four frames"
+   ]
+  },
+  {
+   "id": "clip/cinder_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9,
+    "timing": 8.6,
+    "polish": 8.5
+   },
+   "benchmark": "leading stylised hero shooters: third-person clips with clear key poses and no body parts through each other",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cinder_Death.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/ci.png, ci2.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/dz.py (lowest point of every part)"
+   ],
+   "good": "Buckles, kneels, falls back and settles; at the end every part lies on the ground within 4 cm, the staff falls beside the body.",
+   "improve": [
+    "The coat hem sinks 16 cm into the ground while kneeling (0.47 s): fold the last cloth bone outwards by about 40 degrees",
+    "The kneeling hip drop reads as sitting on an invisible stool for 0.15 s: let the rear knee touch the ground",
+    "The staff head stays 4 cm in the ground: raise it so that it lies on its prongs"
+   ]
+  },
+  {
+   "id": "clip/blackjack_Death",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9.1,
+    "timing": 8.8,
+    "polish": 8.6
+   },
+   "benchmark": "leading stylised hero shooters: third-person clips with clear key poses and no body parts through each other",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/blackjack_Death.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/bj.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/dz.py"
+   ],
+   "good": "Same collapse, but the hat takes off, turns over and lands beside the head: memorable, in character and readable at distance. Body and hat rest on the ground.",
+   "improve": [
+    "Let the cards in the left hand spill when the back hits the ground, they stay a neat pack at 7 cm height",
+    "A small second bounce of the hat (4 cm, 0.1 s) would finish it"
+   ]
+  },
+  {
+   "id": "clip/warden_Slam",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.7,
+    "polish": 6.9
+   },
+   "benchmark": "leading stylised hero shooters: third-person clips with clear key poses and no body parts through each other",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/warden_Slam.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/slam2.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/sl3.png (impact from behind and both sides)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/m1.txt: LeftHand 0.13 m, RightHand and forearms 0.09 m inside the body"
+   ],
+   "good": "Starts raised, lands at 0.10 s, holds the impact and lifts the hammer with effort: strong weight and an unmistakable silhouette.",
+   "improve": [
+    "At the impact and through the hold (0.07 to 0.30 s) the haft runs through the neck and the left hand sits on the nape behind the helmet, which is exactly what the player sees from behind: put the grip 0.35 m lower and 0.25 m further forward (Wp about 0, -0.90, 0.60), slide the left hand towards the hammer head (Ld +0.30 instead of -0.30) and let the pommel pass beside the right hip",
+    "Keep the head 10 degrees higher at the impact so that the helmet clears the haft",
+    "Hands stay in front of the chest at 0.33 s: the left one is 0.13 m inside it now"
+   ]
+  },
+  {
+   "id": "model/warden",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 9,
+    "color": 9,
+    "detail": 8.2,
+    "technical": 8.6
+   },
+   "benchmark": "leading stylised hero games: armoured tanks",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/turn.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/helm.png (five angles, close)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/port.png",
+    "warden.glb: 9364 triangles, one material, one mesh"
+   ],
+   "good": "A proper closed war helm: glowing eyes in a dark slot, cross-shaped nose guard, crest and side wings. The face is fully covered, the outline is unmistakable from every side and the colours match the armour.",
+   "improve": [
+    "The breath slits dip in and out of the curved face plate, so some end early and leave loose dark specks under them: project the slits onto the plate or cut them in, all the same length",
+    "Seen from the front the wings are 2 cm blades that read as antennas: turn them about 25 degrees outwards",
+    "The dome is plain and dark: one raised rib or two rivets per side would carry the quality of the face to the back"
+   ]
+  },
+  {
+   "id": "portrait/warden",
+   "type": "portrait",
+   "criteria": {
+    "silhouette": 8.9,
+    "color": 9.1,
+    "detail": 8.4,
+    "clarity": 8.6
+   },
+   "benchmark": "character select portraits of leading hero games",
+   "evidence": [
+    "public/assets/portraits/warden.png",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/port.png (enlarged, next to the other six, at 64 and 40 px)"
+   ],
+   "good": "The helm reads at once, eyes are the brightest cold spot next to the hammer, still recognisable at 40 px.",
+   "improve": [
+    "The hammer is cut off by the left edge (57 rows touch it): move the figure 15 px to the right or make it 4% smaller",
+    "The slits with loose specks are visible here: see model/warden",
+    "108 px of empty space above the crest while the head is smaller than in the other portraits: crop 10% closer to the helm"
+   ]
+  }
+ ]
+}

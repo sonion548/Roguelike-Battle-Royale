@@ -1,0 +1,29 @@
+{
+ "batch": "loot-monsters-systems",
+ "round": 6,
+ "items": [
+  {
+   "id": "system/movement-validation",
+   "type": "system",
+   "criteria": {
+    "works": 8,
+    "robust": 8.5,
+    "pacing": 9,
+    "fairness": 7.7
+   },
+   "benchmark": "server-checked movement of competitive shooters",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/stun.mjs: real browser motor against the real server, 120 stuns or roots per frame rate and delay, 6000 in all",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/tr.mjs: one stun tick by tick",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/burst2.mjs: best cheat after a push against an honest runner",
+    "push.mjs 3600 pushes, knock5.mjs 1200, hold.mjs 60 min, hop.mjs, slope.mjs, honest4.mjs, cheat3.mjs, bob.mjs"
+   ],
+   "good": "Pushes are corrected in 2 of 3600 cases, jumping on flat ground never, 60 minutes of held jump key gave 2 short episodes. Hovering, flying, ignored pushes, ignored stuns and 1.3x speed gain nothing.",
+   "improve": [
+    "Whoever is stunned or rooted at full sprint is wrongly set back (up to 0.3 m): at 144 fps in 67 to 98% of the stuns, at 60 fps in 57 to 96% at 40 and 80 ms one-way delay, none at 10, 25 and 60 ms. The honest stop takes about 0.95 to 1.0 m, moveHuman grants 0.8 (players.js, allowance(): p.extra += 0.8): grant 1.2 m for 0.5 s, or scale it with the speed at that moment (about 0.11 s of p.rate)",
+    "A push of 8 to 16 m/s gives a cheater 5 to 10 m of free run in any direction, even against the push (33.4 m in 2 s after a push of 12, an honest player 20 to 21 m, 25.8 m without a push): accept extra distance only for the part of the step that points along the push, dot(step, push) > 0",
+    "A push of 12 every second can be milked for 1.8 times sprint speed: the same rule ends that"
+   ]
+  }
+ ]
+}

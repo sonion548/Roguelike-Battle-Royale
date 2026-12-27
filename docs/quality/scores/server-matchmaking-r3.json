@@ -1,0 +1,32 @@
+{
+ "batch": "server-matchmaking",
+ "round": 3,
+ "items": [
+  {
+   "id": "system/websocket-layer",
+   "type": "system",
+   "criteria": {
+    "works": 9.2,
+    "robust": 9.1,
+    "pacing": 9,
+    "fairness": 8.6,
+    "correct": 9,
+    "security": 9.2,
+    "performance": 9,
+    "maintainable": 9.1
+   },
+   "benchmark": "connection layers of well-run browser games",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/ws.mjs, t/loop.mjs, t/slow.mjs on own ports (memory store)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/t/mine.mjs: ping frames, taps in a burst, drop and return, bad token, old version",
+    "node --test test/server.test.mjs test/server-units.test.mjs: 97 of 98 pass, 1 skipped"
+   ],
+   "good": "25 reload inputs all arrive, malformed messages get an answer and only a flood is closed, foreign origins and oversized messages refused, second tab replaces the first, back in the match 4 ms after a reconnect, 14 matches at 20.0 ticks a second in one process.",
+   "improve": [
+    "When inputs are merged after a stall the button of the replaced input is lost (tap in number 25 of 30 never reaches the match): in _input() keep conn.input.btn | m.btn",
+    "At 8 kB/s snapshots pile up in the network buffers to 3.8 s delay (7.7 s at worst): compare the last acknowledged tick with the current one and skip snapshots above 0.5 s",
+    "Of 20 immediate reconnects 8 were let in and 12 got a try-later code without a waiting time: send the seconds to wait with it"
+   ]
+  }
+ ]
+}

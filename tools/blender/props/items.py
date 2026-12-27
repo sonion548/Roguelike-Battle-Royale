@@ -478,14 +478,16 @@ def goose_feather(k, add):
 
 @item('river_stone', 900)
 def river_stone(k, add):
-    t = 14
-    add(C.lathe([(0.32, -0.15), (0.34, -0.135), (0.32, -0.12)], 16, 'water').rot(t, 0, 0))
-    for R, r in ((0.325, 0.014), (0.255, 0.009)):
-        add(C.torus(R, r, 16, 3, 'snow').move(0, 0, -0.12).rot(t, 0, 0))
-    add(C.ico(0.225, 2, 'stone').scale(1.05, 0.85, 0.72).move(0, 0, 0.03).rot(t, 0, 0))
-    add(C.torus(0.19, 0.012, 14, 3, 'stone_pale').scale(1.05, 0.85, 1).rot(12, 14, 0).move(0, 0, 0.1).rot(t, 0, 0))
-    for a, s in ((200, 1), (222, 0.7), (330, 0.9), (350, 0.6), (80, 0.8)):
-        add(C.ico(0.035 * s, 0, 'snow').scale(1.3, 1, 0.7).move(0.32 * math.cos(math.radians(a)), 0.32 * math.sin(math.radians(a)), -0.115).rot(t, 0, 0))
+    # a smooth pebble, a third of it under water that lies level, one pale vein flush with its surface
+    add(C.lathe([(0.34, -0.10), (0.36, -0.085), (0.34, -0.07)], 18, 'water'))
+    for R, r in ((0.355, 0.013), (0.285, 0.008)):
+        add(C.torus(R, r, 16, 3, 'snow').move(0, 0, -0.072))
+    stone = lambda g: g.scale(1.12, 0.84, 0.70).rot(0, -12, 18).move(0, 0, -0.01)
+    add(stone(C.ico(0.225, 2, 'stone')))
+    for x, w in ((0.055, 0.020), (0.110, 0.010)):
+        add(stone(C.torus(math.sqrt(0.225 ** 2 - x * x) - w * 0.45, w, 14, 3, 'stone_pale').rot(0, 90, 0).move(x, 0, 0)))
+    for a, q in ((200, 1), (222, 0.7), (330, 0.9), (350, 0.6), (80, 0.8)):
+        add(C.ico(0.035 * q, 0, 'snow').scale(1.3, 1, 0.7).move(0.34 * math.cos(math.radians(a)), 0.34 * math.sin(math.radians(a)), -0.06))
 
 
 @item('dull_razor', 500)

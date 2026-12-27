@@ -36,7 +36,7 @@ import { bleed, dropItem, dropLoot, endRise, goDown, interact, updatePickups } f
 import { runHooks } from './items.js';
 import { createCamps, monsterDied, updateCamps, updateMonsters } from './monsters.js';
 import { clearOffers, pick, queueOffer, sendOffer, updateOffers } from './offers.js';
-import { allowMove, createPlayer, moveBot, moveHuman, readInput, standAt, trackPush } from './players.js';
+import { allowMove, allowShove, createPlayer, moveBot, moveHuman, readInput, standAt, trackPush } from './players.js';
 import { buildSnapshot, targetMsg } from './snapshot.js';
 import { SpatialHash } from './spatial.js';
 import { recompute } from './stats.js';
@@ -905,7 +905,8 @@ export class Match {
       return;
     }
     const up = y + JUMP_SPEED * p.stats.jump; // it may come on top of a jump
-    allowMove(p, Math.hypot(x, z) * 0.6 + 0.5, y > 0 ? (up * up) / (2 * GRAVITY) : 0, 1.3);
+    allowMove(p, 0, y > 0 ? (up * up) / (2 * GRAVITY) : 0, 1.3);
+    allowShove(p, x, z, (x * x + z * z) / 44 + 1.5, 1.3); // braking in the air at 24 m/s2, a little to spare
     trackPush(this, p, this.sendMove(p, 'impulse', x, y, z, 0, false), x, y, z);
   }
   // yaw: turns the player as well (arriving behind somebody)

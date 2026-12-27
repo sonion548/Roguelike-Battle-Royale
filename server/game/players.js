@@ -27,7 +27,7 @@ export function createPlayer(m, id, info, team) {
     //   mx, mz desired direction (bots), jump (bots), btn BTN bitmask, ax/ay/az aim point, yaw, pitch
     input: { seq: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, btn: 0, ax: 0, ay: 0, az: 10, mx: 0, mz: 0, jump: false },
     btnLatch: 0, fresh: false, rvx: 0, rvz: 0, ack: 0, deck: null, luck: null,
-    moveSeq: 0, ackedMove: 0, tpId: 0, budget: 0, extra: 0, extraT: 0, rate: 0, rateT: 0, stillT: -1, still: false, coast: false, rootId: 0, rootAt: -99, inputT: 0,
+    moveSeq: 0, ackedMove: 0, tpId: 0, budget: 0, room: 0, extra: 0, extraT: 0, shoves: [], rate: 0, rateT: 0, stillT: -1, rootId: 0, rootAt: -99, inputT: 0,
     baseY: 1e9, baseV: 0, climb: 0, airT: 0, airJumped: 0, liftY: -1e9, liftT: 0, noAirT: 0, push: null, rejects: 0,
     offer: null, offerQueue: [], viewId: 0, known: new Map(), wasJump: false, stamp: 0,
   });
@@ -94,7 +94,9 @@ export function canMove(m, p) {
 
 // ---- checking what a human's client reports ----------------------------------------------------
 // The client moves itself; the server accepts a position only if the rules the client plays by could have led there.
-//   Speed    a budget fills at the speed currently allowed (sprint, slows, firing, stuns), dashes and pushes top it up.
+//   Speed    a budget fills at the speed currently allowed (sprint, slows, firing, stuns). When that speed drops, it fades as
+//            fast as stepMove() brakes, and what was already earned stays good for a moment. Dashes top it up.
+//   Shoves   a push gives room of its own, and only for movement in its direction: nobody gets away faster by being hit.
 //   Air      height is held under the arc of the highest legal jump since the feet last touched ground.
 //   Pushes   0.4 s after a hard push the player must be about where someone steering against it would be.
 // Everything the client learns late (a slow, a root, a push) gets GRACE seconds, or until it is acknowledged.
@@ -123,6 +125,28 @@ export function allowMove(p, dist, height, secs) {
   p.noAirT = 0;
 }
 
+// Room for a push along the ground.
+export function allowShove(p, x, z, dist, secs) {
+  const l = Math.hypot(x, z);
+  if (l < 1e-6) return;
+  if (p.shoves.length > 7) p.shoves.shift();
+  p.shoves.push({ x: x / l, z: z / l, left: dist, t: secs });
+}
+
+// How much of the way (dx, dz) has to come out of the budget once the pushes have had their share.
+function unshoved(p, dx, dz, spend) {
+  let x = dx;
+  let z = dz;
+  for (const s of p.shoves) {
+    const a = Math.min(s.left, x * s.x + z * s.z);
+    if (a <= 0) continue;
+    x -= a * s.x;
+    z -= a * s.z;
+    if (spend) s.left -= a;
+  }
+  return Math.hypot(x, z);
+}
+
 // Highest the feet can be by now: up to the top of the jump, then falling.
 function ceiling(p) {
   const t = p.airT - AIR_GRACE;
@@ -135,30 +159,27 @@ function ceiling(p) {
 // Fills the distance budget for this tick.
 function allowance(m, p, dt) {
   const v = canMove(m, p) ? currentSpeed(m, p) * MARGIN : 0;
-  if (v > 0) {
-    p.stillT = -1;
-    p.still = p.coast = false;
-    if (v >= p.rate || m.time - p.rateT > GRACE) {
-      p.rate = v;
-      p.rateT = m.time;
-    }
-  } else {
-    if (p.stillT < 0) p.stillT = m.time;
-    const told = p.rootAt >= p.stillT - 0.11 && p.rootId > 0 && p.ackedMove >= p.rootId;
-    if (!p.still && (told || m.time - p.stillT > 0.45)) {
-      // From here on the client knows. Feet on the ground stop within a metre, a jump carries on to its landing.
-      p.still = true;
-      p.coast = !p.grounded;
-      p.extra += 0.8;
-      p.extraT = Math.max(p.extraT, 0.4);
-    }
-    if (p.still && !(p.coast && !p.grounded)) p.rate = 0;
+  if (v >= p.rate) {
+    p.rate = v;
+    p.rateT = m.time;
+  }
+  if (v > 0) p.stillT = -1;
+  else if (p.stillT < 0) p.stillT = m.time;
+  // The client hears of a slow or a stun later. From then on it brakes: quickly on the ground, slowly in the air.
+  const told = v <= 0 && p.rootAt >= p.stillT - 0.11 && p.rootId > 0 && p.ackedMove >= p.rootId;
+  if (v < p.rate && (told || m.time - (v > 0 ? p.rateT : p.stillT) > (v > 0 ? GRACE : 0.45))) {
+    p.rate = Math.max(v, p.rate - (p.grounded ? 60 : v > 0 ? 20 : 5) * dt);
   }
   const gap = m.time - p.inputT; // after a hole in the connection: what they could have walked in it, up to a second
-  p.budget = Math.min(p.budget + p.rate * dt, p.rate * clamp(gap + 0.1, 0.4, 1) + 0.3);
+  p.room = Math.max(p.rate * clamp(gap + 0.1, 0.4, 1) + 0.3, p.room - (v > 0 ? 6 : 13) * dt);
+  p.budget = Math.min(p.budget + p.rate * dt, p.room);
   if (p.extraT > 0) {
     p.extraT -= dt;
     if (p.extraT <= 0) p.extra = 0;
+  }
+  if (p.shoves.length) {
+    for (const s of p.shoves) s.t -= dt;
+    p.shoves = p.shoves.filter((s) => s.t > 0 && s.left > 0);
   }
 }
 
@@ -188,7 +209,7 @@ export function moveHuman(m, p, dt) {
   const dx = i.x - p.x;
   const dz = i.z - p.z;
   const d = Math.sqrt(dx * dx + dz * dz);
-  if (d > p.budget + p.extra + ROUNDING) return reject(m, p);
+  if (unshoved(p, dx, dz, false) > p.budget + p.extra + ROUNDING) return reject(m, p);
   tmp.x = i.x;
   tmp.z = i.z;
   if (d > 1e-4) {
@@ -232,7 +253,7 @@ export function moveHuman(m, p, dt) {
     }
   }
   p.climb = climb;
-  p.budget -= d;
+  p.budget -= p.shoves.length ? unshoved(p, dx, dz, true) : d;
   if (p.budget < 0) {
     const over = p.budget + p.extra;
     p.extra = Math.max(0, over);
@@ -308,7 +329,9 @@ function checkPush(m, p) {
   const nz = q.z / v;
   const top = p.stats.speed * speedMul(p) * SPRINT_MUL;
   const s = makeMoveState(f.x, f.y, f.z);
-  const k = Math.min(1, top / (Math.hypot(f.vx, f.vz) || 1));
+  // Speed worked out from two reports is off by up to a third at 30 fps: whoever ran counts as running at full speed.
+  const was = Math.hypot(f.vx, f.vz);
+  const k = was > 2 ? top / was : 1;
   s.vx = f.vx * k;
   s.vz = f.vz * k;
   s.grounded = f.grounded;

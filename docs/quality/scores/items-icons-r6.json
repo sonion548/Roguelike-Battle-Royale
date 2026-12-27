@@ -1,0 +1,1215 @@
+{
+ "batch": "items-icons",
+ "round": 6,
+ "items": [
+  {
+   "id": "icon/nyx_smoke:3:2",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.7,
+    "color": 8.8,
+    "detail": 8.6,
+    "clarity": 8.7
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/ic2.png (drawn from UpgradeGlyphs.cs at 230, 48 and 32 px)"
+   ],
+   "good": "Whole arrow curving back into a cloud: says go back into the smoke, also at 32 px.",
+   "improve": [
+    "Break the lower edge of the arrow with a wisp so that it goes in and not in front of it"
+   ]
+  },
+  {
+   "id": "icon/cinder_phoenix:1:1",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 7.6,
+    "color": 8.6,
+    "detail": 8,
+    "clarity": 7.4
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/ic2.png (drawn from UpgradeGlyphs.cs at 230, 48 and 32 px)"
+   ],
+   "good": "Orange tips and three flames falling from them, good colours.",
+   "improve": [
+    "Five equal round bars on a palm still read as a hand with painted nails: overlap flat pointed feathers, longest on top and a third as long at the bottom, along one bent wing arm, and put a second row of short feathers over their roots"
+   ]
+  },
+  {
+   "id": "icon/nyx_thread:4:1",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 8.7,
+    "detail": 8.5,
+    "clarity": 8.6
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/ic2.png (drawn from UpgradeGlyphs.cs at 230, 48 and 32 px)"
+   ],
+   "good": "Shield whose red field frays into one thread: clear, one object, good at 32 px.",
+   "improve": [
+    "Pull a notch out of the steel rim too where the thread leaves"
+   ]
+  },
+  {
+   "id": "icon/nyx_smoke:2:2",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.2,
+    "color": 8.3,
+    "detail": 8.3,
+    "clarity": 7.8
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/ic2.png (drawn from UpgradeGlyphs.cs at 230, 48 and 32 px)"
+   ],
+   "good": "Big figure with thick limbs, smoke at the foot.",
+   "improve": [
+    "He looks like a runner taking off from a crate, not like somebody falling: tilt the body to about 60 degrees, both arms stretched forward, head lowest in front, and replace the brown block by the cloud alone around the caught foot"
+   ]
+  },
+  {
+   "id": "icon/brass_beak",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.7,
+    "color": 8.9,
+    "detail": 8.6,
+    "clarity": 8.6
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/ic2.png (drawn from UpgradeGlyphs.cs at 230, 48 and 32 px)"
+   ],
+   "good": "Hooked upper beak, hinge, pointed lower beak and strap.",
+   "improve": [
+    "The dark slot is a coin slot: make the nostril a small tear shape"
+   ]
+  },
+  {
+   "id": "icon/relay_baton",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 9,
+    "detail": 8.5,
+    "clarity": 8.7
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/ic2.png (drawn from UpgradeGlyphs.cs at 230, 48 and 32 px)"
+   ],
+   "good": "Striped baton with matching caps and speed lines.",
+   "improve": [
+    "Let a hand or a second pair of lines of different length show the direction"
+   ]
+  },
+  {
+   "id": "icon/wolf_whistle",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 8.6,
+    "detail": 8.6,
+    "clarity": 8.7
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/ic2.png (drawn from UpgradeGlyphs.cs at 230, 48 and 32 px)"
+   ],
+   "good": "Wolf head with mouthpiece and two sound waves.",
+   "improve": [
+    "The picture fills only 40% of the height, so it is small at 32 px: shorten the mouthpiece by a quarter and enlarge everything"
+   ]
+  },
+  {
+   "id": "model/sewing_kit",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.7,
+    "color": 8.9,
+    "detail": 8.7,
+    "technical": 8.8
+   },
+   "benchmark": "pickups of leading stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/M.png, mod1.png, mod2.png (four angles, tools/blender/props)"
+   ],
+   "good": "Tin, spool, thin thread and a needle with a real eye: readable from every side.",
+   "improve": [
+    "Let the thread hang in a softer curve with two more segments"
+   ]
+  },
+  {
+   "id": "model/brass_beak",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.8,
+    "color": 8.9,
+    "detail": 8.6,
+    "technical": 8.6
+   },
+   "benchmark": "pickups of leading stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/M.png, mod1.png, mod2.png (four angles, tools/blender/props)"
+   ],
+   "good": "Rounded, hooked and pointed, with hinge and straps; the back is open and believable.",
+   "improve": [
+    "Close the flat yellow and orange walls behind the strap with a dark inside"
+   ]
+  },
+  {
+   "id": "model/goose_feather",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.6,
+    "color": 8.6,
+    "detail": 8.5,
+    "technical": 8.6
+   },
+   "benchmark": "pickups of leading stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/M.png, mod1.png, mod2.png (four angles, tools/blender/props)"
+   ],
+   "good": "Slim quill tapering to a point, notched vane.",
+   "improve": [
+    "The back has no barbs: mirror the grey lines",
+    "Curve the vane sideways, from the edge it is a sheet"
+   ]
+  },
+  {
+   "id": "model/river_stone",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.2,
+    "form": 8.3,
+    "color": 8.7,
+    "detail": 7.9,
+    "technical": 8.4
+   },
+   "benchmark": "pickups of leading stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/M.png, mod1.png, mod2.png (four angles, tools/blender/props)"
+   ],
+   "good": "Water is now a thin rippled disc and the stone sits above it.",
+   "improve": [
+    "Reads as an egg on a tilted plate: hold the disc level, let the stone sink a third into it and add two splash crowns where it breaks the surface",
+    "The pale vein is a loose wire that lifts off the stone: press it into the surface and close it to a full ring",
+    "One flat facet or a darker wet lower half gives the stone more than one grey"
+   ]
+  },
+  {
+   "id": "model/dull_razor",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.7,
+    "color": 8.6,
+    "detail": 8.7,
+    "technical": 8.7
+   },
+   "benchmark": "pickups of leading stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/M.png, mod1.png, mod2.png (four angles, tools/blender/props)"
+   ],
+   "good": "Folding razor with a thin blade, real notches and brass pins.",
+   "improve": [
+    "Make the blade a fifth longer and lower, it still leans towards a cleaver"
+   ]
+  },
+  {
+   "id": "model/wolf_whistle",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.8,
+    "form": 8.5,
+    "color": 8.6,
+    "detail": 8.3,
+    "technical": 8.7
+   },
+   "benchmark": "pickups of leading stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/M.png, mod1.png, mod2.png (four angles, tools/blender/props)"
+   ],
+   "good": "Wolf head flowing into a tapered mouthpiece, ring for the cord.",
+   "improve": [
+    "The dark slot is a box standing on top of the mouthpiece: sink it below the surface",
+    "The two teeth hang loose under the jaw: move them up 1 cm"
+   ]
+  },
+  {
+   "id": "model/relay_baton",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 8.9,
+    "detail": 8.4,
+    "technical": 8.8
+   },
+   "benchmark": "pickups of leading stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/M.png, mod1.png, mod2.png (four angles, tools/blender/props)"
+   ],
+   "good": "Long tube with rounded caps and flat bands.",
+   "improve": [
+    "A light scuff or grip ring in the middle, it is very plain"
+   ]
+  },
+  {
+   "id": "cardart/spades_7",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 8.8,
+    "detail": 8.5,
+    "clarity": 8.7,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "One clean dagger.",
+   "improve": [
+    "Give the blade a purple edge so that it does not look like Dragonslayer from afar"
+   ]
+  },
+  {
+   "id": "cardart/spades_9",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 9,
+    "detail": 8.8,
+    "clarity": 9,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Bullseye with an arrow in it: first hit.",
+   "improve": [
+    "Make the arrow 20% thicker for small sizes"
+   ]
+  },
+  {
+   "id": "cardart/hearts_4",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 8.9,
+    "detail": 8.8,
+    "clarity": 9.2,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Healing at a glance.",
+   "improve": [
+    "A small bubble in the glass"
+   ]
+  },
+  {
+   "id": "cardart/clubs_5",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.2,
+    "color": 9.1,
+    "detail": 9,
+    "clarity": 9.3,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Snail for slowing: charming and instant.",
+   "improve": [
+    "A thin slime trail"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_6",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 8.8,
+    "detail": 8.6,
+    "clarity": 9,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Four-leaf clover.",
+   "improve": [
+    "A blue sparkle ties it to diamonds"
+   ]
+  },
+  {
+   "id": "cardart/spades_J",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8,
+    "color": 8.4,
+    "detail": 8.2,
+    "clarity": 7.8,
+    "technical": 8.8
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "The idea of two pierced targets is right.",
+   "improve": [
+    "The two thin rings and the brown shaft read as a percent sign: show two solid targets or shields one behind the other with a thick spear through both, and a bright shaft"
+   ]
+  },
+  {
+   "id": "cardart/hearts_8",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 8.6,
+    "detail": 8.8,
+    "clarity": 8.6,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Bat in front of a red moon.",
+   "improve": [
+    "Lighten the wing edges, they melt into the dark ground"
+   ]
+  },
+  {
+   "id": "cardart/clubs_10",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8,
+    "color": 8.4,
+    "detail": 8.4,
+    "clarity": 8,
+    "technical": 8.8
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Burst behind the fist gives force.",
+   "improve": [
+    "At 60 px the brown fist is a block that reads as a crate or a burger: skin or steel colour instead of brown, fingers separated by dark gaps, the thumb clearly across"
+   ]
+  },
+  {
+   "id": "cardart/hearts_Q",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 8.9,
+    "detail": 8.6,
+    "clarity": 9,
+    "technical": 7.4
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Pierced heart.",
+   "improve": [
+    "The metal under the Queen frame sticks out of the glowing rim as pale slivers at two corners (top right, bottom left; both faces): build the inner outline of silhouette(\"Q\", -0.010) by insetting the outer one instead of drawing it separately"
+   ]
+  },
+  {
+   "id": "cardart/clubs_K",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9.2,
+    "detail": 9,
+    "clarity": 9.1,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Erupting volcano, strongest picture of its suit.",
+   "improve": [
+    "Let one ember cross the frame"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_A",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.2,
+    "color": 9,
+    "detail": 9,
+    "clarity": 9,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Radiant diamond with an ace-worthy frame.",
+   "improve": [
+    "Two small shards for the jumps"
+   ]
+  },
+  {
+   "id": "cardart/wild",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 9.2,
+    "detail": 8.5,
+    "clarity": 8.3,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "All suit colours in one mark, no other card looks like it.",
+   "improve": [
+    "Loose blades read as paint tubes: overlap them as a fan of four small cards"
+   ]
+  },
+  {
+   "id": "cardart/spades_8",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 8.7,
+    "detail": 8.8,
+    "clarity": 9.1,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Skull and bones.",
+   "improve": [
+    "Bones a little lighter"
+   ]
+  },
+  {
+   "id": "cardart/spades_A",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 8.7,
+    "detail": 8.8,
+    "clarity": 8.5,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Scythe with a spade under it.",
+   "improve": [
+    "The dark disc behind blurs the blade: remove it or make it a pale moon"
+   ]
+  },
+  {
+   "id": "cardart/marked",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9,
+    "detail": 9,
+    "clarity": 9,
+    "technical": 7.4
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Eye with a spade as pupil.",
+   "improve": [
+    "The metal under the Queen frame sticks out of the glowing rim as pale slivers at two corners (top right, bottom left; both faces): build the inner outline of silhouette(\"Q\", -0.010) by insetting the outer one instead of drawing it separately"
+   ]
+  },
+  {
+   "id": "cardart/joker",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9.3,
+    "detail": 9.2,
+    "clarity": 9.1,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Split jester face, full of character.",
+   "improve": [
+    "None needed beyond a brighter collar"
+   ]
+  },
+  {
+   "id": "cardart/crowns_10",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.9,
+    "color": 8.9,
+    "detail": 8.8,
+    "clarity": 9,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Die with rays.",
+   "improve": [
+    "Red six for the lucky pip"
+   ]
+  },
+  {
+   "id": "cardart/crowns_J",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 8.9,
+    "detail": 8.8,
+    "clarity": 8.7,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Jack-in-the-box prank.",
+   "improve": [
+    "Spring twice as thick, it vanishes at small size"
+   ]
+  },
+  {
+   "id": "cardart/crowns_Q",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 8.8,
+    "detail": 8.7,
+    "clarity": 8.5,
+    "technical": 8.3
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Golden goblet.",
+   "improve": [
+    "Drops above the rim read as flames: let two coins fall into it",
+    "Same frame fault as the other Queens, here hidden because metal and rim are both gold"
+   ]
+  },
+  {
+   "id": "cardart/crowns_K",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9.2,
+    "detail": 9,
+    "clarity": 9.2,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Imperial crown.",
+   "improve": [
+    "A thin light line on the band"
+   ]
+  },
+  {
+   "id": "cardart/crowns_A",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.2,
+    "color": 9.2,
+    "detail": 9,
+    "clarity": 9.2,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Smiling sun.",
+   "improve": [
+    "Longer rays alternating with short ones"
+   ]
+  },
+  {
+   "id": "cardart/clubs_A",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 8.7,
+    "detail": 8.8,
+    "clarity": 9,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Tilted scales with club against coin.",
+   "improve": [
+    "Thicker chains"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_2",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9.1,
+    "detail": 8.8,
+    "clarity": 9.2,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Hourglass, strong contrast.",
+   "improve": [
+    "A falling grain or two"
+   ]
+  },
+  {
+   "id": "cardart/clubs_2",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.7,
+    "color": 8.5,
+    "detail": 8.6,
+    "clarity": 8.8,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Anchor pins you down.",
+   "improve": [
+    "The angular rope reads as a crack: rounder and paler"
+   ]
+  },
+  {
+   "id": "cardart/hearts_6",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.9,
+    "color": 8.9,
+    "detail": 8.8,
+    "clarity": 8.9,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Winged heart with speed lines.",
+   "improve": [
+    "Dashes 50% thicker"
+   ]
+  },
+  {
+   "id": "cardart/spades_3",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.1,
+    "color": 8.5,
+    "detail": 8.3,
+    "clarity": 7.9,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Compact fan of blades.",
+   "improve": [
+    "With one hub it reads as a shuttlecock: three separate slivers flying apart, each with its own trail"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_8",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 9,
+    "detail": 8.8,
+    "clarity": 9,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Shooting star with a bent tail that shows the swerve.",
+   "improve": [
+    "None needed beyond a longer tail"
+   ]
+  },
+  {
+   "id": "cardart/clubs_9",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 8.5,
+    "detail": 8.4,
+    "clarity": 8.9,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Clear hook.",
+   "improve": [
+    "A line leading out of the frame instead of the green star"
+   ]
+  },
+  {
+   "id": "cardart/spades_Q",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 8.8,
+    "detail": 8.8,
+    "clarity": 8.8,
+    "technical": 7.4
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Bleeding rose.",
+   "improve": [
+    "The metal under the Queen frame sticks out of the glowing rim as pale slivers at two corners (top right, bottom left; both faces): build the inner outline of silhouette(\"Q\", -0.010) by insetting the outer one instead of drawing it separately"
+   ]
+  },
+  {
+   "id": "cardart/hearts_J",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 9,
+    "detail": 8.7,
+    "clarity": 9.2,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Shield with a heart.",
+   "improve": [
+    "A rivet or two on the rim"
+   ]
+  },
+  {
+   "id": "cardart/clubs_J",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 9.2,
+    "detail": 8.8,
+    "clarity": 9.1,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Lightning with sparks for the jumps.",
+   "improve": [
+    "A tower outline behind it would earn the name"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_J",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9.1,
+    "detail": 8.8,
+    "clarity": 9.1,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Torch passes its fire on.",
+   "improve": [
+    "A second small flame"
+   ]
+  },
+  {
+   "id": "cardart/clubs_Q",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.7,
+    "color": 8.6,
+    "detail": 8.7,
+    "clarity": 8.9,
+    "technical": 7.4
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Broken sword.",
+   "improve": [
+    "The metal under the Queen frame sticks out of the glowing rim as pale slivers at two corners (top right, bottom left; both faces): build the inner outline of silhouette(\"Q\", -0.010) by insetting the outer one instead of drawing it separately"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_Q",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9,
+    "detail": 8.9,
+    "clarity": 9,
+    "technical": 7.4
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Ring with a big stone.",
+   "improve": [
+    "The metal under the Queen frame sticks out of the glowing rim as pale slivers at two corners (top right, bottom left; both faces): build the inner outline of silhouette(\"Q\", -0.010) by insetting the outer one instead of drawing it separately"
+   ]
+  },
+  {
+   "id": "cardart/spades_K",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 8.8,
+    "detail": 8.8,
+    "clarity": 9.1,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Headsman's double axe.",
+   "improve": [
+    "A nick in one edge"
+   ]
+  },
+  {
+   "id": "cardart/hearts_K",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.3,
+    "color": 9.3,
+    "detail": 9.1,
+    "clarity": 9.3,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Phoenix, best of the deck.",
+   "improve": [
+    "None needed beyond a flame at the crest"
+   ]
+  },
+  {
+   "id": "cardart/clubs_7",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.9,
+    "color": 9,
+    "detail": 8.8,
+    "clarity": 8.9,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Vortex pulling stones in.",
+   "improve": [
+    "One brighter arm"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_K",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 9.1,
+    "detail": 8.9,
+    "clarity": 8.9,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Chip stacks and a coin.",
+   "improve": [
+    "One chip in flight"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_10",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 8.9,
+    "detail": 8.8,
+    "clarity": 9.2,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Boomerang with the way back drawn.",
+   "improve": [
+    "Arrow 30% thicker"
+   ]
+  },
+  {
+   "id": "cardart/spades_5",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 8.8,
+    "detail": 8.8,
+    "clarity": 9.2,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Bomb with a very short fuse.",
+   "improve": [
+    "Lighter rim, black on purple is dark"
+   ]
+  },
+  {
+   "id": "cardart/hearts_A",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9.1,
+    "color": 9,
+    "detail": 8.9,
+    "clarity": 9,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Ankh with a heart and rays.",
+   "improve": [
+    "Rays in two lengths"
+   ]
+  },
+  {
+   "id": "cardart/spades_10",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.3,
+    "color": 8.2,
+    "detail": 8,
+    "clarity": 7.7,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Ornate greatsword.",
+   "improve": [
+    "One of the strongest cards shows a second upright sword in the same suit as Cutthroat on a plain purple blob: turn it diagonally through a dragon's eye or skull, drop the disc"
+   ]
+  },
+  {
+   "id": "cardart/clubs_8",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.2,
+    "color": 8.5,
+    "detail": 8.1,
+    "clarity": 8.3,
+    "technical": 8.9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Roots are the right idea.",
+   "improve": [
+    "Three small circles look like a bonsai: crown twice as wide in five or six overlapping clumps, roots gripping the lower frame, no red dots"
+   ]
+  },
+  {
+   "id": "cardart/diamonds_7",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 9.1,
+    "detail": 8.9,
+    "clarity": 9.1,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Horseshoe with a seven and stars.",
+   "improve": [
+    "Seven 15% larger"
+   ]
+  },
+  {
+   "id": "cardart/clubs_4",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.9,
+    "color": 9,
+    "detail": 8.8,
+    "clarity": 9.1,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cd0.png, cd1.png (all 45 GLB, about 155 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/cds.png (about 50 px wide)",
+    "/tmp/claude-0/s/259125797236/scratchpad/critic8/zoom.png"
+   ],
+   "good": "Storm cloud with three bolts.",
+   "improve": [
+    "Lighten the cloud's upper edge"
+   ]
+  }
+ ]
+}

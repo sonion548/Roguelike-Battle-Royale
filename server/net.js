@@ -274,6 +274,7 @@ export class Net {
       this.host.handle(conn.user.userId, m);
       return;
     }
+    if (conn.input) m.btn |= conn.input.btn; // a tap in the message that this one replaces still counts
     conn.input = m;
     conn.inputTimer ||= setTimeout(() => this._flushInput(conn), INPUT_MS);
   }
