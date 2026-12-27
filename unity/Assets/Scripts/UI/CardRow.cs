@@ -94,6 +94,7 @@ namespace Game
             var top = Ui.Box(card, "row between card-top");
             var badge = Ui.Text(top, item ? _catalog.RarityName(c.rarity) : c.slot >= 0 ? _catalog.TierName(c.tier) : "Boost", "card-badge");
             badge.style.color = color;
+            if (c.over.Length > 0) Ui.Text(top, c.over.Length > 1 ? "Full: swaps one" : "Replaces " + (_catalog.Upgrade(c.over[0])?.name ?? "one"), "card-swap");
             Ui.Text(top, IntText.Get(index + 1), "key-cap inline");
             var middle = Ui.Box(card, "row card-middle");
             var ability = c.slot >= 0 ? _run.Loadout(c.slot) : null;
@@ -102,7 +103,6 @@ namespace Game
             Ui.Text(names, c.name, "card-name");
             if (ability != null) Ui.Text(names, ability.name, "text small muted");
             Ui.Text(card, c.desc, "card-desc");
-            if (c.over.Length > 0) Ui.Text(card, c.over.Length > 1 ? "Full: takes the place of one you have" : "Replaces " + (_catalog.Upgrade(c.over[0])?.name ?? "one you have"), "card-swap");
         }
 
         public void Tick(float dt, Controls controls, bool active)

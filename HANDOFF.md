@@ -150,7 +150,7 @@ All in shared code: `add_face()` and `skull()` in `tools/blender/characters/huma
 that reach under the lids, a lash line only above, modelled lips, nose bridge, brow ridge, cheeks and chin. Settings per character are in the
 `add_face(...)` call of each character file (`size`, `lid`, `lash`, `pop`, `brow_*`, `mouth`, `smile`). Keep `pop` small: at 1 the eyes bulge.
 **Nyx has a finer head** since 26 December: `sculpted_head()` (nose, lips and chin are one surface; `SOFT_HEAD` is its outline), used with `add_face(nose=None, seg=, lid_color={...})`.
-Kestrel, Maren and Rivet got the same head the same day (`soft_rows()` gives each its own outline). Warden keeps `skull()`: beard and helmet carry his face. **Blackjack holds a deck since 26 December** (owner's wish; five packets, `packet()`), two fingers of his right hand flick the top card straight off it, the hand never holds the card (`throw_hook()`, `Attack1`); new, not graded by the critic. **Blackjack is a robot since 26 December** (owner's wish): `face()` in `blackjack.py` builds his glass face. A character may have 10,500 triangles (Nyx: 10,418).
+Kestrel, Maren and Rivet got the same head the same day (`soft_rows()` gives each its own outline). Warden wears a closed great helm since 27 December (owner's wish): no face, two lights behind the visor. **Blackjack holds a deck since 26 December** (owner's wish; five packets, `packet()`), two fingers of his right hand flick the top card straight off it, the hand never holds the card (`throw_hook()`, `Attack1`); new, not graded by the critic. **Blackjack is a robot since 26 December** (owner's wish): `face()` in `blackjack.py` builds his glass face. A character may have 10,500 triangles (Nyx: 10,418).
 **No critic has graded the new faces yet.** The models and portraits of all seven changed, so they need new grades.
 Not possible yet: blinking and expressions (no face bones).
 
@@ -215,6 +215,9 @@ Each line is about one chat. The order gets the owner a game to play with friend
    **Nyx's model** is new: `tools/blender/characters/nyx.py` (`tools/dev/setup.sh blender` makes the tools). In the game dark colours come out much darker than in the preview.
 10. **Bots**: done, they use all 56 abilities about as often as the cooldowns allow. A different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
 11. Duel resets: done, with a check in `sim-rules`.
+
+**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`. Not started; needs its own chats, in the order given there.
+**Idea of the owner, not decided:** a coliseum at the end of a match (last four, two duels, one final).
 
 **C. Looks and sound**
 12. Round 7 (`characters-r7`): 34 of 38 passed. Redone since, not graded again: Warlord's Run, Warden's overhead blow (new clip `Slam`, the last entry of

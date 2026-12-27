@@ -138,13 +138,7 @@ def build():
     # ---- head ------------------------------------------------------------
     b.add(sweep([(0, 0, 1.36), (0, -0.005, 1.47), (0, -0.01, 1.52)], [0.088, 0.082, 0.085], n=10, up=(0, 1, 0)), "skin_tan", B.w_neck,
           name="head", shade=0.4)
-    rows = head_rows(w=1.05, jaw=1.12, chin=0.004)
-    hd = b.add(skull(rows, n=16).move(*H), "skin_tan", "Head", name="head", angle=180, grad=("z", -0.05, 0.05))
-    add_face(b, B, hd, iris="crystal_blue", brow="hair_grey", skin="skin_tan", mouth=0.0, tilt=4, brow_tilt=16, brow_h=0.016,
-             brow_z=0.156, lid=0.36, lash=0.5, size=(0.0365, 0.0280), nose=(0.025, 0.036, 0.058), ears=False, brow_w=0.045)
-    # beard: moustache plus braided lobes
-    beard(b, B)
-    helm(b, B, rows)
+    helm(b, B)
 
     # ---- cape ------------------------------------------------------------
     def capef(u, v):
@@ -223,65 +217,77 @@ def gate_shield(b, B):
                     [(0.010, 0.008)] * 3, sec=kit.SQUARE, up=(0, 0, 1)), "gold", w, name="shield", angle=30)
 
 
-def beard(b, B):
+def helm(b, B):
+    """A closed war helm: a visor like the bow of a ship, swept-back blades, a long plume. No face, only two lights in the slit."""
     H = B["Head"]
-    lobes = [((0, -0.128, -0.005), (0, -0.175, -0.060), (0, -0.185, -0.135), (0, -0.170, -0.200), (0.050, 0.062, 0.050, 0.014))]
+
+    def at(z):  # half width, y of the edge in front, y where the plate ends at the side
+        keys = [(-0.150, 0.052, -0.190, -0.075), (-0.095, 0.098, -0.236, -0.045), (-0.020, 0.146, -0.268, 0.000), (0.060, 0.166, -0.250, 0.030),
+                (0.130, 0.170, -0.226, 0.040), (0.200, 0.162, -0.186, 0.045), (0.265, 0.132, -0.120, 0.045), (0.320, 0.075, -0.050, 0.040)]
+        z = min(max(z, keys[0][0]), keys[-1][0])
+        for a, c in zip(keys, keys[1:]):
+            if z <= c[0]:
+                t = (z - a[0]) / (c[0] - a[0])
+                return [lerp(q, r, t) for q, r in zip(a[1:], c[1:])]
+
+    def wedge(low, high, off=0.0, reach=1.0, nu=12, nv=3, **k):
+        """Plate over the front between two rims; low(a), high(a): height at a = 0 on the edge .. 1 at the side."""
+        def fn(u, v):
+            q = (2 * u - 1) * reach
+            a = abs(q)
+            z = lerp(high(a), low(a), v)
+            w, front, side = at(z)
+            x = (w + off) * math.sin(a * math.pi / 2) ** 0.92
+            y = lerp(front - off * 1.4, side, a ** 1.55)
+            return (math.copysign(x, q), y, z)
+        return patch(fn, nu, nv, k.pop("thick", 0.018), k.pop("border", 1), away=(0, 0.05, 0.08), **k)
+
+    # skull and neck
+    rows = [(-0.070, 0.112, -0.080, 0.118, 2.3), (-0.020, 0.136, -0.120, 0.146, 2.4), (0.050, 0.154, -0.150, 0.166, 2.4), (0.130, 0.160, -0.160, 0.180, 2.4),
+            (0.205, 0.150, -0.140, 0.180, 2.2), (0.270, 0.120, -0.094, 0.160, 2.0), (0.322, 0.070, -0.034, 0.118, 2.0), (0.348, 0.022, 0.020, 0.066, 2.0)]
+    b.add(loft(rows, n=20, sub=1, dome=0.3).move(*H), "iron", "Head", name="helm", angle=34, grad=("z", -.12, .10))
+    for z0, z1, r in ((-0.120, -0.070, 0.158), (-0.078, -0.022, 0.150)):  # lames over the nape
+        b.add(ring_plate(0, 0.022, z0, z1, r, r + 0.004, 72, 288, n=12, m=1, thick=0.014, flare=0.05, border=1, p=2.3, bw=0.03, bv=0.22).move(*H),
+              {"": "steel", "trim": "gold", "border": "gold"}, "Head", name="helm", angle=30)
+    # behind the slit: darkness and two lights
+    dark = b.add(wedge(lambda a: 0.050, lambda a: 0.190, off=-0.010, border=0, thick=0.006).move(*H), "ink", "Head", name="helm", angle=60)
     for x in (1, -1):
-        lobes.append(((0.045 * x, -0.118, 0.010), (0.062 * x, -0.160, -0.045), (0.056 * x, -0.172, -0.105), (0.040 * x, -0.165, -0.160),
-                      (0.040, 0.048, 0.036, 0.010)))
-        lobes.append(((0.092 * x, -0.070, 0.045), (0.105 * x, -0.110, -0.010), (0.090 * x, -0.140, -0.065), (0.070 * x, -0.145, -0.112),
-                      (0.030, 0.040, 0.032, 0.008)))
-    for p0, p1, p2, p3, r in lobes:
-        b.add(sweep([p0, p1, p2, p3], [(q, q * 0.72) for q in r], n=6, up=(0, -1, 0), sub=1).move(*H), "hair_grey",
-              "Head", name="beard", angle=35, grad=("z", -0.12, 0.10))
-    for x in (1, -1):  # moustache
-        b.add(sweep([(0.004 * x, -0.160, 0.040), (0.036 * x, -0.166, 0.032), (0.070 * x, -0.150, 0.008), (0.096 * x, -0.132, -0.028)],
-                    [(0.014, 0.012), (0.021, 0.015), (0.017, 0.013), (0.004, 0.004)], n=6, up=(0, -1, 0), sub=1).move(*H), "hair_grey",
-              "Head", name="beard", angle=40, shade=0.62)
-    b.add(lathe([(0.040, 0), (0.046, 0.008), (0.046, 0.026), (0.040, 0.034)], 10).scale(1, 0.75, 1).rot("X", -8).move(0, -0.180, -0.165).move(*H),
-          "gold", "Head", name="beard", angle=30)
-
-
-def helm(b, B, rows):
-    H = B["Head"]
-
-    def edge(a):
-        d = math.degrees(a)
-        if d < 26:
-            return 0.196
-        if d < 52:
-            return lerp(0.196, 0.150, (d - 26) / 26)
-        if d < 62:
-            return lerp(0.150, 0.010, (d - 52) / 10)
-        if d < 95:
-            return lerp(0.010, -0.010, (d - 62) / 33)
-        return lerp(-0.010, -0.030, smooth(95, 180, d))
-    g = cap(rows, 0.022, edge, top=0.004, n=20, thick=0.020)
-    b.add(g.move(*H), {"": "steel", "trim": "gold", "in": "ink"}, "Head", name="helm", angle=38, grad=("z", -.10, .10))
-    # brow band and nasal
-    b.add(ring_plate(0, 0.002, 0.180, 0.222, 0.166, 0.170, -88, 88, n=12, m=1, thick=0.016, border=0, p=2.4).move(*H), "gold", "Head",
+        eye = [(0.020 * x, 0.088), (0.060 * x, 0.098), (0.122 * x, 0.132), (0.108 * x, 0.152), (0.055 * x, 0.138), (0.020 * x, 0.116)]
+        b.decal([dark], eye, "e_cyan", eps=0.005, shade=0.6, origin=(H[0], H[1] - 1, H[2]))
+    tones = {"": "steel", "trim": "gold", "border": "gold"}
+    # jaw: runs to a point under the chin; brow: a second plate that overhangs the slit
+    jaw = b.add(wedge(lambda a: -0.150 + 0.110 * a ** 1.2, lambda a: 0.080 + 0.044 * a, off=0.010, nv=4, bw=0.035, bv=0.09).move(*H), tones, "Head", name="helm",
+                angle=12, shade=0.62)
+    b.add(wedge(lambda a: 0.120 + 0.052 * a, lambda a: 0.240 - 0.026 * a, off=0.014, thick=0.026, bw=0.035, bv=0.22).move(*H), tones, "Head", name="helm", angle=12,
+          shade=0.56)
+    for x in (1, -1):  # three slanted cuts in each cheek
+        for k in range(3):
+            r, z = 0.048 + 0.030 * k, 0.018 + 0.013 * k
+            b.strip([jaw], [(r * x, z - 0.050), ((r + 0.012) * x, z + 0.024)], [0.0058, 0.0058], "ink", sub=0, eps=0.004, origin=(H[0], H[1] - 1, H[2]))
+    b.add(sweep([(0, -0.262, 0.076), (0, -0.290, -0.020), (0, -0.258, -0.095), (0, -0.206, -0.156)], [(0.013, 0.008), (0.011, 0.011), (0.011, 0.011), (0.004, 0.006)],
+                sec=kit.SQUARE, up=(0, -1, 0)).move(*H), "gold", "Head", name="helm", angle=30)
+    b.add(prism([(-0.020, 0.110), (0.020, 0.110), (0.034, 0.190), (0.0, 0.262), (-0.034, 0.190)], 0.022, 0.007).rot("X", -22).move(0, -0.300, 0.020).move(*H), "gold",
+          "Head", name="helm", angle=20)
+    b.add(prism([(-0.013, 0.180), (0, 0.158), (0.013, 0.180), (0, 0.206)], 0.014, 0.004).rot("X", -22).move(0, -0.314, 0.020).move(*H), "e_cyan", "Head", name="helm",
+          angle=20, shade=0.55)
+    # blades swept back from the hinge, longest on top
+    for x in (1, -1):
+        for k, (y1, z1, w) in enumerate(((0.330, 0.300, 0.046), (0.300, 0.190, 0.040), (0.250, 0.095, 0.034))):
+            z0 = 0.120 - 0.040 * k
+            d = V((0, y1 - 0.0, z1 - z0)).normalized()
+            up = V((0, -d.z, d.y))
+            a, c = V((0, -0.015, z0)), V((0, y1, z1))
+            pts = [a - up * w * 0.5, a + d * 0.16 - up * w * 0.75, c, a + d * 0.12 + up * w * 0.75, a + up * w * 0.5]
+            g = prism([(q.y, q.z) for q in pts], 0.018, 0.006).rot("Z", 90)
+            b.add(g.rot("Z", -10 * x).move((0.172 + 0.006 * (2 - k)) * x, 0, 0).move(*H), {"": "steel", "edge": "gold", "side": "gold"}, "Head", name="helm", angle=20, shade=0.6)
+        b.add(lathe([(0.044, 0), (0.048, 0.012), (0.036, 0.026), (0.014, 0.030)], 8).rot("Y", 90 * x).move(0.172 * x, 0.000, 0.080).move(*H), "gold", "Head", name="helm",
+              angle=25)
+    # plume: rises from the brow and streams down the back in locks
+    ridge = [V((0, -0.105, 0.262)), V((0, -0.030, 0.330)), V((0, 0.060, 0.352)), V((0, 0.140, 0.300)), V((0, 0.190, 0.200))]
+    b.add(sweep(ridge, [(0.012, 0.012), (0.022, 0.018), (0.024, 0.020), (0.022, 0.018), (0.012, 0.012)], sec=kit.SQUARE, up=(0, 0, 1)).move(*H), "gold", "Head",
           name="helm", angle=30)
-    b.add(prism([(-0.013, 0.0), (0.013, 0.0), (0.020, 0.10), (-0.020, 0.10)], 0.020, 0.006).rot("X", 8).move(0, -0.180, 0.092).move(*H),
-          "gold", "Head", name="helm", angle=25)
-    # crest: a gate arch running front to back, cut like battlements
-    n = 10
-    prof, outer = [], []
-    for i in range(n + 1):
-        a = math.radians(lerp(-58, 112, i / n))
-        prof.append(V((0, 0.005 + math.sin(a) * 0.180, 0.150 + math.cos(a) * 0.200)))
-    teeth = 5
-    for i in range(teeth):
-        for f, h in ((0.02, 0.0), (0.04, 0.052), (0.66, 0.052), (0.68, 0.0)):
-            u = (i + f) / (teeth - 0.32)
-            a = math.radians(lerp(-58, 112, u))
-            k = 0.062 + h + 0.030 * math.sin(math.pi * u)
-            outer.append(V((0, 0.005 + math.sin(a) * (0.180 + k), 0.150 + math.cos(a) * (0.200 + k * 0.9))))
-    poly = [(p.y, p.z) for p in prof] + [(q.y, q.z) for q in reversed(outer)]
-    g = prism(poly, 0.054, 0.010).rot("Z", 90)
-    b.add(g.move(*H), {"": "crimson", "edge": "crimson", "side": "crimson"}, "Head", name="helm", angle=25, grad=("z", -.1, .12))
-    ridge = prof[::2]
-    b.add(sweep([p + V((0, 0, 0)) for p in ridge], [(0.034, 0.018)] * len(ridge), sec=kit.SQUARE, up=(0, 0, 1)).move(*H), "gold", "Head",
-          name="helm", angle=30)
-    for x in (1, -1):  # hinge discs
-        b.add(lathe([(0.040, 0), (0.044, 0.010), (0.034, 0.022), (0.014, 0.024)], 10).rot("Y", 90 * x).move(0.150 * x, 0.012, 0.115).move(*H),
-              "gold", "Head", name="helm", angle=25)
+    outer = [(-0.100, 0.272), (-0.120, 0.372), (-0.050, 0.440), (0.050, 0.478), (0.170, 0.468), (0.128, 0.436), (0.270, 0.400), (0.200, 0.374), (0.345, 0.300),
+             (0.250, 0.300), (0.375, 0.170), (0.272, 0.206), (0.350, 0.040), (0.232, 0.130), (0.196, 0.200)]
+    inner = [(0.140, 0.292), (0.060, 0.345), (-0.030, 0.322)]
+    g = prism(outer + inner, 0.052, 0.014).rot("Z", 90)
+    b.add(g.move(*H), {"": "crimson", "edge": "crimson", "side": "crimson"}, "Head", name="helm", angle=25, grad=("z", .0, .30))
