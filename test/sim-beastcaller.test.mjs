@@ -61,11 +61,11 @@ function scene(alt = [], x = 12, o = {}) {
   assert.ok(bones > 0 && bones / all < 0.25, `${((bones / all) * 100).toFixed(0)}% are his own`);
 }
 
-{ // Hawk Whistle: no hound, one press = 65% out and 33% back, and nothing that can be killed
+{ // Hawk Whistle: no hound, one press = 80% out and 40% back, and nothing that can be killed
   const { m, p, foe } = scene([0]);
   assert.equal(unit(p, 'attack'), undefined);
   press(m, p, BTN.PRIMARY, 2);
-  assert.ok(near(1e5 - foe.hp, (0.65 + 0.325) * p.dmg, 0.03), `${((1e5 - foe.hp) / p.dmg).toFixed(2)}`);
+  assert.ok(near(1e5 - foe.hp, (0.8 + 0.4) * p.dmg, 0.03), `${((1e5 - foe.hp) / p.dmg).toFixed(2)}`);
 }
 
 { // Shelter: himself without a target under the crosshair, the teammate with one; half goes to the Mossback, 16% is healed
@@ -112,7 +112,7 @@ function scene(alt = [], x = 12, o = {}) {
   assert.ok(unit(p, 'guard') && p.charges[1] === 1);
 }
 
-{ // Lick Wounds: 35% in peace; a blow ends it, a burn does not
+{ // Lick Wounds: 42% in peace; a blow ends it, a burn does not
   for (const what of ['peace', 'burn', 'blow']) {
     const { m, p, foe } = scene([1], 40);
     p.hp = p.maxHp * 0.4;
@@ -125,7 +125,7 @@ function scene(alt = [], x = 12, o = {}) {
     assert.equal(b.order, what === 'blow' ? HEEL : GUARD, what);
     run(m, 4);
     const got = p.rec.healing / p.maxHp;
-    assert.ok(what === 'peace' ? near(got, 0.35, 0.03) : what === 'burn' ? got > 0.3 : got < 0.2, `${what} ${got}`);
+    assert.ok(what === 'peace' ? near(got, 0.42, 0.03) : what === 'burn' ? got > 0.36 : got < 0.2, `${what} ${got}`);
   }
 }
 

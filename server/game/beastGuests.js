@@ -145,6 +145,7 @@ export function rideOff(m, c, u, d, len, dur) {
   let side = 1;
   for (const q of list) {
     const R = BEASTS[q.id].ride;
+    if (c.P.bare && !(R && R.ram)) continue; // (on the hop of the Dust Hare only the Rhino Calf comes along again)
     if (!R || R.nest || q.id === 'stone_worm') continue; // (those wait where he comes up)
     const x = u.x + d.z * 1.4 * side;
     const z = u.z - d.x * 1.4 * side;
@@ -161,7 +162,7 @@ export function rideOff(m, c, u, d, len, dur) {
     side = -side;
     if (R.veil) applyStatus(m, u, 'stealth', dur + R.veil, 0, p, 2);
   }
-  if (c.P.slip) setFrenzy(m, p, c.P.slip, 4 + dur);
+  if (c.P.slip && !c.P.bare) setFrenzy(m, p, c.P.slip, 4 + dur);
 }
 // The ride is over, or he comes up out of the ground. from: where it began.
 export function rideDone(m, c, u) {

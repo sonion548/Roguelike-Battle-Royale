@@ -131,15 +131,15 @@ test('ability kinds nobody has yet are understood from their numbers', () => {
   // these need a deck of cards, so only Blackjack can have them
   const lucky = { deal: [0, 0.4, {}], dice: [1, 6, {}], coin: [1, 6, ABILITIES.blackjack_coin.params], sleight: [2, 6, {}], slide: [2, 6, ABILITIES.blackjack_shuffle.params], reels: [3, 14, {}], stand: [3, 14, { r: 7, dmg: 1.8 }] };
   // and these need beasts
-  const wild = Object.fromEntries(CHARACTERS.beastcaller.abilities.flat().map((a) => [a.kind, [a.slot, a.cd, a.params]]));
+  const wild = Object.fromEntries(CHARACTERS.beastcaller.abilities.flat().map((a) => [a.kind, [a.slot, a.cd, a.params, a.pack]]));
   Object.assign(made, lucky, wild);
   assert.deepEqual(Object.keys(made).sort(), Object.keys(KINDS).sort(), 'one example per kind');
   for (const kind in made) {
-    const [slot, cd, params] = made[kind];
+    const [slot, cd, params, pack] = made[kind];
     // a melee kit for the short-range kinds, a bow for the rest
     const char = lucky[kind] ? 'blackjack' : wild[kind] ? 'beastcaller' : ['nova', 'cone', 'melee', 'pull', 'blink', 'dash', 'leap'].includes(kind) ? 'warden' : 'kestrel';
     const seen = seed;
-    const r = tryAbility(char, slot, undefined, { ...base, slot, cd, kind, params });
+    const r = tryAbility(char, slot, undefined, { ...base, slot, cd, kind, params, ...(pack && { pack }) });
     if (lucky[kind] || wild[kind]) seed = seen; // the scenes further down keep their seeds
     say(kind.padEnd(12), `used ${r.uses}, damage ${Math.round(r.dealt)}, healing ${Math.round(r.heal)}`);
     assert.ok(r.uses >= 1, `${kind} is used`);

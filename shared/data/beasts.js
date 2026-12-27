@@ -12,7 +12,7 @@
 //   aid      (guards) what it does for whoever is guarded: barrier, heal (once, share of health), mend (per second, for the team within r), cleanse,
 //            weak, vuln, chill (on enemies within r), reveal, paw { dmg, every, reach }, thorns (coefficient), wall (metres; stops `shots`), shove (blast on
 //            arrival within r), saves (share of health after a deadly hit; then it rests `rest` s)
-//   ride     (mounts) haste, hasteDur; land { dmg, r, knock, knockUp }; quills (ZONE at the start); ram { dmg, knock }; veil (s unseen after arriving); decoy (s);
+//   ride     (mounts) haste, hasteDur; land { dmg, r, knock, knockUp }; quills (ZONE at the start); ram { dmg, knock, onHit }; veil (s unseen after arriving); decoy (s);
 //            gallop { dur, haste, trail }; burrow only: nest (ZONE at the exit)
 //   run      (wild) its part in a stampede: dmg, knock (along the lane), onHit, trail (ZONE), late (s behind the others), shell (the runners take this much
 //            less), barrier (for him), roar { power, dur }. In a den it hunts with `attack` like any other animal; armor = share by which the den is harder.
@@ -31,9 +31,9 @@ export const BEAST_RULES = {
 
 export const BEASTS = {
   scrub_hound: {
-    id: 'scrub_hound', name: 'Scrub Hound', role: 'attack', desc: 'Lean and quick. Bites twice a second.',
-    hp: 0.7, speed: 14, radius: 0.45, height: 1.0, mass: 0.8,
-    attack: { dmg: 0.6, every: 0.5, reach: 1.3, proc: 0.4 },
+    id: 'scrub_hound', name: 'Scrub Hound', role: 'attack', desc: 'Lean and quick. Bites twice a second, and hangs on to your heels.',
+    hp: 0.9, speed: 14, radius: 0.45, height: 1.0, mass: 0.8,
+    attack: { dmg: 0.6, every: 0.5, reach: 1.3, proc: 0.4, onHit: [{ do: 'status', id: 'chill', dur: 0.8, power: 0.3 }] },
   },
   mossback: {
     id: 'mossback', name: 'Mossback', role: 'guard', desc: 'Broad and patient. Takes blows meant for others.',
@@ -51,48 +51,48 @@ export const BEASTS = {
   // ---- left mouse ----
   bristle_boar: {
     id: 'bristle_boar', name: 'Bristle Boar', role: 'attack', desc: 'Lowers its head and runs.',
-    hp: 0.6, speed: 11, radius: 0.5, height: 1.0, mass: 1.4,
-    attack: { dmg: 0.4, every: 0.9, reach: 1.3, proc: 0.4, rush: { from: 3.5, to: 11, every: 6, dmg: 0.9, knock: 11, knockUp: 3 } },
+    hp: 0.9, speed: 11, radius: 0.5, height: 1.0, mass: 1.4,
+    attack: { dmg: 0.5, every: 0.9, reach: 1.3, proc: 0.4, rush: { from: 3.5, to: 11, every: 6, dmg: 1.1, knock: 11, knockUp: 3 } },
   },
   marsh_lynx: {
     id: 'marsh_lynx', name: 'Marsh Lynx', role: 'attack', desc: 'Quick paws, open wounds.',
-    hp: 0.4, speed: 15.5, radius: 0.4, height: 0.9, mass: 0.7,
-    attack: { dmg: 0.2, every: 0.6, reach: 1.3, proc: 0.3, onHit: [{ do: 'status', id: 'bleed', dur: 2.5, power: 0.05 }] },
+    hp: 0.6, speed: 15.5, radius: 0.4, height: 0.9, mass: 0.7,
+    attack: { dmg: 0.25, every: 0.6, reach: 1.3, proc: 0.3, onHit: [{ do: 'status', id: 'bleed', dur: 2.5, power: 0.05 }] },
   },
   yap_jackal: {
     id: 'yap_jackal', name: 'Yapping Jackal', role: 'attack', desc: 'Never bites if it can bark.',
-    hp: 0.4, speed: 14, radius: 0.4, height: 0.9, mass: 0.7,
-    attack: { dmg: 0.12, every: 1, reach: 6.5, keep: 5, proc: 0.2, onHit: [{ do: 'status', id: 'vuln', dur: 1.6, power: 0.12 }] },
+    hp: 0.6, speed: 14, radius: 0.4, height: 0.9, mass: 0.7,
+    attack: { dmg: 0.15, every: 1, reach: 6.5, keep: 5, proc: 0.2, onHit: [{ do: 'status', id: 'vuln', dur: 1.6, power: 0.12 }] },
   },
   twin_adders: {
     id: 'twin_adders', name: 'Twin Adders', role: 'attack', desc: 'Two heads, one thought.',
-    hp: 0.35, speed: 12.5, radius: 0.3, height: 0.5, mass: 0.6,
-    attack: { dmg: 0.2, every: 0.8, reach: 1.4, proc: 0.3, onHit: [{ do: 'status', id: 'poison', dur: 3, power: 0.08 }] },
+    hp: 0.55, speed: 12.5, radius: 0.3, height: 0.5, mass: 0.6,
+    attack: { dmg: 0.25, every: 0.8, reach: 1.4, proc: 0.3, onHit: [{ do: 'status', id: 'poison', dur: 3, power: 0.08 }] },
   },
   tusk_ram: {
     id: 'tusk_ram', name: 'Tusk Ram', role: 'attack', desc: 'Doors, walls, people: all the same to it.',
-    hp: 0.7, speed: 11.5, radius: 0.55, height: 1.2, mass: 1.5,
-    attack: { dmg: 0.45, every: 0.9, reach: 1.3, proc: 0.4, rush: { from: 4, to: 13, every: 7, windup: 0.5, speed: 24, dmg: 1.1, onHit: [{ do: 'status', id: 'stun', dur: 0.7, orDmg: 0.5 }] } },
+    hp: 1.05, speed: 11.5, radius: 0.55, height: 1.2, mass: 1.5,
+    attack: { dmg: 0.55, every: 0.9, reach: 1.3, proc: 0.4, rush: { from: 4, to: 13, every: 7, windup: 0.5, speed: 24, dmg: 1.4, onHit: [{ do: 'status', id: 'stun', dur: 0.7, orDmg: 0.5 }] } },
   },
   emberhorn: {
     id: 'emberhorn', name: 'Emberhorn', role: 'attack', desc: 'Grass does not grow back where it ran.',
-    hp: 0.7, speed: 13, radius: 0.55, height: 1.4, mass: 1.4,
-    attack: { dmg: 0.5, every: 0.8, reach: 1.4, proc: 0.4, trail: { zone: 'fire', r: 1.7, dur: 2.5, dps: 0.35 } },
+    hp: 1.05, speed: 13, radius: 0.55, height: 1.4, mass: 1.4,
+    attack: { dmg: 0.6, every: 0.8, reach: 1.4, proc: 0.4, trail: { zone: 'fire', r: 1.7, dur: 2.5, dps: 0.35 } },
   },
   glass_panther: {
     id: 'glass_panther', name: 'Glass Panther', role: 'attack', desc: 'You see it when it is too late.',
-    hp: 0.5, speed: 15, radius: 0.45, height: 1.0, mass: 0.9,
-    attack: { dmg: 0.45, every: 0.7, reach: 1.4, proc: 0.4, ambush: 4 },
+    hp: 0.75, speed: 15, radius: 0.45, height: 1.0, mass: 0.9,
+    attack: { dmg: 0.55, every: 0.7, reach: 1.4, proc: 0.4, ambush: 4 },
   },
   stormmane: {
     id: 'stormmane', name: 'Stormmane', role: 'attack', desc: 'Thunder on four feet.',
-    hp: 0.9, speed: 14, radius: 0.6, height: 1.5, mass: 1.5,
-    attack: { dmg: 0.65, every: 0.7, reach: 1.5, proc: 0.5, rush: { from: 3, to: 16, every: 5, windup: 0.4, speed: 20, dmg: 1.8, leap: true, r: 3.5, knockUp: 4, fx: 'shock_burst' } },
+    hp: 1.4, speed: 14, radius: 0.6, height: 1.5, mass: 1.5,
+    attack: { dmg: 0.8, every: 0.7, reach: 1.5, proc: 0.5, rush: { from: 3, to: 16, every: 5, windup: 0.4, speed: 20, dmg: 2.25, leap: true, r: 3.5, knockUp: 4, fx: 'shock_burst' } },
   },
   three_jawed_wyrm: {
     id: 'three_jawed_wyrm', name: 'Three-Jawed Wyrm', role: 'attack', desc: 'It never has to choose.',
-    hp: 1.3, speed: 11.5, radius: 0.7, height: 1.6, mass: 2,
-    attack: { dmg: 0.9, every: 0.8, reach: 2.3, proc: 0.5, jaws: 3 },
+    hp: 2, speed: 11.5, radius: 0.7, height: 1.6, mass: 2,
+    attack: { dmg: 1.1, every: 0.8, reach: 2.3, proc: 0.5, jaws: 3 },
   },
   // ---- right mouse: guests ----
   moss_toad: { id: 'moss_toad', name: 'Moss Toad', role: 'guard', desc: 'Its croak closes wounds.', hp: 0.4, speed: 12, radius: 0.5, height: 0.8, mass: 1, aid: { r: 4, mend: 0.018 } },
@@ -109,7 +109,7 @@ export const BEASTS = {
   river_otter: { id: 'river_otter', name: 'River Otter', role: 'mount', desc: 'Slides where others stumble.', hp: 0.35, speed: 14, radius: 0.35, height: 0.6, mass: 0.7, ride: { haste: 0.35, hasteDur: 2.5 } },
   thistle_hog: { id: 'thistle_hog', name: 'Thistle Hedgehog', role: 'mount', desc: 'Leaves something for whoever follows.', hp: 0.35, speed: 9, radius: 0.35, height: 0.5, mass: 0.7, ride: { quills: { zone: 'quake', r: 3.2, dur: 4, dps: 0.6, onTick: [{ do: 'status', id: 'chill', dur: 0.7, power: 0.3 }] } } },
   cliff_goat: { id: 'cliff_goat', name: 'Cliff Goat', role: 'mount', desc: 'Knows only one direction: up.', hp: 0.45, speed: 13, radius: 0.5, height: 1.2, mass: 1.2, ride: { land: { dmg: 1.1, r: 3.2, knock: 5, knockUp: 6 } } },
-  rhino_calf: { id: 'rhino_calf', name: 'Rhino Calf', role: 'mount', desc: 'Has not learned to go around things.', hp: 0.8, speed: 12, radius: 0.65, height: 1.1, mass: 2, ride: { ram: { dmg: 0.9, knock: 12 } } },
+  rhino_calf: { id: 'rhino_calf', name: 'Rhino Calf', role: 'mount', desc: 'Has not learned to go around things.', hp: 0.8, speed: 12, radius: 0.65, height: 1.1, mass: 2, ride: { ram: { dmg: 0.9, knock: 12, onHit: [{ do: 'status', id: 'chill', dur: 1.5, power: 0.3 }] } } },
   mist_heron: { id: 'mist_heron', name: 'Mist Heron', role: 'mount', desc: 'Brings its own fog.', hp: 0.35, speed: 15, radius: 0.45, height: 1.6, mass: 0.7, ride: { veil: 1.6 } },
   shadow_fox: { id: 'shadow_fox', name: 'Shadow Fox', role: 'mount', desc: 'Wears your shape and enjoys it.', hp: 0.4, speed: 14, radius: 0.4, height: 0.9, mass: 0.7, ride: { decoy: 4 } },
   sky_serpent: { id: 'sky_serpent', name: 'Sky Serpent', role: 'mount', desc: 'Room for the whole family.', hp: 0.9, speed: 20, radius: 0.7, height: 1.4, mass: 2, ride: {} },
@@ -119,39 +119,39 @@ export const BEASTS = {
   // ---- F: wild ones ----
   wild_aurochs: {
     id: 'wild_aurochs', name: 'Wild Aurochs', role: 'wild', desc: 'Nobody ever stood in its way twice.', hp: 0.9, speed: 12, radius: 0.7, height: 1.6, mass: 2,
-    attack: { dmg: 0.55, every: 1, reach: 1.6, proc: 0.4, knock: 5 }, run: { dmg: 1.1, knock: 13 },
+    attack: { dmg: 0.7, every: 1, reach: 1.6, proc: 0.4, knock: 5 }, run: { dmg: 1.1, knock: 13 },
   },
   mud_hog: {
     id: 'mud_hog', name: 'Mud Hog', role: 'wild', desc: 'Brings its puddle along.', hp: 0.7, speed: 11, radius: 0.6, height: 1.1, mass: 1.6,
-    attack: { dmg: 0.45, every: 0.9, reach: 1.4, proc: 0.4, onHit: [{ do: 'status', id: 'chill', dur: 1.5, power: 0.3 }] },
+    attack: { dmg: 0.55, every: 0.9, reach: 1.4, proc: 0.4, onHit: [{ do: 'status', id: 'chill', dur: 1.5, power: 0.3 }] },
     run: { dmg: 0.5, trail: { zone: 'tide', r: 2.6, dur: 4, onTick: [{ do: 'status', id: 'chill', dur: 0.7, power: 0.35 }] } },
   },
   starling_cloud: {
     id: 'starling_cloud', name: 'Starling Cloud', role: 'wild', desc: 'A thousand birds, one opinion.', hp: 0.4, speed: 16, radius: 0.6, height: 1.8, mass: 0.5,
-    attack: { dmg: 0.25, every: 0.5, reach: 1.6, proc: 0.2, onHit: [{ do: 'status', id: 'weak', dur: 1.5, power: 0.2 }] }, run: { dmg: 0.4, onHit: [{ do: 'status', id: 'weak', dur: 4, power: 0.25 }] },
+    attack: { dmg: 0.3, every: 0.5, reach: 1.6, proc: 0.2, onHit: [{ do: 'status', id: 'weak', dur: 1.5, power: 0.2 }] }, run: { dmg: 0.4, onHit: [{ do: 'status', id: 'weak', dur: 4, power: 0.25 }] },
   },
   nettle_bees: {
     id: 'nettle_bees', name: 'Nettle Bees', role: 'wild', desc: 'Do not run. It makes them happy.', hp: 0.4, speed: 15, radius: 0.5, height: 1.6, mass: 0.4,
-    attack: { dmg: 0.2, every: 0.5, reach: 1.6, proc: 0.2, onHit: [{ do: 'status', id: 'poison', dur: 3, power: 0.1 }] }, run: { dmg: 0.4, onHit: [{ do: 'status', id: 'poison', dur: 5, power: 0.35 }] },
+    attack: { dmg: 0.25, every: 0.5, reach: 1.6, proc: 0.2, onHit: [{ do: 'status', id: 'poison', dur: 3, power: 0.1 }] }, run: { dmg: 0.4, onHit: [{ do: 'status', id: 'poison', dur: 5, power: 0.35 }] },
   },
   boulder_tortoise: {
     id: 'boulder_tortoise', name: 'Boulder Tortoise', role: 'wild', desc: 'Late, but always there.', hp: 1.6, speed: 9, radius: 0.8, height: 1.3, mass: 3,
-    armor: 0.4, attack: { dmg: 0.7, every: 1.4, reach: 1.6, proc: 0.4 }, run: { dmg: 0.8, shell: 0.6, barrier: 0.18 },
+    armor: 0.4, attack: { dmg: 0.9, every: 1.4, reach: 1.6, proc: 0.4 }, run: { dmg: 0.8, shell: 0.6, barrier: 0.18 },
   },
   ghost_bison: {
     id: 'ghost_bison', name: 'Ghost Bison', role: 'wild', desc: 'It has run this way before.', hp: 0.9, speed: 13, radius: 0.7, height: 1.7, mass: 2,
-    attack: { dmg: 0.6, every: 1, reach: 1.6, proc: 0.4, rush: { from: 3, to: 14, every: 3.5, dmg: 1.3, knock: 10, knockUp: 4 } }, run: { dmg: 1.7, late: 1.1, onHit: [{ do: 'status', id: 'root', dur: 0.7, orDmg: 0.5 }] },
+    attack: { dmg: 0.75, every: 1, reach: 1.6, proc: 0.4, rush: { from: 3, to: 14, every: 3.5, dmg: 1.6, knock: 10, knockUp: 4 } }, run: { dmg: 1.7, late: 1.1, onHit: [{ do: 'status', id: 'root', dur: 0.7, orDmg: 0.5 }] },
   },
   grave_vultures: {
     id: 'grave_vultures', name: 'Grave Vultures', role: 'wild', desc: 'They know before you do.', hp: 0.5, speed: 16, radius: 0.5, height: 1.8, mass: 0.6,
-    attack: { dmg: 0.45, every: 0.6, reach: 1.6, proc: 0.3, execute: 1 }, run: { dmg: 0.5 },
+    attack: { dmg: 0.55, every: 0.6, reach: 1.6, proc: 0.3, execute: 1 }, run: { dmg: 0.5 },
   },
   mammoth: {
     id: 'mammoth', name: 'Last Mammoth', role: 'wild', desc: 'The ground remembers it.', hp: 2.4, speed: 10, radius: 1.1, height: 3, mass: 5,
-    attack: { dmg: 2, every: 1.8, reach: 2.8, proc: 0.6, jaws: 9, knock: 8 }, run: { dmg: 2.6, onHit: [{ do: 'status', id: 'stun', dur: 0.8, orDmg: 0.6 }] },
+    attack: { dmg: 2.5, every: 1.8, reach: 2.8, proc: 0.6, jaws: 9, knock: 8 }, run: { dmg: 2.6, onHit: [{ do: 'status', id: 'stun', dur: 0.8, orDmg: 0.6 }] },
   },
   sun_lion: {
     id: 'sun_lion', name: 'Sun Lion', role: 'wild', desc: 'When it roars, everybody is brave.', hp: 1.2, speed: 14, radius: 0.7, height: 1.6, mass: 2,
-    attack: { dmg: 1, every: 0.8, reach: 1.6, proc: 0.5 }, run: { dmg: 1.3, roar: { power: 0.3, dur: 7 } },
+    attack: { dmg: 1.25, every: 0.8, reach: 1.6, proc: 0.5 }, run: { dmg: 1.3, roar: { power: 0.3, dur: 7 } },
   },
 };

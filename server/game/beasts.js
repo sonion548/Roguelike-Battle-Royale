@@ -425,6 +425,7 @@ function act(m, b, dt) {
   } else if ((b.farT = b.stuckT > 0 || b.sideT > 0 ? b.farT + dt : 0) > 4 && !b.home) order(m, b, HEEL); // no way there
   const R = b.def.attack?.rush;
   if (R && b.prey && mayRush(m, b, R)) return void (b.job = { step: rush, t: 0, R, on: false, hits: new Set() });
+  if (R && b.prey && m.time >= b.rushT && b.grounded && !(b.sm & (M_ROOT | M_STUN)) && far(b, b.prey) <= R.from) return void (b.job = { step: runUp, t: 0, R });
   let [tx, tz] = b.prey ? [b.prey.x, b.prey.z] : b.post ? [b.post.x, b.post.z] : place(p, b.place);
   let stop = b.prey ? b.def.attack?.keep || (b.radius + b.prey.radius) * 0.9 : 0.35;
   if (b.prey && p.specs[0].P.swarm && !b.def.attack.keep && far(b, b.prey) < 6) {
@@ -522,6 +523,18 @@ function mayRush(m, b, R) {
   const d = far(b, b.prey);
   return m.time >= b.rushT && b.grounded && d > R.from && d < R.to && !(b.sm & (M_ROOT | M_STUN)) && !m.locked && Math.abs(b.prey.y - b.y) < 2.5 && m.world.los(b.x, b.y + 0.7, b.z, b.prey.x, b.prey.y + 0.9, b.prey.z);
 }
+// Too close to charge: it trots back a few steps first, for a second at the most.
+function runUp(m, b, j, dt) {
+  const d = far(b, b.prey) || 1e-6;
+  j.t += dt;
+  if (b.sm & (M_STUN | M_ROOT) || !fair(m, b, b.prey) || d > j.R.from + 0.4 || j.t > 0.9) {
+    if (d <= j.R.from) b.rushT = m.time + 2; // no room here
+    b.job = null;
+    return;
+  }
+  Object.assign(inp, { mx: (b.x - b.prey.x) / d, mz: (b.z - b.prey.z) / d, speed: b.def.speed * speedMul(b), canMove: true, jump: false });
+  stepMove(b, inp, dt, m.world);
+}
 const still = { mx: 0, mz: 0, speed: 0, canMove: false, jump: false, extraJumps: 0, jumpMul: 1 };
 // Lowers its head for a moment, which can be seen, then straight at the place where its prey stood when it set off.
 function rush(m, b, j, dt) {
@@ -594,6 +607,7 @@ function haste(m, b) {
   const P = p.specs[0].P;
   const den = denOf(b);
   let k = 1 + frenzy(m, p) + (den ? den.howl : 0);
+  if (P.swarm) k += 0.1;
   if (P.swarm) for (const q of p.pack.members) if (q.unit && q.unit !== b && q.unit.prey === b.prey) k += P.swarm;
   if (P.alpha && p.pack.members.some((q) => q.unit && leads(q.unit) && far(q.unit, b) < 10)) k += P.alpha;
   return k;

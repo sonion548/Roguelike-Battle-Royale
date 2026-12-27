@@ -5,7 +5,7 @@ export function makeCatalog(data) {
   const { CHAR_IDS, CHARACTERS, ACHIEVEMENTS, ACHIEVEMENT_BY_ID } = data;
   return {
     charIds: CHAR_IDS,
-    achievements: ACHIEVEMENTS,
+    achievements: ACHIEVEMENTS.filter((a) => CHAR_IDS.includes(a.char)), // (not those of a character nobody can pick yet)
     charName: (id) => CHARACTERS[id].name,
     masteryName: (id) => CHARACTERS[id].mastery?.name || 'Mastery',
     achievementName: (id) => ACHIEVEMENT_BY_ID[id]?.name || id,

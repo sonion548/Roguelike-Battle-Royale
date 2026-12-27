@@ -117,7 +117,7 @@ export class BotBrain {
     this.kit = studyKit(this.p);
     const k = this.kit.main;
     this.ideal = this.kit.melee ? Math.max(1.6, k.reach * 0.72) : Math.min(24, Math.max(6, k.reach * (0.3 + 0.2 * (1 - this.aggression))));
-    if (this.kit.slots[0].kind === 'point') this.ideal = 26 + 4 * (1 - this.aggression); // his beasts do the walking: he keeps away
+    if (this.kit.slots[0].kind === 'point') this.ideal = 20 + 6 * (1 - this.aggression); // his beasts do the walking: he keeps away
   }
 
   // ---- falling in ----------------------------------------------------------------------------
@@ -1284,14 +1284,14 @@ export class BotBrain {
         continue;
       }
       if (k.den) {
-        if (real && gap < 26 && this.packWeak()) return this.press(k, p.x - nx * 2, p.y, p.z - nz * 2);
+        if (real && gap < 34 && this.packWeak()) return this.press(k, p.x - nx * 2, p.y, p.z - nz * 2);
         // near enough that the whole fight happens around it: for the harder bites
-        if (real && gap < 16 && hp > 0.4 && rng.chance(0.06) && p.pack.members.some((b) => b.unit && b.unit.prey === u)) return this.press(k, p.x + nx * 5, p.y, p.z + nz * 5);
+        if (real && gap < 23 && hp > 0.4 && rng.chance(0.06) && p.pack.members.some((b) => b.unit && b.unit.prey === u)) return this.press(k, p.x + nx * 5, p.y, p.z + nz * 5);
         continue;
       }
       if (k.breaks && t - p.lastHurt < 0.7) continue; // the next blow would end it
       // Shields and heals
-      if (k.guard > 0.8 && !k.move && (hp < 0.75 || (real && this.aggression > 0.5)) && hurtNow && gap < 25) return this.press(k, this.aimX, this.aimY, this.aimZ);
+      if (k.guard > 0.8 && !k.move && (hp < 0.75 || (real && this.aggression > 0.5)) && hurtNow && gap < (p.pack ? 34 : 25)) return this.press(k, this.aimX, this.aimY, this.aimZ);
       if (k.heal > 0.8 && !k.offense && (hp < 0.6 || this.friendHurt(k, 0.5))) return this.press(k, p.x + nx, p.y, p.z + nz);
       if (k.stealth) {
         if (real && !(p.sm & M_STEALTH) && gap > (kit.melee ? 5 : 3) && gap < 26 && (hp < 0.5 || rng.chance(0.1))) return this.press(k, this.aimX, this.aimY, this.aimZ);

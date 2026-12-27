@@ -210,7 +210,7 @@ function mount(m, b, j) {
     startMove(m, c, d.x * v, P.up || 14 * Math.min(1.1, dur), d.z * v, dur, false, true, q);
     m.playAnim(q, 'Dash', dur);
   }
-  if (!P.bare) rideOff(m, c, u, d, len, dur);
+  rideOff(m, c, u, d, len, dur);
   m.fx('leap', u.id, u.x, u.y, u.z, u.x + d.x * 3, u.y, u.z + d.z * 3, 1);
   Object.assign(j, { step: carry, t: 0, yaw: Math.atan2(d.x, d.z), x0: u.x, z0: u.z });
 }

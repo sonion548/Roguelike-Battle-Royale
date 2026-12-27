@@ -2,15 +2,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ABILITIES, ITEM_IDS } from '../shared/data/index.js';
+import { ABILITIES, CHARACTERS, COMING_IDS, ITEM_IDS } from '../shared/data/index.js';
 
 const [, motifText, iconText] = readFileSync(new URL('../unity/Assets/Scripts/UI/UpgradeGlyphs.cs', import.meta.url), 'utf8').split('new Dictionary<string, string>\n');
 const entries = (s) => new Map([...s.matchAll(/^ +\{ "([^"]+)", "([^"]+)" \},$/gm)].map((m) => [m[1], m[2]]));
 
 test('all upgrades and items have an icon of their own', () => {
   const icons = entries(iconText), motifs = entries(motifText);
-  const ids = Object.values(ABILITIES).flatMap((a) => Object.entries(a.upgrades).flatMap(([tier, list]) => list.map((_, i) => `${a.id}:${tier}:${i}`)));
-  assert.equal(ids.length, 672);
+  const coming = new Set(COMING_IDS.flatMap((c) => CHARACTERS[c].abilities.flat().map((a) => a.id))); // (their icons are made with their models)
+  const ids = Object.values(ABILITIES).filter((a) => !coming.has(a.id)).flatMap((a) => Object.entries(a.upgrades).flatMap(([tier, list]) => list.map((_, i) => `${a.id}:${tier}:${i}`)));
+  assert.equal(ids.length, 96 * (Object.keys(CHARACTERS).length - COMING_IDS.length));
   ids.push(...ITEM_IDS);
   assert.deepEqual([...icons.keys()].sort(), ids.sort());
   assert.equal(new Set(icons.values()).size, ids.length, 'no two are the same');
