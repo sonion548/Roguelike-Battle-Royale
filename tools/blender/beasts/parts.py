@@ -173,7 +173,7 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", g
             v = v * .90
             p = A(v).lerp(B(v), u)
             sag = S(math.pi * u)
-            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.05)) * sag * v + low * min(1, v * 4)
+            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.05)) * sag * v + low * min(1, v * 4, max(0, (.9 - v) / .3))
         rim = 1 - .070 / max(.2, (A(.9) - A(0)).length)
 
         def wt(p, last=i == 3):
@@ -202,5 +202,5 @@ def vent(F, y, z, d, u, L, w, hot, dark):
     for k, kw, c, o in ((1.0, 1.0, dark, .004), (.82, .55, hot, .012)):
         q = p + n * o
         b = F.b
-        b.add(drop(hull([q + u * L * .5 * k, q - u * L * .5 * k, q + t * w * kw + u * L * .12, q - t * w * kw - u * L * .12, q + n * .008, q - n * .02]), n, -.3), c, F.weight(p), shade=.45, angle=12, ao=0 if c == hot else 1,
+        b.add(drop(hull([q + u * L * .5 * k, q - u * L * .5 * k, q + t * w * kw - u * L * .22 * k, q - t * w * kw - u * L * .30 * k, q + n * .008, q - n * .02]), n, -.3), c, F.weight(p), shade=.45, angle=12, ao=0 if c == hot else 1,
               occlude=c != hot, name="glow")

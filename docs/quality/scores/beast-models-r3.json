@@ -1,0 +1,43 @@
+{
+ "batch": "beast-models",
+ "round": 3,
+ "items": [
+  {
+   "id": "model/ember_drake",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.4,
+    "form": 7.9,
+    "color": 8.2,
+    "detail": 7.7,
+    "technical": 7.3
+   },
+   "benchmark": "Best stylised creatures of leading hero games (quality level only): plates follow the anatomy, every joint is designed, one focus point, clean skin at any distance",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/turn.png (5 sides)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/ctx_front.png, ctx_back.png, ctx_far.png (beside Warden)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/head.png, m1.png (head)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/m2.png (feet, wing, belly)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/m3.png (black outlines)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/m4.png (150/60/30 px)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/m6.png, m7.png, v.png (close-ups)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/vb.png and w.log (bare skin, folded edges)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/top.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic4/q_.log (hidden triangles)"
+   ],
+   "good": "Reads as a dragon at 30 px from front and behind; burning spine sells the idea from the play camera; the head has a strong, menacing expression; legs and wings have believable structure.",
+   "improve": [
+    "Tail and back skin has folded faces (96 edges bent over 100 degrees on the whole skin; visible at y .92, 1.03, 1.27-1.30): in flesh.py reduce() relax or re-decimate until no neighbouring normals have a dot below -.2.",
+    "Shoulder, upper-arm and thigh shells are three isolated gem-like polygons: replace shoulder + upper arm by one pauldron of 3 overlapping plates, colour cloth_crimson lightened about 10%, gold only on the top one.",
+    "The mouth is a black hole although fire is the theme: bring the HOT throat block to y -.88, 9 cm wide and 5 cm high, visible above the tongue.",
+    "Fire strips between scutes 2-3 and 4-5 are cut into a sawtooth by the skin: raise the glow band lift from .006 to .014 and n from 5 to 8.",
+    "Neck side plates with red rims form black and red slivers beside the jaw: remove the front pair, HOT rim on the other two pairs, 2 cm clear of the wing-root muscle.",
+    "Hip vent at y .31 is speared by the thigh shell and one at y .215 touches the wing skin; all vents are equal diamonds: delete y .31, move .215 to .19 away from the wing, lengths 20/14/9 cm, bent shape.",
+    "Light shows between finger 1 and the skin and the rim corners stick past the bones: fade the low offset to 0 between v .6 and .9, end the skin on the finger centre line.",
+    "Lower jaw is a flat plank: deepen the back 3 cm at y -.78, curve the underside and add a cheek membrane.",
+    "Tail ridge drowns: spines at y .93, 1.05, 1.16 show 0-2 cm: sink .008 and length 10/8/6 cm.",
+    "Front legs are still tubes and paws small: elbow 4 cm further back, forearm +15% at the top, wrist -12%, paws +15%."
+   ]
+  }
+ ]
+}

@@ -117,7 +117,7 @@ class Flesh:
         c = (n[0] - 1) // 2
         D[:c] = D[:c:-1]
         verts, faces = nets(D, lo, cell)
-        verts, faces = reduce(verts, faces, tris, dense)
+        verts, faces = unfold(*reduce(verts, faces, tris, dense))
         self.v, self.f, self.tag = verts, faces, [""] * len(faces)
         self._tree()
         return self
@@ -295,6 +295,43 @@ def reduce(verts, quads, tris, dense=None):
     out = np.array([v.co[:] for v in m.vertices]), [list(t.vertices) for t in m.loop_triangles]
     e.to_mesh_clear()
     bpy.data.objects.remove(ob)
+    return out
+
+
+def unfold(verts, tris, limit=-.05, rounds=14):
+    """Decimation leaves small creases where a face lies folded over its neighbour. Takes the corner of the smallest face out and closes the hole; the shape stays."""
+    import bmesh
+    bm = bmesh.new()
+    vs = [bm.verts.new(p) for p in verts]
+    for t in tris:
+        try:
+            bm.faces.new([vs[i] for i in t])
+        except ValueError:
+            pass
+
+    def folds(x):
+        return [e for e in bm.edges if len(e.link_faces) == 2 and e.link_faces[0].normal.dot(e.link_faces[1].normal) < x]
+    for r in range(rounds):
+        bm.normal_update()
+        bad = folds(limit)
+        if not bad:
+            break
+        out, seen = set(), set()
+        for e in sorted(bad, key=lambda e: tuple(round(q, 4) for q in (abs(e.verts[0].co.x), e.verts[0].co.y, e.verts[0].co.z))):
+            f = min(e.link_faces, key=lambda f: f.calc_area())
+            c = min(f.verts, key=lambda v: sum(q.calc_area() for q in v.link_faces))
+            ring = {q for g in c.link_faces for q in g.verts}
+            if not ring & seen:
+                out.add(c)
+                seen |= ring
+        bmesh.ops.dissolve_verts(bm, verts=list(out))
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3], quad_method="BEAUTY", ngon_method="BEAUTY")
+    bm.normal_update()
+    if folds(-.2):
+        print("folds left", len(folds(-.2)), "of", len(bm.edges), flush=True)
+    bm.verts.index_update()
+    out = np.array([v.co[:] for v in bm.verts]), [[v.index for v in f.verts] for f in bm.faces]
+    bm.free()
     return out
 
 
