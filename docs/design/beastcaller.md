@@ -1,4 +1,4 @@
-# Beastcaller (character 8): design, not built yet
+# Beastcaller (character 8): design; step 1 of 5 is built
 
 The owner's idea, 27 December. **Bold** = the owner's own words or wish; the rest is a proposal.
 
@@ -86,7 +86,15 @@ With four upgrades per ability and one Legendary he owns at most the first beast
 
 ## What has to be built, in this order
 
-1. Server: a companion that moves like a monster and belongs to a player (`deploys` stand still, drones only hover). Commands, row, recall, return.
+1. **Done 27 December.** Server: a companion that moves like a monster and belongs to a player. Commands, row, recall, return.
+   `server/game/beasts.js` (its header explains orders and row), animals in `shared/data/beasts.js`, tests `test/sim-beasts.test.mjs`. For step 2:
+   - A character gets animals through `pack: [{ id, slot }]` in his data file; upgrades call `recruit(p, id, slot)`. Nobody has a `pack` yet, so nothing in the game has changed.
+   - `pointing()` (click = one, holding 0.35 s = all) is tested but not connected to the left mouse button: that is the primary ability of step 2. R already calls them back.
+   - Limits per type at once: 4 attackers, 1 guard, 1 mount (`BEAST_RULES.most`); Herd raises the guards to 2. Guards and mounts only follow so far; their jobs are step 2.
+   - Decided on the way: at his heel an attacker goes for whoever hurts him or comes within 7 m, but does not wake a sleeping camp; a monster fights the beast that bit it, not him;
+     a beast that cannot reach him is brought to his side after 2.5 s, never while under orders; unhurt for 6 s it heals 4% a second; no gold or kill for killing one.
+   - Measured, 50 players, 5 callers with 4 hounds: server tick +3%, his own snapshot 1.0 to 1.4 KB.
+   - Rage (True Form) is not in the messages yet: add it to `pack` together with the mastery.
 2. The 8 abilities, bots that can use them, balance against the other seven.
 3. 96 upgrades, tests (`checkCombos` including pairs of one tier), achievements.
 4. Models: him, 27 beasts (8 per type and the 3 he starts with), true forms for the 9 attack beasts; clips; icons for 96 upgrades and 8 abilities; portrait; sounds.

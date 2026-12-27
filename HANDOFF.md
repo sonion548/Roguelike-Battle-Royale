@@ -1,7 +1,7 @@
 # Handoff: everything the next chat needs
 
-Written 26 December 2026. Branch: `claude/nifty-johnson-capqd7`, which continues `claude/adoring-euler-k2oj5f` (no pull request; the owner hasn't asked for one).
-Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (next: line 17, then the critic rounds in C and D, then playtesters).
+Written 27 December 2026. Branch: `claude/keen-fermat-m5z4w0`, which continues `claude/nifty-johnson-capqd7` (no pull request; the owner hasn't asked for one). A new chat may start on an older branch: if a section named here is missing, merge the newest `claude/` branch first.
+Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (next: Beastcaller step 2).
 
 ## 0. The 250 items (26 December)
 
@@ -79,7 +79,7 @@ Estimate given to the owner: about 85% of the way to playable, 60% to finished.
 
 ## 3. Setting up a new chat
 
-1. Open this repository on branch `claude/nifty-johnson-capqd7`.
+1. Open this repository on branch `claude/keen-fermat-m5z4w0`.
 2. `tools/dev/setup.sh` for server work. Add `blender`, `audio`, `unity` or `postgres` **only** for a job that needs it.
    The script collects commands that worked one by one in the first chat; it hasn't been run as a whole on a new machine.
 3. Unity needs the owner: `unity auth login` prints a link they open and sign in with, then
@@ -116,7 +116,7 @@ Blocked websites for fetching: render.com, neon.com, northflank.com, docs.oracle
   the browser with the same code (`shared/movement.js`) and is checked by the server.
 - `server/game/`: `match.js` (loop), `abilities.js` (the engine; its header documents every field an ability can have), `combat.js`,
   `mechanics.js`, `entities.js`, `items.js`, `offers.js` (level-up choices), `deck.js` and `luck.js` (Blackjack), `bots.js`, `botKit.js`, `botNav.js`,
-  `duel.js`, `storm.js`, `lab.js` (test scenes).
+  `duel.js`, `storm.js`, `beasts.js` (the Beastcaller's animals), `lab.js` (test scenes).
 - `server/`: `matchmaking.js`, `matches.js`, `net.js` (websocket), `http.js`, `auth.js`, `credentials.js`, `hasher.js` and `slowscrypt.js` (password hashing in small
   slices, so that a login never freezes a match), `progress.js`, `leaderboard.js`, `clientip.js`, `prepare.js` (maps made while people queue), `db/`.
 - **Data** (`shared/data/`): `characters/<id>.js`, `items.js`, `monsters.js`, `achievements.js`, `ids.js` (append only: positions are sent over the network).
@@ -217,7 +217,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 10. **Bots**: done, they use all 56 abilities about as often as the cooldowns allow. A different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
 11. Duel resets: done, with a check in `sim-rules`.
 
-**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`; owner agreed Stampede as fourth ability and that most upgrades are beasts. Not started; needs its own chats, in the order given there.
+**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`; owner agreed Stampede as fourth ability and that most upgrades are beasts. **Step 1 of 5 (animals on the server) is done, nobody can pick him yet. Next: step 2**, the 8 abilities, in a chat of its own.
 **Tournament** (owner's decision, 27 December: a mode of its own, 8 or more, also for teams): `cup` = 16 players, `cup2`/`cup3`/`cup4` = 8 teams of 2, 3, 4.
 Rules in `server/game/tournament.js`, map `coliseum` in `worldgen.js` (eight pits around the coliseum, all fights of a stage at once), tests in `test/sim-tournament.test.mjs`.
 Per stage two powerups and one item; one fight decides, the final takes two wins; whoever is out may watch. Own XP, record and leaderboard (`cup`), no mastery.
