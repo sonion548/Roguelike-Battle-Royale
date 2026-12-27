@@ -2,7 +2,7 @@
 from mythic import *  # noqa: F401,F403
 from mythic import Flesh, V, np, math, S, C, TAU, sweep, hull, block, eye, tuft, fur, paint, legs, feet, lips, even, grow, drop, row, ragged, sign, LEGS, horse
 
-LEGS |= {"storm_griffin": dict(fore=(1.16, .98, .020, -.26), hind=(1.16, 1.12, .010, .42))}
+LEGS |= {"storm_griffin": dict(fore=(1.16, .98, .020, -.26), hind=(1.16, 1.34, .010, .42))}
 
 
 def feather_wing(F, s0, k, long_, mid, small_, arm, tip=None, wide=1.0):
@@ -40,8 +40,8 @@ def feather_wing(F, s0, k, long_, mid, small_, arm, tip=None, wide=1.0):
         L = k * (.98, 1.04, 1.06, 1.05, 1.02, .97, .91, .85, .80)[i]
         root = wr + V(dirs[0]) * k * .16 * (1 - i / 8)
         feather(root, d, L, .150 * k * wide, .012, long_, w, end=tip, shade=.42 + .05 * (i % 2), lift=.003 * (i % 2))
-        feather(root, d, L * .56, .150 * k * wide, .020, mid, w, shade=.46 + .05 * (i % 2), bow=.04)
-        feather(root, d, L * .27, .135 * k * wide, .032, small_, w, shade=.50 + .05 * (i % 2), bow=.02)
+        feather(root, d, L * .56, .150 * k * wide, .020, mid, w, shade=.46 + .05 * (i % 2), bow=.04, lift=.018)
+        feather(root, d, L * .27, .135 * k * wide, .032, small_, w, shade=.50 + .05 * (i % 2), bow=.02, lift=.034)
     # secondaries along the forearm, then the upper arm: they turn towards the body
     for i in range(8):
         x = (i + .6) / 8
@@ -50,8 +50,8 @@ def feather_wing(F, s0, k, long_, mid, small_, arm, tip=None, wide=1.0):
         w = W3[3] if x < .45 else {W3[3]: .5, W1: .5} if x < .62 else W1
         L = k * (.78 - .22 * x)
         feather(p, d, L, .165 * k * wide, .012, long_, w, end=tip, shade=.42 + .05 * (i % 2), lift=.003 * (i % 2))
-        feather(p, d, L * .58, .165 * k * wide, .020, mid, w, shade=.46 + .05 * (i % 2), bow=.04)
-        feather(p, d, L * .30, .150 * k * wide, .032, small_, w, shade=.50 + .05 * (i % 2), bow=.02)
+        feather(p, d, L * .58, .165 * k * wide, .020, mid, w, shade=.46 + .05 * (i % 2), bow=.04, lift=.018)
+        feather(p, d, L * .30, .150 * k * wide, .032, small_, w, shade=.50 + .05 * (i % 2), bow=.02, lift=.034)
 
 
 def plumes(F, rows, color, tip=None, W=.095, T=.020, lift=.16, shade=.44, d=(0, .85, -.5)):
@@ -71,9 +71,9 @@ def storm_griffin(true=False):
     F.mass([(0, .50, .85, .135, .130), (0, .34, .85, .172, .168), (0, .08, .83, .165, .175), (0, -.18, .83, .200, .235), (0, -.33, .91, .165, .210)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
     F.mass([(0, -.31, .97, .150, .195), (0, -.44, 1.11, .122, .150), (0, -.51, 1.21, .105, .115)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .06, 4)
     F.mass([(.150, .44, .84, .060, .070), (.165, .36, .72, .065, .10)], "Hips", .05)
-    F.mass([(0, .56, .90, .050, .050), (0, .72, .90, .036, .036), (0, .90, .78, .030, .030), (0, 1.04, .76, .026, .026)], ["Hips", "Tail1", "Tail2", "Tail2"], .03)
+    F.mass([(0, .56, .90, .050, .050), (0, .72, .90, .040, .040), (0, .90, .78, .035, .035), (0, 1.04, .76, .031, .031)], ["Hips", "Tail1", "Tail2", "Tail2"], .03)
     tips = legs(F, "storm_griffin")
-    F.skin(1500, cell=.0115, dense=lambda P: np.where(P[:, 2] < .12, .7, 0))
+    F.skin(1650, cell=.0115, dense=lambda P: np.where(P[:, 2] < .12, .7, np.where((np.abs(P[:, 0]) > .08) & (P[:, 2] < .50) | (P[:, 1] > .60), .60, 0)))
     F.zone("front", lambda P: .02 + .035 * np.sin(P[:, 2] * 26 + 9 * np.abs(P[:, 0])) - P[:, 1])
     F.zone("talon", lambda P: np.where(P[:, 1] < 0, .33 + .035 * np.cos(P[:, 1] * 46) - P[:, 2], -1))
     F.zone("belly", lambda P: np.where(P[:, 1] > .04, np.minimum(.72 + ragged(P, .02) - P[:, 2], .11 - np.abs(P[:, 0])), -1), "")
@@ -86,7 +86,7 @@ def storm_griffin(true=False):
     for s in (1, -1):
         L_ = "Left" if s > 0 else "Right"
         for y, z, B, L in ((-.01, .56, "LowerArm", .13), (.00, .48, "LowerArm", .12), (-.02, .66, "UpperArm", .15)):  # trousers of an eagle
-            p, n = F.hit((s * .175, y + .4, z), (0, -1, 0))
+            p, n = F.hit((s * .175, y + .22, z), (0, -1, 0))
             tuft(F, p, n, (0, .3, -1), L, .085, .022, FEATHER, L_ + B, lift=.34, shade=.40)
         for y, z, L in ((.62, .66, .12), (.60, .55, .10)):
             p, n = F.hit((s * .165, y + .3, z), (0, -1, 0))

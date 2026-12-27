@@ -184,7 +184,7 @@ def horse(name, look, horn=True, flame=False, stars=False, wing=None):
             b.add(sweep([*pts[:5], c], r[:5] + [(W * .24, .011)], n=6, up=u), col, w, shade=sh + .06 * (i % 2), angle=16, name="tail")
             b.add(sweep([pts[4].lerp(pts[5], .06), pts[5]], [(W * .25, .0115), (.002, .002)], n=6, up=u), HTIP, w, shade=.60, angle=16, name="tail")
         tuft(F, p, n, (0, .70, .55), .15, .120, .045, HAIR, w, lift=.34, shade=.54, name="tail")
-    for y, z, a, L in ((-.42, 1.18, 180, .16), (-.40, 1.14, 150, .15), (-.36, 1.02, 180, .15)):  # hair on the chest
+    for y, z, a, L in () if flame else ((-.42, 1.18, 180, .16), (-.40, 1.14, 150, .15), (-.36, 1.02, 180, .15)):  # hair on the chest
         fur(F, y + .1, z, a, (0, .1, -1), L, .100, HTIP, tilt=1.6, lift=.18, shade=.50)
     # the tail: a fall of hair in two waves
     T = [(0, .62, 1.165), (0, .72, 1.215), (0, .83, 1.200), (0, .92, 1.120), (0, .975, .990), (0, .995, .840), (0, 1.00, .690), (0, 1.03, .550), (0, 1.09, .430)]
