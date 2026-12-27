@@ -324,7 +324,7 @@ if (dataReady) {
     const b = makeBridge();
     b.setData(data);
     const cat = JSON.parse(b.catalog);
-    assert.deepEqual(cat.charIds, data.CHAR_IDS);
+    assert.deepEqual(cat.charIds, [...data.CHAR_IDS, ...data.COMING_IDS]);
     assert.equal(cat.characters.length, data.CHAR_IDS.length);
     assert.equal(cat.achievements.length, data.ACHIEVEMENTS.filter((a) => !data.COMING_IDS.includes(a.char)).length); // a character that is not out yet keeps its own hidden
     assert.equal(cat.beasts.length, cat.beastIds.length);

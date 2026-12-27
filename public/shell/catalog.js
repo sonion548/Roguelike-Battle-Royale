@@ -60,7 +60,7 @@ export function buildCatalog(data) {
     })),
     chests: K.CHEST_TYPES.map((c) => ({ id: c.id, name: c.name, cost: c.cost, open: num(c.open) })),
     boosts: values(data.BOOSTS).map((b) => ({ id: str(b.id), name: str(b.name) })),
-    charIds: ids('CHAR_IDS'),
+    charIds: [...ids('CHAR_IDS'), ...ids('COMING_IDS')], // the same order as in server/game/players.js
     monsterIds: ids('MONSTER_IDS'),
     beastIds: ids('BEAST_IDS'),
     projectileIds: ids('PROJECTILE_IDS'),

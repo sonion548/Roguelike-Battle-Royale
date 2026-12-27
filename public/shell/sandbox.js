@@ -294,6 +294,15 @@ export class Sandbox {
         show({ hud: false });
         this.pose(this.add(KIND.MONSTER, d.MONSTER_IDS.indexOf(this.id), 1.6, 6, { team: -1, yaw: Math.PI + 0.5 }));
         break;
+      case 'beast':
+        show({ hud: false });
+        this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(this.id), 1.2, 5, { yaw: Math.PI + 0.7 }));
+        break;
+      case 'coming': // a character that nobody can pick yet, from in front and from behind, with the animals that have a model
+        show({ hud: false });
+        this.pose(this.add(KIND.PLAYER, d.CHAR_IDS.length + d.COMING_IDS.indexOf(this.id), 0.9, 4.5, { yaw: Math.PI + 0.4 }));
+        ['scrub_hound', 'domehead', 'glass_raptor', 'ember_drake'].forEach((b, i) => this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), [-2.4, -4.6, 2.8, 4.6][i], [5, 7, 4.5, 7][i], { yaw: Math.PI + 0.5 })));
+        break;
       case 'status': {
         show({ hud: false });
         const e = this.id === 'guard' ? this.add(KIND.MONSTER, 0, 1.4, 5, { yaw: Math.PI, team: -1 }) : this.add(KIND.PLAYER, 1, 1.4, 5, { yaw: Math.PI });
@@ -594,6 +603,7 @@ export function listAll(data) {
     Camera: ['lens:tent', 'lens:hut', 'lens:tower', 'lens:oak', 'lens:pine', 'lens:wall', 'lens:body'],
     Characters: of('char', data.CHAR_IDS),
     Monsters: of('monster', data.MONSTER_IDS),
+    Beasts: [...of('beast', data.BEAST_IDS), ...of('coming', data.COMING_IDS)],
     Effects: of('fx', data.FX_IDS),
     Projectiles: of('projectile', data.PROJECTILE_IDS),
     Zones: of('zone', data.ZONE_IDS),
