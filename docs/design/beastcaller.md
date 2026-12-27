@@ -45,14 +45,26 @@ better attack.** One at a time, so that it stays readable; the rage of the other
 
 ## Upgrades: 12 per ability, 96 in all
 
-In every tier one new beast, one lesson (how they behave), one bond (what he and they do for each other). Examples for Point:
+**Where beasts come from (owner's decision, 27 December): attack beasts are upgrades of the left mouse button, support beasts of the right mouse button,
+movement beasts of the third ability.** The fourth ability recruits nobody; its upgrades change what the whole pack does.
 
-| Tier | New beast | Lesson | Bond |
+For the first three abilities every tier has one new beast, one lesson (how they behave) and one bond (what he and they do for each other).
+
+| Tier | Attack beast (left mouse) | Support beast (right mouse) | Movement beast (Shift) |
 |---|---|---|---|
-| Common | Bristle Boar: short charge, knocks back | bites slow | he heals a little from bites |
-| Rare | Twin Adders: small, poison | beasts surround the target instead of queueing | a fallen beast makes the others faster |
-| Epic | Emberhorn (mythical): burning trail | all attack the pointed enemy together | damage he takes gives rage |
-| Legendary | Stormmane (mythical): leaps, lightning at the landing | the row has no order: every click commands two | two true forms at once |
+| Common | Bristle Boar: short charge, knocks back | Moss Toad: heals a little in a small circle | Dust Hare: a second, shorter dash |
+| Rare | Twin Adders: small, poison | Quill Badger: hurts whoever hits the target | Cliff Goat: leaps high, up onto roofs |
+| Epic (mythical) | Emberhorn: burning trail | Dawn Stag: strong heal, removes slows and burns | Mist Heron: glides, unseen while in the air |
+| Legendary (mythical) | Stormmane: leaps, lightning at the landing | Old Mountain: a stone giant, a wall that shots do not pass | Sky Serpent: carries him and teammates beside him far |
+
+Examples of lessons and bonds for the left mouse button:
+
+| Tier | Lesson | Bond |
+|---|---|---|
+| Common | bites slow | he heals a little from bites |
+| Rare | beasts surround the target instead of queueing | a fallen beast makes the others faster |
+| Epic | all attack the pointed enemy together | damage he takes gives rage |
+| Legendary | every click commands two | two true forms at once |
 
 With four upgrades per ability and one Legendary he owns at most the first beast plus four per ability.
 
