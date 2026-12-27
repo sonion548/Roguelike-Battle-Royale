@@ -308,13 +308,21 @@ namespace Game
             }
         }
 
-        public void Tuft(Vector3 foot, float high) // three tongues of fire on one plate, turned towards the eye
+        // Fire breath: how far out (0 to 1), where across (-0.5 to 0.5) and how high each flame stands. Big ones in the middle, small ones between.
+        static readonly Vector3[] Flames =
+        {
+            new Vector3(0.86f, -0.06f, 1.9f), new Vector3(0.62f, 0.26f, 1.55f), new Vector3(0.55f, -0.28f, 1.45f),
+            new Vector3(0.88f, 0.38f, 1.0f), new Vector3(0.86f, -0.4f, 1.05f), new Vector3(0.42f, 0.04f, 0.95f),
+            new Vector3(0.72f, 0.06f, 0.6f), new Vector3(0.3f, -0.12f, 0.5f), new Vector3(0.7f, -0.2f, 0.55f), new Vector3(0.4f, 0.34f, 0.5f),
+        };
+
+        public void Tuft(Vector3 foot, float high, float lean = 0f) // three tongues of fire on one plate, turned towards the eye
         {
             var look = Vector3.ProjectOnPlane(_eye.forward, Vector3.up);
             if (look.sqrMagnitude < 0.01f) look = _eye.up;
             high *= Random.Range(0.75f, 1.25f);
             if (Random.value < 0.5f) look = -look; // the other side of the plate: mirrored
-            _flames.Show(_plate, foot + Vector3.down * high * 0.14f, Quaternion.LookRotation(look), high * 0.7f, high, Color.white, 0.5f);
+            _flames.Show(_plate, foot + Vector3.down * high * 0.14f, Quaternion.AngleAxis(-lean, _eye.forward) * Quaternion.LookRotation(look), high * 0.7f, high, Color.white, 0.5f);
         }
 
         // A finishing blow: two cuts crossed over the victim, always facing the player.
@@ -368,17 +376,15 @@ namespace Game
             var ahead = Quaternion.LookRotation(Vector3.ProjectOnPlane(dir, Vector3.up).sqrMagnitude > 0.01f ? Vector3.ProjectOnPlane(dir, Vector3.up) : _eye.forward);
             _burning.Show(_fan, Ground(p), ahead, range * 0.6f, range, Color.white, 0.5f);
             _solids.Show(_fanRim, Ground(p), ahead, range * 0.6f, range, new Color(1f, 0.55f, 0.04f), 0.5f); // its edge lies over the feet of the flames // the ground that burns, exactly as wide and as far as it hurts
-            for (int i = 0; i < 7; i++) // tongues of fire over the whole width
+            foreach (var f in Flames)
             {
-                var way = ahead * Quaternion.Euler(0f, -15f + i * 5f, 0f) * Vector3.forward;
-                Vector3 start = p + way * range * 0.18f, end = Ground(p) + way * range * 0.98f + Vector3.up * 0.5f;
-                _beams.Show(start, end, Palette.Fire, 0.95f, 0.3f, 0f, 0.2f, true);
-                _beams.Show(start, Vector3.Lerp(start, end, 0.75f), Palette.Gold, 0.45f, 0.24f, 0f, 0.15f, true);
+                var way = ahead * Quaternion.Euler(0f, f.y * 34f, 0f) * Vector3.forward;
+                Tuft(Ground(p) + way * range * f.x, f.z, 22f * Vector3.Dot(way, _eye.right));
             }
-            for (int i = 0; i < 14; i++) // flames all over it, sown evenly like the seeds of a sunflower, higher with the distance
+            for (int i = 0; i < 3; i++) // a short, dense stream out of the hand
             {
-                float far = 0.18f + 0.74f * Mathf.Sqrt((i + 0.5f) / 14f), across = Mathf.Repeat(i * 0.618f, 1f) - 0.5f;
-                Tuft(Ground(p) + ahead * Quaternion.Euler(0f, across * 34f, 0f) * Vector3.forward * range * far, 0.45f + 0.95f * far);
+                var way = ahead * Quaternion.Euler(0f, -7f + i * 7f, 0f) * Vector3.forward;
+                _beams.Show(p, Ground(p) + way * range * 0.5f + Vector3.up * 0.5f, i == 1 ? Palette.Gold : Palette.Fire, i == 1 ? 0.45f : 0.7f, 0.3f, 0f, 0f, true);
             }
             int n = Mathf.CeilToInt((fire ? 9 : 24) * Particles.Density);
             for (int i = 0; i < n; i++)
@@ -408,7 +414,7 @@ namespace Game
             }
             Vector3 a = from - _eye.position, b = to - _eye.position;
             float seen = Vector3.Angle(a, b) * Mathf.Deg2Rad * (a.magnitude + b.magnitude) * 0.5f; // how long the cord looks, in metres
-            Tether(from, to, Mathf.Clamp(Mathf.FloorToInt(seen / 2.1f), 1, 4), c); // never so many that the heads cover each other
+            Tether(from, to, Mathf.Clamp(Mathf.FloorToInt(seen / 1.4f), 2, 5), c); // never so many that the heads cover each other
             for (int i = 0; i < 3; i++) // puffs of dust where it is torn loose
                 _puffs.Show(_card, Ground(from) + Quaternion.Euler(0f, 60f + i * 120f, 0f) * Vector3.forward * 0.55f + Vector3.up * 0.2f, _eye.rotation, 0.3f, 0.75f, new Color(0.80f, 0.68f, 0.48f), 0.5f);
         }
@@ -417,18 +423,20 @@ namespace Game
         {
             var way = (to - from).normalized;
             var bright = Color.Lerp(c, Color.white, 0.55f);
-            _beams.Show(from, to, Color.Lerp(c, Color.black, 0.5f), 0.34f, 0.5f, 0f, 0.25f, false, true); // a cord with a dark rim
-            _beams.Show(from, to - way * 0.05f, Color.Lerp(c, Color.white, 0.3f), 0.18f, 0.5f, 0f, 0.25f, false, true);
-            for (int i = 0; i < heads; i++)
+            var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the front, also when it flies away from the eye
+            var look = Quaternion.LookRotation(_eye.forward, flat.sqrMagnitude > 0.01f ? flat : _eye.up);
+            var end = to - way * 0.35f; // inside the last head
+            _beams.Show(from, end, Color.Lerp(c, Color.black, 0.5f), 0.34f, 0.5f, 0f, 0f, false, true); // a taut cord with a dark rim
+            _beams.Show(from, end, Color.Lerp(c, Color.white, 0.3f), 0.18f, 0.5f, 0f, 0f, false, true);
+            float near = Mathf.Max(1f, Vector3.Distance(_eye.position, from)), far = Mathf.Max(1f, Vector3.Distance(_eye.position, to));
+            for (int i = 1; i <= heads; i++) // the last one sits on the end; the others run up to the next
             {
-                float s = (i + 0.3f) / heads, near = Mathf.Max(1f, Vector3.Distance(_eye.position, from)), far = Mathf.Max(1f, Vector3.Distance(_eye.position, to));
-                float k = s / far / ((1f - s) / near + s / far); // even steps on the screen, not in the world
-                var run = (to - from) * (0.6f / heads); // they run along the cord
-                var tip = Vector3.Lerp(from, to, k) + Vector3.up * (0.25f * Mathf.Sin(k * Mathf.PI));
-var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the front, also when it flies away from the eye
-                var look = Quaternion.LookRotation(_eye.forward, flat.sqrMagnitude > 0.01f ? flat : _eye.up);
-                _solids.Show(_chevron, tip, look, 0.95f, 1.05f, Color.Lerp(c, Color.black, 0.35f), 0.46f, 0f, run); // a dark rim, so that it shows on grass and on snow
-                _solids.Show(_chevron, tip - _eye.forward * 0.05f, look, 0.68f, 0.76f, bright, 0.46f, 0f, run);
+                float s = i / (float)heads, k = s / far / ((1f - s) / near + s / far); // even steps on the screen, not in the world
+                var run = i == heads ? Vector3.zero : (to - from) * (0.3f / heads);
+                float size = i == heads ? 1f : 0.7f;
+                var tip = Vector3.Lerp(from, to, k) - way * 0.3f;
+                _solids.Show(_chevron, tip, look, 0.9f * size, 1.05f * size, Color.Lerp(c, Color.black, 0.5f), 0.5f, 0f, run); // a dark rim, so that it shows on grass and on snow
+                _solids.Show(_chevron, tip - _eye.forward * 0.05f, look, 0.64f * size, 0.76f * size, bright, 0.5f, 0f, run);
             }
         }
 

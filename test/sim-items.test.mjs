@@ -149,6 +149,25 @@ for (const id of ['chipped_mug', 'clay_whale']) {
   assert.deepEqual(ids(), ['glass_raptor']);
   assert.ok(!m.beasts.includes(dog) || dog.dead);
 }
+{ // Matched Pistols: a primary hit can ready the secondary (at most every 2 s), and the secondary hits 20% harder.
+  const [m, me, foe] = duo({ matched_pistols: 1 });
+  foe.hp = foe.maxHp = 1e6;
+  me.cds[1] = 5;
+  me.charges[1] = 0;
+  const primary = () => runHooks(m, me, 'hit', { c: attack(me), tgt: foe, slot: 0, proc: 1, dealt: 10, x: foe.x, y: foe.y, z: foe.z, depth: 0 });
+  primary();
+  assert.equal(me.cds[1], 5, 'no luck, no change');
+  m.rng.chance = () => true;
+  primary();
+  assert.ok(me.cds[1] < 0.05, `ready again, not ${me.cds[1]}`);
+  me.cds[1] = 5;
+  primary();
+  assert.equal(me.cds[1], 5, 'its own pause of 2 s');
+  m.rng.chance = () => false;
+  const before = foe.hp;
+  runHooks(m, me, 'hit', { c: attack(me), tgt: foe, slot: 1, proc: 1, dealt: 100, x: foe.x, y: foe.y, z: foe.z, depth: 0 });
+  assert.ok(near(before - foe.hp, 20, 0.05), `20% more, not ${before - foe.hp}`);
+}
 { // What the HUD shows on an item: counts and pauses, sent only when they change.
   const m = arena(['maren', 'warden'], { items: [{ warm_egg: 1, bent_nail: 1, titan_engine: 1 }] });
   const [me, foe] = m.players;

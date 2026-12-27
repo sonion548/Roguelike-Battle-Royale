@@ -1,0 +1,96 @@
+{
+ "batch": "beastcaller",
+ "round": 34,
+ "items": [
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.1,
+    "hierarchy": 8.4,
+    "style": 8.1,
+    "states": 8.5,
+    "accessibility": 8.2
+   },
+   "benchmark": "Ability icons of a well-reviewed hero roguelike: subject and action readable at 44 px and still at 24 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic34/abilities.png",
+    "own enlargement: /tmp/claude-0/s/089238629380/scratchpad/z34.png (528, 96, 48, 32 and 24 px)"
+   ],
+   "good": "The face is plainly a mole: nose, whiskers and eyes hold even at 32 px, the contrast is strong and the ground is now broken where the paws enter it.",
+   "improve": [
+    "clarity and accessibility: the paws are still two separate tulip-shaped domes beside the body, with claws that are only thin slits; at 24-32 px they become two fists. Join them to the shoulders and draw three broad curved claws that stand out from the palm as shapes of their own.",
+    "style: the head flares over a narrow rectangular trunk with a flat bottom edge, which reads as a mushroom on a post. Widen the body to the width of the head and let a mound of earth cover its lower edge.",
+    "hierarchy: four equal clods arranged symmetrically look like sparkles. Use two or three of different sizes flying away from one paw, or show the tunnel mouth, so that the picture says dig down and not just mole."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.3,
+    "readability": 8.7,
+    "style": 8.1,
+    "performance": 8.6
+   },
+   "benchmark": "Fire breath of a well-reviewed stylised hero game: exact danger area and one connected roaring sheet of flame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic34/fx/cone_fire_18.png",
+    "own enlargement: /tmp/claude-0/s/089238629380/scratchpad/z34.png",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Cone and Tuft, FxMeshes.cs Fan and FanRim, Fx.shader shapes 8 and 10; arc 40 and range 10 in shared/data/characters/cinder.js"
+   ],
+   "good": "The danger area is now unmistakable: a continuous rim that matches the 40 degree arc, on grass, with flames filling the inside.",
+   "improve": [
+    "style: the flames are the same small three-tongue plate about 14 times, each fully outlined, and overlap like roof tiles or fish scales. Use fewer, two or three clearly different sizes, and drop the inner outlines where they overlap.",
+    "impact: nothing connects the staff to the field, and the breath itself is a faint haze above it. Make the stream from the caster dense and opaque for the first 0.15 s and lean the flames 30-40 degrees outwards, so that it blows and does not just stand there.",
+    "style and readability: the rim is a flat ruler-straight ribbon, and fan and rim are one level plate at the caster's ground height (Ground(p)), so on a slope they sink in or float. Tilt the plate to the ground, and fray the rim's inner side with noise."
+   ]
+  },
+  {
+   "id": "effect/pull",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.5,
+    "style": 7.9,
+    "performance": 8.7
+   },
+   "benchmark": "Hook and tether effects of a well-reviewed hero game: direction and both ends understood within a quarter of a second.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic34/fx/pull_18.png",
+    "own enlargement: /tmp/claude-0/s/089238629380/scratchpad/z34.png",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Haul and Tether, FxMeshes.cs Chevron, BeamPool.cs"
+   ],
+   "good": "A solid cord with a dark rim and a large rimmed arrowhead: line and direction are legible on bright grass, and the dust marks where the pull begins.",
+   "improve": [
+    "style: the cord runs on past the arrowhead as a grey stub, and the head lies on it at another angle, like two separate stickers. Lay the head along the cord's direction on screen, centred on it, and let the last head cover the end.",
+    "style and impact: the cord is a flat, evenly coloured ribbon without tension. Give it a twist or stripes that run towards the caster, thin it as it tightens, and end it in a visible grip on the victim.",
+    "readability: at 10 m only one head appears from the usual camera, so the direction hangs on a single mark. Guarantee at least two smaller heads (0.6 m) at this distance."
+   ]
+  },
+  {
+   "id": "system/item-balance",
+   "type": "system",
+   "criteria": {
+    "works": 9.0,
+    "robust": 8.5,
+    "pacing": 8.6,
+    "fairness": 8.1
+   },
+   "benchmark": "Item pools of well-reviewed roguelikes: rarities clearly apart, no must-pick within one rarity, texts exact to the number.",
+   "evidence": [
+    "git diff e069d93 cf3b134 for shared/data/items.js, server/game/items.js, itemsMore.js, itemCharge.js: every changed number compared with its text",
+    "tools/dev/item-duel.mjs: 18 items x 160 duels, all 107 epics and legendaries x 96, seven items again x 320 to 480",
+    "own check of Matched Pistols: secondary deals 1.20x, also together with Glass Cannon",
+    "node --test test/sim-items.test.mjs: passes"
+   ],
+   "good": "All changed texts match the code. The handoff's percentages reproduce within noise (Colossus Heart 82, Titan Engine 81, Matched Pistols 63, Bottled Echo 55), and rarities step up properly: epic 62, legendary 69.",
+   "improve": [
+    "fairness: legendaries still run from about 60 to 82. King's Ransom wins 81% (320 duels), as much as Colossus Heart, yet was neither changed nor mentioned: lower 45% to about 35% or the barrier that grows by itself from 10% to 6%. Take Colossus Heart to 12% health.",
+    "fairness: Astral Twin and Everburning Crown win only 61%, less than the average epic. Astral Twin at 90% power (Bottled Echo, a rare, now gives 75% every second time) and Everburning Crown at 70% per second.",
+    "robust: only one copy is ever measured, although Colossus Heart grows with both stacks and health. Let item-duel.mjs take a stack count and report the margin of error; add a test for the new Matched Pistols rule.",
+    "works: Matched Pistols ends with '2s cooldown' after the 20% damage, though it only limits the readying; move it next to that sentence. Pacing: the values are only known for 1v1 bots, so repeat a sample in battle royale."
+   ]
+  }
+ ]
+}
