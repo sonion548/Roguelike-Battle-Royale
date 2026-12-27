@@ -1,6 +1,6 @@
 # Handoff: everything the next chat needs
 
-Written 26 December 2026. Branch: `claude/adoring-euler-k2oj5f`, which continues `claude/charming-ritchie-m2gdu8` (no pull request; the owner hasn't asked for one).
+Written 26 December 2026. Branch: `claude/nifty-johnson-capqd7`, which continues `claude/adoring-euler-k2oj5f` (no pull request; the owner hasn't asked for one).
 Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (next: line 17, then the critic rounds in C and D, then playtesters).
 
 ## 0. The 250 items (26 December)
@@ -79,7 +79,7 @@ Estimate given to the owner: about 85% of the way to playable, 60% to finished.
 
 ## 3. Setting up a new chat
 
-1. Open this repository on branch `claude/adoring-euler-k2oj5f`.
+1. Open this repository on branch `claude/nifty-johnson-capqd7`.
 2. `tools/dev/setup.sh` for server work. Add `blender`, `audio`, `unity` or `postgres` **only** for a job that needs it.
    The script collects commands that worked one by one in the first chat; it hasn't been run as a whole on a new machine.
 3. Unity needs the owner: `unity auth login` prints a link they open and sign in with, then
@@ -223,13 +223,18 @@ Rules in `server/game/tournament.js`, map `coliseum` in `worldgen.js` (eight pit
 Per stage two powerups and one item; one fight decides, the final takes two wins; whoever is out may watch. Own XP, record and leaderboard (`cup`), no mastery.
 Client: `BracketPanel.cs`, one card with four sizes in the menu. Sandbox: `?debug=hud:cup`, `hud:cup-draft`, `hud:cup-team`. Built and played in the browser (solo and duos, whole tournaments, no errors).
 **In this order:** (1) Unity build: done, version 202612270149, holds both `Hud.cs` fixes.
-(2) Critic of 27 December: done (`tournament-r1`, `items-icons-r7`, `characters-r9`, `loot-monsters-systems-r7`), 9 of 16 passed. Redone, **needs a second grade**: movement check
-(tests with the real browser motor in `test/sim-movecheck.test.mjs`), Tournament rules (more health per stage, fights now about 15 s; XP after a quick honest loss; a dead heat in the final is played again;
-`finalWins` in the `round` message). Being redone: coliseum map, bracket panel, `warden_Slam`, icon `nyx_smoke:2:2`, card spades J.
-(3) Playtesters, asked for by the owner: fresh subagents, one at a time, in the real browser game (`PORT=3200 npm start`, `MODE=cup2 CHAR=kestrel node tools/dev/play.cjs`), different modes and
-characters, Tournament included. Ask them about the big cream flash that fills the screen when an explosion goes off close by. Fix what they find, then give the owner their feedback in plain words.
+(2) Critic of 27 December: done (`tournament-r1`, `items-icons-r7`, `characters-r9`, `loot-monsters-systems-r7`), 9 of 16 passed. The other 7 are redone and **need a second grade by a fresh critic**:
+`system/movement-validation` (tests with the real browser motor: `test/sim-movecheck.test.mjs`, harness `test/net.mjs`), `system/tournament` (health 1.4 + 0.25 per stage, fights about 15 s; XP after a quick
+honest loss; a dead heat in the final is played again), `map/coliseum` (sand, arches, stands, three kinds of pit, `test/sim-coliseum.test.mjs`), `ui/tournament-bracket` (sandbox `hud:cup-final`, `cup-watch`,
+`cup-result`, `cup-draw`), `clip/warden_Slam`, `icon/nyx_smoke:2:2`, `cardart/spades_J`.
+(3) Playtesters of 27 December (one for battle royale, one for 1v1 and Tournament). Fixed: the cream flash (a 5x bright ball in `FxPlayer.Burst`; now a small spark, gone up close and with "Reduce flashes"),
+Blackjack's cards and keys that stayed for the next character, message `fallen` (who beat you, with what, health left), order of messages at the end of a tournament, seconds and keys in the draft,
+storm clock hidden while drafting, way out of the storm in words, list of controls in the settings, 25 gold at the start (was 10), red bar while downed.
+**Not done yet, from their reports, worst first:** three one-time hints in the first match (camp, chest, circle); camps that are still alive marked on the minimap; trees, bushes and teammates that block the
+camera; key labels under the abilities too small, announcements unreadable against clouds; Blackjack's level-up cards too long; result card covers the fight of whoever does not click "Keep watching"; both
+characters and health bars on top while watching a final; an easier first tournament for newcomers; "Really leave?" when already out; red warning areas that climb over bushes; item texts readable later.
 (4) After that the Beastcaller, in a chat of his own. Small leftovers: Cinder's skin at the shoulder blades, spitter's hind feet, a ready sign for Stone Heart, squads end with much gold,
-Kestrel wins a little too often in tournaments, `docs/Hosting guide.docx` names the old branch.
+in solo tournaments of bots Maren and Rivet win most (about 60%), Blackjack and Kestrel least (about 40%); `docs/Hosting guide.docx` names the old branch.
 
 **C. Looks and sound**
 12. Round 7 (`characters-r7`): 34 of 38 passed. Redone since, not graded again: Warlord's Run, Warden's overhead blow (new clip `Slam`, the last entry of
