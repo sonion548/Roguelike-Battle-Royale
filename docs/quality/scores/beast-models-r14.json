@@ -1,0 +1,124 @@
+{
+ "batch": "beast-models",
+ "round": 14,
+ "items": [
+  {
+   "id": "model/dust_hare",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.4,
+    "color": 8.6,
+    "detail": 8.5,
+    "technical": 8.4
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/models.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/check.log"
+   ],
+   "good": "Ears and long white hind feet give the idea at once; the layered back fur, bib and tail burst are rich and readable.",
+   "improve": [
+    "Forelegs: about as long as the hind legs look, so the stance is deer-like; shorten them 10-12% and lower the chest to match.",
+    "Head, side view: large smooth planes on a faceted body; add a cheek plane and one brow facet each side.",
+    "Back view: thighs and lower legs are still bare; 2-3 locks per thigh above the white sock.",
+    "Fur: one lock differs 42 mm between left and right, 9 faces are inside out; mirror and flip them."
+   ]
+  },
+  {
+   "id": "model/river_otter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.2,
+    "color": 8.4,
+    "detail": 8.4,
+    "technical": 8.4
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/models.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/zoom.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/check.log"
+   ],
+   "good": "One low unbroken line from nose to tail; the broad whiskered face with cream cheeks and small fangs is likeable and spirited.",
+   "improve": [
+    "Forelegs, side and quarter view: pinched almost to a point under the elbow, like pegs; make the narrowest part 35-40% thicker and overlap it 3-4 cm into the shoulder.",
+    "Tail: ends in a sharp up-turned spike, reptile-like; keep the root thickness over the first half, blunt the last 15% to a rounded, slightly flat tip.",
+    "Back view: tail root, rump and back are still one dark brown mass; bring the lighter flank brown 4-5 cm further in on both sides of the tail root.",
+    "Trunk, side view: a straight box between the legs; raise the loin 3-4 cm and tuck the belly 2-3 cm before the hind legs.",
+    "Technical: 10 fur faces inside out, two ear faces lie on each other near (-0.09,-0.47,0.51)."
+   ]
+  },
+  {
+   "id": "model/moss_toad",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.6,
+    "color": 8.7,
+    "detail": 8.6,
+    "technical": 8.3
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/models.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/zoom.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/check.log"
+   ],
+   "good": "A round boulder silhouette with a garden on it, unique in the set; heavy-lidded yellow eyes and wide mouth give strong grumpy character.",
+   "improve": [
+    "Moss piece near (-0.10,0.10,0.66) floats; sink it 1-2 cm into the neighbours.",
+    "Back view: the moss runs down as a narrow tongue on a bare rump; 4-5 flat pieces out over the thighs.",
+    "Flanks: the green side is smooth beside the busy back; one more flat facet break and 2-3 smaller warts behind the front stone.",
+    "Coplanar faces: body/paw near (-0.27,0.02,0.03), body/eye near (-0.18,-0.39,0.48), moss/moss near (-0.31,0.12,0.47); move apart 2-3 mm."
+   ]
+  },
+  {
+   "id": "animation/dust_hare",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.5,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/dust_hare_sheet.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/zoom.png"
+   ],
+   "good": "Clear crouch, rise and three separate blows with alternating paws, held long enough to read; the run is a true hop with planted feet, a push, flight and trailing ears.",
+   "improve": [
+    "Attack1 frames 9, 12, 14: the blow lands at belly height; raise the striking paw 10-12 cm, to chest level.",
+    "Attack1 frames 9 and 12 from behind: the body hides most of the blow; move the striking paw 6-8 cm outward and turn the chest 6-8 degrees more.",
+    "Attack1 frames 8-15: hind legs hold one stiff line; bend the knees 8-10 degrees between blows and stretch them on each blow.",
+    "Idle: frames 0-45 are nearly one pose; one ear flick of 20 degrees and a nose lift."
+   ]
+  },
+  {
+   "id": "animation/thistle_hog",
+   "type": "animation",
+   "criteria": {
+    "weight": 8,
+    "readability": 7.6,
+    "timing": 7.5,
+    "polish": 7.6
+   },
+   "benchmark": "polished low-poly creatures of leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/thistle_hog_sheet.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/zoom.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic_out10/shake.png"
+   ],
+   "good": "The leap has real height and the quilled back does face the target; the tips now stay on the quills and the scurrying trot is clean.",
+   "improve": [
+    "Attack1 frames 13-14: about 90 degrees of turn is undone backwards in one frame, from nose on the ground to level. Finish the roll forward through 360 degrees over frames 9-15, or spread the return over at least 3 frames.",
+    "Attack1 frames 9-12: an open C, not a ball; belly bare and head hanging, worst from behind (the player's view). Tuck the head 40-50 degrees more to the belly, hind legs to the chin, rump 30 degrees further round, until the gap is closed.",
+    "Attack1 frames 8-9: from diving to upside down in one frame; start the pitch at frame 6, about 45 degrees at frame 8.",
+    "Attack1 frames 14-18: the shake is one small head tilt at 15-16, with paws still just off the ground; land at 14 with a 3-4 cm squash, then three alternating rolls of 10-12 degrees over frames 15-21.",
+    "Attack1 frames 9-12: the dark neck band shows as a hard collar and the quills lie sparse on bare brown; cover the nape with 4-5 quills, flare the rest 10-15 degrees."
+   ]
+  }
+ ]
+}

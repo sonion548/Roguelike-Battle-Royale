@@ -6,7 +6,7 @@ from small import LEGS, legs, feet, nose, lips, round_ear, moved
 
 LEGS |= {
     "dust_hare": dict(fore=(.60, .92, -.040, -.14), hind=(.80, 1.22, .000, .29)),
-    "river_otter": dict(fore=(.42, .98, -.024, -.24), hind=(.46, 1.02, -.020, .26)),
+    "river_otter": dict(fore=(.42, 1.34, -.022, -.24), hind=(.46, 1.02, -.020, .26)),
     "thistle_hog": dict(fore=(.34, 1.05, -.018, -.17), hind=(.36, 1.05, -.012, .17)),
     "moss_toad": dict(fore=(.50, 1.25, .060, -.18), hind=(.52, 1.45, .110, .17)),
 }
@@ -92,13 +92,13 @@ def river_otter(true=False):
     """The one idea: a long slide. One smooth line from the flat head to the thick rudder of a tail, wet and shiny dark above, cream below."""
     COAT, DARK, PALE = "dirt", "bark_dark", "cloth_cream"
     F = Flesh("river_otter")
-    F.mass([(0, .38, .245, .092, .098), (0, .24, .280, .112, .120), (0, .04, .290, .130, .130), (0, -.18, .285, .114, .122), (0, -.28, .310, .108, .110)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .05, 5)
+    F.mass([(0, .38, .245, .092, .098), (0, .24, .308, .112, .108), (0, .04, .298, .128, .128), (0, -.18, .285, .114, .122), (0, -.28, .310, .108, .110)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .05, 5)
     F.mass([(0, -.28, .320, .102, .106), (0, -.39, .385, .090, .092), (0, -.45, .420, .086, .084)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
-    F.mass([(0, .38, .240, .090, .082), (0, .54, .190, .078, .056), (0, .72, .165, .062, .036), (0, .86, .185, .044, .022), (0, .93, .210, .020, .012)], ["Hips", "Tail1", "Tail1", "Tail2", "Tail2"], .04)
+    F.mass([(0, .38, .240, .090, .082), (0, .54, .195, .088, .072), (0, .70, .175, .080, .050), (0, .84, .185, .066, .032), (0, .90, .200, .054, .024)], ["Hips", "Tail1", "Tail1", "Tail2", "Tail2"], .04)
     tips = legs(F, "river_otter")
     F.skin(1100, cell=.0080, dense=lambda P: np.where(P[:, 2] < .06, .6, 0))
     F.zone("pale", lambda P: np.where(P[:, 1] < .42, row(P, [-.50, -.36, -.24, .0, .20, .42], [.42, .36, .270, .225, .220, .20]) + .008 * np.sin(P[:, 1] * 40) - P[:, 2], -1) - np.where(P[:, 2] < .19, 9 * np.maximum(0, np.abs(P[:, 0]) - .075), 0))
-    F.zone("dark", lambda P: np.maximum(np.where(P[:, 1] < .5, P[:, 2] - row(P, [-.45, -.28, .04, .24, .42], [.49, .385, .375, .385, .335]) + .022 * np.abs((P[:, 1] * 9) % 1 - .5) * 2, -1), P[:, 1] - .70))
+    F.zone("dark", lambda P: np.maximum(np.where(P[:, 1] < .5, P[:, 2] - row(P, [-.45, -.28, .04, .24, .42], [.49, .385, .385, .400, .345]) + .022 * np.abs((P[:, 1] * 9) % 1 - .5) * 2, -1), P[:, 1] - .70))
     F.put({"": COAT, "pale": PALE, "dark": DARK}, shade={"": .60, "pale": .46, "dark": .52}, angle=17, grad=("z", -.08, .08))
     b = F.b
     feet(b, tips)
@@ -172,6 +172,8 @@ def thistle_hog(true=False):
             q = math.radians(a)
             L = .150 * (1.12 - .28 * a / 90) * (1.08 if (i + j) % 3 else .90) * float(np.interp(y, [-.23, -.05, .2, .25], [.80, 1.05, 1.0, .85]))
             fur(F, y, .225 - .03 * max(0, y - .15) / .1, a, (.62 * S(q), .55 + .7 * (y + .2), .55 * C(q) - 2.0 * max(0, y - .16)), L, .066, LEAF if (i + j) % 2 else "moss", r=.4, T=.017, lift=.62 if a < 70 else .42, tip="cloth_cream", cut=.52, shade=.44 + .06 * (j % 2))
+    for y, a, l in ((-.215, 0, .10), (-.225, 26, .10), (-.225, 52, .095), (-.215, 76, .08)):  # nape and shoulders
+        fur(F, y, .215, a, (.45 * S(math.radians(a)), .8, .35 * C(math.radians(a))), l, .058, "moss" if a in (0, 52) else LEAF, r=.4, T=.016, lift=.45, tip="cloth_cream", cut=.52, shade=.48)
     for x, z, L in ((-.105, .265, .11), (-.05, .285, .12), (0, .290, .12), (.05, .285, .12), (.105, .265, .11), (-.085, .205, .09), (-.03, .215, .10), (.03, .215, .10), (.085, .205, .09)):  # rump
         p, n = F.hit((x, 1, z), (0, -1, 0))
         tuft(F, p, n, (x * 4, .5, -1), L, .062, .016, LEAF if z > .25 else "moss", F.weight(p), lift=.42, tip="cloth_cream", cut=.52, shade=.46)
