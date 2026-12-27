@@ -1,7 +1,7 @@
 # Handoff: everything the next chat needs
 
-Written 27 December 2026. Branch: `claude/dazzling-wright-jiytpa`, which continues `claude/keen-fermat-m5z4w0` (no pull request; the owner hasn't asked for one). A new chat may start on an older branch: if a section named here is missing, merge the newest `claude/` branch first.
-Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (now: Beastcaller step 4, the models).
+Written 27 December 2026. Branch: `claude/tender-franklin-w9vh5r`, which continues `claude/dazzling-wright-jiytpa` (no pull request; the owner hasn't asked for one). A new chat may start on an older branch: if a section named here is missing, merge the newest `claude/` branch first.
+Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What is left** (the Beastcaller is playable; what is open about him stands there).
 
 ## 0. The 250 items (26 December)
 
@@ -70,7 +70,7 @@ The owner wanted far more than 100 items: there are 250 (70 common, 75 rare, 62 
 | Accounts, database, matchmaking | works with Postgres | fixes from the critic (section 8) |
 | Character, monster and card models | made, faces rebuilt | 48 redos, most of them animations, half done |
 | Props, chests, deployables | made | 14 models to redo |
-| Unity client | all seven characters playable in the browser | polish |
+| Unity client | all eight characters playable in the browser | polish |
 | Icons and models | all 250 items, all 672 upgrades (own full-colour icon each), all 45 cards | a critic for the last 14 redrawn pictures (section 0) and the 45 cards |
 | Sounds | first set in `unity/Assets/Audio`, Blackjack's too | a listening check |
 | Deployment | container tested with 0.2 core and 512 MB | the owner's first real deploy |
@@ -218,7 +218,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 10. **Bots**: done, they use all 56 abilities about as often as the cooldowns allow. A different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
 11. Duel resets: done, with a check in `sim-rules`.
 
-**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`; owner agreed Stampede as fourth ability and that most upgrades are beasts. **Steps 1 to 3 of 5 (animals, the 8 abilities, bots, 96 upgrades, achievements, balance) are done on the server; nobody can pick him yet (`COMING_IDS`). Now: step 4, the models.**
+**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`. **He is finished as far as a player can see and can be picked (`CHAR_IDS`, eight characters now): 8 abilities, 96 upgrades with icons, 42 beasts, True Form (mastery), row of beasts in the HUD, sounds, bots.** What is still open stands under "Beastcaller: open" below.
 Owner's wishes, 27 December: normal animals in the low tiers, dragons, dinosaurs and mythical creatures in the high ones; the first models were rejected twice. The Ember Drake (`tools/blender/beasts/hero.py`) is the look
 the owner likes; marked by a very strict critic five times (6.6, 7.2, 7.9, 8.16, 8.20: `beast-models-r1` to `r5`; pass is 8.5). **Then the owner gave their own list (27 December): improve, do not rebuild; a loyal, spirited, slightly fierce pet, not a boss.**
 Done: shoulders, thighs, waist, bigger paws and head, open eyes, shorter fangs, thick wing roots, plates that lie on the body, one row of spikes, dark back and light belly, orange glow ONLY on chest, spine and tail tip, no strap. Size unchanged (1.89 high, 2.93 long, 2.82 wide).
@@ -233,12 +233,16 @@ Every other hero and monster has a skeleton too; things that do not bend (weapon
 **Owner, 27 December: when the Beastcaller and his beasts are finished, keep finding work yourself (play tests, better attack effects, more items, anything useful); no need to stop after each job.**
 **All 42 beasts have a model, a skeleton and 9 movements and are in the browser build (27 December).** All of them were seen standing in the real game with `?debug=herd:0` to `herd:4` (nine per page, server `tools/dev/coming.mjs`).
 Each was graded for model and movement separately by a fresh, very strict critic (`docs/quality/scores/beast-models-r*.json`, `node tools/quality/gate.mjs beast-models`; pass 8.5). Every item passed or was redone; see the newest file for the last grades.
-Where they are: `hero.py` drake, `saurs.py`/`wild.py`/`small.py`/`low.py`/`mythic.py`/`winged.py`/`heavy.py`/`tall.py`/`special.py`/`great.py`; all movements in `pets.py`; `zoo.py` lists them. Clips run at 30 frames a second.
+Where they are (`tools/blender/beasts/`): `zoo.py` lists every beast and its file; all movements in `pets.py`. Clips run at 30 frames a second.
 **Death:** everyone sinks or falls and really lies on the ground. `LYING` at the end of `pets.py` says for each beast how far legs fold in, the body comes down and the tail drops. Horns and manes still reach a little into the ground (aurochs about 30 cm of a horn).
 **Not checked:** beasts in a real match (sliding feet, change from one movement to the next, frame rate with many of them); only pictures were graded. Small animals slide a little at full speed because the game speeds a run up at most 2.4 times.
 **Sculta (formerly Forma) was looked at, 27 December: not worth it.** By its own page it has no skeletons or animation and needs Blender for FBX.
-**Play him before he is out:** `PORT=3200 node tools/dev/coming.mjs`, then `PORT=3200 CHAR=beastcaller node tools/dev/play.cjs <prefix> 60 0 6`. Runs without errors; his ability icons are still stand-ins.
-**Left in step 4:** the 9 true forms, hawk, eagle and bone shots, the den, icons for 96 upgrades and 8 abilities, sounds. The critic's rules for all beasts stand at the top of `tools/blender/beasts/parts.py`; pets look loyal, not like bosses.
+**Play him by itself:** `PORT=3200 node tools/dev/coming.mjs`, then `PORT=3200 CHAR=beastcaller node tools/dev/play.cjs <prefix> 60 0 6`. **See his things at once:** `?debug=hunt:0` to `hunt:2` (plain beasts beside true forms, his shots, the den, the row of beasts).
+**Beastcaller: how it works.** Row of beasts: `UI/BeastRow.cs`, message `pack`. The mouse wheel picks the next beast, F is his special. Shots and den: `tools/blender/characters/hunt.py`. Upgrade icons are traced from the beast models by `tools/blender/beasts/icons.py`.
+True Form: `BEAST_RULES.truth` in `shared/data/beasts.js`, `enrage` in `server/game/beasts.js`, look in `ActorView.cs`. Echo Bell makes the Stampede turn and run once more, and plants a second, weaker den.
+Duels against bots of equal skill (60 matches each, health 156): wins 85% against Kestrel, 78% Maren, 67% Blackjack, 52% Rivet, 42% Cinder, 38% Nyx, 23% Warden; 55% on average.
+**Beastcaller: open.** The design wanted a separate model for each true form; now it is the same model, 1.4 times as big, glowing like embers. Nobody has listened to his sounds. The mouse wheel and True Form were not tried in a real match by a person. He is too strong against Kestrel and Maren and too weak against Warden.
+The gate now rounds an average to six decimals, because 8.5 was calculated as 8.499999999999998 and failed; no grade was changed.
 Step 3 graded (`kits-beastcaller-r2`, `tournament-r4`): 98 of 109 passed, coliseum 8.80. **Redone, need a fresh grade:** Wild Aurochs, Caravan, Sun Manticore (den), Herd, Walking Den, Dust Hare (ride and burrow), Digging Together, Striped Skunk (lick),
 Storm Eagle. **Not redone:** `icon/nyx_smoke:2:2` (8.00: the boot reads as a mug). **Known, not fixed:** Moonlit Den and No One Stays Behind do little for a caller with only the hawk.
 **Tournament** (owner's decision, 27 December: a mode of its own, 8 or more, also for teams): `cup` = 16 players, `cup2`/`cup3`/`cup4` = 8 teams of 2, 3, 4.

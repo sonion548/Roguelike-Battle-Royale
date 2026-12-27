@@ -3,7 +3,7 @@
 A roguelike battle royale that runs in the browser. About 50 players, most of them bots, land on an island with monster camps and
 chests, pick powerups as they level up, and fight until one team is left. Solo, duo, trio, squad, a round-based 1v1 and knock-out tournaments.
 
-**State:** in development. All seven characters are playable in the browser.
+**State:** in development. All eight characters are playable in the browser.
 `HANDOFF.md` lists what is done and what is left.
 
 ## Play on your own computer

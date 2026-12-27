@@ -85,7 +85,7 @@ With four upgrades per ability and one Legendary he owns at most the first beast
    - Measured, 50 players, 5 callers with 4 hounds: server tick +3%, his own snapshot 1.0 to 1.4 KB.
    - Rage (True Form) is not in the messages yet: add it to `pack` together with the mastery.
 2. **Done 27 December.** The 8 abilities (`server/game/beastKit.js`), bots that use all of them, balance against the other seven. Tests `test/sim-beastcaller.test.mjs`.
-   - He is in `COMING_IDS` (`ids.js`), not in `CHAR_IDS`: the simulation, the lab and the tests know him, but menus, accounts, bots of real matches and the browser do not. After step 5 the name moves over.
+   - (Until step 5; he is in `CHAR_IDS` since 27 December.) He was in `COMING_IDS` (`ids.js`): the simulation, the lab and the tests know him, but menus, accounts, bots of real matches and the browser do not. After step 5 the name moves over.
    - Decided on the way: a click also throws a bone (25%), so the button always does something. An ability brings its first animal along (`pack` in the data): Hawk Whistle has no hound, Burrow has a
      Loam Digger instead of the elk. That makes **28** animals for step 4 (8 per type, hound, Mossback, elk, digger) and a hawk that is only a flying shot.
    - When the last guard or mount has fallen, its button waits until one is back; the ordinary cooldown shows the seconds. Nobody can recall a guard at work or a mount with a rider.
