@@ -283,6 +283,11 @@ namespace Game
                     var from = e.Position + new Vector3(Mathf.Cos(around) * wide, 0.1f, Mathf.Sin(around) * wide);
                     var up = new Vector3(-Mathf.Sin(around) * 0.3f, 1f, Mathf.Cos(around) * 0.3f);
                     if (close) Match.Fx.Tongue(from, from + up * Random.Range(0.35f, 0.8f));
+                    if (close && i % 2 == 0) // and some on its back
+                    {
+                        var back = e.Position + Quaternion.Euler(0f, _bodyYaw, 0f) * new Vector3(Random.Range(-0.15f, 0.15f), 0.86f, Random.Range(-0.45f, 0.25f)) * _height;
+                        Match.Fx.Tongue(back, back + Vector3.up * Random.Range(0.3f, 0.6f));
+                    }
                     if (i == 0) Match.Fx.Particles.Emit(Puff.Spark, from, up * 3f, Palette.Gold, 0.12f, 0.7f);
                 }
                 _pulse -= Mathf.Max(0.06f, dt);

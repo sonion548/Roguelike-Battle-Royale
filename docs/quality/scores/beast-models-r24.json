@@ -1,0 +1,25 @@
+{
+ "batch": "beast-models",
+ "round": 24,
+ "items": [
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "benchmark": "Creature attacks of a commercial stylised action game: the weapon points at the prey in the frame that hits.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/sting.png (attack frames 9, 11, 12, 14; timing judged from these stills only)"
+   ],
+   "good": "In the hit the sting is ahead of the snout and points at the prey; high wind-up, deep crouch, two frames of contact.",
+   "improve": [
+    "polish: the tail still sags in a dip over the rump in frame 11; make it one even arc.",
+    "polish: frame 14 is almost the wind-up pose again; bring the tail back later than the body, over 4-5 frames."
+   ]
+  }
+ ]
+}

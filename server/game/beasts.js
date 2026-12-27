@@ -734,7 +734,7 @@ export function sendPack(m, p) {
   const list = k.members;
   const msg = {
     t: 'pack', beasts: list.map((b) => b.id), units: list.map((b) => (b.unit ? b.unit.id : 0)), hp: list.map((b) => (b.unit ? Math.max(1, Math.ceil(b.unit.hp)) : 0)), maxHp: list.map((b) => (b.unit ? b.unit.maxHp : 0)),
-    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), rage: p.mastery && p.charId === 'beastcaller' ? list.map((b) => (b.unit && isTrue(b.unit) ? 20 + Math.max(1, Math.ceil(b.unit.trueT)) : Math.floor(b.rage * 20))) : [], light: q ? list.indexOf(q) : -1, stay: k.stay,
+    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), rage: p.mastery && p.charId === 'beastcaller' ? list.map((b) => (b.unit && isTrue(b.unit) ? 20 + Math.max(1, Math.ceil(b.unit.trueT)) : Math.floor(b.rage * 20))) : [], light: q && p.charId === 'beastcaller' ? list.indexOf(q) : -1, stay: k.stay,
   };
   const key = JSON.stringify(msg);
   if (key === k.sent) return;

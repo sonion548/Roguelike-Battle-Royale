@@ -105,6 +105,8 @@ namespace Game
         float _waited;
 
         // `idle`: the pointer is free and nothing is open, so a click is needed.
+        public void Quiet() => _announcer.Clear();
+
         public void Tick(float dt, bool active, bool idle, bool scores, bool covered)
         {
             _bracket.Tick(dt, scores, covered); // first: what would lie behind it is hidden
@@ -345,6 +347,14 @@ namespace Game
             _below.text = text;
             _below.AddToClassList("shown");
             _belowLeft = 4.5f;
+        }
+
+        // The result card says the same again, so nothing may stand behind it.
+        public void Clear()
+        {
+            _big.RemoveFromClassList("shown");
+            _below.RemoveFromClassList("shown");
+            _bigLeft = _belowLeft = 0f;
         }
 
         public void Hide(bool hidden, bool draft, bool dead)

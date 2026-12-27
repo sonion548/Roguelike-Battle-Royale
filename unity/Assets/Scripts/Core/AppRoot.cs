@@ -398,6 +398,7 @@ namespace Game
             if (_resultIn >= 0f || _resultShown) return;
             _resultShown = true;
             controls.Release();
+            _hud.Quiet();
             _ui.ShowDialog("results");
         }
 

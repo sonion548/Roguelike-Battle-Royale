@@ -209,13 +209,16 @@ namespace Game
                     {
                         var side = Random.insideUnitCircle * (r * 0.85f);
                         var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * Random.Range(0.15f, 0.5f);
-                        P.Emit(i % 3 == 0 ? Puff.Smoke : Puff.Wisp, at, new Vector3(side.x * 0.4f, Random.Range(0.2f, 0.7f), side.y * 0.4f), i % 3 == 0 ? new Color(0.26f, 0.10f, 0.38f, 0.8f) : Palette.Alpha(Color.Lerp(Bile, c, Random.value * 0.2f), 0.95f), 1.1f + r * 0.35f, Random.Range(0.7f, 1.1f));
+                        P.Emit(i % 3 == 0 ? Puff.Smoke : Puff.Wisp, at, new Vector3(side.x * 0.4f, Random.Range(0.2f, 0.7f), side.y * 0.4f), i % 3 == 0 ? new Color(0.36f, 0.13f, 0.56f, 0.75f) : Palette.Alpha(Color.Lerp(Bile, c, Random.value * 0.2f), 0.95f), 1.1f + r * 0.35f, Random.Range(0.7f, 1.1f));
                     }
                     for (int i = 0; i < 7; i++) // bubbles that swell and burst: the hard edge that the clouds do not have
                     {
                         var side = Random.insideUnitCircle * (r * 0.8f);
                         float big = Random.Range(0.2f, 0.38f) * (0.7f + r * 0.2f);
-                        _orbs.Show(_ball, Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * big * 0.6f, Quaternion.identity, big * 0.2f, big, Palette.Alpha(i % 3 == 0 ? new Color(0.45f, 0.24f, 0.62f) : c, 0.95f), Random.Range(0.35f, 0.75f));
+                        float life = Random.Range(0.35f, 0.75f);
+                        var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * big * 0.9f;
+                        _orbs.Show(_ball, at, Quaternion.identity, big * 0.2f, big, Palette.Alpha(i % 3 == 0 ? new Color(0.55f, 0.26f, 0.80f) : c, 0.95f), life);
+                        _orbs.Show(_ball, at + (_eye.up * 0.42f - _eye.right * 0.38f - _eye.forward * 0.75f) * big, Quaternion.identity, 0f, big * 0.24f, Color.white, life * 0.9f); // the light on it
                     }
                     P.Burst(Puff.Spark, p, n / 2, r * 1.6f + 2f, r * 0.2f, c, 0.12f, 0.6f, 5f); // drops
                     break;
@@ -275,6 +278,7 @@ namespace Game
         {
             float wide = (to - from).magnitude * 0.75f;
             _beams.Show(from, to, Palette.Fire, wide, 0.55f, 0f, 0f, true);
+            _beams.Show(from, Vector3.Lerp(from, to, 0.8f), Palette.Ember, wide * 0.75f, 0.5f, 0f, 0f, true); // (twice, so that the middle is not see-through)
             _beams.Show(from, Vector3.Lerp(from, to, 0.6f), Palette.Gold, wide * 0.5f, 0.45f, 0f, 0f, true);
         }
 
@@ -313,11 +317,16 @@ namespace Game
                 var look = Quaternion.LookRotation(dir);
                 for (int i = 0; i < 3; i++)
                     _slashes.Show(_gustMesh, Ground(p), look, range * (0.40f - 0.12f * i), range * (1f - 0.24f * i), Palette.Alpha(Color.Lerp(c, Palette.Frost, 0.35f), 0.9f - 0.2f * i), 0.34f + 0.05f * i, 0f);
-                for (int i = 0; i < 34; i++)
+                for (int i = 0; i < 9; i++) // tapered streaks run along with it
                 {
-                    var way = Quaternion.AngleAxis(Random.Range(-36f, 36f), Vector3.up) * dir;
-                    Particles.Emit(i % 2 == 0 ? Puff.Spark : Puff.Smoke, Ground(p) + way * Random.Range(0.8f, 2.5f) + Vector3.up * Random.Range(0.1f, 0.9f), way * (range * Random.Range(1.2f, 2.8f)),
-                        i % 2 == 0 ? Color.white : Palette.Alpha(Palette.Dust, 0.6f), i % 2 == 0 ? 0.14f : 0.95f, 0.4f);
+                    var way = Quaternion.AngleAxis(-34f + i * 8.5f + Random.Range(-3f, 3f), Vector3.up) * dir;
+                    var start = Ground(p) + way * range * Random.Range(0.12f, 0.4f) + Vector3.up * Random.Range(0.2f, 1.1f);
+                    _beams.Show(start, start + way * range * Random.Range(0.25f, 0.45f), Color.Lerp(c, Color.white, 0.6f), 0.16f, 0.3f, 0f, 0f, true);
+                }
+                for (int i = 0; i < 12; i++) // puffs of dust, thrown up one by one
+                {
+                    var way = Quaternion.AngleAxis(-36f + i * 6.5f, Vector3.up) * dir;
+                    Particles.Emit(Puff.Smoke, Ground(p) + way * range * (0.25f + 0.13f * (i % 4)) + Vector3.up * 0.15f, way * (range * 0.8f) + Vector3.up * 0.8f, Palette.Alpha(Palette.Dust, 0.75f), 0.65f, 0.5f);
                 }
                 return;
             }

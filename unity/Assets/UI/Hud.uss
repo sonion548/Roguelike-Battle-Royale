@@ -260,7 +260,7 @@
 .beast.true-form { --fill: rgb(38, 51, 58); --edge: #FF8A2A; }
 .beast-icon { position: absolute; left: 3px; right: 3px; top: 14px; height: 46px; }
 .beast.away .beast-icon { opacity: 0.6; }
-.beast-back { position: absolute; left: 0; right: 0; top: 20px; -unity-text-align: middle-center; font-size: 27px; color: #FFFFFF; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); -unity-text-outline-width: 2px; -unity-text-outline-color: #0F1A20; }
+.beast-back { position: absolute; left: -5px; top: -7px; width: 32px; height: 32px; margin: 0; padding: 0; border-radius: 16px; border-width: 2px; border-color: #F1E7D2; background-color: #0F1A20; -unity-text-align: middle-center; font-size: 21px; color: #FFFFFF; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); }
 .beast-order { position: absolute; left: 2px; right: 10px; top: 1px; height: 17px; -unity-text-align: middle-left; font-size: 14px; margin: 0; padding: 0 0 0 5px; color: #F1E7D2; -unity-font-definition: url("Fonts/Barlow-Bold.ttf"); }
 .small .beast-order { font-size: 13px; }
 .beast-time { position: absolute; right: -7px; top: -9px; width: 26px; height: 26px; margin: 0; padding: 0; border-radius: 13px; -unity-text-align: middle-center; font-size: 17px; color: #0F1A20; background-color: #FF8A2A; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); }

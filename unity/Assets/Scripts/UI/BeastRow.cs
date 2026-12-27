@@ -107,6 +107,7 @@ namespace Game
             if (s == t.Shown) return;
             t.Shown = s;
             t.Back.text = s > 0 ? s.ToString() : "";
+            t.Back.style.display = s > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
     }
 }

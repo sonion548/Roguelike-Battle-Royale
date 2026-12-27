@@ -1,0 +1,523 @@
+{
+ "batch": "beastcaller",
+ "round": 24,
+ "items": [
+  {
+   "id": "icon/beastcaller_burrow:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.4,
+    "style": 8.6,
+    "states": 8.6,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "A reared, curved otter with pale belly on a wave: named at once.",
+   "improve": [
+    "hierarchy: the shovel badge touches the wave; move it 3% down and right.",
+    "style: the wave is a dome like a cushion; let one crest curl over at the end."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.8,
+    "hierarchy": 8.8,
+    "style": 8.6,
+    "states": 8.7,
+    "accessibility": 8.8
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Fills the tile, clear head, tail and paws, water tells the river.",
+   "improve": [
+    "style: the wave has a flat base like a cushion; curl one crest and break the lower edge."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.5,
+    "style": 8.4,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Two snakes in two colours in one shared coil; both necks now belong to it.",
+   "improve": [
+    "accessibility: the hawk overlaps the coil; separate it by 3 px.",
+    "style: the coil is smoother than the faceted heads; add scale facets."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.8,
+    "hierarchy": 8.8,
+    "style": 8.3,
+    "states": 8.6,
+    "accessibility": 8.7
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Strong two-headed silhouette, readable at 44 px.",
+   "improve": [
+    "style: the violet neck still shows a small cut end left of the coil; cover it.",
+    "style: facet the coil like the heads."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.4,
+    "style": 7.8,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Winged woman with talons and a den: understandable.",
+   "improve": [
+    "style: the doll face is stiff: frontal mask, black block eyes, red bar for a mouth; draw an open screaming mouth, slanted eyes and hair blown to one side.",
+    "hierarchy: the wings are short and hidden behind the hair; spread them 25% wider and raise the talons in front of the body."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.6,
+    "style": 7.8,
+    "states": 8.7,
+    "accessibility": 8.6
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Fills the tile, wings and talons are visible at 44 px.",
+   "improve": [
+    "style: at full size it is a stiff frontal doll with a helmet of hair, block eyes and a red bar as mouth; give it a screaming open mouth, slanted eyes and hair blown to one side.",
+    "style: symmetrical flat blue slabs as wings; taper the feathers and tilt the body 15 degrees into a dive."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.1,
+    "hierarchy": 8.3,
+    "style": 7.8,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "The light wing is visible at 44 px now.",
+   "improve": [
+    "style: the wing is five round petals on a blue knob, a flower or shell glued to the flank; use one swept wing with 5-6 pointed, overlapping feathers that shorten towards the shoulder.",
+    "clarity: a thin blue spike (the far wing seen edge-on) stands behind the head like a misplaced horn; remove it or replace it by a second light wing."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.5,
+    "style": 7.7,
+    "states": 8.7,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Good head and mane, light wing.",
+   "improve": [
+    "style: five round petals on a blue knob read as a flower or shell, not a wing; draw one swept wing with pointed overlapping feathers.",
+    "clarity: the spike behind the head looks like a horn in the wrong place; remove it or make it a real far wing. A short comet trail would explain the name."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_shelter:3:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.5,
+    "style": 8.6,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Bear, hound and drop are three whole, separate shapes.",
+   "improve": [
+    "clarity: the drop belongs to nobody; put it between the two and lead a thin red stream to each.",
+    "accessibility: the hound is a brown tangle at 44 px; lighten its muzzle and enlarge it 15%."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:1:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.9,
+    "hierarchy": 8.2,
+    "style": 7.8,
+    "states": 8.6,
+    "accessibility": 8.1
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Light wings, violet bodies.",
+   "improve": [
+    "clarity: the two small starlings sit exactly on the wing tips of the big one, so it is one creature with three heads; move them away until 4 px of plate show between the birds.",
+    "style: the wings are two straight planks in a V; bend and taper them and vary the wing beat of each bird."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:1:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.4,
+    "style": 7.8,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Light wings carry at 44 px.",
+   "improve": [
+    "clarity: the small birds are merged with the wing tips of the big one: a three-headed bird, not a cloud; separate them, better five small birds in an arc.",
+    "style: plank wings in a stiff V, the same three times; bend, taper and vary them."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.3,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8.0
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Clean cloud and bolt; the bolt no longer hides the snouts.",
+   "improve": [
+    "accessibility: at 44 px the hog is a brown lump under a brown cap and the aurochs a grey smudge; enlarge both heads 20%, shrink the cloud, lighten both snouts.",
+    "hierarchy: the bolt still covers the horn of the aurochs and joins both beasts to one mass; leave a 4 px gap between the heads."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:4:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.3,
+    "hierarchy": 8.2,
+    "style": 8.2,
+    "states": 8.6,
+    "accessibility": 8.3
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Whole animal: beak, yellow forelegs, haunch, tail.",
+   "improve": [
+    "clarity: the far wing is seen edge-on and is a lance on the back; turn it to show its surface.",
+    "clarity: nothing says storm; add one yellow bolt or a charged wing edge."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point:4:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.6,
+    "style": 8.2,
+    "states": 8.7,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Lion hindquarters and tail are visible, whole beast inside the tile.",
+   "improve": [
+    "clarity: the far wing is edge-on, a thin lance growing from the back; turn it 40 degrees so that it is a second wing.",
+    "clarity: nothing says storm; add a yellow bolt or a charged wing edge."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.2,
+    "style": 8.0,
+    "states": 8.6,
+    "accessibility": 7.9
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Glossy drips are there, the snout is lighter.",
+   "improve": [
+    "clarity: the mud is one smooth dome with an even rim, so it is a helmet or chocolate icing; break it into uneven splats on brow, cheek and snout and let the ears stick out.",
+    "accessibility: brown on brown; make the mud near-black green-brown and the hide pinkish. Remove the plank at the left of the neck."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.1,
+    "hierarchy": 8.6,
+    "style": 8.0,
+    "states": 8.7,
+    "accessibility": 8.2
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Eyes, tusks and snout are clear at full size.",
+   "improve": [
+    "clarity: the smooth dome with evenly spaced drips is a helmet or icing on a cake; use irregular splats that follow the head, with both ears free.",
+    "style: a square plank still sticks out at the left behind the neck; remove it. Separate mud and hide in hue, not only in brightness."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:1:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.6,
+    "style": 8.6,
+    "states": 8.6,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Heavy boar head with light tusks, the hawk stands apart from it.",
+   "improve": [
+    "accessibility: give the hawk a cream underside, it is still brown beside brown."
+   ]
+  },
+  {
+   "id": "icon/item_drakes_oath",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.8,
+    "style": 8.6,
+    "states": 8.7,
+    "accessibility": 9.0
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/redone_icons.png (112 and 44 px, enlarged 2.5x and 3.4x)"
+   ],
+   "good": "Bold, clean, legendary colours; claw marks on a seal.",
+   "improve": [
+    "clarity: rosette and ribbons say prize medal and the smooth yellow marks could be flames or bananas; give the seal an irregular wax rim and the marks torn, ragged ends."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.8,
+    "hierarchy": 8.8,
+    "style": 8.5,
+    "states": 8.6,
+    "accessibility": 8.8
+   },
+   "benchmark": "Ability icons of a commercial hero game: one bold shape that names the action at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/abilities.png (enlarged 2x and reduced to 44 px)"
+   ],
+   "good": "Unmistakable bird of prey: hooked beak, spread wings, tail.",
+   "improve": [
+    "style: the breast is as wide as the wings are deep; narrow the body 10%."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_lick",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.2,
+    "style": 8.0,
+    "states": 8.5,
+    "accessibility": 8.2
+   },
+   "benchmark": "Ability icons of a commercial hero game: one bold shape that names the action at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/abilities.png (enlarged 2x and reduced to 44 px)"
+   ],
+   "good": "Wolf head, tongue and healing cross are recognisable.",
+   "improve": [
+    "clarity: the paw is three balls on a bar, bread rolls on a plate, and the tongue hangs above it; draw a tilted paw with a leg entering from the edge and let the tongue lie on it.",
+    "style: the head is a flat wedge without nose or fur; add a nose notch and two cheek tufts, and drop one of the three separate parts."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.5,
+    "style": 8.2,
+    "states": 8.5,
+    "accessibility": 8.3
+   },
+   "benchmark": "Ability icons of a commercial hero game: one bold shape that names the action at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/abilities.png (enlarged 2x and reduced to 44 px)"
+   ],
+   "good": "Tilted claws, flying clods and a hole.",
+   "improve": [
+    "clarity: the arm is a plain rounded plank and the claws point up, away from the hole, so it is a hand rising out of the ground; turn the paw over so that the claws dig into the earth.",
+    "style: the left claw hangs beside the paw; set all three on the toe line at equal distance."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.7,
+    "style": 8.6,
+    "states": 8.5,
+    "accessibility": 8.6
+   },
+   "benchmark": "Ability icons of a commercial hero game: one bold shape that names the action at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/abilities.png (enlarged 2x and reduced to 44 px)"
+   ],
+   "good": "Rib arch with open entrance and a small horned skull: a den, also at 44 px.",
+   "improve": [
+    "clarity: add a ground line so that the arch does not stand like a gate."
+   ]
+  },
+  {
+   "id": "effect/cone_blades",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.5,
+    "style": 8.0,
+    "performance": 9.0
+   },
+   "benchmark": "Area effects of a commercial stylised action game: shape, reach and element are clear in one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/fx/cone_18.png (enlarged 2.5x)",
+    "unity/Assets/Scripts/Fx/FxMeshes.cs Gust, FxPlayer.cs:315 (performance judged from the code only)"
+   ],
+   "good": "Three walls of air growing with distance show direction and reach; dust is visible.",
+   "improve": [
+    "style: the white dashes are hard, exactly horizontal rectangles that do not follow the fan; replace them by tapered streaks along the direction of the gust.",
+    "style: the dust is one flat tan patch with a square lower edge; use 6-8 separate rolling puffs just behind each front, and throw up a few grass blades."
+   ]
+  },
+  {
+   "id": "effect/poison_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.4,
+    "readability": 8.6,
+    "style": 7.9,
+    "performance": 8.8
+   },
+   "benchmark": "Area effects of a commercial stylised action game: shape, reach and element are clear in one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/fx/poison_burst_18.png (enlarged 2.5x)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs:205 (performance judged from the code only)"
+   ],
+   "good": "Violet against lime, a clear edge on the ground: seen at once on grass.",
+   "improve": [
+    "style: the bubbles are flat discs of one colour that melt together; add a darker rim and a white highlight and burst them into droplets.",
+    "style: the cloud behind is a near-black smear, more soot than poison; lift it to a saturated violet and give the puffs a lighter upper edge."
+   ]
+  },
+  {
+   "id": "effect/true_form",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.1,
+    "readability": 8.5,
+    "style": 8.2,
+    "performance": 8.5
+   },
+   "benchmark": "Empowered state of a commercial hero game: the creature itself visibly burns with power.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/row/hunt_0_18.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/row/hunt_2_18.png (software renderer, few frames a second)",
+    "unity/Assets/Scripts/Entities/ActorView.cs:264-296 (performance judged from the code only)"
+   ],
+   "good": "Pointed flames and a ring at the feet mark which beast it is.",
+   "improve": [
+    "impact: only two or three pale flames per beast, on the ring and away from the body, and the glowing edge does not show in the stills; add 3-4 flames that stay on back and shoulders and a clearly visible ember edge.",
+    "style: the flames are see-through orange leaves without a visible bright core, and the ring is a hairline lost in the grass; make the core opaque yellow and the ring twice as thick."
+   ]
+  },
+  {
+   "id": "ui/beast_row",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.7,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8.0
+   },
+   "benchmark": "Pet and squad bars of commercial hero games: who, how healthy and which order in half a second.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/row/hunt_0_18.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic24/row/hunt_2_18.png (row enlarged 2.8x)"
+   ],
+   "good": "Portraits change with the beast, orders are named, rage and health are apart.",
+   "improve": [
+    "accessibility: the aurochs on the Call card is still a dim grey smudge although it is the one to press; show it at full brightness with a light outline and dim only what cannot be used.",
+    "accessibility: the return countdown is an outline figure on a pale portrait, lost on lynx and griffin; use a solid white figure 30% larger on a dark disc. The order words are about 9 px high and touch the ears; put a dark strip behind them."
+   ]
+  }
+ ]
+}
