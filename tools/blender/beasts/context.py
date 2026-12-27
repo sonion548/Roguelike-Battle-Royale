@@ -8,7 +8,7 @@ import bpy
 import stage
 import kit
 from palette import C
-from hero import TRIAL
+from zoo import TRIAL
 
 a = sys.argv[1:]
 opt = dict(q.split("=") for q in a if "=" in q)

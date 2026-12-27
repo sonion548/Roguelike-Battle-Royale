@@ -99,7 +99,7 @@ With four upgrades per ability and one Legendary he owns at most the first beast
 3. **Done 27 December.** 96 upgrades, a test for each (`test/sim-beastcaller-upgrades.test.mjs`), combinations, four achievements. Critic: 97 of 107 passed; the 9 upgrades under 8.5 and the bugs found were redone
    (not graded again yet). Balance with upgrades, 200 matches against each of the seven: 50% of matches on average; Warden 20%, Kestrel 77% are the edges. Measured before the critic's changes and the new names, not since.
    - Not built: **mastery** (rage, True Form). It belongs to steps 4 and 5.
-4. **Under way.** The first two attempts at the animals were thrown away (owner: they look terrible). The style target is now the Ember Drake in `tools/blender/beasts/hero.py`: chunky, hard facets, layered plates with a
+4. **Under way.** The first two attempts at the animals were thrown away (owner: they look terrible). The style target is now the Ember Drake in `tools/blender/beasts/hero.py` (building blocks: `parts.py`; list: `zoo.py`): chunky, hard facets, layered plates with a
    bright edge, glow, like the heroes. `flesh.py` melts muscles into one closed skin; `look.py out.png <name>` renders it. `gaits.py` (clips) and `sheet.py` still belong to the deleted first draft and must be adapted.
    Models: him, 42 beasts, a hawk and a bone as shots, the den, true forms for the 9 attack beasts; clips; icons for 96 upgrades and 8 abilities; portrait; sounds.
 5. HUD: row of beasts with health and rage. Critic for every item.

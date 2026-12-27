@@ -204,3 +204,59 @@ def vent(F, y, z, d, u, L, w, hot, dark):
         b = F.b
         b.add(drop(hull([q + u * L * .5 * k, q - u * L * .5 * k, q + t * w * kw - u * L * .22 * k, q - t * w * kw - u * L * .30 * k, q + n * .008, q - n * .02]), n, -.3), c, F.weight(p), shade=.45, angle=12, ao=0 if c == hot else 1,
               occlude=c != hot, name="glow")
+
+
+def tuft(F, p, n, d, L, W, T, color, w, lift=.35, shade=.45, tip=None, n_=4):
+    """A lock of fur: broad at the root, one bend, a point that stands off by lift * L. tip = colour of the outer half."""
+    p, n = V(p), V(n).normalized()
+    d = (V(d) - n * V(d).dot(n)).normalized()
+    a, m, e = p - d * W * .3 - n * T * .5, p + d * L * .48 + n * L * lift * .35, p + d * L + n * L * lift
+    k = dict(angle=14, name="fur")
+    if tip:
+        F.b.add(sweep([a, m], [(W * .5, T), (W * .40, T * .72)], n=n_, up=tuple(n)), color, w, shade=shade, **k)
+        F.b.add(sweep([m - (m - a) * .02, e], [(W * .40, T * .72), (.001, .001)], n=n_, up=tuple(n)), tip, w, shade=shade, **k)
+    else:
+        F.b.add(sweep([a, m, e], [(W * .5, T), (W * .40, T * .72), (.001, .001)], n=n_, up=tuple(n)), color, w, shade=shade, **k)
+
+
+def fur(F, y, z, a, d, L, W, color, r=.6, tilt=0.0, T=.022, **k):
+    """A lock on the body at height angle a (0 = back, 90 = left side); both sides unless a is 0."""
+    for s in ((1,) if abs(a) < 1 else (1, -1)):
+        q = math.radians(a) * s
+        o = V((S(q), tilt * C(q), C(q))).normalized()
+        p, n = F.hit(V((0, y, z)) + o * r, -o)
+        tuft(F, p, n, (s * d[0], d[1], d[2]), L, W, T, color, F.weight(p), **k)
+
+
+def leg(F, side_bones, pts, melt=(.05, .025)):
+    """A leg out of (x, y, z, w, h) points: hip/shoulder, thigh, knee | knee, shin, heel | heel, foot. side_bones: body, upper, lower, foot."""
+    body, up, low, foot = side_bones
+    a, b, c = pts
+    F.mass(a, [{body: .55, up: .45}, up, {up: .5, low: .5}], melt[0])
+    F.mass(b, [low, low, {low: .5, foot: .5}], melt[1])
+    F.mass(c, foot, melt[1])
+
+
+def toes(F, x, y, z, bone, r, L, angles=(-24, 0, 24), gap=.005):
+    """Separate toes; gives back their tips for the claws."""
+    out = []
+    for a in angles:
+        d = V((S(math.radians(a)), -C(math.radians(a)), 0))
+        o, t = V((x, y, z)) + d * r, V((x, y, r * .95)) + d * (L if abs(a) < 13 else L * .92)
+        F.mass([(*o, r * 1.15, r * 1.35), (*(o.lerp(t, .55) + V((0, 0, r * .25))), r * 1.05, r * 1.2), (*t, r * .92, r * .95)], bone, gap)
+        out.append((t, d))
+    return out
+
+
+def paint(F, a, z, w, color, n=4, bow=0.0, side=1, lift=.004, shade=.5):
+    """A stroke of paint on the skin from a to z (points (y, z) beside the animal), pointed at both ends."""
+    A, Z = V((0, *a)), V((0, *z))
+    d = Z - A
+    t = V((0, -d.z, d.y)).normalized()
+
+    def fn(u, v):
+        o = A + d * u + t * (bow * 4 * u * (1 - u) + (v - .5) * w * min(1, .25 + 3 * min(u, 1 - u)))
+        p, nn = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
+        return p + nn * lift
+    m = fn(.5, .5)
+    F.b.add(kit.patch(fn, n, 1, .003, 0, out=(side, 0, 0), back=False), color, F.weight(m), shade=shade, angle=30, name="paint")

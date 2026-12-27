@@ -147,4 +147,3 @@ def head(b, true):
         b.add(kit.lathe([(.062, -.020), (.076, 0), (.062, .020)], 6).xf(kit.frame((s * a.x, a.y, a.z), (s * c.x, c.y, c.z))), GOLD, "Head", shade=.5, angle=16, name="horn")
 
 
-TRIAL = dict(ember_drake=ember_drake)
