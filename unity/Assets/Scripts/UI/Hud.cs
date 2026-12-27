@@ -51,7 +51,7 @@ namespace Game
             _team = new TeamPanel(_root, run, context.Catalog);
             _duel = new DuelHeader(_root, run);
 
-            _spectate = Ui.Panel(_root, "spectate");
+            _spectate = Ui.Panel(_root, run.Context.Mode.br ? "spectate" : "spectate below-score");
             _spectateNote = Ui.Text(_spectate, "", "text muted");
             _spectateName = Ui.Text(_spectate, "", "h2");
             _spectateHint = Ui.Text(_spectate, "", "text small muted");
@@ -86,7 +86,7 @@ namespace Game
         }
 
         // `idle`: the pointer is free and nothing is open, so a click is needed.
-        public void Tick(float dt, bool active, bool idle, bool scores)
+        public void Tick(float dt, bool active, bool idle, bool scores, bool covered)
         {
             _click.Show(idle);
             var me = _run.Me;
@@ -111,7 +111,7 @@ namespace Game
             _cards.Tick(dt, _context.Controls, active);
             _root.Toggle("drafting", _cards.IsDraft || _foe.Drafting);
             _scores.Tick(scores && !cup);
-            _bracket.Tick(scores);
+            _bracket.Tick(dt, scores, covered);
 
             _hurt = Mathf.MoveTowards(_hurt, 0f, dt * 2.2f);
             float health = me[MeField.MaxHp] > 0f ? me[MeField.Hp] / me[MeField.MaxHp] : 1f;
@@ -366,9 +366,9 @@ namespace Game
                 _left.Show(playing);
                 _right.Show(playing);
                 if (playing) _foeName.text = BracketPanel.TeamName(_run.Context, m.foeTeam);
-                _phase.text = m.phase == "pick" && playing ? $"{m.stage}: draft" : m.stage;
+                _phase.text = m.stage;
                 _goal.text = (m.phase == "wait" || !playing) && m.fights > 0 ? m.fights == 1 ? "1 fight still going" : $"{m.fights} fights still going" :
-                    m.toWin > 1 ? $"First to {m.toWin}" : playing ? "Lose and you are out" : "";
+                    m.phase == "pick" && playing ? "Draft" : m.toWin > 1 ? $"First to {m.toWin}" : playing ? "Lose and you are out" : "";
                 return;
             }
             _phase.text = m.phase == "pick" ? $"Round {m.n}: draft" : m.phase == "end" ? "Round over" : $"Round {m.n}";

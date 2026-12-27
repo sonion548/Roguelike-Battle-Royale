@@ -67,11 +67,16 @@ namespace Game
             return best == null ? "" : context.Mode.teamSize > 1 ? $"Team {best.name}" : best.name;
         }
 
-        public void Tick(bool asked)
+        const float VerdictTime = 1.8f; // "You are through" stands alone first
+        float _between;
+
+        // `covered`: a dialog such as the result card is open.
+        public void Tick(float dt, bool asked, bool covered)
         {
             var r = _run.Round;
             bool between = r != null && (r.phase == "end" || r.phase == "wait") && _run.Offer == null;
-            _root.Show(_teams > 0 && r != null && (asked || between));
+            _between = between ? _between + dt : 0f;
+            _root.Show(_teams > 0 && r != null && !covered && (asked || _between > VerdictTime));
         }
     }
 }

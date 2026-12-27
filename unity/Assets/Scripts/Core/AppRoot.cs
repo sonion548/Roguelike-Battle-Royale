@@ -383,7 +383,7 @@ namespace Game
             bool active = controls.Captured && !_ui.HasDialog;
             _run.Tick(dt, active);
             if (_debug.Distance > 0f) _run.Camera.DistanceGoal = _debug.Distance;
-            _hud.Tick(dt, active, !active && !draft && !_ui.HasDialog && !_debug.Active, controls.Scores || _debug.Scores);
+            _hud.Tick(dt, active, !active && !draft && !_ui.HasDialog && !_debug.Active, controls.Scores || _debug.Scores, _ui.HasDialog);
 
             if (_resultIn < 0f) return;
             _resultIn -= dt;
