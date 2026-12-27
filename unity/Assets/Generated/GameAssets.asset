@@ -35,6 +35,27 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: loam_digger
+    prefab: {fileID: 1913598087932684578, guid: 890e73ef65de62329ad187073d5a06a1, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: long_elk
+    prefab: {fileID: 5267578425894677107, guid: 29c21817ef72ea2a3ab317b85ef8a27f, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: mossback
+    prefab: {fileID: 6945377229567140410, guid: 49f120cd3c9aba5e5b0fdaf209922bd4, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: scrub_hound
     prefab: {fileID: 5494441755312542821, guid: ab84d8ebfdcf6c4a3ad1486c6c4271d3, type: 3}
     mesh: {fileID: 0}
