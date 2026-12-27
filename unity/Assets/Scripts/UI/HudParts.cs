@@ -171,6 +171,7 @@ namespace Game
         readonly Catalog _catalog;
         readonly Dictionary<string, (CutPanel tile, Bar bar)> _tiles = new Dictionary<string, (CutPanel, Bar)>();
         readonly HashSet<string> _waiting = new HashSet<string>();
+        readonly Dictionary<string, int> _counted = new Dictionary<string, int>();
 
         public ItemStrip(VisualElement parent, Catalog catalog)
         {
@@ -205,27 +206,35 @@ namespace Game
             float past = Time.time - run.ChargeAt;
             for (int i = 0; i < c.ids.Length && !run.Watching; i++)
             {
-                if (!_tiles.TryGetValue(c.ids[i], out var t)) continue;
+                string id = c.ids[i];
+                if (!_tiles.TryGetValue(id, out var t)) continue;
                 bool counts = c.of[i] > 0;
                 float left = c.left[i] - past;
                 if (!counts && left <= 0f) continue;
-                _waiting.Add(c.ids[i]);
+                _waiting.Add(id);
                 t.bar.Set(counts ? (float)c.n[i] / c.of[i] : 1f - left / Mathf.Max(0.1f, c.full[i]));
                 t.tile.Toggle("resting", !counts);
                 t.bar.Toggle("counts", counts);
+                if (!counts) continue;
+                if (_counted.TryGetValue(id, out int before) && c.n[i] < before) Jump(t.tile); // the count was full and starts again
+                _counted[id] = c.n[i];
             }
             foreach (var t in _tiles)
             {
                 bool on = _waiting.Contains(t.Key);
-                if (!on && t.Value.tile.ClassListContains("resting")) // ready again: it jumps up for a moment
-                {
-                    var tile = t.Value.tile;
-                    tile.AddToClassList("ready");
-                    tile.schedule.Execute(() => tile.RemoveFromClassList("ready")).StartingIn(260);
-                }
                 t.Value.bar.Show(on);
-                if (!on) t.Value.tile.Toggle("resting", false);
+                if (on) continue;
+                bool waited = t.Value.tile.ClassListContains("resting") | _counted.Remove(t.Key);
+                t.Value.tile.Toggle("resting", false);
+                if (waited && !run.Watching) Jump(t.Value.tile);
             }
+        }
+
+        // It is ready, or has just done its work.
+        static void Jump(VisualElement tile)
+        {
+            tile.AddToClassList("ready");
+            tile.schedule.Execute(() => tile.RemoveFromClassList("ready")).StartingIn(260);
         }
     }
 

@@ -157,12 +157,12 @@ for (const id of ['chipped_mug', 'clay_whale']) {
   const got = [];
   m.sendTo = (p, msg) => p === me && msg.t === 'charge' && got.push(msg);
   sendCharge(m, me);
-  assert.equal(got.length, 0, 'nothing to say yet');
+  assert.deepEqual([got.length, got[0].ids, got[0].n], [1, ['warm_egg'], [0]], 'the egg waits from the start');
   for (let i = 0; i < 3; i++) hit(m, attack(me), foe, 0.1, foe.x, foe.y + 1, foe.z, 1);
   hurt(m, foe, me, 10, direct());
   sendCharge(m, me);
   sendCharge(m, me);
-  assert.equal(got.length, 1);
+  assert.equal(got.length, 2);
   const at = (id) => { const i = got.at(-1).ids.indexOf(id); return i < 0 ? null : ['left', 'full', 'n', 'of'].map((k) => got.at(-1)[k][i]); };
   assert.deepEqual([at('warm_egg'), at('bent_nail'), at('titan_engine')], [[0, 0, 3, 25], [0, 0, 3, 8], [3, 3, 0, 0]]);
   run(m, 3.2);

@@ -70,10 +70,10 @@ Shader "Game/Fx"
                     // Ground on fire: clear at both sides and at the front, torn in between.
                     float side = min(i.uv.x, 1.0 - i.uv.x) * i.uv.y * 2.0, front = 1.0 - i.uv.y;
                     half n = GameNoise(i.positionWS.xz * 2.2) * 0.6 + GameNoise(i.positionWS.xz * 5.3) * 0.4;
-                    half rim = max(smoothstep(0.075, 0.045, side), smoothstep(0.10 + 0.05 * n, 0.07 + 0.05 * n, front)) * smoothstep(0.05, 0.3, i.uv.y);
+                    half rim = max(smoothstep(0.015 + 0.07 * n * n, 0.05 * n * n, side), smoothstep(0.02 + 0.22 * n * n, 0.16 * n * n, front)) * smoothstep(0.05, 0.3, i.uv.y);
                     half hot = smoothstep(0.35, 0.65, n + 0.35 * i.uv.y - 0.15);
                     half3 rgb = lerp(half3(0.62, 0.10, 0.02), half3(1.0, 0.40, 0.04), hot);
-                    rgb = lerp(rgb, half3(1.0, 0.72, 0.14), rim);
+                    rgb = lerp(rgb, lerp(half3(1.0, 0.45, 0.05), half3(1.0, 0.74, 0.16), hot), rim);
                     return half4(rgb * _Boost, i.color.a * max(rim * 0.95, smoothstep(0.0, 0.3, i.uv.y) * (0.45 + 0.35 * hot)));
                 }
                 else if (_Shape > 8.5)
@@ -90,9 +90,9 @@ Shader "Game/Fx"
                         if (in_ > best) { best = in_; lit = d.y * 0.2 - d.x * 0.08 + q.y * 1.1; }
                     }
                     half fray = GameNoise(i.uv * 9.0 + seed * 3.0) * 0.6 + GameNoise(i.uv * 19.0 - seed) * 0.4;
-                    half gone = best - fray * (0.42 + 0.7 * (1.0 - i.color.a));
+                    half gone = best - fray * (0.26 + 0.7 * (1.0 - i.color.a));
                     half step1 = smoothstep(-0.35, 0.15, lit + (fray - 0.5) * 0.3), step2 = smoothstep(0.30, 0.75, lit + (fray - 0.5) * 0.3);
-                    half3 rgb = i.color.rgb * _Boost * (0.55 + 0.27 * step1 + 0.36 * step2);
+                    half3 rgb = i.color.rgb * _Boost * (0.52 + 0.30 * step1 + 0.50 * step2);
                     return half4(rgb, smoothstep(0.0, 0.05, gone) * saturate(i.color.a * 4.0) * 0.96);
                 }
                 else if (_Shape > 7.5)
@@ -109,7 +109,7 @@ Shader "Game/Fx"
                     }
                     half3 rgb = lerp(half3(0.86, 0.14, 0.03), half3(1.0, 0.42, 0.04), smoothstep(0.24, 0.30, best));
                     rgb = lerp(rgb, half3(1.0, 0.74, 0.16), smoothstep(0.70, 0.76, best));
-                    return half4(rgb * _Boost, smoothstep(0.02, 0.08, best - (GameNoise(float2(x * 6.0, seed)) * 0.5 + 0.1) * saturate(1.0 - y * 5.0)) * saturate(i.color.a * 3.0));
+                    return half4(rgb * _Boost, smoothstep(0.02, 0.08, best - (GameNoise(float2(x * 6.0, seed)) * 0.5 + 0.1) * saturate(1.0 - y * 5.0)) * smoothstep(0.0, 0.2, y) * saturate(i.color.a * 3.0));
                 }
                 else if (_Shape > 6.5)
                 {

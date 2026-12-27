@@ -19,7 +19,7 @@ namespace Game
         readonly BeamPool _beams;
         readonly TelegraphPool _telegraphs;
         readonly IEffectRenderer _authored;
-        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan, _chevron;
+        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan, _chevron, _cross, _shield;
         readonly WorldData _world;
         readonly AudioDirector _audio;
         readonly CameraShake _shake;
@@ -43,12 +43,14 @@ namespace Game
             _plate = FxMeshes.Plate(0f);
             _fan = FxMeshes.Fan(40f);
             _chevron = FxMeshes.Chevron();
+            _cross = FxMeshes.Cross();
+            _shield = FxMeshes.Shield();
             _card = FxMeshes.Plate(-0.5f);
             _marks = new ShapePool(assets.fxBlend, 6f, 1f, "Marks", parent);
             _rings = new ShapePool(assets.fxBlend, 1f, 1.8f, "Rings", parent);
             _flames = new ShapePool(assets.fxBlend, 8f, 1.12f, "Flames", parent);
-            _burning = new ShapePool(assets.fxBlend, 10f, 1.15f, "Burning ground", parent);
-            _solids = new ShapePool(assets.fxBlend, 3f, 1f, "Solids", parent);
+            _burning = new ShapePool(assets.fxBlend, 10f, 1.15f, "Burning ground", parent) { Queue = -1 };
+            _solids = new ShapePool(assets.fxBlend, 3f, 1.25f, "Solids", parent);
             _puffs = new ShapePool(assets.fxBlend, 9f, 1.25f, "Puffs", parent);
             _orbs = new ShapePool(assets.fxBlend, 5f, 1.3f, "Orbs", parent);
             _slashes = new ShapePool(assets.fxBlend, 7f, 1.5f, "Slashes", parent);
@@ -84,7 +86,7 @@ namespace Game
                 case FxShape.Line: Beam(from, to, Mathf.Clamp(size, 0.08f, 0.8f), def.Color); break;
                 case FxShape.Lightning: Lightning(from, to, def.Color); break;
                 case FxShape.Trail: Streak(from, to, def.Color); break;
-                case FxShape.Aura: Aura(at, def.Color); break;
+                case FxShape.Aura: Aura(at, def.Color, id == "heal" ? _cross : id == "buff" ? _chevron : id == "barrier" || id == "block" ? _shield : null); break;
                 case FxShape.Pillar: Pillar(from, def.Color); break;
                 case FxShape.Dust: Particles.Skirt(Ground(from), 12, 3.5f, 0.4f, Palette.Alpha(def.Color, 0.5f), 0.9f, 0.7f); break;
                 case FxShape.Telegraph: _telegraphs.Show(TelegraphShape.Circle, to, Vector3.forward, r, 0f, seconds); break;
@@ -215,7 +217,7 @@ namespace Game
                 case Element.Poison:
                     Mark(p, r, new Color(0.17f, 0.10f, 0.22f, 0.85f), 3f);
                     Ring(p, r * 0.35f, r, new Color(0.50f, 0.20f, 0.80f), 0.7f);
-                    int puffs = Mathf.Clamp(Mathf.RoundToInt(10 * P.Density), 5, 10);
+                    int puffs = Mathf.Clamp(Mathf.RoundToInt(12 * P.Density), 6, 12);
                     for (int i = 0; i < puffs; i++) // violet all round, bright green in the middle, where one stands up highest
                     {
                         bool inside = i >= puffs * 0.6f, plume = i == puffs - 1;
@@ -399,7 +401,7 @@ namespace Game
                 }
                 return;
             }
-            Tether(from, to, Mathf.Clamp(Mathf.RoundToInt(line.magnitude / 2.5f), 2, 4), c);
+            Tether(from, to, Mathf.Clamp(Mathf.RoundToInt(line.magnitude / 2.5f), 2, 3), c);
             Particles.Skirt(Ground(from), 6, 2.4f, 0.3f, Palette.Alpha(Palette.Dust, 0.6f), 0.5f, 0.5f);
         }
 
@@ -407,16 +409,18 @@ namespace Game
         {
             var way = (to - from).normalized;
             var bright = Color.Lerp(c, Color.white, 0.55f);
-            _beams.Show(from, to, c, 0.7f, 0.45f, 0f, 0.25f, true);
+            _beams.Show(from, to, Color.Lerp(c, Color.black, 0.3f), 1.2f, 0.5f, 0f, 0.25f, true);
+            _beams.Show(from, to, Color.Lerp(c, Color.white, 0.15f), 0.8f, 0.48f, 0f, 0.25f, true);
             _beams.Show(from, to, bright, 0.24f, 0.36f, 0f, 0.25f, true);
             for (int i = 0; i < heads; i++)
             {
-                float k = (i + 0.8f) / heads;
+                float k = (i + 0.35f) / heads;
+                var run = (to - from) * (0.6f / heads); // they run along the cord
                 var tip = Vector3.Lerp(from, to, k) + Vector3.up * (0.25f * Mathf.Sin(k * Mathf.PI));
 var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the front, also when it flies away from the eye
                 var look = Quaternion.LookRotation(_eye.forward, flat.sqrMagnitude > 0.01f ? flat : _eye.up);
-                _solids.Show(_chevron, tip, look, 1.15f, 0.95f, Color.Lerp(c, Color.black, 0.35f), 0.3f + 0.14f * k); // a dark rim, so that it shows on grass and on snow
-                _solids.Show(_chevron, tip - _eye.forward * 0.05f, look, 0.85f, 0.7f, bright, 0.3f + 0.14f * k);
+                _solids.Show(_chevron, tip, look, 0.95f, 1.05f, Color.Lerp(c, Color.black, 0.35f), 0.46f, 0f, run); // a dark rim, so that it shows on grass and on snow
+                _solids.Show(_chevron, tip - _eye.forward * 0.05f, look, 0.68f, 0.76f, bright, 0.46f, 0f, run);
             }
         }
 
@@ -444,10 +448,19 @@ var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the fr
             Particles.Skirt(Ground(from), 6, 2.5f, 0.2f, Palette.Alpha(Palette.Dust, 0.4f), 0.6f, 0.5f);
         }
 
-        void Aura(Vector3 p, Color c)
+        // Something good happens to somebody. `sign` rises round them and says what: plus signs heal, shields protect, arrowheads make stronger.
+        void Aura(Vector3 p, Color c, Mesh sign)
         {
             Ring(p, 0.4f, 1.5f, c, 0.4f);
-            int n = Mathf.CeilToInt(12 * Particles.Density);
+            for (int i = 0; i < 4 && sign != null; i++)
+            {
+                float turn = 0.6f + i * 1.571f, size = i % 2 == 0 ? 0.42f : 0.32f, life = 0.7f + 0.12f * i;
+                var at = p + (_eye.right * Mathf.Sin(turn) + Vector3.ProjectOnPlane(_eye.forward, Vector3.up) * Mathf.Cos(turn)) * 0.85f + Vector3.up * (0.5f + 0.3f * (i % 3));
+                var up = Vector3.up * (1.3f + 0.2f * i);
+                _solids.Show(sign, at, _eye.rotation, size * 0.7f, size * 1.35f, Color.Lerp(c, Color.black, 0.6f), life, 0f, up);
+                _solids.Show(sign, at - _eye.forward * 0.05f, _eye.rotation, size * 0.45f, size, Color.Lerp(c, Color.white, 0.12f), life, 0f, up);
+            }
+            int n = Mathf.CeilToInt((sign != null ? 6 : 12) * Particles.Density);
             for (int i = 0; i < n; i++)
             {
                 float a = i / (float)n * Mathf.PI * 2f;
@@ -460,7 +473,7 @@ var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the fr
         {
             _beams.Show(p, p + Vector3.up * 9f, Palette.Alpha(c, 0.7f), 1.8f, 0.7f);
             _beams.Show(p, p + Vector3.up * 9f, Palette.Alpha(Color.white, 0.6f), 0.5f, 0.5f);
-            Aura(p, c);
+            Aura(p, c, null);
             Ring(p, 0.5f, 3f, c, 0.6f);
         }
 

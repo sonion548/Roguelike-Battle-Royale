@@ -18,6 +18,7 @@ namespace Game
             public Color Color;
             public float Age, Life, From, To, Spin;
             public Quaternion Rotation;
+            public Vector3 At, Move;
         }
 
         readonly Material _source;
@@ -25,6 +26,7 @@ namespace Game
         readonly List<Item> _live = new List<Item>();
         readonly Stack<Item> _free = new Stack<Item>();
         readonly float _shape, _boost;
+        public int Queue; // added to the render queue: -1 lies under the others
 
         public ShapePool(Material source, float shape, float boost, string name, Transform parent)
         {
@@ -35,12 +37,13 @@ namespace Game
             _parent.SetParent(parent, false);
         }
 
-        // Grows from scale `from` to `to` while fading out; `spin` degrees are turned on the way.
-        public void Show(Mesh mesh, Vector3 position, Quaternion rotation, float from, float to, Color color, float life, float spin = 0f)
+        // Grows from scale `from` to `to` while fading out; `spin` degrees are turned and `move` metres are gone on the way.
+        public void Show(Mesh mesh, Vector3 position, Quaternion rotation, float from, float to, Color color, float life, float spin = 0f, Vector3 move = default)
         {
             var i = _free.Count > 0 ? _free.Pop() : Create();
             i.Filter.sharedMesh = mesh;
-            i.Transform.position = position;
+            i.At = position;
+            i.Move = move;
             i.Rotation = rotation;
             i.Spin = spin;
             i.Color = color;
@@ -60,6 +63,7 @@ namespace Game
             var i = new Item { Transform = go.transform, Filter = go.AddComponent<MeshFilter>(), Renderer = go.AddComponent<MeshRenderer>() };
             i.Material = new Material(_source);
             i.Material.SetFloat("_Shape", _shape);
+            i.Material.renderQueue = _source.renderQueue + Queue;
             i.Material.SetFloat("_Boost", _boost);
             i.Renderer.sharedMaterial = i.Material;
             i.Renderer.shadowCastingMode = ShadowCastingMode.Off;
@@ -88,6 +92,7 @@ namespace Game
         static void Apply(Item i)
         {
             float t = i.Age / i.Life, k = Ease.OutCubic(t);
+            i.Transform.position = i.At + i.Move * k;
             i.Transform.localScale = Vector3.one * Mathf.Lerp(i.From, i.To, k);
             i.Transform.rotation = i.Spin == 0f ? i.Rotation : i.Rotation * Quaternion.AngleAxis(i.Spin * (k - 0.5f), Vector3.up);
             i.Material.SetColor(ColorId, Palette.Alpha(i.Color, i.Color.a * (1f - t * t)));

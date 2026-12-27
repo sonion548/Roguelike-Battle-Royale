@@ -1,0 +1,191 @@
+{
+ "batch": "beastcaller",
+ "round": 30,
+ "items": [
+  {
+   "id": "icon/beastcaller_stampede:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.6,
+    "hierarchy": 8.4,
+    "style": 8.0,
+    "states": 8.4,
+    "accessibility": 8.1
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "A bent leg coming down between two strong bolts: there is movement and force now.",
+   "improve": [
+    "clarity: the foot reads as a muddy boot or slipper with a white sock, not a hoof: it is long and flat with a rolled brown rim like a shoe collar. Make it a short blunt wedge, about as high as wide, with a straight sloping front wall and a flat sole; delete the curved brown rim.",
+    "clarity: the notch is a small blue-grey chip at the toe tip that looks like a toecap. Turn the hoof towards the viewer and cut one clear V from the sole up to about half its height.",
+    "style: the fetlock is a smooth white egg; give it three or four pointed tufts of hair hanging over the hoof. The single orange dash looks like a dropped crayon: draw two or three ground cracks or remove it.",
+    "accessibility: at 44 px the dark brown foot merges with the dark outline; lift it one step and add a pale edge along the front wall.",
+    "hierarchy: the thick upper leg is the largest shape; make it a third thinner and the hoof a third larger."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.6,
+    "style": 8.5,
+    "states": 8.5,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "One harpy on her den in a calm pyramid; round white chest, yellow talons and blue wings stay apart at 44 px.",
+   "improve": [
+    "accessibility: the eyes are black sockets with a thin gold ring; fill them yellow with a small pupil.",
+    "clarity: the wings still stand upright and narrow; tilt them outwards about 15 degrees.",
+    "style: the hair is a smooth hood; cut two or three strands into its lower edge.",
+    "states: nothing but the den separates it from the stampede harpy; an open or lit doorway would help."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.8,
+    "style": 8.5,
+    "states": 8.5,
+    "accessibility": 8.7
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Large face, fangs, spread wings and talons: a harpy at once, also at 44 px.",
+   "improve": [
+    "clarity: the talons are tucked in; spread them to the width of the chest so that she attacks rather than perches.",
+    "style: hood-like hair; add wind-blown strands. The chest is plain: one row of feather scallops.",
+    "accessibility: yellow eyes instead of dark sockets.",
+    "states: a speed line or dust would tie it to the stampede."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.6,
+    "style": 8.0,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/abilities.png (enlarged, and reduced to 40 px)"
+   ],
+   "good": "Compact animal with a snout, breaking out of a mound with flying clods; weight fits the set.",
+   "improve": [
+    "clarity: the paw is a tall outlined arch inside the body with spikes at its foot; it reads as a cave with icicles or a tent. Move it in front of the chest so that it breaks the silhouette over the mound, with a round back of the hand and three separate thick claws.",
+    "style: the cut-out nose leaves a broken hairline around the tip of the snout, crumbs at 40 px. Let the cut run through the outline or make the nose a solid knob.",
+    "style: the eye is a tilted rectangle while the neighbours have round eyes; make it round.",
+    "accessibility: the thin outline of the arch closes at 40 px; at least 1.5 times as wide."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.0,
+    "style": 7.6,
+    "performance": 8.4
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/fx/cone_fire_18.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader (Cone, Tuft, shapes 8 and 10)"
+   ],
+   "good": "Burning ground as wide and as far as it hurts, with flame tufts that grow with distance: fire, and a wedge.",
+   "improve": [
+    "style: the rim of the fan is a flat, straight, pale yellow band of constant width that is drawn across the tufts and looks like tape or a debug outline. Make it ragged with the noise that is already there, orange to gold, about half as wide, and draw the fan before the tufts (lower render queue or sorting order).",
+    "style: the tufts still end in a straight horizontal cut above the grass (clearest at the front right tuft). Fade the lowest 12 to 15% with noise in shape 8 or sink the plate 0.15 m.",
+    "style: the insides of the tufts are washed out to striped cream; keep the core gold and the body orange.",
+    "readability: tufts are few and unevenly spread, with a bare front left half; place them in two staggered rows along the front edge.",
+    "impact: no smoke or scorch remains; three or four dark puffs and a short scorch mark.",
+    "performance: 9 tufts, 14 beams and a full-width sheet overlap; the seven gold beams can hardly be seen and could go."
+   ]
+  },
+  {
+   "id": "effect/poison_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.5,
+    "readability": 8.5,
+    "style": 8.1,
+    "performance": 8.4
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/fx/poison_burst_18.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader (Burst, shape 9)"
+   ],
+   "good": "Two clear colours, a big glossy bubble and a ground ring: poison, and its reach is plain.",
+   "improve": [
+    "style: the violet clouds are almost one flat tone with a crumpled edge and look like bushes or paper. Make the light top step visibly lighter (about +35%) over the upper third, and use bigger, rounder lumps.",
+    "impact: a bare grey hole with grass gapes in the front middle between the violet clouds; close it with three or four low violet puffs along the front rim.",
+    "readability: only one bubble is large; let a second of about 0.4 m rise left of the plume.",
+    "performance: large overlapping five-lump puffs; on low quality drop two of the rear ones."
+   ]
+  },
+  {
+   "id": "effect/pull",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.5,
+    "style": 8.0,
+    "performance": 8.7
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/fx/pull_18.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader (Haul, Tether)",
+    "server/game/abilities.js:1227 (sent from the enemy to the caster)"
+   ],
+   "good": "Solid arrowheads with a dark rim show the direction at once, and the server now sends it the right way round.",
+   "improve": [
+    "style: the tether can hardly be seen between the heads, so they float like flat paper stickers, and the far three overlap into a stack. Keep the cord opaque and dark-rimmed for as long as the heads live, and space the heads at least 1.3 head lengths apart on the screen or use one fewer.",
+    "impact: every head stands at a fixed place and only disappears in turn; move them along the line towards the caster (about 2 to 3 m in 0.3 s) and end with a small ring at the caster.",
+    "style: one flat lavender fill; add a lighter tip or a two-tone fold.",
+    "readability: the nearest head is far larger than the rest; limit its size on the screen."
+   ]
+  },
+  {
+   "id": "ui/item-charge",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.5,
+    "style": 8.4,
+    "states": 7.9,
+    "accessibility": 8.3
+   },
+   "benchmark": "Item strip of a well-reviewed roguelike HUD: charge, waiting and ready told apart at a glance.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/item_charge.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic30/item_charge_full.png",
+    "server/game/itemCharge.js driven by hand: count, pause and end are sent correctly",
+    "ItemStrip in unity/Assets/Scripts/UI/HudParts.cs, unity/Assets/UI/Hud.uss"
+   ],
+   "good": "Bold gold bars on a dark track, readable on grass and shade; recharging has its own colour and a dimmed icon.",
+   "improve": [
+    "states: when a count is reached the bar merely disappears: 'ready' is only added to tiles that were 'resting' (HudParts.cs, Tick). Remember tiles with 'counts' and give them the same jump when the count wraps to 0 or falls.",
+    "states: a counter at 0 looks like an item without one, because the server skips n <= 0. Send n = 0 once a goal is known and keep the empty track.",
+    "states: when you start watching somebody, every resting tile loses its bar and jumps up as if ready; skip the jump while run.Watching.",
+    "clarity: no number and no notches: 5 of 6 and 28 of 30 look alike. Notch the bar when 'of' is 10 or less and show the seconds on recharging icons.",
+    "accessibility: about 3 px of gold at 800x450; a stack count 'x2' sits at the bottom right over the bar: move it to the top right.",
+    "style: the bar covers the foot of the picture; raise the icon 3 to 4 px while a bar shows."
+   ]
+  }
+ ]
+}

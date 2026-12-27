@@ -14,7 +14,7 @@ export function sendCharge(m, p) {
     const of = beast && beast.hits ? beast.hits : p.itemGoal[id] || 0;
     if (of) {
       const n = Math.floor(has || 0);
-      if (n <= 0 || n >= of) continue;
+      if (n >= of) continue;
       add(msg, id, 0, 0, n, of);
       key += `${id}${n};`;
     } else if (cd >= SHORT && has > m.time) {

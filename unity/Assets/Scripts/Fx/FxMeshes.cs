@@ -176,6 +176,32 @@ namespace Game
             return m;
         }
 
+        // A plus sign, 1 wide.
+        public static Mesh Cross()
+        {
+            const float w = 0.17f, h = 0.5f;
+            var v = new[]
+            {
+                new Vector3(-w, -h, 0), new Vector3(-w, h, 0), new Vector3(w, h, 0), new Vector3(w, -h, 0),
+                new Vector3(-h, -w, 0), new Vector3(-h, w, 0), new Vector3(-w, w, 0), new Vector3(-w, -w, 0),
+                new Vector3(w, -w, 0), new Vector3(w, w, 0), new Vector3(h, w, 0), new Vector3(h, -w, 0),
+            };
+            return Solid("Cross", v, new[] { 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11 });
+        }
+
+        // A small heater shield, 1 high.
+        public static Mesh Shield()
+        {
+            var v = new[]
+            {
+                new Vector3(0, 0.02f, 0), new Vector3(0, 0.5f, 0), new Vector3(0.42f, 0.38f, 0), new Vector3(0.4f, -0.02f, 0), new Vector3(0.24f, -0.32f, 0),
+                new Vector3(0, -0.52f, 0), new Vector3(-0.24f, -0.32f, 0), new Vector3(-0.4f, -0.02f, 0), new Vector3(-0.42f, 0.38f, 0),
+            };
+            var t = new List<int>();
+            for (int i = 1; i <= 8; i++) t.AddRange(new[] { 0, i, i % 8 + 1 });
+            return Solid("Shield", v, t.ToArray());
+        }
+
         // An arrowhead: a thick V that points up, 1 wide, one-sided flat.
         public static Mesh Chevron()
         {
