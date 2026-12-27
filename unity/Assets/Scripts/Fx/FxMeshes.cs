@@ -233,11 +233,11 @@ namespace Game
             void Point(float a, float r, Vector3 into)
             {
                 var p = new Vector3(Mathf.Sin(a) * r, 0.05f, Mathf.Cos(a) * r);
-                outer.Add(p);
-                inner.Add(p + into.normalized * wide * (outer.Count % 2 == 0 ? 0.75f : 1.2f));
+                outer.Add(p - into.normalized * wide * (outer.Count % 2 == 0 ? 0.45f : -0.25f)); // licking out and in: no ruler was used
+                inner.Add(p + into.normalized * wide * (outer.Count % 3 == 0 ? 0.55f : outer.Count % 3 == 1 ? 1.7f : 1f));
             }
             for (int k = 0; k <= 8; k++) Point(-half, 0.12f + 0.11f * k * 0.98f, new Vector3(Mathf.Cos(half), 0f, Mathf.Sin(half)));
-            for (int i = 0; i <= 12; i++) { float a = -half + 2f * half * i / 12f; Point(a, 1f, new Vector3(-Mathf.Sin(a), 0f, -Mathf.Cos(a))); }
+            for (int i = 0; i <= 12; i++) { float a = (-half + 2f * half * i / 12f) * 0.97f; Point(a, i == 0 || i == 12 ? 0.94f : 1f, new Vector3(-Mathf.Sin(a), 0f, -Mathf.Cos(a))); }
             for (int k = 8; k >= 0; k--) Point(half, 0.12f + 0.11f * k * 0.98f, new Vector3(-Mathf.Cos(half), 0f, Mathf.Sin(half)));
             var v = new List<Vector3>(outer);
             v.AddRange(inner);

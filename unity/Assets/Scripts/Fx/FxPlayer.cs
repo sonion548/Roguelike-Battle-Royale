@@ -374,18 +374,21 @@ namespace Game
                 return;
             }
             var ahead = Quaternion.LookRotation(Vector3.ProjectOnPlane(dir, Vector3.up).sqrMagnitude > 0.01f ? Vector3.ProjectOnPlane(dir, Vector3.up) : _eye.forward);
-            _burning.Show(_fan, Ground(p), ahead, range * 0.6f, range, Color.white, 0.5f);
-            _solids.Show(_fanRim, Ground(p), ahead, range * 0.6f, range, new Color(1f, 0.55f, 0.04f), 0.5f); // its edge lies over the feet of the flames // the ground that burns, exactly as wide and as far as it hurts
+            Vector3 near = Ground(p), rise = Ground(p + ahead * Vector3.forward * range) - near;
+            if (Mathf.Abs(rise.y) < range) ahead = Quaternion.LookRotation(rise); // it lies on the slope
+            _burning.Show(_fan, near, ahead, range * 0.6f, range, Color.white, 0.5f);
+            _solids.Show(_fanRim, near, ahead, range * 0.6f, range, new Color(1f, 0.55f, 0.04f), 0.5f); // its edge lies over the feet of the flames // the ground that burns, exactly as wide and as far as it hurts
             foreach (var f in Flames)
             {
-                var way = ahead * Quaternion.Euler(0f, f.y * 34f, 0f) * Vector3.forward;
-                Tuft(Ground(p) + way * range * f.x, f.z, 22f * Vector3.Dot(way, _eye.right));
+                var way = ahead * Quaternion.Euler(0f, f.y * 27f, 0f) * Vector3.forward;
+                Tuft(Ground(p) + way * range * f.x * 0.94f, f.z, 22f * Vector3.Dot(way, _eye.right));
             }
-            for (int i = 0; i < 3; i++) // a short, dense stream out of the hand
-            {
-                var way = ahead * Quaternion.Euler(0f, -7f + i * 7f, 0f) * Vector3.forward;
-                _beams.Show(p, Ground(p) + way * range * 0.5f + Vector3.up * 0.5f, i == 1 ? Palette.Gold : Palette.Fire, i == 1 ? 0.45f : 0.7f, 0.3f, 0f, 0f, true);
-            }
+            // Out of the hand comes the same drawn flame, laid along the breath.
+            var jet = Ground(p) + ahead * Vector3.forward * range * 0.62f + Vector3.up * 0.5f - p;
+            var face = Vector3.ProjectOnPlane(_eye.forward, jet); // it turns to the eye only around its own direction, so that it keeps its perspective
+            var turned = Quaternion.LookRotation(face.sqrMagnitude > 0.001f ? face : _eye.up, jet);
+            for (int i = 0; i < 3; i++) // small at the hand, larger further out
+                _flames.Show(_plate, p + jet * (0.1f + 0.22f * i), turned, 0.3f + 0.2f * i, 0.55f + 0.35f * i, Color.white, 0.4f, 0f, jet * 0.15f);
             int n = Mathf.CeilToInt((fire ? 9 : 24) * Particles.Density);
             for (int i = 0; i < n; i++)
             {
@@ -426,8 +429,8 @@ namespace Game
             var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the front, also when it flies away from the eye
             var look = Quaternion.LookRotation(_eye.forward, flat.sqrMagnitude > 0.01f ? flat : _eye.up);
             var end = to - way * 0.35f; // inside the last head
-            _beams.Show(from, end, Color.Lerp(c, Color.black, 0.5f), 0.34f, 0.5f, 0f, 0f, false, true); // a taut cord with a dark rim
-            _beams.Show(from, end, Color.Lerp(c, Color.white, 0.3f), 0.18f, 0.5f, 0f, 0f, false, true);
+            _beams.Show(from, end, Color.Lerp(c, Color.black, 0.5f), 0.36f, 0.5f, 0f, 0f, false, true, 0.55f); // a taut cord with a dark rim
+            _beams.Show(from, end, Color.Lerp(c, Color.white, 0.3f), 0.18f, 0.5f, 0f, 0f, false, true, 0.55f);
             float near = Mathf.Max(1f, Vector3.Distance(_eye.position, from)), far = Mathf.Max(1f, Vector3.Distance(_eye.position, to));
             for (int i = 1; i <= heads; i++) // the last one sits on the end; the others run up to the next
             {

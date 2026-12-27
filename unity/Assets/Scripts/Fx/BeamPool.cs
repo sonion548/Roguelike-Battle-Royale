@@ -9,7 +9,10 @@ namespace Game
     {
         const int JaggedPoints = 9;
 
-        sealed class Item { public LineRenderer Line; public float Age, Life, Width; public Color Color; }
+        sealed class Item {
+            public bool Flat;
+            public float Wave;
+            public Vector3 From, To; public LineRenderer Line; public float Age, Life, Width; public Color Color; }
 
         readonly Material _material, _solid, _flat; // light, and colour that also covers a bright ground
         readonly Transform _parent;
@@ -30,28 +33,32 @@ namespace Game
             _parent.SetParent(parent, false);
         }
 
-        public void Show(Vector3 from, Vector3 to, Color color, float width, float life, float jag = 0f, float arch = 0f, bool cut = false, bool flat = false)
+        public void Show(Vector3 from, Vector3 to, Color color, float width, float life, float jag = 0f, float arch = 0f, bool cut = false, bool flat = false, float wave = 0f)
         {
             var i = _free.Count > 0 ? _free.Pop() : Create();
             i.Age = 0f;
             i.Life = life;
             i.Width = width;
             i.Color = color;
+            i.Flat = flat;
+            i.Wave = wave;
+            i.From = from;
+            i.To = to;
             i.Line.enabled = true;
-            int points = jag > 0f ? JaggedPoints : cut || flat ? 9 : 2;
+            int points = jag > 0f ? JaggedPoints : wave > 0f ? 25 : cut || flat ? 9 : 2;
             i.Line.positionCount = points;
             for (int p = 0; p < points; p++)
             {
                 bool end = p == 0 || p == points - 1;
                 i.Line.SetPosition(p, Vector3.Lerp(from, to, p / (points - 1f)) + (end ? Vector3.zero : Random.insideUnitSphere * jag + Vector3.up * (arch * Mathf.Sin(p / (points - 1f) * Mathf.PI))));
             i.Line.sharedMaterial = flat ? _flat : cut ? _solid : _material;
-            i.Line.widthCurve = cut ? Pointed : Even; // a cut is thick in the middle and pointed at both ends
+            i.Line.widthCurve = cut ? Pointed : flat ? Growing : Even; // a cut is thick in the middle and pointed at both ends
             }
             Apply(i);
             _live.Add(i);
         }
 
-        static readonly AnimationCurve Even = AnimationCurve.Constant(0f, 1f, 1f), Pointed = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.45f, 1f), new Keyframe(1f, 0f));
+        static readonly AnimationCurve Growing = AnimationCurve.Linear(0f, 0.4f, 1f, 1f), Even = AnimationCurve.Constant(0f, 1f, 1f), Pointed = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.45f, 1f), new Keyframe(1f, 0f));
 
         Item Create()
         {
@@ -88,6 +95,19 @@ namespace Game
         {
             float k = 1f - i.Age / i.Life;
             i.Line.widthMultiplier = i.Width * (0.35f + 0.65f * k);
+            if (i.Wave > 0f) // a wave runs along it like along a whip, and dies away as it is pulled tight
+            {
+                var way = i.To - i.From;
+                var side = Vector3.Cross(way, Vector3.up).normalized;
+                var up = side.sqrMagnitude > 0.01f ? Vector3.Cross(side, way).normalized : Vector3.up;
+                for (int p = 0; p < i.Line.positionCount; p++)
+                {
+                    float s = p / (i.Line.positionCount - 1f);
+                    float off = i.Wave * k * k * Mathf.Sin(s * Mathf.PI) * Mathf.Sin(s * 4f * Mathf.PI - i.Age * 18f);
+                    i.Line.SetPosition(p, i.From + way * s + (side + up) * (off * 0.7f));
+                }
+            }
+            if (i.Flat) k = Mathf.Min(1f, k * 3f); // solid until the last third, then gone quickly
             var c = Palette.Alpha(i.Color, i.Color.a * k);
             i.Line.startColor = c;
             i.Line.endColor = c;

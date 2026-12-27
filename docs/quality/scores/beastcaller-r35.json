@@ -1,0 +1,76 @@
+{
+ "batch": "beastcaller",
+ "round": 35,
+ "items": [
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.9,
+    "hierarchy": 8.6,
+    "style": 8.0,
+    "states": 8.5,
+    "accessibility": 8.4
+   },
+   "benchmark": "Ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic36/abilities.png (130 px, enlarged, and reduced to 44 px)"
+   ],
+   "good": "One big symmetrical animal, a strong silhouette; eyes, nose and claws survive at 44 px; flying clods suggest digging.",
+   "improve": [
+    "clarity: the round smooth head with a small oval nose, dot eyes and whiskers says seal. Give it a long tapering snout that ends in a big nose, tiny eyes set close to it, and drop the lower whiskers.",
+    "clarity: it stands on the ground instead of going into it. Remove the flat slab and the chest strip between the paws, and let the head and paws come out of a dark hole with a heaped earth rim.",
+    "style: the claws are long hanging strips that merge with the arms, like a fringe or tentacles, and the inner ones are cut off square. Draw two broad round palms with four short, separately pointed claws each, and remove the hard step where shoulder meets outer claw.",
+    "accessibility: at 44 px the gaps between claws and ground are 1-2 px of grey; widen them to at least 3 px at 44 px."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.3,
+    "readability": 8.3,
+    "style": 8.0,
+    "performance": 8.6
+   },
+   "benchmark": "Ability effects of a well-reviewed stylised hero game: danger area, direction and source readable in one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic36/fx/cone_fire_18.png (full size and enlarged 3x)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs",
+    "unity/Assets/Scripts/Fx/FxMeshes.cs",
+    "unity/Assets/Shaders/Fx.shader (read)"
+   ],
+   "good": "Clearly fire, with flames of different heights and hard colour steps; the near edge of the cone is marked exactly on the ground.",
+   "improve": [
+    "style: the rim is a smooth, even, straight orange bar drawn over the flames and ends in a needle-sharp corner, like a debug outline. Break it into licking, uneven scorch edges (vary the width 0.4-1.6x, small flame teeth outwards) and round the two front corners.",
+    "readability: flame feet at the right hang below and outside the rim, so the edge of the danger is doubtful. Pull the outer tufts (y 0.34 to 0.4) inwards by half their plate width and lift the foot to the ground line.",
+    "impact: near the hand everything melts into one pale yellow haze, with no visible jet. Give the stream a hard-edged, darker orange outline and a bright core, and let the flames grow from the hand outwards.",
+    "style: yellow and orange lie close together; keep a deep red outer step at least twice as wide on the big flames, so they stand out from the sunlit grass."
+   ]
+  },
+  {
+   "id": "effect/pull",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.9,
+    "readability": 8.7,
+    "style": 8.0,
+    "performance": 8.8
+   },
+   "benchmark": "Ability effects of a well-reviewed stylised hero game: danger area, direction and source readable in one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic36/fx/pull_18.png (full size and enlarged 2x; debug direction, player to point)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs",
+    "unity/Assets/Scripts/Fx/FxMeshes.cs",
+    "unity/Assets/Shaders/Fx.shader (read)"
+   ],
+   "good": "The direction is unmistakable; pale heads with a dark rim stand out on grass; dust marks where the target is torn loose.",
+   "improve": [
+    "impact: two flat arrows on a straight bar look like a direction sign, not a force. Make the cord taut and alive: thick at the target, thinner to the caster, with a quick whip wave that straightens in the first 0.1 s, and a short bright snap at the target.",
+    "style: the dark rim of the cord turns into a see-through grey band, wider than the violet core, because its alpha fades from the first frame. Keep the rim opaque until the last 30% of its life and narrow it from 0.34 to about 0.26.",
+    "style: the heads are plain flat vectors; add one shadow half per head (left light, right one step darker) and a short tapering tail behind the running head.",
+    "readability: the last head stands still while the others slide only 0.3 of a gap; let all of them run a full gap towards the caster."
+   ]
+  }
+ ]
+}
