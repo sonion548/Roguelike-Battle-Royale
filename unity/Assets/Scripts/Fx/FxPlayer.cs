@@ -15,11 +15,11 @@ namespace Game
         static readonly Color SmokeShadow = new Color(0.17f, 0.08f, 0.3f, 0.65f);
         static readonly Color SmokeFrost = new Color(0.85f, 0.96f, 1f, 0.45f);
 
-        readonly ShapePool _marks, _rings, _slashes, _orbs, _flashes, _flames, _puffs;
+        readonly ShapePool _marks, _rings, _slashes, _orbs, _flashes, _flames, _puffs, _burning, _solids;
         readonly BeamPool _beams;
         readonly TelegraphPool _telegraphs;
         readonly IEffectRenderer _authored;
-        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan;
+        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan, _chevron;
         readonly WorldData _world;
         readonly AudioDirector _audio;
         readonly CameraShake _shake;
@@ -42,10 +42,13 @@ namespace Game
             _ball = FxMeshes.Ball(8, 12);
             _plate = FxMeshes.Plate(0f);
             _fan = FxMeshes.Fan(40f);
+            _chevron = FxMeshes.Chevron();
             _card = FxMeshes.Plate(-0.5f);
             _marks = new ShapePool(assets.fxBlend, 6f, 1f, "Marks", parent);
             _rings = new ShapePool(assets.fxBlend, 1f, 1.8f, "Rings", parent);
             _flames = new ShapePool(assets.fxBlend, 8f, 1.12f, "Flames", parent);
+            _burning = new ShapePool(assets.fxBlend, 10f, 1.15f, "Burning ground", parent);
+            _solids = new ShapePool(assets.fxBlend, 3f, 1f, "Solids", parent);
             _puffs = new ShapePool(assets.fxBlend, 9f, 1.25f, "Puffs", parent);
             _orbs = new ShapePool(assets.fxBlend, 5f, 1.3f, "Orbs", parent);
             _slashes = new ShapePool(assets.fxBlend, 7f, 1.5f, "Slashes", parent);
@@ -123,7 +126,7 @@ namespace Game
             if (_hold > 0f && _age >= _hold) Speed = 0f;
             _marks.Tick(dt);
             _rings.Tick(dt);
-            _slashes.Tick(dt); _orbs.Tick(dt); _flames.Tick(dt); _puffs.Tick(dt);
+            _slashes.Tick(dt); _orbs.Tick(dt); _flames.Tick(dt); _puffs.Tick(dt); _burning.Tick(dt); _solids.Tick(dt);
             _flashes.Tick(dt);
             _beams.Tick(dt);
             _telegraphs.Tick(dt);
@@ -134,7 +137,7 @@ namespace Game
         {
             _marks.Clear();
             _rings.Clear();
-            _slashes.Clear(); _orbs.Clear(); _flames.Clear(); _puffs.Clear();
+            _slashes.Clear(); _orbs.Clear(); _flames.Clear(); _puffs.Clear(); _burning.Clear(); _solids.Clear();
             _flashes.Clear();
             _beams.Clear();
             _telegraphs.Clear();
@@ -219,14 +222,15 @@ namespace Game
                         float around = i * (inside ? 2.4f : 6.283f / (puffs * 0.6f)), wide = plume ? 0f : r * (inside ? 0.35f : 0.8f);
                         float big = (1.1f + r * 0.4f) * (plume ? 1.5f : Random.Range(0.75f, 1.15f)), life = Random.Range(0.75f, 1.05f);
                         var at = Ground(p + new Vector3(Mathf.Cos(around) * wide, 0f, Mathf.Sin(around) * wide)) + Vector3.up * big * (plume ? 0.42f : 0.3f);
-                        _puffs.Show(_card, at, _eye.rotation, big * 0.45f, big, inside ? new Color(0.74f, 0.86f, 0.20f) : new Color(0.42f, 0.20f, 0.62f), life);
+                        _puffs.Show(_card, at, _eye.rotation, big * 0.45f, big, inside ? new Color(0.74f, 0.86f, 0.20f) : new Color(0.56f, 0.30f, 0.80f), life);
                     }
+                    P.Skirt(Ground(p), 10, r * 1.2f, r * 0.4f, new Color(0.45f, 0.22f, 0.68f, 0.6f), 0.7f + r * 0.15f, 0.9f); // a low haze closes the gaps
                     for (int i = 0; i < 6; i++) // bubbles that swell and burst: the hard edge that the clouds do not have
                     {
                         var side = Random.insideUnitCircle * (r * 0.8f);
                         float big = Mathf.Lerp(0.12f, 0.5f, Random.value * Random.value) * (0.7f + r * 0.2f);
-                        float life = Random.Range(0.35f, 0.75f);
-                        var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * big * 0.9f;
+                        float life = Random.Range(0.5f, 0.95f);
+                        var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * (big * 0.9f + Random.Range(0.3f, 0.9f)) - _eye.forward * 0.8f; // in front of the clouds
                         _orbs.Show(_ball, at, Quaternion.identity, big * 0.2f, big, Palette.Alpha(i % 3 == 0 ? new Color(0.55f, 0.26f, 0.80f) : c, 0.95f), life);
                         _orbs.Show(_ball, at + (_eye.up * 0.42f - _eye.right * 0.38f - _eye.forward * 0.75f) * big, Quaternion.identity, 0f, big * 0.24f, Color.white, life * 0.9f); // the light on it
                     }
@@ -356,7 +360,7 @@ namespace Game
                 return;
             }
             var ahead = Quaternion.LookRotation(Vector3.ProjectOnPlane(dir, Vector3.up).sqrMagnitude > 0.01f ? Vector3.ProjectOnPlane(dir, Vector3.up) : _eye.forward);
-            _slashes.Show(_fan, Ground(p), ahead, range * 0.55f, range, Palette.Fire, 0.42f); // the ground that burns, exactly as wide and as far as it hurts
+            _burning.Show(_fan, Ground(p), ahead, range * 0.6f, range, Color.white, 0.5f); // the ground that burns, exactly as wide and as far as it hurts
             for (int i = 0; i < 7; i++) // tongues of fire over the whole width
             {
                 var way = ahead * Quaternion.Euler(0f, -21f + i * 7f, 0f) * Vector3.forward;
@@ -402,7 +406,6 @@ namespace Game
         void Tether(Vector3 from, Vector3 to, int heads, Color c)
         {
             var way = (to - from).normalized;
-            var side = Vector3.Cross(way, _eye.forward).normalized;
             var bright = Color.Lerp(c, Color.white, 0.55f);
             _beams.Show(from, to, c, 0.7f, 0.45f, 0f, 0.25f, true);
             _beams.Show(from, to, bright, 0.24f, 0.36f, 0f, 0.25f, true);
@@ -410,7 +413,10 @@ namespace Game
             {
                 float k = (i + 0.8f) / heads;
                 var tip = Vector3.Lerp(from, to, k) + Vector3.up * (0.25f * Mathf.Sin(k * Mathf.PI));
-                for (int s = -1; s <= 1; s += 2) _beams.Show(tip + way * 0.12f, tip + side * (s * 0.55f) - way * 0.7f, bright, 0.36f, 0.28f + 0.14f * k, 0f, 0f, true);
+var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the front, also when it flies away from the eye
+                var look = Quaternion.LookRotation(_eye.forward, flat.sqrMagnitude > 0.01f ? flat : _eye.up);
+                _solids.Show(_chevron, tip, look, 1.15f, 0.95f, Color.Lerp(c, Color.black, 0.35f), 0.3f + 0.14f * k); // a dark rim, so that it shows on grass and on snow
+                _solids.Show(_chevron, tip - _eye.forward * 0.05f, look, 0.85f, 0.7f, bright, 0.3f + 0.14f * k);
             }
         }
 

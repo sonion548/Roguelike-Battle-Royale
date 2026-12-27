@@ -1,0 +1,188 @@
+{
+ "batch": "beastcaller",
+ "round": 29,
+ "items": [
+  {
+   "id": "icon/beastcaller_stampede:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.6,
+    "hierarchy": 8.5,
+    "style": 8.0,
+    "states": 8.4,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic29/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "Bold single shape, strong bolts, high contrast; the toes now belong together.",
+   "improve": [
+    "clarity: it still does not say hoof. The straight-sided trapezoid with a door-like slot reads as a tent, a bell or flared trousers with a fur belt. Show the leg from three quarters: a thin bent shin, a rounded hoof with a curved front wall and a sole lying on the ground, the notch only a narrow V.",
+    "clarity: remove the two orange bars under the fur; they read as pockets or closed eyes.",
+    "style: the two perfect white balls at the corners read as pompoms or wheels. Use low, lumpy dust clouds and two or three short ground cracks under the sole.",
+    "accessibility: the dark brown hoof loses its form at 44 px; one step lighter with a pale top rim."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.6,
+    "style": 8.3,
+    "states": 8.5,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic29/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "One harpy on top of the den, a clear pyramid composition, both ideas readable.",
+   "improve": [
+    "style: the torso is a square white box with a brown zigzag that reads as a moustache or a necklace. Give it a rounded chest with two or three rows of feather scallops and drop the zigzag.",
+    "accessibility: at 44 px the face is a few grey pixels. Make the eyes plain yellow with one dark brow and drop the inner hair line.",
+    "clarity: the wings stand narrow and upright behind the hair; spread them about 25% wider, over the den's shoulders."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.8,
+    "style": 8.3,
+    "states": 8.5,
+    "accessibility": 8.6
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic29/redone_icons.png (112 and 44 px, also enlarged)"
+   ],
+   "good": "One big subject, blue wings against brown hair, fangs and gold talons; reads at 44 px.",
+   "improve": [
+    "style: square box torso with a brown zigzag; rounded feathered chest instead.",
+    "clarity: the talons hang tucked in; spread them to about the width of the chest so that she dives rather than sits."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.6,
+    "style": 8.0,
+    "states": 8.6,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic29/abilities.png (enlarged, and scaled to 44 px)"
+   ],
+   "good": "At last one animal, half out of a mound, with a strong silhouette and clods of earth.",
+   "improve": [
+    "clarity: the paw is an outlined arch inside the body; it reads as a cave with icicles or a torn belly. Bring the paw out of the silhouette, in front of the chest over the edge of the mound, with three equal thick claws.",
+    "clarity: long neck and pointed snout on a white mound say polar bear or seal in snow. Shorten the neck, make the snout a mole's or badger's with a cheek stripe, and put a dark tunnel mouth behind it.",
+    "style: the nose is cut out so near the edge that a hairline remains around its tip; let the nose touch the outline or make it a solid knob.",
+    "style: the eye is a slanted rectangle; use a round one like the other icons of the set."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.9,
+    "readability": 7.3,
+    "style": 6.8,
+    "performance": 8.5
+   },
+   "benchmark": "Elemental effects of a well-reviewed stylised hero game: shape and direction read in one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic29/fx/cone_fire_18.png (enlarged 5x)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Cone, Tuft; FxMeshes.cs Fan; Fx.shader shapes 7 and 8",
+    "stills only, software renderer: motion and frame rate not seen, performance judged from the code"
+   ],
+   "good": "Flames have a proper drawn shape with hard steps, they grow outwards, and the far end is marked.",
+   "improve": [
+    "style: a pure white, hard-edged plank lies across the flames: the fan uses the sword-cut shape 7, whose outer 12 to 20% is fixed white (1.6). At eye height it is the strongest thing in the picture and looks like a laser or a bug. Give the fan its own shape: dark red scorch to orange, a ragged hot front in gold no more than 5% deep, no white.",
+    "readability: only the far edge is drawn, so it reads as a wall across the way and not as a cone. Draw the two side edges as thin hot lines from the hand to the corners.",
+    "style: every tuft ends in a flat horizontal cut that floats over the grass. Round the foot in the shader (fade or fray the lowest 12%) or sink the plate about 0.15 m.",
+    "readability: the sheet is drawn over the tufts that stand behind and in front of its edge alike; set its render queue before the flames.",
+    "impact: the seven soft beams are still a blurred orange haze behind the drawn flames; drop them or give them the same hard steps."
+   ]
+  },
+  {
+   "id": "effect/poison_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.5,
+    "readability": 8.4,
+    "style": 8.1,
+    "performance": 8.4
+   },
+   "benchmark": "Elemental effects of a well-reviewed stylised hero game: shape and direction read in one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic29/fx/poison_burst_18.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Burst (Poison); Fx.shader shape 9",
+    "stills only, software renderer: motion and frame rate not seen, performance judged from the code"
+   ],
+   "good": "Violet and sick yellow separate well from the grass; the violet ring now shows the radius; strong size.",
+   "improve": [
+    "style: the violet puffs are nearly flat silhouettes with a crumpled, angular edge and read as rocks or bushes. Make the light top step on violet clearly lighter (about +35%) and keep the lumps round while the puff is young; fray only from the last third of its life.",
+    "impact: grass shows between the left cloud, the plume and the right cloud; add a low skirt of three or four flat violet puffs at the front so that the circle closes.",
+    "readability: no bubble can be made out in the still although the code makes six; raise them above the clouds and make at least two about 0.5 m wide.",
+    "readability: the yellow plume is still close to the sunlit tree crowns behind it; a violet foot shade would set it apart."
+   ]
+  },
+  {
+   "id": "effect/pull",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.2,
+    "readability": 6.3,
+    "style": 7.4,
+    "performance": 8.7
+   },
+   "benchmark": "Elemental effects of a well-reviewed stylised hero game: shape and direction read in one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic29/fx/pull_18.png (enlarged)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs Haul, Tether",
+    "server/game/abilities.js:1227 castPull; server/game/entities.js:114",
+    "stills only, software renderer: motion and frame rate not seen, performance judged from the code"
+   ],
+   "good": "Wider than a thread now, tapering, and the pull to a middle (from = to) is handled in the code.",
+   "improve": [
+    "readability: bug. castPull (server/game/abilities.js:1227) sends 'pull' from the caster to the enemy, but the enemy is dragged to the caster. The arrowheads therefore point away from the caster, and the dust that should fly where the enemy is torn loose rises at the caster's feet. Swap the two ends in that call, as abilities.js:784, 1481 and 2040 already do.",
+    "readability: the barbs are soft, see-through slivers and look like a feather or a fishbone, not arrowheads. Draw each as one solid chevron mesh with a hard edge, about 0.9 m wide, bright with a dark violet rim.",
+    "impact: pale lavender at half strength over sunlit grass; the core needs to be dark violet and opaque with a bright rim on both sides.",
+    "impact: everything appears at once and fades. Run the chevrons along the line towards the goal and let the tail of the line follow within 0.25 s."
+   ]
+  },
+  {
+   "id": "ui/item-charge",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.8,
+    "hierarchy": 8.3,
+    "style": 8.3,
+    "states": 7.5,
+    "accessibility": 7.4
+   },
+   "benchmark": "Item row of a well-reviewed roguelike: a cooldown, a counter and 'ready' can be told apart without looking twice.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic29/item_wait.png, /tmp/claude-0/s/089238629380/scratchpad/critic29/item_wait_full.png",
+    "node --test test/sim-items.test.mjs (passes)",
+    "own simulation: all 253 items on one player, 30 s of fighting: 120 messages, 102 kB, 40 items reported, never left > full",
+    "server/game/itemCharge.js, ItemStrip.Tick, Hud.uss:51-53"
+   ],
+   "good": "Useful information that was missing; sent only on change, counted down locally, resent after a reconnect, robust in the simulation.",
+   "improve": [
+    "states: a recharge and a count use the same gold bar; only the dimmed picture tells them apart. Use cold blue or grey for recharging and gold for counting, or cut the counting bar into notches when `of` is 10 or less.",
+    "states: nothing happens when an item is ready or its count goes off: the bar just disappears, and a counter at 0 looks exactly like an item that has none. Flash the tile for 0.25 s and keep the empty track on counting items.",
+    "accessibility: the bar is about 2 px high at 800x450 and 6 px at full size, right at the tile's edge; 1 of 25 is a speck. Make it 9 px with a dark rim, at least 4 px of fill.",
+    "clarity: no number anywhere: seconds left (from 3 s) or '3/8' would answer the question at once; at least in the item list under Tab.",
+    "states: Absolute Zero waits 8 s per enemy under the key 'zero' + id (server/game/itemsMore.js:780), which is no item id, so it never shows a bar. Report the longest one or say in its text that it counts per enemy."
+   ]
+  }
+ ]
+}

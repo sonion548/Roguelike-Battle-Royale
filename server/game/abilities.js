@@ -1224,7 +1224,7 @@ function castPull(m, c) {
     if (d - u.radius > P.range || (ex * c.dx + ey * c.dy + ez * c.dz) / d < cos - (u.radius / d) * 0.8) continue;
     if (!m.world.los(c.ox, c.oy, c.oz, u.x, u.y + u.height * 0.6, u.z)) continue;
     n++;
-    m.fx('pull', c.p.id, c.ox, c.oy, c.oz, u.x, u.y + 1, u.z, 0.3);
+    m.fx('pull', c.p.id, u.x, u.y + 1, u.z, c.ox, c.oy, c.oz, 0.3); // (from where to where it goes)
     hit(m, c, u, P.dmg, u.x, u.y + 1, u.z, 1);
     const come = (v) => P.onArrive.length && runEffects(m, P.onArrive, c, v, v.x, v.y, v.z, null);
     if (P.gather > 0) dragTo(m, u, c.p.x + (c.dx / l) * P.gather, c.p.z + (c.dz / l) * P.gather, 0.4, come);

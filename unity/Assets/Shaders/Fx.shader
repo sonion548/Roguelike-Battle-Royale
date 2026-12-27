@@ -3,7 +3,7 @@ Shader "Game/Fx"
 {
     Properties
     {
-        _Shape("0 soft dot, 1 ring, 2 streak, 3 solid, 4 torn puff, 5 shell, 6 ground mark, 7 blade, 8 flames, 9 cartoon puff", Float) = 0
+        _Shape("0 soft dot, 1 ring, 2 streak, 3 solid, 4 torn puff, 5 shell, 6 ground mark, 7 blade, 8 flames, 9 cartoon puff, 10 burning ground", Float) = 0
         _Color("Tint", Color) = (1, 1, 1, 1)
         _Boost("Brightness", Range(0, 6)) = 1.5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend("Destination blend (One = additive)", Float) = 1
@@ -65,6 +65,17 @@ Shader "Game/Fx"
                     half facing = abs(dot(normalize(i.normalWS), GetWorldSpaceNormalizeViewDir(i.positionWS)));
                     a = 0.25 + 0.75 * facing * facing;
                 }
+                else if (_Shape > 9.5)
+                {
+                    // Ground on fire: clear at both sides and at the front, torn in between.
+                    float side = min(i.uv.x, 1.0 - i.uv.x) * i.uv.y * 2.0, front = 1.0 - i.uv.y;
+                    half n = GameNoise(i.positionWS.xz * 2.2) * 0.6 + GameNoise(i.positionWS.xz * 5.3) * 0.4;
+                    half rim = max(smoothstep(0.075, 0.045, side), smoothstep(0.10 + 0.05 * n, 0.07 + 0.05 * n, front)) * smoothstep(0.05, 0.3, i.uv.y);
+                    half hot = smoothstep(0.35, 0.65, n + 0.35 * i.uv.y - 0.15);
+                    half3 rgb = lerp(half3(0.62, 0.10, 0.02), half3(1.0, 0.40, 0.04), hot);
+                    rgb = lerp(rgb, half3(1.0, 0.72, 0.14), rim);
+                    return half4(rgb * _Boost, i.color.a * max(rim * 0.95, smoothstep(0.0, 0.3, i.uv.y) * (0.45 + 0.35 * hot)));
+                }
                 else if (_Shape > 8.5)
                 {
                     // A cartoon puff: five round lumps in one, each with a light top and a dark foot in hard steps, and a frayed edge.
@@ -98,7 +109,7 @@ Shader "Game/Fx"
                     }
                     half3 rgb = lerp(half3(0.86, 0.14, 0.03), half3(1.0, 0.42, 0.04), smoothstep(0.24, 0.30, best));
                     rgb = lerp(rgb, half3(1.0, 0.74, 0.16), smoothstep(0.70, 0.76, best));
-                    return half4(rgb * _Boost, smoothstep(0.02, 0.08, best) * saturate(i.color.a * 3.0));
+                    return half4(rgb * _Boost, smoothstep(0.02, 0.08, best - (GameNoise(float2(x * 6.0, seed)) * 0.5 + 0.1) * saturate(1.0 - y * 5.0)) * saturate(i.color.a * 3.0));
                 }
                 else if (_Shape > 6.5)
                 {

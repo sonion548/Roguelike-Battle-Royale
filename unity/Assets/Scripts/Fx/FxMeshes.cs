@@ -164,7 +164,7 @@ namespace Game
                 float a = (i / (float)n - 0.5f) * degrees * Mathf.Deg2Rad, r = 0.08f + 0.92f * k / rows;
                 int at = i * (rows + 1) + k;
                 v[at] = new Vector3(Mathf.Sin(a) * r, 0.06f, Mathf.Cos(a) * r);
-                uv[at] = new Vector2(0.3f + 0.7f * i / n, k / (float)rows);
+                uv[at] = new Vector2(i / (float)n, k / (float)rows);
                 if (i < n && k < rows) t.AddRange(new[] { at, at + 1, at + rows + 1, at + 1, at + rows + 2, at + rows + 1 });
             }
             var m = New("Fan");
@@ -174,6 +174,13 @@ namespace Game
             m.SetTriangles(t, 0);
             m.RecalculateNormals();
             return m;
+        }
+
+        // An arrowhead: a thick V that points up, 1 wide, one-sided flat.
+        public static Mesh Chevron()
+        {
+            var v = new[] { new Vector3(-0.5f, -0.35f, 0), new Vector3(0, 0.45f, 0), new Vector3(0.5f, -0.35f, 0), new Vector3(0.28f, -0.42f, 0), new Vector3(0, 0.03f, 0), new Vector3(-0.28f, -0.42f, 0) };
+            return Solid("Chevron", v, new[] { 0, 1, 4, 0, 4, 5, 1, 2, 3, 1, 3, 4 });
         }
 
         // An upright plate, 1 wide and 1 high, with its foot (or its middle) at the origin; it is turned towards the eye.

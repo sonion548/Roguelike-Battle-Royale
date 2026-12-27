@@ -212,10 +212,17 @@ namespace Game
                 _waiting.Add(c.ids[i]);
                 t.bar.Set(counts ? (float)c.n[i] / c.of[i] : 1f - left / Mathf.Max(0.1f, c.full[i]));
                 t.tile.Toggle("resting", !counts);
+                t.bar.Toggle("counts", counts);
             }
             foreach (var t in _tiles)
             {
                 bool on = _waiting.Contains(t.Key);
+                if (!on && t.Value.tile.ClassListContains("resting")) // ready again: it jumps up for a moment
+                {
+                    var tile = t.Value.tile;
+                    tile.AddToClassList("ready");
+                    tile.schedule.Execute(() => tile.RemoveFromClassList("ready")).StartingIn(260);
+                }
                 t.Value.bar.Show(on);
                 if (!on) t.Value.tile.Toggle("resting", false);
             }
