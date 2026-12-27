@@ -19,6 +19,8 @@ namespace Game
             { "scrub_hound", 6.7f }, { "mossback", 4.2f }, { "long_elk", 10f }, { "loam_digger", 4.4f }, { "domehead", 4.1f }, { "glass_raptor", 5f }, { "ember_drake", 13f }, // the drake flies: one beat of its wings at full speed
             { "bristle_boar", 5.4f }, { "marsh_lynx", 8.1f }, { "yap_jackal", 6.9f }, { "stripe_skunk", 2.9f }, { "dust_hare", 3.8f }, { "river_otter", 3.5f }, { "thistle_hog", 1.6f }, { "moss_toad", 2.1f },
             { "nine_tails", 7.5f }, { "white_unicorn", 9.7f }, { "three_horn", 3.9f },
+            { "wild_aurochs", 6.4f }, { "mud_hog", 4.2f }, { "club_tail", 2.7f }, { "sun_manticore", 8.3f }, { "mist_kelpie", 9.6f }, { "comet_pegasus", 9.6f }, { "storm_griffin", 7.7f }, { "tyrant_king", 6.7f },
+            { "frost_wyvern", 12f }, { "crag_wing", 14f }, { "dawn_phoenix", 14f }, { "harpies", 15f }, { "sky_dragon", 15f }, { "lantern_moth", 14f }, { "starling_cloud", 16f }, { "nettle_bees", 15f }, // these fly: a beat of the wings at their full speed
             { "stalker", 3.8f }, { "spitter", 3f }, { "golem", 3.2f }, { "warlord", 5.2f },
         };
 

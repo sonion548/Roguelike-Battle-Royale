@@ -306,6 +306,11 @@ export class Sandbox {
           ['nine_tails', -5, 5], ['white_unicorn', 5, 10], ['three_horn', 4.4, 5]]
           .forEach(([b, x, z]) => this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), x, z, { yaw: Math.PI + 0.5 })));
         break;
+      case 'herd': // herd:0 to herd:4: nine beasts at a time, the big ones behind
+        show({ hud: false });
+        d.BEAST_IDS.slice(+this.id * 9, +this.id * 9 + 9).sort((a, b) => d.BEASTS[a].height - d.BEASTS[b].height)
+          .forEach((b, i) => this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), (i % 3 - 1) * (2.2 + 1.5 * Math.floor(i / 3)), 4 + 4 * Math.floor(i / 3), { yaw: Math.PI + 0.6 })));
+        break;
       case 'status': {
         show({ hud: false });
         const e = this.id === 'guard' ? this.add(KIND.MONSTER, 0, 1.4, 5, { yaw: Math.PI, team: -1 }) : this.add(KIND.PLAYER, 1, 1.4, 5, { yaw: Math.PI });
