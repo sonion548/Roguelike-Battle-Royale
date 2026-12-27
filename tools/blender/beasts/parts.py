@@ -52,12 +52,12 @@ def plate(b, p, n, d, L, W, T, color, w, edge=None, shade=.45, lift=.18, off=.0,
         b.add(body(1.0, T, 0), color, w, shade=shade, angle=14, name=name)
 
 
-def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="plate"):
+def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="plate", drop_=False):
     """A plate moulded on the body from a to z (points (y, z) beside the animal): every corner lies on the skin, so no light shows behind it."""
     A, Z = V((0, *a)), V((0, *z))
     d = Z - A
     t = V((0, -d.z, d.y)).normalized()
-    out = [(0, .34), (.0, -.34), (.42, -.5), (.72, -.36), (1, 0), (.72, .36), (.42, .5)]
+    out = [(.02, .30), (.02, -.30), (.24, -.5), (.62, -.33), (1, 0), (.62, .33), (.24, .5)] if drop_ else [(0, .34), (.0, -.34), (.42, -.5), (.72, -.36), (1, 0), (.72, .36), (.42, .5)]
 
     def at(k, h):
         v = []
@@ -169,11 +169,11 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", g
     for i in range(4):
         A, B = lines[i], lines[i + 1]
 
-        def memb(u, v, A=A, B=B):
+        def memb(u, v, A=A, B=B, i=i):
             v = v * .90
             p = A(v).lerp(B(v), u)
             sag = S(math.pi * u)
-            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.05)) * sag * v + low * min(1, v * 4, max(0, (.9 - v) / .3))
+            return p + (wr - p) * .28 * sag * v ** 4 + V((-.01, .02, -.05)) * sag * v + low * min(1, v * 4, max(0, (.9 - v) / .3)) * (min(1, .25 + u * 1.5) if i == 0 else 1)
         rim = 1 - .070 / max(.2, (A(.9) - A(0)).length)
 
         def wt(p, last=i == 3):

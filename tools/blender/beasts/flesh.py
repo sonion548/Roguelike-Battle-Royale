@@ -326,6 +326,7 @@ def unfold(verts, tris, limit=-.05, rounds=14):
                 seen |= ring
         bmesh.ops.dissolve_verts(bm, verts=list(out))
         bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3], quad_method="BEAUTY", ngon_method="BEAUTY")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
     bm.normal_update()
     if folds(-.2):
         print("folds left", len(folds(-.2)), "of", len(bm.edges), flush=True)

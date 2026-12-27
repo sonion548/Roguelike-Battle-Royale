@@ -28,7 +28,7 @@ def ember_drake(true=False):
             toes.append((t, d, B, k))
     paw = lambda P: np.where((P[:, 2] < .13) & (P[:, 1] < .5), .80, np.where(P[:, 1] > .8, .2, 0))  # noqa: E731
     F.skin(1500, cell=.0125, dense=paw)
-    F.zone("belly", lambda P: np.where(P[:, 1] < .62, .10 - np.abs(P[:, 0]) - 3 * np.maximum(0, P[:, 2] - np.interp(P[:, 1], [-.75, -.62, -.45, -.3, .1, .6], [1.10, 1.02, .78, .60, .56, .50])), -1))
+    F.zone("belly", lambda P: np.where(P[:, 1] < .50, np.interp(P[:, 1], [.28, .48], [.10, -.02]) - np.abs(P[:, 0]) - 3 * np.maximum(0, P[:, 2] - np.interp(P[:, 1], [-.75, -.62, -.45, -.3, .1, .6], [1.10, 1.02, .78, .60, .56, .50])), -1))
     F.zone("sock", lambda P: np.where((np.abs(P[:, 0]) > .11) & (P[:, 1] < .6), .25 - P[:, 2] + .03 * np.sin(P[:, 1] * 55 + P[:, 0] * 40), -1))
     F.put({"": RED, "belly": DARK, "sock": DARK}, shade={"": .30, "belly": .34, "sock": .36}, angle=13, grad=("z", -.10, .08))
     b = F.b
@@ -43,8 +43,8 @@ def ember_drake(true=False):
     for s in (1, -1):
         for y, z, L in ((-.080, .72, .20), (-.005, .70, .14), (.06, .69, .09)):
             vent(F, y, z, (s, 0, 0), (0, .30, -1), L, .026, HOT, DARK)
-        for y, a, L in ((.415, 48, .19), (.505, 46, .15), (.62, 46, .12), (.71, 46, .08)):  # rump and tail: what the player sees from behind
-            vent(F, y, .62 if y < .5 else .50, (s * S(math.radians(a)), 0, C(math.radians(a))), (0, .45, -1), L, .030, HOT, DARK)
+        for y, a, L in ((.415, 48, .24), (.505, 46, .19)):  # rump and tail: what the player sees from behind
+            vent(F, y, .62 if y < .5 else .50, (s * S(math.radians(a)), 0, C(math.radians(a))), (0, .45, -1), L, .040, HOT, DARK)
     # ---- plates: big on neck and shoulder, middle on the back, small to nothing on the tail; the flanks stay bare
     # crust: cooled black plates down neck and back, the fire shows round their edges
     for y, z, k, side in ((-.645, 1.25, .90, 0), (-.57, 1.14, 1.10, 0), (-.485, 1.03, 1.30, 1.0), (-.395, .95, 1.45, 1.0)):
@@ -57,22 +57,22 @@ def ember_drake(true=False):
             plate(b, p, nn, (0, .72, -.62), .175 * q, .175 * q, .036 * q, DARK, F.weight(p), HOT, .46, .06)
     for y, k in ((-.215, 1.55), (-.05, 1.35), (.115, 1.30), (.265, 1.45), (.415, 1.25), (.55, 1.00), (.67, .80), (.775, .62), (.87, .48)):
         p, nn = F.hit((0, y, 2), (0, 0, -1))
-        plate(b, p, nn, (0, 1, -.15), .148 * k, .185 * k, .034 * k, DARK, F.weight(p), HOT, .46, .06)
+        plate(b, p, nn, (0, 1, -.15), .148 * k, .185 * k, .034 * k, DARK, F.weight(p), HOT if y < .5 else None, .46, .06)
     for s in (1, -1):
         L = "Left" if s > 0 else "Right"
         # pauldron: three plates, each over a third of the next; the joint between chest and arm runs through them
-        shell(F, (-.255, .640), (-.170, .470), .185, .026, RED, L + "UpperArm", DARK, side=s, shade=.50)
-        shell(F, (-.280, .775), (-.225, .575), .235, .042, RED, {"Chest": .45, L + "UpperArm": .55}, DARK, side=s, shade=.52)
-        shell(F, (-.300, .940), (-.265, .705), .275, .060, RED, {"Chest": .8, L + "UpperArm": .2}, GOLD, side=s, shade=.54, rim=.80)
-        shell(F, (.345, .610), (.270, .440), .185, .028, RED, L + "UpperLeg", DARK, side=s, shade=.50)
-        shell(F, (.385, .745), (.330, .540), .225, .046, RED, {"Hips": .4, L + "UpperLeg": .6}, DARK, side=s, shade=.53)
+        shell(F, (-.250, .650), (-.150, .440), .165, .026, DARK, L + "UpperArm", None, side=s, shade=.46, drop_=True)
+        shell(F, (-.280, .790), (-.215, .555), .215, .042, RED, {"Chest": .45, L + "UpperArm": .55}, DARK, side=s, shade=.52, drop_=True)
+        shell(F, (-.300, .940), (-.265, .705), .275, .060, RED, {"Chest": .8, L + "UpperArm": .2}, BONE, side=s, shade=.54, rim=.82)
+        shell(F, (.340, .620), (.255, .420), .160, .028, DARK, L + "UpperLeg", None, side=s, shade=.46, drop_=True)
+        shell(F, (.392, .765), (.318, .510), .205, .046, RED, {"Hips": .4, L + "UpperLeg": .6}, DARK, side=s, shade=.53, drop_=True)
         shell(F, (-.150, .430), (-.250, .285), .115, .024, DARK, L + "LowerArm", side=s, shade=.44)
     # ---- the ridge: highest over the shoulders, low behind the wings, a second rise on the hips
     for y, z, k, fr in ((-.44, 1.75, .85, (0, -.55, -1)), (-.32, 1.75, 1.10, (0, -.45, -1)), (-.27, 2, 1.40, (0, 0, -1)), (-.115, 2, .90, (0, 0, -1)), (.17, 2, .72, (0, 0, -1)), (.31, 2, 1.05, (0, 0, -1)), (.47, 2, .90, (0, 0, -1)), (.65, 2, .66, (0, 0, -1)), (.80, 2, .50, (0, 0, -1)), (.93, 2, .44, (0, 0, -1)), (1.05, 2, .36, (0, 0, -1)), (1.16, 2, .28, (0, 0, -1))):
         spine(F, y, z, None, .235 * k, .080 * k, .032 * k, DARK, HOT, front=fr, sink=.03 if y < .9 else .008)
     # ---- the tail ends in three swept blades round a dark core
-    b.add(hull([(0, 1.24, .53), (.052, 1.34, .625), (-.052, 1.34, .625), (0, 1.36, .56), (0, 1.29, .69), (0, 1.43, .70)]), DARK, "Tail2", shade=.5, angle=12, name="crest")
-    for d, up, L, w in (((0, .80, .60), (0, -.6, .8), .30, .060), ((0, .98, -.18), (0, .2, .98), .21, .046), ((0, .25, .97), (0, -1, .2), .17, .040)):
+    b.add(hull([(0, 1.235, .505), (.062, 1.30, .60), (-.062, 1.30, .60), (.058, 1.38, .655), (-.058, 1.38, .655), (0, 1.40, .565), (0, 1.27, .685), (0, 1.38, .74), (0, 1.47, .72)]), DARK, "Tail2", shade=.5, angle=12, name="crest")
+    for d, up, L, w in (((0, .80, .60), (0, -.6, .8), .37, .066), ((0, .98, -.18), (0, .2, .98), .21, .046), ((0, .25, .97), (0, -1, .2), .17, .040)):
         o, d = V((0, 1.345, .635)), V(d).normalized()
         t = d.cross(V((1, 0, 0))).normalized()
         b.add(hull([o - d * .02 + t * w * .7, o - d * .02 - t * w * .7, o + d * L * .40 + t * w, o + d * L * .40 - t * w * .7, o + d * L * .3 + V((.024, 0, 0)), o + d * L * .3 - V((.024, 0, 0)), o + d * L + t * L * .22]), HOT, "Tail2", shade=.45, angle=12, name="crest")
@@ -84,12 +84,19 @@ def ember_drake(true=False):
     root, _ = F.hit((.9, .30, .80), (-1, 0, -.12))
     bat_wing(F, (.19, -.12, .965), root - V((.035, 0, 0)), .94, "cloth_crimson", "cloth_orange", DARK, BONE, GOLD)
     # ---- the strap with his sign: this one runs with a Beastcaller
-    band(F, (0, .115, .67), (0, 1, 0), -178, 178, .062, .012, "bark_pale", n=16, thick=.016, shade=.42, name="strap", far=.6)
+    band(F, (0, .100, .67), (0, 1, 0), -178, 178, .062, .012, "bark_pale", n=16, thick=.016, shade=.42, name="strap", far=.6)
     for s in (1, -1):
-        p, nn = F.hit((s * .9, .115, .73), (-s, 0, 0))
+        p, nn = F.hit((s * .9, .100, .73), (-s, 0, 0))
         o = p + nn * .034
         b.add(ball(.030, .030, .016, 6, 4).xf(kit.frame(o, nn, (0, 1, 0))), GOLD, F.weight(p), shade=.5, angle=14, name="strap")
-        b.add(sweep([o + V((0, 0, -.02)), o + V((s * .012, .010, -.07)), o + V((s * .010, .02, -.13))], [(.006, .010), (.007, .030), (.001, .002)], sec=kit.DIAMOND, up=(s, 0, 0)), "cloth_teal", F.weight(p), shade=.5, angle=14, name="strap")
+        q = [F.hit((s * .9, .100 + dy, z), (-s, 0, 0)) for dy, z in ((-.028, .715), (.028, .715), (.036, .60), (0, .565), (-.036, .60))]
+        q = [a + n * .020 for a, n in q]
+        m = sum(q, V((0, 0, 0))) / 5 + V((s * .008, 0, 0))
+        fs = [(i, (i + 1) % 5, 5) for i in range(5)]
+        g = Geo(q + [m], fs)
+        if (g.v[1] - g.v[0]).cross(g.v[5] - g.v[0]).x * s < 0:
+            g = Geo(g.v, [f[::-1] for f in fs])
+        b.add(g, "cloth_teal", F.weight(p), shade=.5, angle=14, name="strap")  # a pennant flat on the flank
     return b
 
 
@@ -102,8 +109,11 @@ def head(b, true):
     H.carve([(.150, -.888, 1.322, .040, .040)], .02)
     H.carve([(.066, -1.125, 1.305, .013, .012), (.060, -1.085, 1.325, .006, .006)], .008)
     H.skin(680, cell=.0095, dense=lambda P: np.where(P[:, 1] < -.8, .4, 0))
-    H.zone("top", lambda P: P[:, 2] - np.interp(P[:, 1], [-1.13, -1.0, -.85, -.6], [1.318, 1.316, 1.375, 1.39]) + .0 * P[:, 0])
+    H.zone("top", lambda P: P[:, 2] - np.interp(P[:, 1], [-1.13, -1.0, -.85, -.6], [1.318, 1.316, 1.375, 1.27]) + .0 * P[:, 0])
     H.put({"": RED, "top": DARK}, shade={"": .40, "top": .46}, angle=15, grad=("z", -.08, .08))
+    for y, z, k in ((-.665, 1.415, 1.0), (-.585, 1.375, 1.15)):  # crust over the back of the skull
+        p, nn = H.hit((0, y + .15, z + .25), (0, -.5, -1))
+        plate(b, p, nn, (0, .8, -.6), .150 * k, .185 * k, .036, DARK, "Head", HOT, .46, .06)
     J = Flesh("jaw", b)
     J.mass([(0, -.69, 1.140, .122, .062), (0, -.79, 1.100, .112, .068), (0, -.89, 1.074, .094, .052), (0, -.98, 1.052, .080, .042), (0, -1.055, 1.034, .062, .042)], "Jaw", .03, 4)
     J.mass([(.092, -.80, 1.142, .018, .017), (.082, -.95, 1.092, .018, .017), (.050, -1.075, 1.056, .018, .018), (0, -1.095, 1.050, .018, .018)], "Jaw", .016)

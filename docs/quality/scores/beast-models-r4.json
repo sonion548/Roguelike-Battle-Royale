@@ -1,0 +1,41 @@
+{
+ "batch": "beast-models",
+ "round": 4,
+ "items": [
+  {
+   "id": "model/ember_drake",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.2,
+    "color": 8.2,
+    "detail": 8.0,
+    "technical": 7.8
+   },
+   "benchmark": "Dragon and beast companions in top stylised hero games: every plate follows the muscle under it, the view from behind is the best-dressed one, and glow is one or two large shapes. Here the leg plates are repeated hexagons, the back of the skull is bare, and the glow behind splits into about 20 small pieces. Next to this game's Warden the level of finish is close, but his back has one big readable emblem.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/turn2.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/side.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/head.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/close.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/tt.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/sil.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/ctx_front.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/ctx_back.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic5/ctx_far.png",
+    "7341 triangles, 0 zero-area faces, 1 UV layer, 15 non-manifold edges, 1 loose vertex, feet at z 0.001-0.005"
+   ],
+   "good": "Reads at once as a dragon at every size; strong head with brow, eye, horns and real jaw; bent legs with separate toes; scalloped wings; chest furnace is clear and original.",
+   "improve": [
+    "head(): back of the skull is a bare red ball from the game camera. H.zone 'top': last height 1.39 -> 1.30, and add one crust plate (k 1.1) on the nape at about y -.60, z 1.34, pointing back and down, bone Head.",
+    "ember_drake(), rump vents: 4 per side plus outlined plates turn to orange noise at game size. Keep the first two per side (y .415, .505), L .19->.24 and .15->.19, width .030->.040; delete y .62 and .71. On plates from y .55 back drop the HOT edge.",
+    "shell() calls: five near-equal hexagons a side look like badges. Make the thigh and upper-arm plates teardrops: 25% longer, 15% narrower, lower end 45% of the width; lowest plate of each stack all DARK.",
+    "Tail end: red skin pokes through the coal core behind the blades. Grow the hull 1.5 cm in x and z and close it over the tail end at y 1.36-1.40; main blade L .30 -> .36.",
+    "bat_wing(): slit of daylight between first finger and skin (seen in silhouette). For line 0 scale the 'low' offset from .034 to about .012.",
+    "Belly zone ends in black slivers under the tail root: taper its half width from .10 to 0 between y .30 and .50 and stop there. Remove the loose vertex and 15 non-manifold edges.",
+    "Pauldron rim GOLD has the same value as the fire. Keep gold metal for horn rings, wrists and buckle; pauldron rim BONE.",
+    "Strap pennant is a 3 cm sliver seen edge-on, half under the wing: 6 cm wide, 14 cm long, flat to the flank, teal; strap to y .15."
+   ]
+  }
+ ]
+}
