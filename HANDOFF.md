@@ -222,7 +222,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 Rules in `server/game/tournament.js`, map `coliseum` in `worldgen.js` (eight pits around the coliseum, all fights of a stage at once), tests in `test/sim-tournament.test.mjs`.
 Per stage two powerups and one item; one fight decides, the final takes two wins; whoever is out may watch. Own XP, record and leaderboard (`cup`), no mastery.
 Client: `BracketPanel.cs`, one card with four sizes in the menu. Sandbox: `?debug=hud:cup`, `hud:cup-draft`, `hud:cup-team`. Built and played in the browser (solo and duos, whole tournaments, no errors).
-**Next chat, in this order:** (1) Unity build: two small fixes in `Hud.cs` are newer than `public/unity` (watching box waits for "Knocked out", stage name centred while watching).
+**In this order:** (1) Unity build: done, version 202612270149, holds both `Hud.cs` fixes.
 (2) One fresh critic: Tournament (mode, map, bracket, menu card) and the redone items of job 17. Redo what is under 8.5.
 (3) Playtesters, asked for by the owner: fresh subagents, one at a time, in the real browser game (`PORT=3200 npm start`, `MODE=cup2 CHAR=kestrel node tools/dev/play.cjs`), different modes and
 characters, Tournament included. Ask them about the big cream flash that fills the screen when an explosion goes off close by. Fix what they find, then give the owner their feedback in plain words.
