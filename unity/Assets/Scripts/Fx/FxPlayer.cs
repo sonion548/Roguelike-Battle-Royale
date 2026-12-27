@@ -8,7 +8,7 @@ namespace Game
         static readonly Color SmokeDark = new Color(0.16f, 0.13f, 0.13f, 0.5f);
         static readonly Color Scorch = new Color(0.07f, 0.05f, 0.05f, 0.8f);
         static readonly Color Volt = new Color(0.62f, 0.36f, 1f);
-        static readonly Color Bile = new Color(0.27f, 0.50f, 0.13f);
+        static readonly Color Bile = new Color(0.13f, 0.34f, 0.08f);
         static readonly Color Churned = new Color(0.27f, 0.19f, 0.13f, 0.75f);
         static readonly Color Rime = new Color(0.86f, 0.96f, 1f, 0.75f);
         static readonly Color Damp = new Color(0.1f, 0.3f, 0.4f, 0.45f);
@@ -16,7 +16,7 @@ namespace Game
         static readonly Color SmokeShadow = new Color(0.17f, 0.08f, 0.3f, 0.65f);
         static readonly Color SmokeFrost = new Color(0.85f, 0.96f, 1f, 0.45f);
 
-        readonly ShapePool _marks, _rings, _slashes, _flashes;
+        readonly ShapePool _marks, _rings, _slashes, _orbs, _flashes;
         readonly BeamPool _beams;
         readonly TelegraphPool _telegraphs;
         readonly IEffectRenderer _authored;
@@ -43,6 +43,7 @@ namespace Game
             _ball = FxMeshes.Ball(8, 12);
             _marks = new ShapePool(assets.fxBlend, 6f, 1f, "Marks", parent);
             _rings = new ShapePool(assets.fxBlend, 1f, 1.8f, "Rings", parent);
+            _orbs = new ShapePool(assets.fxBlend, 5f, 1.3f, "Orbs", parent);
             _slashes = new ShapePool(assets.fxBlend, 7f, 1.5f, "Slashes", parent);
             _flashes = new ShapePool(assets.fxAdditive, 5f, 2f, "Flashes", parent);
             _beams = new BeamPool(assets.fxAdditive, assets.fxBlend, parent);
@@ -117,7 +118,7 @@ namespace Game
             if (_hold > 0f && _age >= _hold) Speed = 0f;
             _marks.Tick(dt);
             _rings.Tick(dt);
-            _slashes.Tick(dt);
+            _slashes.Tick(dt); _orbs.Tick(dt);
             _flashes.Tick(dt);
             _beams.Tick(dt);
             _telegraphs.Tick(dt);
@@ -128,7 +129,7 @@ namespace Game
         {
             _marks.Clear();
             _rings.Clear();
-            _slashes.Clear();
+            _slashes.Clear(); _orbs.Clear();
             _flashes.Clear();
             _beams.Clear();
             _telegraphs.Clear();
@@ -202,13 +203,19 @@ namespace Game
                     }
                     break;
                 case Element.Poison:
-                    Mark(p, r, new Color(0.16f, 0.24f, 0.07f, 0.8f), 3f);
+                    Mark(p, r, new Color(0.17f, 0.10f, 0.22f, 0.85f), 3f);
                     int clouds = Mathf.CeilToInt((8 + r * 2f) * P.Density);
                     for (int i = 0; i < clouds; i++) // low clouds all over the ground it reaches
                     {
                         var side = Random.insideUnitCircle * (r * 0.85f);
                         var at = Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * Random.Range(0.15f, 0.5f);
-                        P.Emit(i % 3 == 0 ? Puff.Smoke : Puff.Wisp, at, new Vector3(side.x * 0.4f, Random.Range(0.2f, 0.7f), side.y * 0.4f), i % 3 == 0 ? new Color(0.24f, 0.14f, 0.32f, 0.5f) : Palette.Alpha(Color.Lerp(Bile, c, Random.value * 0.35f), 0.8f), 0.9f + r * 0.3f, Random.Range(0.7f, 1.1f));
+                        P.Emit(i % 3 == 0 ? Puff.Smoke : Puff.Wisp, at, new Vector3(side.x * 0.4f, Random.Range(0.2f, 0.7f), side.y * 0.4f), i % 3 == 0 ? new Color(0.26f, 0.10f, 0.38f, 0.8f) : Palette.Alpha(Color.Lerp(Bile, c, Random.value * 0.2f), 0.95f), 1.1f + r * 0.35f, Random.Range(0.7f, 1.1f));
+                    }
+                    for (int i = 0; i < 7; i++) // bubbles that swell and burst: the hard edge that the clouds do not have
+                    {
+                        var side = Random.insideUnitCircle * (r * 0.8f);
+                        float big = Random.Range(0.2f, 0.38f) * (0.7f + r * 0.2f);
+                        _orbs.Show(_ball, Ground(p + new Vector3(side.x, 0f, side.y)) + Vector3.up * big * 0.6f, Quaternion.identity, big * 0.2f, big, Palette.Alpha(i % 3 == 0 ? new Color(0.45f, 0.24f, 0.62f) : c, 0.95f), Random.Range(0.35f, 0.75f));
                     }
                     P.Burst(Puff.Spark, p, n / 2, r * 1.6f + 2f, r * 0.2f, c, 0.12f, 0.6f, 5f); // drops
                     break;
@@ -263,6 +270,14 @@ namespace Game
             for (int i = 0; i < 5; i++) Particles.Emit(Puff.Spark, p + tip * range * Random.Range(0.8f, 1f), (tip + Random.insideUnitSphere) * Random.Range(1f, 3f), Color.Lerp(c, Color.white, 0.5f), 0.05f, 0.25f);
         }
 
+        // One tongue of fire: a pointed blade of colour with a brighter one inside.
+        public void Tongue(Vector3 from, Vector3 to)
+        {
+            float wide = (to - from).magnitude * 0.75f;
+            _beams.Show(from, to, Palette.Fire, wide, 0.55f, 0f, 0f, true);
+            _beams.Show(from, Vector3.Lerp(from, to, 0.6f), Palette.Gold, wide * 0.5f, 0.45f, 0f, 0f, true);
+        }
+
         // A finishing blow: two cuts crossed over the victim, always facing the player.
         void Reap(Vector3 p, float r, Color c)
         {
@@ -298,11 +313,11 @@ namespace Game
                 var look = Quaternion.LookRotation(dir);
                 for (int i = 0; i < 3; i++)
                     _slashes.Show(_gustMesh, Ground(p), look, range * (0.40f - 0.12f * i), range * (1f - 0.24f * i), Palette.Alpha(Color.Lerp(c, Palette.Frost, 0.35f), 0.9f - 0.2f * i), 0.34f + 0.05f * i, 0f);
-                for (int i = 0; i < 16; i++)
+                for (int i = 0; i < 34; i++)
                 {
                     var way = Quaternion.AngleAxis(Random.Range(-36f, 36f), Vector3.up) * dir;
-                    Particles.Emit(i % 2 == 0 ? Puff.Spark : Puff.Smoke, Ground(p) + way * Random.Range(0.8f, 2.5f) + Vector3.up * Random.Range(0.1f, 0.9f), way * (range * Random.Range(1.6f, 2.6f)),
-                        i % 2 == 0 ? Color.white : Palette.Alpha(Palette.Dust, 0.35f), i % 2 == 0 ? 0.08f : 0.7f, 0.36f);
+                    Particles.Emit(i % 2 == 0 ? Puff.Spark : Puff.Smoke, Ground(p) + way * Random.Range(0.8f, 2.5f) + Vector3.up * Random.Range(0.1f, 0.9f), way * (range * Random.Range(1.2f, 2.8f)),
+                        i % 2 == 0 ? Color.white : Palette.Alpha(Palette.Dust, 0.6f), i % 2 == 0 ? 0.14f : 0.95f, 0.4f);
                 }
                 return;
             }

@@ -277,14 +277,15 @@ namespace Game
             {
                 _emit = 0.06f;
                 bool close = (Match.Eye - e.Position).sqrMagnitude < 900f;
-                for (int i = 0; i < (close ? 2 : 1); i++) // small flames lick up in a ring round its feet and break into sparks
+                for (int i = 0; i < (close ? 2 : 1) * Mathf.Clamp(Mathf.CeilToInt(dt / 0.06f), 1, 5); i++) // (as many at a low frame rate) tongues of fire, drawn out upwards, in a ring round its feet
                 {
-                    float around = Random.value * 6.283f, wide = _height * Random.Range(0.4f, 0.75f);
-                    var from = e.Position + new Vector3(Mathf.Cos(around) * wide, 0.12f, Mathf.Sin(around) * wide);
-                    Match.Fx.Particles.Emit(Puff.Flame, from, Vector3.up * Random.Range(1.6f, 2.6f), Palette.FireCore, Random.Range(0.35f, 0.6f), Random.Range(0.4f, 0.6f));
-                    if (close) Match.Fx.Particles.Emit(Puff.Spark, from, new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(2f, 3.4f), Random.Range(-0.5f, 0.5f)), Palette.Gold, 0.12f, 0.8f);
+                    float around = Random.value * 6.283f, wide = _height * Random.Range(0.45f, 0.7f);
+                    var from = e.Position + new Vector3(Mathf.Cos(around) * wide, 0.1f, Mathf.Sin(around) * wide);
+                    var up = new Vector3(-Mathf.Sin(around) * 0.3f, 1f, Mathf.Cos(around) * 0.3f);
+                    if (close) Match.Fx.Tongue(from, from + up * Random.Range(0.35f, 0.8f));
+                    if (i == 0) Match.Fx.Particles.Emit(Puff.Spark, from, up * 3f, Palette.Gold, 0.12f, 0.7f);
                 }
-                _pulse -= 0.06f;
+                _pulse -= Mathf.Max(0.06f, dt);
                 if (_pulse <= 0f) // a ring of light on the ground says from any side which one it is
                 {
                     _pulse = 0.55f;

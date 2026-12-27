@@ -44,7 +44,7 @@ PARTS = {
     "harpies+face": (30, 6, (*BUST, "Chest")),
     "storm_griffin": (40, 8, (*BUST, "Chest", "LeftWing", "RightWing")),
     "comet_pegasus+one": (66, 6, (*BUST, "Chest", "LeftWing", "RightWing")),
-    "storm_griffin+whole": (52, 12, ("",)),
+    "storm_griffin+whole": (58, 10, ("",)),
     "club_tail": (150, 26, ("",)),
     "snap_mole": (16, 14, ("Head", "Jaw", "Neck", "LeftHand", "RightHand", "LeftLowerArm", "RightLowerArm", "Chest")),
     "stone_worm": (4, -4, ("Head", "Jaw", "LeftJaw", "RightJaw", "Neck4", "Neck3")),
@@ -52,9 +52,9 @@ PARTS = {
     "nettle_bees+one": (48, 16, ("Bee0",)),
 }
 VIEW |= PARTS
-LIFT = {"comet_pegasus+one": 1.45} | dict(mist_kelpie=1.7, long_elk=1.2, storm_griffin=1.4)  # dark animals on a dark plate
+LIFT = {"comet_pegasus+one": 1.3, "storm_griffin+whole": 1.6} | dict(hawk=1.4, wild_aurochs=1.5, mist_kelpie=1.7, long_elk=1.2, storm_griffin=1.4)  # dark animals on a dark plate
 WINDOW = {n: w for n, w in WINDOW.items() if n not in PARTS}
-WINDOW |= dict(storm_griffin=(.66, .42, .62), mist_kelpie=(.5, .68, .68))
+WINDOW |= dict(storm_griffin=(.60, .44, .80), mist_kelpie=(.5, .68, .68))
 
 
 def png(path):

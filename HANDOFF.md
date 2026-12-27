@@ -8,7 +8,7 @@ Read `CLAUDE.md` too: it holds the rules that keep usage low. Start at **8. What
 The owner wanted far more than 100 items: there are 253 (70 common, 76 rare, 63 epic, 44 legendary).
 Three of them (27 December) give **any** character a beast that follows them: Stray's Collar (rare, a Scrub Hound), Warm Egg (epic, hatches into a Glass Raptor after 25 hits)
 and Drake's Oath (legendary, an Ember Drake). They hunt whatever their owner hits; `gifts()` in `server/game/beasts.js`, the strength is `k` in `shared/data/items.js`.
-In the lab they add 7%, 15% and 33% damage. Tested by `test/sim-items.test.mjs`; nobody has played with them yet.
+In mirror duels the owner of one wins about 61%, 55% and 75% (Glass Cannon 66, Seeker Hive 68, Letter Opener 51). Tested by `test/sim-items.test.mjs`; nobody has played with them yet.
 
 - Texts and flat stats `shared/data/items.js`; behaviour of the 213 new ones `server/game/itemsMore.js` (short forms explained at its top), shared helpers `itemTools.js`; tests `test/sim-items.test.mjs`.
 - **One picture per item** in `tools/icons/items.txt` gives the icon (`tools/icons/build.py`) and, for items without a hand-made model in `props/items.py`,

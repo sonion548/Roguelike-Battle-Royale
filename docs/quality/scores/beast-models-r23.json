@@ -1,0 +1,26 @@
+{
+ "batch": "beast-models",
+ "round": 23,
+ "items": [
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.0,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "benchmark": "Creature attacks of a commercial stylised action game: the weapon points at the prey in the frame that hits.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/sting.png (Attack frames 9, 11, 12, 14; timing judged from these stills only)"
+   ],
+   "good": "High wind-up, deep crouch with bent front legs, the whole tail comes over the head.",
+   "improve": [
+    "readability: in frames 11 and 12 the black sting still curls back and ends on its own brow, so it stings itself; rotate the last joint 50-60 degrees outwards and move the tip 30 cm ahead of the nose, pointing down and forwards.",
+    "readability: the head hangs nose-down in the same place as the sting; lift or turn the head aside by 20 degrees so that the sting has the front to itself.",
+    "polish: the third to fifth tail segment still dip behind the mane in frame 11; make it one even arc."
+   ]
+  }
+ ]
+}

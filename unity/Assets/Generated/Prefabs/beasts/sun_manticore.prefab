@@ -29,10 +29,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6118405120873133298}
+  - {fileID: 5440986267721948789}
   m_Father: {fileID: 3084822450888483230}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &936588883693238115
+--- !u!1 &6980347635527033625
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -40,8 +40,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6118405120873133298}
-  - component: {fileID: 1940802463632443359}
+  - component: {fileID: 5440986267721948789}
+  - component: {fileID: 5401891297517201071}
   m_Layer: 0
   m_Name: Far
   m_TagString: Untagged
@@ -49,13 +49,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6118405120873133298
+--- !u!4 &5440986267721948789
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 936588883693238115}
+  m_GameObject: {fileID: 6980347635527033625}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: 0}
@@ -64,13 +64,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1387101963999299718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!137 &1940802463632443359
+--- !u!137 &5401891297517201071
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 936588883693238115}
+  m_GameObject: {fileID: 6980347635527033625}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -133,6 +133,7 @@ SkinnedMeshRenderer:
   - {fileID: 6086749830659059620}
   - {fileID: 8834292510946784068}
   - {fileID: 1213046060920230795}
+  - {fileID: 510425946252302316}
   - {fileID: 2331857438257138307}
   - {fileID: 9161843057629845070}
   - {fileID: 1791174473349966848}
@@ -221,6 +222,11 @@ Transform:
 --- !u!4 &349460346335734614 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -6225016451144880861, guid: 558e2c6332b62ec1abc412f1b20f54fe, type: 3}
+  m_PrefabInstance: {fileID: 3262229910028469877}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &510425946252302316 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -6174257654758370919, guid: 558e2c6332b62ec1abc412f1b20f54fe, type: 3}
   m_PrefabInstance: {fileID: 3262229910028469877}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1213046060920230795 stripped

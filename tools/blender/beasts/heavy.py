@@ -494,12 +494,13 @@ def sun_manticore(true=False):
         n = n if n.y * (1 if i < 5 else 0) + n.z * (0 if i < 5 else 1) > 0 else -n
         b.add(sweep([p + d * .55 + n * r * .8, p + d * .75 + n * (r + .06)], [(.022, .022), (.001, .001)], n=5), "coal", w, shade=.5, angle=20, name="tail")
     o = P[-1]
-    b.add(sweep([o + V((0, .02, 0)), o + V((0, -.03, -.005)), o + V((0, -.10, -.02)), o + V((0, -.155, -.05))], [.040, .080, .078, .038], n=8), "e_gold", "Tail2", shade=.46, angle=30, name="glow", ao=0, occlude=False)
+    b.add(sweep([o + V((0, .02, 0)), o + V((0, -.03, -.005)), o + V((0, -.10, -.02)), o + V((0, -.155, -.05))], [.040, .080, .078, .038], n=8), "e_gold", "Tail3", shade=.46, angle=30, name="glow", ao=0, occlude=False)
+    b.add(sweep([o + V((0, .075, .02)), o + V((0, .045, .01)), o, o + V((0, -.045, -.01)), o + V((0, -.07, -.015))], [.030, .060, .072, .055, .020], n=8), DARK, "Tail2", shade=.50, angle=30, name="tail")  # the ball of the last joint
     for a in range(0, 360, 60):  # claws of gold hold the small sun
         q = math.radians(a)
         e = V((C(q), 0, S(q)))
-        b.add(sweep([o + V((0, .02, 0)) + e * .040, o + V((0, -.04, -.006)) + e * .088, o + V((0, -.115, -.022)) + e * .080], [(.018, .010), (.014, .009), (.002, .002)], n=4, up=tuple(e)), "gold", "Tail2", shade=.55, angle=20, name="tail")
-    b.add(sweep([o + V((0, -.135, -.04)), o + V((0, -.22, -.09)), o + V((0, -.265, -.20)), o + V((0, -.245, -.31))], [.044, .034, .020, .001], n=6), "coal", "Tail2", shade=.60, angle=24, name="tail")
+        b.add(sweep([o + V((0, .02, 0)) + e * .040, o + V((0, -.04, -.006)) + e * .088, o + V((0, -.115, -.022)) + e * .080], [(.018, .010), (.014, .009), (.002, .002)], n=4, up=tuple(e)), "gold", "Tail3", shade=.55, angle=20, name="tail")
+    b.add(sweep([o + V((0, -.135, -.04)), o + V((0, -.22, -.09)), o + V((0, -.265, -.20)), o + V((0, -.245, -.31))], [.044, .034, .020, .001], n=6), "coal", "Tail3", shade=.60, angle=24, name="tail")
     # the mane: three wreaths, the hind one widest and darkest; they lean back so that the face stays free
     c, ax = V((0, -.50, 1.165)), V((0, -.93, .30)).normalized()
     up = V((0, .30, .93)).normalized()

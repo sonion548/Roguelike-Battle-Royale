@@ -1,0 +1,831 @@
+{
+ "batch": "beastcaller",
+ "round": 23,
+ "items": [
+  {
+   "id": "icon/beastcaller_burrow:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.2,
+    "style": 8.4,
+    "states": 8.6,
+    "accessibility": 8.2
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Long body, thick tail: clearly an otter now.",
+   "improve": [
+    "hierarchy: the otter is a thin strip in the upper half with the lower left empty; curve the body into an S or rear it up and draw it 30% larger.",
+    "accessibility: at 44 px it is only about 12 px high; enlarge the head and lighten the belly."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.0,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "The whole animal with tail reads as an otter.",
+   "improve": [
+    "hierarchy: a flat strip that leaves about 60% of the tile empty above and below; use a raised or swimming, curved pose that fills the square.",
+    "clarity: a wave or splash under the belly would say river and fill the lower third."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.3,
+    "style": 8.0,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Two colours, two heads, a coil: snakes at a glance.",
+   "improve": [
+    "style: the violet neck ends in a cut stump that hangs outside the left edge of the coil, and the green one stands on a loose slab; run both necks into the coil behind its rim.",
+    "style: flat, thickly outlined toy coil under finely faceted heads; use the facets and scales of the necks."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.7,
+    "style": 7.8,
+    "states": 8.6,
+    "accessibility": 8.6
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Fills the tile, violet and green separate well at 44 px.",
+   "improve": [
+    "style: the violet neck ends in a cut stump beside the coil, not in it, and at this size it is obvious; bury both neck ends behind the rim of the coil.",
+    "style: flat vector coil and faceted heads are two drawing styles; facet the coil."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.8,
+    "hierarchy": 8.4,
+    "style": 8.4,
+    "states": 8.6,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Bold stripes and orange head: a bee even at 44 px.",
+   "improve": [
+    "hierarchy: the legs of the small bee stand in the wing of the big one; move it 6% up and right.",
+    "style: add two or three facets to the body so that it matches the den."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:2:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.8,
+    "hierarchy": 8.6,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8.7
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Very clear bee, strong contrast.",
+   "improve": [
+    "style: the small bee overlaps the wing and brow of the big one; free it by a few pixels.",
+    "clarity: a second small bee in the lower right corner would say swarm."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.5,
+    "style": 7.8,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Human face, wings and talons: the idea is now a harpy.",
+   "improve": [
+    "style: the face is a crude toy: pentagon chin, monobrow, lips like a red diamond, hair closing under the chin like a beard; use a narrower face in three-quarter view with wild swept hair.",
+    "style: flat blue vector blocks beside the faceted den; use the facet shading of the set."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:3:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.7,
+    "style": 7.7,
+    "states": 8.7,
+    "accessibility": 8.6
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Large, symmetrical and in clear colours.",
+   "improve": [
+    "style: at this size the face looks like a bearded wooden doll (hair closes under the chin, monobrow, diamond lips); open the hair at the neck, sweep it sideways, thin the brows.",
+    "clarity: wings are short stubs and the feet hang; spread the wings to the tile edges and thrust the talons forwards."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.3,
+    "hierarchy": 8.5,
+    "style": 8.2,
+    "states": 8.6,
+    "accessibility": 8.1
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Long horn and yellow mane stand out.",
+   "improve": [
+    "accessibility: the wing is still near-black struts on a dark plate; at 44 px it is a dark brush. Make the feathers light blue with gold tips.",
+    "style: the struts look like the ribs of a broken umbrella; draw four broad overlapping feathers."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:4:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.8,
+    "style": 8.3,
+    "states": 8.7,
+    "accessibility": 8.3
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "The bigger crop shows horn, mane and head well.",
+   "improve": [
+    "accessibility: replace the near-black feather shafts by light blue ones.",
+    "style: overlap the feathers broadly in place of single dark ribs."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_shelter:3:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.7,
+    "hierarchy": 7.7,
+    "style": 8.2,
+    "states": 8.6,
+    "accessibility": 8.2
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Fewer parts than a crowded tile, colours differ.",
+   "improve": [
+    "clarity: the red drop lies exactly over the face of the bear, so it is a headless brown body; move the drop between the two animals and show the whole head.",
+    "hierarchy: the red bent stripe under the bear is a leftover without meaning; replace it by a clear stream from drop to hound, or remove it."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:1:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.3,
+    "style": 8.1,
+    "states": 8.6,
+    "accessibility": 8.0
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Three larger birds, none covered by the den.",
+   "improve": [
+    "accessibility: the wings are dark grey on a dark plate, at 44 px only the cyan tips float above the bodies; make the whole wing light violet or cyan.",
+    "style: the wings are straight slabs like planks; taper them and add a few feather notches."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:1:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.5,
+    "style": 8.0,
+    "states": 8.6,
+    "accessibility": 8.1
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Larger birds with bright beaks.",
+   "improve": [
+    "accessibility: dark grey wings vanish into the plate and leave loose cyan tips; use a light wing colour.",
+    "style: slab wings that grow straight up from the back; bend and taper them, vary the wing beat of the three birds."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.4,
+    "style": 8.0,
+    "states": 8.7,
+    "accessibility": 8.3
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Cloud, bolt, two beasts: thunder of hooves in one look.",
+   "improve": [
+    "style: a leftover rectangle outline lies in the middle of the cloud; merge the shapes before drawing the outline.",
+    "accessibility: the bolt cuts across both snouts and the hog is a brown lump; push the heads 6% apart and lighten the snouts."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:4:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.2,
+    "style": 8.0,
+    "states": 8.6,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "White head and light wing edges are readable.",
+   "improve": [
+    "style: the near wing is cut off in a straight vertical line at the left edge of the tile; shrink or turn the beast so that the whole wing is inside, with its outline.",
+    "clarity: a white-headed bird with a tuft below is an eagle; show the lion part: forelegs with talons, haunch or tail."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point:4:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.9,
+    "hierarchy": 8.4,
+    "style": 8.0,
+    "states": 8.7,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Bright head, good diagonal.",
+   "improve": [
+    "clarity: nothing of the lion is visible, it is an eagle; add the forelegs, the hindquarters or the tufted tail.",
+    "style: the near wing ends in a straight vertical cut at the left border, without outline; fit it into the frame."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_lick:4:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.4,
+    "style": 8.5,
+    "states": 8.7,
+    "accessibility": 8.4
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Four faceted heads of different size and tilt: a litter.",
+   "improve": [
+    "accessibility: ears and manes of neighbours touch; leave two more pixels between them.",
+    "style: close the eyes of one pup."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:4:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.8,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 8.7
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Leaning body, toothed dark maw, broken ground and flying stones.",
+   "improve": [
+    "style: the lowest body segment is a flat slab with a straight edge; round it where it leaves the soil.",
+    "clarity: one more body ring would make the neck longer and more worm-like."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow:3:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.6,
+    "style": 8.5,
+    "states": 8.6,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Streaming cyan mane and pale neck: a water horse.",
+   "improve": [
+    "style: the neck ends in a hard horizontal cut; end it in foam.",
+    "accessibility: keep the shovel clear of the neck."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_ride:3:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.9,
+    "style": 8.5,
+    "states": 8.7,
+    "accessibility": 8.8
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "The best colour contrast of the set.",
+   "improve": [
+    "style: replace the straight cut under the neck by foam or a wave.",
+    "clarity: one curl in the mane would say water more than hair."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.3,
+    "style": 8.0,
+    "states": 8.6,
+    "accessibility": 7.9
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Tusk and snout are readable.",
+   "improve": [
+    "clarity: the mud is a smooth brown cap, like a beret or a pancake, in the same brown as the hog; make it dark, wet and glossy with drips over the brow.",
+    "accessibility: brown on brown on brown at 44 px; lighten the snout two steps.",
+    "style: a square plank still sticks out behind the neck; remove it."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_stampede:1:1",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.5,
+    "style": 8.0,
+    "states": 8.7,
+    "accessibility": 8.1
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Large head, bright tusk.",
+   "improve": [
+    "clarity: the mud reads as a brown cap with an ear; darken it, give it a wet highlight and three uneven drips.",
+    "style: remove the plank and the round knobs behind the neck."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk:1:0",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.2,
+    "style": 8.5,
+    "states": 8.6,
+    "accessibility": 8.0
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "The boar head is strong and full of character.",
+   "improve": [
+    "accessibility: the brown hawk still sits on the tip of the brown snout; at 44 px it looks like a leaf in the mouth. Separate them by 4-5 px and give the hawk a cream underside.",
+    "hierarchy: move the boar 8% up and left."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den:4:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.6,
+    "style": 8.3,
+    "states": 8.7,
+    "accessibility": 8.6
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "A den on two clawed, mossy legs; legs are joined to the dome.",
+   "improve": [
+    "style: the legs are smoother than the stones of the den; add a few facets.",
+    "clarity: raise one foot to show the walking."
+   ]
+  },
+  {
+   "id": "icon/item_strays_collar",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.8,
+    "style": 8.6,
+    "states": 8.7,
+    "accessibility": 8.7
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Leather collar, brass studs and a bone tag: a dog at once.",
+   "improve": [
+    "clarity: a buckle or a frayed end would tell of a stray.",
+    "style: vary the size of the studs with perspective."
+   ]
+  },
+  {
+   "id": "icon/item_warm_egg",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 8.9,
+    "style": 8.6,
+    "states": 8.7,
+    "accessibility": 8.8
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Clear egg in a nest, the blue shards hint at the raptor.",
+   "improve": [
+    "clarity: nothing is warm; let the crack glow orange and spill light on the shell.",
+    "style: the orange straws are two smooth ribbons; use five or six straws."
+   ]
+  },
+  {
+   "id": "icon/item_drakes_oath",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.6,
+    "hierarchy": 8.7,
+    "style": 8.2,
+    "states": 8.7,
+    "accessibility": 8.8
+   },
+   "benchmark": "Upgrade pictures of a commercial hero roguelike: the subject is named at a glance at 44 px and fills the tile.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/redone_icons.png (112 and 44 px, also enlarged 3x)"
+   ],
+   "good": "Strong red block with a bright eye, readable at 44 px.",
+   "improve": [
+    "clarity: one eye and two orange ears on a shield read as a cat or one-eyed imp; neither drake nor oath. Use a drake head with swept horns on a seal, or a claw print in red wax with a ribbon.",
+    "style: the horizontal bar at the top is a lid without a purpose; replace it by scales or a brow ridge."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_point",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.7,
+    "style": 8.5,
+    "states": 8.6,
+    "accessibility": 8.7
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: one unmistakable silhouette at 28-44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/abilities.png (full size, and reduced to 44 and 28 px)"
+   ],
+   "good": "A tilted pointing hand with thumb and folded fingers; no longer a tap sign.",
+   "improve": [
+    "clarity: three loose diamonds are sparkles, so it could be magic; use a small target or arrow at the fingertip.",
+    "style: give the wrist a cuff in place of the pointed cut."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_hawk",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.9,
+    "hierarchy": 8.4,
+    "style": 7.7,
+    "states": 8.4,
+    "accessibility": 8.4
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: one unmistakable silhouette at 28-44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/abilities.png (full size, and reduced to 44 and 28 px)"
+   ],
+   "good": "Pointed feathers, side eye.",
+   "improve": [
+    "style: big round head with a short wedge beak sunk into the shoulder: a parrot or a chick. Make the head 30% smaller, flat on top, with a hooked beak clear of the wing.",
+    "clarity: the wings are short with clipped, square shoulders; widen the span and sweep both into a dive."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_lick",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.5,
+    "hierarchy": 8.1,
+    "style": 7.8,
+    "states": 8.3,
+    "accessibility": 8.1
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: one unmistakable silhouette at 28-44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/abilities.png (full size, and reduced to 44 and 28 px)"
+   ],
+   "good": "A whole animal head with an ear and a healing cross.",
+   "improve": [
+    "clarity: the licked limb is a bent pipe with a slot, separated from the mouth, and at 44 px the dog seems to bite a tap; draw a paw with toes and a broad tongue that starts in the mouth and lies on it.",
+    "style: the snout is a long pointed wedge like a crocodile; shorten it by a quarter and add a nose."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.0,
+    "hierarchy": 8.6,
+    "style": 8.4,
+    "states": 8.4,
+    "accessibility": 8.4
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: one unmistakable silhouette at 28-44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/abilities.png (full size, and reduced to 44 and 28 px)"
+   ],
+   "good": "One compact shape: claws, mound, thrown clods.",
+   "improve": [
+    "clarity: at 28-44 px three upright spikes on a block are a crown, a torch or a hand in a sleeve; tilt the paw 30 degrees, hook the claws over the edge and add the toe knuckles.",
+    "accessibility: the gap between paw and mound closes at 28 px; double it."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_den",
+   "type": "ui",
+   "criteria": {
+    "clarity": 7.9,
+    "hierarchy": 8.5,
+    "style": 8.4,
+    "states": 8.5,
+    "accessibility": 8.4
+   },
+   "benchmark": "Ability glyphs of a commercial hero game: one unmistakable silhouette at 28-44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/abilities.png (full size, and reduced to 44 and 28 px)"
+   ],
+   "good": "The horned skull ties it to the real den, stones are built.",
+   "improve": [
+    "clarity: skull over two arms and a second pair of eyes makes a horned warrior or robot at 44 px; shrink the skull to a third, widen the dome and give it a flat base with rib tips over the edge.",
+    "accessibility: drop the eyes in the entrance or the eyes of the skull, one pair is enough."
+   ]
+  },
+  {
+   "id": "effect/swing",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.6,
+    "style": 8.3,
+    "performance": 9
+   },
+   "benchmark": "Melee and area effects of a commercial stylised action game: a shaped, coloured, short burst whose reach is exact.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/fx/swing_18.png",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs"
+   ],
+   "good": "Hard bright leading edge, tapering tail, clear sweep.",
+   "improve": [
+    "impact: the sparks at the tip are two faint dashes; make them three times as long and add a short flash at the leading end.",
+    "style: plain white; put a tint of the weapon colour into the tail."
+   ]
+  },
+  {
+   "id": "effect/cone_blades",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.0,
+    "readability": 8.2,
+    "style": 8.3,
+    "performance": 9
+   },
+   "benchmark": "Melee and area effects of a commercial stylised action game: a shaped, coloured, short burst whose reach is exact.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/fx/cone_18.png",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs"
+   ],
+   "good": "Three crescents behind one another read as a gust with a direction.",
+   "improve": [
+    "impact: of the 16 sparks and dust puffs in the code none is visible in the still, only three smooth white arcs; make the dust denser and add bent grass or torn blades.",
+    "readability: pale translucent white on pale grass, and the left ends pass behind the hero; fill the wedge faintly up to the true range and keep it within the cone."
+   ]
+  },
+  {
+   "id": "effect/finishing_blow",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.6,
+    "readability": 8.9,
+    "style": 8.4,
+    "performance": 9
+   },
+   "benchmark": "Melee and area effects of a commercial stylised action game: a shaped, coloured, short burst whose reach is exact.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/fx/execute_18.png",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs"
+   ],
+   "good": "Tapered red cuts with a white core and a ring: a final blow and nothing else.",
+   "improve": [
+    "style: add three or four dark red shards that fly along the cuts.",
+    "impact: a short dark flash behind the cross would lift it over bright ground."
+   ]
+  },
+  {
+   "id": "effect/poison_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.0,
+    "readability": 8.2,
+    "style": 7.7,
+    "performance": 8.8
+   },
+   "benchmark": "Melee and area effects of a commercial stylised action game: a shaped, coloured, short burst whose reach is exact.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/fx/poison_burst_18.png",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs"
+   ],
+   "good": "Fills most of the area, darker green than before the grass.",
+   "improve": [
+    "style: soft round smudges without any shape of their own; add 5-8 hard-edged bubbles that swell and burst, and droplets with an outline.",
+    "readability: still green on green and the violet shadow hardly shows; darken the stain and give the cloud base a clear violet tone."
+   ]
+  },
+  {
+   "id": "effect/shock_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.7,
+    "readability": 8.7,
+    "style": 8.3,
+    "performance": 8.8
+   },
+   "benchmark": "Melee and area effects of a commercial stylised action game: a shaped, coloured, short burst whose reach is exact.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/fx/shock_burst_18.png",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs"
+   ],
+   "good": "White bolts in a violet glow leap out in arcs and stand out from the grass.",
+   "improve": [
+    "style: each arc has only two or three bends and looks like a spider leg; add small side branches and more kinks.",
+    "readability: the thin yellow ring stops short of the bolt ends; let both end at the true radius."
+   ]
+  },
+  {
+   "id": "effect/slam",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.8,
+    "readability": 8.7,
+    "style": 8.5,
+    "performance": 8.6
+   },
+   "benchmark": "Melee and area effects of a commercial stylised action game: a shaped, coloured, short burst whose reach is exact.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/fx/slam_18.png",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs"
+   ],
+   "good": "Tilted rock blades, cracks, chunks and a dust sheet up to a clean rim.",
+   "improve": [
+    "style: three of the blades stand together at the right; spread them round the rim.",
+    "impact: darken the cracks near the middle."
+   ]
+  },
+  {
+   "id": "effect/true_form",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.3,
+    "readability": 8.7,
+    "style": 7.7,
+    "performance": 8.5
+   },
+   "benchmark": "Transformation auras of commercial hero games: the changed creature seems to burn, not to stand among discs.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/row/hunt_0_18.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/row/hunt_2_18.png",
+    "unity/Assets/Scripts/Entities/ActorView.cs 262-300"
+   ],
+   "good": "Larger beast, orange ground ring and a rim that no longer repaints the body: you see which one it is.",
+   "improve": [
+    "style: the flames are flat, round orange discs with a detached cream dash below (at the hound, lynx, raptor and griffin); use a pointed, stretched flame with a yellow core and a fading edge.",
+    "impact: only two or three flames are visible per beast; emit 6-8 in a ring at the feet, and make the ring 1.5 times as strong: at the griffin it is almost lost in the grass."
+   ]
+  },
+  {
+   "id": "ui/beast_row",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.5,
+    "hierarchy": 8.7,
+    "style": 8.4,
+    "states": 8.7,
+    "accessibility": 7.9
+   },
+   "benchmark": "Companion bars of commercial strategy and hero games: state of every companion within half a second.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/row/hunt_0_18.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/row/hunt_2_18.png",
+    "unity/Assets/Scripts/UI/BeastRow.cs"
+   ],
+   "good": "One height for the orders, fighters and helpers in two groups, true form with frame and counter.",
+   "improve": [
+    "accessibility: the aurochs that waits for \"Call\" is still a near-black smudge with one pale horn; lift it to a light grey tone at 60-70% or put a light outline round it.",
+    "accessibility: rage and health are two 4 px bars that touch, red against orange on the weak beast; add a 2 px gap and make health 6 px high.",
+    "style: the order words run into the ears of the portraits; put a dark strip behind the word."
+   ]
+  },
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.0,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "benchmark": "Creature attacks of a commercial stylised action game: the weapon points at the prey in the frame that hits.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic23/sting.png (Attack frames 9, 11, 12, 14; timing judged from these stills only)"
+   ],
+   "good": "High wind-up, deep crouch with bent front legs, the whole tail comes over the head.",
+   "improve": [
+    "readability: in frames 11 and 12 the black sting still curls back and ends on its own brow, so it stings itself; rotate the last joint 50-60 degrees outwards and move the tip 30 cm ahead of the nose, pointing down and forwards.",
+    "readability: the head hangs nose-down in the same place as the sting; lift or turn the head aside by 20 degrees so that the sting has the front to itself.",
+    "polish: the third to fifth tail segment still dip behind the mane in frame 11; make it one even arc."
+   ]
+  }
+ ]
+}
