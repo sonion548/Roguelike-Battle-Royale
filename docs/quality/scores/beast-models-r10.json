@@ -1,0 +1,98 @@
+{
+ "batch": "beast-models",
+ "round": 10,
+ "items": [
+  {
+   "id": "model/mossback",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.3,
+    "color": 8.6,
+    "detail": 7.9,
+    "technical": 8.6
+   },
+   "benchmark": "creature pets in well-reviewed stylised hero games: same mass, calmer and better seated eyes",
+   "evidence": [
+    "critic_out6/ms.png",
+    "crit6/mossback_model.png"
+   ],
+   "good": "Broad hump with moss, fern and mushrooms reads from behind; soft limb masses.",
+   "improve": [
+    "Eyes: round pupils, amber, smaller, sunk, heavier upper lid.",
+    "Shoulder locks: shorten and turn down.",
+    "Bare moss hump: add clumps.",
+    "Tongue: wider and attached."
+   ]
+  },
+  {
+   "id": "model/long_elk",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.0,
+    "form": 8.5,
+    "color": 8.6,
+    "detail": 8.5,
+    "technical": 8.4
+   },
+   "benchmark": "mounts in well-reviewed stylised games: equal silhouette, slightly plainer flanks",
+   "evidence": [
+    "critic_out6/evs.png",
+    "crit6/long_elk_model.png"
+   ],
+   "good": "Antler outline and layered neck mane.",
+   "improve": [
+    "Close dark gaps above the rump patch.",
+    "Clean dark slivers at the inner hocks.",
+    "Break up plain flank.",
+    "Taper antler beams."
+   ]
+  },
+  {
+   "id": "animation/long_elk",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 8.2
+   },
+   "benchmark": "mount animation in well-reviewed stylised games: equal gait poses, less neck follow-through",
+   "evidence": [
+    "critic_out6/es.png",
+    "critic_out6/e2s.png",
+    "crit6/long_elk_motion.png"
+   ],
+   "good": "Clear gallop phases and a wide antler sweep.",
+   "improve": [
+    "Run: neck counter-swing.",
+    "Death end: head lower and rolled.",
+    "Death 15: stagger the collapse.",
+    "Jump 14: landing reach."
+   ]
+  },
+  {
+   "id": "animation/loam_digger",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.3,
+    "readability": 8.2,
+    "timing": 8.6,
+    "polish": 8.0
+   },
+   "benchmark": "small companion animals in well-reviewed hero games: stronger signature action",
+   "evidence": [
+    "critic_out6/ds.png",
+    "critic_out6/d2s.png",
+    "crit6/loam_digger_motion.png"
+   ],
+   "good": "Rake then bite reads as two hits; low quick trot.",
+   "improve": [
+    "Attack2: larger strokes and hip drive.",
+    "Death end: relax the upper legs, stop claws sinking.",
+    "Attack1: bigger wind-up and strike.",
+    "Run: more spine bend."
+   ]
+  }
+ ]
+}

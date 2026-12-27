@@ -169,7 +169,7 @@ def spine(F, y, z, d, L, w, thick, dark, tip, lean=.75, cut=.55, sink=.03, front
     b.add(drop(hull([mid + t * w * .42, mid - t * w * .42, mid + V((thick * .5, 0, 0)), mid - V((thick * .5, 0, 0)), o + e * L + V((0, L * .10, 0))]), e, -.9), tip, W, shade=.45, angle=12, name="crest")
 
 
-def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1)):
+def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1), round_=0, lid=None):
     """An almond eye that lies in its socket, both sides: rim, iris, slit, a spark. tilt = degrees the outer corner is higher."""
     n = V(n).normalized()
     m = kit.frame(V(p), n, V(up).cross(n)) @ kit.Matrix.Rotation(math.radians(tilt), 4, "Z") if hasattr(kit, "Matrix") else kit.frame(V(p), n, V(up).cross(n))
@@ -182,7 +182,10 @@ def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1)
     a = dict(mirror=True, ao=0, occlude=False, name="eye")
     b.add(disc(1.30, 0, .010, deep=.050).xf(m), rim, bone, shade=.22, angle=60, **a)
     b.add(disc(1.0, .008, .018).xf(m), color, bone, shade=.60, angle=60, **a)
-    b.add(disc(1.0, .0245, .004, [(0, .46), (.075, .10), (.06, -.18), (0, -.42), (-.06, -.18), (-.075, .10)]).xf(m), slit, bone, shade=.12, angle=60, **a)
+    pupil = [(round_ * C(q) * h / w, round_ * S(q)) for q in (TAU * i / 8 for i in range(8))] if round_ else [(0, .46), (.075, .10), (.06, -.18), (0, -.42), (-.06, -.18), (-.075, .10)]
+    b.add(disc(1.0, .0245, .004, pupil).xf(m), slit, bone, shade=.12, angle=60, **a)
+    if lid:  # an upper lid over the top quarter: a calm look
+        b.add(disc(1.12, .016, .016, [(-.5, .10), (-.46, .30), (-.24, .50), (.04, .58), (.34, .50), (.5, .26), (.46, .14), (.02, .19)]).xf(m), lid, bone, shade=.36, angle=40, **a)
     b.add(disc(1.0, .031, .002, [(.10, .30), (.17, .20), (.10, .10), (.03, .20)], deep=.022).xf(m), "e_white", bone, angle=60, **a)
 
 

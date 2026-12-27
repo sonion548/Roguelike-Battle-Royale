@@ -320,18 +320,23 @@ def four_clips(k, run, frames, attack, long_, walk, idle, edge, up, sit, rise=1.
 slam = keys4(1.0, (0, {}), (.30, dict(y=.10, z=.05, pitch=-24, chest=-6, neck=14, head=10, jaw=16, fy=-.06, fz=.42, fp=30)), (.42, dict(pitch=-27, z=.06, jaw=30, fz=.48)), (.54, dict(y=-.12, z=-.07, pitch=5, chest=5, neck=8, head=-6, jaw=26, fy=-.16, fz=0, fp=0)), (.66, dict(z=-.09, jaw=6, neck=12)), (1, dict(bones.BASE)))
 gore = keys4(1.0, (0, {}), (.28, dict(y=.10, z=-.10, pitch=6, neck=66, head=14, yaw=52, tilt=24, twist=8, sy=.05)), (.38, dict(y=.06, neck=72, head=16, yaw=48)), (.54, dict(y=-.24, z=-.06, pitch=2, neck=52, head=0, yaw=-50, tilt=-26, twist=-10, jaw=10, sy=-.16)),
              (.64, dict(y=-.24, neck=6, head=-10, yaw=-44, tilt=-14)), (.80, dict(y=-.10, z=-.02, pitch=0, neck=0, head=0, yaw=-12, tilt=0, twist=0, sy=-.04)), (1, dict(bones.BASE)))
-rake = keys4(1.0, (0, {}), (.18, dict(y=.10, z=-.05, pitch=-16, roll=-8, neck=-4, head=8, jaw=18, sy=-.20, sz=.50, twist=12)), (.26, dict(sz=.52)), (.40, dict(y=-.10, z=-.05, pitch=5, roll=10, neck=6, sy=.14, sz=.02, yaw=-10, jaw=16, twist=-14)),
-             (.52, dict(y=-.30, z=-.02, roll=0, sy=-.10, sz=0, neck=4, head=-12, yaw=0, jaw=36, twist=0)), (.60, dict(y=-.31, head=6, jaw=0, neck=12)), (.70, dict(y=-.24, yaw=22, tilt=14)), (.80, dict(y=-.14, yaw=-20, tilt=-12)), (.90, dict(y=-.04, yaw=8, tilt=4)), (1, dict(bones.BASE)))
+rake = keys4(1.0, (0, {}), (.20, dict(y=.10, z=-.05, pitch=-18, roll=-9, neck=-4, head=8, jaw=18, sy=-.32, sz=.62, twist=14)), (.27, dict(y=.08, sz=.64, sy=-.36)), (.40, dict(y=-.12, z=-.06, pitch=6, roll=13, neck=6, sy=.10, sz=.02, yaw=-14, jaw=16, twist=-20)),
+             (.52, dict(y=-.32, z=-.02, roll=0, sy=-.12, sz=0, neck=4, head=-12, yaw=0, jaw=36, twist=0)), (.60, dict(y=-.33, head=6, jaw=0, neck=12)), (.70, dict(y=-.24, yaw=22, tilt=14)), (.80, dict(y=-.14, yaw=-20, tilt=-12)), (.90, dict(y=-.04, yaw=8, tilt=4)), (1, dict(bones.BASE)))
 
 
 def digs(t):
-    """Nose down, both shovels in turn throw the earth back under the belly."""
+    """Rump high, both shovels in turn reach out, bite into the earth and throw it back under the belly; the head dips with every stroke."""
     on = min(1, t / .15, (1 - t) / .15)
     a = TAU * t * 3
-    q = pose(y=-.06 * on, z=-.10 * on, pitch=9 * on, neck=18 * on, head=12 * on, jaw=4, roll=7 * S(a) * on, twist=8 * S(a) * on, tail=-14 * on, sway=10 * S(a) * on)
+    q = pose(y=.02 * on, z=-.015 * on, pitch=12 * on, spine=5 * S(2 * a) * on, neck=(-7 + 7 * S(2 * a + .8)) * on, head=(6 - 4 * S(2 * a + .8)) * on, jaw=4, roll=12 * S(a) * on, twist=14 * S(a) * on, tail=-26 * on, sway=14 * S(a) * on)
     for n, ph in (("LeftHand", 0), ("RightHand", math.pi)):
-        q["paws"][n] = ((0, (-.10 - .17 * C(a + ph)) * on, .17 * max(0, S(a + ph)) * on), 30 * max(0, S(a + ph)) * on)
+        q["paws"][n] = (((.05 if n[0] == 'L' else -.05) * on, (-.09 - .27 * C(a + ph)) * on, .27 * max(0, S(a + ph)) * on), 40 * max(0, S(a + ph)) * on)
     return q
+
+
+digger_death = keys4(.72, (0, dict(edge=.26 / .72)), (.15, dict(y=.05, neck=-14, head=-8, jaw=18)), (.32, dict(y=0, z=-.12, pitch=8, neck=8, head=4, jaw=12, fall=10)), (.46, dict(z=-.10, pitch=9, fall=46, up=.08, fy=.10, fz=.12, sy=.0, sz=.10)),
+                     (.55, dict(z=-.06, pitch=6, fall=80, up=.13, fy=.22, fz=.20, sz=.14)), (.62, dict(z=-.04, pitch=0, fall=88, neck=16, head=14, yaw=14, jaw=14, up=.15, drop=.30, fy=.20, fz=.16, fp=50, hy=.0, hz=.06, hp=28, sy=.04, sz=.12, ly=-.10)), (.69, dict(fall=83, up=.18, yaw=4)),
+                     (.80, dict(fall=88, up=.15, yaw=18, jaw=8)), (1, dict(fall=88, yaw=20, jaw=5, sway=6)))
 
 
 def spring(k):
@@ -356,5 +361,5 @@ PETS |= {
     "loam_digger": dict(fix=middle(.11, .0, .55), rounds=9, toe=dict(Hand=.24, Foot=.12),
                         layout=four(((0, .48, .53), (0, .28, .53), (0, .05, .53), (0, -.32, .52)), ((0, -.34, .52), (0, -.58, .525)), (0, -1.12, .45), (0, -.78, .45), ((0, .55, .52), (0, .69, .49), (0, .88, .465)),
                                     ((.17, -.26, .44), (.278, -.222, .238), (.286, -.305, .105), (.290, -.47, .03)), ((.145, .37, .41), (.230, .285, .223), (.236, .375, .100), (.238, .25, .03))),
-                        clips=four_clips(.72, run4(.50, .10, .035, 12, (0, .12, .45, .58), .28, 26, (.03, -.02), 5, -6, 6), 12, rake, 18, walk4(.28, .06, .8, 5), idle4(.8, 1.2, 14, 12), .26, .11, sit4(.8, -.20, 28, -.12)) | dict(Attack2=(30, digs, 1), Hit=(11, hurt_more(.9, 22, .13, 12), 0))),
+                        clips=four_clips(.72, run4(.50, .11, .050, 17, (0, .12, .45, .58), .28, 26, (.03, -.02), 5, -6, 6), 12, rake, 18, walk4(.28, .06, .8, 5), idle4(.8, 1.2, 14, 12), .26, .11, sit4(.8, -.20, 28, -.12)) | dict(Attack2=(30, digs, 1), Hit=(11, hurt_more(.9, 22, .13, 12), 0), Death=(38, digger_death, 0))),
 }
