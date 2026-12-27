@@ -946,6 +946,8 @@ function coliseumBiome(w, x, z, h) {
   return BIOME.HIGHLAND;
 }
 
+const PIT_FACE = 56; // metres from the middle of a pit to its invisible wall
+const PIT_POSTS = 150;
 function genColiseum(w) {
   const s = w.seed;
   const rng = new RNG(s ^ 0x2c9277b5);
@@ -1001,6 +1003,13 @@ function genColiseum(w) {
   for (let k = 0; k < posts; k++) {
     const a = (k / posts) * Math.PI * 2;
     w.colliders.push({ circle: true, x: Math.cos(a) * (A.face + 3), z: Math.sin(a) * (A.face + 3), r: 3, hx: 0, hz: 0, base: A.floor - 5, top: A.floor + 60, stand: false, thin: false });
+  }
+  // The pits outside: nobody climbs the bank. The ring stands in it, where it gets steep.
+  for (const p of w.pits.slice(1)) {
+    for (let k = 0; k < PIT_POSTS; k++) {
+      const a = (k / PIT_POSTS) * Math.PI * 2;
+      w.colliders.push({ circle: true, x: p.x + Math.cos(a) * (PIT_FACE + 3), z: p.z + Math.sin(a) * (PIT_FACE + 3), r: 3, hx: 0, hz: 0, base: A.floor - 5, top: A.floor + 60, stand: false, thin: false });
+    }
   }
   w.spawns = w.pits.flatMap((p) => [{ x: p.x - 40, z: p.z }, { x: p.x + 40, z: p.z }]);
 }

@@ -29,7 +29,7 @@ export function createPlayer(m, id, info, team) {
     input: { seq: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, btn: 0, ax: 0, ay: 0, az: 10, mx: 0, mz: 0, jump: false },
     btnLatch: 0, fresh: false, rvx: 0, rvz: 0, ack: 0, deck: null, luck: null, pack: null,
     moveSeq: 0, ackedMove: 0, tpId: 0, budget: 0, room: 0, extra: 0, extraT: 0, shoves: [], flung: 0, flungT: -1, flungAt: -99, air: 0, lift: 0, sent: [], trips: [], rate: 0, rateT: 0, stillT: -1, rootId: 0, rootAt: -99, inputT: 0,
-    baseY: 1e9, baseV: 0, climb: 0, airT: 0, airJumped: 0, liftY: -1e9, liftT: 0, noAirT: 0, push: null, rejects: 0,
+    baseY: 1e9, baseV: 0, climb: 0, airT: 0, airJumped: 0, liftY: -1e9, liftT: 0, noAirT: 0, push: null, judged: 0, slip: -99, rejects: 0,
     offer: null, offerQueue: [], viewId: 0, known: new Map(), wasJump: false, stamp: 0,
   });
   for (const k of MATCH_STATS) p.rec[k] = 0;
@@ -107,6 +107,7 @@ const GRACE = 0.35;
 const MARGIN = 1.05;
 const AIR_GRACE = 0.3;
 const PUSH_TIME = 0.4;
+const SLIPS = 4; // pushes for which somebody who resisted one is watched
 const STEP_SLACK = 1; // metres of height for steps, slopes and rounding
 const ROUNDING = 0.05; // metres a report may be over the budget; owed, not given
 const CLIMB = 1.85; // metres up per metre walked, a little over what stepMove() allows
@@ -238,7 +239,7 @@ export function moveHuman(m, p, dt) {
   allowance(m, p, dt);
   p.liftT -= dt;
   if (p.dropping) p.dropT += dt;
-  if (p.push && !p.push.from && (p.ackedMove >= p.push.id || m.time - p.push.at > 1)) {
+  if (p.push && !p.push.from && (p.ackedMove >= p.push.id || m.time - p.push.at > patience(p) + 0.2)) {
     p.push.from = { x: p.x, y: p.y, z: p.z, vx: p.rvx, vz: p.rvz, grounded: p.grounded };
     p.push.end = m.time + PUSH_TIME;
   }
@@ -329,6 +330,19 @@ function clearLine(m, ax, ay, az, bx, by, bz) {
   const l = Math.sqrt(x * x + y * y + z * z);
   return l < 1e-3 || m.world.raycast(ax, ay + 1, az, x / l, y / l, z / l, l, true) < 0;
 }
+// Puts somebody who stands inside something solid next to it, as the client's own movement does. True if they were.
+function pushOut(m, p) {
+  let was = false;
+  for (let k = 0; k < 4; k++) {
+    tmp.x = p.x;
+    tmp.z = p.z;
+    if (!m.world.collideCircle(tmp, p.radius, p.y + 0.05, p.height) || Math.hypot(tmp.x - p.x, tmp.z - p.z) < 1e-3) break;
+    p.x = tmp.x;
+    p.z = tmp.z;
+    was = true;
+  }
+  return was;
+}
 function wayThrough(m, p, i, d, gap) {
   if (clearLine(m, p.x, p.y, p.z, i.x, i.y, i.z)) return true;
   if (gap < 0.25) return false;
@@ -351,6 +365,8 @@ function reject(m, p, air = false) {
     p.grounded = true;
     p.airT = 0;
   }
+  // The ground may lie inside something nobody can stand on (a tent): from in there every way out would be refused.
+  if (pushOut(m, p)) p.y = m.world.groundAt(p.x, p.z, p.y + 0.5);
   if (air && m.time >= p.noAirT) p.noAirT = m.time + 0.8;
   m.sendMove(p, 'teleport', p.x, p.y, p.z, 0, false);
 }
@@ -398,13 +414,19 @@ function checkPush(m, p) {
   for (let t = 0; t < PUSH_TIME - 1e-6; t += 0.05) stepMove(s, against, 0.05, m.world);
   const want = (s.x - f.x) * nx + (s.z - f.z) * nz;
   const got = (p.x - f.x) * nx + (p.z - f.z) * nz;
-  if (want < 1.2 || got >= want * 0.5 - 0.3) return;
+  if (want < 1.2) return;
+  p.judged++;
+  if (got >= want * 0.5 - 0.3) return;
   // Stopped by a wall or a steep slope on their own path?
   tmp.x = p.x + nx * 0.6;
   tmp.z = p.z + nz * 0.6;
   const x = tmp.x;
   const z = tmp.z;
   if (m.world.collideCircle(tmp, p.radius, p.y + 0.1, p.height) || m.world.groundAt(x, z, p.y + 2) - p.y > 0.5) return;
+  // About one honest push in seventy looks like this too (corners, slopes, lost reports): only whoever does it again soon is moved.
+  const again = p.judged - p.slip <= SLIPS;
+  p.slip = p.judged;
+  if (!again && (want < 2 || got > want * 0.1)) return; // no reaction at all is no accident
   p.rejects++;
   p.x = s.x;
   p.y = Math.max(s.y, m.world.groundAt(s.x, s.z, s.y + 0.5));

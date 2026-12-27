@@ -106,3 +106,17 @@ test('ground: sand in the middle and level along the wall, three kinds of pit', 
     assert.deepEqual(w.pits.slice(1, 4).map((p) => w.biomeAt(p.x, p.z)), [BIOME.DESERT, BIOME.SNOW, BIOME.PLAINS]);
   }
 });
+
+test('nobody climbs out of the pits around it either', () => {
+  const w = WORLDS[0];
+  for (const pit of w.pits.slice(1)) for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2 + 0.07;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const x = pit.x + c * 50;
+    const z = pit.z + s * 50;
+    const p = makeMoveState(x, w.heightAt(x, z), z);
+    for (let i = 0; i < 240; i++) stepMove(p, { mx: c, mz: s, speed: 12, canMove: true, jump: true, jumpEdge: i % 12 === 0, extraJumps: 9, jumpMul: 1.6 }, 1 / 30, w);
+    assert.ok(Math.hypot(p.x - pit.x, p.z - pit.z) < 57, `out at ${Math.hypot(p.x - pit.x, p.z - pit.z).toFixed(1)}`);
+  }
+});

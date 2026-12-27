@@ -19,6 +19,7 @@ const LEVELS = { 4: [3, 5, 7, 9], 3: [4, 7, 9] }; // by number of stages: the la
 // One fight decides, so it has to last long enough to turn around. Damage grows faster than health, hence more each stage.
 const HEALTH = 1.4;
 const HEALTH_PER_STAGE = 0.25;
+const HEALTH_FINAL = 0.7; // on top: the last fights must not be the shortest
 const OUTER = 8;
 
 const stagesOf = (m) => Math.round(Math.log2(m.totalTeams));
@@ -70,7 +71,7 @@ function beginRound(m, again = false) {
     f.teams.forEach((t, side) => m.teams[t].members.forEach((p, k) => {
       if (p.left) return;
       p.fight = f;
-      p.modeHealth = HEALTH + HEALTH_PER_STAGE * m.stage;
+      p.modeHealth = HEALTH + HEALTH_PER_STAGE * m.stage + (f.need > 1 ? HEALTH_FINAL : 0);
       if (!again) draft(m, p);
       resetPlayer(m, p, p.level);
       const a = side * Math.PI;

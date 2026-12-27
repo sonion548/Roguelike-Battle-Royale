@@ -78,3 +78,37 @@ test('whoever never answers a stun stops all the same', () => {
   }
   assert.ok(sum / 20 < 4.5, `${(sum / 20).toFixed(1)} m`); // an honest player slides 1.3 m; before this check it was 7.2
 });
+
+test('nobody is locked inside a tent by a correction', () => {
+  const S = make({ mode: 'solo', seed: 17, rs: 3, delay: 40, jitter: 8 });
+  land(S);
+  const { m, p, ctl } = S;
+  const tents = m.world.colliders.filter((c) => c.circle && !c.stand && c.r > 1 && c.top < m.world.heightAt(c.x, c.z) + 6).slice(0, 6);
+  assert.ok(tents.length > 3);
+  for (const c of tents) {
+    ctl[0] = ctl[1] = 0;
+    m.teleport(p, c.x + 0.2, m.world.heightAt(c.x + 0.2, c.z), c.z); // where the way straight down from above it ends
+    S.run(1500);
+    ctl[0] = 1;
+    S.run(5000);
+    assert.ok(Math.hypot(p.x - c.x, p.z - c.z) > c.r + 1, 'still in there');
+  }
+});
+
+test('ignoring pushes is not worth it', () => {
+  const S = make({ mode: 'duel', seed: 3, rs: 3, delay: 40, jitter: 8 });
+  land(S);
+  const { m, p, motor } = S;
+  const take = motor.onMove.bind(motor);
+  motor.onMove = (g) => g.kind === 'impulse' || take(g);
+  let moved = 0;
+  for (let k = 0; k < 8; k++) {
+    m.teleport(p, 0, m.world.groundAt(0, 10, 99) + 0.05, 10);
+    S.run(1500);
+    const { x, z } = p;
+    combat.knock(m, p, x - Math.cos(k), z - Math.sin(k), 14, 0);
+    S.run(1500);
+    if (Math.hypot(p.x - x, p.z - z) > 1.5) moved++;
+  }
+  assert.ok(moved >= 7, `moved by ${moved} of 8`);
+});

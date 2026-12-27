@@ -95,8 +95,15 @@ export function speedMul(u) {
   return k;
 }
 
+// Tournament: whoever fights in another pit is out of reach, also for shots, areas and machines.
+const fightOf = (u) => u.fight || (u.owner && u.owner.fight) || null;
+export function apart(a, u) {
+  const f = fightOf(a);
+  const g = fightOf(u);
+  return !!f && !!g && f !== g;
+}
 export function isHostile(m, a, u) {
-  if (u.team === a.team) return false;
+  if (u.team === a.team || apart(a, u)) return false;
   if (u.isPlayer) return u.life === LIFE.ALIVE ? !u.dropping : u.life === LIFE.DOWNED && !a.isMonster;
   return !u.dead;
 }
@@ -352,6 +359,7 @@ function noteHurt(m, u, src, slot, dealt) {
 
 export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   if (u.dead || u.life === LIFE.DEAD || u.falling || m.frozen || !(amount > 0)) return 0;
+  if (src && apart(src, u)) return 0;
   const { crit, dot, slot, raw, depth, deploy, use } = o; // `o` is reused by nested calls, so copy it first
   if (!raw) {
     if (u.sm & M_INVULN || u.dropping) return 0;

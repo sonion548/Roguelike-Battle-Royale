@@ -1,0 +1,168 @@
+{
+ "batch": "tournament",
+ "round": 10,
+ "items": [
+  {
+   "id": "system/movement-validation",
+   "type": "system",
+   "criteria": {
+    "works": 8.5,
+    "robust": 5.8,
+    "pacing": 8.3,
+    "fairness": 8.6
+   },
+   "benchmark": "Server-checked movement in popular browser shooters: an honest player may be nudged once, but is never held in place",
+   "evidence": [
+    "honest.mjs / why.mjs: real motor, solo and duel map, 5 connections, 20 to 144 fps, 90 to 180 s x 2 per case",
+    "lock.mjs: 24 of 24 tents locked after one air correction",
+    "cuplock.mjs: 3 of 24 two-minute runs on the tournament map locked by themselves (rs 4, 6, 18)",
+    "cheat.mjs, noack.mjs",
+    "test/sim-movecheck.test.mjs 3/3"
+   ],
+   "good": "No corrections when walking on a normal connection (2 in 72 min at 40 ms); speed cheats gain at most 10%, blinking gains nothing, no thin wall passed (0 of 7), flying is capped, an ignored push is applied anyway.",
+   "improve": [
+    "robust, works: soft lock. reject(m, p, true) in server/game/players.js (about line 345) sets p.y to groundAt(), which ignores colliders with stand:false. Above a tent (r 1.7, shared/worldgen.js:30) this puts the player INSIDE it. Their client is pushed out 1.65 m, wayThrough() (line 264) casts a ray that starts in the tent and refuses, for ever: 474 corrections in one 3-minute run on a 40 ms connection, no way out. Fix: after the drop run world.collideCircle() on (p.x, p.z) and store the pushed-out place; and in wayThrough() accept any step that leaves a collider the old place is inside of",
+    "pacing: about 3% of hard pushes on a good connection still end in a 2 to 4 m jump back, mostly checkPush() (line 411, called from 318) at 20 to 30 fps and pushes near slopes: before correcting, compare with a second replay whose start speed is the reported one, and only correct when both disagree; or correct only half of the difference",
+    "fairness: whoever answers stuns 430 ms late slides 5.7 m instead of 1.4 m in a 0.7 s stun (patience() takes the slowest of 8 answers): use the median plus 0.1 s. Whoever never answers a push delays it by a full second (line about 230): use patience() there too"
+   ]
+  },
+  {
+   "id": "system/tournament",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 8.8,
+    "pacing": 8.3,
+    "fairness": 5.5
+   },
+   "benchmark": "Knock-out modes of popular arena brawlers: nobody outside a fight can influence it",
+   "evidence": [
+    "tour.mjs: 80 cups solo, 40 duos, 16 squads: 0 errors, all finished, sides 50:50",
+    "fuzz.mjs: 60 cups with random leaves, resyncs, junk picks, double deaths: 0 faults, places and results right",
+    "invade.mjs: seed 5, winner reaches the next pit and kills a player there",
+    "test/sim-tournament.test.mjs 13/13",
+    "played with tools/dev/play.cjs MODE=cup up to the final"
+   ],
+   "good": "Bracket, places, leaving, resync and dead heats survived everything; stages last 15 to 16 s in the median and hardly any end below 8 s; winners draft early; a first loss gives experience.",
+   "improve": [
+    "fairness: a winner who waits can decide other fights. His storm no longer runs (updateTournament steps only open fights) and his own pit makes him immune (combat.js:221), yet he can walk over the rim (4 to 5 s with W and space), and isHostile() in combat.js:97 calls everybody of another team an enemy. Seed 5: 7.0 s after his win he hit a player in the neighbouring open pit, dealt 371 damage and ended that fight, at full health. Fix: in isHostile() return false when both are players and a.fight !== u.fight (also deployables, zones and projectiles of the owner); and hold winners within 54 m of their pit",
+    "pacing: the final is the shortest fight (median 13 s, 10% under 8 s, others 15 to 16 s), although it should be the climax: HEALTH_PER_STAGE 0.25 to about 0.35, or +0.3 for the final only",
+    "pacing: cards take up to 32 s for a 16 s fight: 24 s from the second stage on, or start the countdown 5 s after the last but one has chosen",
+    "robust: add a test that a winner cannot hurt or be seen as an enemy by anybody in another pit"
+   ]
+  },
+  {
+   "id": "map/coliseum",
+   "type": "map",
+   "criteria": {
+    "works": 8.8,
+    "robust": 6.8,
+    "pacing": 8.8,
+    "fairness": 8.4,
+    "looks": 8.8
+   },
+   "benchmark": "Arena maps of popular hero brawlers with a landmark stadium",
+   "evidence": [
+    "test/sim-coliseum.test.mjs 6/6",
+    "esc.mjs: 3 seeds, 9 pits, 48 directions: middle never left; pits left",
+    "climb.mjs: honest client, no items, 24 of 24 directions out of pits 1 to 3 in 4 to 5 s",
+    "8 views in the finished build: middle, stands, gates, desert, snow, meadow"
+   ],
+   "good": "The final now has a real place: arches, gates, stands, awnings and flags under a wide sky, readable at once; sand is calm behind the fighters. Three dressings give the stages their own colour; cover is even; nothing traps a player and the arena itself is closed.",
+   "improve": [
+    "robust: the eight pits are open. Whoever holds W and space against the slope is on the rim in 4 to 5 s in every direction (24 of 24, no items), in 71 of 1152 cases even without jumping, and from there in the next pit 141 m away. The storm (r 54) hurts them only while the fight is open. Fix in genColiseum(): the same ring of 60 m high colliders as around the arena, radius about 56 m round each pit (face at the foot of the slope), or a ring of palisades and rocks that shows it",
+    "works, fairness: the tents of the snow camp (dressCamp) are solid but cannot be stood on; together with the movement check they trap a player (see system/movement-validation): stand: true for the tent, or a cone-shaped top",
+    "looks: the stands are empty at the final: two or three rows of simple coloured spectators in the lower benches (one instanced mesh, 60 to 100 tris a block), or at least pennants that wave and a crowd sound",
+    "pacing: in the first 10 m behind the start places there is nothing but bare sand: one low wall 8 m ahead of each start"
+   ]
+  },
+  {
+   "id": "ui/tournament-bracket",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.4,
+    "hierarchy": 8.7,
+    "style": 8.4,
+    "states": 9,
+    "accessibility": 8.6
+   },
+   "benchmark": "Tournament trees in popular competitive games",
+   "evidence": [
+    "Finished build at 1280x720, 1600x900 and 844x390: hud:cup, cup-final, cup-draw, cup-watch (with Tab), cup-result (button Bracket, Close), cup-team, cup-draft (with Tab)",
+    "contrast measured: losers 6.1, unknown 5.8, winners 10.4, headings 6.6"
+   ],
+   "good": "Pairs, gold path of the winners, own row in orange, \"Fighting\" with a dot, pips for the final: read in a second. Works in all eight states, for 16 and 8 teams, and stays legible on a small window.",
+   "improve": [
+    "clarity: whatever lies below shines through the empty right half: \"Choose a powerup\" and three card texts when Tab is held in the draft, \"#9\" and the buttons of the result card, the storm sign, the ability bar. The fill (0.96) comes out much lighter against bright text: use an opaque fill for .bracket (Hud.uss:113) and hide the draft, the storm sign and the result card while BracketPanel.Shown",
+    "style: opened from the result card, it covers two thirds of that card, whose left edge (\"#\", \"Back to\") sticks out: hide the card until Close",
+    "hierarchy: the cell of the winner looks like every other one and the right half is empty: make it about 1.5 times as high, with a small crown and a gold edge as soon as it is filled",
+    "accessibility: names only; the small glyph of the character in front of each name would help to recognise opponents without reading"
+   ]
+  },
+  {
+   "id": "clip/warden_Slam",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.6,
+    "timing": 8.8,
+    "polish": 8.5
+   },
+   "benchmark": "Heavy finishers in popular stylised hero brawlers",
+   "evidence": [
+    "contact sheet of 10 frames from 35 and 90 degrees, 8 frames from 0, 180 and 300 degrees, 6 frames from the player camera",
+    "measured heights: hammer on the ground (1.5 to 2.7 cm) from 0.10 to 0.33 s",
+    "inside test: 0 to 14 of 2002 weapon vertices in the body at 12 moments"
+   ],
+   "good": "Raised on tiptoe, down in 0.1 s, a real hold with the cape shooting past, then lifted as something heavy. The hammer lands 1.2 m ahead beside the right foot, and the haft no longer goes through the body.",
+   "improve": [
+    "polish: while he straightens up (0.17 to 0.75 s) the front foot slides back 33 cm flat on the ground (height 0.000 throughout): lift it 5 cm between 0.45 and 0.60 s (key fL at 0.50), so that it is a step",
+    "readability: from the player camera the hammer disappears behind the body between 0.10 and 0.33 s: let it land 20 to 25 cm further to the right (Wp x about -0.45) so that the head stays visible beside the hip",
+    "timing, weight: a rebound of 6 to 8 cm at 0.15 s instead of the present 0.3 cm would let the blow be felt"
+   ]
+  },
+  {
+   "id": "icon/nyx_smoke:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "silhouette": 8.4,
+    "color": 8.6,
+    "detail": 8.4,
+    "clarity": 8.2
+   },
+   "benchmark": "Perk icons of popular roguelikes",
+   "evidence": [
+    "tools/icons/build.py draw(): 512 px, 112 px beside its eleven neighbours, 44 px (three times enlarged); 60 px and 92 px are the sizes in the game (Hud.uss:171,190)"
+   ],
+   "good": "Clearly somebody flat on the ground who is held by dark hands or smoke; head and arm are free now, the cream figure stands out from the purple.",
+   "improve": [
+    "clarity: he lies on his stomach on a flat bar and reads as crawling or doing a press-up; nothing falls. Tilt the body so that the hips are the highest point (about y 9) and the head is nearly at the ground, with the second arm flung up behind",
+    "silhouette: the head floats free of the shoulders (gap of 1.5 units): bring it to the shoulder line or add a short neck; the four purple circles at the feet merge into one lump at 44 px: one bigger wisp round one ankle, the other foot free in the air",
+    "color, detail: the two yellow spikes above the head look like horns or claws: use three short curved lines or a small star; take the grey @smoke cloud of the neighbours for the smoke, so that it belongs to this ability"
+   ]
+  },
+  {
+   "id": "cardart/spades_J",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 8.8,
+    "detail": 8.7,
+    "clarity": 8.5,
+    "technical": 8.9
+   },
+   "benchmark": "Card art of popular deck-building games",
+   "evidence": [
+    "Rendered from public/assets/models/cards/spades_J.glb: front, 35 degrees, back, tilted; beside seven other cards at 170 px and at 70 px",
+    "1108 triangles, one material, one UV set, 0.252 x 0.350 m, origin in the middle, 87 KB"
+   ],
+   "good": "Two shields run through by one lance: The Impaler, and exactly what the card does. Red and silver on violet hold even at 70 px, holes and the shaft in front and behind give depth.",
+   "improve": [
+    "silhouette, clarity: between the shields only a short bit of the shaft is visible, so that at 70 px it reads as two shields with one stick each: move the shields apart (t of 0.80 instead of 0.68) and shrink them by about 12%",
+    "detail: the shaft is one flat yellow bar: a darker lower edge and a band behind the tip",
+    "color: the tip is silver on a silver shield rim: a thin dark edge round it, or a tip in light gold",
+    "technical: 1108 triangles for a card of 35 cm; the letter and the hidden backs of the shields could go down by a quarter"
+   ]
+  }
+ ]
+}

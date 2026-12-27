@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LIFE, MODES } from '../shared/constants.js';
 import { CHARACTERS } from '../shared/data/index.js';
+import { hurt, isHostile } from '../server/game/combat.js';
 import { Match } from '../server/game/match.js';
 import { xpFor } from '../server/progress.js';
 
@@ -201,4 +202,17 @@ test('a dead heat in the final is played again with the same cards, and watchers
   assert.ok(f.winner >= 0, 'only once: then chance decides');
   assert.equal(of(1, 'round').at(-1).finalWins.reduce((x, y) => x + y), 1);
   assert.equal(of(1, 'round')[0].finalWins.length, 0);
+});
+
+test('a winner who waits cannot touch the fights of others, nor be touched', () => {
+  const { m } = cup('cup');
+  until(m, () => m.phase === 'fight');
+  const [f, g] = m.fights;
+  const [a, b, c] = [f.teams[0], g.teams[0], g.teams[1]].map((t) => m.teams[t].members[0]);
+  const o = { slot: 0, crit: false, dot: false, depth: 0, deploy: false, raw: false };
+  assert.equal(hurt(m, a, b, 50, o), 0);
+  assert.equal(b.hp, b.maxHp);
+  assert.ok(!isHostile(m, a, b) && !isHostile(m, b, a) && isHostile(m, b, c));
+  assert.ok(!isHostile(m, a, { team: b.team, owner: b, isDeploy: true, dead: false }), 'nor their machines');
+  assert.ok(hurt(m, c, b, 5, o) > 0);
 });

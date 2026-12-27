@@ -223,10 +223,13 @@ Rules in `server/game/tournament.js`, map `coliseum` in `worldgen.js` (eight pit
 Per stage two powerups and one item; one fight decides, the final takes two wins; whoever is out may watch. Own XP, record and leaderboard (`cup`), no mastery.
 Client: `BracketPanel.cs`, one card with four sizes in the menu. Sandbox: `?debug=hud:cup`, `hud:cup-draft`, `hud:cup-team`. Built and played in the browser (solo and duos, whole tournaments, no errors).
 **In this order:** (1) Unity build: done, version 202612270149, holds both `Hud.cs` fixes.
-(2) Critic of 27 December: done (`tournament-r1`, `items-icons-r7`, `characters-r9`, `loot-monsters-systems-r7`), 9 of 16 passed. The other 7 are redone and **need a second grade by a fresh critic**:
-`system/movement-validation` (tests with the real browser motor: `test/sim-movecheck.test.mjs`, harness `test/net.mjs`), `system/tournament` (health 1.4 + 0.25 per stage, fights about 15 s; XP after a quick
-honest loss; a dead heat in the final is played again), `map/coliseum` (sand, arches, stands, three kinds of pit, `test/sim-coliseum.test.mjs`), `ui/tournament-bracket` (sandbox `hud:cup-final`, `cup-watch`,
-`cup-result`, `cup-draw`), `clip/warden_Slam`, `icon/nyx_smoke:2:2`, `cardart/spades_J`.
+(2) Critic: second grade of the seven redone items on 27 December (`tournament-r2`, stored as round 10 so that it counts as the latest). Passed: `ui/tournament-bracket` 8.62, `clip/warden_Slam` 8.70,
+`cardart/spades_J` 8.70. Four were under 8.5, are **redone and need a grade by a fresh critic** (take them along with the critic of Beastcaller step 2):
+`system/tournament` (was 7.00: a waiting winner could walk over and hit players of another fight; now `apart()` in `combat.js` stops all damage between fights; the final has more health),
+`system/movement-validation` (was 7.30: a correction above a tent locked the player inside; now `pushOut()` in `players.js`; whoever half resists a push is only moved the second time within 4 pushes),
+`map/coliseum` (was 8.30: the banks of the eight outer pits could be climbed; now an invisible ring like in the coliseum), `icon/nyx_smoke:2:2` (was 8.40: new falling figure `fallman`).
+Known: about 1.3% of hard pushes on a good connection still end in a correction, mostly under a metre. Wishes of the critic not done: an opaque bracket panel (`Hud.uss:113`), spectators in the empty stands.
+**The new icon and `Kind.Beast` are in the source but not in `public/unity`**: they need the next Unity build. The server and map changes work at once.
 (3) Playtesters of 27 December (one for battle royale, one for 1v1 and Tournament). Fixed: the cream flash (a 5x bright ball in `FxPlayer.Burst`; now a small spark, gone up close and with "Reduce flashes"),
 Blackjack's cards and keys that stayed for the next character, message `fallen` (who beat you, with what, health left), order of messages at the end of a tournament, seconds and keys in the draft,
 storm clock hidden while drafting, way out of the storm in words, list of controls in the settings, 25 gold at the start (was 10), red bar while downed.
