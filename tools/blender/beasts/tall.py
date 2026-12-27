@@ -1,7 +1,7 @@
 """Animals on two legs that are larger than the runners of dinos.py, and those of them that fly: tyrant, wyvern, crag wing, phoenix, harpy."""
 from heavy import *  # noqa: F401,F403
 from heavy import Flesh, V, np, math, S, C, TAU, sweep, hull, block, eye, fang, tuft, fur, paint, lips, even, grow, row, ragged, sign, spike, boss, ribs  # noqa: F401
-from parts import leg, toes, claw, bat_wing
+from parts import leg, toes, claw, OUTSIDE, bat_wing
 from winged import feather_wing, plumes
 
 
@@ -173,7 +173,7 @@ def frost_wyvern(true=False):
         for s in (1, -1):
             p, n = F.hit((s * .9, y, z), (-s, 0, 0))
             ice(b, p, (s * .30, .75, -.40), L, .018, ICE, ("Left" if s > 0 else "Right") + "UpperLeg")
-    bat_wing(F, (.115, -.18, .93), (.105, .24, .84), .98, "cloth_blue", GLOW, SKIN, ICE, ICE)
+    bat_wing(F, (.115, -.18, .93), (.105, .24, .84), .98, "cloth_blue", GLOW, SKIN, ICE, ICE, claw=OUTSIDE)
     frost_head(b, SKIN, BACK, ICE, GLOW)
     grow(b, ("Head", "Jaw"), (0, -.50, 1.25), 1.20)
     even(b, .03)
@@ -257,7 +257,7 @@ def crag_wing(true=False):
     for s in (1, -1):
         b.add(hull([e + V((0, -.03, .014)), e + V((0, -.03, -.022)), e + V((s * .085, .15, .012)), e + V((s * .055, .28, .010)), e + V((0, .20, .022)), e + V((0, .20, -.012)), e + V((s * .085, .15, -.004))]), RED, "Tail2", shade=.5, angle=16, name="tail")
     b.add(hull([e + V((x, y, z)) for x, y, z in ((-.030, -.05, .008), (.030, -.05, .008), (0, .0, .045), (0, .18, .125), (0, .22, .02), (-.022, .09, .004), (.022, .09, .004))]), PLATE, "Tail2", shade=.54, angle=16, name="tail")
-    bat_wing(F, (.110, -.17, .96), (.095, .20, .82), 1.06, ROCK, "petal_yellow", STONE, "coal", SAND)
+    bat_wing(F, (.110, -.17, .96), (.095, .20, .82), 1.06, ROCK, "petal_yellow", STONE, "coal", SAND, claw=OUTSIDE)
     crag_head(b, ROCK, RED, SAND, STONE)
     grow(b, ("Head", "Jaw"), (0, -.43, 1.28), 1.18)
     even(b, .03)

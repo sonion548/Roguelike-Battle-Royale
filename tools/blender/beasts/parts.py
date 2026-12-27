@@ -224,10 +224,13 @@ def sheet(P, faces, tags, thick, up):
     return Geo(v, out, list(tags) + [t + "under" for t in tags] + [t for _, t in rim])
 
 
-def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", trim=.048):
+OUTSIDE = (.955, .945, .9, .07, .17, .011)
+
+
+def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", trim=.048, claw=(.90, .86, .85, .06, .15, .012)):
     """Arm (Wing1), forearm (Wing2) and four fingers with a bone each (Wing3a to Wing3d) that fold like a fan. The skin is one welded sheet:
     it hangs a little below the bones, grows out of the flank along its whole inner edge, and only a thin strip along its rear edge is bright."""
-    b, k = F.b, span
+    b, k = F.b, span  # claw: where bone and claw of a finger meet; OUTSIDE keeps the claw off the skin
     s0, root = V(s0), V(root)
     el, wr = s0 + V((.27, .22, .28)) * k, s0 + V((.48, .0, .62)) * k
     tips = [wr + V(d) * k for d in ((.62, .04, .36), (.80, .40, .04), (.62, .68, -.28), (.27, .72, -.48))]
@@ -252,9 +255,9 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", t
         m = wr.lerp(t, .5) + V((0, -.04, .11)) * k
         return wr * (1 - u) ** 2 + m * 2 * u * (1 - u) + t * u * u
     for t, w in zip(tips, W3):
-        add(sweep([finger(t, u) for u in (0, .225, .45, .675, .955)], [(.034, .034), (.029, .029), (.024, .024), (.018, .018), (.011, .011)], n=5), bone, w, shade=.46)
-        e, d = finger(t, .945), (finger(t, 1) - finger(t, .9)).normalized()
-        add(sweep([e, e + d * .07 * k, e + d * .17 * k + V((0, 0, -.02))], [(.0135, .0135), (.0115, .0115), (.001, .001)], n=5), tip, w, shade=.56)
+        add(sweep([finger(t, u) for u in (0, .225, .45, .675, claw[0])], [(.034, .034), (.029, .029), (.024, .024), (.018, .018), (claw[5], claw[5])], n=5), bone, w, shade=.46)
+        e, d = finger(t, claw[1]), (finger(t, 1) - finger(t, claw[2])).normalized()
+        add(sweep([e, e + d * claw[3] * k, e + d * claw[4] * k + V((0, 0, -.02))], [(.0135, .0135), (.0115, .0115), (.001, .001)], n=5), tip, w, shade=.56)
 
     P, W, key, faces, tags = [], [], {}, [], []
 

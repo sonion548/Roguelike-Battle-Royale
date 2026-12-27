@@ -630,6 +630,9 @@ def splay(fn, x, ky, kz):
         for n, s in (("LeftFoot", 1), ("RightFoot", -1)):
             (a, b, c), p = q["paws"][n]
             q["paws"][n] = (a + s * x, b * ky + .02, c * kz), p
+        for n in ("LeftHand", "RightHand"):
+            (a, b, c), p = q["paws"][n]
+            q["paws"][n] = (a, b * ky, c * kz), p * .6
         return q
     return out
 
