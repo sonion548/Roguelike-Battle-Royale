@@ -4,6 +4,7 @@ import { LIFE } from '../../shared/constants.js';
 import { addImpulse } from '../../shared/movement.js';
 import { runEffects } from './abilities.js';
 import { beastFell, beastHurt } from './beasts.js';
+import { sheltered } from './beastKit.js';
 import { runCalmHooks, runHooks } from './items.js';
 import { disturb } from './interact.js';
 import { afterHit, auraHurt, auraSave, extraMul, isBehind, shareOath } from './mechanics.js';
@@ -46,6 +47,16 @@ export function clearStatus(u, id) {
   u.st[i].n = 0;
   u.st[i].add = null;
   u.sm &= ~(1 << i);
+}
+// Keeps somebody in place for his own good (underground): neither shortened nor counted like a root from an enemy.
+export function holdStill(m, u, dur) {
+  const s = u.st[S.root];
+  u.sm |= 1 << S.root;
+  s.t = Math.max(s.t, dur);
+  s.n = 1;
+  if (!u.isPlayer) return;
+  u.rootAt = m.time;
+  u.rootId = m.sendMove(u, 'root', 0, 0, 0, dur, false);
 }
 export function cleanse(u) {
   for (let i = 0; i < HOSTILE_COUNT; i++) if (u.sm & (1 << i)) clearStatus(u, STATUS_IDS[i]);
@@ -368,6 +379,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
     amount *= 1 - armor;
     if (u.isMonster && src) amount *= u.guard(m, deploy && deploy.isBeast ? deploy : src); // a beast is where its bite is
     if (u.oath && src && !dot) amount = shareOath(m, u, src, amount);
+    if (u.shelter && src) amount = sheltered(m, u, src, amount, slot, dot);
     if (u.isPlayer && u.life === LIFE.ALIVE && !dot) {
       const g = u.hooks.guard;
       for (let i = 0; i < g.length; i++) {

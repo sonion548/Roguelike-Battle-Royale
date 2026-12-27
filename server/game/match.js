@@ -860,7 +860,9 @@ export class Match {
   }
 
   hiddenFrom(u, viewer) {
-    if (!u.isPlayer || !(u.sm & M_STEALTH) || u.team === viewer.team) return false;
+    if (!u.isPlayer || u.team === viewer.team) return false;
+    if (u.buriedT > this.time) return true;
+    if (!(u.sm & M_STEALTH)) return false;
     const dx = u.x - viewer.x;
     const dz = u.z - viewer.z;
     return dx * dx + dz * dz > 30;

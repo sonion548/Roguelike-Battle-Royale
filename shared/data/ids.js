@@ -2,10 +2,13 @@
 
 export const CHAR_IDS = ['warden', 'kestrel', 'cinder', 'rivet', 'nyx', 'maren', 'blackjack'];
 
+// Characters the simulation knows but nobody can pick yet: not in menus, bots or accounts. When one is finished its name moves up.
+export const COMING_IDS = ['beastcaller'];
+
 export const MONSTER_IDS = ['gloop', 'stalker', 'spitter', 'wisp', 'golem', 'warlord'];
 
 // The Beastcaller's animals, see beasts.js.
-export const BEAST_IDS = ['scrub_hound'];
+export const BEAST_IDS = ['scrub_hound', 'mossback', 'long_elk', 'loam_digger'];
 
 // Looks of flying things (`projectile` in ability params).
 export const PROJECTILE_IDS = [

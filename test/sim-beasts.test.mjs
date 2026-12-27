@@ -35,7 +35,7 @@ for (const id of BEAST_IDS) {
 { // follows, and keeps up with somebody who runs
   const { m, p } = scene(2, 60);
   assert.equal(out(p).length, 2);
-  assert.equal(out(p)[0].maxHp, Math.round(p.maxHp * 0.45));
+  assert.equal(out(p)[0].maxHp, Math.round(p.maxHp * BEASTS.scrub_hound.hp));
   let worst = 0;
   run(m, 5, (i) => {
     p.input.mx = Math.sin(i / 25);
@@ -48,7 +48,7 @@ for (const id of BEAST_IDS) {
   p.level = 9;
   p.maxHp *= 2;
   run(m, 0.1);
-  assert.equal(out(p)[0].hp, Math.round(p.maxHp * 0.45), 'health follows the level');
+  assert.equal(out(p)[0].hp, Math.round(p.maxHp * BEASTS.scrub_hound.hp), 'health follows the level');
 }
 
 { // sent at an enemy: about its written damage, and all of it is the caller's
@@ -135,9 +135,9 @@ for (const id of BEAST_IDS) {
   run(m, 0.9);
   assert.ok(dist(a, p) < 4 && dist(b, p) > 5, 'a stunned one stays');
   const x = b.x;
-  knock(m, b, b.x + 1, b.z, 12);
-  run(m, 0.2);
-  assert.ok(b.x < x, 'can be pushed');
+  knock(m, b, b.x + 1, b.z, 16);
+  run(m, 0.1);
+  assert.ok(b.x < x, `can be pushed: ${(b.x - x).toFixed(2)}`);
   hurt(m, foe, a, a.maxHp + 1, direct());
   assert.ok(a.dead && !p.pack.members[0].unit);
   assert.equal(foe.kills, 0);

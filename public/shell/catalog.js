@@ -66,7 +66,7 @@ export function buildCatalog(data) {
     cardIds: ids('CARD_IDS'),
     zoneIds: ids('ZONE_IDS'),
     deployIds: ids('DEPLOY_IDS'),
-    characters: values(pick(data, 'CHARACTERS', 'characters')).map(character),
+    characters: values(pick(data, 'CHARACTERS', 'characters')).filter((c) => !ids('COMING_IDS').includes(c.id)).map(character),
     items: values(pick(data, 'ITEMS', 'items')).map((i) => ({
       id: str(i.id), name: str(i.name), desc: str(i.desc), rarity: str(i.rarity), icon: str(i.icon),
     })),

@@ -12,6 +12,7 @@ import { MONSTER_SCALING } from '../../shared/data/index.js';
 import { RNG } from '../../shared/rng.js';
 import { Nav } from './botNav.js';
 import { followUp } from './abilities.js';
+import { ATTACK } from './beasts.js';
 import { cardValue, itemValue, studyKit } from './botKit.js';
 import { M_ROOT, M_STEALTH, M_STUN } from './combat.js';
 
@@ -1035,12 +1036,15 @@ export class BotBrain {
   // Healing, shields and cover for ourselves and friends outside of shooting range.
   selfCare(running = false) {
     const { m, p } = this;
+    // on the run his fighters are worth more at his side
+    if (running && p.pack && !(p.btnWas & BTN.RELOAD) && p.pack.members.some((q) => q.unit && q.unit.order === ATTACK && dist(q.unit, p) > 14)) p.input.btn |= BTN.RELOAD;
     if (p.deck && p.deck.reload <= 0 && p.deck.left.length < p.deck.all.length * 0.6) p.input.btn |= BTN.RELOAD;
     if (m.time < this.useT || p.lock > 0) return;
     this.useT = m.time + 0.35;
     const hp = p.hp / p.maxHp;
+    if (this.helpMate()) return;
     for (const k of this.kit.slots) {
-      if (!this.ready(k.slot)) continue;
+      if (!this.ready(k.slot) || (k.breaks && m.time - p.lastHurt < 0.7)) continue;
       const helps = k.heal > 0.8 && (hp < 0.6 || this.friendHurt(k, 0.55));
       const hides = running && (k.stealth || (k.guard > 1 && this.threatened < 18) || (k.trap && this.threatened < 16));
       if (!(helps || hides) || (k.offense && !k.deploy && !k.self && helps && !hides)) continue;
@@ -1048,6 +1052,40 @@ export class BotBrain {
       this.press(k, p.x + Math.sin(this.yaw) * 1.5, p.y, p.z + Math.cos(this.yaw) * 1.5);
       return;
     }
+  }
+  // ---- Beastcaller ----
+  // The button goes up for a moment when a beast that could fight does not go for this enemy: only a new click sends it.
+  pointAnew(u) {
+    const { p, m } = this;
+    if (!p.pack || this.kit.slots[0].kind !== 'point' || m.time < (this.pointT || 0)) return false;
+    if (!p.pack.members.some((q) => q.unit && q.unit.def.role === 'attack' && !q.unit.job && q.unit.prey !== u)) return false;
+    if (p.btnWas & BTN.PRIMARY) return true; // let go first
+    this.pointT = m.time + 0.9 - 0.4 * this.skill;
+    return false;
+  }
+  // Is a den worth it: beasts have fallen, or are about to?
+  packWeak() {
+    let n = 0;
+    for (const q of this.p.pack.members) n += q.unit ? (q.unit.hp < q.unit.maxHp * 0.5 ? 0.6 : 0) : q.back > this.m.time + 2 ? 1 : 0;
+    return n >= 0.6;
+  }
+  // Abilities that go to the teammate under the crosshair: to one who is worse off than we are.
+  helpMate() {
+    const { m, p } = this;
+    if (m.teams[p.team].members.length < 2) return false;
+    for (const k of this.kit.slots) {
+      if (!k.mate || !this.ready(k.slot) || (k.slot !== 2 && p.lock > 0)) continue;
+      for (const q of m.teams[p.team].members) {
+        if (q === p || q.life !== LIFE.ALIVE || q.dropping || dist(p, q) > k.mate - 1) continue;
+        const hp = q.hp / q.maxHp;
+        const hurt = m.time - q.lastHurt < 1.2;
+        if (hp > (k.move ? 0.35 : 0.65) || hp > p.hp / p.maxHp || (k.breaks ? hurt : !hurt)) continue;
+        if (!m.world.los(p.x, p.y + 1.5, p.z, q.x, q.y + 1.2, q.z)) continue;
+        this.press(k, q.x, q.y + 0.9, q.z);
+        return true;
+      }
+    }
+    return false;
   }
   friendHurt(k, below) {
     if (!k.ally && !k.heal) return false;
@@ -1216,7 +1254,7 @@ export class BotBrain {
     const on = (this.aimX - this.wantX) ** 2 + (this.aimZ - this.wantZ) ** 2 < (0.6 + d * 0.04) ** 2;
     // An attack that is stronger after a pause is worth the wait, except face to face.
     const hold = main.wait > 0 && gap > 7 && t - p.castAt[main.slot] < main.wait;
-    if (c.vis && gap < main.reach && on && !hold && !(p.sm & M_STEALTH && kit.melee && gap > main.reach * 0.8)) i.btn |= BTNS[main.slot];
+    if (c.vis && gap < main.reach && on && !hold && !this.pointAnew(u) && !(p.sm & M_STEALTH && kit.melee && gap > main.reach * 0.8)) i.btn |= BTNS[main.slot];
     if (t < this.useT || p.lock > 0.05) return;
     this.useT = t + 0.1;
 
@@ -1225,6 +1263,7 @@ export class BotBrain {
     const hurtNow = t - p.lastHurt < 1.2;
     const near = kit.slots[1];
     const tough = u.isMonster && (u.maxHp > 200 || (u.camp && u.camp.alive >= 3));
+    if (this.helpMate()) return;
     for (let q = 3; q >= 0; q--) {
       const k = kit.slots[q];
       if (k === main) continue;
@@ -1243,6 +1282,13 @@ export class BotBrain {
         if (this.again(q, gap)) return this.press(k, this.aimX, this.aimY, this.aimZ);
         continue;
       }
+      if (k.den) {
+        if (real && gap < 26 && this.packWeak()) return this.press(k, p.x - nx * 2, p.y, p.z - nz * 2);
+        // near enough that the whole fight happens around it: for the harder bites
+        if (real && gap < 16 && hp > 0.4 && rng.chance(0.06) && p.pack.members.some((b) => b.unit && b.unit.prey === u)) return this.press(k, p.x + nx * 5, p.y, p.z + nz * 5);
+        continue;
+      }
+      if (k.breaks && t - p.lastHurt < 0.7) continue; // the next blow would end it
       // Shields and heals
       if (k.guard > 0.8 && !k.move && (hp < 0.75 || (real && this.aggression > 0.5)) && hurtNow && gap < 25) return this.press(k, this.aimX, this.aimY, this.aimZ);
       if (k.heal > 0.8 && !k.offense && (hp < 0.6 || this.friendHurt(k, 0.5))) return this.press(k, p.x + nx, p.y, p.z + nz);

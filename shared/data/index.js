@@ -1,5 +1,5 @@
 // Single entry point for game data. Pure data and pure functions: safe in the browser and on the server.
-import { CHAR_IDS } from './ids.js';
+import { CHAR_IDS, COMING_IDS } from './ids.js';
 import { ACHIEVEMENT_BY_ID } from './achievements.js';
 import warden from './characters/warden.js';
 import kestrel from './characters/kestrel.js';
@@ -8,6 +8,7 @@ import rivet from './characters/rivet.js';
 import nyx from './characters/nyx.js';
 import maren from './characters/maren.js';
 import blackjack from './characters/blackjack.js';
+import beastcaller from './characters/beastcaller.js';
 
 export * from './ids.js';
 export * from './items.js';
@@ -16,10 +17,10 @@ export * from './monsters.js';
 export * from './beasts.js';
 export * from './achievements.js';
 
-export const CHARACTERS = { warden, kestrel, cinder, rivet, nyx, maren, blackjack };
+export const CHARACTERS = { warden, kestrel, cinder, rivet, nyx, maren, blackjack, beastcaller };
 
 export const ABILITIES = {};
-for (const cid of CHAR_IDS) {
+for (const cid of [...CHAR_IDS, ...COMING_IDS]) {
   for (const list of CHARACTERS[cid].abilities) for (const a of list) {
     ABILITIES[a.id] = a;
     if (a.unlock && ACHIEVEMENT_BY_ID[a.unlock]) ACHIEVEMENT_BY_ID[a.unlock].unlocks = a.id;

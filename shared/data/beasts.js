@@ -11,6 +11,7 @@ export const BEAST_RULES = {
   guard: 7, // at his heel they go for enemies this near to him
   hold: 9, // where they were sent they go for enemies this near
   stay: 5, // seconds they wait where they were sent once nobody is left there
+  wait: 2.5, // the same for guards and mounts after a stampede
   heal: 0.04, // of their health per second, after 6 s without a scratch
   all: 0.35, // seconds of holding the button until all of them are sent
 };
@@ -18,7 +19,19 @@ export const BEAST_RULES = {
 export const BEASTS = {
   scrub_hound: {
     id: 'scrub_hound', name: 'Scrub Hound', role: 'attack', desc: 'Lean and quick. Bites twice a second.',
-    hp: 0.45, speed: 10.6, radius: 0.45, height: 1.0, mass: 0.8,
-    attack: { dmg: 0.6, every: 0.5, reach: 0.9, proc: 0.4 },
+    hp: 0.7, speed: 14, radius: 0.45, height: 1.0, mass: 0.8,
+    attack: { dmg: 0.6, every: 0.5, reach: 1.3, proc: 0.4 },
+  },
+  mossback: {
+    id: 'mossback', name: 'Mossback', role: 'guard', desc: 'Broad and patient. Takes blows meant for others.',
+    hp: 0.9, speed: 9.5, radius: 0.7, height: 1.3, mass: 1.8,
+  },
+  long_elk: {
+    id: 'long_elk', name: 'Long-Legged Elk', role: 'mount', desc: 'Leaps over what others walk around.',
+    hp: 0.6, speed: 12, radius: 0.6, height: 1.9, mass: 1.3,
+  },
+  loam_digger: {
+    id: 'loam_digger', name: 'Loam Digger', role: 'mount', desc: 'Knows the way under every wall.',
+    hp: 0.6, speed: 10, radius: 0.55, height: 0.9, mass: 1.3,
   },
 };

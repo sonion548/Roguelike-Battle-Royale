@@ -1,7 +1,7 @@
 // Player state, validation of what clients claim about their own movement, and per-tick movement.
 import { GRAVITY, JUMP_SPEED, LIFE, PLAYER_HEIGHT, PLAYER_RADIUS, SPRINT_DELAY, SPRINT_MUL, SWIM_DEPTH, WATER_LEVEL, clamp } from '../../shared/constants.js';
 import { addImpulse, makeMoveState, stepMove } from '../../shared/movement.js';
-import { ABILITIES, CHAR_IDS, MATCH_STATS, sanitizeLoadout } from '../../shared/data/index.js';
+import { ABILITIES, CHAR_IDS, COMING_IDS, MATCH_STATS, sanitizeLoadout } from '../../shared/data/index.js';
 import { rebuildSpecs } from './abilities.js';
 import { initStatuses, speedMul, M_ROOT } from './combat.js';
 import { newPack } from './beasts.js';
@@ -9,13 +9,15 @@ import { newDeck } from './deck.js';
 import { newHooks } from './items.js';
 import { recompute } from './stats.js';
 
+const ALL = [...CHAR_IDS, ...COMING_IDS];
+
 export function createPlayer(m, id, info, team) {
-  const charId = CHAR_IDS.includes(info.charId) ? info.charId : CHAR_IDS[0];
+  const charId = ALL.includes(info.charId) ? info.charId : ALL[0]; // who may pick what: server/catalog.js
   const loadout = sanitizeLoadout(charId, info.loadout);
   const p = makeMoveState(0, 0, 0);
   Object.assign(p, {
     id, pid: info.id, name: String(info.name || 'Player').slice(0, 24), human: !!info.human, isPlayer: true, left: false,
-    charId, defIdx: CHAR_IDS.indexOf(charId), loadout, abilities: loadout.map((a) => ABILITIES[a]), mastery: !!info.mastery, masteryHooks: null, team,
+    charId, defIdx: ALL.indexOf(charId), loadout, abilities: loadout.map((a) => ABILITIES[a]), mastery: !!info.mastery, masteryHooks: null, team,
     radius: PLAYER_RADIUS, height: PLAYER_HEIGHT, mass: 1, life: LIFE.ALIVE, dropping: false, dropT: 0, hp: 1, maxHp: 0, modeHealth: 1, barrier: 0, armor: 0, dmg: 1,
     stats: { charge: [0, 0, 0, 0] }, hooks: newHooks(), items: new Map(), boosts: new Map(), upgrades: [[], [], [], []], specs: [],
     itemCd: {}, empower: [], auras: [], ramp: new Map(), over: [0, 0, 0, 0], ambush: 0, ambushUntil: 0, stealthEnd: -99,
@@ -27,7 +29,7 @@ export function createPlayer(m, id, info, team) {
     // `input` is what drives the character. Humans: written from their messages. Bots: written by their brain.
     //   mx, mz desired direction (bots), jump (bots), btn BTN bitmask, ax/ay/az aim point, yaw, pitch
     input: { seq: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, btn: 0, ax: 0, ay: 0, az: 10, mx: 0, mz: 0, jump: false },
-    btnLatch: 0, fresh: false, rvx: 0, rvz: 0, ack: 0, deck: null, luck: null, pack: null,
+    btnLatch: 0, fresh: false, rvx: 0, rvz: 0, ack: 0, deck: null, luck: null, pack: null, shelter: null, licked: 0, buriedT: 0,
     moveSeq: 0, ackedMove: 0, tpId: 0, budget: 0, room: 0, extra: 0, extraT: 0, shoves: [], flung: 0, flungT: -1, flungAt: -99, air: 0, lift: 0, sent: [], trips: [], rate: 0, rateT: 0, stillT: -1, rootId: 0, rootAt: -99, inputT: 0,
     baseY: 1e9, baseV: 0, climb: 0, airT: 0, airJumped: 0, liftY: -1e9, liftT: 0, noAirT: 0, push: null, judged: 0, slip: -99, rejects: 0,
     offer: null, offerQueue: [], viewId: 0, known: new Map(), wasJump: false, stamp: 0,

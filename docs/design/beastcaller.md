@@ -1,4 +1,4 @@
-# Beastcaller (character 8): design; step 1 of 5 is built
+# Beastcaller (character 8): design; steps 1 and 2 of 5 are built
 
 The owner's idea, 27 December. **Bold** = the owner's own words or wish; the rest is a proposal.
 
@@ -14,6 +14,7 @@ crooked staff with a hanging horn. Colours nobody else has: moss green, ochre, b
 ## Numbers to start from
 
 Health 135 (Blackjack 140, Cinder 150), speed 7.2. His own hit is weak; about 80% of his damage comes from beasts.
+**Built numbers (step 2) are in `shared/data/characters/beastcaller.js` and `shared/data/beasts.js`; where they differ from this file, they were changed by measuring.**
 
 ## Controls
 
@@ -95,7 +96,17 @@ With four upgrades per ability and one Legendary he owns at most the first beast
      a beast that cannot reach him is brought to his side after 2.5 s, never while under orders; unhurt for 6 s it heals 4% a second; no gold or kill for killing one.
    - Measured, 50 players, 5 callers with 4 hounds: server tick +3%, his own snapshot 1.0 to 1.4 KB.
    - Rage (True Form) is not in the messages yet: add it to `pack` together with the mastery.
-2. The 8 abilities, bots that can use them, balance against the other seven.
+2. **Done 27 December.** The 8 abilities (`server/game/beastKit.js`), bots that use all of them, balance against the other seven. Tests `test/sim-beastcaller.test.mjs`.
+   - He is in `COMING_IDS` (`ids.js`), not in `CHAR_IDS`: the simulation, the lab and the tests know him, but menus, accounts, bots of real matches and the browser do not. After step 5 the name moves over.
+   - Decided on the way: a click also throws a bone (25%), so the button always does something. An ability brings its first animal along (`pack` in the data): Hawk Whistle has no hound, Burrow has a
+     Loam Digger instead of the elk. That makes **28** animals for step 4 (8 per type, hound, Mossback, elk, digger) and a hawk that is only a flying shot.
+   - When the last guard or mount has fallen, its button waits until one is back; the ordinary cooldown shows the seconds. Nobody can recall a guard at work or a mount with a rider.
+   - An elk sent to a teammate carries them the way they are running, or to him if they stand, and frees them from roots. A teammate taken by Burrow comes up beside him.
+   - Changed by measuring: hound 70% of his health and 14 m/s (was 45%, 10.6: it was in reach of its prey only 11 to 27% of the time), his base damage 16, Shelter takes 50% (was 40%), and in the Den
+     beasts that fall while it stands return after 6 s (at once was worth 30 points of rounds won).
+   - Rounds won by bots when nobody has upgrades: 46% with the standard kit, 51% with all alternates (other characters 28 to 60%). Weak against Warden and Nyx (about 20%), strong against Kestrel (about 70%).
+     He has no upgrades yet and the others do, so real duels say nothing until step 3; measure again then.
+   - Stand-ins until step 4: the bone looks like `rock`, the hawk like `dove`, the den like `repair_beacon`.
 3. 96 upgrades, tests (`checkCombos` including pairs of one tier), achievements.
-4. Models: him, 27 beasts (8 per type and the 3 he starts with), true forms for the 9 attack beasts; clips; icons for 96 upgrades and 8 abilities; portrait; sounds.
+4. Models: him, 28 beasts (8 per type and the 4 he starts with), a hawk and a bone as shots, the den, true forms for the 9 attack beasts; clips; icons for 96 upgrades and 8 abilities; portrait; sounds.
 5. HUD: row of beasts with health and rage. Critic for every item.

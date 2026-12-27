@@ -109,8 +109,10 @@ function tryAbility(char, slot, ability, spec, secs = 28) {
 test('every ability of every character gets used', () => {
   for (const id in ABILITIES) {
     const ab = ABILITIES[id];
-    const char = CHAR_IDS.find((c) => CHARACTERS[c].abilities[ab.slot].includes(ab));
+    const char = Object.keys(CHARACTERS).find((c) => CHARACTERS[c].abilities[ab.slot].includes(ab));
+    const seen = seed;
     const r = tryAbility(char, ab.slot, id);
+    if (!CHAR_IDS.includes(char)) seed = seen; // the scenes further down keep their seeds
     const possible = 28 / Math.max(0.3, ab.cd);
     say(id.padEnd(20), ab.kind.padEnd(10), `used ${r.uses} of ~${Math.round(possible)}, damage ${Math.round(r.dealt)}`);
     assert.ok(r.uses >= Math.min(2, Math.max(1, possible * 0.35)), `${id} used only ${r.uses} times in 28 s`);
@@ -128,15 +130,17 @@ test('ability kinds nobody has yet are understood from their numbers', () => {
   };
   // these need a deck of cards, so only Blackjack can have them
   const lucky = { deal: [0, 0.4, {}], dice: [1, 6, {}], coin: [1, 6, ABILITIES.blackjack_coin.params], sleight: [2, 6, {}], slide: [2, 6, ABILITIES.blackjack_shuffle.params], reels: [3, 14, {}], stand: [3, 14, { r: 7, dmg: 1.8 }] };
-  Object.assign(made, lucky);
+  // and these need beasts
+  const wild = Object.fromEntries(CHARACTERS.beastcaller.abilities.flat().map((a) => [a.kind, [a.slot, a.cd, a.params]]));
+  Object.assign(made, lucky, wild);
   assert.deepEqual(Object.keys(made).sort(), Object.keys(KINDS).sort(), 'one example per kind');
   for (const kind in made) {
     const [slot, cd, params] = made[kind];
     // a melee kit for the short-range kinds, a bow for the rest
-    const char = lucky[kind] ? 'blackjack' : ['nova', 'cone', 'melee', 'pull', 'blink', 'dash', 'leap'].includes(kind) ? 'warden' : 'kestrel';
+    const char = lucky[kind] ? 'blackjack' : wild[kind] ? 'beastcaller' : ['nova', 'cone', 'melee', 'pull', 'blink', 'dash', 'leap'].includes(kind) ? 'warden' : 'kestrel';
     const seen = seed;
     const r = tryAbility(char, slot, undefined, { ...base, slot, cd, kind, params });
-    if (lucky[kind]) seed = seen; // the scenes further down keep their seeds
+    if (lucky[kind] || wild[kind]) seed = seen; // the scenes further down keep their seeds
     say(kind.padEnd(12), `used ${r.uses}, damage ${Math.round(r.dealt)}, healing ${Math.round(r.heal)}`);
     assert.ok(r.uses >= 1, `${kind} is used`);
     if (kind === 'heal') assert.ok(r.heal > 20, 'heals when hurt');

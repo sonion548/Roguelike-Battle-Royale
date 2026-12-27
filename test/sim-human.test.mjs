@@ -6,7 +6,7 @@ import { SNAP, SNAP_STRIDE } from '../shared/protocol.js';
 import { generateWorld } from '../shared/worldgen.js';
 import { CONTROL, MOTOR } from '../public/shell/layouts.js';
 import { Motor } from '../public/shell/motor.js';
-import { ABILITIES, CHARACTERS, CHAR_IDS, MATCH_STATS, completedAchievements, mergeLifetime, newLifetime } from '../shared/data/index.js';
+import { ABILITIES, CHARACTERS, CHAR_IDS, COMING_IDS, MATCH_STATS, completedAchievements, mergeLifetime, newLifetime } from '../shared/data/index.js';
 import { rebuildSpecs } from '../server/game/abilities.js';
 import { Match } from '../server/game/match.js';
 import { takeUpgrade } from '../server/game/offers.js';
@@ -152,7 +152,7 @@ for (const lag of [0, 0.1]) {
 // ---- every movement ability of every character, used honestly at 100 ms delay -----------------
 {
   const jobs = [];
-  for (const id of CHAR_IDS) for (const a of CHARACTERS[id].abilities[2]) jobs.push([id, a, '']);
+  for (const id of [...CHAR_IDS, ...COMING_IDS]) for (const a of CHARACTERS[id].abilities[2]) jobs.push([id, a, '']);
   jobs.push(['warden', ABILITIES.warden_charge, '4:1'], ['warden', ABILITIES.warden_charge, '2:2'], ['cinder', ABILITIES.cinder_flamestep, '4:1'], ['cinder', ABILITIES.cinder_flamestep, '3:2'], ['cinder', ABILITIES.cinder_phoenix, '2:2']);
   for (const [char, ability, up] of jobs) {
     const { m, clients, run } = setup('solo', 1, { seed: 38, chars: [char] });

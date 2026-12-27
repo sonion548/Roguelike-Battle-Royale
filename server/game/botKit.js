@@ -1,6 +1,6 @@
 // What a computer player knows about its own abilities, worked out from the data: no ability or character is named
 // here, so new kits work as soon as they are authored. Also: how it judges level-up cards and items.
-import { ITEMS } from '../../shared/data/index.js';
+import { BEASTS, ITEMS } from '../../shared/data/index.js';
 import { buildSpec, maxCharges, upgradeById, upgradesOf } from './abilities.js';
 import { deckGain } from './deck.js';
 
@@ -69,10 +69,11 @@ export function studyAbility(spec) {
   const k = {
     slot: spec.slot, kind: spec.kind, cd: spec.cd, reach: 0, min: 0, speed: 0, delay: P.windup, ground: false, self: false, hold: 0,
     move: 0, moveAim: true, stealth: spec.kind === 'stealth', aura: 0, deploy: false, trap: false, pull: spec.kind === 'pull', splash: 0, r: P.r || 0.3, ally: 0, gravity: 0,
-    wait: P.patient ? P.patient.after : 0, dmg: 0, heal: 0, guard: 0, boost: 0, cc: a.cc, gives: a.gives, needs: a.needs, value: 0,
+    wait: P.patient ? P.patient.after : 0, dmg: 0, heal: 0, guard: 0, boost: 0, mate: 0, breaks: false, den: spec.kind === 'den', cc: a.cc, gives: a.gives, needs: a.needs, value: 0,
   };
   let dmg = 0;
   switch (spec.kind) {
+    case 'point': // his beasts are added in studyKit
     case 'projectile':
       dmg = P.dmg * (1 + (P.count - 1) * 0.35) * P.burst * (P.returns ? 1.4 : 1) + (P.split ? P.splitDmg * 0.8 : 0);
       // held back between shots: about as often as not
@@ -180,6 +181,28 @@ export function studyAbility(spec) {
       }
       if (k.stealth) k.boost += 1 + P.ambush;
       break;
+    // Beastcaller
+    case 'shelter':
+      k.heal += P.heal + P.healPct * 12;
+      k.guard += P.share * P.dur;
+      k.mate = P.range;
+      k.breaks = P.breaks;
+      break;
+    case 'ride': case 'burrow':
+      k.move = P.dist;
+      k.moveAim = spec.kind === 'burrow';
+      k.ground = spec.kind === 'burrow';
+      k.mate = P.range;
+      k.guard += spec.kind === 'burrow' ? 1.5 : 0;
+      k.delay += P.under || 0;
+      k.reach = P.dist;
+      break;
+    case 'stampede':
+      dmg = P.dmg + P.guardDmg + P.mountDmg;
+      k.delay += P.gather + 0.35;
+      k.speed = P.run;
+      k.reach = P.len * 0.75;
+      break;
     case 'heal':
       k.heal += P.heal + P.healPct * 12;
       k.self = P.range <= 0;
@@ -223,6 +246,10 @@ export function studyAbility(spec) {
 // The whole kit: four abilities plus what follows from them.
 export function studyKit(p) {
   const slots = p.specs.map(studyAbility);
+  if (p.pack) for (const q of p.pack.members) {
+    const A = BEASTS[q.id].attack;
+    if (A) slots[0].dmg += (A.dmg / A.every) * slots[0].cd * 0.8;
+  }
   let dps = 0;
   const gives = new Set();
   const needs = new Set();

@@ -154,6 +154,19 @@
 // trap        deploy, range 8, arm 0.7, triggerR 2.4, r 4, dmg, max 3, dur 45: hidden from enemies beyond 9 m,
 //             bursts when an enemy steps close (onHit for each)
 //
+// ---- BEASTCALLER ------------------------------------------------------------------------------
+// The animals: shared/data/beasts.js. An ability with `pack: '<beast id>'` brings that one along. Kinds with `needs` work only
+// while a beast of that role is out; when the last one falls, the button waits until one is back (beasts.js, waitFor).
+// point       everything of `projectile`; besides, each click sends the next attacker where he points and holding sends all
+// shelter     range 24, dur 5: a guard goes to the teammate aimed at, else to him: share 0 (of their damage it takes itself),
+//             heal, healPct over dur, breaks false (a direct hit on them ends it)
+// ride        everything of `dash` (dist 12, dur 0.9, dir), range 24 (teammates), call 34 (m/s on its way to the rider), up 0 = as high as a leap
+// burrow      dist 14, under 1 (s below ground: untouchable, unseen, helpless), range 24; onEnd where they come up
+// stampede    wide 7, len 26, gather 0.45 (s before they start), run 24 (m/s); dmg per attacker, x more 0.6 for each further one; guardDmg,
+//             aside 0 (push out of the lane); mountDmg, slow 0, slowDur 2; birds 0 (what a hawk adds for a caller who owns no attacker)
+// den         everything of `deploy`; fallen beasts are back at once, those that fall while it stands after revive 6 s, with half 0.4 (of its health), within denR 12: mend 0
+//             (health per second), wild 0 (+damage of bites)
+//
 // ---- BLACKJACK --------------------------------------------------------------------------------
 // His kinds roll dice, flip coins and deal cards; the code is in deck.js and luck.js. All of them know the parameters of
 // `projectile` too (dice, coin, deal, reels), of `blink` (sleight) or of `dash` (slide).
@@ -264,10 +277,11 @@
 //   attacker. `second` runs once per second. Same EFFECT language as above.
 // ============================================================================================
 import { ANIM } from '../../shared/protocol.js';
-import { MUZZLE_HEIGHT, EYE_HEIGHT, BTN, LIFE, clamp } from '../../shared/constants.js';
+import { MUZZLE_HEIGHT, EYE_HEIGHT, BTN, DT, LIFE, clamp } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS, FX_IDS } from '../../shared/data/ids.js';
 import { STATUS_IDS, applyStatus, countMulti, force, hit, payToll, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, hasStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
-import { recall } from './beasts.js';
+import { pointing, recall } from './beasts.js';
+import { castBurrow, castRide, castShelter, castStampede } from './beastKit.js';
 import { expireDeploy, spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
 import { addMarks, auraTick, behindSpot, burningNear, dragTo, endAura, flatHit, isBehind, marksOn, mayTick, pushLength, shove, stripBarrier, takeMarks, updateAttached, wallNear } from './mechanics.js';
 import { revive } from './interact.js';
@@ -324,6 +338,13 @@ export const KINDS = {
   heal: { anim: 'Cast', fx: 'heal', cast: castHeal, def: { heal: 0, healPct: 0, range: 0, r: 0, dur: 0 } },
   deploy: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: DEPLOY },
   summon: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, speed: 8, deploy: 'drone', attack: {} } },
+  // Beastcaller: see beasts.js (what a click commands) and beastKit.js
+  point: { anim: 'Attack1', fx: 'shoot', cast: castProjectile, def: { ...SHOT } },
+  shelter: { anim: 'Cast', fx: 'none', cast: castShelter, needs: 'guard', def: { range: 24, dur: 5, share: 0, heal: 0, healPct: 0, breaks: false } },
+  ride: { anim: 'Dash', fx: 'none', cast: castRide, needs: 'mount', def: { ...STEP, dist: 12, dur: 0.9, hitR: 0, range: 24, call: 34 } },
+  burrow: { anim: 'Dash', fx: 'none', cast: castBurrow, needs: 'mount', def: { dist: 14, under: 1, range: 24 } },
+  stampede: { anim: 'Attack2', fx: 'none', cast: castStampede, def: { more: 0.6, guardDmg: 0, mountDmg: 0, birds: 0, aside: 0, slow: 0, slowDur: 2, wide: 7, len: 26, gather: 0.45, run: 24 } },
+  den: { anim: 'Cast', fx: 'deploy', cast: castDeploy, def: { ...DEPLOY, revive: 6, half: 0.4, mend: 0, wild: 0, denR: 12 } },
   // Blackjack: see deck.js and luck.js
   deal: { anim: 'Attack1', fx: 'deal', cast: castDeal, def: { ...SHOT, projectile: 'card_spade', hand: 1, reload: 1.4, finale: 0, blackjack: 0, gap: 0, colours: false, pocket: 0, kicker: 0, bluff: 0, deuces: false, raise: 0, sweep: 0, showdown: 0, pay: 1, floor: 0, grow: 0, growHand: 0 } },
   dice: { anim: 'Attack2', fx: 'none', cast: castDice, def: { ...SHOT, projectile: 'dice', dice: 2, pip: 0.2, pipR: 0.2, again: 0.6, shaved: false, parity: false, ride: false, rides: false, hot: 0, pips: 0, insure: 0, giant: 0, rain: 0, natural: false } },
@@ -608,7 +629,9 @@ export function handleCasting(m, p, btn) {
   if (p.channel && !(btn & BTNS[p.channel.c.slot])) p.channel.left = 0;
   if (fresh & BTN.RELOAD && p.deck && p.life === LIFE.ALIVE && !p.dropping && !(p.sm & M_STUN)) startReload(m, p);
   if (fresh & BTN.RELOAD && p.pack && p.life === LIFE.ALIVE && !p.dropping && !(p.sm & M_STUN)) recall(m, p);
+  if (p.pack && !(btn & BTN.PRIMARY)) p.pack.held = 0;
   if (p.life !== LIFE.ALIVE || p.dropping || p.sm & M_STUN) return;
+  if (p.specs[0].kind === 'point' && p.pack && !(p.buriedT > m.time)) pointing(m, p, btn, fresh, DT);
   // A quick second tap for a follow-up, made while the first use still locked the player: comes as soon as it can.
   const early = p.early && p.early.until >= m.time ? p.early.slot : -1;
   if (early < 0) p.early = null;
@@ -645,7 +668,7 @@ export function tryCast(m, p, slot, fresh = true) {
   const MOVES = next ? next.spec.kind : p.specs[slot].kind;
   if (slot === 2) {
     if ((p.sm & M_ROOT && !(next ? next.spec : p.specs[slot]).P.unroot) || (p.dash && !(next && next.spec.P.follow.air))) return false;
-    if (p.heavyT >= m.time && (MOVES === 'dash' || MOVES === 'leap' || MOVES === 'blink' || MOVES === 'sleight' || MOVES === 'slide')) return false;
+    if (p.heavyT >= m.time && (MOVES === 'dash' || MOVES === 'leap' || MOVES === 'blink' || MOVES === 'sleight' || MOVES === 'slide' || MOVES === 'ride' || MOVES === 'burrow')) return false;
     if (p.channel) p.channel.left = 0;
   } else if (p.lock > 0 || p.channel) return false;
   let spec = next ? next.spec : p.specs[slot];
@@ -1380,7 +1403,7 @@ export function burst(m, c, x, y, z, r, dmg, skip = null, skipIds = null, may = 
   return n;
 }
 
-function moveDir(c, dir) {
+export function moveDir(c, dir) {
   const p = c.p;
   const inp = p.input;
   let x = c.dx;
@@ -1401,8 +1424,8 @@ function moveDir(c, dir) {
   return { x: x / l, z: z / l };
 }
 
-function startMove(m, c, vx, vy, vz, dur, fly, leap) {
-  const p = c.p;
+// p: whoever is moved, usually the caster.
+export function startMove(m, c, vx, vy, vz, dur, fly, leap, p = c.p) {
   const mid = m.forceDash(p, vx, vy, vz, dur, fly);
   p.dash = { c, t: 0, dur, vx, vz, allies: [], load: [], hitT: 0, turnT: 0, mid, ackT: p.human ? -1 : 0, leap, hits: [], lx: p.x, ly: p.y, lz: p.z, trail: 0, air: 0 };
 }

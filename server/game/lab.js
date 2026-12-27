@@ -35,7 +35,7 @@ const BUTTON = [BTN.PRIMARY, BTN.SECONDARY, BTN.UTILITY, BTN.SPECIAL];
 export const SCENES = ['crowd', 'lone', 'far', 'finish', 'brawl', 'team', 'combo', 'duel', 'tease', 'flee', 'skirmish', 'siege'];
 
 export function charOf(abilityId) {
-  return CHAR_IDS.find((c) => CHARACTERS[c].abilities.some((l) => l.some((a) => a.id === abilityId)));
+  return Object.keys(CHARACTERS).find((c) => CHARACTERS[c].abilities.some((l) => l.some((a) => a.id === abilityId)));
 }
 
 // opts: { char, abilities: [ids to equip], upgrades: ['id:tier:option'], items: {id: n}, mastery, level }

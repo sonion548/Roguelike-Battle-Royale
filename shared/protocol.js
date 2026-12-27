@@ -88,7 +88,8 @@ export const PROTOCOL_VERSION = 1;
 // {t:'pack', beasts:[beast ids], units:[entity ids], hp:[n], maxHp:[n], orders:[n], back:[n], light, stay (bool)}
 //    only to a Beastcaller, whenever something in it changes and after a reconnect: every beast he owns, in the order of the row.
 //    units    0 = not on the field: fallen (back = seconds until it returns) or waiting for a free place (back 0)
-//    orders   0 = at his heel, 1 = sent to a place, 2 = sent at an enemy
+//    orders   0 = at his heel, 1 = sent to a place, 2 = sent at an enemy, 3 = shelters or heals somebody, 4 = runs in
+//             the stampede, 5 = carries somebody or digs
 //    light    place in the row of the beast the next click commands, -1 = none can be sent
 // {t:'fallen', by, charId, hp, maxHp, what:[names], dmg:[numbers]}: a player put you out; what = what hurt you most in this
 //    fight, up to 3 of that player's abilities ('items and devices' for the rest); hp = what they had left
