@@ -114,8 +114,13 @@ def fox_head(b, COAT, DARK, PALE, FIRE):
 
 def white_unicorn(true=False):
     """The one idea: it carries its light in the horn; mane and tail stream like water, hooves and horn are gold."""
-    COAT, HAIR, HTIP, GOLD = "fur_white", "crystal_blue", "hair_white", "gold"
-    F = Flesh("white_unicorn")
+    return horse("white_unicorn", dict(COAT="fur_white", SOCK="hair_white", BELLY="skin_pale", NOSE="skin_pale", HAIR="crystal_blue", HTIP="hair_white", GOLD="gold", EYE="crystal_blue", LID=None))
+
+
+def horse(name, look, horn=True, flame=False, stars=False, wing=None):
+    """The horse body that unicorn, pegasus and kelpie share. flame: the mane stands up and blows back; stars: specks of light on the coat; wing: puts wings on it."""
+    COAT, HAIR, HTIP, GOLD = (look[k] for k in ("COAT", "HAIR", "HTIP", "GOLD"))
+    F = Flesh(name)
     F.mass([(0, .54, 1.10, .160, .170), (0, .38, 1.10, .222, .212), (0, .14, 1.07, .192, .195), (0, -.14, 1.06, .222, .240), (0, -.34, 1.12, .176, .220)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
     F.mass([(0, -.32, 1.20, .132, .205), (0, -.46, 1.39, .108, .168), (0, -.545, 1.56, .086, .128), (0, -.585, 1.67, .078, .096)], ["Chest", "Neck", "Neck", {"Neck": .5, "Head": .5}], .06, 4)
     F.mass([(.150, -.32, 1.22, .050, .080), (.180, -.24, 1.06, .055, .110)], "Chest", .035)
@@ -129,7 +134,7 @@ def white_unicorn(true=False):
     F.zone("sock", lambda P: np.where(P[:, 2] < .6, .30 + .05 * np.cos(P[:, 1] * 44) - P[:, 2], -1))
     F.zone("belly", lambda P: np.where(P[:, 1] > -.20, np.minimum(.900 - P[:, 2], .12 - np.abs(P[:, 0])), -1), "")
     F.zone("low", lambda P: np.where(P[:, 1] > -.44, np.minimum(row(P, [-.44, -.30, -.10, .12, .30, .45], [1.10, .96, .925, .925, .95, .90]) + ragged(P, .03) - P[:, 2], P[:, 2] - .80), -1), "")
-    F.put({"": COAT, "sock": "hair_white", "belly": "skin_pale", "low": COAT}, shade={"": .56, "sock": .36, "belly": .36, "low": .34}, angle=17, grad=("z", -.12, .10))
+    F.put({"": COAT, "sock": look["SOCK"], "belly": look["BELLY"], "low": COAT}, shade={"": .56, "sock": .36, "belly": .36, "low": .34}, angle=17, grad=("z", -.12, .10))
     b = F.b
     sign(F, (((.31, 1.10), (.23, .96)), ((.38, 1.09), (.30, .93)), ((.45, 1.06), (.38, .92))), .034)
     for s in (1, -1):  # gold on the shoulder: a small sun, three rays
@@ -148,10 +153,22 @@ def white_unicorn(true=False):
             for a, L in ((180, .13), (125, .12), (-125, .12), (70, .095), (-70, .095)):
                 o = V((S(math.radians(a)) * s, -C(math.radians(a)), 0))
                 p, n = F.hit(V((s * x, y + (.03 if y < 0 else .035), .165)) + o * .2, -o)
-                tuft(F, p, n, (o.x * .3, o.y * .3, -1), L, .055, .016, "hair_white", B_, lift=.24, shade=.56)
+                tuft(F, p, n, (o.x * .3, o.y * .3, -1), L, .055, .016, HTIP, B_, lift=.24, shade=.56)
     # the mane falls to the left, crest upright; long streaming locks
     #   each lock starts on the crest, follows the neck down in an S and lifts off it at the end
     crest = ((-.615, 1.80, .30), (-.575, 1.745, .36), (-.525, 1.68, .42), (-.47, 1.605, .46), (-.41, 1.53, .48), (-.345, 1.455, .46), (-.28, 1.385, .42), (-.21, 1.32, .34))
+    if flame:
+        for i, (y, z, L) in enumerate(crest):
+            p, n = F.hit((.0, y + .25, z + .25), (0, -.7, -.7))
+            w = F.weight(p)
+            for x, k, W, c, d in ((0, 1.15, .150, HAIR, (0, .95, .75)), (.05, .92, .130, HAIR, (.40, .95, .40)), (-.05, .92, .130, HAIR, (-.40, .95, .40)), (.07, .72, .110, HTIP, (.70, .85, -.05)), (-.07, .72, .110, HTIP, (-.70, .85, -.05))):
+                d = V(d).normalized()
+                q = p + V((x * .7, 0, -.02 if x else 0)) - d * .04
+                l, side = L * k * (1 if i % 2 else .82), n.cross(d).normalized()
+                pts = [q, q + d * l * .35 + n * .02, q + d * l * .7 + V((0, .03, -.02)), q + d * l + V((0, .06, .03))]
+                b.add(sweep(pts[:3], [(W * .34, .026), (W * .50, .030), (W * .32, .020)], n=5, up=tuple(n)), c, w, shade=.46 + .06 * (i % 2), angle=16, name="tail")
+                b.add(sweep([pts[2].lerp(pts[1], .05), pts[3]], [(W * .33, .0205), (.002, .002)], n=5, up=tuple(n)), HTIP, w, shade=.58, angle=16, name="tail")
+        crest = ()
     for i, (y, z, L) in enumerate(crest):
         p, n = F.hit((.0, y + .25, z + .25), (0, -.7, -.7))
         w = F.weight(p)
@@ -190,13 +207,27 @@ def white_unicorn(true=False):
         u = tuple(o)
         b.add(sweep(pts[:5], [(.034, .020), (.052, .028), (.054, .028), (.046, .024), (.030, .017)], n=5, up=u), HTIP if i in (2, 5) else HAIR, B, shade=.54, angle=18, name="tail")
         b.add(sweep([pts[4].lerp(pts[3], .05), pts[5]], [(.031, .0175), (.002, .002)], n=5, up=u), HTIP, B, shade=.62, angle=18, name="tail")
-    unicorn_head(b, COAT, HAIR, HTIP, GOLD)
+    if stars:
+        rs = np.random.RandomState(7)
+        for i in range(26):
+            y, z, sd = rs.uniform(-.42, .56), rs.uniform(.92, 1.30), 1 if i % 2 else -1
+            if .18 < y < .52 and z < 1.16:
+                continue  # the sign of the Beastcaller stays free
+            p, n = F.hit((sd * .8, y, z), (-sd, 0, 0))
+            if abs(n.x) < .3:
+                continue
+            r_, t = .010 + .007 * (i % 3), n.cross(V((0, 0, 1))).normalized()
+            v = t.cross(n)
+            b.add(hull([p + (t * C(a) + v * S(a)) * r_ * (1 if m % 2 == 0 else .45) - n * .004 for m, a in enumerate(TAU * m / 8 for m in range(8))] + [p + n * .006]), "e_gold" if i % 3 == 0 else "cloth_yellow", F.weight(p), shade=.6, angle=30, name="paint")
+    if wing:
+        wing(F)
+    unicorn_head(b, COAT, HAIR, HTIP, GOLD, look, horn)
     grow(b, ("Head", "Jaw"), (0, -.58, 1.68), 1.10)
     even(b, .03)
     return b
 
 
-def unicorn_head(b, COAT, HAIR, HTIP, GOLD):
+def unicorn_head(b, COAT, HAIR, HTIP, GOLD, look, horn):
     H = Flesh("head", b)
     H.mass([(0, -.575, 1.68, .080, .092), (0, -.66, 1.725, .098, .104), (0, -.76, 1.685, .092, .098), (0, -.86, 1.615, .066, .072), (0, -.945, 1.560, .056, .060), (0, -.985, 1.540, .050, .050)], [{"Neck": .5, "Head": .5}, "Head", "Head", "Head", "Head", "Head"], .02, 4)
     H.mass([(.056, -.665, 1.655, .044, .066), (.042, -.755, 1.612, .036, .046)], "Head", .035)  # the deep cheek of a horse
@@ -205,29 +236,30 @@ def unicorn_head(b, COAT, HAIR, HTIP, GOLD):
     H.carve([(.094, -.795, 1.708, .026, .022)], .015)
     H.skin(540, cell=.0085)
     H.zone("nose", lambda P: -.915 - P[:, 1] + .010 * np.sin(P[:, 2] * 90))
-    H.put({"": COAT, "nose": "skin_pale"}, shade={"": .58, "nose": .40}, angle=17, grad=("z", -.10, .10))
+    H.put({"": COAT, "nose": look["NOSE"]}, shade={"": .58, "nose": .40}, angle=17, grad=("z", -.10, .10))
     J = Flesh("jaw", b)
     J.mass([(0, -.70, 1.600, .054, .040), (0, -.81, 1.545, .044, .032), (0, -.905, 1.500, .040, .028), (0, -.945, 1.486, .032, .022)], "Jaw", .015, 4)
     J.skin(150, cell=.0085)
-    J.put("skin_pale", shade=.46, angle=17, grad=("z", -.05, .05))
+    J.put(look["NOSE"], shade=.46, angle=17, grad=("z", -.05, .05))
     lips(b, (-.80, 1.560), (-.985, 1.502), .040, .036)
     for s in (1, -1):
         block(b, [(.030, -1.020, 1.580), (.050, -1.000, 1.588), (.054, -1.004, 1.562), (.036, -1.022, 1.556), (.036, -.97, 1.570)], "coal", "Head", side=s, shade=.4)
     p, _ = H.hit((.40, -.95, 1.715), (-.75, .32, 0))
     n = V((.88, -.46, .10)).normalized()
-    eye(b, p - n * .001, n, .086, .072, 6, "crystal_blue", "black")
+    eye(b, p - n * .001, n, .086, .072, 6, look["EYE"], "black", lid=look["LID"])
     for s in (1, -1):
         block(b, [(.028, -.640, 1.800), (.082, -.610, 1.775), (.055, -.600, 1.790), (.040, -.645, 1.880), (.100, -.612, 1.865), (.068, -.598, 1.880), (.074, -.632, 1.965)], COAT, "Head", side=s, shade=.50, name="ear")
         block(b, [(.050, -.652, 1.820), (.082, -.630, 1.810), (.058, -.650, 1.880), (.092, -.628, 1.870), (.075, -.641, 1.930), (.065, -.63, 1.85)], "petal_pink", "Head", side=s, shade=.40, name="ear")
-    # the horn: five edges that wind round it, a gold thread in the groove
-    a, z = V((0, -.735, 1.775)), V((0, -.985, 2.215))
-    b.add(sweep([a.lerp(z, t) for t in (0, .2, .4, .6, .8, 1)], [(.044 * (1 - t) + .001,) * 2 for t in (0, .2, .4, .6, .8, 1)], n=6, twist=1.0), "hair_white", "Head", shade=.80, angle=10, name="horn")
-    d = (z - a).normalized()
-    u = V((1, 0, 0))
-    v = d.cross(u)
-    turns = [(t, TAU * 3.5 * t) for t in (i / 35 for i in range(35))]
-    b.add(sweep([a.lerp(z, t) + (u * C(q) + v * S(q)) * (.041 * (1 - t) + .001) for t, q in turns], [(.0085 * (1 - t) + .002,) * 2 for t, q in turns], n=4), "e_gold", "Head", shade=.60, angle=30, name="horn")
-    b.add(sweep([a - d * .015, a + d * .02], [(.054, .054), (.044, .044)], n=8), GOLD, "Head", shade=.50, angle=30, name="horn")
+    if horn:
+        # the horn: five edges that wind round it, a gold thread in the groove
+        a, z = V((0, -.735, 1.775)), V((0, -.985, 2.215))
+        b.add(sweep([a.lerp(z, t) for t in (0, .2, .4, .6, .8, 1)], [(.044 * (1 - t) + .001,) * 2 for t in (0, .2, .4, .6, .8, 1)], n=6, twist=1.0), "hair_white", "Head", shade=.80, angle=10, name="horn")
+        d = (z - a).normalized()
+        u = V((1, 0, 0))
+        v = d.cross(u)
+        turns = [(t, TAU * 3.5 * t) for t in (i / 35 for i in range(35))]
+        b.add(sweep([a.lerp(z, t) + (u * C(q) + v * S(q)) * (.041 * (1 - t) + .001) for t, q in turns], [(.0085 * (1 - t) + .002,) * 2 for t, q in turns], n=4), "e_gold", "Head", shade=.60, angle=30, name="horn")
+        b.add(sweep([a - d * .015, a + d * .02], [(.054, .054), (.044, .044)], n=8), GOLD, "Head", shade=.50, angle=30, name="horn")
     # forelock on both sides of the horn
     for x, L, c, d_ in ((0, .20, HAIR, (0, .9, .3)), (.03, .18, HAIR, (.3, .9, .2)), (-.03, .18, HAIR, (-.3, .9, .2))):
         q, n = H.hit((x, -.665, 2.2), (0, 0, -1))

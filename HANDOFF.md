@@ -136,6 +136,7 @@ Blocked websites for fetching: render.com, neon.com, northflank.com, docs.oracle
 - Server tests with a real database: `tools/dev/setup.sh postgres`, then set the `TEST_DATABASE_URL` it prints.
 - `node unity/checks/bridge-check.mjs`: do client and server know the same abilities, effects and models?
 - `tools/dev/unity.sh Fast` to try, `Run` to ship. `PORT=3200 node tools/dev/play.cjs out/x 120 0 30`: plays the real browser build and takes pictures.
+- Film a clip: `PORT=3300 SPOT=3 HEALTH=3 LEVEL=9 node tools/dev/record-server.mjs &`, then `PORT=3300 K=18 node tools/dev/record.cjs warden out.mp4 20` (six minutes for 20 s; start the server anew for each clip). The bot starts beside camp number SPOT with powerups, items and extra health; no sound.
 - `tools/blender/characters/contact_sheet.py <model> Run Death` renders exported clips, `verify.py` checks exports, `tools/dev/faces.sh <dir>` shows the faces,
   `tools/blender/portrait.py <name>` makes one menu portrait.
 - `node tools/quality/gate.mjs [batch]` lists every item under 8.5; `docs/quality/scores/*.json` hold score, reason and suggested fix per item.
@@ -234,10 +235,12 @@ Every other hero and monster has a skeleton too; things that do not bend (weapon
 **Third group, `small.py` and `low.py`:** Bristle Boar, Marsh Lynx, Yapping Jackal, Striped Skunk, Dust Hare, River Otter, Thistle Hedgehog, Moss Toad; all in the browser build. Legs come from one plan (`small.LEGS`), clips from `pets.small`. Passed (8.5 or more): boar, lynx, jackal, skunk (model and movement), hedgehog model, otter and toad movement. Round 14: hare (both) and toad model passed. Otter model (sturdier front legs, round tail) and hedgehog movement (now a full roll as a ball) redone after round 14, graded with the next group.
 The browser build holds all fifteen in their latest form. Small animals may slide a little at full speed, because the game speeds a run up at most 2.4 times; not looked at in a match yet.
 
-**Fourth group, `mythic.py`:** Nine-Tailed Fox (its fan has bones of its own: LeftTail/LeftFan, `pets.fan`), White Unicorn, Three-Horn Calf: model, skeleton and movements made, being graded (round 15). Not exported yet, so not in the game; speeds still to be added to `Gait.cs`. That leaves 24 beasts without a model.
+**Fourth group, `mythic.py`:** Nine-Tailed Fox (its fan has bones of its own: LeftTail/LeftFan, `pets.fan`), White Unicorn, Three-Horn Calf: model, skeleton and movements made, exported and in the build (27 December; that build was not looked at with `?debug=coming:beastcaller` yet). Round 15 passed: fox model 8.7, calf model 8.8 and animation 8.7, unicorn animation 8.6. Redone since and **not graded again**: unicorn model (8.1), otter model (8.4), fox animation (8.4), hedgehog animation (8.1); grade them with the next group. That leaves 24 beasts without a model.
+
+**Fifth group, `winged.py`: begun, not usable.** Storm Griffin and Comet Pegasus: wings good; the griffin's hind feet are detached and the pegasus's chest tuft is a blob. No skeleton entries in `pets.py` yet.
 **Sculta (formerly Forma) was looked at, 27 December: not worth it.** By its own page it has no skeletons or animation and needs Blender for FBX.
 **Play him before he is out:** `PORT=3200 node tools/dev/coming.mjs`, then `PORT=3200 CHAR=beastcaller node tools/dev/play.cjs <prefix> 60 0 6`. Runs without errors; his ability icons are still stand-ins.
-**Left in step 4:** 27 beasts (after the third group), the 9 true forms, hawk, eagle and bone shots, the den, icons for 96 upgrades and 8 abilities, sounds. The critic's rules for all beasts stand at the top of `tools/blender/beasts/parts.py`; pets look loyal, not like bosses.
+**Left in step 4:** 24 beasts (after the fourth group), the 9 true forms, hawk, eagle and bone shots, the den, icons for 96 upgrades and 8 abilities, sounds. The critic's rules for all beasts stand at the top of `tools/blender/beasts/parts.py`; pets look loyal, not like bosses.
 Step 3 graded (`kits-beastcaller-r2`, `tournament-r4`): 98 of 109 passed, coliseum 8.80. **Redone, need a fresh grade:** Wild Aurochs, Caravan, Sun Manticore (den), Herd, Walking Den, Dust Hare (ride and burrow), Digging Together, Striped Skunk (lick),
 Storm Eagle. **Not redone:** `icon/nyx_smoke:2:2` (8.00: the boot reads as a mug). **Known, not fixed:** Moonlit Den and No One Stays Behind do little for a caller with only the hawk.
 **Tournament** (owner's decision, 27 December: a mode of its own, 8 or more, also for teams): `cup` = 16 players, `cup2`/`cup3`/`cup4` = 8 teams of 2, 3, 4.

@@ -84,6 +84,13 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: nine_tails
+    prefab: {fileID: 869020129898438503, guid: 39df0dd2bbbd8b553af69272ea589d18, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: river_otter
     prefab: {fileID: 8474395763542074978, guid: f163179b49c16e803ab298de1b174c8a, type: 3}
     mesh: {fileID: 0}
@@ -107,6 +114,20 @@ MonoBehaviour:
   - group: beasts
     id: thistle_hog
     prefab: {fileID: 6625305997873648436, guid: 5b216c7fbeb536e80ae29c36efeec913, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: three_horn
+    prefab: {fileID: 2876666103506571917, guid: f2c5a09a10537f14e8b1506f226146b5, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: white_unicorn
+    prefab: {fileID: 977060787513657034, guid: 607a75fc26efed89c9a21cb56ac18887, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 1
