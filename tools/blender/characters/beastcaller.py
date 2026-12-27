@@ -160,7 +160,7 @@ def mantle(b, B):
     for z, n, L, w, y in ((.86, 5, .330, .092, .196), (1.02, 6, .300, .090, .168), (1.17, 7, .270, .086, .140)):
         for i in range(n):
             u = (i - (n - 1) / 2) / ((n - 1) / 2)
-            p = V((u * (.150 if z < 1 else .165), y - .030 * abs(u), z + .02 * abs(u)))
+            p = V((u * (.150 if z < 1 else .165), y - .075 * abs(u) ** 1.6, z + .02 * abs(u)))
             b.add(along(p, (u * .22, .16, -1), (0, 1, .1), feather(L * (1 - .20 * abs(u)), w, .010, .012)), {"": (CLOTH, "fur_brown", "wood_grey")[(i + round(z * 10)) % 3], "tip": PALE if (i + round(z * 10)) % 3 == 0 else DARK, "back": DARK}, cw,
                   name="cape", angle=12, shade={"": (.20, .44, .46)[(i + round(z * 10)) % 3] + .05 * (i % 2), "tip": .55, "back": .4})
 
@@ -197,7 +197,8 @@ def build():
             L = (.385 if front else .440) - .050 * abs(x) + .030 * ((round(u * 6)) % 2) * v
             q = (.082 + .024 * v) * x
             y = -(.100 + .020 * v + .028 * v * v) if front else .112 + .020 * v + .040 * v * v
-            return V((q, y + (.030 if front else -.030) * x * x, .950 - L * v))
+            fold = .012 * v * math.cos(3 * math.pi * x)
+            return V((q, y + (.030 - fold / max(.03, abs(x)) * .03 if front else -.030) * x * x - (fold if front else 0), .950 - L * v))
         b.add(patch(tab, 6, 6, .010, "b l r", bw=.10, bv=.10, away=(0, 0, .75), back=True), {"": CLOTH, "trim": OCHRE, "side": OCHRE, "back": "pine_dark"}, sk, name="skirt", angle=30, shade={"": .22, "trim": .42, "side": .42, "back": .3}, grad=("z", -.10, .10))
     for s in (1, -1):
         for a, L, c in ((62, .250, HIDE), (90, .290, FUR), (118, .260, HIDE)):
@@ -271,5 +272,5 @@ def build():
         for a, L, c in ((18, .200, CLOTH), (42, .165, "cloth_cream")):
             b.add(along(H + V((s * .112, .020, .205)), (s * (.55 + a / 200), .62, -.18 - a / 90), (s, -.5, .3), feather(L, .050, .008, .02)), {"": c, "tip": DARK, "back": DARK}, "Head", name="hair", angle=12, shade={"": .24 if c == CLOTH else .5, "tip": .5, "back": .4})
     staff(b, B)
-    skel = Human(B, cloth=dict(stiff=42, grav=9, damp=7, back=.05, ground=.06), weapon_driven=True, haft=(-.86, (-.235, .895), 1.02))
+    skel = Human(B, cloth=dict(stiff=62, grav=11, damp=9, back=.05, ground=.06), weapon_driven=True, haft=(-.86, (-.235, .895), 1.02))
     return b, skel, clips.beastcaller()

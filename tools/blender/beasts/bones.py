@@ -92,6 +92,31 @@ def soften(b, rounds=5):
     for k, ids in key.items():
         for i in ids:
             b.w[i] = w[k]
+    if KIT.get("rounds", 5) == 5:
+        return
+    # tufts and shards move exactly like the skin at their root, or they come off when a leg folds
+    import numpy as np
+    at = np.array(list(key))
+    ks = list(key)
+    for n, a, z in b.parts:
+        if n not in ("fur", "feather", "paint", "mark"):
+            continue
+        ids = sorted({i for f in b.f[a:z] for i in f})
+        if not ids or any(b.w[i].get("Head", 0) + b.w[i].get("Jaw", 0) > .3 for i in ids):
+            continue
+        P = np.array([tuple(b.v[i]) for i in ids])
+        d = ((P[:, None] - at[None]) ** 2).sum(2)
+        own = int(np.unravel_index(d.argmin(), d.shape)[1])
+        for i, row in zip(ids, d):
+            if n not in ("paint", "mark"):
+                b.w[i] = w[ks[own]]
+                continue
+            mixed = {}  # paint lies flat on the skin, so each corner of it follows the skin around it
+            for q in np.argsort(row)[:4]:
+                for bone, v in w[ks[int(q)]].items():
+                    mixed[bone] = mixed.get(bone, 0) + v / (float(row[q]) + 1e-5)
+            top = sorted(mixed.items(), key=lambda t: (-t[1], t[0]))[:4]
+            b.w[i] = {bone: v / sum(v for _, v in top) for bone, v in top}
 
 
 def build(b, mat):
@@ -311,8 +336,8 @@ def fly(t):
     a = TAU * t
     down = C(a)  # 1 = wings high, -1 = wings low
     up = max(0, S(a + math.pi))  # on the way up
-    return pose(z=.52 - .11 * C(a + .9), pitch=-3 - 5 * S(a), chest=2 * S(a), neck=9 + 3 * S(a + .5), head=-6 - 3 * S(a + .3), fold=.30 * up, flap=-12 + 36 * down, tips=-14 + 46 * C(a - .75),
-                tail=5 + 5 * S(a - .8), fy=.27 + .035 * S(a - .9), fz=.69 - .06 * C(a + .1), fp=80, hy=.60 + .045 * S(a - .9), hz=.74 - .06 * C(a - .2), hp=118)
+    return pose(z=.52 - .125 * C(a + .9), pitch=-3 - 5 * S(a), chest=2 * S(a), neck=9 + 3 * S(a + .5), head=-6 - 3 * S(a + .3), fold=.30 * up, flap=-12 + 36 * down, tips=-14 + 46 * C(a - .75),
+                tail=5 + 5 * S(a - .8), fy=.32 + .040 * S(a - .9), fz=.69 - .06 * C(a + .1), fp=80, hy=.60 + .045 * S(a - .9), hz=.74 - .06 * C(a - .2), hp=118)
 
 
 def glide(t):
@@ -322,7 +347,7 @@ def glide(t):
 
 ready = dict(z=-.012, fold=1)
 bite = keyed((0, ready), (.24, dict(y=.10, z=-.075, pitch=-5, neck=-16, head=-8, jaw=16, fold=.62, flap=6)), (.42, dict(y=-.17, z=-.035, pitch=5, chest=4, neck=16, head=-6, jaw=31, fold=.40, flap=22, tips=26, tail=10)),
-             (.52, dict(y=-.20, neck=20, head=6, jaw=0, flap=10, tips=0)), (.68, dict(y=-.13, neck=8, head=4, yaw=9)), (1, dict(BASE, **ready)))
+             (.48, dict(y=-.19, jaw=31)), (.56, dict(y=-.20, neck=20, head=6, jaw=0, flap=10, tips=0)), (.68, dict(y=-.13, neck=8, head=4, yaw=9)), (1, dict(BASE, **ready)))
 hurt = keyed((0, ready), (.22, dict(y=.075, z=-.055, pitch=-4, neck=-12, head=20, yaw=16, jaw=11, fold=.80, flap=12, tail=9)), (.5, dict(y=.03, neck=-3, head=6, yaw=5, jaw=2, fold=.95, flap=3)), (1, dict(BASE, **ready)))
 fall_down = keyed((0, ready), (.16, dict(y=.05, z=.01, neck=-20, head=-10, jaw=22, fold=.55, flap=20, tips=15)), (.44, dict(y=-.02, z=-.30, pitch=7, neck=10, head=6, jaw=8, fold=.62, flap=-8, tips=-14, fy=-.10, hy=.02, wide=.05, tail=12, end=-24)),
                   (.62, dict(z=-.375, pitch=0, chest=4, neck=44, head=-14, jaw=3, roll=2, flap=-20, tips=-34, tail=10, end=-46)), (.74, dict(z=-.360, neck=40, head=-12)), (1, dict(z=-.372, chest=5, neck=50, head=-10, yaw=22, roll=13, jaw=2, flap=-26, tips=-30, fold=.42, tail=9, end=-50, sway=9)))
@@ -333,7 +358,7 @@ leap = keyed((0, dict(z=-.10, pitch=0, neck=6, fold=.75, flap=16)), (.30, dict(z
 CLIPS = dict(Idle=(72, idle, 1), Run=(16, fly, 1), Attack1=(18, bite, 0), Hit=(11, hurt, 0), Death=(38, fall_down, 0), Jump=(15, leap, 0), Fall=(30, glide, 1), Walk=(28, walk, 1), Sit=(72, sit, 1),
              Open=(1, lambda t: dict(paws={n: ((0, 0, 0), 0) for n in FEET}), 0), Roar=(1, lambda t: still(jaw=26, head=7), 0), Folded=(1, lambda t: still(wings=FOLD), 0),
              LookLeft=(1, lambda t: look(48), 0), LookRight=(1, lambda t: look(-48), 0))
-GAME = ("Idle", "Run", "Attack1", "Hit", "Death", "Jump", "Fall", "Walk", "Sit")
+GAME = ("Idle", "Run", "Attack1", "Attack2", "Hit", "Death", "Jump", "Fall", "Walk", "Sit")
 
 
 def bake(arm, lay):

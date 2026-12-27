@@ -546,7 +546,12 @@ function rush(m, b, j, dt) {
     const ez = b.prey.z - b.z;
     const d = Math.hypot(ex, ez) || 1;
     b.yaw = Math.atan2(ex, ez);
-    if (j.t <= dt) m.fx('telegraph_line', b.owner.id, b.x, b.y, b.z, b.prey.x, b.prey.y, b.prey.z, 1.4);
+    if (j.t <= dt) {
+      m.fx('telegraph_line', b.owner.id, b.x, b.y, b.z, b.prey.x, b.prey.y, b.prey.z, 1.4);
+      b.anim = 5; // Attack2: lowers its head, scrapes, and keeps the head down while it runs
+      b.animSeq++;
+      b.animT = (R.windup || 0.35) + (R.leap ? 0 : 0.6);
+    }
     stepMove(b, still, dt, m.world);
     if (j.t < (R.windup || 0.35)) return;
     const v = R.speed || 22;
@@ -554,9 +559,11 @@ function rush(m, b, j, dt) {
     startDash(b, (ex / d) * v, R.leap ? 14 * dur : 0, (ez / d) * v, dur, false);
     Object.assign(j, { on: true, t: 0, dur });
     b.rushT = m.time + R.every;
-    b.anim = 4;
-    b.animSeq++;
-    b.animT = 0.5;
+    if (R.leap) {
+      b.anim = 4;
+      b.animSeq++;
+      b.animT = 0.5;
+    }
     if (b.sm & M_STEALTH) clearStatus(b, 'stealth');
     return;
   }

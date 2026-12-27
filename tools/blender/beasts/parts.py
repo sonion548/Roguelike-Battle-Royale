@@ -405,7 +405,7 @@ def toes(F, x, y, z, bone, r, L, angles=(-24, 0, 24), gap=.005):
     return out
 
 
-def paint(F, a, z, w, color, n=7, bow=0.0, side=1, lift=.006, shade=.5):
+def paint(F, a, z, w, color, n=7, bow=0.0, side=1, lift=.010, shade=.5):
     """A stroke of paint on the skin from a to z (points (y, z) beside the animal), pointed at both ends."""
     A, Z = V((0, *a)), V((0, *z))
     d = Z - A
@@ -416,4 +416,4 @@ def paint(F, a, z, w, color, n=7, bow=0.0, side=1, lift=.006, shade=.5):
         p, nn = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
         return p + nn * lift
     m = fn(.5, .5)
-    F.b.add(kit.patch(fn, n, 2, .012, 0, out=(side, 0, 0), back=False), color, F.weight(m), shade=shade, angle=30, name="paint")
+    F.b.add(kit.patch(fn, n, 2, .016, 0, out=(side, 0, 0), back=False), color, F.weight(m), shade=shade, angle=30, name="paint")
