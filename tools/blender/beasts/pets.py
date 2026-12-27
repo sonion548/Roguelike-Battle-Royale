@@ -291,10 +291,10 @@ def keys4(k, *keys):
     return keyed(*[(t, {n: v * k if n in LENGTHS else v for n, v in q.items()}) for t, q in keys])
 
 
-def fall4(k, edge, up, neck=0, aside=0):  # aside: how far the head is turned up from the ground, for antlers
-    return keys4(k, (0, dict(edge=edge / k)), (.15, dict(y=.05, neck=-14, head=-8, jaw=18)), (.32, dict(y=0, z=-.15, pitch=8, neck=8, head=4, jaw=12, fall=10)), (.46, dict(z=-.13, pitch=9, fall=46)), (.55, dict(z=-.08, pitch=6, fall=80, yaw=aside, up=up * .5 / k)),
-                 (.62, dict(z=-.04, pitch=0, fall=88, neck=neck + 4, head=6, yaw=10 + aside, jaw=14, up=up / k, drop=.20, fy=-.09, fz=.03, fp=30, hy=.06, hz=.03, hp=28, sy=.08, ly=-.10)), (.69, dict(fall=83, up=up * 1.1 / k, yaw=aside, fz=.09, hz=.10)),
-                 (.80, dict(fall=87, up=up / k, fz=.03, hz=.03, yaw=12 + aside, jaw=8)), (1, dict(fall=87, yaw=14 + aside, jaw=5, sway=6)))
+def fall4(k, edge, up, neck=0, aside=0):  # aside: how far the head rolls upright while the body lies, for antlers
+    return keys4(k, (0, dict(edge=edge / k)), (.15, dict(y=.05, neck=-14, head=-8, jaw=18)), (.32, dict(y=0, z=-.15, pitch=8, neck=8, head=4, jaw=12, fall=10)), (.46, dict(z=-.13, pitch=9, fall=46)), (.55, dict(z=-.08, pitch=6, fall=80, tilt=aside, up=up * .5 / k)),
+                 (.62, dict(z=-.04, pitch=0, fall=88, neck=neck + 4, head=6, yaw=10, tilt=aside, jaw=14, up=up / k, drop=.20, fy=-.09, fz=.03, fp=30, hy=.06, hz=.03, hp=28, sy=.08, ly=-.10)), (.69, dict(fall=83, up=up * 1.1 / k, yaw=0, fz=.09, hz=.10)),
+                 (.80, dict(fall=87, up=up / k, fz=.03, hz=.03, yaw=12, jaw=8)), (1, dict(fall=87, yaw=14, jaw=5, sway=6)))
 
 
 def leap4(k, rise=1.0):
@@ -329,7 +329,7 @@ PETS |= {
     "long_elk": dict(fix=middle(.09, .05, .62), rounds=9, toe=dict(Hand=.09, Foot=.16),
                      layout=four(((0, .56, 1.24), (0, .32, 1.22), (0, .06, 1.20), (0, -.34, 1.32)), ((0, -.36, 1.34), (0, -.66, 1.78)), (0, -1.15, 1.66), (0, -.80, 1.74), ((0, .62, 1.27), (0, .70, 1.23), (0, .77, 1.15)),
                                  ((.11, -.255, 1.08), (.145, -.300, .57), (.145, -.272, .18), (.145, -.36, .02)), ((.10, .42, 1.12), (.150, .265, .80), (.150, .485, .515), (.150, .37, .02)), 1.08),
-                     clips=four_clips(1.5, run4(1.10, .30, .075, 8, (0, .10, .46, .58), .22, 40, (.08, -.05), 5, -10, 6), 15, gore, 20, walk4(.62, .16, 1.5, 4), idle4(1.5, .8, 16, 6), .19, .05, sit4(1.4, -.10, 8, -.03), 1.15, 10, 62)),
+                     clips=four_clips(1.5, run4(1.10, .30, .075, 8, (0, .10, .46, .58), .22, 40, (.08, -.05), 5, -10, 6), 15, gore, 20, walk4(.62, .16, 1.5, 4), idle4(1.5, .8, 16, 6), .19, .05, sit4(1.4, -.10, 8, -.03), 1.15, 10, -84)),
     "loam_digger": dict(fix=middle(.11, .0, .55), rounds=9, toe=dict(Hand=.24, Foot=.12),
                         layout=four(((0, .48, .53), (0, .28, .53), (0, .05, .53), (0, -.32, .52)), ((0, -.34, .52), (0, -.58, .525)), (0, -1.12, .45), (0, -.78, .45), ((0, .55, .52), (0, .69, .49), (0, .88, .465)),
                                     ((.17, -.26, .44), (.278, -.222, .238), (.286, -.305, .105), (.290, -.47, .03)), ((.145, .37, .41), (.230, .285, .223), (.236, .375, .100), (.238, .25, .03))),
