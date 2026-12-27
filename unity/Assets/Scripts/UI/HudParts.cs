@@ -171,7 +171,7 @@ namespace Game
         readonly Catalog _catalog;
         readonly Dictionary<string, (CutPanel tile, Bar bar)> _tiles = new Dictionary<string, (CutPanel, Bar)>();
         readonly HashSet<string> _waiting = new HashSet<string>();
-        readonly Dictionary<string, int> _counted = new Dictionary<string, int>();
+        readonly Dictionary<string, float> _before = new Dictionary<string, float>(); // how full each bar was
 
         public ItemStrip(VisualElement parent, Catalog catalog)
         {
@@ -212,19 +212,19 @@ namespace Game
                 float left = c.left[i] - past;
                 if (!counts && left <= 0f) continue;
                 _waiting.Add(id);
-                t.bar.Set(counts ? (float)c.n[i] / c.of[i] : 1f - left / Mathf.Max(0.1f, c.full[i]));
+                float share = counts ? (float)c.n[i] / c.of[i] : 1f - left / Mathf.Max(0.1f, c.full[i]);
+                if (_before.TryGetValue(id, out float before) && share < before - 0.02f) Jump(t.tile); // it was full and starts again at once
+                _before[id] = share;
+                t.bar.Set(share);
                 t.tile.Toggle("resting", !counts);
                 t.bar.Toggle("counts", counts);
-                if (!counts) continue;
-                if (_counted.TryGetValue(id, out int before) && c.n[i] < before) Jump(t.tile); // the count was full and starts again
-                _counted[id] = c.n[i];
             }
             foreach (var t in _tiles)
             {
                 bool on = _waiting.Contains(t.Key);
                 t.Value.bar.Show(on);
                 if (on) continue;
-                bool waited = t.Value.tile.ClassListContains("resting") | _counted.Remove(t.Key);
+                bool waited = _before.Remove(t.Key);
                 t.Value.tile.Toggle("resting", false);
                 if (waited && !run.Watching) Jump(t.Value.tile);
             }

@@ -19,7 +19,7 @@ namespace Game
         readonly BeamPool _beams;
         readonly TelegraphPool _telegraphs;
         readonly IEffectRenderer _authored;
-        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan, _chevron, _cross, _shield;
+        readonly Mesh _quad, _slashMesh, _gustMesh, _ball, _plate, _card, _fan, _chevron, _double, _cross, _shield;
         readonly WorldData _world;
         readonly AudioDirector _audio;
         readonly CameraShake _shake;
@@ -43,6 +43,7 @@ namespace Game
             _plate = FxMeshes.Plate(0f);
             _fan = FxMeshes.Fan(40f);
             _chevron = FxMeshes.Chevron();
+            _double = FxMeshes.Double();
             _cross = FxMeshes.Cross();
             _shield = FxMeshes.Shield();
             _card = FxMeshes.Plate(-0.5f);
@@ -86,7 +87,7 @@ namespace Game
                 case FxShape.Line: Beam(from, to, Mathf.Clamp(size, 0.08f, 0.8f), def.Color); break;
                 case FxShape.Lightning: Lightning(from, to, def.Color); break;
                 case FxShape.Trail: Streak(from, to, def.Color); break;
-                case FxShape.Aura: Aura(at, def.Color, id == "heal" ? _cross : id == "buff" ? _chevron : id == "barrier" || id == "block" ? _shield : null); break;
+                case FxShape.Aura: Aura(at, def.Color, id == "heal" ? _cross : id == "buff" ? _double : id == "barrier" || id == "block" ? _shield : null); break;
                 case FxShape.Pillar: Pillar(from, def.Color); break;
                 case FxShape.Dust: Particles.Skirt(Ground(from), 12, 3.5f, 0.4f, Palette.Alpha(def.Color, 0.5f), 0.9f, 0.7f); break;
                 case FxShape.Telegraph: _telegraphs.Show(TelegraphShape.Circle, to, Vector3.forward, r, 0f, seconds); break;
@@ -370,11 +371,9 @@ namespace Game
                 _beams.Show(start, end, Palette.Fire, 0.95f, 0.3f, 0f, 0.2f, true);
                 _beams.Show(start, Vector3.Lerp(start, end, 0.75f), Palette.Gold, 0.45f, 0.24f, 0f, 0.15f, true);
             }
-            for (int i = 0; i < 9; i++) // flames that grow with the distance
-            {
-                float k = 0.3f + 0.65f * ((i * 4) % 9) / 8f;
-                Tuft(Ground(p) + ahead * Quaternion.Euler(0f, -18f + i * 4.5f, 0f) * Vector3.forward * range * k, 0.5f + 1.1f * k);
-            }
+            for (int row = 0; row < 3; row++) // three rows of flames, each wider and higher than the one before
+                for (int i = 0; i < 3 + row; i++)
+                    Tuft(Ground(p) + ahead * Quaternion.Euler(0f, -17f + 34f * i / (2f + row), 0f) * Vector3.forward * range * (0.36f + 0.26f * row), 0.7f + 0.35f * row);
             int n = Mathf.CeilToInt((fire ? 9 : 24) * Particles.Density);
             for (int i = 0; i < n; i++)
             {
@@ -402,7 +401,8 @@ namespace Game
                 return;
             }
             Tether(from, to, Mathf.Clamp(Mathf.RoundToInt(line.magnitude / 2.5f), 2, 3), c);
-            Particles.Skirt(Ground(from), 6, 2.4f, 0.3f, Palette.Alpha(Palette.Dust, 0.6f), 0.5f, 0.5f);
+            for (int i = 0; i < 3; i++) // puffs of dust where it is torn loose
+                _puffs.Show(_card, Ground(from) + Quaternion.Euler(0f, 60f + i * 120f, 0f) * Vector3.forward * 0.55f + Vector3.up * 0.2f, _eye.rotation, 0.3f, 0.75f, new Color(0.80f, 0.68f, 0.48f), 0.5f);
         }
 
         void Tether(Vector3 from, Vector3 to, int heads, Color c)
@@ -414,7 +414,8 @@ namespace Game
             _beams.Show(from, to, bright, 0.24f, 0.36f, 0f, 0.25f, true);
             for (int i = 0; i < heads; i++)
             {
-                float k = (i + 0.35f) / heads;
+                float s = (i + 0.3f) / heads, near = Mathf.Max(1f, Vector3.Distance(_eye.position, from)), far = Mathf.Max(1f, Vector3.Distance(_eye.position, to));
+                float k = s / far / ((1f - s) / near + s / far); // even steps on the screen, not in the world
                 var run = (to - from) * (0.6f / heads); // they run along the cord
                 var tip = Vector3.Lerp(from, to, k) + Vector3.up * (0.25f * Mathf.Sin(k * Mathf.PI));
 var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the front, also when it flies away from the eye
@@ -454,11 +455,13 @@ var flat = Vector3.ProjectOnPlane(way, _eye.forward); // always seen from the fr
             Ring(p, 0.4f, 1.5f, c, 0.4f);
             for (int i = 0; i < 4 && sign != null; i++)
             {
-                float turn = 0.6f + i * 1.571f, size = i % 2 == 0 ? 0.42f : 0.32f, life = 0.7f + 0.12f * i;
-                var at = p + (_eye.right * Mathf.Sin(turn) + Vector3.ProjectOnPlane(_eye.forward, Vector3.up) * Mathf.Cos(turn)) * 0.85f + Vector3.up * (0.5f + 0.3f * (i % 3));
-                var up = Vector3.up * (1.3f + 0.2f * i);
-                _solids.Show(sign, at, _eye.rotation, size * 0.7f, size * 1.35f, Color.Lerp(c, Color.black, 0.6f), life, 0f, up);
-                _solids.Show(sign, at - _eye.forward * 0.05f, _eye.rotation, size * 0.45f, size, Color.Lerp(c, Color.white, 0.12f), life, 0f, up);
+                float size = i % 2 == 0 ? 0.44f : 0.36f, life = 0.7f + 0.1f * i; // side by side in front of the body, never one behind the other
+                var at = p + _eye.right * (-0.6f + 0.4f * i) - Vector3.ProjectOnPlane(_eye.forward, Vector3.up).normalized * 0.6f + Vector3.up * (i % 2 == 0 ? 0.35f : 0.85f);
+                var up = Vector3.up * 1.2f;
+                Color fill = sign == _cross ? new Color(0.42f, 0.98f, 0.60f) : sign == _double ? new Color(1f, 0.74f, 0.06f) : Color.Lerp(c, Color.white, 0.12f);
+                Color rim = sign == _cross ? new Color(0.01f, 0.22f, 0.20f) : sign == _double ? new Color(0.34f, 0.14f, 0.02f) : Color.Lerp(c, Color.black, 0.6f);
+                _solids.Show(sign, at, _eye.rotation, size * 0.7f, size * 1.35f, rim, life, 0f, up);
+                _solids.Show(sign, at - _eye.forward * 0.05f, _eye.rotation, size * 0.45f, size, fill, life, 0f, up);
             }
             int n = Mathf.CeilToInt((sign != null ? 6 : 12) * Particles.Density);
             for (int i = 0; i < n; i++)

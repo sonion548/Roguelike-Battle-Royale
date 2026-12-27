@@ -5,7 +5,8 @@ import { addBarrier, applyStatus, clearStatus, hasStatus, healUnit, hit, hurt, s
 import { ITEM_HOOKS, runHooks } from '../server/game/items.js';
 import { spawnProjectile } from '../server/game/entities.js';
 import { itemCtx } from '../server/game/items.js';
-import { sendCharge } from '../server/game/itemCharge.js';
+import { readFileSync } from 'node:fs';
+import { GOALS, sendCharge } from '../server/game/itemCharge.js';
 import { alive, arena, attack, direct, near, put, run } from './arena.mjs';
 
 assert.equal(ITEM_IDS.length, 253);
@@ -157,7 +158,9 @@ for (const id of ['chipped_mug', 'clay_whale']) {
   const got = [];
   m.sendTo = (p, msg) => p === me && msg.t === 'charge' && got.push(msg);
   sendCharge(m, me);
-  assert.deepEqual([got.length, got[0].ids, got[0].n], [1, ['warm_egg'], [0]], 'the egg waits from the start');
+  assert.deepEqual([got.length, got[0].ids, got[0].n], [1, ['warm_egg', 'bent_nail'], [0, 0]], 'they wait from the start');
+  const source = readFileSync(new URL('../server/game/itemsMore.js', import.meta.url), 'utf8');
+  assert.deepEqual(GOALS, Object.fromEntries([...source.matchAll(/(?:nth|walked)\(p, '(\w+)', (\d+)\)/g)].map(([, id, k]) => [id, +k])));
   for (let i = 0; i < 3; i++) hit(m, attack(me), foe, 0.1, foe.x, foe.y + 1, foe.z, 1);
   hurt(m, foe, me, 10, direct());
   sendCharge(m, me);

@@ -176,6 +176,21 @@ namespace Game
             return m;
         }
 
+        // Two thick arrowheads, one above the other.
+        public static Mesh Double()
+        {
+            var v = new List<Vector3>();
+            var t = new List<int>();
+            for (int k = 0; k < 2; k++)
+            {
+                float y = k * 0.44f - 0.3f;
+                int o = v.Count;
+                v.AddRange(new[] { new Vector3(-0.5f, y - 0.16f, 0), new Vector3(-0.5f, y + 0.14f, 0), new Vector3(0, y + 0.5f, 0), new Vector3(0.5f, y + 0.14f, 0), new Vector3(0.5f, y - 0.16f, 0), new Vector3(0, y + 0.18f, 0) });
+                foreach (int i in new[] { 0, 1, 2, 0, 2, 5, 5, 2, 3, 5, 3, 4 }) t.Add(o + i);
+            }
+            return Solid("Double", v.ToArray(), t.ToArray());
+        }
+
         // A plus sign, 1 wide.
         public static Mesh Cross()
         {

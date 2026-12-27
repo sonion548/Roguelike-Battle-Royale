@@ -1,0 +1,212 @@
+{
+ "batch": "beastcaller",
+ "round": 31,
+ "items": [
+  {
+   "id": "icon/beastcaller_stampede:2:2",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.6,
+    "hierarchy": 9,
+    "style": 8.8,
+    "states": 8.6,
+    "accessibility": 8.5
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/redone_icons.png (112 and 44 px, enlarged 2x)"
+   ],
+   "good": "A cloven print with dew claws in gold on a dark clod: a hoof at once, one dominant shape, strong at 44 px. The blue bolts add the shock.",
+   "improve": [
+    "clarity: the bolts sit beside the print like ears; let one crack run out of the cleft between the toes so that the hoof itself makes the shock.",
+    "accessibility: at 44 px the bottom bolt is about 5 px wide; make it a third larger and drop the dew claws a little outwards.",
+    "style: the toes are smooth beans; flatten the outer walls and sharpen the tips slightly.",
+    "states: only the normal state was shown; check it dimmed as a locked upgrade."
+   ]
+  },
+  {
+   "id": "icon/beastcaller_burrow",
+   "type": "ui",
+   "criteria": {
+    "clarity": 6.8,
+    "hierarchy": 7.8,
+    "style": 7.5,
+    "states": 8,
+    "accessibility": 7
+   },
+   "benchmark": "Upgrade cards and ability icons of a well-reviewed hero roguelike: one subject, readable in half a second at 44 px.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/abilities.png (enlarged 3x, and reduced to 64, 44 and 28 px)"
+   ],
+   "good": "Compact shape breaking out of a mound with flying clods; weight fits the set.",
+   "improve": [
+    "clarity: it reads as an eagle: domed white head, brow-like slanted eye, a detached beak tip, and a paw that ends in feather-shaped points like a folded wing. Draw the mole from the front instead: round head and pink-type round nose in the middle, two broad digging hands on the rim of the mound, each with four separate blunt claws pointing up.",
+    "clarity: if it stays in profile, turn the paw outwards so that it breaks the outline in front of the snout, and replace the pointed fringe by separate claws with gaps.",
+    "accessibility: at 28 to 44 px the outline of the paw and the slit eye close up; use a round eye and gaps at least 1.5 times as wide.",
+    "style: the slit eye looks angry and hawk-like beside the round eyes of the other icons.",
+    "hierarchy: the inner arch is the strongest shape, stronger than the head; the hole or the mound should be second.",
+    "states: only the ready state was shown."
+   ]
+  },
+  {
+   "id": "effect/cone_fire",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.3,
+    "style": 8.1,
+    "performance": 8.7
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/fx2/cone_fire_18.png (enlarged; one still, motion judged from code only)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader"
+   ],
+   "good": "Ragged burning ground under outlined flame tufts: fire and a wedge, and the taped-looking rim is gone.",
+   "improve": [
+    "style: the inner flames are cream with grass-green showing through, so the fire looks pale and papery. Make the core saturated gold (about FFC03A), the body orange, and keep alpha at 0.95 or more until the last third of the life.",
+    "readability: the tufts bunch up on the near left and far right; the middle right is an empty orange haze with thin pale streaks. Place them in two staggered rows, the front row on the outer arc at equal angles.",
+    "impact: nothing rises above knee height and nothing stays; add three or four dark puffs at the front and a short scorch mark.",
+    "style: every tuft is the same three-tongue stamp; mirror half of them and vary the height by 40%.",
+    "performance: fourteen long beams are almost invisible under the tufts; halve them."
+   ]
+  },
+  {
+   "id": "effect/poison_burst",
+   "type": "effect",
+   "criteria": {
+    "impact": 9,
+    "readability": 8.5,
+    "style": 9,
+    "performance": 8.4
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/fx2/poison_burst_18.png (enlarged; one still, motion judged from code only)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader"
+   ],
+   "good": "Round shaded clouds in violet and lime with glossy bubbles over a ring: poison at first sight, and the best looking effect of this batch.",
+   "improve": [
+    "readability: the clouds are nearly opaque and waist high, so they can hide a small enemy; fade the front ones to about 60% within 0.25 s.",
+    "readability: the ring is hidden on the left and behind; draw its rim 15% wider than the clouds.",
+    "performance: five-lump puffs with two noise lookups overlap; drop two rear ones on low quality."
+   ]
+  },
+  {
+   "id": "effect/pull",
+   "type": "effect",
+   "criteria": {
+    "impact": 8,
+    "readability": 8.4,
+    "style": 8,
+    "performance": 8.8
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/fx2/pull_18.png (enlarged; one still, motion judged from code only)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader"
+   ],
+   "good": "Dark-rimmed arrowheads on a cord show at once which way it drags; the direction from enemy to caster is right in the code.",
+   "improve": [
+    "style: the two far heads still overlap into one jagged shape. Space them by distance on the screen (at least 1.3 head lengths) or show two heads whenever the line points away from the eye.",
+    "style: the dust is a few blurred beige discs, unlike the crisp cartoon puffs of the poison burst; use shape 9 at 0.4 to 0.6 m.",
+    "impact: the cord fades to a thin pale line near the player; keep it opaque with its dark rim as long as the heads live, and end with a small ring where the target lands.",
+    "readability: the nearest head is about twice as large as the rest; limit its size on the screen.",
+    "performance: three stacked beams for one cord; two are enough."
+   ]
+  },
+  {
+   "id": "effect/heal",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.6,
+    "readability": 8,
+    "style": 8,
+    "performance": 9
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/fx/heal_18.png (enlarged; one still, motion judged from code only)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader"
+   ],
+   "good": "A plus sign needs no explanation, and the sign family (plus, arrowhead, shield) is a clear system.",
+   "improve": [
+    "impact: green on green: the dull sage signs, dark olive rims and green ring sink into the grass. Fill them with bright mint to near white (about C8FFD0), with a dark teal rim, and make the ring brighter.",
+    "readability: three of four signs are off the body: two float up to the left, two overlap each other over the weapon. Spread them evenly left, right and centre within 0.6 m of the body, at clearly different heights.",
+    "style: flat single-tone cut-outs beside shaded clouds and flames; add a light top left half or a bevel and slightly rounded corners.",
+    "impact: nothing happens on the body itself; add a short bright rim or upward sweep on the character for about 0.25 s."
+   ]
+  },
+  {
+   "id": "effect/buff",
+   "type": "effect",
+   "criteria": {
+    "impact": 7.5,
+    "readability": 7.6,
+    "style": 7.8,
+    "performance": 9
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/fx/buff_18.png (enlarged; one still, motion judged from code only)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader"
+   ],
+   "good": "Upward arrowheads and a gold ring in the same system as heal and barrier.",
+   "improve": [
+    "readability: single thin open chevrons in dull ochre read as tents or roofs. Use double stacked chevrons with thicker arms (about 40%) or full arrows with a shaft.",
+    "impact: the ochre fill is close to sunlit grass; use saturated gold (about FFC53A) with a near white upper edge.",
+    "readability: the right pair vanishes behind the golden weapon head; spread the signs evenly and draw them in front of the character.",
+    "style: flat single tone; add a second lighter tone on one arm.",
+    "impact: no reaction on the body; add a short gold sweep from the feet to the head."
+   ]
+  },
+  {
+   "id": "effect/barrier",
+   "type": "effect",
+   "criteria": {
+    "impact": 8.2,
+    "readability": 8.9,
+    "style": 8.6,
+    "performance": 9
+   },
+   "benchmark": "Spell effects of a polished stylised third-person action game in the browser budget: shape, reach and element clear from one frame.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/fx/barrier_18.png (enlarged; one still, motion judged from code only)",
+    "unity/Assets/Scripts/Fx/FxPlayer.cs, unity/Assets/Shaders/Fx.shader"
+   ],
+   "good": "Pale blue shields with a dark rim stand out from grass, and say protection without a word. Clearly the strongest of the three signs.",
+   "improve": [
+    "impact: add a short shell or rim of light on the body so that the protection sits on the character, not beside it.",
+    "style: the two right shields overlap each other and the weapon; spread them evenly, and give the shield a two-tone fold down the middle.",
+    "readability: the largest shield drifts almost a metre from the body; keep the signs within 0.6 m."
+   ]
+  },
+  {
+   "id": "ui/item-charge",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.8,
+    "style": 8.6,
+    "states": 7.6,
+    "accessibility": 8.2
+   },
+   "benchmark": "Item strip of a well-reviewed roguelike HUD: charge, waiting and ready told apart at a glance.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/item_charge.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic31/item_charge_full.png",
+    "server/game/itemCharge.js run for 125 s with a Cuckoo Clock: the next pause is always sent exactly 0.000 s after the old one ends (21, 41, 61, 81, 101, 121 s)",
+    "node --test test/sim-items.test.mjs passes",
+    "ItemStrip in unity/Assets/Scripts/UI/HudParts.cs, unity/Assets/UI/Hud.uss"
+   ],
+   "good": "Gold for counting, pale for recharging, dark track for zero, stack number out of the way, and the finished count jumps up: told apart quickly.",
+   "improve": [
+    "states: an item that fires by itself and recharges at once (Cuckoo Clock, 20 s) only jumps by luck. Its new pause arrives at the very moment the old one ends, so depending on network jitter Tick never sees the tile as not waiting. Remember `left` per id and call Jump when a pause that had under about 0.5 s left starts again, as is already done for counts.",
+    "states: Bent Nail (every 8th hit) shows no bar until the first hit, while Warm Egg shows an empty one from the start. Send n = 0 for counting items from the moment they are picked up.",
+    "accessibility: the bar is about 3 px high at 800x450 and pale against gold is the main difference; notch the gold bar when `of` is 10 or less, which also tells the two apart without colour.",
+    "clarity: no seconds or numbers; show them in the item tooltip at least.",
+    "style: the stack number crosses the top border of the tile; move it 3 px down."
+   ]
+  }
+ ]
+}

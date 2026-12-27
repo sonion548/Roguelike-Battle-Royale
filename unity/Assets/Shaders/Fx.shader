@@ -108,7 +108,7 @@ Shader "Game/Fx"
                         best = max(best, wide > 0.01 ? (1.0 - abs(x - k * (0.42 + 0.12 * up)) / wide) * saturate((1.0 - up) * 2.5) : 0);
                     }
                     half3 rgb = lerp(half3(0.86, 0.14, 0.03), half3(1.0, 0.42, 0.04), smoothstep(0.24, 0.30, best));
-                    rgb = lerp(rgb, half3(1.0, 0.74, 0.16), smoothstep(0.70, 0.76, best));
+                    rgb = lerp(rgb, half3(1.0, 0.62, 0.05), smoothstep(0.66, 0.72, best));
                     return half4(rgb * _Boost, smoothstep(0.02, 0.08, best - (GameNoise(float2(x * 6.0, seed)) * 0.5 + 0.1) * saturate(1.0 - y * 5.0)) * smoothstep(0.0, 0.2, y) * saturate(i.color.a * 3.0));
                 }
                 else if (_Shape > 6.5)
