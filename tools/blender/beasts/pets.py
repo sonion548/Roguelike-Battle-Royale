@@ -236,7 +236,7 @@ PETS = {
 LENGTHS = ("y", "z", "fy", "fz", "hy", "hz", "wide", "edge", "up", "drop", "sy", "sz", "ly", "lz")
 
 
-def four(spine_, neck, nose, hinge, tail, arm, leg_, big=1.0, ears=None):
+def four(spine_, neck, nose, hinge, tail, arm, leg_, big=1.0, ears=None, extra=None):
     """Layout of a four-legged animal. spine_ = rump, loin, middle, chest; neck = (root, skull); tail, arm, leg_ = four points down to the tip; big = how much the head was enlarged."""
     def layout(b):
         z = neck[1]
@@ -247,7 +247,7 @@ def four(spine_, neck, nose, hinge, tail, arm, leg_, big=1.0, ears=None):
             "Tail1": ("Hips", tail[0], tail[1]), "Tail2": ("Tail1", tail[1], tail[2]),
             "LeftUpperArm": ("Chest", arm[0], arm[1]), "LeftLowerArm": ("LeftUpperArm", arm[1], arm[2]), "LeftHand": ("LeftLowerArm", arm[2], arm[3]),
             "LeftUpperLeg": ("Hips", leg_[0], leg_[1]), "LeftLowerLeg": ("LeftUpperLeg", leg_[1], leg_[2]), "LeftFoot": ("LeftLowerLeg", leg_[2], leg_[3]),
-        } | ({"Ears": ("Head", *(grown(p, z, big) for p in ears))} if ears else {}))
+        } | ({"Ears": ("Head", *(grown(p, z, big) for p in ears))} if ears else {}) | (extra or {}))
     return layout
 
 
@@ -375,9 +375,9 @@ def plan(name):
             [moved(p, h, .40) for p in ((.095, .390, .660), (.150, .238, .402), (.158, .435, .205), (.161, .310, .030))], dict(Hand=.17 * f[0], Foot=.21 * h[0]))
 
 
-def small(name, spine_, neck, nose, hinge, tail, big, width, clips, ears=None):
+def small(name, spine_, neck, nose, hinge, tail, big, width, clips, ears=None, extra=None):
     arm, leg_, toe = plan(name)
-    return dict(fix=middle(width, 0, .60), rounds=9, toe=toe, layout=four(spine_, neck, nose, hinge, tail, arm, leg_, big, ears), clips=clips)
+    return dict(fix=middle(width, 0, .60), rounds=9, toe=toe, layout=four(spine_, neck, nose, hinge, tail, arm, leg_, big, ears, extra), clips=clips)
 
 
 # the boar throws its tusks up; before a charge it paws the ground with its head low; the jackal shouts twice; the skunk stamps and spreads its tail
@@ -512,4 +512,57 @@ PETS |= {
                          low_(.36, "hog", run4(.20, .045, .022, 7, (0, .50, .50, 0), .38, 24, (.01, -.01), 3, 0, 5), 10, tumble("thistle_hog", (.22, .20), (.0, .22)), 24, walk4(.13, .025, .35, 6), idle4(.4, 1.4, 20, 10), .17, .10, sit4(.36, -.04, 16, -.03))),
     "moss_toad": small("moss_toad", ((0, .24, .22), (0, .12, .30), (0, -.02, .33), (0, -.17, .35)), ((0, -.18, .36), (0, -.25, .36)), (0, -.50, .38), (0, -.24, .325), ((0, .30, .19), (0, .35, .15), (0, .38, .13)), 1.08, .08,
                        low_(.5, "toad", hop4(.44, .15, .17, .5, tuck=44, duty=.42, rock=11, bend=6), 15, croak(.6), 20, walk4(.17, .04, .5, 3), idle4(.6, 2.0, 8), .27, .07, sit4(.5, -.05, 14, -.02))),
+}
+
+
+# ---------------------------------------------------------------- mythic.py
+import mythic  # noqa: E402,F401
+
+
+def fan(fn, swing, lag=.10, back=0, shut=0, wave=1, keys=None):
+    """The outer tails follow the middle one: back = how far they lie back, shut = how far the fan is closed, keys(t) = (back, shut) on top of it."""
+    def out(t):
+        q = fn(t)
+        more = q["more"]
+        kb, ks, kl = (*(keys(t) if keys else (0, 0)), 0)[:3]  # kl: closes the left half alone, for lying on it
+        for n, s, l in (("Tail", 0, 0), ("LeftTail", 1, lag), ("RightTail", -1, lag * 1.7)):
+            u = swing * S(TAU * wave * (t - l))
+            v = swing * S(TAU * wave * (t - l - .16))
+            one, two_ = ("Tail1", "Tail2") if not s else (n, n[:-4] + "Fan")
+            more[one] = turn("x", -(back + kb) * .6 - u) @ turn("y", -s * ((shut + ks) * .6 + .5 * v) - kl * (s > 0))
+            more[two_] = turn("x", -(back + kb) * .4 - 1.3 * v) @ turn("y", -s * ((shut + ks) * .4 - .4 * u))
+        return q
+    return out
+
+
+def steps(*rows):
+    def at(t):
+        for a, z in zip(rows, rows[1:]):
+            if t <= z[0]:
+                u = (t - a[0]) / (z[0] - a[0])
+                u = u * u * (3 - 2 * u)
+                return tuple(x + (y - x) * u for x, y in zip(a[1:], z[1:]))
+        return rows[-1][1:]
+    return at
+
+
+# the fox gathers itself, tails shut, then bites with the whole fan thrown forward; the unicorn thrusts with the horn; the calf runs its head into things
+foxbite = keys4(1.0, (0, {}), (.26, dict(y=.12, z=-.10, pitch=4, neck=10, head=6, jaw=-4, chest=4)), (.40, dict(y=-.20, z=.02, pitch=-8, neck=-6, head=-8, jaw=40, fy=-.10, fz=.16)), (.52, dict(y=-.30, z=-.05, pitch=5, neck=10, head=8, jaw=2, fy=-.12, fz=0)), (.66, dict(y=-.26, neck=14, head=-4, yaw=14, tilt=12)), (1, dict(bones.BASE)))
+thrust = keys4(1.0, (0, {}), (.28, dict(y=.14, z=-.06, pitch=-6, neck=26, head=30, fy=-.06, fz=.22, chest=-4)), (.44, dict(y=-.24, z=-.09, pitch=9, neck=44, head=24, fy=-.20, fz=0)), (.54, dict(y=-.30, z=-.08, pitch=8, neck=40, head=16)), (.68, dict(y=-.20, z=.00, pitch=-6, neck=-8, head=-16, yaw=10, tilt=8)), (1, dict(bones.BASE)))
+ram4 = keys4(1.0, (0, {}), (.24, dict(y=.13, z=-.07, pitch=5, neck=16, head=26)), (.42, dict(y=-.26, z=-.05, pitch=6, neck=12, head=24, chest=4)), (.50, dict(y=-.32, z=-.02, pitch=2, neck=4, head=14)), (.62, dict(y=-.24, z=.04, pitch=-11, neck=-18, head=-24, jaw=20, fz=.10, yaw=10, tilt=10)), (.78, dict(y=-.12, z=-.03, pitch=2, neck=4, head=4, fz=0, jaw=0, yaw=0, tilt=0)), (1, dict(bones.BASE)))
+
+_fox = four_clips(1.0, fan(run4(.78, .17, .050, 15, (0, .10, .46, .58), .24, 30, (.075, -.04), 6, 0, 7), 9, .10, 44, 20), 13, fan(foxbite, 3, .1, keys=steps((0, 0, 0), (.26, 24, 26), (.46, -34, -8), (.60, -26, -10), (1, 0, 0))), 16,
+                  fan(walk4(.37, .085, 1.0, 5), 5, .12, 12, 6), fan(idle4(1.0, 1.0, 20), 5, .14), .14, .05, fan(sit4(1.0, -.42, 44, -.24), 5, .14, -30))
+_fox |= dict(Hit=(11, fan(hurt_more(1.0, 16, .11, 12), 0, keys=steps((0, 0, 0), (.3, 30, 20), (1, 0, 0))), 0), Death=(38, fan(fall4(1.0, .14, .05), 0, keys=steps((0, 0, 0, 0), (.3, 10, 14, 50), (.55, 40, 10, 92), (1, 46, 10, 96))), 0),
+             Jump=(14, fan(_fox["Jump"][1], 0, keys=steps((0, 0, 0), (1, 30, 14))), 0), Fall=(30, fan(_fox["Fall"][1], 6, .1, -10, -4), 1))
+
+PETS |= {
+    "nine_tails": small("nine_tails", ((0, .36, .72), (0, .18, .71), (0, 0, .70), (0, -.25, .78)), ((0, -.25, .80), (0, -.40, .98)), (0, -.82, .955), (0, -.51, .945), ((0, .375, .735), (0, .60, 1.00), (0, .74, 1.45)), 1.18, .06, _fox,
+                        extra={"LeftTail": ("Hips", (.02, .375, .735), (.26, .60, .86)), "LeftFan": ("LeftTail", (.26, .60, .86), (.66, .74, 1.10))}),
+    "white_unicorn": dict(fix=middle(.09, .05, .60), rounds=9, toe=dict(Hand=.09, Foot=.16),
+                          layout=four(((0, .54, 1.13), (0, .30, 1.11), (0, .05, 1.09), (0, -.32, 1.18)), ((0, -.33, 1.22), (0, -.58, 1.66)), (0, -.99, 1.54), (0, -.72, 1.63), ((0, .64, 1.17), (0, .88, 1.12), (0, .98, .62)),
+                                      ((.105, -.25, .98), (.135, -.290, .53), (.135, -.265, .17), (.135, -.36, .02)), ((.10, .40, 1.01), (.150, .255, .72), (.150, .465, .47), (.150, .36, .02)), 1.10),
+                          clips=four_clips(1.4, run4(1.08, .28, .070, 9, (0, .10, .46, .58), .22, 40, (.08, -.05), 5, 26, 7), 15, thrust, 18, walk4(.56, .15, 1.4, 5), idle4(1.4, .8, 18, 8), .22, .0, sit4(1.3, -.10, 8, -.03), 1.15) | dict(Jump=(14, spring(1.4), 0), Hit=(11, hurt_more(1.3, 24, .10, 10), 0))),
+    "three_horn": small("three_horn", ((0, .48, .62), (0, .28, .64), (0, .04, .63), (0, -.32, .66)), ((0, -.32, .67), (0, -.50, .73)), (0, -1.02, .64), (0, -.62, .64), ((0, .52, .60), (0, .72, .53), (0, 1.02, .43)), 1.10, .12,
+                        four_clips(.95, run4(.54, .12, .045, 8, (0, .14, .46, .62), .30, 26, (.04, -.02), 6, 0, 6), 14, ram4, 18, walk4(.32, .07, .9, 5), idle4(.9, 1.2, 14, 6), .28, .06, sit4(.9, -.24, 26, -.12)) | dict(Attack2=(33, paw_, 0), Hit=(11, hurt_more(.9, 12, .12, 9), 0))),
 }
