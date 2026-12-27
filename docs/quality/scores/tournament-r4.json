@@ -1,0 +1,50 @@
+{
+ "batch": "tournament",
+ "round": 12,
+ "items": [
+  {
+   "id": "map/coliseum",
+   "type": "map",
+   "criteria": {
+    "works": 8.4,
+    "robust": 9.1,
+    "pacing": 8.6,
+    "fairness": 9.1
+   },
+   "benchmark": "arena stages of well-reviewed competitive games",
+   "evidence": [
+    "own test: every ability and nearly every upgrade of all 8 characters (left-mouse upgrades only if they move somebody), used 2560 times from the wall and against somebody at the wall: nobody beyond 56.05 m",
+    "12 whole cups of bots with all 8 characters: greatest distance 55.7 m, no beast outside, 0 hits from pit to pit; 133 to 233 s a cup, a fight 17 s (median)",
+    "mirror fights: side A won 2129 of 4228 outside, 142 of 302 finals",
+    "own scene: a winner with 3 health and a burn fell dead 0.45 s after his pit was decided",
+    "looks not graded: server part only, no Unity picture"
+   ],
+   "good": "Closed, symmetric and fast; no ability gets through a wall, and pits never touch each other.",
+   "improve": [
+    "works: a decided pit is not safe from burns, poison and bleeding: hit() checks fight.winner, hurt() does not, so the winner can still fall; clear statuses when the pit is decided or check it in hurt()",
+    "pacing: half of the fights are over within 17 s; start them 6 m further apart or give 10% more health for the cup"
+   ]
+  },
+  {
+   "id": "icon/nyx_smoke:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "silhouette": 7.6,
+    "color": 8.7,
+    "detail": 8.3,
+    "clarity": 7.4
+   },
+   "benchmark": "ability icons of polished stylised hero games, read at 48 px",
+   "evidence": [
+    "rendered from unity/Assets/Scripts/UI/UpgradeGlyphs.cs at 512, 128 and 48 px beside its 11 siblings: /tmp/claude-0/s/089238629380/scratchpad/critic/smoke.png and stumble.png"
+   ],
+   "good": "Warm boot against grey smoke, stars for the stumble; nothing among its siblings looks like it.",
+   "improve": [
+    "silhouette: the toe of the boot is buried, so at 48 px a mug or a mallet is left; lift the boot so that toe and heel show, and let only the ankle be caught by a loop of smoke",
+    "clarity: the smoke reads as a dish or a slipper; use the round puffs of the sibling icons and one hooked wisp round the ankle, boot tilted about 45 degrees forward",
+    "color: the laces and the band are the brightest spots; darken them and keep the light for the stars",
+    "detail: drop the second star and one lace, they melt together at 48 px"
+   ]
+  }
+ ]
+}

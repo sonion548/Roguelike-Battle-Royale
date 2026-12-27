@@ -1,0 +1,2335 @@
+{
+ "batch": "kits-beastcaller",
+ "round": 2,
+ "items": [
+  {
+   "id": "upgrade/beastcaller_point:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +40 points as the only upgrade, +32 points on top of a built kit",
+    "12 s scene with all beasts sent: 27.1 against 19.9 without; push measured 2.0 m"
+   ],
+   "good": "A readable charge that shoves 2.0 m as promised and wins space for a squishy caller.",
+   "improve": [
+    "fun: let a charge into a wall daze the prey for 0.3s, so placement pays",
+    "distinct: raise the push to 3 m so that it stands apart from the Tusk Ram one tier up",
+    "balance: worth more than most Legendaries of the other slots; charge damage 110% to 90%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 7.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +37 points as the only upgrade, +41 points on top of a built kit",
+    "12 s scene with all beasts sent: 28.3 still, 23.7 against a strafing target"
+   ],
+   "good": "Never loses a runner, and the bleed keeps working when the target breaks away.",
+   "improve": [
+    "fun: give it a short pounce when its prey starts to flee",
+    "distinct: bleed twice as fast on a moving target, so that it is the hunter and the adders the anti-healer",
+    "balance: as strong as the Rare adders; bleed 5% to 4%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +29 points as the only upgrade, +19 points on top of a built kit",
+    "12 s scene with all beasts sent: 24.1; with 3 recruits already held +8 points"
+   ],
+   "good": "The only support animal of the tier; still +8 points when he already holds three attackers.",
+   "improve": [
+    "fun: show a clear mark on the barked-at enemy and let all beasts prefer it",
+    "balance: weakest alone; bark at 15% while it is his only recruit or 13% flat"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.3,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +37 points as the only upgrade, +37 points on top of a built kit",
+    "12 s scene with all beasts sent: 27.3; poison status seen"
+   ],
+   "good": "Small targets and a halved heal: a real answer to healing kits.",
+   "improve": [
+    "fun: when one adder dies let the other strike twice as fast for 4s",
+    "distinct: plays like the lynx; let the fifth dose burst for 40% to give it its own moment",
+    "balance: deals 27.3 where the Common lynx deals 28.3; poison 8% to 10%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +46 points as the only upgrade, +41 points on top of a built kit",
+    "12 s scene with all beasts sent: 28.2; 3 charges in 21 s"
+   ],
+   "good": "Half a second of warning, then a stun: fair for the victim and a setup for the Stampede.",
+   "improve": [
+    "distinct: let it break deployables and barriers it runs into, as its line about doors promises",
+    "balance: slightly ahead of its tier; charge every 8s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.3,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +15 points as the only upgrade, +8 points on top of a built kit",
+    "with hound only 19.9 to 21.1 in 12 s, with 3 recruits 43.8 to 58.7"
+   ],
+   "good": "Grows with the pack: 43.8 to 58.7 damage with three recruits, +13 points there.",
+   "improve": [
+    "fun: draw a closing ring under a target with 3 or more beasts on it",
+    "clarity: add an example: four beasts bite 46% faster",
+    "balance: only 6% with the hound alone; make the flat part 20% in place of 10%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +53 points as the only upgrade, +55 points on top of a built kit",
+    "12 s scene with all beasts sent: 32.1 still, 27.3 strafing"
+   ],
+   "good": "The hunt itself draws fire on the ground: you herd people with it.",
+   "improve": [
+    "fun: let the trail flare up when a second beast crosses it",
+    "balance: the strongest Epic by 9 points over the panther; trail 35% to 28%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9.2,
+    "clarity": 8.8,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +45 points as the only upgrade, +44 points on top of a built kit",
+    "12 s scene with all beasts sent: 30.9; 1 ambush in 20 s of steady fight"
+   ],
+   "good": "An ambusher you must aim at the right moment; unseen until about 5 m.",
+   "improve": [
+    "fun: one ambush in 20 s of steady fight; also hide it 2s after it is called back with R",
+    "clarity: say \"within 5m\" for \"right next to them\"",
+    "balance: behind Emberhorn in long fights; the hide after calling back would close that"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +16 points as the only upgrade, +8 points on top of a built kit",
+    "at 40% health 25.7 against 19.9 in 12 s, nothing above half"
+   ],
+   "good": "Makes the kill phase quick and stops escapes.",
+   "improve": [
+    "fun: play a howl and light the wounded prey for the pack, so that the moment is felt",
+    "distinct: a plain damage bonus; let beasts jump on to the next wounded enemy by themselves",
+    "balance: worth +7 to +16 where its two siblings give +44 to +55; let it count below 60% health"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +50 points as the only upgrade, +59 points on top of a built kit",
+    "12 s scene with all beasts sent: 34.8; 4 leaps in 20 s for 225%"
+   ],
+   "good": "The best moment of the slot: a leap of up to 16 m that lands as lightning.",
+   "improve": [
+    "balance: every 6s in place of 5s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +51 points as the only upgrade, +64 points on top of a built kit",
+    "12 s scene with all beasts sent: 36.4 on one target"
+   ],
+   "good": "A wall of a beast, and the only one that hits several at once.",
+   "improve": [
+    "fun: let the three heads grab somebody for 0.3s every few bites",
+    "distinct: in a duel it is just a bigger hound; let spare heads bite the same prey for 30%",
+    "balance: highest single gain in the kit (+64); health 200% to 170%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_point:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.8,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +47 points as the only upgrade, +54 points on top of a built kit",
+    "hound 30.7 against 19.9 in 12 s; with 3 recruits 43.8 to 58.3"
+   ],
+   "good": "Upgrades the animal you already love and speeds up everybody around it.",
+   "improve": [
+    "fun: let the leader howl visibly when it is sent",
+    "clarity: say that two beasts per click leave the holding order as it was",
+    "balance: collapses if the hound falls; let it return after 8s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +35 points as the only upgrade, +24 points on top of a built kit",
+    "boar joins at once and charges for 110%, push 2.0 m"
+   ],
+   "good": "Gives the hawk player a body in front of him; the push keeps divers away.",
+   "improve": [
+    "fun: let a hawk hit reset its next charge once",
+    "distinct: let the boar prefer whoever the hawk just slowed",
+    "balance: charge damage 110% to 100%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +36 points as the only upgrade, +27 points on top of a built kit",
+    "bleed stacks seen on a target slowed by the hawk"
+   ],
+   "good": "Slow from the hawk, wounds from the lynx: they work together without any extra rule.",
+   "improve": [
+    "fun: let it pounce on slowed prey",
+    "distinct: bleed longer on slowed prey",
+    "balance: level with the Rares; bleed 5% to 4%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +24 points as the only upgrade, +13 points on top of a built kit",
+    "vuln on the target, hawk hits 0.90 in place of 0.80"
+   ],
+   "good": "Lifts every dive of the hawk by 12%, so it fits this loadout better than Point.",
+   "improve": [
+    "fun: show the mark so that he picks it for the dive",
+    "distinct: let it bark at the place the hawk dived at",
+    "balance: 13 to 24 points, the smallest of the tier; 13% in place of 12%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.3,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +36 points as the only upgrade, +29 points on top of a built kit",
+    "poison up to 5 doses, healing halved"
+   ],
+   "good": "Hard to hit on the ground while the danger comes from the air.",
+   "improve": [
+    "fun: let the poison jump once to whoever the returning hawk strikes",
+    "distinct: too near to the lynx; a burst at the fifth dose would set it apart",
+    "balance: poison 8% to 9%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +37 points as the only upgrade, +29 points on top of a built kit",
+    "140% and stun 0.7 s seen"
+   ],
+   "good": "Slow, then stun: a combination you can plan.",
+   "improve": [
+    "fun: aim the charge ahead of a slowed target",
+    "distinct: let it break deployables on its way",
+    "balance: charge every 8s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +33 points as the only upgrade, +24 points on top of a built kit",
+    "22.6 against 15.6 in 12 s, hits 0.80 and 0.36"
+   ],
+   "good": "Honest upgrade for those who want the hawk and no pack: +45%.",
+   "improve": [
+    "fun: let the sister take the nearest other enemy if there is one",
+    "distinct: the same picture twice; fly it in from the other side",
+    "balance: only grows the hawk; 50% in place of 45%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.1,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +55 points as the only upgrade, +48 points on top of a built kit",
+    "trail damage and 60% bites seen"
+   ],
+   "good": "Fire on the ground, slow from above: people stay in the trail.",
+   "improve": [
+    "fun: let the hawk fan the flames where it crosses them",
+    "balance: 10 to 40 points over its siblings; trail 35% to 28%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9.1,
+    "clarity": 8.8,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +43 points as the only upgrade, +39 points on top of a built kit",
+    "first bite 220%, unseen beyond 5.5 m"
+   ],
+   "good": "The hawk opens, the panther finishes from hiding.",
+   "improve": [
+    "fun: hide it again 2s after it is called back",
+    "clarity: say \"within 5m\" for \"right next to them\"",
+    "balance: little in long fights; second ambush after 3s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.8,
+    "clarity": 8.8,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +25 points as the only upgrade, +8 points on top of a built kit",
+    "10 whistles in 9 s healed 21% of his health"
+   ],
+   "good": "Sustain for the whole pack that asks for good aim.",
+   "improve": [
+    "fun: let the hawk visibly drop a morsel on the most wounded beast, which gets 6%",
+    "distinct: the morsel for the most wounded would set it apart from plain life steal",
+    "clarity: say \"once per whistle\"",
+    "balance: weak for an Epic (+8, +3 with a pack); 3% in place of 2%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +48 points as the only upgrade, +50 points on top of a built kit",
+    "225% within 3.5 m after a leap"
+   ],
+   "good": "Gives the ranged loadout a finisher that jumps where the hawk points.",
+   "improve": [
+    "distinct: let the leap follow a hawk hit when it is ready",
+    "balance: every 6s in place of 5s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +55 points as the only upgrade, +59 points on top of a built kit",
+    "110% bites, twice his health"
+   ],
+   "good": "The strongest bodyguard a hawk player can have.",
+   "improve": [
+    "fun: give the three heads a grab",
+    "distinct: let spare heads bite the same prey for 30%",
+    "balance: +59, 39 points over the Storm Eagle; health 200% to 170%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_hawk:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.6,
+    "balance": 7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +30 points as the only upgrade, +20 points on top of a built kit",
+    "hits 2.60 and 1.30 every fifth whistle; 12 s: base 15.6, Its Sister 22.6, Storm Eagle 21.0"
+   ],
+   "good": "Counting to the fifth whistle is a good rhythm and the splash is unique here.",
+   "improve": [
+    "fun: show the fifth whistle on the crosshair and give it a call of its own",
+    "clarity: say that it strikes again for half on its way back (130% was measured)",
+    "balance: a Legendary that does less than the Rare Its Sister on one target (21.0 against 22.6 in 12 s) and wins 30 points less than its siblings; every 4th whistle and 320%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +9 points as the only upgrade, +0 points on top of a built kit; 3v3, 100 fights: -5 (noise about 4)",
+    "+9% over 5 s, for him and a mate at 4 m"
+   ],
+   "good": "Reliable and also good for a group standing close.",
+   "improve": [
+    "fun: let it hop to the most wounded teammate within 4m",
+    "distinct: more of the healing the ability already has; let the croak also end poison",
+    "balance: little on top of a built kit; 11% in place of 9%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: -3 (noise about 4)",
+    "barrier 14% on arrival, melts slowly"
+   ],
+   "good": "Instant safety, clearly another answer than the toad.",
+   "improve": [
+    "fun: let the shell burst for 30% when it is broken",
+    "distinct: let unused shell return 1s of cooldown",
+    "balance: 16% in place of 14%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 7.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +2 points as the only upgrade, -1 points on top of a built kit; 3v3, 100 fights: -5 (noise about 4)",
+    "weak 0.2 on enemies within 5.5 m"
+   ],
+   "good": "Turns the guard into protection against a whole group.",
+   "improve": [
+    "fun: leave the cloud 2s where the skunk stood",
+    "distinct: let the stink also blur the screen of enemies inside it",
+    "balance: +2 and -1 points where its siblings give +6 to +9; 27% weaker"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +13 points as the only upgrade, +3 points on top of a built kit; 3v3, 100 fights: -1 (noise about 4)",
+    "5 hits a second for 4 s: 10 quills of 50%"
+   ],
+   "good": "Punishes rapid fire at any distance: attackers must stop.",
+   "improve": [
+    "fun: show the quills on the badger running out and refilling",
+    "balance: nothing against slow heavy hitters; 60% per quill"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +4 points as the only upgrade, -2 points on top of a built kit; 3v3, 100 fights: -1 (noise about 4)",
+    "vuln 0.15 within 10 m, hidden enemy revealed"
+   ],
+   "good": "Turns a defensive button into an attack window, and ends stealth.",
+   "improve": [
+    "fun: let the light linger 2s on whoever was in it",
+    "balance: -2 to +4 in duels because he calls guards when he runs; 20% more damage"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 8.3,
+    "works": 8.8
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +3 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: +0 (noise about 4)",
+    "at 30% health sheltered within 1 s, charge kept; with the Mossback dead nothing came"
+   ],
+   "good": "Saves you when you are too busy to press, without costing the ability.",
+   "improve": [
+    "fun: play a warning bark a moment before",
+    "clarity: say that it needs a living Mossback",
+    "balance: +1 to +3; every 15s in place of 20s",
+    "works: nothing comes if the Mossback has fallen; send the guests alone in that case"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +19 points as the only upgrade, +2 points on top of a built kit; 3v3, 100 fights: +3 (noise about 4)",
+    "15% at once, statuses gone on arrival and on leaving"
+   ],
+   "good": "Large, instant, and the cleanse comes twice: worth its colour.",
+   "improve": [
+    "fun: let light spread to everybody within 3m on arrival",
+    "distinct: next to toad and crab the third heal; let it make its ward immune to new ills for 1s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +11 points as the only upgrade, +0 points on top of a built kit; 3v3, 100 fights: +3 (noise about 4)",
+    "chill 0.35, a 60% paw each second"
+   ],
+   "good": "The guard that fights back; melee attackers feel it at once.",
+   "improve": [
+    "fun: let every third paw strike push the enemy back 2m",
+    "balance: nothing against ranged rivals; reach of the paw 5m to 6m"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 8.7,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +18 points as the only upgrade, +4 points on top of a built kit; 3v3, 100 fights: +0 (noise about 4)",
+    "0.24 of maximum health for him, beasts healed too"
+   ],
+   "good": "Heals the pack in the middle of the fight, which nothing else in the slot does.",
+   "improve": [
+    "fun: show the red thread from Mossback to each beast",
+    "distinct: let it also shorten the return of a fallen beast by 3s",
+    "clarity: give the numbers: 24% for the ward, 12% for the beasts",
+    "balance: needs beasts that are out; 12% flat also for a fresh one"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.2,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +24 points as the only upgrade, +9 points on top of a built kit; 3v3, 100 fights: +2 (noise about 4)",
+    "160% on arrival, 14 shots, gone after 5 s; in 3 s of rifle fire 5 of the 14 were used and no health was lost"
+   ],
+   "good": "A hill walks in and bullets stop: the clearest Legendary of the slot.",
+   "improve": [
+    "balance: 16 shots in place of 14 for fights with fast weapons"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +9 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: -3 (noise about 4)",
+    "deadly blow: up with 35%, rest 45 s, second blow kills"
+   ],
+   "good": "A second life you must time.",
+   "improve": [
+    "balance: +9 and +1 points against +24 and +9 for Old Mountain; stay at her ward 8s in place of 5s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_shelter:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.2,
+    "distinct": 8.4,
+    "clarity": 8.8,
+    "balance": 7.2,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: -4 (noise about 4)",
+    "10 of 50 damage came through; both share the rest"
+   ],
+   "good": "Simple and honest: 40 of 50 damage goes to the two.",
+   "improve": [
+    "fun: let the pair shove back whoever touches the ward (3m, once a second)",
+    "distinct: more of what the ability does already; the shove would give it a face",
+    "clarity: say that each Mossback takes 40%",
+    "balance: worth less than the Common toad (+6 against +9 alone, +1 built, -4 in 3v3); both stay 8s in place of 5s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, +2 points on top of a built kit; 3v3, 100 fights: -2 (noise about 4)",
+    "0.42 + 0.09 healed; the toad stays when a blow ends the lick"
+   ],
+   "good": "Keeps healing after the lick was broken: a safety net.",
+   "improve": [
+    "fun: let it hop to whoever is most wounded",
+    "distinct: let the croak also end poison",
+    "balance: 11% in place of 9%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.6,
+    "clarity": 8.7,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +5 points as the only upgrade, +0 points on top of a built kit; 3v3, 100 fights: +1 (noise about 4)",
+    "one blow of 10 onto the barrier ended the licking"
+   ],
+   "good": "Something that stays when the lick is lost.",
+   "improve": [
+    "fun: let blows the shell swallows not end the licking",
+    "distinct: that rule would also make it the crab of this ability",
+    "clarity: say that a blow on the barrier ends the lick as well",
+    "balance: the barrier does not guard the 42% heal; the rule above fixes it"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 7.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate -1 points as the only upgrade, -1 points on top of a built kit; 3v3, 100 fights: +3 (noise about 4)",
+    "one weakened blow at 1 s still ended the heal"
+   ],
+   "good": "Good idea for a group fight.",
+   "improve": [
+    "fun: enemies in the stink need a second blow to end the licking",
+    "distinct: the same rule would set it apart from the skunk of Shelter",
+    "balance: -1 points in both tests: 20% less damage does not help a heal that the first blow ends; the rule above"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +4 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: +2 (noise about 4)",
+    "quills of 50% go on for 5 s after the break"
+   ],
+   "good": "Whoever breaks the lick pays for it.",
+   "improve": [
+    "fun: the quill that answers the breaking blow deals double",
+    "distinct: the double quill would be its own trait here",
+    "balance: usually only one or two quills before the heal is over; the double quill"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 7.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +0 points as the only upgrade, +0 points on top of a built kit; 3v3, 100 fights: -2 (noise about 4)",
+    "vuln and reveal within 10 m"
+   ],
+   "good": "Shows who sneaks up on somebody who has to rest.",
+   "improve": [
+    "fun: the light lets him see enemies through walls within 10m",
+    "distinct: the sight through walls would fit \"rest in safety\"",
+    "balance: 0 points in both tests: he licks out of the fight; sight as above"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +8 points as the only upgrade, +5 points on top of a built kit; 3v3, 100 fights: +2 (noise about 4)",
+    "two blows do not end it, the third does"
+   ],
+   "good": "Fixes exactly the weakness of the ability.",
+   "improve": [
+    "fun: show the two spare blows as pips beside the target",
+    "balance: the best Rare here by some points; fine if the pips make it visible"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +11 points as the only upgrade, +5 points on top of a built kit; 3v3, 100 fights: +1 (noise about 4)",
+    "+15% at once and clean"
+   ],
+   "good": "An instant part that no blow can take away.",
+   "improve": [
+    "fun: spread the light to mates within 3m",
+    "distinct: make the ward immune to new ills for 1s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +3 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: -1 (noise about 4)",
+    "chill 0.35 and 60% paws within 5.5 m"
+   ],
+   "good": "Keeps attackers off while he is licked: the right partner.",
+   "improve": [
+    "balance: +1 to +3; its first paw strike should push 3m so that the heal gets time"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.1,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +3 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: +3 (noise about 4)",
+    "power and haste 0.2 after one blow and after a full lick"
+   ],
+   "good": "Turns the moment of failure into a counter-attack.",
+   "improve": [
+    "fun: give it a growl and a colour all beasts share for the 5s",
+    "clarity: say whether beasts also run faster (they do not)",
+    "balance: +1 to +3 for an Epic; 25% for 6s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +23 points as the only upgrade, +9 points on top of a built kit; 3v3, 100 fights: +5 (noise about 4)",
+    "14 shots stopped; best result of the slot"
+   ],
+   "good": "Stopped shots do not count as blows, so the 42% heal gets through: superb here.",
+   "improve": [
+    "balance: far ahead of its siblings here (+23 against +8 and +9); 12 shots for this ability"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +8 points as the only upgrade, +3 points on top of a built kit; 3v3, 100 fights: +1 (noise about 4)",
+    "up with 35%, rest 45 s"
+   ],
+   "good": "Safety while you do the riskiest thing: standing still to heal.",
+   "improve": [
+    "fun: let her nudge the ward 4m away from the killer",
+    "distinct: the nudge would be hers alone",
+    "balance: +3 to +8; stay 8s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_lick:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 8.6,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +9 points as the only upgrade, +3 points on top of a built kit; 3v3, 100 fights: -1 (noise about 4)",
+    "+0.63 for him, +0.32 for a mate at 5 m"
+   ],
+   "good": "The best group heal he has: 63% for one, about 32% for the rest.",
+   "improve": [
+    "fun: show four pups running to four targets",
+    "distinct: let the pups finish their part when the lick is broken",
+    "clarity: give the numbers: 63% and 31%; no pups are to be seen in the simulation",
+    "balance: one blow still ends all of it; pups that go on would earn the colour"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.8,
+    "clarity": 7.8,
+    "balance": 8.5,
+    "works": 8.3
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, -2 points on top of a built kit; 3v3, 100 fights: -5 (noise about 4)",
+    "second press 2.3 s after the first: 7.5 m; 2.5 s after it: nothing, though he landed at 0.9 s"
+   ],
+   "good": "Two hops with a choice in between: the most playful Common.",
+   "improve": [
+    "distinct: let the hop go over an enemy with a small kick",
+    "clarity: the 2.5s run from the first press, not from the arrival: only 1.5s are left after landing; write \"within 1.5s\" or change it",
+    "balance: -2 to +6; the full 2.5s after landing would help",
+    "works: start the window when he lands, the card promises it"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +5 points as the only upgrade, +4 points on top of a built kit; 3v3, 100 fights: -8 (noise about 4)",
+    "13.4 m/s against 9.9, armor 0.2 for 2.5 s"
+   ],
+   "good": "Speed and safety after landing, simple and always useful.",
+   "improve": [
+    "fun: let him slide on slopes during it",
+    "distinct: close to other haste cards; water could double it",
+    "balance: 3s in place of 2.5s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +4 points as the only upgrade, +0 points on top of a built kit; 3v3, 100 fights: -5 (noise about 4)",
+    "quake field at the start point, 0.6 per s and chill"
+   ],
+   "good": "Whoever chases runs into it.",
+   "improve": [
+    "fun: let quills stick: whoever leaves stays slowed for 1s",
+    "distinct: the sticking quills would set it apart from other fields",
+    "balance: 0 to +4; radius 3.2m to 3.8m"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +9 points as the only upgrade, +3 points on top of a built kit; 3v3, 100 fights: -4 (noise about 4)",
+    "5.7 m high against 2.5; 110% within 3.2 m"
+   ],
+   "good": "Roofs become part of the game, and the landing has a kick.",
+   "improve": [
+    "balance: 110% to 120%, as aiming the high arc is hard"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 7.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate -1 points as the only upgrade, -1 points on top of a built kit; 3v3, 100 fights: -5 (noise about 4)",
+    "90%, thrown aside, chill 0.3 for 1.5 s on the line of travel"
+   ],
+   "good": "A battering ram that clears the way in.",
+   "improve": [
+    "fun: aim it: it runs where he looks, while he leaps where he runs",
+    "distinct: the aim would set it apart from the goat",
+    "balance: -1 in both tests, since he rides away from enemies; run it towards the aim"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +0 points as the only upgrade, +0 points on top of a built kit; 3v3, 100 fights: -1 (noise about 4)",
+    "with R in between a ride every 6.0 s in place of 9.0 s"
+   ],
+   "good": "Gives the call-back key a second meaning: a real rhythm.",
+   "improve": [
+    "fun: let the beasts howl when it is ready again",
+    "clarity: say that both parts share the 6s",
+    "balance: bots gain nothing as they rarely call back; people ride every 6s in place of 9s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.2,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +1 points as the only upgrade, +3 points on top of a built kit; 3v3, 100 fights: -5 (noise about 4)",
+    "stealth 1.60 s after arrival, also while the pack bites"
+   ],
+   "good": "A clean escape; bites of the beasts do not reveal him.",
+   "improve": [
+    "fun: leave a patch of fog that hides mates too",
+    "distinct: the patch would set it apart from other stealth cards",
+    "balance: +1 to +3 for an Epic; 2.2s in place of 1.6s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 7.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +0 points as the only upgrade, -1 points on top of a built kit; 3v3, 100 fights: +2 (noise about 4)",
+    "decoy ran 14 m in 2 s, 340 health"
+   ],
+   "good": "A double that runs on: nothing else in his kit deceives.",
+   "improve": [
+    "fun: let the double call and point as he does",
+    "clarity: say that it has about twice his health",
+    "balance: 0 and -1 points; when it is destroyed it should slow everybody within 3m by 40% for 2s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 8.8,
+    "balance": 8.9,
+    "works": 8.2
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +13 points as the only upgrade, +6 points on top of a built kit; 3v3, 100 fights: -1 (noise about 4)",
+    "frenzy 0.35; hawk without recruits: 4.80 damage with it, 4.80 without"
+   ],
+   "good": "Movement as an attack command: the best reason to ride forward.",
+   "improve": [
+    "fun: draw wind behind the pack",
+    "distinct: let beasts far away be pulled 5m towards him as the text says",
+    "clarity: it says \"for about 5s\"; write 4.9s or make it 5s after landing",
+    "balance: needs attackers; fine otherwise",
+    "works: does nothing with Hawk Whistle and no recruits; let the hawk come back faster too"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +12 points as the only upgrade, +4 points on top of a built kit; 3v3, 100 fights: -9 (noise about 4)",
+    "more than 24 m in 1.5 s, the mate too"
+   ],
+   "good": "Moves a whole team in one breath.",
+   "improve": [
+    "distinct: the third card about distance; let riders be able to shoot",
+    "balance: +4 to +12, much under Comet Horse in duels; take 30% less damage on its back"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +25 points as the only upgrade, +13 points on top of a built kit; 3v3, 100 fights: -5 (noise about 4)",
+    "15.9 m/s against 9.9; fire patches every 2.6 m; +25 and +13"
+   ],
+   "good": "Four seconds of drawing fire around people at 15.9 m/s: the star of the slot.",
+   "improve": [
+    "balance: twice the gain of its siblings; trail 70% to 60%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_ride:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8,
+    "clarity": 7.8,
+    "balance": 8,
+    "works": 7.4
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +5 points as the only upgrade, +3 points on top of a built kit; 3v3, 100 fights: -8 (noise about 4)",
+    "two rides: the recruited elk was never on the field; first elk killed: charges 0, cooldown 11.8 s"
+   ],
+   "good": "Two rides in a row are strong for repositioning a team.",
+   "improve": [
+    "fun: let the second elk run beside him and be the one that carries the mate",
+    "distinct: hare plus serpent in one card; two riders at once would be new",
+    "clarity: \"a second elk joins\": it is in the row of the HUD data but never on the field",
+    "balance: +3 to +5 for a Legendary; +1s of cooldown back per mate carried",
+    "works: the recruited elk never appears, and with the first elk dead both rides are gone; make it a real second mount"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.7,
+    "clarity": 7.8,
+    "balance": 8.4,
+    "works": 8.3
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +2 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: +0 (noise about 4)",
+    "second press 2.3 s after the first: 7.5 m; 2.5 s after it: nothing, though he came up at 1.0 s"
+   ],
+   "good": "Come up, look, hop on.",
+   "improve": [
+    "fun: let the first hop out of the ground go through people",
+    "distinct: the same change would set it apart from the hare of the elk",
+    "clarity: the 2.5s run from the first press, and 1s of it is under the earth; write \"within 1.5s\" or change it",
+    "balance: +1 to +2; the full 2.5s after coming up",
+    "works: start the window when he comes up"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +7 points as the only upgrade, +5 points on top of a built kit; 3v3, 100 fights: +3 (noise about 4)",
+    "haste 0.35 and armor 0.2 after coming up"
+   ],
+   "good": "Comes up running: the exit is no longer a place to be caught.",
+   "improve": [
+    "fun: let mud fly behind him",
+    "distinct: let him come up already moving",
+    "balance: 3s in place of 2.5s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +5 points as the only upgrade, +3 points on top of a built kit; 3v3, 100 fights: +3 (noise about 4)",
+    "8 ticks on an enemy beside the hole"
+   ],
+   "good": "You vanish and the pursuer stands in quills: a small trick that works.",
+   "improve": [
+    "fun: let quills stick for 1s after leaving",
+    "distinct: the sticking quills",
+    "balance: radius 3.2m to 3.8m"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.4,
+    "clarity": 9,
+    "balance": 8.3,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +2 points as the only upgrade, -1 points on top of a built kit; 3v3, 100 fights: +4 (noise about 4)",
+    "110% and 3.3 m into the air at the exit"
+   ],
+   "good": "Simple surprise attack from below.",
+   "improve": [
+    "fun: let him ride the goat up: a small jump on coming up",
+    "distinct: a small Stone Worm; the jump would make it another card",
+    "balance: -1 to +2; radius 3.2m to 3.8m"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 7.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +1 points as the only upgrade, -1 points on top of a built kit; 3v3, 100 fights: +5 (noise about 4)",
+    "90% on the line to the exit, thrown aside"
+   ],
+   "good": "Points everybody at the place where you will not be.",
+   "improve": [
+    "fun: let it turn round at the exit and run back once",
+    "distinct: the way back would be its own trait",
+    "balance: -1 to +1 in duels; the way back doubles its chance to hit"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.1,
+    "clarity": 8.5,
+    "balance": 8,
+    "works": 7.8
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +1 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: +3 (noise about 4)",
+    "hound: 60% and +3%; hawk without recruits: 0 damage, 0 health"
+   ],
+   "good": "The whole pack breaks out of the ground around you: great picture.",
+   "improve": [
+    "fun: let each beast come up under a different enemy near the exit",
+    "clarity: say that it needs attack beasts",
+    "balance: +1 in both tests with the hound alone; 80% per beast",
+    "works: with Hawk Whistle and no recruits it does nothing at all and is offered all the same; let the Loam Digger count as one of them"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate -1 points as the only upgrade, +1 points on top of a built kit; 3v3, 100 fights: +5 (noise about 4)",
+    "stealth 1.60 s after coming up"
+   ],
+   "good": "Nobody knows where you came up.",
+   "improve": [
+    "fun: hide the moving earth at the exit as well",
+    "distinct: the hidden exit would make it different from the heron of the elk",
+    "balance: -1 to +1 for an Epic, he is unseen below anyway; 2.5s in place of 1.6s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 7.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +1 points as the only upgrade, +0 points on top of a built kit; 3v3, 100 fights: -1 (noise about 4)",
+    "decoy starts at the hole and runs 7 m/s for 4 s"
+   ],
+   "good": "You are gone and somebody with your face runs on: the best use of the fox.",
+   "improve": [
+    "fun: let the double shout and point",
+    "clarity: say that it has about twice his health",
+    "balance: 0 to +1; a 2s slow of 40% within 3m when it is destroyed"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 9,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +2 points as the only upgrade, +2 points on top of a built kit; 3v3, 100 fights: +8 (noise about 4)",
+    "0.8 per s and 40% slow within 4 m for 4 s"
+   ],
+   "good": "Holds the exit for him.",
+   "improve": [
+    "fun: let the moles pop up under feet, one per enemy",
+    "distinct: the hedgehog at the other end; popping moles would show the difference",
+    "balance: +2 (+8 in 3v3); 100% per second"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.6,
+    "clarity": 8.7,
+    "balance": 8.1,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +5 points as the only upgrade, +3 points on top of a built kit; 3v3, 100 fights: +0 (noise about 4)",
+    "more than 24 m, the mate beside him"
+   ],
+   "good": "28 m through every wall with friends.",
+   "improve": [
+    "fun: let him steer the exit while below",
+    "distinct: the same serpent as on Shift one; steering would set it apart",
+    "clarity: say \"up to 28m\", it ends where he aims",
+    "balance: +3 to +5; 6s less cooldown if two or more mates came along"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +25 points as the only upgrade, +10 points on top of a built kit; 3v3, 100 fights: +5 (noise about 4)",
+    "60% faster for 4 s, fire trail; +25 and +10"
+   ],
+   "good": "Comes up on a burning horse: attack or escape, you decide.",
+   "improve": [
+    "distinct: the same as with the elk; let it leap out of the ground with a burst of fire",
+    "balance: twice the gain of its siblings; trail 70% to 60%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_burrow:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.3,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 7.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +3 points as the only upgrade, -1 points on top of a built kit; 3v3, 100 fights: +6 (noise about 4)",
+    "260% within 4.8 m, target 4.7 m in the air"
+   ],
+   "good": "The ground opens and people fly 4.7 m high.",
+   "improve": [
+    "distinct: a bigger goat; leave a pit that slows for 3s",
+    "balance: -1 and +3 for a Legendary, as he digs away from enemies; radius 6m and the pit"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.4,
+    "distinct": 8,
+    "clarity": 7.4,
+    "balance": 8.4,
+    "works": 6.8
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +8 points as the only upgrade, +5 points on top of a built kit",
+    "pushed 0.4 m along the lane with the Mossback in the herd (6, 10 and 18 m away), 2.9 m without it"
+   ],
+   "good": "With the Mossback out of the way it carries people well down the lane.",
+   "improve": [
+    "fun: let it carry the first enemy it meets to the end of the lane",
+    "distinct: without its push it is only more damage; the carrying would fix that",
+    "clarity: \"about 3m down the lane\": 0.4m were measured with the usual pack",
+    "balance: +5 to +8 is fine; keep the damage",
+    "works: the shared push limit of a press (force) lets the push aside of the Mossback use it up; let the aurochs run first or give it a cast of its own"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +5 points as the only upgrade, +4 points on top of a built kit",
+    "tide fields along the lane, chill 0.35"
+   ],
+   "good": "The lane stays yours for 4 s.",
+   "improve": [
+    "fun: splash on whoever is run over",
+    "balance: 45% slow against fast kits"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, +4 points on top of a built kit",
+    "weak 0.25 for 4 s"
+   ],
+   "good": "You are alone afterwards, and their answer is weaker: well thought out.",
+   "improve": [
+    "fun: feathers on the screen of whoever was met",
+    "distinct: let it also reach 2m outside the lane",
+    "balance: 5s in place of 4s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, +9 points on top of a built kit",
+    "0.40 at once, 1.05 more within the next 3 s"
+   ],
+   "good": "Damage that goes on while he is alone, and it halves healing.",
+   "improve": [
+    "fun: let the bees jump to an enemy who comes within 3m",
+    "distinct: the jump would set them apart from other poisons",
+    "balance: fine; 6s would make it safe for the tier"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +22 points as the only upgrade, +14 points on top of a built kit",
+    "barrier 18%, armor 0.6 on all runners"
+   ],
+   "good": "Solves both weaknesses of the ability: the herd survives and he has a shield.",
+   "improve": [
+    "fun: let it arrive last with a heavy thud",
+    "distinct: let it stop at half the lane as a wall for 2s",
+    "clarity: the barrier melts; say so",
+    "balance: as good as the Legendary Mammoth (+22 and +14); barrier 18% to 14%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 8.7,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +1 points as the only upgrade, +5 points on top of a built kit",
+    "three beasts 4.80 to 5.66, seven beasts 8.19 to 11.64"
+   ],
+   "good": "Rewards a big herd: 8.2 to 11.6 with five attackers.",
+   "improve": [
+    "fun: let the drumming get louder with each beast",
+    "distinct: at ten beasts add a short stun",
+    "clarity: add an example: 6 beasts, 36% and 1.8m",
+    "balance: only +1 as the first card; 8% per beast"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.1,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +8 points as the only upgrade, +1 points on top of a built kit",
+    "170% and a root about 1.1 s after the herd"
+   ],
+   "good": "Those who came back into the lane after the first wave are caught.",
+   "improve": [
+    "balance: +1 on a built kit; root 1.0s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +3 points as the only upgrade, +5 points on top of a built kit",
+    "full health 5.30, below 35% 7.95"
+   ],
+   "good": "A finisher that pays itself back.",
+   "improve": [
+    "fun: let the vultures circle over enemies below 35% beforehand",
+    "balance: nothing above 35%; 45% off the cooldown"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 9.2,
+    "clarity": 8.9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +4 points as the only upgrade, +0 points on top of a built kit",
+    "five attackers 8.19 to 12.70; the hound was back within 16 m"
+   ],
+   "good": "Turns the big weakness of the ability around and hits a second time.",
+   "improve": [
+    "fun: let him aim the way back",
+    "clarity: say when it turns: about 1.5s after the horn",
+    "balance: 0 to +4; 65% on the way back"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +16 points as the only upgrade, +9 points on top of a built kit",
+    "260% and stun 0.8 s"
+   ],
+   "good": "The earth shakes and the lane stands still for 0.8 s.",
+   "improve": [
+    "distinct: leave footprints that slow, so that it is more than the biggest number",
+    "balance: stun 0.9s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9,
+    "distinct": 8.9,
+    "clarity": 8.9,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +25 points as the only upgrade, +19 points on top of a built kit",
+    "7.93 against 4.80; power and frenzy 0.3 for 7 s"
+   ],
+   "good": "Seven seconds in which the whole pack is brave.",
+   "improve": [
+    "distinct: let mates within 10m hear the roar too",
+    "clarity: say that the 30% also count for the stampede itself",
+    "balance: +19 on a built kit against +9 and +4 of its siblings; 25% for 6s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_stampede:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.7,
+    "balance": 8.3,
+    "works": 8.9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, +4 points on top of a built kit",
+    "two of three attackers dead: 4.80 to 9.25; five attackers 8.19 to 12.85"
+   ],
+   "good": "Comeback card: whoever fell gets up and runs.",
+   "improve": [
+    "fun: let ghosts stand up out of the ground where they fell",
+    "clarity: the second sentence needs a second attacker; say so",
+    "balance: almost nothing with the hound alone; 70% of their health",
+    "works: with the hawk and no recruits only guards and mounts gain from it"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:1:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +9 points as the only upgrade, +2 points on top of a built kit",
+    "70% each second, pushed up to 2.6 m in all"
+   ],
+   "good": "Keeps melee kits off the den.",
+   "improve": [
+    "fun: let it scrape its hoof before a blow",
+    "distinct: let every fourth blow throw the enemy 5m",
+    "balance: fine; health 90% to 100%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:1:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, +0 points on top of a built kit",
+    "55% and chill 0.3"
+   ],
+   "good": "Whoever attacks the den does not get away.",
+   "improve": [
+    "fun: let it wallow and leave one puddle in front of the den",
+    "distinct: the puddle would set it apart from other slows",
+    "balance: 0 on a built kit; 65% bites"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:1:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +7 points as the only upgrade, +2 points on top of a built kit",
+    "30% twice a second, weak 0.2"
+   ],
+   "good": "Protects den and pack by taking the force out of attackers.",
+   "improve": [
+    "fun: let the birds rise when an enemy comes within 12m, as a warning",
+    "distinct: the warning would be its own trait",
+    "balance: +2 built; 25% less damage"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:2:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.5,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +10 points as the only upgrade, +3 points on top of a built kit",
+    "24.8 against 14.8 damage in 9 s, up to 5 doses"
+   ],
+   "good": "Drives people out who want to tear the den down.",
+   "improve": [
+    "fun: let the swarm follow a fleeing enemy 6m further",
+    "distinct: near to the bees of the Stampede; the pursuit would help",
+    "balance: 12% poison"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:2:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +9 points as the only upgrade, +1 points on top of a built kit",
+    "den armor 0.4 while it lives, 90% blows"
+   ],
+   "good": "The den stands longer: the right answer to people who shoot it.",
+   "improve": [
+    "fun: let it lie across the entrance towards the nearest enemy",
+    "clarity: say that the 40% end when the tortoise falls more plainly on the card",
+    "balance: +1 built; 50% less damage"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:2:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.3,
+    "distinct": 8.7,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +6 points as the only upgrade, +3 points on top of a built kit",
+    "hound back after 4 s with 80%"
+   ],
+   "good": "Makes the den what it promises to be.",
+   "improve": [
+    "fun: let beasts jump out with a short burst of speed",
+    "distinct: the burst would be its own trait",
+    "balance: also return after 3s in place of 4s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:3:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.9,
+    "distinct": 8.8,
+    "clarity": 9,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +9 points as the only upgrade, +1 points on top of a built kit",
+    "160% charges and pushes, 24.8 damage in 9 s"
+   ],
+   "good": "A charge every 3.5 s: the den itself becomes dangerous.",
+   "improve": [
+    "fun: let the charge pass through walls, it is a ghost",
+    "distinct: the ghostly charge would set it apart from the ram",
+    "balance: +1 built; 180%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:3:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.6,
+    "clarity": 9,
+    "balance": 8.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +10 points as the only upgrade, +4 points on top of a built kit",
+    "55% bites, doubled below 35%"
+   ],
+   "good": "Nobody wounded stays near the den.",
+   "improve": [
+    "fun: let them fly at the weakest enemy first",
+    "distinct: that choice would be their own trait",
+    "balance: reach 16m around the den for enemies below 35%"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:3:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.6,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.1,
+    "works": 8
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +4 points as the only upgrade, +3 points on top of a built kit",
+    "heals from bites; hawk without recruits: same damage and health as with Warm Straw"
+   ],
+   "good": "A reason to fight at the den: pack and caller live off it.",
+   "improve": [
+    "fun: let the moon rise over the den as a visible circle of 12m",
+    "distinct: let the howl also reach mates",
+    "balance: +3 to +4 for an Epic; a quarter of the damage",
+    "works: with the hawk and no recruits it gives nothing; let hawk hits near the den heal too"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:4:0",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +19 points as the only upgrade, +6 points on top of a built kit",
+    "250% to all in front, pushed up to 5.0 m"
+   ],
+   "good": "A moving wall in front of the den that strikes all at once.",
+   "improve": [
+    "distinct: let its stamp also knock down deployables",
+    "balance: +6 built; stamp every 1.6s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:4:1",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.5,
+    "clarity": 8.8,
+    "balance": 6.7,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +38 points as the only upgrade, +22 points on top of a built kit",
+    "+38 and +22 points against +19/+6 and +12/+3 of its siblings"
+   ],
+   "good": "The roar when the den goes up is a great start of a fight.",
+   "improve": [
+    "fun: let it stand on the den and roar again when it falls",
+    "distinct: the same roar as in the Stampede plus a big bite; roar when an enemy enters the den",
+    "clarity: say that the 30% come on top of the bonus of the den",
+    "balance: 91% wins as the only upgrade; 46.5 damage in 9 s against 26.3 of the Mammoth. Bite 125% to 80%, roar 20% for 6s"
+   ]
+  },
+  {
+   "id": "upgrade/beastcaller_den:4:2",
+   "type": "upgrade",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.2,
+    "clarity": 7.9,
+    "balance": 8.3,
+    "works": 7.4
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own 1v1 rounds against 7 rivals, 280 each: win rate +12 points as the only upgrade, +3 points on top of a built kit",
+    "he runs for 5 s: the gap grows from 5.1 to 20.6 m"
+   ],
+   "good": "A house on legs: original, and it frees the ability from one spot.",
+   "improve": [
+    "fun: let him ride on it when he stands still",
+    "clarity: \"it follows you\" is only true while he walks slowly; give the speed or change it",
+    "balance: +3 to +12; 40% less damage while it walks",
+    "works: pace 6.5 m/s against his 9.9: after 5 s of running it is 20 m behind and its 12 m do not reach him; pace 10"
+   ]
+  },
+  {
+   "id": "achievement/beastcaller_ach0",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9,
+    "clarity": 8.6,
+    "balance": 8.7,
+    "works": 7.9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "35 whole duels and 2 full battle royales with bots",
+    "own scene: bite at 20 m counted 1, bleed at 20 m counted 0"
+   ],
+   "good": "Teaches the idea of the character: hunt from far away.",
+   "improve": [
+    "clarity: say that wounds do not count, or count them",
+    "balance: 1.3 a duel, 0.2 a battle royale; fine once wounds count",
+    "works: a kill by bleeding or poison of a far beast does not count, though the lynx and the adders kill that way; give the damage over time its beast"
+   ]
+  },
+  {
+   "id": "achievement/beastcaller_ach1",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.6,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "35 whole duels and 2 full battle royales with bots: 140 a duel, 51 a battle royale",
+    "own scene: 40 damage, 20 counted"
+   ],
+   "good": "Every use of the guard brings you nearer, for mates too.",
+   "improve": [
+    "fun: give a mate more weight: his damage counts double",
+    "balance: about 4 duels or 10 battle royales; 600 would be fine as well"
+   ]
+  },
+  {
+   "id": "achievement/beastcaller_ach2",
+   "type": "achievement",
+   "criteria": {
+    "fun": 8.7,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "35 whole duels and 2 full battle royales with bots: 91 m a match on average, best 204"
+   ],
+   "good": "Makes you ride for the fun of it and unlocks the other way to travel.",
+   "improve": [
+    "fun: let a ride with a mate count double",
+    "clarity: say \"in one match\" first, it is easy to miss",
+    "balance: median 80 m in a duel, 90% below 148; fair, 130 m would spare short modes"
+   ]
+  },
+  {
+   "id": "achievement/beastcaller_ach3",
+   "type": "achievement",
+   "criteria": {
+    "fun": 9,
+    "clarity": 8.6,
+    "balance": 8.6,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "35 whole duels and 2 full battle royales with bots",
+    "own scene: 3 beasts at the start, 2 with the hawk"
+   ],
+   "good": "A picture you want to see once: everybody runs.",
+   "improve": [
+    "clarity: say that a guard at work and guests of other abilities do not count",
+    "balance: median 5, a tenth of the duels reach 7; 7 beasts would make it a feat"
+   ]
+  },
+  {
+   "id": "ability/beastcaller_den",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9.1,
+    "clarity": 8.4,
+    "balance": 8.3,
+    "works": 8.9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "1v1 rounds: 53% with it, 41% with Stampede; built 60% and 50%",
+    "own scene: fallen hound back at once with 0.44, a fallen Sun Lion not back after 5 s"
+   ],
+   "good": "A place worth fighting for: fallen beasts step out of it at once, and it can be torn down.",
+   "improve": [
+    "fun: let him call the pack into the den with R while it stands",
+    "clarity: say \"your own beasts\": those that live in the den (upgrades) do not return when they fall",
+    "balance: 10 to 12 points better than Stampede in both tests; cooldown 28s to 31s",
+    "works: only 93 health at level 1; let it rise 0.5s armoured"
+   ]
+  },
+  {
+   "id": "ability/beastcaller_ride",
+   "type": "ability",
+   "criteria": {
+    "fun": 9,
+    "distinct": 9,
+    "clarity": 8.6,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own scenes: a mate 20 m away carried 11.6 m to him; rides every 9.0 s; enemy in front of the mate: he rode himself"
+   ],
+   "good": "One button that saves you or fetches a friend; the elk really runs there.",
+   "improve": [
+    "clarity: say that he himself rides if an enemy is nearer to the crosshair than the mate",
+    "balance: cooldown starts at landing, 9s in fact; 7s would be true to the card"
+   ]
+  },
+  {
+   "id": "ability/beastcaller_hawk",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 9,
+    "clarity": 8.5,
+    "balance": 8.4,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own scene: over a blocker 0.80 to the target only; 15.6 damage in 12 s still and strafing alike",
+    "hits 1.20 down the lane in a Stampede"
+   ],
+   "good": "Flies over the front line to the one you mean, slows, and strikes again on its way home.",
+   "improve": [
+    "fun: let him call it back early with R to choose the way home",
+    "clarity: six sentences; move the Stampede part to the card of Stampede",
+    "balance: 30% wins against 41% of Point with no upgrades; 85% damage"
+   ]
+  },
+  {
+   "id": "ability/beastcaller_burrow",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9,
+    "clarity": 8.9,
+    "balance": 8.8,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own scenes: 50 damage below ground: 0, hidden from the enemy; exit at 10.0 m; a mate 18 m away came up at 1.6 m"
+   ],
+   "good": "A second of absence that also goes through walls; the moving earth gives enemies a fair hint.",
+   "improve": [
+    "clarity: say that beasts stay above and fight on",
+    "balance: level with the elk (43% and 41%); fine, 9s would suit the slower exit"
+   ]
+  },
+  {
+   "id": "ability/beastcaller_shelter",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.8,
+    "distinct": 8.9,
+    "clarity": 9,
+    "balance": 8.9,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own scene: 20 of 40 damage came through, the Mossback lost the rest; 0.16 healed"
+   ],
+   "good": "You see who protects whom, and the Mossback pays for it with its own health.",
+   "improve": [
+    "fun: let it turn to the attacker with a grunt when it takes a big blow",
+    "distinct: let it stop one projectile with its body when it arrives",
+    "balance: nothing when the Mossback is dead for 12s; let it return after 10s"
+   ]
+  },
+  {
+   "id": "ability/beastcaller_lick",
+   "type": "ability",
+   "criteria": {
+    "fun": 8.7,
+    "distinct": 9,
+    "clarity": 9,
+    "balance": 8.5,
+    "works": 9
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own scene: 0.42 undisturbed, 0.16 with a blow at 2 s; burns do not end it"
+   ],
+   "good": "Clear trade: 42% if you find five quiet seconds.",
+   "improve": [
+    "fun: let him move the Mossback to another target by pressing again",
+    "balance: 35% wins against 41% of Shelter, built 50% and 59%; cooldown 13s to 11s"
+   ]
+  },
+  {
+   "id": "ability/beastcaller_stampede",
+   "type": "ability",
+   "criteria": {
+    "fun": 9.1,
+    "distinct": 9.1,
+    "clarity": 8.7,
+    "balance": 8.5,
+    "works": 8.8
+   },
+   "benchmark": "upgrade and kit quality of well-reviewed roguelikes and hero shooters",
+   "evidence": [
+    "own scenes: hound, Mossback and elk 4.80 on a standing target, 0 on one that runs sideways at 5 m/s; five attackers 8.19"
+   ],
+   "good": "Grows with all you recruited and leaves you naked: a decision each time.",
+   "improve": [
+    "clarity: say \"0.5s after the horn\"",
+    "balance: whoever strafes at 5 m/s from 8 m away is never hit; gather 0.45s to 0.35s",
+    "works: the pushes of one stampede cancel each other (see Wild Aurochs); give each beast a push budget of its own"
+   ]
+  }
+ ]
+}
