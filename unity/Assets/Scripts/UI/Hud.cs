@@ -85,6 +85,8 @@ namespace Game
             _items.Apply(run.Build);
         }
 
+        float _waited;
+
         // `idle`: the pointer is free and nothing is open, so a click is needed.
         public void Tick(float dt, bool active, bool idle, bool scores, bool covered)
         {
@@ -95,7 +97,8 @@ namespace Game
             _crosshair.Show(alive);
             bool cup = _run.Context.Mode.cup;
             bool waiting = !alive && _run.Context.Mode.Watchable;
-            _spectate.Show(waiting && !_run.Decided);
+            _waited = waiting ? _waited + dt : 0f;
+            _spectate.Show(waiting && !_run.Decided && (_run.Context.Mode.br || _waited > 2.5f)); // "Knocked out" comes first
             if (waiting) Spectating();
 
             _overlay.Tick(dt);
@@ -365,6 +368,7 @@ namespace Game
                 bool playing = m.foeTeam >= 0;
                 _left.Show(playing);
                 _right.Show(playing);
+                _root.style.justifyContent = playing ? Justify.SpaceBetween : Justify.Center;
                 if (playing) _foeName.text = BracketPanel.TeamName(_run.Context, m.foeTeam);
                 _phase.text = m.stage;
                 _goal.text = (m.phase == "wait" || !playing) && m.fights > 0 ? m.fights == 1 ? "1 fight still going" : $"{m.fights} fights still going" :
