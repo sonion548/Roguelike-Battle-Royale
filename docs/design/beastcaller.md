@@ -36,37 +36,46 @@ hand:** the mouse wheel moves the light, and a setting stops it from moving on b
    Alternate, *Lick Wounds*: no protection, but a strong heal over time that ends when the target is hit.
 3. **Run With Me** (utility). A Long-Legged Elk carries him 12 m over everything; on a teammate it runs to them and carries them.
    Alternate, *Burrow*: a Digger pulls him underground for 1 s and brings him up where he aimed.
-4. **Stampede** (special, the proposal for the open fourth slot). Horn call: all beasts run through a 7 m wide lane, 26 m long, and trample what is in it. Each kind
+4. **Stampede** (special, agreed by the owner on 27 December). Horn call: all beasts run through a 7 m wide lane, 26 m long, and trample what is in it. Each kind
    adds its own: attackers damage, guards push aside, runners slow. The more he has recruited, the bigger it gets, and afterwards all stand at the far end: strong, but he is alone.
    Alternate, *The Den*: a den for 12 s in which fallen beasts return at once and wounded ones heal.
 
 Mastery, **True Form**: **attack beasts gain rage by dealing and taking damage. At full rage they change into their true form for 8 s: another model, more health and damage, a
 better attack.** One at a time, so that it stays readable; the rage of the others waits.
 
-## Upgrades: 12 per ability, 96 in all
+## Upgrades: 12 per ability
 
 **Where beasts come from (owner's decision, 27 December): attack beasts are upgrades of the left mouse button, support beasts of the right mouse button,
 movement beasts of the third ability.** The fourth ability recruits nobody; its upgrades change what the whole pack does.
 
-For the first three abilities every tier has one new beast, one lesson (how they behave) and one bond (what he and they do for each other).
+**Most upgrades are beasts, some buff all beasts of that type (owner's decision, 27 December).** For the first three abilities every tier has two beasts and
+one pack upgrade: 8 beasts and 4 pack upgrades per ability. Epic and Legendary beasts are mythical.
 
-| Tier | Attack beast (left mouse) | Support beast (right mouse) | Movement beast (Shift) |
-|---|---|---|---|
-| Common | Bristle Boar: short charge, knocks back | Moss Toad: heals a little in a small circle | Dust Hare: a second, shorter dash |
-| Rare | Twin Adders: small, poison | Quill Badger: hurts whoever hits the target | Cliff Goat: leaps high, up onto roofs |
-| Epic (mythical) | Emberhorn: burning trail | Dawn Stag: strong heal, removes slows and burns | Mist Heron: glides, unseen while in the air |
-| Legendary (mythical) | Stormmane: leaps, lightning at the landing | Old Mountain: a stone giant, a wall that shots do not pass | Sky Serpent: carries him and teammates beside him far |
-
-Examples of lessons and bonds for the left mouse button:
-
-| Tier | Lesson | Bond |
+| Tier | Attack beasts (left mouse) | Buffs all attack beasts |
 |---|---|---|
-| Common | bites slow | he heals a little from bites |
-| Rare | beasts surround the target instead of queueing | a fallen beast makes the others faster |
-| Epic | all attack the pointed enemy together | damage he takes gives rage |
-| Legendary | every click commands two | two true forms at once |
+| Common | Bristle Boar: short charge, knocks back. Marsh Lynx: quick, bleeding claws | Sharp Teeth: 15% more damage |
+| Rare | Twin Adders: small, poison. Tusk Ram: stuns whoever it runs into | Closing In: they surround the target, and each one biting it makes the others faster |
+| Epic | Emberhorn: leaves a burning trail. Glass Panther: unseen until it strikes | Blood Scent: more damage to wounded enemies, and rage fills faster |
+| Legendary | Stormmane: leaps, lightning at the landing. Three-Jawed Wyrm: bites three enemies at once | Alpha: each click commands two, and two can be in true form at once |
 
-With four upgrades per ability and one Legendary he owns at most the first beast plus four per ability.
+| Tier | Support beasts (right mouse) | Buffs all support beasts |
+|---|---|---|
+| Common | Moss Toad: small healing circle. Shell Crab: a short barrier | Thick Hide: 25% more health |
+| Rare | Quill Badger: hurts whoever hits the target. Lantern Moth: shows hidden enemies nearby | Watchful: they come by themselves when the target drops below 35% health |
+| Epic | Dawn Stag: strong heal, removes slows and burns. Frost Bear: slows everyone near the target | Shared Blood: what heals the target heals him by half |
+| Legendary | Old Mountain: a stone giant, a wall that shots do not pass. White Hind: saves the target from one deadly hit | Herd: two guard at once |
+
+| Tier | Movement beasts (Shift) | Buffs all movement beasts |
+|---|---|---|
+| Common | Dust Hare: a second, shorter dash. River Otter: fast through water, slides on land | Light Load: 15% further |
+| Rare | Cliff Goat: leaps high, up onto roofs. Rhino Calf: pushes enemies aside on the way | Fresh Legs: shorter cooldown after a recall |
+| Epic | Mist Heron: glides, unseen while in the air. Shadow Fox: leaves a copy that runs on | Slipstream: rider and beasts are faster for 3 s |
+| Legendary | Sky Serpent: carries him and teammates beside him far. Comet Horse: one long ride, he can command while riding | Caravan: teammates nearby are carried along |
+
+**Alternates share the 8 beasts of their slot** and have 4 pack upgrades of their own: an alternate is another way to command the same animals. Otherwise he would need
+48 beasts. The fourth ability has 12 upgrades for the whole pack in both versions.
+
+With four upgrades per ability and one Legendary he owns at most the first beast plus four more per type.
 
 ## Rules that keep it fair and fast
 
@@ -80,5 +89,5 @@ With four upgrades per ability and one Legendary he owns at most the first beast
 1. Server: a companion that moves like a monster and belongs to a player (`deploys` stand still, drones only hover). Commands, row, recall, return.
 2. The 8 abilities, bots that can use them, balance against the other seven.
 3. 96 upgrades, tests (`checkCombos` including pairs of one tier), achievements.
-4. Models: him, about 12 beasts, 4 to 6 true forms; clips; icons for 96 upgrades and 8 abilities; portrait; sounds.
+4. Models: him, 27 beasts (8 per type and the 3 he starts with), true forms for the 9 attack beasts; clips; icons for 96 upgrades and 8 abilities; portrait; sounds.
 5. HUD: row of beasts with health and rage. Critic for every item.
