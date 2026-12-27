@@ -221,7 +221,9 @@ namespace Game
         readonly Label _headline, _sub, _xp, _note, _mastery;
         readonly VisualElement _stats, _unlocks, _pips;
         readonly CutPanel _card;
-        readonly CutButton _spectate;
+        readonly CutButton _spectate, _tree;
+
+        public BracketPanel Bracket { private get; set; } // of the match that is running
 
         public ResultsScreen(UiContext context) : base(context, "results")
         {
@@ -238,8 +240,11 @@ namespace Game
             var row = Ui.Box(_card, "row between result-actions");
             Ui.Button(row, "Back to menu", () => Actions.LeaveMatch(), "");
             _spectate = Ui.Button(row, "Keep watching", () => Actions.Resume(), "");
+            _tree = Ui.Button(row, "Bracket", () => Bracket?.Pin(Root), "");
             Ui.Button(row, "Play again", () => { Actions.LeaveMatch(); Actions.Play(); }, "primary");
         }
+
+        public override void OnHide() => Bracket?.Pin(null);
 
         public void Fill(ResultMsg r, MatchContext match)
         {
@@ -275,6 +280,8 @@ namespace Game
             _pips.Show(match.Mode.br);
             for (int i = 0; i < _pips.childCount; i++) _pips[i].Toggle("on", i < wins);
             _spectate.Show(!r.won && !duel);
+            _tree.Show(cup);
+            _card.Toggle("cup", cup);
         }
 
         // Nothing is left to watch.

@@ -123,6 +123,7 @@
 .results-card { width: 760px; padding: 36px 48px; --accent-width: 10; }
 .headline { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 120px; margin: -14px 0 -10px 0; }
 .headline.won { color: #F6C04D; }
+.results-card.cup { width: 920px; }
 .result-stats { margin: 24px 0; }
 .result-stat { flex-grow: 1; flex-basis: 0; }
 .result-value { -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); font-size: 40px; }

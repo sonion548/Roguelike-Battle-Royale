@@ -34,6 +34,10 @@ export const PROP_DEFS = {
   stone: { model: 'standing_stone', r: 0.85, h: 4.6 },
   altar: { model: 'altar', box: [2.6, 1.6], h: 1.0, stand: true },
   well: { model: 'well', r: 1.35, h: 1.1, stand: true },
+  arch: { model: 'arena_arch' }, // the coliseum: solid through its own ring of colliders, see genColiseum
+  gate: { model: 'arena_gate' },
+  stands: { model: 'arena_stand' },
+  awning: { model: 'arena_awning' },
 };
 
 const POI_NAMES = {
@@ -271,6 +275,7 @@ export class World {
 
   biomeAt(x, z) {
     const h = this.heightAt(x, z);
+    if (this.mapId === 'coliseum') return coliseumBiome(this, x, z, h);
     if (this.mapId !== 'island') return h > 6 ? BIOME.HIGHLAND : BIOME.PLAINS;
     if (h < 2.4) return BIOME.BEACH;
     if (h > 58) return BIOME.SNOW;
@@ -855,37 +860,152 @@ function genArena(w) {
   w.spawns = [{ x: -40, z: 0 }, { x: 40, z: 0 }];
 }
 
+// The same cover as dressPit in other clothes, mirrored through the middle: whatever one side has, the other has too.
+function mirrored(w, type, cx, cz, x, z, quarter, scale, angle) {
+  w.addProp(type, cx + x, cz + z, quarter, scale, angle);
+  w.addProp(type, cx - x, cz - z, quarter, scale, angle === null ? null : angle + Math.PI);
+}
+
+function looseCover(w, rng, cx, cz, round, square) {
+  for (let k = 0; k < 4; k++) {
+    const a = rng.range(0, Math.PI * 2);
+    const r = rng.range(12, 46);
+    const x = Math.cos(a) * r;
+    const z = Math.sin(a) * r;
+    if (Math.abs(x) > 34 && Math.abs(z) < 8) continue; // the start places
+    if (rng.chance(0.5)) mirrored(w, square, cx, cz, x, z, 0, rng.range(0.9, 1.25), null);
+    else mirrored(w, round, cx, cz, x, z, 0, rng.range(0.9, 1.2), rng.range(0, 6.28));
+  }
+}
+
+function dressRim(w, rng, cx, cz, common, rare, lo, hi) {
+  for (let k = 0; k < 40; k++) {
+    const a = (k / 40) * Math.PI * 2 + rng.range(-0.05, 0.05);
+    const r = rng.range(64, 70);
+    w.addProp(rng.chance(0.7) ? common : rare, cx + Math.cos(a) * r, cz + Math.sin(a) * r, 0, rng.range(lo, hi), rng.range(0, 6.28));
+  }
+}
+
+// Broken walls and columns in the sand.
+function dressRuins(w, rng, cx, cz) {
+  const a0 = rng.range(0, Math.PI / 3);
+  for (let k = 0; k < 3; k++) {
+    const a = a0 + (k / 3) * Math.PI;
+    const x = Math.cos(a) * 21;
+    const z = Math.sin(a) * 21;
+    const q = Math.abs(x) > Math.abs(z) ? 1 : 0; // across the way to the middle
+    mirrored(w, 'wall', cx, cz, x, z, q, rng.range(0.8, 1), null);
+    mirrored(w, 'pillar', cx, cz, x + (q ? 1.8 : 2.9), z + (q ? 2.9 : 1.8), 0, rng.range(0.7, 0.9), rng.range(0, 6.28));
+  }
+  for (const o of [-4, 4]) {
+    mirrored(w, 'wall', cx, cz, 30, o, 1, o < 0 ? 1 : 0.8, null);
+    mirrored(w, 'wall', cx, cz, o, 33, 0, o < 0 ? 0.8 : 1, null);
+    mirrored(w, 'pillar', cx, cz, 7, o * 1.75, 0, 1.1, rng.range(0, 6.28));
+  }
+  looseCover(w, rng, cx, cz, 'rock', 'crate');
+  dressRim(w, rng, cx, cz, 'palm', 'pillar', 0.9, 1.5);
+}
+
+// A camp in the snow: tents, crates and barrels.
+function dressCamp(w, rng, cx, cz) {
+  const a0 = rng.range(0, Math.PI / 3);
+  for (let k = 0; k < 3; k++) {
+    const a = a0 + (k / 3) * Math.PI;
+    mirrored(w, 'tent', cx, cz, Math.cos(a) * 21, Math.sin(a) * 21, 0, rng.range(0.85, 1.1), inward(a));
+  }
+  for (const o of [-4, 4]) {
+    mirrored(w, 'crate', cx, cz, 30, o - 1, 0, 1.5, null);
+    mirrored(w, 'crate', cx, cz, 30, o + 0.95, 0, 1.15, null);
+    mirrored(w, 'crate', cx, cz, o - 1, 33, 0, 1.5, null);
+    mirrored(w, 'barrel', cx, cz, o + 0.75, 33, 0, 1.3, rng.range(0, 6.28));
+    mirrored(w, 'stone', cx, cz, 7, o * 1.75, 0, 0.75, rng.range(0, 6.28));
+  }
+  w.addProp('campfire', cx, cz, 0, 1.2);
+  looseCover(w, rng, cx, cz, 'barrel', 'crate');
+  dressRim(w, rng, cx, cz, 'pine', 'dead', 1, 1.6);
+}
+
+const DRESSINGS = [dressPit, dressRuins, dressCamp];
+const DRESSING_BIOMES = [BIOME.PLAINS, BIOME.DESERT, BIOME.SNOW];
+
 // The tournament: the coliseum in the middle and eight pits around it, far enough apart that no fight reaches another.
 const PIT_RING = 185;
+// The coliseum from the inside out: sand, a round wall of arches, and rows of stone benches on the slope behind it.
+const ARENA = { modules: 36, floor: 3, wall: 55.4, face: 54.2, rise: 14, stands: 57, back: 73 };
+
+// Only the client asks: colour of the ground, plants and the sound of steps. h = height there.
+function coliseumBiome(w, x, z, h) {
+  if (x * x + z * z < 78 * 78) return BIOME.BEACH;
+  for (let k = 1; k < w.pits.length; k++) {
+    const dx = x - w.pits[k].x;
+    const dz = z - w.pits[k].z;
+    if (dx * dx + dz * dz > 78 * 78) continue;
+    const biome = DRESSING_BIOMES[k % 3];
+    return biome === BIOME.PLAINS && h > 6 ? BIOME.HIGHLAND : biome;
+  }
+  return BIOME.HIGHLAND;
+}
+
 function genColiseum(w) {
   const s = w.seed;
   const rng = new RNG(s ^ 0x2c9277b5);
   w.pits = [{ x: 0, z: 0 }];
   for (let k = 0; k < 8; k++) w.pits.push({ x: Math.round(Math.cos((k * Math.PI) / 4) * PIT_RING), z: Math.round(Math.sin((k * Math.PI) / 4) * PIT_RING) });
+  const A = ARENA;
   w._setHeights((x, z) => {
-    let d = 1e9;
-    for (const p of w.pits) d = Math.min(d, Math.sqrt((x - p.x) ** 2 + (z - p.z) ** 2));
-    const floor = 3 + (fbm(x * 0.03, z * 0.03, s + 1, 3) - 0.5) * 1.4;
-    return floor + smoothstep(55, 63, d) * 20;
+    const r = Math.sqrt(x * x + z * z);
+    const bumps = (fbm(x * 0.03, z * 0.03, s + 1, 3) - 0.5) * 1.4;
+    if (r < 85) {
+      // Level sand along the wall; the rise is hidden behind the wall and under the benches.
+      if (r < 57.6) return A.floor + bumps * (1 - smoothstep(42, 52, r));
+      const seats = A.rise * Math.min(1, (r - 57.6) / 2.2) + Math.max(0, Math.min(r, A.back) - A.stands) * 0.5;
+      return A.floor + seats - 2 * smoothstep(A.back + 2, 85, r) + bumps * smoothstep(A.back + 2, 85, r);
+    }
+    const p = w.pits[1 + ((Math.round(Math.atan2(z, x) / (Math.PI / 4)) + 8) % 8)]; // the pit in this direction
+    const d = Math.sqrt((x - p.x) ** 2 + (z - p.z) ** 2);
+    return A.floor + bumps + smoothstep(55, 63, d) * 20;
   });
   w.pits.forEach((p, k) => {
-    if (k) dressPit(w, rng, p.x, p.z);
+    if (k) DRESSINGS[k % 3](w, rng, p.x, p.z);
     w.pois.push({ name: k ? `Pit ${k}` : 'The Coliseum', kind: 'arena', x: p.x, z: p.z, r: 55 });
   });
-  // The coliseum: open sand, two rings of columns, a wall of banners and towers that look down on it.
+
+  // Cover on the sand: two rings of columns and walls, and a low broken wall across each of the four ways to the middle.
   for (let k = 0; k < 12; k++) {
     const a = ((k + 0.5) / 12) * Math.PI * 2;
     w.addProp('pillar', Math.cos(a) * 26, Math.sin(a) * 26, 0, 1.25, rng.range(0, 6.28));
-    w.addProp('banner', Math.cos(a) * 49, Math.sin(a) * 49, 0, 1.4, -a);
+    w.addProp('banner', Math.cos(a) * 49, Math.sin(a) * 49, 0, 1.4, inward(a));
   }
   for (let k = 0; k < 4; k++) {
     const a = ((k + 0.5) / 4) * Math.PI * 2;
-    w.addProp('stone', Math.cos(a) * 12, Math.sin(a) * 12, 0, 1.1, -a);
+    w.addProp('stone', Math.cos(a) * 12, Math.sin(a) * 12, 0, 1.1, inward(a));
     w.addProp('wall', Math.cos(a) * 38, Math.sin(a) * 38, k % 2, 1);
   }
-  for (let k = 0; k < 24; k++) {
-    const a = (k / 24) * Math.PI * 2;
-    w.addProp(k % 3 ? 'pillar' : 'tower', Math.cos(a) * 67, Math.sin(a) * 67, k % 3 ? 0 : Math.round(a / (Math.PI / 2)) % 2, k % 3 ? 1.5 : 1);
+  mirrored(w, 'wall', 0, 0, 18, -1.5, 1, 0.75, null);
+  mirrored(w, 'wall', 0, 0, 18, 1.3, 1, 0.6, null);
+  mirrored(w, 'wall', 0, 0, 1.5, 18, 0, 0.75, null);
+  mirrored(w, 'wall', 0, 0, -1.3, 18, 0, 0.6, null);
+
+  // The building. Its models carry no colliders: a smooth ring of them stands in the wall and reaches far above it, so
+  // that nobody leaps or flies into the seats.
+  const place = (type, a, r, y, scale = 1) => w.props.push({ type, x: Math.cos(a) * r, y, z: Math.sin(a) * r, rot: inward(a), s: scale });
+  for (let k = 0; k < A.modules; k++) {
+    const a = (k / A.modules) * Math.PI * 2;
+    const seats = (A.stands + A.back) / 2;
+    place(k % 9 ? 'arch' : 'gate', a, A.wall, A.floor); // a gate on each axis, two of them behind the start places
+    place('stands', a, seats, A.floor + A.rise);
+    if (k % 3 === 0) place('awning', a, seats, A.floor + A.rise);
+    else if (k % 3 === 1) place('banner', a + Math.PI / A.modules, A.back - 0.7, A.floor + A.rise + 8.4, 1.8);
+  }
+  const posts = A.modules * 4;
+  for (let k = 0; k < posts; k++) {
+    const a = (k / posts) * Math.PI * 2;
+    w.colliders.push({ circle: true, x: Math.cos(a) * (A.face + 3), z: Math.sin(a) * (A.face + 3), r: 3, hx: 0, hz: 0, base: A.floor - 5, top: A.floor + 60, stand: false, thin: false });
   }
   w.spawns = w.pits.flatMap((p) => [{ x: p.x - 40, z: p.z }, { x: p.x + 40, z: p.z }]);
+}
+
+// Turns a model at angle `a` of a circle so that its front (+Z of the engine) looks at the middle.
+function inward(a) {
+  return -Math.PI / 2 - a;
 }

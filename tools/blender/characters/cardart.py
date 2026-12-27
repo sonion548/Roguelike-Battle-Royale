@@ -126,12 +126,19 @@ def clover(a):
 
 
 def spear(a):
-    # one thick spear clean through two shields
-    a.line([(-0.92, -1.06), (0.42, 0.50)], 0.20, "wood_light", 7, 0.7)
-    for x, y in ((-0.46, -0.44), (0.18, 0.30)):
-        a.disc(x - 0.10, y + 0.12, 0.46, "e_violet", 9, 0.25, 12, 0.52).disc(x - 0.10, y + 0.12, 0.34, "cloth_black", 11, 0.5, 12, 0.40)
-        a.p([(x - 0.13, y - 0.02), (x + 0.03, y - 0.15), (x + 0.32, y + 0.20), (x + 0.16, y + 0.33)], "wood_light", 14, 0.8)
-    a.p([(0.94, 1.12), (0.78, 0.44), (0.52, 0.46), (0.28, 0.66), (0.34, 0.88)], "silver", 16, 0.9)
+    # two shields run through by one lance: it goes into a hole in the first, shows between them and comes out of a hole in the second
+    dx, dy = 0.583, 0.813
+    along = lambda t, w: (dx * t - dy * w, dy * t + dx * w)
+    bar = lambda t0, t1, w: [along(t0, -w), along(t1, -w), along(t1, w), along(t0, w)]
+    out = [(0, 0.40), (0.28, 0.44), (0.47, 0.56), (0.45, -0.06), (0.27, -0.42), (0, -0.66), (-0.27, -0.42), (-0.45, -0.06), (-0.47, 0.56), (-0.28, 0.44)]
+    a.p(bar(-0.7, 0.7, 0.11), "straw", 4, 0.75)
+    for t in (-0.68, 0.68):
+        x, y = along(t, 0)
+        a.p(at(out, x, y, 1.12), "silver", 7, 0.75)
+        a.p(at(out, x, y, 0.86), "cloth_crimson", 9, 0.45).p([q for q in at(out, x, y, 0.86) if q[0] >= x - 1e-6], "cloth_red", 10, 0.6)
+        a.star(x, y, 0.30, "cloth_black", 12, 0.1, 7, 0.62, 0.3)
+    a.p(bar(-1.50, -0.66, 0.11), "straw", 14, 0.75).p(bar(0.66, 1.10, 0.11), "straw", 14, 0.75)
+    a.p([along(1.04, -0.27), along(1.58, 0), along(1.04, 0.27)], "snow", 16, 0.85).p([along(1.04, -0.27), along(1.58, 0), along(1.04, 0)], "silver", 17, 0.5)
 
 
 def bat(a):

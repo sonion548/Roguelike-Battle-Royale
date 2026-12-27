@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Game
@@ -55,13 +56,14 @@ namespace Game
             _spectateNote = Ui.Text(_spectate, "", "text muted");
             _spectateName = Ui.Text(_spectate, "", "h2");
             _spectateHint = Ui.Text(_spectate, "", "text small muted");
+            if (run.Context.Mode.cup) Ui.Text(_spectate, $"Hold {ScoresKey()}: bracket", "text small spectate-key");
 
             _click = Ui.Text(_root, "Click to take control", "click-hint");
             _announcer = new Announcer(_root);
             _cards = new CardRow(_root, run, context.Catalog);
             _foe = new FoePanel(_root, run, context.Catalog);
             _scores = new Scoreboard(_root, run, context.Catalog);
-            _bracket = new BracketPanel(_root, run);
+            _bracket = new BracketPanel(_root, run, s.Settings);
 
             var sig = run.Signals;
             sig.Number = _overlay.Number;
@@ -85,12 +87,24 @@ namespace Game
             _items.Apply(run.Build);
         }
 
+        public BracketPanel Bracket => _bracket;
+
+        // The key as the controls have it.
+        static string ScoresKey()
+        {
+            foreach (var action in InputSystem.ListEnabledActions())
+                if (action.name == "Scores") return action.GetBindingDisplayString();
+            return "Tab";
+        }
+
         float _waited;
 
         // `idle`: the pointer is free and nothing is open, so a click is needed.
         public void Tick(float dt, bool active, bool idle, bool scores, bool covered)
         {
-            _click.Show(idle);
+            _bracket.Tick(dt, scores, covered); // first: what would lie behind it is hidden
+            bool tree = _bracket.Shown;
+            _click.Show(idle && !tree);
             var me = _run.Me;
             bool alive = _run.Alive;
             _live.Show(alive || _run.Watching);
@@ -98,7 +112,7 @@ namespace Game
             bool cup = _run.Context.Mode.cup;
             bool waiting = !alive && _run.Context.Mode.Watchable;
             _waited = waiting ? _waited + dt : 0f;
-            _spectate.Show(waiting && !_run.Decided && (_run.Context.Mode.br || _waited > 2.5f)); // "Knocked out" comes first
+            _spectate.Show(waiting && !tree && !_run.Decided && (_run.Context.Mode.br || _waited > 2.5f)); // "Knocked out" comes first
             if (waiting) Spectating();
 
             _overlay.Tick(dt);
@@ -109,12 +123,12 @@ namespace Game
             _corner.Tick(dt);
             _team.Tick();
             _prompt.Tick(dt);
+            _announcer.Hide(tree);
             _announcer.Tick(dt);
-            _duel.Tick();
+            _duel.Tick(tree);
             _cards.Tick(dt, _context.Controls, active);
             _root.Toggle("drafting", _cards.IsDraft || _foe.Drafting);
             _scores.Tick(scores && !cup);
-            _bracket.Tick(dt, scores, covered);
 
             _hurt = Mathf.MoveTowards(_hurt, 0f, dt * 2.2f);
             float health = me[MeField.MaxHp] > 0f ? me[MeField.Hp] / me[MeField.MaxHp] : 1f;
@@ -135,7 +149,7 @@ namespace Game
             {
                 bool decided = m.phase == "wait" || m.phase == "end";
                 if (decided && !_decided && m.last.Length > 0)
-                    _announcer.Show(m.toWin > 1 ? m.last == "won" ? "Round won" : "Round lost" : m.last == "won" ? "You are through" : "Knocked out");
+                    _announcer.Show(m.last == "draw" ? "Draw. The round is played again" : m.toWin > 1 ? m.last == "won" ? "Round won" : "Round lost" : m.last == "won" ? "You are through" : "Knocked out");
                 else if (m.phase == "countdown" && m.foeTeam >= 0) _announcer.Show(m.stage);
                 _decided = decided;
                 return;
@@ -160,7 +174,11 @@ namespace Game
             if (label.text != text) label.text = text;
         }
 
-        public void Dispose() => _root.RemoveFromHierarchy();
+        public void Dispose()
+        {
+            _bracket.Pin(null);
+            _root.RemoveFromHierarchy();
+        }
     }
 
     // Crosshair, hit marker, and arcs that point to whoever hurt you.
@@ -293,6 +311,13 @@ namespace Game
             _bigLeft = 3.2f;
         }
 
+        public void Hide(bool hidden)
+        {
+            _big.Show(!hidden);
+            _small.Show(!hidden);
+            _item.Show(!hidden);
+        }
+
         public void Eliminated(string name) => Small(name.Length > 0 ? $"Eliminated {name}" : "Eliminated");
 
         public void Small(string text)
@@ -336,22 +361,22 @@ namespace Game
         readonly MatchRunner _run;
         readonly VisualElement _root;
         readonly NumberLabel _you, _foe, _count;
-        readonly Label _phase, _foeName, _goal;
+        readonly Label _phase, _youName, _foeName, _goal;
         readonly VisualElement _left, _right;
         int _lastBeep = -1;
 
         public DuelHeader(VisualElement parent, MatchRunner run)
         {
             _run = run;
-            _root = Ui.Panel(parent, "duel");
+            _root = Ui.Panel(parent, run.Context.Mode.cup ? "duel cup" : "duel");
             var left = _left = Ui.Box(_root, "duel-side");
-            Ui.Text(left, "You", "text small muted");
+            _youName = Ui.Text(left, "You", "text small muted duel-name");
             _you = Ui.Number(left, "duel-score");
             var middle = Ui.Box(_root, "duel-middle");
             _phase = Ui.Text(middle, "", "h3");
             _goal = Ui.Text(middle, run.Context.Mode.roundsToWin > 0 ? $"First to {run.Context.Mode.roundsToWin}" : "", "text small muted");
             var right = _right = Ui.Box(_root, "duel-side");
-            _foeName = Ui.Text(right, "Rival", "text small muted");
+            _foeName = Ui.Text(right, "Rival", "text small muted duel-name");
             _foe = Ui.Number(right, "duel-score");
             _count = Ui.Number(parent, "countdown");
             _root.Show(!run.Context.Mode.br);
@@ -366,23 +391,34 @@ namespace Game
             if (_run.Context.Mode.cup)
             {
                 bool playing = m.foeTeam >= 0;
-                _left.Show(playing);
-                _right.Show(playing);
-                _root.style.justifyContent = playing ? Justify.SpaceBetween : Justify.Center;
+                bool final = !playing && m.finalWins.Length == 2 && m.bracket.Length >= 3; // you watch: name both sides
+                bool sides = playing || final;
+                _left.Show(sides);
+                _right.Show(sides);
+                _root.style.justifyContent = sides ? Justify.SpaceBetween : Justify.Center;
+                _youName.text = final ? BracketPanel.TeamName(_run.Context, m.bracket[m.bracket.Length - 3]) : "You";
                 if (playing) _foeName.text = BracketPanel.TeamName(_run.Context, m.foeTeam);
+                if (final)
+                {
+                    _foeName.text = BracketPanel.TeamName(_run.Context, m.bracket[m.bracket.Length - 2]);
+                    _you.Set(m.finalWins[0]);
+                    _foe.Set(m.finalWins[1]);
+                }
                 _phase.text = m.stage;
-                _goal.text = (m.phase == "wait" || !playing) && m.fights > 0 ? m.fights == 1 ? "1 fight still going" : $"{m.fights} fights still going" :
+                _goal.text = (m.phase == "wait" || !playing) && !final && m.fights > 0 ? m.fights == 1 ? "1 fight still going" : $"{m.fights} fights still going" :
                     m.phase == "pick" && playing ? "Draft" : m.toWin > 1 ? $"First to {m.toWin}" : playing ? "Lose and you are out" : "";
                 return;
             }
             _phase.text = m.phase == "pick" ? $"Round {m.n}: draft" : m.phase == "end" ? "Round over" : $"Round {m.n}";
         }
 
-        public void Tick()
+        // `hidden`: the bracket lies over it.
+        public void Tick(bool hidden)
         {
             var r = _run.Round;
             bool counting = r != null && r.phase == "countdown" && _run.RoundLeft > 0.02f;
-            _count.Show(counting);
+            _root.Show(!_run.Context.Mode.br && !hidden);
+            _count.Show(counting && !hidden);
             if (!counting) return;
             int left = Mathf.CeilToInt(_run.RoundLeft);
             _count.Set(left);

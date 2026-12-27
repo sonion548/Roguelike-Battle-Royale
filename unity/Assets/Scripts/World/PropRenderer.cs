@@ -83,7 +83,7 @@ namespace Game
             for (int s = 0; s < squares; s++)
             {
                 float x = -world.Half + (s % _side + 0.5f) * SquareSize, z = -world.Half + (s / _side + 0.5f) * SquareSize;
-                _bounds[s] = new Bounds(new Vector3(x, 25f, z), new Vector3(SquareSize + 12f, 100f, SquareSize + 12f));
+                _bounds[s] = new Bounds(new Vector3(x, 25f, z), new Vector3(SquareSize + 34f, 100f, SquareSize + 34f));
             }
             for (int type = 0; type < world.Meta.props.Length; type++) AddType(type, models);
         }

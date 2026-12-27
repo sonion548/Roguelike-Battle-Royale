@@ -283,6 +283,7 @@ namespace Game
             if (_run != run) return; // left or replaced while loading
             _loading = false;
             _hud = new Hud(_context, run);
+            _ui.Get<ResultsScreen>("results").Bracket = _hud.Bracket;
             _ui.ShowPage("");
             FlushPending();
             _context.Controls.Capture();

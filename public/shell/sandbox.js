@@ -16,7 +16,7 @@ export const SCREENS = [
 ];
 export const HUDS = [
   'full', 'low', 'barrier', 'downed', 'spectate', 'storm', 'team', 'upgrade', 'draft-powerup', 'draft-item', 'duel',
-  'countdown', 'round-end', 'cup', 'cup-draft', 'cup-team', 'scoreboard', 'chest', 'open', 'interrupt', 'need', 'loot', 'choice', 'signs', 'revive', 'item', 'announce', 'feed', 'hurt',
+  'countdown', 'round-end', 'cup', 'cup-draft', 'cup-team', 'cup-final', 'cup-draw', 'cup-watch', 'cup-result', 'scoreboard', 'chest', 'open', 'interrupt', 'need', 'loot', 'choice', 'signs', 'revive', 'item', 'announce', 'feed', 'hurt',
   'numbers', 'drop', 'last-mate', 'deck', 'deck-shuffle', 'deck-open',
 ];
 
@@ -447,9 +447,29 @@ export class Sandbox {
     else if (id === 'round-end') this.repeat(4, () => this.send({ t: 'round', n: 3, scoreYou: 2, scoreFoe: 1, phase: 'end', left: 3, last: 'won', foeItems: [], foeItemCount: [], foeUpgrades: [], foeBoosts: [] }));
     else if (id.startsWith('cup')) {
       const n = this.mode.players / this.mode.teamSize;
-      const bracket = [...Array.from({ length: n }, (_, i) => i + 1), ...Array.from({ length: n / 2 }, (_, i) => (i === 2 ? -1 : 2 * i + 1)), ...new Array(n / 2 - 1).fill(-1)];
-      this.send({ t: 'round', n: 1, scoreYou: 0, scoreFoe: 0, phase: id === 'cup-draft' ? 'pick' : 'wait', left: 25, last: id === 'cup-draft' ? '' : 'won', foeItems: [], foeItemCount: [], foeUpgrades: [], foeBoosts: [],
-        stage: n === 16 ? 'Round of 16' : 'Quarter-final', toWin: 1, foeTeam: 2, fights: 1, bracket });
+      const watch = id === 'cup-watch' || id === 'cup-result';
+      const final = watch || id === 'cup-final' || id === 'cup-draw';
+      const bracket = Array.from({ length: n }, (_, i) => i + 1);
+      for (let k = n / 2, prev = bracket; k >= 1; k /= 2) {
+        const known = final ? k > 1 : k === n / 2; // still running in the first stage: every third fight
+        // A watcher lost the first fight; everybody else has won all of theirs.
+        prev = Array.from({ length: k }, (_, i) => (!known || (!final && (id === 'cup-draft' || i % 3 === 2)) ? -1 : prev[2 * i + (watch && k === n / 2 && i === 0 ? 1 : (i % 2))]));
+        bracket.push(...prev);
+      }
+      const phase = id === 'cup-draft' ? 'pick' : id === 'cup-watch' ? 'fight' : id === 'cup-final' || id === 'cup-draw' ? 'end' : 'wait';
+      this.send({ t: 'round', n: final ? 5 : 1, scoreYou: final && !watch ? 1 : 0, scoreFoe: 0, phase, left: 25, last: id === 'cup-draft' || watch ? '' : id === 'cup-draw' ? 'draw' : 'won',
+        foeItems: [], foeItemCount: [], foeUpgrades: [], foeBoosts: [],
+        stage: final ? 'Final' : n === 16 ? 'Round of 16' : n === 8 ? 'Quarter-final' : 'Semi-final', toWin: final ? 2 : 1,
+        foeTeam: watch ? -1 : final ? bracket[bracket.length - 2] : 2, fights: final ? (watch ? 1 : 0) : bracket.slice(n, n + n / 2).filter((t) => t < 0).length,
+        bracket, finalWins: final ? [1, 0] : [] });
+      if (watch) {
+        m.alive = false;
+        m.view = bracket[bracket.length - 3]; // one player in each team
+        this.remove(this.you);
+        if (!foes.some((f) => f.id === m.view)) this.add(KIND.PLAYER, 1, 0, 0, { id: m.view, team: m.view, hp: 70 });
+        this.repeat(0.2, () => this.send(this.target(m.view, 'all', 2, 0)));
+      }
+      if (id === 'cup-result') this.send({ t: 'result', place: 9, total: this.mode.players, won: false, kills: 0, damage: 310, level: 3, seconds: 48, xp: 30, unlocked: [], masteryWins: 0 });
       if (id === 'cup-draft') this.send(POWERUP);
     } else if (id === 'countdown') this.repeat(4, () => this.send({ t: 'round', n: 3, scoreYou: 1, scoreFoe: 1, phase: 'countdown', left: 3 }));
     else if (id === 'scoreboard') {

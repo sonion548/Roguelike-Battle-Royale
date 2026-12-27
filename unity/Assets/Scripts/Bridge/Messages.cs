@@ -104,6 +104,7 @@ namespace Game
         public int foeTeam = -1;       // -1: you are out
         public int fights;             // still going on in this stage
         public int[] bracket = Array.Empty<int>();
+        public int[] finalWins = Array.Empty<int>(); // the final only: rounds won by its two teams, in the order of `bracket`
     }
 
     // The player you watch while you are dead.

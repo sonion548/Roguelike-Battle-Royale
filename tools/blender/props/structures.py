@@ -483,3 +483,207 @@ def well(k, lod):
     k.add(C.plank(3.05, 0.2, 0.12, 'wood', r).move(0, 0, 4.05))
     k.add(moss(r, 0.7, 0.4).move(-0.7, -1.1, 1.04), ivy(r, 0.6, 0.5, 3).move(-0.65, -1.32, 1.06))
     return dict(ao=0.55, ao_dist=0.8)
+
+
+# ---- the coliseum ----------------------------------------------------------------------------
+# Ring of 36 modules around the sand, front (-Y) to the middle. See ARENA in shared/worldgen.js.
+
+def arch_plate(x0, x1, xc, half, spring, z0, z1, y0, y1, n, color):
+    """Wall x0..x1, z0..z1 with a round-arched opening from z0 up: front face at y0, reveal back to y1."""
+    arc = [(xc + half, z0)] + [(xc + half * math.cos(math.pi * i / n), spring + half * math.sin(math.pi * i / n)) for i in range(n + 1)] + [(xc - half, z0)]
+    rim = [(x1, z0)]                                             # the point of the outline that belongs to each arch point
+    for i in range(n + 1):
+        x = xc + half * math.cos(math.pi * i / n)
+        rim.append((x1, spring) if i == 0 else (x0, spring) if i == n else (x1 + (x0 - x1) * i / n if 0 < i < n else x, z1))
+    rim.append((x0, z0))
+    v, f = [], []
+    for (a, b), (c, d) in zip(arc, rim):
+        v += [(a, y0, b), (c, y0, d), (a, y1, b)]
+    for i in range(len(arc) - 1):
+        a, b = 3 * i, 3 * (i + 1)
+        f += [(a, a + 1, b + 1, b), (a, b, b + 2, a + 2)]
+    m = len(v)
+    v += [(x1, y0, z1), (x0, y0, z1)]                            # the two upper corners
+    f += [(4, m, 7), (3 * n + 1, m + 1, 3 * n + 4)]
+    p = C.Part(v, f, color, 0.55)
+    for i in range(len(p.f)):                                    # all fronts look to -Y, reveals into the opening
+        nrm, cen = p.normal(i), p.centre(i)
+        flat = all(abs(p.v[j].y - y0) < 1e-6 for j in p.f[i])
+        if (nrm.y > 0) if flat else (nrm.x * (xc - cen.x) + nrm.z * (min(cen.z, spring) - cen.z) < 0):
+            p.f[i] = tuple(reversed(p.f[i]))
+    return p
+
+
+def voussoirs(k, xc, half, spring, y, m, w=0.42, key=0.12):
+    for i in range(m):
+        a0, a1 = math.pi * i / m + 0.015, math.pi * (i + 1) / m - 0.015
+        top = i == m // 2
+        o = half + w + (key if top else 0)
+        poly = [(xc + q * math.cos(t), spring + q * math.sin(t)) for q, t in ((half - 0.03, a0), (o, a0), (o, a1), (half - 0.03, a1))]
+        k.add(C.extrude(poly, 0.3 if top else 0.18, 'stone_warm' if i % 2 else 'stone_pale', shade=0.62).drop('+y').jshade(k.r, 0.04).move(0, y, 0))
+
+
+def hanging(k, x, y, z1, w, h, color, trim='gold', lod=0):
+    """Long cloth with a pointed end and an original sun-and-blade sign, on a rod."""
+    if not lod:
+        k.add(C.box((w + 0.35, 0.12, 0.12), 'bronze', shade=0.6).drop('+y').move(x, y - 0.03, z1))
+    k.add(C.extrude([(-w / 2, -h), (0, -h - w * 0.45), (w / 2, -h), (w / 2, 0), (-w / 2, 0)], 0.07, color, shade=0.55).drop('+y').grad(-h, 0, 0.12, -0.04).move(x, y, z1))
+    q = w * 0.34
+    if not lod:
+        k.add(C.box((w, 0.05, 0.16), trim, shade=0.6).drop('+y', '-x', '+x').move(x, y - 0.05, z1 - h + 0.1))
+    else:
+        k.add(C.extrude([(q, 0), (0, q * 1.8), (-q, 0), (0, -q * 1.8)], 0.05, trim, shade=0.65).drop('+y').move(x, y - 0.05, z1 - h * 0.45))
+        return
+    k.add(C.extrude([(q * s * math.cos(math.pi * i / 4 + math.pi / 2), q * s * math.sin(math.pi * i / 4 + math.pi / 2)) for i, s in enumerate((1.7, 0.5, 1, 0.5, 1.9, 0.5, 1, 0.5))], 0.05, trim, shade=0.65).drop('+y').move(x, y - 0.05, z1 - h * 0.45))
+
+
+def wall_torch(k, x, y, z, lod):
+    k.add(C.box((0.16, 0.6, 0.14), 'iron').drop('+y').move(x, y - 0.3, z - 0.1))
+    k.add(C.lathe([(0.12, 0), (0.34, 0.42)], 4 if lod else 7, 'bronze', cap1=not lod).move(x, y - 0.6, z - 0.1))
+    k.add(C.lathe([(0.24, 0), (0.29, 0.25), (0, 1.0)], 4 if lod else 6, 'e_fire', cap0=False).grad(0, 1.0, 0.3, -0.3).move(x, y - 0.6, z + 0.28))
+
+
+def arena_pier(k, x, y, z1, lod, w=1.0):
+    """Half column on a base, from below the sand to z1."""
+    r = k.r
+    k.add(C.box((w + 0.3, 0.5, 3.0), 'stone_warm', shade=0.5).drop('+y', '-z').move(x, y - 0.1, -0.5))
+    zs = [1.0, z1 - 0.7] if lod else [1.0 + (z1 - 1.7) * i / 4 for i in range(5)]
+    for i, (a, b) in enumerate(zip(zs, zs[1:])):
+        k.add(C.box((w - (0.05 if i % 2 else 0), 0.4, b - a - (0 if lod else 0.05)), 'stone_pale' if i % 2 or lod else 'stone_warm', shade=0.6).drop('+y', '-z', *(('+z',) if lod else ())).jshade(r, 0.03).move(x, y - 0.05, (a + b) / 2))
+    k.add(C.box((w + 0.32, 0.6, 0.62), 'stone_pale', shade=0.66).drop('+y').move(x, y - 0.1, z1 - 0.38))
+
+
+@model('props', 'arena_arch', 900, lod=True)
+def arena_arch(k, lod):
+    """Two storeys of blind arcade, 9.7 wide, 13 high, 2 below ground."""
+    r = k.r
+    W, y = 4.85, -1.0
+    k.add(C.box((2 * W, 0.2, 15.0), 'stone_dark', shade=0.16).drop('+y', '-z', '+z', '-x', '+x').occlude(0.3).move(0, 0.35, 5.5))
+    for z0, z1, half, spring, col in ((-2.0, 6.5, 1.45, 3.7, 'stone_warm'), (6.5, 12.3, 1.3, 9.6, 'stone_pale')):
+        for s in (-1, 1):
+            xc = s * W / 2
+            k.add(arch_plate(xc - W / 2, xc + W / 2, xc, half, spring, z0, z1, y, 0.25, 4 if lod else 7, col).jshade(r, 0.025).grad(z0, z1, -0.06, 0.05))
+            if not lod:
+                voussoirs(k, xc, half, spring, y - 0.05, 7)
+                k.add(C.box((2 * half, 0.35, 0.95), 'stone_pale', shade=0.55).drop('+y', '-z', '-x', '+x').move(xc, -0.55, z0 + (0.48 if z0 > 0 else 2.2)))
+    for z, d, h, col in ((6.5, 0.42, 0.5, 'stone_pale'), (12.35, 0.5, 0.5, 'stone_pale')):   # cornices
+        k.add(C.box((2 * W, d + 1.0, h), col, shade=0.68).drop('+y', '-x', '+x').move(0, y - d + (d + 1.0) / 2, z))
+    if not lod:
+        for i in range(8):                                       # dentils under the upper cornice
+            k.add(C.box((0.42, 0.3, 0.3), 'stone_warm', shade=0.6).drop('+y', '+z').move((i - 3.5) * 1.18, y - 0.13, 11.95))
+    k.add(C.box((2 * W, 1.9, 0.5), 'stone_warm', shade=0.55).drop('-z', '-x', '+x').move(0, 0.05, 12.8))   # parapet with a broken line
+    for x, w, h in ((-3.9, 1.5, 0.75), (-1.3, 1.7, 0.7), (1.35, 1.6, 0.42), (3.85, 1.5, 0.78)):
+        k.add(C.box((w, 0.7, h), 'stone_pale', shade=0.66).drop('-z').jitter(r, 0 if lod else 0.05).move(x, y + 0.45, 13.05 + h / 2))
+    arena_pier(k, -W, y, 6.35, lod)
+    arena_pier(k, 0, y, 6.35, lod, 0.85)
+    for x in (-W, 0):
+        k.add(C.box((0.8, 0.36, 5.2), 'stone_warm', shade=0.62).drop('+y', '-z', '+z').move(x, y - 0.05, 9.4))
+    hanging(k, 0, y - 0.27, 11.5, 1.15, 3.4, 'cloth_red', lod=lod)
+    if not lod:
+        for x, z, w, h in ((-4.0, 6.3, 0.9, 1.5), (3.95, 12.2, 1.0, 1.7)):
+            k.add(ivy(r, w, h, 3).move(x, y - 0.1, z))
+        for x, z in ((-4.05, 5.4), (4.15, 1.6), (0.75, 5.7), (-0.8, 8.1), (4.1, 9.1), (4.1, 4.3)):    # single stones in the face
+            k.add(C.box((r.uniform(0.5, 0.8), 0.12, 0.42), r.choice(('stone_pale', 'stone', 'stone_warm')), shade=0.5).drop('+y').jshade(r, 0.05).move(x, y - 0.02, z))
+    return dict(ao=0.5, ao_dist=1.6)
+
+
+@model('props', 'arena_gate', 900, lod=True)
+def arena_gate(k, lod):
+    """Gate module: as wide as the arcade, a storey higher, with a bronze portcullis between two banners."""
+    r = k.r
+    W, y, half, spring = 4.85, -1.15, 2.1, 5.0
+    k.add(C.box((2 * W, 0.2, 9.8), 'stone_dark', shade=0.04).drop('+y', '-z', '+z', '-x', '+x').occlude(0.2).move(0, 0.4, 2.9))
+    k.add(arch_plate(-W, W, 0, half, spring, -2.0, 9.6, y, 0.4, 4 if lod else 8, 'stone_warm').grad(-2, 9.6, -0.06, 0.05))
+    voussoirs(k, 0, half, spring, y - 0.08, 5 if lod else 9, 0.62, 0.35)
+    for x in ((-1.2, 0, 1.2) if lod else (-1.6, -0.8, 0, 0.8, 1.6)):   # portcullis
+        k.add(C.box((0.2, 0.18, spring + half * 0.95 - abs(x) * 0.5), 'bronze', shade=0.6).drop('+y', '+z').move(x, -0.35, (spring + half * 0.95 - abs(x) * 0.5) / 2))
+    for z in ((2.0, 4.4) if lod else (0.9, 2.4, 3.9, 5.4)):
+        k.add(C.box((2 * half, 0.14, 0.2), 'bronze', shade=0.5).drop('+y', '-x', '+x').move(0, -0.4, z))
+    k.add(C.box((2 * W, 1.6, 0.6), 'stone_pale', shade=0.68).drop('+y').move(0, y + 0.3, 9.7))
+    k.add(C.box((2 * W - 0.5, 2.0, 3.6), 'stone_pale', shade=0.56).drop('-z').grad(-1.8, 1.8, -0.06, 0.05).move(0, 0, 11.7))
+    k.add(C.box((2 * W + 0.1, 2.5, 0.55), 'stone_warm', shade=0.68).move(0, -0.05, 13.75))
+    gable = [(-W, 0), (W, 0), (0, 2.1)]
+    k.add(C.extrude(gable, 2.0, 'stone_pale', shade=0.62).drop('-z').move(0, 0, 14.0))
+    k.add(C.extrude([(-W + 1.5, 0.3), (W - 1.5, 0.3), (0, 1.62)], 0.1, 'cloth_crimson', shade=0.5).drop('+y').move(0, -1.02, 14.0))
+    sun = [((0.62 if i % 2 else 0.95) * math.cos(math.pi * i / 6), (0.62 if i % 2 else 0.95) * math.sin(math.pi * i / 6)) for i in range(0, 12, 2 if lod else 1)]
+    k.add(C.extrude(sun, 0.18, 'gold', shade=0.62).drop('+y').move(0, -1.12, 11.7))
+    if not lod:
+        k.add(C.extrude([(0.42 * math.cos(math.pi * i / 3), 0.42 * math.sin(math.pi * i / 3)) for i in range(6)], 0.14, 'verdigris', shade=0.6).drop('+y').move(0, -1.25, 11.7))
+    for s in (-1, 1):
+        arena_pier(k, s * (W - 0.05), y, 9.4, lod, 1.1)
+        hanging(k, s * 3.45, y - 0.12, 8.8, 1.3, 4.0, 'cloth_red', lod=lod)
+        k.add(C.box((1.5, 0.12, 2.2), 'cloth_teal', shade=0.45).drop('+y', *(('-x', '+x', '-z', '+z') if lod else ())).move(s * 2.9, -1.03, 11.7))
+        wall_torch(k, s * 3.45, y, 2.6, lod)
+        k.add(C.box((0.95, 0.95, 0.9), 'stone_pale', shade=0.62).drop('-z').move(s * (W - 0.6), 0, 14.45))
+    if not lod:
+        k.add(ivy(r, 1.3, 1.8, 4).move(-2.6, y - 0.55, 9.5), ivy(r, 0.9, 1.3, 3, 'leaf_dark').move(3.9, -1.2, 13.6))
+    return dict(ao=0.5, ao_dist=1.6)
+
+
+STAND_ROWS, STAND_RISE, STAND_DEPTH = 5, 1.6, 3.2
+
+
+def stand_half(y):
+    """Half width of the wedge at depth y (-8 front, 8 back)."""
+    return C.lerp(9.95, 12.7, (y + 8) / 16) / 2 + 0.02
+
+
+def wedge(y0, y1, z0, z1, color, shade, a=-1.0, b=1.0, gap=0.0):
+    """Block between the rays a..b (-1..1 across the wedge): top and front only."""
+    h0, h1 = stand_half(y0), stand_half(y1)
+    v = [(a * h0 + gap, y0, z0), (b * h0 - gap, y0, z0), (b * h0 - gap, y0, z1), (a * h0 + gap, y0, z1), (b * h1 - gap, y1, z1), (a * h1 + gap, y1, z1)]
+    p = C.Part(v, [(0, 1, 2, 3), (3, 2, 4, 5)], color, shade)
+    p.s[0] = [shade - 0.16] * 4
+    return p
+
+
+@model('props', 'arena_stand', 500, lod=True)
+def arena_stand(k, lod):
+    """Five rows of benches with a stair in the middle, on ground that climbs 1 in 2. z = 0 is the ground at the front."""
+    r = k.r
+    for i in range(STAND_ROWS):
+        y0, z = -8 + STAND_DEPTH * i, STAND_RISE * (i + 1) - 0.1
+        k.add(wedge(y0, y0 + STAND_DEPTH, z - STAND_RISE - (3.6 if i == 0 else 0.3), z, 'stone_warm', 0.42).jshade(r, 0.03))
+        cuts = [(-0.985, -0.13), (0.13, 0.985)] if lod else [(-0.985, -0.7), (-0.7, -0.42), (-0.42, -0.13), (0.13, 0.41), (0.41, 0.7), (0.7, 0.985)]
+        for j, (a, b) in enumerate(cuts):                        # seats, some worn, some with a cushion
+            low = 0 if lod else r.choice((0, 0, 0.03, 0.08))
+            k.add(wedge(y0 + 0.02 - 0.22, y0 + 1.35, z - 0.05, z + 0.5 - low, 'stone_pale', 0.64, a, b, 0 if lod else 0.03).jshade(r, 0.05))
+            if not lod and (i * 5 + j * 3) % 7 == 0:
+                k.add(wedge(y0 - 0.1, y0 + 1.0, z + 0.42, z + 0.6, r.choice(('cloth_red', 'cloth_teal', 'cloth_yellow')), 0.55, a + 0.05, b - 0.05))
+        if not lod:                                              # stair: two steps up the riser of the row
+            for d, up in ((0.75, 0.52), (0.3, 1.04)) if i else ():
+                k.add(C.box((1.15, d, 0.52), 'stone_pale', shade=0.55).drop('-z', '+y').move(0, y0 - d / 2, z - STAND_RISE + up - 0.26))
+            k.add(C.box((1.15, 0.5, 0.16), 'stone_pale', shade=0.6).drop('-z', '+y').move(0, y0 + 0.3, z + 0.08))
+    z = STAND_RISE * STAND_ROWS - 0.1
+    h = stand_half(7.6)
+    k.add(C.box((2 * h, 0.7, 2.0), 'stone_warm', shade=0.5).drop('-z', '-x', '+x').move(0, 7.6, z + 1.0))    # wall at the back
+    k.add(C.box((2 * h, 1.0, 0.35), 'stone_pale', shade=0.66).drop('-x', '+x').move(0, 7.6, z + 2.1))
+    for x in (-4.7, -1.6, 1.6, 4.7):
+        k.add(C.box((1.3, 0.7, 0.8), 'stone_pale', shade=0.62).drop('-z').move(x, 7.6, z + 2.65))
+    return dict(ao=0.4, ao_dist=1.2)
+
+
+@model('props', 'arena_awning', 420, lod=True)
+def arena_awning(k, lod):
+    """Striped sailcloth over the upper benches. Same origin as arena_stand."""
+    r = k.r
+    front, back, zf, zb = -0.6, 7.3, 8.9, 11.6
+    for s in (-1, 1):
+        k.add(C.tube([(s * 4.6, front, 3.0), (s * 4.6, front - 0.1, zf + 0.35)], 0.13, 3 if lod else 6, 'wood_dark', caps=not lod))
+        k.add(C.tube([(s * 5.2, back, 7.5), (s * 5.2, back, zb + 0.6)], 0.14, 3 if lod else 6, 'wood_dark', caps=not lod))
+        for x, y, z in (() if lod else ((s * 4.6, front - 0.1, zf + 0.3), (s * 5.2, back, zb + 0.55))):
+            k.add(C.lathe([(0.1, 0), (0.24, 0.2), (0, 0.6)], 4 if lod else 5, 'gold', cap0=False, shade=0.6).move(x, y, z))
+    n = 7
+
+    def cloth(u, v):
+        sag = 0.55 * math.sin(math.pi * u) + 0.5 * math.sin(math.pi * v)
+        return ((u - 0.5) * C.lerp(9.4, 10.6, v), C.lerp(front - 0.3, back, v), C.lerp(zf, zb, v) - sag)
+    p = C.sheet(cloth, n, 1 if lod else 4, 0.06, 'cloth_cream')
+    p.color('cloth_red', lambda c, _: int((c.x / C.lerp(9.4, 10.6, (c.y - front) / (back - front)) + 0.5) * n * 0.9999) % 2 == 0)
+    k.add(p.jshade(r, 0.02).light(0.12))
+    for i in range(0, n, 2 if lod else 1):                       # valance
+        x = (i - 3) * 9.4 / n
+        z = zf - 0.55 * math.sin(math.pi * (i + 0.5) / n)
+        w = 9.4 / n / 2
+        k.add(C.extrude([(-w, -0.55), (0, -0.95), (w, -0.55), (w, 0.12), (-w, 0.12)], 0.06, 'cloth_red' if i % 2 == 0 else 'cloth_cream', shade=0.55).drop('+z', *(('-x', '+x') if lod else ())).move(x, front - 0.33, z))
+    return dict(ao=0.25, ao_dist=1.5)
