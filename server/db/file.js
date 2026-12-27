@@ -60,7 +60,7 @@ export class FileStore {
       t.wins += r.won ? 1 : 0;
       t.kills += r.kills;
       t.xp += r.xp;
-      if (br || kind === 'cup') t.bestPlace = t.bestPlace ? Math.min(t.bestPlace, r.place) : r.place;
+      if (br) t.bestPlace = t.bestPlace ? Math.min(t.bestPlace, r.place) : r.place;
       const c = u.chars[r.charId];
       if (br && r.won && c) c.masteryWins = Math.min(c.wins, c.masteryWins + 1);
     }

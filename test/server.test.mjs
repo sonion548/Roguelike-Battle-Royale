@@ -636,7 +636,7 @@ for (const kind of ['file', 'postgres']) {
       assert.deepEqual([last.masteryWins, last.masteryCounted, last.unlocked], [10, true, ['Nyx mastery: Second Nature']]);
       assert.equal((await mastered()).mastery, true);
       const { user } = (await call(app, 'GET', '/api/me', { token: a.token })).json;
-      assert.deepEqual(user.kinds.map((k) => [k.kind, k.wins, k.matches]), [['br', 10, 11], ['duel', 11, 11]]);
+      assert.deepEqual(user.kinds.map((k) => [k.kind, k.wins, k.matches]), [['br', 10, 11], ['duel', 11, 11], ['cup', 0, 0]]);
       assert.equal(user.chars.filter((c) => c.mastery).length, 1, 'other characters are not affected');
     });
 
@@ -1585,6 +1585,31 @@ describe('matches', () => {
     a.send({ t: 'unqueue' });
     await until(() => out(a));
     assert.equal(app.matchmaker.waiting(), 0);
+    await app.stop();
+  });
+
+  test('a tournament keeps friends on one team, saves its own kind of record and has its own board', async () => {
+    const app = await boot(config('file', { queueMs: 500 }));
+    const [a, b] = await Promise.all([1, 2].map(() => join_(app)));
+    a.send({ t: 'party', op: 'create' });
+    const { code } = await a.wait('party');
+    b.send({ t: 'party', op: 'join', code });
+    await b.wait('party');
+    a.queue('cup', { party: code });
+    await a.wait('error', (e) => e.code === 'party_too_big');
+    a.queue('cup2', { party: code });
+    b.queue('cup2', { party: code });
+    const [ma, mb] = await Promise.all([a.wait('match'), b.wait('match')]);
+    assert.deepEqual([ma.matchId, ma.team, ma.map, ma.roster.length], [mb.matchId, mb.team, 'coliseum', 16]);
+    const x = await account(app);
+    const r = await app.saver.save(x.id, 'cup1', played({ mode: 'cup', place: 1, total: 16, won: true, kills: 3 }));
+    assert.deepEqual([r.counted, r.xp, r.masteryWins], [true, 390, 0]);
+    const { user } = (await call(app, 'GET', '/api/me', { token: x.token })).json;
+    assert.deepEqual(user.kinds.map((k) => [k.kind, k.wins, k.bestPlace]), [['br', 0, -1], ['duel', 0, -1], ['cup', 1, 1]]);
+    for (const period of ['all', 'week']) {
+      const rows = async (mode) => (await call(app, 'GET', `/api/leaderboard?by=wins&mode=${mode}&period=${period}`)).json.rows.length;
+      assert.deepEqual([await rows('cup'), await rows('br'), await rows('duel')], [1, 0, 0], period);
+    }
     await app.stop();
   });
 
