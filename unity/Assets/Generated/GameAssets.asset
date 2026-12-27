@@ -14,8 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.GameAssets
   models:
   - group: beasts
+    id: bristle_boar
+    prefab: {fileID: 2149884814119874370, guid: a24e5028fa6f3cdf9ade563db2a7e345, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: domehead
     prefab: {fileID: 6722033295382914861, guid: 7dfaf99313bed486482da093344b4b68, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: dust_hare
+    prefab: {fileID: 4926030358459264880, guid: be9bd3c5c864688f3afa5853ce0d394e, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 1
@@ -49,6 +63,20 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: marsh_lynx
+    prefab: {fileID: 1771760583418012564, guid: 725b934a4e57e18dca3fcaea6c02264d, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: moss_toad
+    prefab: {fileID: 4077048744138729716, guid: abb10fe9d2b484ba18afc3aceafcfb2a, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: mossback
     prefab: {fileID: 6945377229567140410, guid: 49f120cd3c9aba5e5b0fdaf209922bd4, type: 3}
     mesh: {fileID: 0}
@@ -56,8 +84,36 @@ MonoBehaviour:
     animated: 1
     upperLayer: 1
   - group: beasts
+    id: river_otter
+    prefab: {fileID: 8474395763542074978, guid: f163179b49c16e803ab298de1b174c8a, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
     id: scrub_hound
     prefab: {fileID: 5494441755312542821, guid: ab84d8ebfdcf6c4a3ad1486c6c4271d3, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: stripe_skunk
+    prefab: {fileID: 109479249297774135, guid: b06e1828fb0c9413f810f3fd6224943f, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: thistle_hog
+    prefab: {fileID: 6625305997873648436, guid: 5b216c7fbeb536e80ae29c36efeec913, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: yap_jackal
+    prefab: {fileID: 9199727253390005981, guid: a31420c5d53f3c759b2fd538cc7fc8cd, type: 3}
     mesh: {fileID: 0}
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 1

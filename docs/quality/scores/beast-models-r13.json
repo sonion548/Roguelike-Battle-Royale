@@ -1,0 +1,177 @@
+{
+ "batch": "beast-models",
+ "round": 13,
+ "items": [
+  {
+   "id": "model/marsh_lynx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.0,
+    "form": 8.6,
+    "color": 8.7,
+    "detail": 8.4,
+    "technical": 8.1
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit9/marsh_lynx_model.png",
+    "critic_out9/zoom.png",
+    "critic_out9/heads.png",
+    "check.py marsh_lynx"
+   ],
+   "good": "Tufted ears, ruff and bob tail say lynx at any distance; three whole stripes and a clean rump.",
+   "improve": [
+    "Nose-to-mouth line: in the side view it stands free in front of the muzzle as a black spike; push it 2-3 cm back onto the skin.",
+    "Muzzle, front view: still a flat wide box; narrow the lower edge 10-15% and round the two whisker pads.",
+    "Cheek locks, front view: still cover the outer eye corner; move 2 cm out.",
+    "Rump below the tail: smooth; 3 short locks."
+   ]
+  },
+  {
+   "id": "model/dust_hare",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.3,
+    "color": 8.5,
+    "detail": 8.2,
+    "technical": 8.3
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit9/dust_hare_model.png",
+    "critic_out9/zoom.png",
+    "critic_out9/heads.png",
+    "check.py dust_hare"
+   ],
+   "good": "Long hind feet and big thighs now give the spring; black-tipped ears are unmistakable.",
+   "improve": [
+    "Head, side view: long straight wedge, still deer-like; shorten the muzzle 15-20%, round the forehead and add a fuller cheek.",
+    "Neck: carry the head 5-6 cm further back, so it sits on the shoulders.",
+    "Back view: smooth thighs and a white hexagon with straight edges; 5-6 fur points around it and 2-3 locks per thigh.",
+    "White cheek lock: a horizontal tusk behind the jaw; turn it 40 degrees down, 30% shorter."
+   ]
+  },
+  {
+   "id": "model/river_otter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.4,
+    "color": 8.5,
+    "detail": 8.2,
+    "technical": 8.3
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit9/river_otter_model.png",
+    "critic_out9/zoom.png",
+    "critic_out9/heads.png",
+    "check.py river_otter"
+   ],
+   "good": "One long smooth line from nose to tail tip; dark back stripe, cream bib and whiskers.",
+   "improve": [
+    "Ears: square slabs in the side view; round cups, 30% smaller, leaning back 20 degrees.",
+    "Head: long bare wedge, snake-like in the side view; shorten the muzzle 10-12%, add puffed whisker pads and a brow plane.",
+    "Back view: tail, rump and back merge into one dark lump; lighter flank edge beside the tail root, 2-3 flat locks.",
+    "Nose: a black star with sharp points; make it a rounded triangle."
+   ]
+  },
+  {
+   "id": "model/moss_toad",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.4,
+    "color": 8.6,
+    "detail": 8.2,
+    "technical": 8.0
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit9/moss_toad_model.png",
+    "critic_out9/zoom.png",
+    "critic_out9/heads.png",
+    "check.py moss_toad"
+   ],
+   "good": "Grumpy mouth and lidded yellow eyes; grey stones now carry the mossy-stone idea.",
+   "improve": [
+    "Back view: the moss is one separate bunch of cobbles on a smooth rump; join it to the back moss, 5-6 more pieces of mixed size spreading sideways over the crease.",
+    "Legs: green to brown is still one straight trouser line; break it with 4-5 points per leg, 3-5 cm deep.",
+    "Attach the floating toes of both fore paws near (0.15,-0.25,0) and the moss piece near (-0.10,0.10,0.66).",
+    "Moss and stones: all the same hexagonal lump; stones 40% bigger and flatter, 2-3 only per side."
+   ]
+  },
+  {
+   "id": "animation/dust_hare",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.2,
+    "timing": 7.8,
+    "polish": 8.2
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: each blow readable, no broken skin in extreme poses",
+   "evidence": [
+    "crit9/dust_hare_motion.png",
+    "critic_out9/zoom.png",
+    "critic_out9/hare.png",
+    "critic_out9/log.txt"
+   ],
+   "good": "Crouch and full rear-up are clear at once, facing the target; the ears follow run and attack.",
+   "improve": [
+    "Attack1 frames 8-15: three full paw cycles in about 9 frames, so a blow lasts 1.5 frames and flickers; use 3 blows of 3 frames each.",
+    "Attack1: hold each blow 1 frame, paw 8-10 cm further forward, the other paw at the chest; now frames 8-14 have one silhouette from the side.",
+    "Attack1: body moves 5-6 cm forward and the head nods 6-8 degrees with each blow.",
+    "Run frames 9-11: ears 15 degrees further back in flight, forward at landing."
+   ]
+  },
+  {
+   "id": "animation/river_otter",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.6,
+    "timing": 8.6,
+    "polish": 8.4
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: each blow readable, no broken skin in extreme poses",
+   "evidence": [
+    "crit9/river_otter_motion.png",
+    "critic_out9/zoom.png",
+    "critic_out9/otter.png",
+    "critic_out9/log.txt"
+   ],
+   "good": "Run now flows between arched back and long stretch; the bite coils and darts with the tail countering.",
+   "improve": [
+    "Hit frame 5: tail tip still 6.3 cm under the ground; lift Tail2 another 10 degrees.",
+    "Death frames 30-37: head 4.7 cm under the ground; raise the neck 5 degrees.",
+    "Attack1 frames 9-11: body holds one pose; let the head shake 8 degrees once."
+   ]
+  },
+  {
+   "id": "animation/thistle_hog",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.3,
+    "readability": 8.3,
+    "timing": 8.0,
+    "polish": 7.5
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: each blow readable, no broken skin in extreme poses",
+   "evidence": [
+    "crit9/thistle_hog_motion.png",
+    "critic_out9/zoom.png",
+    "critic_out9/hog.png",
+    "critic_out9/log.txt"
+   ],
+   "good": "Quills really lead now: an original, unmistakable attack; landing flat with a shake has weight.",
+   "improve": [
+    "Attack1 frames 9-10: the pale quill tips and some leaves come off and float beside the body, the chest skin stretches 4.7 times; bind each leaf with its tip to one bone, spread the bend over Spine and Chest.",
+    "Attack1 frames 9-12, back view (the player's): bare belly with straight body, no ball; tuck hind legs to the belly, 25-30 degrees more spine bend, pitch 15 degrees less.",
+    "Attack1 frames 8-9: the flip from level to upright takes about 1.5 frames; begin the pitch at frame 6-7 (about 25 degrees at frame 8).",
+    "Attack1 frames 14-16: flare the quills 10-15 degrees at landing."
+   ]
+  }
+ ]
+}

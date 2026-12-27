@@ -98,15 +98,22 @@ def soften(b, rounds=5):
     import numpy as np
     at = np.array(list(key))
     ks = list(key)
+    root = None  # the share of the last lock: its coloured tip and the blossom on a stalk move with it
     for n, a, z in b.parts:
-        if n not in ("fur", "feather", "paint", "mark"):
+        if n not in ("fur", "furtip", "feather", "paint", "mark"):
             continue
         ids = sorted({i for f in b.f[a:z] for i in f})
+        if n == "furtip" and root:
+            for i in ids:
+                b.w[i] = root
+            continue
         if not ids or any(b.w[i].get("Head", 0) + b.w[i].get("Jaw", 0) > .3 for i in ids):
+            root = None
             continue
         P = np.array([tuple(b.v[i]) for i in ids])
         d = ((P[:, None] - at[None]) ** 2).sum(2)
         own = int(np.unravel_index(d.argmin(), d.shape)[1])
+        root = w[ks[own]] if n == "fur" else root
         for i, row in zip(ids, d):
             if n not in ("paint", "mark"):
                 b.w[i] = w[ks[own]]

@@ -421,13 +421,14 @@ def box_(k):
     def fn(t):
         crouch, up = env(t, 0, .16, .20, .34), env(t, .20, .38, .74, .98)
         crouch, up = crouch * crouch * (3 - 2 * crouch), up * up * (3 - 2 * up)
-        a = TAU * 3 * (t - .36) / .40
-        on = env(t, .30, .40, .72, .82)
-        q = pose(y=(.10 * crouch - .16 * up) * k, z=(-.14 * crouch + .06 * up) * k, pitch=6 * crouch - 46 * up, spine=-6 * up, neck=10 * crouch + 26 * up, head=6 * crouch + 14 * up, jaw=12 * up, twist=10 * S(a) * on, yaw=-6 * S(a) * on,
-                 ears=34 * crouch + 24 * env(t, .24, .40, .50, .70) - 22 * env(t, .74, .90, .92, 1), tail=-16 * up, hy=-.03 * up * k)
+        on = env(t, .32, .38, .80, .86)
+        blow = max(-1, min(1, 1.7 * S(TAU * 1.5 * (t - .36) / .46))) * on  # three blows of three frames: left, right, left
+        hard = abs(blow)
+        q = pose(y=(.10 * crouch - .16 * up - .08 * hard) * k, z=(-.14 * crouch + .06 * up) * k, pitch=6 * crouch - 46 * up + 5 * hard, spine=-6 * up, neck=10 * crouch + 24 * up + 3 * hard, head=6 * crouch + 12 * up + 7 * hard, jaw=12 * up, twist=15 * blow, yaw=-6 * blow,
+                 ears=-34 * crouch + 12 * up - 20 * hard, tail=-16 * up, hy=-.03 * up * k)
         for n, s in (("LeftHand", 1), ("RightHand", -1)):
-            w = .5 + .5 * S(a) * s
-            q["paws"][n] = ((-.02 * s * up * k, (-.14 - .44 * w * on) * up * k, (.74 + .14 * (1 - w) * on) * up * k), -30 * up)
+            w = max(0, blow * s)
+            q["paws"][n] = ((-.03 * s * up * k, (-.13 - .56 * w) * up * k, (.64 + .14 * w) * up * k), -30 * up)
         return q
     return fn
 
@@ -450,9 +451,9 @@ def snap(k):  # the otter coils to one side and darts forward
 
 def bristle(k):
     """The hedgehog digs in, curls up and throws itself forward with its quills first, almost standing on its nose; lands flat and shakes its leaves."""
-    ball = dict(pitch=54, spine=20, neck=30, head=34, fy=.16, fz=1.10, fp=50, hy=-.10, hz=1.50, hp=60)
-    return keys4(k, (0, {}), (.24, dict(y=.24, z=-.13, pitch=-12, neck=14, head=14, spine=4, tail=10)), (.30, dict(y=.22, z=-.14)), (.39, dict(y=0, z=.74, pitch=4, neck=16, head=18, fz=.62, hz=.66, fp=30, hp=40)), (.47, dict(y=-.26, z=1.24, **ball)), (.58, dict(y=-.52, z=1.20, **ball)),
-                 (.72, dict(y=-.44, z=-.12, pitch=-4, spine=-4, neck=4, head=4, fy=-.02, fz=0, fp=0, hy=0, hz=0, hp=0)), (.80, dict(y=-.36, z=-.08, roll=7)), (.88, dict(y=-.18, z=0, roll=-6, pitch=0, spine=0, neck=0, head=0)), (1, dict(bones.BASE)))
+    ball = dict(pitch=36, spine=34, chest=22, neck=30, head=34, fz=1.12, fp=50, hz=1.26, hp=80)
+    return keys4(k, (0, {}), (.24, dict(y=.24, z=-.13, pitch=-12, neck=14, head=14, spine=4, tail=10)), (.30, dict(y=.22, z=-.14)), (.38, dict(y=0, z=.66, pitch=10, spine=8, neck=18, head=20, fz=.56, hz=.62, fp=30, hp=40)), (.49, dict(y=-.26, z=1.24, fy=-.10, hy=-.55, **ball)), (.60, dict(y=-.52, z=1.20, fy=-.34, hy=-.80, **ball)),
+                 (.72, dict(y=-.44, z=-.16, pitch=-6, spine=-8, chest=0, neck=4, head=4, fy=-.02, fz=0, fp=0, hy=0, hz=0, hp=0)), (.80, dict(y=-.36, z=-.08, roll=7)), (.88, dict(y=-.18, z=0, roll=-6, pitch=0, spine=0, neck=0, head=0)), (1, dict(bones.BASE)))
 
 
 def tail_up(fn, deg):
@@ -481,10 +482,10 @@ def low_(k, name, run, frames, attack, long_, walk, idle, edge, up, sit, **more)
 
 
 PETS |= {
-    "dust_hare": small("dust_hare", ((0, .34, .56), (0, .18, .56), (0, .02, .53), (0, -.20, .54)), ((0, -.20, .58), (0, -.325, .695)), (0, -.60, .685), (0, -.445, .66), ((0, .39, .58), (0, .46, .66), (0, .48, .80)), 1.16, .06,
-                       low_(.75, "hare", with_ears(hop4(.70, .18, .15, .75, bend=17, tuck=48), 15, .30, 12), 14, box_(.8), 22, walk4(.28, .06, .7, 4), with_ears(idle4(.8, 1.2, 18, 8), 5), .15, .05, sit4(.75, -.20, 34, -.10), rise=1.1), ears=((0, -.385, .80), (0, -.16, 1.12))),
-    "river_otter": small("river_otter", ((0, .34, .26), (0, .18, .29), (0, 0, .29), (0, -.27, .31)), ((0, -.28, .33), (0, -.45, .42)), (0, -.725, .425), (0, -.565, .385), ((0, .40, .24), (0, .64, .18), (0, .93, .21)), 1.16, .05,
-                         low_(.48, "otter", run4(.36, .08, .075, 32, (0, .06, .46, .53), .26, 28, (.03, -.02), 9, 0, 8), 12, snap(.6), 14, walk4(.20, .035, .5, 6), idle4(.5, 1.2, 20, 8), .16, .04, sit4(.48, -.05, 26, -.05)) | dict(Hit=(11, tail_up(hurt_more(.48, 14, .12, 12), -16), 0), Death=(38, curled(fall4(.48, .16, .04), 24), 0))),
+    "dust_hare": small("dust_hare", ((0, .34, .56), (0, .18, .56), (0, .02, .53), (0, -.20, .54)), ((0, -.20, .58), (0, -.275, .695)), (0, -.522, .685), (0, -.395, .66), ((0, .39, .58), (0, .46, .66), (0, .48, .80)), 1.16, .06,
+                       low_(.75, "hare", with_ears(hop4(.70, .18, .15, .75, bend=17, tuck=48), -20, .30, -4), 14, box_(.8), 22, walk4(.28, .06, .7, 4), with_ears(idle4(.8, 1.2, 18, 8), 5), .15, .05, sit4(.75, -.20, 34, -.10), rise=1.1), ears=((0, -.335, .80), (0, -.11, 1.12))),
+    "river_otter": small("river_otter", ((0, .34, .26), (0, .18, .29), (0, 0, .29), (0, -.27, .31)), ((0, -.28, .33), (0, -.45, .42)), (0, -.700, .425), (0, -.565, .385), ((0, .40, .24), (0, .64, .18), (0, .93, .21)), 1.16, .05,
+                         low_(.48, "otter", run4(.36, .08, .075, 32, (0, .06, .46, .53), .26, 28, (.03, -.02), 9, 0, 8), 12, snap(.6), 14, walk4(.20, .035, .5, 6), idle4(.5, 1.2, 20, 8), .16, .04, sit4(.48, -.05, 26, -.05)) | dict(Hit=(11, tail_up(hurt_more(.48, 14, .12, 12), -26), 0), Death=(38, curled(fall4(.48, .16, .04), 24), 0))),
     "thistle_hog": small("thistle_hog", ((0, .22, .20), (0, .09, .23), (0, -.02, .235), (0, -.15, .215)), ((0, -.16, .21), (0, -.24, .205)), (0, -.46, .186), (0, -.325, .165), ((0, .25, .17), (0, .31, .14), (0, .35, .13)), 1.18, .05,
                          low_(.36, "hog", run4(.20, .045, .022, 7, (0, .50, .50, 0), .38, 24, (.01, -.01), 3, 0, 5), 10, bristle(.42), 20, walk4(.13, .025, .35, 6), idle4(.4, 1.4, 20, 10), .17, .10, sit4(.36, -.04, 16, -.03))),
     "moss_toad": small("moss_toad", ((0, .24, .22), (0, .12, .30), (0, -.02, .33), (0, -.17, .35)), ((0, -.18, .36), (0, -.25, .36)), (0, -.50, .38), (0, -.24, .325), ((0, .30, .19), (0, .35, .15), (0, .38, .13)), 1.08, .08,

@@ -367,14 +367,15 @@ def tuft(F, p, n, d, L, W, T, color, w, lift=.35, shade=.45, tip=None, n_=4, cut
     d = (V(d) - n * V(d).dot(n)).normalized()
     a, m, e = p - d * W * .3 - n * T * .5, p + d * L * .48 + n * L * lift * .35, p + d * L + n * L * lift
     k = dict(angle=14, name="fur")
+    tk = dict(angle=14, name="furtip")  # follows the lock built just before it
     if tip and cut:  # dark up to the bend and beyond, bright only at the end
         c = m.lerp(e, cut)
         t = 1 - cut
         F.b.add(sweep([a, m, c], [(W * .5, T), (W * .40, T * .72), (W * .40 * t, T * .72 * t)], n=n_, up=tuple(n)), color, w, shade=shade, **k)
-        F.b.add(sweep([c - (c - m) * .02, e], [(W * .40 * t, T * .72 * t), (.001, .001)], n=n_, up=tuple(n)), tip, w, shade=shade, **k)
+        F.b.add(sweep([c - (c - m) * .02, e], [(W * .40 * t, T * .72 * t), (.001, .001)], n=n_, up=tuple(n)), tip, w, shade=shade, **tk)
     elif tip:
         F.b.add(sweep([a, m], [(W * .5, T), (W * .40, T * .72)], n=n_, up=tuple(n)), color, w, shade=shade, **k)
-        F.b.add(sweep([m - (m - a) * .02, e], [(W * .40, T * .72), (.001, .001)], n=n_, up=tuple(n)), tip, w, shade=shade, **k)
+        F.b.add(sweep([m - (m - a) * .02, e], [(W * .40, T * .72), (.001, .001)], n=n_, up=tuple(n)), tip, w, shade=shade, **tk)
     else:
         F.b.add(sweep([a, m, e], [(W * .5, T), (W * .40, T * .72), (.001, .001)], n=n_, up=tuple(n)), color, w, shade=shade, **k)
 
