@@ -34,6 +34,14 @@ stage.setup_render(len(turns) * px, int(px * H / W * len(names)), 14)
 bpy.context.scene.render.threads = 2
 stage.lights()
 cz = len(names) * H / 2 - .12
-stage.camera((0, -19, cz + 2.6), (0, 0, cz), ortho=max(len(turns) * W, len(names) * H))
+if "head" in opt:  # head=y,z,size: close-up
+    y, z, k = (float(q) for q in opt["head"].split(","))
+    stage.setup_render(px, px, 16)
+    t = turns[0] * 3.14159 / 180
+    import math
+    c = (-y * math.sin(t) - (len(turns) - 1) / 2 * W, y * math.cos(t), z)
+    stage.camera((c[0], -9, z + .6), c, ortho=k)
+else:
+    stage.camera((0, -19, cz + 2.6), (0, 0, cz), ortho=max(len(turns) * W, len(names) * H))
 bpy.context.scene.render.filepath = out
 bpy.ops.render.render(write_still=True)

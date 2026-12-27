@@ -1,0 +1,43 @@
+{
+ "batch": "beast-models",
+ "round": 1,
+ "items": [
+  {
+   "id": "model/ember_drake",
+   "type": "model",
+   "criteria": {
+    "silhouette": 7.4,
+    "form": 6.5,
+    "color": 7.0,
+    "detail": 6.2,
+    "technical": 6.0
+   },
+   "benchmark": "Creature companions and bosses of leading stylised hero games and battle royales (quality level only): one exaggerated idea, clean plate layering, a face that reads from the front, joints that visibly carry weight",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/a.png (5 sides)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/m1.png (head)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/m2.png (feet, wing, belly)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/m3.png (black outline)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/m4.png (small: whole frame 150, 60, 30 px high)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/m5.png and grey.png (beside warden and nyx)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/m6.png (clipping close-ups)",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/top.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic2/q.py (hidden triangles, teeth, size)"
+   ],
+   "good": "Outline says dragon at once from front and behind; closed skin with connected legs; the throat scutes, dark-to-orange ridge and layered neck plates are at the heroes' level.",
+   "improve": [
+    "Teeth: roots stand outside the lip as loose diamonds; move them 1.5-2cm inwards, bury the root 2.5cm, cut 9 pairs to 5 with one clearly larger fang.",
+    "Face: shorten the snout 20%, widen the skull 15%, turn the eyes 25 degrees forward and enlarge them 35%.",
+    "Front legs are straight posts: push the elbow 9cm back, bring the wrist forward, widen the paw 20%.",
+    "Shoulder: three plates pierce each other and leave broken gold hooks; use two plates with 2.5cm clearance.",
+    "Feet: a boot with claws on top; split three toes and start claws at the toe tips.",
+    "Red skin shows through brow and nose plates; nostrils and tooth roots break through; raise the plates 1cm.",
+    "Wing: membrane passes over the finger bones near the tips, fingertip bones pierce the claws, inner corner floats over the back.",
+    "Body and plates share one red: darken the skin, lighten the upper plates, and add a quiet zone on the flank.",
+    "Tail star is flat and reads as a pickup from behind; replace with 3 swept blades of unequal length.",
+    "Generic red dragon with orange wings: give it one idea of its own, such as a furnace glow between the throat scutes.",
+    "About 980 of 6738 triangles cannot be seen from any of 60 directions; spend them on toes, elbows and eyelids."
+   ]
+  }
+ ]
+}
