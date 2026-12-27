@@ -65,6 +65,7 @@ namespace Game
             switch (def.Shape)
             {
                 case FxShape.Burst: Burst(from, r, def.Color, def.Element); break;
+                case FxShape.Reap: Reap(from, r, def.Color); break;
                 case FxShape.Swing: Slash(from, line, r, def.Color); break;
                 case FxShape.Muzzle: Muzzle(from, line, def.Color); break;
                 case FxShape.Cone: Cone(from, line, r, def.Color, def.Element); break;
@@ -166,10 +167,11 @@ namespace Game
                     break;
                 case Element.Frost:
                     Mark(p, r, Rime, 3f);
-                    P.Burst(Puff.Smoke, p, n / 2, r * 1.5f, r * 0.2f, SmokeFrost, 0.8f + r * 0.2f, 0.9f);
+                    P.Skirt(Ground(p), n / 2, r * 1.6f, r * 0.3f, Palette.Alpha(SmokeFrost, 0.45f), 0.6f + r * 0.12f, 0.8f);
+                    Debris.Spikes(p, Mathf.Clamp(4 + Mathf.RoundToInt(r * 2f), 5, 14), r * 0.8f, 0.5f + r * 0.28f, Color.Lerp(Palette.Frost, Color.white, 0.25f), 28f, 1.1f);
                     P.Burst(Puff.Spark, p, n, r * 3f + 2f, 0.1f, c, 0.16f, 0.6f, 3f);
                     P.Burst(Puff.Wisp, p, n / 2, r * 2.4f, r * 0.2f, Color.Lerp(c, Color.white, 0.4f), 0.5f + r * 0.16f, 0.4f, 0.8f);
-                    Debris.Throw(p, n / 2, r, Palette.Frost, 0.9f);
+                    Debris.Throw(p, n / 4, r, Palette.Frost, 0.8f);
                     break;
                 case Element.Water:
                     Mark(p, r * 0.9f, Damp, 2.5f);
@@ -180,8 +182,10 @@ namespace Game
                     break;
                 case Element.Shadow:
                     Mark(p, r * 0.9f, Gloom, 2.5f);
-                    P.Burst(Puff.Smoke, p, n / 2, r * 1.5f, r * 0.2f, SmokeShadow, 0.8f + r * 0.25f, 0.9f, 0.5f);
-                    P.Burst(Puff.Wisp, p, n, r * 2.2f, r * 0.2f, c, 0.6f + r * 0.2f, 0.55f, 0.6f);
+                    P.Skirt(Ground(p), n / 2, r * 1.3f, r * 0.4f, Palette.Alpha(SmokeShadow, 0.55f), 0.6f + r * 0.14f, 0.8f);
+                    Debris.Spikes(p, Mathf.Clamp(4 + Mathf.RoundToInt(r * 1.6f), 5, 12), r * 0.85f, 0.6f + r * 0.32f, Color.Lerp(Palette.Shadow, Color.black, 0.45f), -38f, 0.6f); // claws that close
+                    P.Burst(Puff.Wisp, p, n / 2, r * 2.2f, r * 0.2f, c, 0.4f + r * 0.12f, 0.45f, 1.4f);
+                    P.Burst(Puff.Spark, p, n, r * 2.6f + 2f, 0.1f, c, 0.13f, 0.5f, 2f);
                     break;
                 case Element.Shock:
                     Mark(p, r * 0.6f, Scorch, 2.5f);
@@ -191,7 +195,8 @@ namespace Game
                         Lightning(p, Ground(p + Quaternion.Euler(0f, i * 90f + Random.value * 60f, 0f) * Vector3.forward * r), c);
                     break;
                 case Element.Poison:
-                    P.Burst(Puff.Smoke, p, n / 2, r * 1.2f, r * 0.2f, Palette.Alpha(c * 0.75f, 0.5f), 0.7f + r * 0.2f, 1f, 0.6f);
+                    Mark(p, r * 0.85f, Palette.Alpha(c * 0.7f, 0.6f), 2.5f);
+                    P.Burst(Puff.Smoke, p, n / 3, r * 1.2f, r * 0.2f, Palette.Alpha(c * 0.75f, 0.4f), 0.6f + r * 0.15f, 0.9f, 0.6f);
                     P.Burst(Puff.Wisp, p, n / 2, r * 1.8f, r * 0.2f, c, 0.4f + r * 0.12f, 0.55f, 2.6f);
                     P.Burst(Puff.Glow, p, n, r * 2f, r * 0.2f, c, 0.28f, 0.6f, 3f);
                     break;
@@ -200,6 +205,7 @@ namespace Game
                     P.Skirt(Ground(p), n + 6, r * 1.9f, r * 0.35f, Palette.Alpha(Palette.Dust, 0.65f), 0.7f + r * 0.2f, 0.9f);
                     P.Burst(Puff.Smoke, p, n / 3, r * 0.9f, r * 0.2f, Palette.Alpha(Palette.Cliff, 0.6f), 0.6f + r * 0.2f, 0.8f, 3f);
                     Debris.Throw(p, Mathf.Min(16, n), r, Palette.Cliff, 1.25f);
+                    if (r > 1.8f) Debris.Spikes(p, Mathf.Clamp(Mathf.RoundToInt(r * 2.4f), 5, 14), r * 0.95f, 0.3f + r * 0.16f, Palette.Cliff, 34f, 0.9f);
                     break;
                 default:
                     P.Burst(Puff.Glow, p, n, r * 3f, r * 0.2f, c, 0.35f + r * 0.1f, 0.45f, 1f);
@@ -238,6 +244,21 @@ namespace Game
             _slashes.Show(_slashMesh, p, look, range * 0.68f, range * 0.92f, new Color(1f, 1f, 1f, 0.6f), 0.13f, 75f);
         }
 
+        // A finishing blow: two cuts crossed over the victim, always facing the player.
+        void Reap(Vector3 p, float r, Color c)
+        {
+            p.y += 1f;
+            float s = Mathf.Clamp(r, 1f, 2.2f);
+            for (int i = -1; i <= 1; i += 2)
+            {
+                var cut = (_eye.right * i + _eye.up * 0.9f) * s;
+                _beams.Show(p - cut, p + cut, c, 0.34f, 0.32f);
+                _beams.Show(p - cut * 0.9f, p + cut * 0.9f, Color.white, 0.1f, 0.2f);
+            }
+            Ring(p, r * 0.4f, r * 1.2f, c, 0.4f);
+            Particles.Burst(Puff.Spark, p, 14, 8f, 0.1f, c, 0.14f, 0.5f, 4f);
+        }
+
         void Muzzle(Vector3 p, Vector3 dir, Color c)
         {
             dir = dir.normalized;
@@ -251,6 +272,13 @@ namespace Game
         {
             dir = dir.normalized;
             bool fire = element == Element.Fire;
+            if (!fire) // a fan of blades: three thin arcs one behind the other, and sparks
+            {
+                var look = Quaternion.LookRotation(dir);
+                for (int i = 0; i < 3; i++) _slashes.Show(_slashMesh, p, look * Quaternion.AngleAxis(i * 9f - 9f, Vector3.forward), range * (0.3f + 0.2f * i), range * (0.55f + 0.22f * i), Palette.Alpha(i == 1 ? Color.white : c, 0.7f), 0.2f + 0.05f * i, 40f);
+                for (int i = 0; i < 12; i++) Particles.Emit(Puff.Spark, p + dir, (dir + Random.insideUnitSphere * 0.5f) * (range * Random.Range(1.5f, 3f)), c, 0.09f, 0.28f);
+                return;
+            }
             int n = Mathf.CeilToInt(28 * Particles.Density);
             for (int i = 0; i < n; i++)
             {

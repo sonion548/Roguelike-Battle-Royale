@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game
 {
-    public enum FxShape { Burst, Swing, Muzzle, Cone, Line, Lightning, Trail, Aura, Pillar, Dust, Telegraph, Strip, Wedge, Glint, Opening, Reach, Dome, BloodTrail, Clank, Cards, SoundOnly }
+    public enum FxShape { Burst, Swing, Muzzle, Cone, Line, Lightning, Trail, Aura, Pillar, Dust, Reap, Telegraph, Strip, Wedge, Glint, Opening, Reach, Dome, BloodTrail, Clank, Cards, SoundOnly }
 
     // What the burst is made of.
     public enum Element { Plain, Fire, Frost, Water, Shadow, Shock, Poison, Earth }
@@ -65,8 +65,8 @@ namespace Game
             { "revive", new FxDef(FxShape.Pillar, Palette.Leaf, Sfx.Revive) },
             { "block", new FxDef(FxShape.Aura, Palette.Steel, Sfx.Block) },
             { "levelup", new FxDef(FxShape.Pillar, Palette.Gold, Sfx.LevelUp) },
-            { "cull", new FxDef(FxShape.Burst, Palette.Blood, Sfx.Kill, 0.2f) },
-            { "execute", new FxDef(FxShape.Burst, Palette.Blood, Sfx.Kill, 0.2f) },
+            { "cull", new FxDef(FxShape.Reap, Palette.Blood, Sfx.Kill, 0.2f) },
+            { "execute", new FxDef(FxShape.Reap, Palette.Blood, Sfx.Kill, 0.2f) },
             { "telegraph", new FxDef(FxShape.Telegraph, Palette.Blood, Sfx.None) },
             { "telegraph_line", new FxDef(FxShape.Strip, Palette.Blood, Sfx.None) },
             { "telegraph_cone", new FxDef(FxShape.Wedge, Palette.Blood, Sfx.None) },

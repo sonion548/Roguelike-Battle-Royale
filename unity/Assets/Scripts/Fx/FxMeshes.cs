@@ -93,6 +93,22 @@ namespace Game
             return Solid("Dart", v, t);
         }
 
+        // A pointed crystal that stands on its foot, 1 high, every side with its own light.
+        public static Mesh Crystal()
+        {
+            const int Sides = 5;
+            var v = new System.Collections.Generic.List<Vector3>();
+            Vector3 At(int i, float r, float y) => new Vector3(Mathf.Sin(i * 6.2832f / Sides) * r, y, Mathf.Cos(i * 6.2832f / Sides) * r);
+            for (int i = 0; i < Sides; i++)
+            {
+                Vector3 a = At(i, 0.13f, 0f), b = At(i + 1, 0.13f, 0f), c = At(i, 0.17f, 0.55f), d = At(i + 1, 0.17f, 0.55f);
+                v.AddRange(new[] { a, b, c, b, d, c, c, d, Vector3.up });
+            }
+            var t = new int[v.Count];
+            for (int i = 0; i < t.Length; i++) t[i] = i;
+            return Solid("Crystal", v.ToArray(), t);
+        }
+
         // War hammer along Z with its head in front, 1 long.
         public static Mesh Hammer()
         {

@@ -12,7 +12,7 @@ namespace Game
         {
             public VisualElement Root;
             public Bar Health, Rage;
-            public Label Back, Order;
+            public Label Back, Order, Time;
             public float Left;
             public int Shown = -1;
         }
@@ -72,6 +72,8 @@ namespace Game
                 Ui.Icon(t.Root, "beast_" + id, "beast-icon");
                 t.Back = Ui.Text(t.Root, "", "beast-back");
                 t.Order = Ui.Text(t.Root, "", "beast-order");
+                t.Time = Ui.Text(t.Root, "", "beast-time");
+                t.Time.Show(false);
                 t.Health = Ui.Bar(t.Root, "beast-health");
                 if (fights && _pack.rage.Length > 0) t.Rage = Ui.Bar(t.Root, "beast-rage");
                 _tiles.Add(t);
@@ -93,8 +95,10 @@ namespace Game
             Count(t);
             if (t.Rage == null) return;
             int rage = i < _pack.rage.Length ? _pack.rage[i] : 0;
-            t.Rage.Set(rage / 20f);
+            t.Rage.Set(rage > 20 ? (rage - 20) / 8f : rage / 20f);
             t.Root.Toggle("true-form", rage > 20);
+            t.Time.text = rage > 20 ? (rage - 20).ToString() : "";
+            t.Time.Show(rage > 20);
         }
 
         void Count(Tile t)

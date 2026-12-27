@@ -30,6 +30,27 @@ WINDOW = dict(hydra=(.60, .72, .62), harpies=(.50, .52, .46), starling_cloud=(.8
 VIEW |= {n: (*v, None) for n, v in WHOLE.items()}
 THINGS = dict(hawk=(34, 62), storm_eagle=(34, 62), beast_bone=(52, 40), beast_den=(26, 14))  # characters/hunt.py
 VIEW |= {n: (*v, None) for n, v in THINGS.items()}
+# Only these bones (beginnings of names). A name like model+more is another picture of the same animal, for tools/icons/motifs.txt.
+BUST = ("Head", "Jaw", "Neck")
+PARTS = {
+    "dust_hare": (38, 8, (*BUST, "Ears")),
+    "river_otter": (34, 10, (*BUST, "Chest", "LeftHand", "RightHand", "LeftLowerArm", "RightLowerArm", "LeftUpperArm", "RightUpperArm")),
+    "twin_adders": (40, 10, ("LeftHead", "LeftNeck", "LeftJaw", "RightHead", "RightNeck", "RightJaw")),
+    "hydra": (8, 6, ("Neck", "Head", "Jaw", "Left", "Right", "Chest", "Spine")),
+    "lantern_moth": (150, 40, ("",)),
+    "harpies+fly": (14, 6, ("",)),
+    "harpies+face": (30, 6, (*BUST, "Chest")),
+    "comet_pegasus": (66, 6, (*BUST, "Chest", "LeftWing", "RightWing")),
+    "storm_griffin+whole": (52, 12, ("",)),
+    "club_tail": (150, 26, ("",)),
+    "snap_mole": (16, 14, ("Head", "Jaw", "Neck", "LeftHand", "RightHand", "LeftLowerArm", "RightLowerArm", "Chest")),
+    "stone_worm": (4, -4, ("Head", "Jaw", "LeftJaw", "RightJaw", "Neck4", "Neck3")),
+    "starling_cloud+one": (24, 50, ("Bird0",)),
+    "nettle_bees+one": (48, 16, ("Bee0",)),
+}
+VIEW |= PARTS
+LIFT = dict(mist_kelpie=1.35, long_elk=1.2)  # dark animals on a dark plate
+WINDOW = {n: w for n, w in WINDOW.items() if n not in PARTS}
 
 
 def png(path):
@@ -44,7 +65,7 @@ def picture(name):
     if name in THINGS:
         ob, own = cards.build(name)[0], []
     else:
-        b = TRIAL[name]()
+        b = TRIAL[name.partition("+")[0]]()
         ob, own = b.mesh(C.material(), ao=0, up=0), [max(w, key=w.get) for w in b.w]
     me = ob.data
     P = np.array([v.co for v in me.vertices])
@@ -61,7 +82,7 @@ def picture(name):
     light /= np.linalg.norm(light)
     faces = []
     for f in me.polygons:
-        if bones and len(own) == len(P) and own[f.vertices[0]] not in bones:
+        if bones and len(own) == len(P) and not (own[f.vertices[0]].startswith(bones) if name in PARTS else own[f.vertices[0]] in bones):
             continue
         n = np.array(f.normal)
         n = np.array((n @ right, n @ up, n @ to))
@@ -130,10 +151,11 @@ def picture(name):
             m = kin if tone == 1 else grid == i * 3 + tone
             if m.sum() < 60 and tone != 1:
                 continue
-            c = kinds[i]
+            c = np.minimum(kinds[i] * LIFT.get(name, 1), 1)
             # (stronger than life, because the picture is small)
             c = c * (.62, .62, .70) if tone == 0 else c + (1 - c) * .34 if tone == 2 else c * 1.0
-            out.append(("%02x%02x%02x" % tuple(int(round(255 * min(1, max(0, q)))) for q in c), cut(m, .05 if tone == 1 else 0).intersection(whole)))
+            thin = .16 if name == "long_elk" else 0  # its antlers vanish in a small picture
+            out.append(("%02x%02x%02x" % tuple(int(round(255 * min(1, max(0, q)))) for q in c), cut(m, thin + (.05 if tone == 1 else 0)).intersection(whole.buffer(thin))))
     text = []
     for c, g in out:
         rings = []
@@ -150,7 +172,7 @@ def picture(name):
 
 if __name__ == "__main__":
     old = dict(q.rstrip("\n").split(": ", 1) for q in open(OUT) if q[0] != "#") if os.path.exists(OUT) else {}
-    for n in sys.argv[1:] or [*TRIAL, *THINGS]:
+    for n in sys.argv[1:] or [*TRIAL, *(q for q in PARTS if "+" in q), *THINGS]:
         key = "beast_" + n.removeprefix("beast_")
         old[key] = picture(n)
         print(n, len(old[key]))

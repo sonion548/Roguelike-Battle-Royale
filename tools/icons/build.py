@@ -133,7 +133,7 @@ def layers(name, seen=()):
         a = Flat()
         CARDS[name](a)
         return fit([(A.scale(g, 9, 9, origin=(0, 0)), c) for z, g, c in sorted(a.parts, key=lambda t: t[0])])
-    if name in BEAST:
+    if name in BEAST and name not in SOURCE:  # (a drawing with that name counts for more)
         return fit(traced(BEAST[name]))
     out, mark = [], 0
     for part in (ITEM[name[5:]] if name.startswith("item_") else SOURCE[name]).split("; "):
@@ -228,6 +228,8 @@ def place(spec):
     if badges:
         k, (bx, by) = 0.80, corner[badges[0][0]]
         x, y = 12 - (bx - 12) * 0.36, 12 - (by - 12) * 0.36
+        if words[0].startswith("beast_"):  # an animal is known by its face: the badge must not hide it
+            k, x, y = 0.80, 12 - (bx - 12) * 0.42, 12 - (by - 12) * 0.42
         if len(badges) > 1:  # both on the right
             x, y, k = 9.4, 12, 0.76
     if behind:
@@ -235,7 +237,7 @@ def place(spec):
     out = [one(b, 12, 12, 1.0) for b in behind] and [q for b in behind for q in one(b, 12, 12, 1.0)]
     out += one(words[0], x, y, k)
     for c, w in badges:
-        out += one(w, *((20, 20) if w[0] == "[" else corner[c]), 0.38 if w[0] == "[" else 0.5)
+        out += one(w, *((20, 20) if w[0] == "[" else corner[c]), 0.38 if w[0] == "[" else 0.44 if words[0].startswith("beast_") else 0.5)
     return out
 
 
@@ -309,7 +311,7 @@ if __name__ == "__main__":
     names = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     assert {n[0] for n in names} == set(ITEM), sorted({n[0] for n in names} ^ set(ITEM))
     items += [(i, name, rarity, [("item_" + i, 12, 12, 1.0, 0)]) for i, name, rarity in names]
-    items += [(b, b[6:], "beast", [(b, 12, 12, 1.0, 0)]) for b in BEAST if b not in ("beast_bone", "beast_den", "beast_hawk", "beast_storm_eagle")]  # his row in the HUD
+    items += [(b, b[6:], "beast", [(b, 12, 12, 1.0, 0)]) for b in BEAST if "+" not in b and b not in ("beast_bone", "beast_den", "beast_hawk", "beast_storm_eagle")]  # his row in the HUD
     need = sorted({m for _, _, _, where in items for m, *_ in where})
     missing = sorted({n.partition("~")[0] for n in need} - set(SOURCE) - set(CARDS) - set(BEAST) - {"item_" + i for i in ITEM})
     assert not missing, "no such picture: " + " ".join(missing)

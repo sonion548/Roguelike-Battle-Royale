@@ -7,7 +7,7 @@ namespace Game
     // drawn with one instanced call. PhysX would need colliders for the whole terrain and every prop.
     public sealed class DebrisPool
     {
-        const int Max = 160;
+        const int Max = 160, MaxSpikes = 96;
         static readonly int ColorId = Shader.PropertyToID("_Color");
 
         struct Chunk { public Vector3 P, V, Axis; public float Angle, Spin, Size, Left; public Vector4 Color; public bool Card; }
@@ -17,6 +17,15 @@ namespace Game
         readonly Vector4[] _colors = new Vector4[Max];
         readonly MaterialPropertyBlock _block = new MaterialPropertyBlock();
         readonly Mesh _mesh = Placeholder.Block();
+        struct Spike { public Vector3 P; public Quaternion Turn; public float Height, Thick, Age, Life; public Vector4 Color; }
+
+        readonly Spike[] _spikes = new Spike[MaxSpikes];
+        readonly Matrix4x4[] _spikeMatrices = new Matrix4x4[MaxSpikes];
+        readonly Vector4[] _spikeColors = new Vector4[MaxSpikes];
+        readonly MaterialPropertyBlock _spikeBlock = new MaterialPropertyBlock();
+        readonly Mesh _crystal = FxMeshes.Crystal();
+        RenderParams _spikeParams;
+        int _nextSpike;
         readonly WorldData _world;
         RenderParams _params;
         int _next;
@@ -31,6 +40,8 @@ namespace Game
                 worldBounds = new Bounds(Vector3.zero, Vector3.one * 4000f),
                 matProps = _block,
             };
+            _spikeParams = _params;
+            _spikeParams.matProps = _spikeBlock;
         }
 
         public void Throw(Vector3 p, int count, float radius, Color color, float size)
@@ -50,6 +61,53 @@ namespace Game
                 };
                 _next = (_next + 1) % Max;
             }
+        }
+
+        // Crystals or rocks that shoot out of the ground in a ring, stand for `life` seconds and sink back. `lean` > 0: outwards, < 0: like a closing claw.
+        public void Spikes(Vector3 p, int count, float radius, float height, Color color, float lean, float life)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                float a = (i + Random.Range(-0.3f, 0.3f)) / count * Mathf.PI * 2f, far = radius * Random.Range(0.55f, 1f);
+                var side = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                var at = p + side * far;
+                float ground = _world.HeightAt(at.x, at.z);
+                if (p.y - ground > 2f) continue; // in the air nothing grows
+                at.y = Mathf.Abs(p.y - ground) < 2f ? ground - 0.05f : p.y;
+                float h = height * Random.Range(0.6f, 1.1f);
+                _spikes[_nextSpike] = new Spike
+                {
+                    P = at,
+                    Turn = Quaternion.AngleAxis(lean * Random.Range(0.6f, 1.2f), Vector3.Cross(Vector3.up, side)) * Quaternion.Euler(0f, Random.value * 360f, 0f),
+                    Height = h,
+                    Thick = h * Random.Range(0.75f, 1.15f),
+                    Life = life * Random.Range(0.8f, 1.1f),
+                    Color = (color * Random.Range(0.82f, 1.15f)).linear,
+                };
+                _nextSpike = (_nextSpike + 1) % MaxSpikes;
+            }
+        }
+
+        void DrawSpikes(float dt)
+        {
+            int n = 0;
+            for (int i = 0; i < MaxSpikes; i++)
+            {
+                ref var s = ref _spikes[i];
+                if (s.Life <= 0f) continue;
+                s.Age += dt;
+                if (s.Age >= s.Life)
+                {
+                    s.Life = 0f;
+                    continue;
+                }
+                float up = Ease.OutCubic(Mathf.Clamp01(s.Age / 0.12f)) * Mathf.Clamp01((s.Life - s.Age) * 5f);
+                _spikeMatrices[n] = Matrix4x4.TRS(s.P, s.Turn, new Vector3(s.Thick, Mathf.Max(0.01f, s.Height * up), s.Thick));
+                _spikeColors[n++] = s.Color;
+            }
+            if (n == 0) return;
+            _spikeBlock.SetVectorArray(ColorId, _spikeColors);
+            Graphics.RenderMeshInstanced(_spikeParams, _crystal, 0, _spikeMatrices, n);
         }
 
         // Playing cards that fly up and flutter down.
@@ -75,6 +133,7 @@ namespace Game
 
         public void Tick(float dt)
         {
+            DrawSpikes(dt);
             int n = 0;
             for (int i = 0; i < Max; i++)
             {
@@ -103,6 +162,7 @@ namespace Game
         public void Clear()
         {
             for (int i = 0; i < Max; i++) _chunks[i].Left = 0f;
+            for (int i = 0; i < MaxSpikes; i++) _spikes[i].Life = 0f;
         }
     }
 }

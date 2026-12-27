@@ -322,7 +322,7 @@ export class Sandbox {
         ['beast_bone', 'hawk', 'storm_eagle'].forEach((q, i) => this.add(KIND.PROJECTILE, d.PROJECTILE_IDS.indexOf(q), i * 1.6 - 1.2, 3.6, { y: this.you.y + 1.9, yaw: Math.PI + 0.7, size: i === 2 ? 0.8 : 0.4 }));
         this.repeat(3, () => this.fx('beast_true', this.at(-3, 8.5), this.at(-3, 8.5), 3));
         const all = ['scrub_hound', ...list, 'mossback', 'long_elk', 'wild_aurochs'];
-        this.send({ t: 'pack', beasts: all, units: all.map((b, i) => (i === 3 || i === 6 ? 0 : 90 + i)), hp: [70, 20, 100, 0, 200, 90, 0], maxHp: all.map((b, i) => [73, 100, 140, 0, 240, 100, 0][i]), orders: [2, 0, 1, 0, 3, 0, 0], back: [0, 0, 0, 7, 0, 0, 0], rage: [8, 21, 20, 3, 0, 0, 0], light: 0, stay: false });
+        this.send({ t: 'pack', beasts: all, units: all.map((b, i) => (i === 3 || i === 6 ? 0 : 90 + i)), hp: [70, 20, 100, 0, 200, 90, 0], maxHp: all.map((b, i) => [73, 100, 140, 0, 240, 100, 0][i]), orders: [2, 0, 1, 0, 3, 0, 0], back: [0, 0, 0, 7, 0, 0, 0], rage: [8, 26, 20, 3, 0, 0, 0], light: 0, stay: false });
         break;
       }
       case 'status': {

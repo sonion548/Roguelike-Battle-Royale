@@ -426,14 +426,22 @@ darkknife: v b 2 21 0.6 17.4 3 14.4 3.4 10 7 7.6 8.4 3.4 13 1.4 17 3.6 17.6 7.6 
 # the Beastcaller; pictures named beast_x come from the models (beasts.txt)
 paw: o b 12 11.4 16.6 13.4 19 18.4 16.4 21.8 12 20.6 7.6 21.8 5 18.4 7.4 13.4; o c 8.6 5.8 2.5 3.5; o c 15.4 5.8 2.5 3.5; o c 3.7 10.4 2.2 3.1; o c 20.3 10.4 2.2 3.1
 bluepaw: b b 12 11.4 16.6 13.4 19 18.4 16.4 21.8 12 20.6 7.6 21.8 5 18.4 7.4 13.4; b c 8.6 5.8 2.5 3.5; b c 15.4 5.8 2.5 3.5; b c 3.7 10.4 2.2 3.1; b c 20.3 10.4 2.2 3.1
-whistle: n s 1.2 17 9 21 4 22.6 1.6; y b 2 8 13 6.4 21.6 9 21.6 12.4 15.4 13 13.8 18.4 8.6 20.8 3.4 18.4 1.6 13; !k c 7.8 14 2.6; n p 15.6 8 18.2 8.6 18.2 12.6 15.6 12.8
+whistle: y c 8.4 14.4 6.8; y p 8.4 7.6 22.4 7.6 22.4 13 14.6 13; k p 11.4 7.6 15 7.6 13.4 11; o c 8.4 14.6 3; w c 7.4 13.4 1; & w l 1.6 9 4.8 8 1.4; w l 1.6 4.4 6 1.8 3.4
 packring: r c 12 12 4.6; w c 12 12 2.4; @paw 12 3.4 0.34; @paw 20.4 9.6 0.34 72; @paw 17.2 19.4 0.34 144; @paw 6.8 19.4 0.34 216; @paw 3.6 9.6 0.34 288
-scentpaw: r s 1.6 2 6 6 3 10 6 14 3 18 6 22 3; r s 1.6 2 11 6 8 10 11 14 8 18 11 22 8; @paw 12 17 0.6
-hoofbolt: @stormbolt 12 9 0.85; i b 4 23 5 17 10 16.4 11 23; i b 13 23 14 16.4 19 17 20 23
-pups: @beast_scrub_hound 7 7 0.55; @beast_scrub_hound 17 7 0.55; @beast_scrub_hound 7 17.6 0.55; @beast_scrub_hound 17 17.6 0.55
-strawden: y s 2 1 21.4 7 19 12 21.6 17 19 23 21.4; @beast_den 12 10.4 0.86; y s 1.4 3 23 9 21 15 23 21 21.4; y l 1.3 4 18 1.6 23; y l 1.3 20 18 22.4 23
+scentpaw: @beast_scrub_hound 8 8.6 0.72; r c 13 21 1.3; r c 9 22 1; r c 5.6 21.4 0.8; @blood 18.6 17.4 0.52
+hoofbolt: @stormbolt 12 8.4 0.92; @beast_wild_aurochs 7.4 16.4 0.6; @beast_mud_hog 17.4 17.4 0.5
+pups: @pup~o 12 5.8 0.5; @pup 5.8 12.6 0.52; @pup 18.2 12.6 0.52; @pup~o 12 18 0.56
+strawden: @beast_den 12 9 0.84; y b 0.8 22.6 2.6 18.4 7 17 12 18 17 17 21.4 18.4 23.2 22.6; & o l 0.9 3 21.6 7.6 18; & e l 0.9 0.8 18 6.6 21.8; & y l 1 4.4 14.6 6.6 19.4; & e l 0.9 9 16 11 22; & o l 0.9 8 22.2 13 18.6; y l 1 12.6 15.4 11.6 19
 moonden: @moon 16 8 0.8; @beast_den 10.6 15 0.72
-walkden: @beast_den 12 8.4 0.72; i b 4 23 5 17 10 16.4 11 23; i b 13 23 14 16.4 19 17 20 23
+walkden: & d p 8.6 13 1.6 14 0.8 18.4 3.4 20 2.4 23.2 8.6 23.2 8 19 10.4 17; & w c 3.4 22.6 0.8; & w c 5.6 22.8 0.8; & w c 7.8 22.6 0.8; @beast_den 12 9.6 0.86
 digpaw: n b 1 22.6 4 17.4 12 15.4 20 17.4 23 22.6; @beast_scrub_hound 12 9.6 0.8
 returnherd: @beast_wild_aurochs 8.6 14.4 0.66; o s 2.4 11 3 20 3.6 20.6 11; o p 15.4 10 23.8 10 20 16.6
-risen: g p 12 1 20 9.4 15.4 9.4 15.4 15 8.6 15 8.6 9.4 4 9.4; @paw 12 18 0.5
+risen: @beast_scrub_hound 12 15 0.72; y c 12 3.6 6.6 2.4; !k c 12 3.6 4.4 1.1; & g p 3.4 6 6.4 10.4 4.6 10.4 4.6 15 2.2 15 2.2 10.4 0.4 10.4
+pup: n c 12 12.6 8 7.4; & d b 5.4 5.4 1.4 8 0.8 15.6 3.4 18.4 6.6 14 7.4 8; w c 12 16 4.6 3.6; w p 11 5.2 13 5.2 12.6 13 11.4 13; k c 12 14.2 1.9 1.3; & k c 8.2 11.4 1.6; & w c 7.7 10.7 0.6; m b 10.8 18.4 13.2 18.4 13.4 21.4 12 22.4 10.6 21.4
+calmeye: w b 0.8 12 6 6.4 12 4.6 18 6.4 23.2 12 18 17.6 12 19.4 6 17.6; o c 12 12 6; y c 12 13 4.4; k c 12 12 2.6; w c 9.8 9.6 1.4; n s 2 0.8 12 6 6.4 12 4.6 18 6.4 23.2 12
+sharedblood: @beast_mossback 8.6 8 0.72; @beast_scrub_hound 17.2 16.8 0.56; r s 2 4.6 14.4 5 18.4 8.4 20.4; r p 7.6 17.4 12.4 20.6 7 23.2; @blood 19.8 4.6 0.36
+moletown: @beast_snap_mole 12 9 0.82; & n b 0.4 23.2 1.6 18.6 5 17 8.4 18.6 9.8 23.2; & k c 5 20.6 2.1 1.4; n b 8 23.4 9.4 20.4 12 19.4 14.6 20.4 16 23.4; k c 12 21.8 1.5 0.9
+caravan: @beast_long_elk 15.6 9.4 0.78; @beast_long_elk 7.8 13.4 0.84
+beast_starling_cloud: @beast_starling_cloud+one 12.6 12.6 0.8; @beast_starling_cloud+one 6 5.4 0.56 -14; @beast_starling_cloud+one 18.6 4.4 0.5 10; @beast_starling_cloud+one 5.6 18.8 0.5 12; @beast_starling_cloud+one 18 20 0.52 -10
+beast_nettle_bees: @beast_nettle_bees+one 11.6 14 0.84; @beast_nettle_bees+one 5.4 4.8 0.36; @beast_nettle_bees+one 19.6 20 0.34
+beast_harpies: @beast_harpies+fly 14.6 6 0.8; @beast_harpies+face 9 15 0.72

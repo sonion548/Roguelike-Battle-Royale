@@ -91,7 +91,7 @@ export const PROTOCOL_VERSION = 1;
 //             beasts only come when their ability is used
 //    orders   0 = at his heel, 1 = sent to a place, 2 = sent at an enemy, 3 = shelters or heals somebody, 4 = runs in
 //             the stampede, 5 = carries somebody or digs
-//    rage     only with the mastery, otherwise []: 0 to 20 (= full, waits until no other beast has its true form), 21 = in its true form now
+//    rage     only with the mastery, otherwise []: 0 to 20 (= full, waits until no other beast has its true form), 21 and more = in its true form, 20 + the seconds left
 //             (then SNAP.SIZE of the beast is above 1: it is drawn that much larger)
 //    light    place in the row of the beast the next click commands, -1 = none can be sent
 // {t:'fallen', by, charId, hp, maxHp, what:[names], dmg:[numbers]}: a player put you out; what = what hurt you most in this

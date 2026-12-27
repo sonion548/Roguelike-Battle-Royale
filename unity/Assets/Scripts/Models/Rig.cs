@@ -20,7 +20,7 @@ namespace Game
         static readonly int[] States = Hashes();
         static readonly int Edge = Shader.PropertyToID("_Edge");
         static readonly int ReloadState = Animator.StringToHash("Reload"); // not in the protocol: only Blackjack has it
-        static readonly Color DefaultRim = new Color(1f, 0.92f, 0.78f, 0.18f);
+        public static readonly Color DefaultRim = new Color(1f, 0.92f, 0.78f, 0.18f);
 
         public readonly string PoolKey;
         public readonly GameObject Root;

@@ -180,7 +180,7 @@ namespace Game
         static void Finish(Painter2D p, char mode)
         {
             if (mode == 'S') p.Stroke();
-            else if (mode != ' ') p.Fill();
+            else if (mode != ' ') p.Fill(FillRule.OddEven);
         }
     }
 }

@@ -197,7 +197,7 @@ export function leaveZone(m, c, z, x, y, zz) {
 }
 export function spawn(m, p, q, i, at = null) {
   const def = BEASTS[q.id];
-  const [x, z] = at || place(p, i);
+  const [x, z] = at || place(p, i, def.height);
   const b = makeMoveState(x, m.world.groundAt(x, z, p.y + 1), z);
   Object.assign(b, {
     id: m.newId(), isBeast: true, def, defIdx: BEAST_IDS.indexOf(q.id), owner: p, member: q, team: p.team, fight: p.fight, life: LIFE.ALIVE,
@@ -257,9 +257,11 @@ function fit(b) {
   b.maxHp = max;
 }
 // Where it walks at his heel: left and right of him, the later ones further out and back. Never behind him: there is the camera.
-function place(p, i) {
-  const back = 0.3 + Math.floor(i / 2) * 1.2;
-  const side = (i % 2 ? -1 : 1) * (2.1 + Math.floor(i / 2) * 1.1);
+// A tall one keeps further out and a step ahead, or its flank would fill half the picture.
+function place(p, i, height = 1) {
+  const tall = Math.max(0, height - 1.1);
+  const back = 0.3 + Math.floor(i / 2) * 1.2 - tall * 2.6;
+  const side = (i % 2 ? -1 : 1) * (2.1 + Math.floor(i / 2) * 1.1 + tall * 1.5);
   const s = Math.sin(p.yaw);
   const c = Math.cos(p.yaw);
   // (a little ahead of a runner, or it would always trail him by a second)
@@ -459,7 +461,7 @@ function act(m, b, dt) {
   const R = b.def.attack?.rush;
   if (R && b.prey && mayRush(m, b, R)) return void (b.job = { step: rush, t: 0, R, on: false, hits: new Set() });
   if (R && b.prey && m.time >= b.rushT && b.grounded && !(b.sm & (M_ROOT | M_STUN)) && far(b, b.prey) <= R.from) return void (b.job = { step: runUp, t: 0, R });
-  let [tx, tz] = b.prey ? [b.prey.x, b.prey.z] : b.post ? [b.post.x, b.post.z] : place(p, b.place);
+  let [tx, tz] = b.prey ? [b.prey.x, b.prey.z] : b.post ? [b.post.x, b.post.z] : place(p, b.place, b.def.height);
   let stop = b.prey ? b.def.attack?.keep || (b.radius + b.prey.radius) * 0.9 : 0.35;
   if (b.prey && p.specs[0].P.swarm && !b.def.attack.keep && far(b, b.prey) < 6) {
     // Closing In: they spread out around it
@@ -544,7 +546,7 @@ function catchUp(m, b, dt) {
   const lost = d > 9 ? b.stuckT > 0 || b.sideT > 0 : d < 6 && Math.abs(b.y - p.y) > 2.5 && p.grounded;
   b.farT = lost ? b.farT + dt : 0;
   if ((d < LOST && b.farT < 2.5) || !p.grounded || p.dropping) return false;
-  const [x, z] = place(p, b.place);
+  const [x, z] = place(p, b.place, b.def.height);
   const y = m.world.groundAt(x, z, p.y + 1);
   const near = Math.abs(y - p.y) < 2.5 && m.world.los(p.x, p.y + 1, p.z, x, y + 1, z);
   Object.assign(b, { x: near ? x : p.x, y: near ? y : p.y, z: near ? z : p.z, vx: 0, vy: 0, vz: 0, grounded: true, farT: 0, stuckT: 0, sideT: 0 });
@@ -707,7 +709,7 @@ export function sendPack(m, p) {
   const list = k.members;
   const msg = {
     t: 'pack', beasts: list.map((b) => b.id), units: list.map((b) => (b.unit ? b.unit.id : 0)), hp: list.map((b) => (b.unit ? Math.max(1, Math.ceil(b.unit.hp)) : 0)), maxHp: list.map((b) => (b.unit ? b.unit.maxHp : 0)),
-    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), rage: p.mastery ? list.map((b) => (b.unit && isTrue(b.unit) ? 21 : Math.floor(b.rage * 20))) : [], light: q ? list.indexOf(q) : -1, stay: k.stay,
+    orders: list.map((b) => (b.unit ? b.unit.order : HEEL)), back: list.map((b) => (b.unit ? 0 : Math.ceil(Math.max(0, backAt(p, b, m.time) - m.time)))), rage: p.mastery ? list.map((b) => (b.unit && isTrue(b.unit) ? 20 + Math.max(1, Math.ceil(b.unit.trueT)) : Math.floor(b.rage * 20))) : [], light: q ? list.indexOf(q) : -1, stay: k.stay,
   };
   const key = JSON.stringify(msg);
   if (key === k.sent) return;

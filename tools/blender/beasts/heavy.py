@@ -457,7 +457,7 @@ def sun_manticore(true=False):
     F.mass([(0, .56, .87, .135, .140), (0, .38, .87, .180, .175), (0, .08, .85, .178, .185), (0, -.20, .86, .225, .250), (0, -.36, .92, .185, .225)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
     F.mass([(0, -.32, .96, .170, .200), (0, -.46, 1.10, .150, .165), (0, -.54, 1.18, .140, .145)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
     F.mass([(.155, .46, .88, .070, .085), (.170, .38, .76, .075, .115)], "Hips", .06)
-    F.mass([(0, .50, .91, .100, .098), (0, .60, .935, .088, .088), (0, .72, .965, .074, .074)], ["Hips", {"Hips": .8, "Tail1": .2}, {"Hips": .5, "Tail1": .5}], .04)
+    F.mass([(0, .46, .91, .112, .108), (0, .54, .925, .104, .102), (0, .59, .935, .080, .080)], "Hips", .04)
     tips = legs(F, "sun_manticore")
     F.skin(1600, cell=.0120, dense=lambda P: np.where(P[:, 2] < .13, .7, np.where((np.abs(P[:, 0]) > .08) & (P[:, 2] < .50), .5, 0)))
     F.zone("belly", lambda P: np.minimum(.75 + ragged(P, .02) - P[:, 2], .12 - np.abs(P[:, 0])))
@@ -479,9 +479,11 @@ def sun_manticore(true=False):
     P = [V(p) for p in ((0, .70, .96), (0, .84, 1.01), (0, .96, 1.13), (0, 1.02, 1.29), (0, 1.02, 1.46), (0, .95, 1.62), (0, .82, 1.72), (0, .67, 1.73))]
     P = [V((0, .60 + (p.y - .60) * 1.45, .94 + (p.z - .94) * 1.45)) for p in P]
 
-    def root(p):  # the first bead bends with the rump, so that nothing opens when the tail strikes
-        k = max(0, min(1, (p[1] - .62) / .26))
-        return {"Hips": 1 - k, "Tail1": k}
+    # a ball of armour sits in the joint and the first beads turn stiffly round it: nothing opens or gets thin when the tail strikes
+    J = V((0, .60, .94))
+    b.add(sweep([J + V((0, -.085, -.02)), J + V((0, -.055, -.01)), J, J + V((0, .060, .012)), J + V((0, .098, .02)), J + V((0, .112, .024))], [.045, .088, .110, .094, .050, .002], n=8), DARK, "Hips", shade=.46, angle=30, name="tail")
+    b.add(sweep([J, J + (P[0] - J) * .5, P[0] + (P[1] - P[0]) * .1], [.080, .088, .074], n=8), DARK, "Tail1", shade=.48, angle=24, name="tail")
+    root = {"Tail1": 1}
     for i, (p, q) in enumerate(zip(P, P[1:])):
         r = (.082, .076, .072, .072, .070, .066, .060)[i]
         w = root if i < 2 else {"Tail2": 1}  # the joint is exactly where the third bead begins
