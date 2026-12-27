@@ -19,7 +19,7 @@ def staff(b, B):
         b.add(g.xf(M), c, "WeaponRight", name="weapon", **k)
     pts = [(0, 0, -.86), (0, .018, -.62), (0, -.012, -.34), (0, .006, -.10), (0, 0, .10), (0, .022, .34), (0, -.006, .56), (0, .030, .74), (0, .010, .90), (0, -.075, 1.00), (0, -.180, .985), (0, -.235, .895), (0, -.205, .810)]
     r = [.013, .018, .020, .021, .021, .023, .026, .030, .033, .031, .026, .021, .008]
-    put(sweep(pts, r, n=7, up=(1, 0, 0), sub=1), "bark", angle=26, shade=.52)
+    put(sweep(pts, r, n=6, up=(1, 0, 0), sub=1), "bark", angle=26, shade=.52)
     for z, y in ((-.47, .004), (.45, .012)):  # cut twigs
         put(sweep([(0, y, z), (.030, y + .020, z + .030), (.050, y + .026, z + .062)], [.014, .011, .008], n=5), "bark", angle=20, shade=.56)
     for i in range(5):  # hide grip
@@ -34,8 +34,8 @@ def staff(b, B):
         put(sweep([(0, y, .985 if y > -.2 else .90), (0, y - .004, .70 if y > -.2 else .672)], [.0045, .0045], n=4), DARK, shade=.4)
     horn = [(0, -.100, .705), (0, -.165, .668), (0, -.232, .672), (0, -.290, .715), (0, -.318, .782)]
     put(sweep(horn, [.047, .038, .029, .018, .003], n=8, up=(1, 0, 0), sub=1), BONE, angle=30, shade=.52)
-    put(sweep([(0, -.084, .716), (0, -.108, .700)], [.050, .046], n=8, up=(1, 0, 0)), "bronze", angle=30, shade=.5)
-    put(sweep([(0, -.082, .717), (0, -.0815, .7175)], [.036, .036], n=8, up=(1, 0, 0)), "black", angle=30, shade=.3)
+    put(sweep([(0, -.084, .716), (0, -.108, .700)], [.050, .046], n=8, up=(1, 0, 0), dome=0), "bronze", angle=30, shade=.5)
+    put(sweep([(0, -.092, .711), (0, -.0815, .7175)], [.036, .036], n=8, up=(1, 0, 0), dome=0), "black", angle=30, shade=.3)
     # two feathers behind
     for a, L in ((-14, .20), (12, .16)):
         put(feather(L, .046, .006, .02).rot("X", 180).rot("X", a).move(0, .048, .610), {"": CLOTH if a < 0 else "cloth_cream", "tip": DARK, "back": DARK}, angle=10, shade=.5)
@@ -46,12 +46,12 @@ def antler(b, H, s):
     def P(x, y, z):
         return V((s * x, y, z)) + H
     beam = [P(.060, -.020, .285), P(.120, .030, .365), (P(.215, .050, .440)), P(.290, .010, .535), P(.300, -.075, .640), P(.255, -.130, .735)]
-    b.add(sweep(beam, [(.030, .027), (.027, .023), (.026, .020), (.024, .018), (.018, .014), (.003, .003)], n=6, up=(0, -1, 0), sub=1), WOOD, "Head", name="antler", angle=24, shade=.56, grad=("z", -.10, .14))
+    b.add(sweep(beam, [(.030, .027), (.027, .023), (.026, .020), (.024, .018), (.018, .014), (.003, .003)], n=5, up=(0, -1, 0), sub=1, dome=0), WOOD, "Head", name="antler", angle=8, shade=.56, grad=("z", -.10, .14))
     for a, m, e, r in (((.095, .010, .335), (.120, -.080, .385), (.112, -.140, .470), .018), ((.200, .048, .425), (.270, .085, .470), (.345, .080, .560), .018),
                        ((.292, .000, .550), (.365, .010, .610), (.395, -.030, .710), .017), ((.300, -.060, .620), (.240, -.030, .690), (.205, -.030, .780), .014)):
         b.add(sweep([P(*a), P(*m), P(*e)], [(r, r * .85), (r * .80, r * .66), (.002, .002)], n=5, up=(0, -1, 0)), WOOD, "Head", name="antler", angle=24, shade=.58, grad=("z", -.06, .10))
     # wrapped root and a cord with charms
-    b.add(sweep([P(.056, -.022, .278), P(.092, .008, .325)], [.036, .034], n=7), DARK, "Head", name="antler", angle=30, shade=.5)
+    b.add(sweep([P(.056, -.022, .278), P(.092, .008, .325)], [.036, .034], n=6, dome=0), DARK, "Head", name="antler", angle=8, shade=.5)
     b.add(sweep([P(.108, .022, .350), P(.128, .034, .370)], [.033, .032], n=7), OCHRE, "Head", name="antler", angle=30, shade=.5)
     q = P(.285, .012, .520)
     b.add(sweep([q, q - V((0, 0, .110))], [.0035, .0035], n=4), DARK, "Head", name="antler", shade=.4)
@@ -63,14 +63,14 @@ def mask(b, H):
     H = H + V((0, -.012, -.006))
     """A long wooden face: heavy brow, narrow lit eyes, a ridge for a nose, no mouth. Cut in planes, painted in ochre and bone."""
     # outline half: (x, z) of rows from the brow to the chin with the depth of the middle and of the edge
-    rows = [(.345, .058, -.118, -.080), (.285, .110, -.160, -.070), (.215, .128, -.182, -.050), (.150, .120, -.184, -.046), (.085, .102, -.180, -.050), (.020, .078, -.174, -.062), (-.045, .052, -.164, -.082), (-.095, .018, -.148, -.116)]
+    rows = [(.345, .058, -.118, -.080), (.285, .110, -.160, -.070), (.215, .128, -.182, -.050), (.150, .120, -.184, -.046), (.085, .102, -.180, -.050), (.020, .078, -.174, -.062), (-.045, .052, -.164, -.082), (-.095, .032, -.150, -.110)]
 
     def at(u, v):  # u -1..1 across, v 0..1 down
         x = v * (len(rows) - 1)
         i = min(len(rows) - 2, int(x))
         z, w, mid, edge = (lerp(p, q, x - i) for p, q in zip(rows[i], rows[i + 1]))
         return V((u * w, lerp(mid, edge, abs(u) ** 1.7), z)) + H
-    b.add(patch(lambda u, v: at(2 * u - 1, v), 8, 14, .018, 0, away=tuple(H + V((0, .05, .13))), back=True), {"": WOOD, "side": "bark", "back": "bark_dark"}, "Head", name="mask", angle=24, shade={"": .58, "side": .45, "back": .3}, grad=("z", -.10, .12))
+    b.add(patch(lambda u, v: at(2 * u - 1, v), 6, 8, .016, 0, away=tuple(H + V((0, .05, .13))), back=True), {"": WOOD, "side": "bark", "back": "bark_dark"}, "Head", name="mask", angle=16, shade={"": .58, "side": .45, "back": .3}, grad=("z", -.10, .12))
     f = lambda x, z, o=0: V((x, 0, z)) + V((0, _depth(rows, x, z) - o, 0)) + H  # noqa: E731
     for s in (1, -1):
         # brow: one heavy block, low at the nose
@@ -110,7 +110,7 @@ def bare_foot(b, B):
     b.add(g, SKIN, B.w_foot, shade=.48, mirror=True, name="foot", angle=50)
     for x, L, r in ((-.036, .066, .0165), (-.012, .062, .0125), (.009, .054, .0118), (.028, .045, .0110), (.044, .034, .0100)):
         y = -.118 * k
-        b.add(sweep([(o.x + x * .92, y, .024), (o.x + x, y - L * .55, .023), (o.x + x * 1.02, y - L, .013)], [(r, r * 1.05), (r, r), (r * .7, r * .7)], n=6, up=(0, 0, 1), dome=.7), SKIN, B.w_foot, shade=.50, mirror=True, name="foot", angle=50)
+        b.add(sweep([(o.x + x * .92, y, .024), (o.x + x, y - L * .55, .023), (o.x + x * 1.02, y - L, .013)], [(r, r * 1.05), (r, r), (r * .7, r * .7)], n=5, up=(0, 0, 1), dome=.6), SKIN, B.w_foot, shade=.50, mirror=True, name="foot", angle=50)
 
 
 def fluff(b, p, d, n, L, w, t, c, wt, tip=None, lift=.25, shade=.45, name="mantle"):
@@ -120,10 +120,10 @@ def fluff(b, p, d, n, L, w, t, c, wt, tip=None, lift=.25, shade=.45, name="mantl
     k = dict(name=name, angle=16)
     if tip:
         q = m.lerp(e, .25)
-        b.add(sweep([a, m, q], [(w * .5, t), (w * .42, t * .8), (w * .31, t * .6)], n=5, up=tuple(n)), c, wt, shade=shade, **k)
-        b.add(sweep([q - (q - m) * .05, e], [(w * .31, t * .6), (.001, .001)], n=5, up=tuple(n)), tip, wt, shade=shade + .06, **k)
+        b.add(sweep([a, m, q], [(w * .5, t), (w * .42, t * .8), (w * .31, t * .6)], n=4, up=tuple(n)), c, wt, shade=shade, **k)
+        b.add(sweep([q - (q - m) * .05, e], [(w * .31, t * .6), (.001, .001)], n=4, up=tuple(n)), tip, wt, shade=shade + .06, **k)
     else:
-        b.add(sweep([a, m, e], [(w * .5, t), (w * .42, t * .8), (.001, .001)], n=5, up=tuple(n)), c, wt, shade=shade, **k)
+        b.add(sweep([a, m, e], [(w * .5, t), (w * .42, t * .8), (.001, .001)], n=4, up=tuple(n)), c, wt, shade=shade, **k)
 
 
 def mantle(b, B):
@@ -241,7 +241,7 @@ def build():
     b.add(sweep([(x0, .008, e.z), (lerp(x0, x1, .4), .005, e.z), (x1, 0, e.z)], [.050, .046, .037], n=9, up=(0, 0, 1)), HIDE, B.w_arm, mirror=True, name="arms", angle=40, shade=.42)
     for t in (.08, .50, .92):
         b.add(lathe([(.0475 - .011 * t, -.008), (.0535 - .011 * t, 0), (.0475 - .011 * t, .008)], 9, closed=True).rot("Y", 90).move(lerp(x0, x1, t), .008 * (1 - t), e.z), DARK, B.w_arm, mirror=True, name="arms", angle=30, shade=.5)
-    for i in range(3):  # three locks of fur stand off the bracer
+    for i in range(2):  # two locks of fur stand off the bracer
         g = sweep([(x0 + .010 + i * .026, .010, e.z + .034), (x0 - .015 + i * .026, .030, e.z + .062), (x0 - .060 + i * .026, .045, e.z + .078)], [(.026, .011), (.020, .009), (.001, .001)], n=5, up=(0, 0, 1))
         b.add(g, FUR, B.w_arm, mirror=True, name="arms", angle=16, shade=.45)
     add_hand(b, B, "right", palm=SKIN, curl=(.95, 1, 1, 1), shade=.50)
@@ -257,7 +257,7 @@ def build():
     add_neck(b, B, SKIN, shade=.40, r=(.056, .048, .052))
     # only the jaw line and the ears' side of the head show beside the mask, so a small dark core is enough
     b.add(ball(.092, .100, .125, 12, 8).move(H.x, H.y + .014, H.z + .135), "hair_brown", "Head", name="head", angle=60, shade=.25)
-    b.add(cap(SOFT_HEAD, .016, lambda a: lerp(.318, .020, smooth(rad(50), rad(125), a)), n=16, thick=.014).move(*H), {"": "hair_brown", "in": DARK}, "Head", name="hair", angle=30, shade=.30)
+    b.add(cap(SOFT_HEAD, .016, lambda a: lerp(.292, .020, smooth(rad(40), rad(125), a)), n=14, thick=.014).move(*H), {"": "hair_brown", "in": DARK}, "Head", name="hair", angle=8, shade=.30)
     for i, (a, z, L) in enumerate(((60, .230, .24), (84, .215, .27), (108, .200, .27), (134, .190, .28), (160, .185, .30), (182, .200, .31), (204, .185, .29), (228, .190, .28), (252, .200, .27), (276, .215, .27), (300, .230, .24))):
         o = V((S(rad(a)), -C(rad(a)), 0))
         fluff(b, H + o * .118 + V((0, .012, z)), (o.x * .34, o.y * .34 + .10, -1), o, L, .080, .030, "hair_brown", "Head", tip=OCHRE if i in (2, 8) else None, lift=.10, shade=.26 + .05 * (i % 2), name="hair")

@@ -6,7 +6,7 @@ const T={5126:[Float32Array,4],5123:[Uint16Array,2],5121:[Uint8Array,1],5125:[Ui
 const NORM={5121:255,5123:65535,5122:32767,5120:127};
 const mul=(a,b)=>{const o=Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
 const trs=(t,q,s)=>{const [x,y,z,w]=q;return[(1-2*(y*y+z*z))*s[0],2*(x*y+z*w)*s[0],2*(x*z-y*w)*s[0],0,2*(x*y-z*w)*s[1],(1-2*(x*x+z*z))*s[1],2*(y*z+x*w)*s[1],0,2*(x*z+y*w)*s[2],2*(y*z-x*w)*s[2],(1-2*(x*x+y*y))*s[2],0,t[0],t[1],t[2],1]};
-for(const d of ['characters','monsters'])for(const f of fs.readdirSync(`${root}/${d}`)){ if(/_lod/.test(f))continue;
+for(const d of ['characters','monsters','beasts'])for(const f of fs.readdirSync(`${root}/${d}`)){ if(/_lod/.test(f))continue;
  const b=fs.readFileSync(`${root}/${d}/${f}`),jl=b.readUInt32LE(12),g=JSON.parse(b.subarray(20,20+jl)),bin=b.subarray(28+jl);
  const acc=i=>{const a=g.accessors[i],v=g.bufferViews[a.bufferView],[A,sz]=T[a.componentType],n=N[a.type],st=v.byteStride||n*sz,o=[];let base=(v.byteOffset||0)+(a.byteOffset||0);const dv=new DataView(bin.buffer,bin.byteOffset);const rd={5126:'getFloat32',5123:'getUint16',5121:'getUint8',5125:'getUint32',5122:'getInt16',5120:'getInt8'}[a.componentType];for(let k=0;k<a.count;k++){const r=[];for(let j=0;j<n;j++){let x=dv[rd](base+k*st+j*sz,true);if(a.normalized)x=Math.max(-1,x/NORM[a.componentType]);r.push(x)}o.push(r)}return o};
  const an=g.animations.find(a=>a.name==='Run'); if(!an){console.log(f,'no Run',g.animations.map(a=>a.name));continue}

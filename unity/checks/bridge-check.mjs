@@ -326,7 +326,8 @@ if (dataReady) {
     const cat = JSON.parse(b.catalog);
     assert.deepEqual(cat.charIds, data.CHAR_IDS);
     assert.equal(cat.characters.length, data.CHAR_IDS.length);
-    assert.equal(cat.achievements.length, data.ACHIEVEMENTS.length);
+    assert.equal(cat.achievements.length, data.ACHIEVEMENTS.filter((a) => !data.COMING_IDS.includes(a.char)).length); // a character that is not out yet keeps its own hidden
+    assert.equal(cat.beasts.length, cat.beastIds.length);
     const ach = new Set(cat.achievements.map((a) => a.id));
     for (const c of cat.characters) {
       for (let s = 0; s < 4; s++) {

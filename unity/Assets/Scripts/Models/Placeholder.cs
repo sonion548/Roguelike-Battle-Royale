@@ -10,7 +10,7 @@ namespace Game
         public static GameObject Create(string group, string id, Material material)
         {
             var root = new GameObject($"MISSING {group}/{id}");
-            bool actor = group == "characters" || group == "monsters";
+            bool actor = group == "characters" || group == "monsters" || group == "beasts";
             Part(root.transform, new Vector3(0f, actor ? 0.9f : 0.5f, 0f), actor ? new Vector3(0.7f, 1.8f, 0.7f) : Vector3.one, material);
             Part(root.transform, new Vector3(0f, actor ? 1.4f : 0.5f, 0.55f), new Vector3(0.2f, 0.2f, 0.5f), material); // which way is front
             return root;

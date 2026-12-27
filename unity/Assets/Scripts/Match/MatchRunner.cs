@@ -134,6 +134,7 @@ namespace Game
             switch (kind)
             {
                 case Kind.Player:
+                case Kind.Beast:
                 case Kind.Monster: return new ActorView(Context);
                 case Kind.Projectile: return new ProjectileView(Context);
                 case Kind.Zone: return new ZoneView(Context);

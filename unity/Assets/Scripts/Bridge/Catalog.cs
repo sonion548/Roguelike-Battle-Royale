@@ -89,6 +89,7 @@ namespace Game
         public BoostInfo[] boosts = Array.Empty<BoostInfo>();
         public string[] charIds = Array.Empty<string>();
         public string[] monsterIds = Array.Empty<string>();
+        public string[] beastIds = Array.Empty<string>();
         public string[] projectileIds = Array.Empty<string>();
         public string[] cardIds = Array.Empty<string>();
         public string[] zoneIds = Array.Empty<string>();
@@ -96,6 +97,7 @@ namespace Game
         public CharacterInfo[] characters = Array.Empty<CharacterInfo>();
         public ItemInfo[] items = Array.Empty<ItemInfo>();
         public MonsterInfo[] monsters = Array.Empty<MonsterInfo>();
+        public MonsterInfo[] beasts = Array.Empty<MonsterInfo>(); // the Beastcaller's animals
         public AchievementInfo[] achievements = Array.Empty<AchievementInfo>();
 
         [NonSerialized] Dictionary<string, CharacterInfo> _characters;
@@ -162,6 +164,7 @@ namespace Game
             {
                 Kind.Player => charIds,
                 Kind.Monster => monsterIds,
+                Kind.Beast => beastIds,
                 Kind.Projectile => projectileIds,
                 Kind.Zone => zoneIds,
                 Kind.Deploy => deployIds,

@@ -13,6 +13,34 @@ MonoBehaviour:
   m_Name: GameAssets
   m_EditorClassIdentifier: Game.Runtime::Game.GameAssets
   models:
+  - group: beasts
+    id: domehead
+    prefab: {fileID: 6722033295382914861, guid: 7dfaf99313bed486482da093344b4b68, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: ember_drake
+    prefab: {fileID: 3556686143221972492, guid: f3b33a80bb22dcd89bc34c5d45a3067a, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: glass_raptor
+    prefab: {fileID: 1949588238992679845, guid: 4d30d280bd7f1b571979e77d868b3220, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
+  - group: beasts
+    id: scrub_hound
+    prefab: {fileID: 5494441755312542821, guid: ab84d8ebfdcf6c4a3ad1486c6c4271d3, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
   - group: cards
     id: clubs_10
     prefab: {fileID: 0}
@@ -328,6 +356,13 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
     animated: 0
     upperLayer: 0
+  - group: characters
+    id: beastcaller
+    prefab: {fileID: 7602305256867996055, guid: 7c05b2b15fbfd35aca9af6cd0ebc77fb, type: 3}
+    mesh: {fileID: 0}
+    material: {fileID: 2100000, guid: 69224a1654f91eeaeab964c36ef34808, type: 2}
+    animated: 1
+    upperLayer: 1
   - group: characters
     id: blackjack
     prefab: {fileID: 4848283752330389456, guid: a8b7b5199b472023887770ed74621bd7, type: 3}

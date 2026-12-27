@@ -27,14 +27,14 @@ def hands(b, arm=1.0, L=.060, color="coal"):
 def domehead(true=False):
     """The one idea: the skull is a battering ram, a huge cracked dome of bone in a ring of horn studs."""
     SKIN, PALE, DARK, HORN = "pine", "sand", "pine_dark", "terracotta"
-    F, tips = runner("domehead", 1.12, neck=((0, -.27, .87, .135, .165), (0, -.39, .97, .125, .140), (0, -.48, 1.02, .120, .128)), foot=.034, arm=.95, thigh=1.10)
+    F, tips = runner("domehead", 1.12, neck=((0, -.27, .87, .135, .165), (0, -.39, .97, .125, .140), (0, -.48, 1.02, .120, .128)), foot=.034, arm=1.10, thigh=1.10)
     F.skin(1350, cell=.0105, dense=lambda P: np.where(P[:, 2] < .11, .7, np.where((P[:, 1] < -.33) & (P[:, 2] < .66), .7, 0)))
     F.zone("pale", lambda P: np.where(P[:, 1] < .62, np.interp(P[:, 1], [-.50, -.36, -.12, .30, .62], [.965, .80, .660, .690, .745]) - P[:, 2] - 1.1 * np.maximum(0, np.abs(P[:, 0]) - .085), -1) - np.where((P[:, 2] < .60) & (P[:, 1] > -.25), 9 * np.maximum(0, np.abs(P[:, 0]) - .165), 0))  # the leg is pale only on the inside
     F.zone("sock", lambda P: np.where(np.abs(P[:, 0]) > .10, np.where(P[:, 1] > -.25, .25 - P[:, 2] + .025 * np.sin(P[:, 1] * 60 + P[:, 0] * 50), .585 - P[:, 2] - .4 * (P[:, 1] + .33)), -1))
     F.put({"": SKIN, "pale": PALE, "sock": DARK}, shade={"": .40, "pale": .42, "sock": .42}, angle=14, grad=("z", -.10, .08))
     b = F.b
     # bands across the back: broad at the spine, pointed at the flank, shorter towards the tail
-    for y, L, w in ((-.22, .19, .080), (-.06, .23, .090), (.11, .21, .090), (.27, .16, .080), (.42, .12, .066), (.55, .09, .054), (.67, .07, .044), (.78, .055, .036)):
+    for y, L, w in ((-.22, .25, .100), (-.06, .31, .120), (.11, .29, .120), (.27, .23, .105), (.42, .17, .086), (.55, .12, .068), (.67, .07, .044), (.78, .055, .036)):
         for s in (1, -1):
             pts = []
 
@@ -44,12 +44,13 @@ def domehead(true=False):
                 q = V((0, y + (v - .5) * w * (1 - u) ** .7 + .06 * u, .78 if y < .5 else .80))
                 p, n = F.hit(q + o * .6, -o)
                 return p + n * .005
-            b.add(kit.patch(fn, 3, 1, .003, 0, out=(0, 0, 1), back=False), DARK, F.weight(fn(.4, .5)), shade=.44, angle=30, name="mark")
+            b.add(kit.patch(fn, 3, 1, .003, 0, out=(0, 0, 1), back=False), DARK, F.weight(fn(.4, .5)), shade=.40, angle=30, name="mark")
     # horn studs along the spine
     for y, k in ((-.30, .85), (-.14, 1.0), (.03, 1.0), (.19, .95), (.35, .85), (.485, .75), (.61, .65), (.725, .55), (.83, .46), (.92, .38)):
         p, n = F.hit((0, y, 2), (0, 0, -1))
         e = V((0, .55, .85)).normalized()
         b.add(drop(hull([p + V((x * k, q * k, -.012)) for x, q in ((.034, 0), (-.034, 0), (0, .050), (0, -.050), (.022, .035), (-.022, .035), (.022, -.035), (-.022, -.035))] + [p + e * .055 * k + V((.010 * k, 0, 0)), p + e * .055 * k - V((.010 * k, 0, 0)), p + e * .066 * k + V((0, .01, 0))]), (0, 0, 1), -.7), HORN, F.weight(p), shade=.48, angle=14, name="horn")
+    b.add(sweep([(0, 1.06, .878), (0, 1.13, .905), (0, 1.25, .960)], [.028, .021, .002], n=8, dome=0), SKIN, "Tail2", shade=.42, angle=30, name="tip")
     dome_head(b, SKIN, PALE, DARK, HORN)
     for t, d, B in tips:
         claw(b, t + d * .016, d, .050, .021, "horn", B)
@@ -99,7 +100,7 @@ def dome_head(b, SKIN, PALE, DARK, HORN):
             u = t.cross(e)
             b.add(sweep([p - e * .016, p + e * .030 * k, p + e * .070 * k + u * .012 * k], [(.026 * k, .024 * k), (.020 * k, .019 * k), (.003, .003)], n=5), HORN, "Head", shade=.50, angle=16, name="horn")
     # cracks from many blows
-    for pts, w in ((((-.035, -.800), (.012, -.735), (-.010, -.665), (.045, -.600)), .024), (((.012, -.735), (.062, -.715), (.100, -.665)), .017), (((-.010, -.665), (-.062, -.630), (-.085, -.570)), .017)):
+    for pts, w in ((((-.058, -.790), (-.022, -.742), (-.034, -.690), (.016, -.628), (.008, -.560)), .026), (((-.034, -.690), (-.080, -.655)), .014), (((.016, -.628), (.050, -.612), (.062, -.575)), .015)):
         top = [H.hit((x, y, 2), (0, 0, -1)) for x, y in pts]
         n = len(top)
 
@@ -109,7 +110,7 @@ def dome_head(b, SKIN, PALE, DARK, HORN):
             p, m = top[i][0].lerp(top[i + 1][0], f), top[i][1].lerp(top[i + 1][1], f)
             d = (top[i + 1][0] - top[i][0]).normalized()
             return p + m * .004 + d.cross(m).normalized() * (v - .5) * w * (1 - .85 * abs(2 * u - .7))
-        b.add(kit.patch(fn, n - 1, 1, .002, 0, out=(0, -.2, 1), back=False), "terracotta", "Head", shade=.34, angle=40, name="mark")
+        b.add(kit.patch(fn, n - 1, 1, .002, 0, out=(0, -.2, 1), back=False), "leather_dark", "Head", shade=.40, angle=40, name="mark")
     beak(b, H, "horn")
     J = Flesh("jaw", b)
     J.mass([(0, -.60, .925, .098, .045), (0, -.72, .900, .078, .038), (0, -.84, .885, .054, .030), (0, -.885, .885, .042, .026)], "Jaw", .02, 4)
@@ -145,12 +146,18 @@ def glass_raptor(true=False):
         x = n.cross(d)
         a, m1, m2, e = p - d * .02, p + d * L * .55 + x * W * .5, p + d * L * .42 - x * W * .5, p + d * L
         b.add(hull([a + x * W * .22, a - x * W * .22, m1, m2, e, p + d * L * .45 + n * T, p + d * L * .45 - n * T, a + n * T * .8, a - n * T * .8]), col, w, mirror=mirror, shade=.52, angle=10, name="feather")
+        r = p + d * L * .20
+        b.add(hull([a + x * W * .24, a - x * W * .24, r + x * W * .30, r - x * W * .30, r + n * T * .85, r - n * T * .85, a + n * T, a - n * T]), "cloth_navy", w, mirror=mirror, shade=.25, angle=10, name="feather")  # dark quill
         if edge:
             b.add(hull([m1 + x * .002, e + d * .004, m1 - x * W * .13, e - d * L * .16 - x * W * .02, m1 + n * T * .7, m1 - n * T * .7]), EDGE, w, mirror=mirror, shade=.5, angle=10, ao=0, occlude=False, name="feather")
     # crest down the neck and back
     for y, z, L, W in ((-.44, 1.4, .17, .075), (-.385, 1.4, .20, .085), (-.315, 1.4, .20, .085), (-.225, 1.4, .17, .080), (-.13, 1.4, .13, .070), (-.03, 1.4, .10, .060), (.07, 1.4, .08, .050)):
         p, n = F.hit((0, y, z), (0, -.15, -1))
         shard(p, n * .75 + V((0, .85, 0)), (1, 0, 0), L, W, F.weight(p), edge=L > .12)
+    # small splinters on both sides of the spine, for the view from behind
+    for y, x, L in ((.02, .050, .12), (.15, .045, .115), (.28, .040, .105), (.41, .034, .095), (.53, .028, .085)):
+        p, n = F.hit((x, y, 1.4), (0, 0, -1))
+        shard(p - n * .003, (.35, .9, .16), n, L, .045, F.weight(p), mirror=True, edge=False)
     # wing arms
     for t, L, B in ((.10, .20, "LeftUpperArm"), (.55, .25, "LeftUpperArm"), (1.0, .29, "LeftLowerArm"), (1.45, .29, "LeftLowerArm"), (1.9, .25, "LeftLowerArm")):
         a = [V((.115, -.285, .735)), V((.150, -.265, .605)), V((.160, -.400, .560))]
@@ -159,7 +166,7 @@ def glass_raptor(true=False):
     # tail fan
     for i, (y, L) in enumerate(((.80, .20), (.90, .25), (1.0, .29), (1.08, .30))):
         z = float(np.interp(y, [.74, .95, 1.12], [.795, .845, .90]))
-        shard((.018, y, z + .008), (.62 - .10 * i, .85, .22), (0, 0, 1), L, .095, "Tail2", mirror=True)
+        shard((.018, y, z + .008), (.62 - .10 * i, .85, (.52, .02, .46, .12)[i]), (0, 0, 1), L, .095, "Tail2", mirror=True)
     shard((0, 1.10, .90), (0, 1, .25), (0, 0, 1), .26, .09, "Tail2")
     # thigh splinters
     for y, z, L in ((.075, .66, .13), (.10, .58, .12), (.065, .50, .10)):
@@ -168,8 +175,10 @@ def glass_raptor(true=False):
     raptor_head(b, SKIN, PALE, DARK, shard)
     for i, (t, d, B) in enumerate(tips):
         if i == 0:  # the raised sickle on the inner toe
-            q = t + V((0, .020, .030))
-            b.add(sweep([q, q + V((-.004, -.050, .045)), q + V((-.006, -.100, .020)), q + V((-.006, -.110, -.030))], [(.018, .020), (.015, .018), (.010, .012), (.001, .001)], n=5), EDGE, B, mirror=True, shade=.5, angle=16, ao=0, name="claw")
+            q = t + V((0, .022, .004))
+            path = [q, q + V((-.002, -.026, .034)), q + V((-.003, -.062, .040)), q + V((-.004, -.090, .012)), q + V((-.004, -.092, -.010))]
+            b.add(sweep(path[:2], [(.018, .019), (.0155, .017)], n=6), "coal", B, mirror=True, shade=.4, angle=20, name="claw")
+            b.add(sweep(path[1:], [(.0145, .016), (.0125, .014), (.006, .007), (.001, .001)], n=6, sub=1), EDGE, B, mirror=True, shade=.5, angle=16, ao=0, name="claw")
         else:
             claw(b, t + d * .012, d, .042, .0165, "coal", B)
     hands(b, 1.05, .066)

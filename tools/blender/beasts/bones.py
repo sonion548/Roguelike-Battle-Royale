@@ -70,6 +70,10 @@ def soften(b, rounds=5):
         for i in f:
             near.setdefault(at(i), set()).update(at(j) for j in f if j != i)
     w = {k: dict(b.w[ids[0]]) for k, ids in key.items()}
+    fix = KIT.get("fix")
+    if fix:
+        w = {k: fix(k, x) for k, x in w.items()}
+    rounds = KIT.get("rounds", rounds)
     hard = {k for k, x in w.items() if x.get("Jaw", 0) + x.get("Head", 0) > .3}  # the skull stays as it is
     for _ in range(rounds):
         new = {}
@@ -134,7 +138,7 @@ def choose(name):
     return KIT
 
 
-def solve(lay, move=None, more=None, aim=None, paws=None):
+def solve(lay, move=None, more=None, aim=None, paws=None, topple=None):
     """World matrix per bone (relative to rest). move = shift of the hips; more = {bone: turn}; aim = {left bone without side: direction in the chest's space, both sides};
     paws = {bone of the foot: (shift from its rest place, pitch)}"""
     more, aim, paws = more or {}, aim or {}, paws or {}
@@ -179,6 +183,10 @@ def solve(lay, move=None, more=None, aim=None, paws=None):
             q2 = (q1 @ (E - B)).rotation_difference(end - knee) @ q1
             M[top], M[low] = around(q1, A, hip), around(q2, B, knee)
             M[n] = around(foot, a, end)
+    if topple:  # the whole pose tips over to the left about a line on the ground: (degrees, distance of the line from the middle, lift)
+        a, x, up = topple
+        T = Matrix.Translation((0, 0, up)) @ Matrix.Translation((x, 0, 0)) @ turn("y", a).to_matrix().to_4x4() @ Matrix.Translation((-x, 0, 0))
+        M = {n: (T @ m if n else m) for n, m in M.items()}
     return M
 
 
@@ -255,7 +263,7 @@ def sit(t=0):
 
 
 # ---- clips of the game, built from a few numbers that glide from key to key
-BASE = dict(y=0, z=0, pitch=0, roll=0, spine=0, chest=0, neck=0, head=0, yaw=0, jaw=0, fold=1, flap=0, tips=0, tail=0, end=0, sway=0, fy=0, fz=0, fp=0, hy=0, hz=0, hp=0, wide=0, arm=0, arm2=0, elbow=0)
+BASE = dict(y=0, z=0, pitch=0, roll=0, spine=0, chest=0, neck=0, head=0, yaw=0, jaw=0, fold=1, flap=0, tips=0, tail=0, end=0, sway=0, fy=0, fz=0, fp=0, hy=0, hz=0, hp=0, wide=0, arm=0, arm2=0, elbow=0, fall=0, edge=.16, up=0, drop=0, sy=0, sz=0, ly=0, lz=0)
 REST = {}  # directions of the left wing's bones when it is spread
 
 
@@ -272,8 +280,10 @@ def wings(fold, flap, tips):
 def pose(**q):
     q = {**BASE, **q}
     x = lambda n: q["wide"] if n[0] == "L" else -q["wide"]  # noqa: E731
-    return dict(move=(0, q["y"], q["z"]), aim=wings(q["fold"], q["flap"], q["tips"]) if REST else {},
-                paws={n: ((x(n), q["fy"], q["fz"]), q["fp"]) if "Hand" in n else ((x(n), q["hy"], q["hz"]), q["hp"]) for n in FEET},
+    own = {"LeftHand": (0, q["sy"], q["sz"]), "LeftFoot": (0, q["ly"], q["lz"]), "RightHand": (q["drop"], 0, 0), "RightFoot": (q["drop"], 0, 0)}
+    add = lambda v, n: tuple(a + c for a, c in zip(v, own[n]))  # noqa: E731
+    return dict(topple=(q["fall"], q["edge"], q["up"]) if q["fall"] else None, move=(0, q["y"], q["z"]), aim=wings(q["fold"], q["flap"], q["tips"]) if REST else {},
+                paws={n: (add((x(n), q["fy"], q["fz"]), n), q["fp"]) if "Hand" in n else (add((x(n), q["hy"], q["hz"]), n), q["hp"]) for n in FEET},
                 more={"LeftUpperArm": turn("x", q["arm"]), "RightUpperArm": turn("x", q["arm2"]), "LeftLowerArm": turn("x", q["elbow"]), "RightLowerArm": turn("x", q["elbow"]), "Hips": turn("y", q["roll"]) @ turn("x", q["pitch"]), "Spine": turn("x", q["spine"]), "Chest": turn("x", q["chest"]), "Neck": turn("x", q["neck"] / 2) @ turn("z", q["yaw"] / 3),
                       "Neck2": turn("x", q["neck"] / 2) @ turn("z", q["yaw"] / 3), "Head": turn("x", q["head"]) @ turn("z", q["yaw"] / 3), "Jaw": turn("x", q["jaw"]),
                       "Tail1": turn("x", q["tail"]) @ turn("z", q["sway"]), "Tail2": turn("x", q["tail"] + q["end"]) @ turn("z", q["sway"] * 1.4)})
@@ -301,8 +311,8 @@ def fly(t):
     a = TAU * t
     down = C(a)  # 1 = wings high, -1 = wings low
     up = max(0, S(a + math.pi))  # on the way up
-    return pose(z=.50 - .075 * C(a + .9), pitch=-3 - 3 * S(a), chest=2 * S(a), neck=9 + 3 * S(a + .5), head=-6 - 3 * S(a + .3), fold=.30 * up, flap=-12 + 36 * down, tips=-14 + 46 * C(a - .75),
-                tail=5 + 5 * S(a - .8), fy=.24, fz=.58 - .04 * C(a + .5), fp=66, hy=.38, hz=.62 - .05 * C(a + .2), hp=84)
+    return pose(z=.52 - .11 * C(a + .9), pitch=-3 - 5 * S(a), chest=2 * S(a), neck=9 + 3 * S(a + .5), head=-6 - 3 * S(a + .3), fold=.30 * up, flap=-12 + 36 * down, tips=-14 + 46 * C(a - .75),
+                tail=5 + 5 * S(a - .8), fy=.27 + .035 * S(a - .9), fz=.69 - .06 * C(a + .1), fp=80, hy=.60 + .045 * S(a - .9), hz=.74 - .06 * C(a - .2), hp=118)
 
 
 def glide(t):
@@ -315,7 +325,7 @@ bite = keyed((0, ready), (.24, dict(y=.10, z=-.075, pitch=-5, neck=-16, head=-8,
              (.52, dict(y=-.20, neck=20, head=6, jaw=0, flap=10, tips=0)), (.68, dict(y=-.13, neck=8, head=4, yaw=9)), (1, dict(BASE, **ready)))
 hurt = keyed((0, ready), (.22, dict(y=.075, z=-.055, pitch=-4, neck=-12, head=20, yaw=16, jaw=11, fold=.80, flap=12, tail=9)), (.5, dict(y=.03, neck=-3, head=6, yaw=5, jaw=2, fold=.95, flap=3)), (1, dict(BASE, **ready)))
 fall_down = keyed((0, ready), (.16, dict(y=.05, z=.01, neck=-20, head=-10, jaw=22, fold=.55, flap=20, tips=15)), (.44, dict(y=-.02, z=-.30, pitch=7, neck=10, head=6, jaw=8, fold=.62, flap=-8, tips=-14, fy=-.10, hy=.02, wide=.05, tail=12, end=-24)),
-                  (.62, dict(z=-.375, pitch=0, chest=4, neck=44, head=-14, jaw=3, roll=2, flap=-20, tips=-34, tail=10, end=-46)), (.74, dict(z=-.360, neck=40, head=-12)), (1, dict(z=-.372, chest=5, neck=47, head=-15, jaw=2, flap=-24, tips=-40, fold=.66, tail=9, end=-50, sway=9)))
+                  (.62, dict(z=-.375, pitch=0, chest=4, neck=44, head=-14, jaw=3, roll=2, flap=-20, tips=-34, tail=10, end=-46)), (.74, dict(z=-.360, neck=40, head=-12)), (1, dict(z=-.372, chest=5, neck=50, head=-10, yaw=22, roll=13, jaw=2, flap=-26, tips=-30, fold=.42, tail=9, end=-50, sway=9)))
 leap = keyed((0, dict(z=-.10, pitch=0, neck=6, fold=.75, flap=16)), (.30, dict(z=.12, pitch=-13, neck=2, fold=.12, flap=24, tips=30, fy=-.03, fz=.24, fp=25, hy=.10, hz=.04, hp=30)),
              (.62, dict(z=.33, pitch=-11, fold=0, flap=-34, tips=-14, fz=.36, fp=35, hz=.24, hp=44)), (1, dict(z=.30, pitch=-8, neck=10, head=2, fold=.06, flap=-26, tips=-28, tail=8, fy=.02, fz=.26, fp=20, hy=.10, hz=.22, hp=34)))
 

@@ -7,12 +7,12 @@ def scrub_hound(true=False):
     """The one idea: a mane like dry scrub, dark at the root and straw at the tips, that stands up over the shoulders."""
     COAT, PALE, DARK, STRAW = "leather", "cloth_cream", "bark_dark", "straw"
     F = Flesh("scrub_hound")
-    F.mass([(0, .44, .72, .105, .115), (0, .26, .70, .092, .105), (0, .06, .67, .138, .165), (0, -.14, .68, .172, .215), (0, -.29, .75, .138, .180)], ["Hips", {"Hips": .4, "Spine": .6}, {"Spine": .5, "Chest": .5}, "Chest", "Chest"], .06, 5)
+    F.mass([(0, .44, .72, .105, .115), (0, .26, .70, .118, .118), (0, .06, .67, .138, .165), (0, -.14, .68, .172, .215), (0, -.29, .75, .138, .180)], ["Hips", {"Hips": .4, "Spine": .6}, {"Spine": .5, "Chest": .5}, "Chest", "Chest"], .06, 5)
     F.mass([(0, -.28, .80, .118, .150), (0, -.40, .92, .100, .120), (0, -.48, 1.00, .092, .100)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .06, 4)
     F.mass([(0, .47, .750, .058, .060), (0, .62, .82, .054, .057), (0, .78, .930, .056, .060), (0, .88, 1.05, .030, .032)], ["Hips", "Tail1", {"Tail1": .4, "Tail2": .6}, "Tail2"], .04, 4)
     leg(F, ("Chest", "LeftUpperArm", "LeftLowerArm", "LeftHand"), ([(.095, -.22, .72, .070, .140), (.140, -.19, .55, .066, .098), (.152, -.095, .435, .050, .064)],
         [(.152, -.090, .430, .049, .060), (.158, -.145, .29, .045, .052), (.158, -.200, .130, .033, .037)], [(.158, -.200, .125, .035, .038), (.160, -.220, .070, .052, .046)]))
-    leg(F, ("Hips", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot"), ([(.085, .40, .68, .078, .135), (.140, .33, .53, .084, .130), (.150, .235, .405, .050, .068)],
+    leg(F, ("Hips", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot"), ([(.085, .40, .68, .078, .135), (.138, .33, .53, .078, .128), (.150, .235, .405, .050, .068)],
         [(.150, .240, .400, .048, .064), (.156, .375, .285, .036, .044), (.158, .435, .205, .030, .037)], [(.158, .435, .205, .032, .038), (.160, .400, .105, .032, .035), (.161, .375, .065, .047, .042)]))
     tips = [(t, d, "LeftHand") for t, d in toes(F, .160, -.220, .052, "LeftHand", .026, .098)] + [(t, d, "LeftFoot") for t, d in toes(F, .161, .375, .050, "LeftFoot", .024, .090)]
     F.skin(1350, cell=.0095, dense=lambda P: np.where(P[:, 2] < .11, .75, 0))
@@ -27,10 +27,10 @@ def scrub_hound(true=False):
     for y, z, rows, L, W, tl in ((-.42, .95, (0, 34, 68, 104, 140), .150, .100, -.75), (-.32, .86, (17, 52, 88, 126), .190, .120, -.65), (-.22, .80, (0, 34, 70), .215, .130, -.35)):
         for i, a in enumerate(rows):  # dry scrub: long and short locks beside each other, every third one dark to the end
             k = (1.28, .84, 1.06, .72, 1.18)[(i * 2 + round(-y * 10)) % 5]
-            fur(F, y, z, a, (.10 * S(math.radians(a)), .85, .10 if a < 80 else -.75), L * k * (1.15 if a < 40 else .95), W, DARK, tilt=tl, T=.020, lift=.62 if a < 40 else .30, tip=None if i % 3 == 2 else STRAW, cut=.30, shade=.40 + .05 * (i % 2))
+            fur(F, y, z, a, (.10 * S(math.radians(a)), .85, .10 if a < 80 else -.75), L * k * (1.15 if a < 40 else .95), W, DARK, tilt=tl, T=.020, lift=.62 if a < 40 else .30, tip=STRAW if a < 40 and y < -.3 else None, cut=.45, shade=.40 + .05 * (i % 2))
             fur(F, y + .025, z - .01, a + 13, (.16 * S(math.radians(a)), .85, .02 if a < 80 else -.85), L * k * .66, W * .62, DARK if i % 2 else COAT, tilt=tl, T=.017, lift=.42, shade=.46)
     for y, L, a in ((-.11, .19, 0), (-.03, .15, 14), (.05, .14, 0), (.13, .115, 12), (.21, .10, 0)):
-        fur(F, y, .70, a, (0, 1, 0), L, .095, DARK, lift=.55 if a == 0 else .40, tip=STRAW if L > .13 else None, shade=.42)
+        fur(F, y, .70, a, (0, 1, 0), L, .095, DARK, lift=.55 if a == 0 else .40, tip=None, shade=.42)
     # chest bib, elbows, breeches, tail brush
     for y, z, a, L in ((-.31, .75, 146, .13), (-.29, .71, 160, .14), (-.25, .66, 180, .15)):  # a V down the chest
         fur(F, y, z, a, (-.18 if a < 170 else 0, .25, -1), L, .080, PALE, tilt=1.2, lift=.28, shade=.44)
@@ -44,7 +44,8 @@ def scrub_hound(true=False):
             q = math.radians(a + 45 * (i % 2))
             o = V((S(q), -.6 * C(q), .8 * C(q)))
             p, n = F.hit(V((0, y, z)) + o * .3, -o)
-            tuft(F, p, n, (0, .75 if i < 2 else .45, .66 if i < 2 else .90), L, .075, .026, COAT if i < 2 else DARK, F.weight(p), lift=.24, tip=STRAW if i == 3 else None, shade=.38 + .05 * (a % 180 == 0))
+            tuft(F, p, n, (0, .75 if i < 2 else .45, .66 if i < 2 else .90), L * .85, .098, .030, COAT if i < 2 else DARK, F.weight(p), lift=.24, tip=STRAW if i == 3 and a == 0 else None, cut=.45, shade=.38 + .05 * (a % 180 == 0))
+    b.add(sweep([(0, .84, 1.00), (0, .94, 1.12), (0, .99, 1.22), (0, 1.0, 1.31)], [.050, .046, .034, .004], n=7), DARK, "Tail2", shade=.40, angle=20, name="fur")  # core of the brush
     hound_head(b, COAT, PALE, DARK, STRAW)
     grow(b, ("Head", "Jaw"), (0, -.50, 1.0), 1.15)
     for t, d, B in tips:

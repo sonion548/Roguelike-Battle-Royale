@@ -62,6 +62,7 @@ export function buildCatalog(data) {
     boosts: values(data.BOOSTS).map((b) => ({ id: str(b.id), name: str(b.name) })),
     charIds: ids('CHAR_IDS'),
     monsterIds: ids('MONSTER_IDS'),
+    beastIds: ids('BEAST_IDS'),
     projectileIds: ids('PROJECTILE_IDS'),
     cardIds: ids('CARD_IDS'),
     zoneIds: ids('ZONE_IDS'),
@@ -71,6 +72,7 @@ export function buildCatalog(data) {
       id: str(i.id), name: str(i.name), desc: str(i.desc), rarity: str(i.rarity), icon: str(i.icon),
     })),
     monsters: values(pick(data, 'MONSTERS', 'monsters')).map((m) => ({ id: str(m.id), name: str(m.name), boss: !!m.boss, height: num(m.height, 1.5) })),
+    beasts: values(pick(data, 'BEASTS', 'beasts')).map((b) => ({ id: str(b.id), name: str(b.name), boss: false, height: num(b.height, 1) })),
     achievements: values(pick(data, 'ACHIEVEMENTS', 'achievements')).filter((a) => !ids('COMING_IDS').includes(a.char)).map((a) => ({
       id: str(a.id), name: str(a.name), desc: str(a.desc), charId: str(a.char), unlocks: str(a.unlocks),
       goal: num(a.test?.min, 1), lifetime: a.test?.scope === 'char',

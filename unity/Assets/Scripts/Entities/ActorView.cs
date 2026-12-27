@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game
 {
-    // Players and monsters: picks animations from what the body is doing and shows status effects.
+    // Players, monsters and the Beastcaller's animals: picks animations from what the body is doing and shows status effects.
     public sealed class ActorView : EntityView
     {
         const float StepLength = 2.1f;
@@ -35,9 +35,9 @@ namespace Game
         {
             var e = Entity;
             string id = Match.Catalog.DefId(e.Kind, e.Def);
-            _rig = Match.Services.Models.Rent(e.Kind == Kind.Player ? "characters" : "monsters", id, Root);
+            _rig = Match.Services.Models.Rent(e.Kind == Kind.Player ? "characters" : e.Kind == Kind.Beast ? "beasts" : "monsters", id, Root);
             var info = Match.Catalog.Character(id);
-            _gait = new Gait(id, info != null ? info.speed * 1.15f : 5f, Scale);
+            _gait = new Gait(id, info != null ? info.speed * 1.15f : 5f, Scale, e.Kind == Kind.Beast ? 2.4f : 4f);
             _height = e.Kind == Kind.Player ? 1.8f : MonsterHeight(id) * Scale;
             Root.localScale = Vector3.one * Scale;
             _seq = e.AnimSeq;
@@ -52,7 +52,7 @@ namespace Game
 
         float MonsterHeight(string id)
         {
-            foreach (var m in Match.Catalog.monsters) if (m.id == id && m.height > 0f) return m.height;
+            foreach (var m in Entity.Kind == Kind.Beast ? Match.Catalog.beasts : Match.Catalog.monsters) if (m.id == id && m.height > 0f) return m.height;
             return 1.5f;
         }
 
@@ -153,7 +153,7 @@ namespace Game
             if (e.AnimId == Anim.Dash) return Anim.Dash;
             if (e.Has(Flag.Dropping)) return Anim.Fall;
             if (e.Has(Flag.Air) && !e.Has(Flag.Swim)) return e.Velocity.y > 1f ? Anim.Jump : Anim.Fall;
-            if (e.Kind == Kind.Monster && e.AnimId == Anim.Jump) return Anim.Jump;
+            if (e.Kind != Kind.Player && e.AnimId == Anim.Jump) return Anim.Jump;
             return speed > 0.8f ? Anim.Run : Anim.Idle;
         }
 

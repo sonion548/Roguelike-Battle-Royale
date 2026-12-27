@@ -96,6 +96,8 @@ namespace Game
             var r = Player(id);
             if (r != null) return r.name;
             var e = Entities.Find(id);
+            if (e != null && e.Kind == Kind.Beast)
+                foreach (var b in Catalog.beasts) if (b.id == Catalog.DefId(Kind.Beast, e.Def)) return b.name;
             if (e == null || e.Kind != Kind.Monster) return "";
             foreach (var m in Catalog.monsters) if (m.id == Catalog.DefId(Kind.Monster, e.Def)) return m.name;
             return "";

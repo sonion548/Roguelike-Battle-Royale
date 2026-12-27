@@ -15,17 +15,19 @@ namespace Game
         static readonly Dictionary<string, float> Measured = new Dictionary<string, float>
         {
             { "warden", 6.8f }, { "cinder", 7f }, { "kestrel", 7.5f }, { "rivet", 6.9f }, { "nyx", 7.7f }, { "maren", 7f }, { "blackjack", 7.2f },
+            { "beastcaller", 6.9f },
+            { "scrub_hound", 5.2f }, { "domehead", 4.1f }, { "glass_raptor", 5f }, { "ember_drake", 13f }, // the drake flies: one beat of its wings at full speed
             { "stalker", 3.8f }, { "spitter", 3f }, { "golem", 3.2f }, { "warlord", 5.2f },
         };
 
         readonly float _speed, _fastest;
 
-        // `guess` is used for a model that has not been measured.
-        public Gait(string modelId, float guess, float scale)
+        // `guess` is used for a model that has not been measured. `fastest`: small animals at a sprint would only flicker, so they may slide a little instead.
+        public Gait(string modelId, float guess, float scale, float fastest = 4f)
         {
             bool known = Measured.TryGetValue(modelId, out float speed);
             _speed = (known ? speed : guess) * scale;
-            _fastest = known ? 4f : 1.7f;
+            _fastest = known ? fastest : 1.7f;
         }
 
         public float Run(float metresPerSecond) => Mathf.Clamp(metresPerSecond / _speed, 0.45f, _fastest);
