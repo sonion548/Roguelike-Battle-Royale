@@ -16,7 +16,7 @@ namespace Game
         {
             { "warden", 6.8f }, { "cinder", 7f }, { "kestrel", 7.5f }, { "rivet", 6.9f }, { "nyx", 7.7f }, { "maren", 7f }, { "blackjack", 7.2f },
             { "beastcaller", 6.9f },
-            { "scrub_hound", 5.2f }, { "domehead", 4.1f }, { "glass_raptor", 5f }, { "ember_drake", 13f }, // the drake flies: one beat of its wings at full speed
+            { "scrub_hound", 6.7f }, { "domehead", 4.1f }, { "glass_raptor", 5f }, { "ember_drake", 13f }, // the drake flies: one beat of its wings at full speed
             { "stalker", 3.8f }, { "spitter", 3f }, { "golem", 3.2f }, { "warlord", 5.2f },
         };
 

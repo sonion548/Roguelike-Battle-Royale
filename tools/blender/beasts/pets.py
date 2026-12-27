@@ -186,13 +186,16 @@ def hound(b):
 def gallop(t):
     """Hind feet land one after the other, then the fore feet; the back rounds when the feet gather and hollows when they reach."""
     a = TAU * t
-    q = pose(z=-.035 + .035 * S(a + 2.3), pitch=-5 * S(a + .4), spine=11 * S(a + 1.2), chest=-5 * S(a + 1.2), neck=6 + 7 * S(a + .9), head=-4 - 6 * S(a + .7), jaw=5, tail=-26 + 7 * S(a - .4), end=-10, sway=4 * S(a))
-    q["paws"] = {n: foot((t - ph) % 1, .60 if "Foot" in n else .56, .25, .15, 30, .075 if "Foot" in n else -.04) for n, ph in (("LeftFoot", 0), ("RightFoot", .11), ("LeftHand", .47), ("RightHand", .60))}
+    q = pose(z=-.035 + .050 * S(a + 2.3), pitch=-6 * S(a + .4), spine=15 * S(a + 1.2), chest=-5 * S(a + 1.2), neck=6 + 7 * S(a + .9), head=-4 - 6 * S(a + .7), jaw=5, tail=-26 + 7 * S(a - .4), end=-10, sway=4 * S(a))
+    q["paws"] = {n: foot((t - ph) % 1, .76 if "Foot" in n else .72, .25, .17, 30, .075 if "Foot" in n else -.04) for n, ph in (("LeftFoot", 0), ("RightFoot", .11), ("LeftHand", .47), ("RightHand", .60))}
     return q
 
 
 def pad(t):
-    return {**bones.walk(t), "aim": {}}
+    a = TAU * t
+    q = pose(z=-.012 + .008 * S(2 * a), chest=1.5 * S(2 * a), neck=2 + 4 * S(2 * a), head=-2 * S(2 * a), yaw=2 * S(a), jaw=4, tail=-6, sway=9 * S(a))
+    q["paws"] = {n: foot((t - ph) % 1, .37, .62, .085, 24, 0) for n, ph in (("LeftFoot", 0), ("LeftHand", .25), ("RightFoot", .5), ("RightHand", .75))}
+    return q
 
 
 def dog_idle(t):
@@ -203,15 +206,15 @@ def dog_idle(t):
 
 def dog_sit(t):
     a = TAU * t
-    return pose(y=-.13, z=-.435, pitch=-40, spine=10, chest=12 + S(a), neck=10, head=9 + S(a), yaw=9 * S(a - .4), jaw=4 + 2 * S(3 * a), fy=-.01, hy=-.13, wide=.012, tail=22, end=-4, sway=12 * S(a * 3) * max(0, S(a)))
+    return pose(y=-.15, z=-.455, pitch=-46, spine=12, chest=14 + S(a), neck=12, head=9 + S(a), yaw=9 * S(a - .4), jaw=4 + 2 * S(3 * a), fy=-.03, hy=-.25, wide=.03, tail=22, end=-4, sway=12 * S(a * 3) * max(0, S(a)))
 
 
 D0 = dict(z=-.008, jaw=3)
-dog_bite = keyed((0, D0), (.26, dict(y=.10, z=-.09, pitch=-3, neck=-14, head=-10, jaw=20, tail=-14)), (.38, dict(sy=-.09, sz=.08, y=-.06)), (.48, dict(sy=-.14, sz=0, y=-.20, z=-.03, pitch=5, neck=22, head=-10, jaw=34, tail=4)), (.56, dict(y=-.21, neck=24, head=4, jaw=0)), (.68, dict(y=-.14, yaw=20, neck=12)),
+dog_bite = keyed((0, D0), (.26, dict(y=.13, z=-.10, pitch=-3, neck=-14, head=-10, jaw=20, tail=-14)), (.38, dict(sy=-.09, sz=.08, y=-.06)), (.48, dict(sy=-.20, sz=0, y=-.30, z=-.05, pitch=5, neck=22, head=-10, jaw=34, tail=4)), (.56, dict(y=-.31, neck=24, head=4, jaw=0)), (.68, dict(y=-.20, yaw=20, neck=12)),
                  (.80, dict(sy=-.06, sz=.04, y=-.08, yaw=-12, neck=4)), (1, dict(bones.BASE, **D0)))
 dog_hurt = keyed((0, D0), (.22, dict(y=.08, z=-.06, pitch=-4, neck=-8, head=20, yaw=20, jaw=14, tail=-46)), (.5, dict(y=.03, neck=0, head=6, yaw=6, jaw=6, tail=-22)), (1, dict(bones.BASE, **D0)))
-dog_death = keyed((0, dict(D0, edge=.145)), (.15, dict(y=.05, neck=-18, head=-8, jaw=20)), (.36, dict(y=0, z=-.15, pitch=4, neck=8, head=4, jaw=12, tail=-50, fall=9)),
-                  (.60, dict(z=-.05, pitch=0, fall=88, neck=4, head=6, yaw=12, jaw=15, up=.062, drop=.22, fy=-.09, fz=.03, fp=30, hy=.06, hz=.03, hp=28, sy=.08, ly=-.10, tail=-46, end=-6)), (.70, dict(fall=80, up=.075, yaw=0)), (.80, dict(fall=87, up=.062, yaw=15, jaw=8)),
+dog_death = keyed((0, dict(D0, edge=.145)), (.15, dict(y=.05, neck=-18, head=-8, jaw=20)), (.32, dict(y=0, z=-.17, pitch=9, neck=8, head=4, jaw=12, tail=-50, fall=10)), (.46, dict(z=-.15, pitch=11, fall=46, up=.0)), (.55, dict(z=-.10, pitch=8, fall=80, up=.03)),
+                  (.62, dict(z=-.05, pitch=0, fall=88, neck=4, head=6, yaw=12, jaw=15, up=.062, drop=.22, fy=-.09, fz=.03, fp=30, hy=.06, hz=.03, hp=28, sy=.08, ly=-.10, tail=-46, end=-6)), (.69, dict(fall=83, up=.070, yaw=0, fz=.09, hz=.10)), (.80, dict(fall=87, fz=.03, hz=.03, up=.062, yaw=15, jaw=8)),
                   (1, dict(fall=87, yaw=17, jaw=6, sway=8)))
 dog_leap = keyed((0, dict(z=-.13, pitch=-4, neck=6)), (.34, dict(z=.11, pitch=-15, spine=-5, neck=8, fy=-.06, fz=.26, fp=24, hy=.12, hz=.05, hp=40, tail=-20)), (.7, dict(z=.30, pitch=-4, spine=6, fy=-.10, fz=.36, fp=12, hy=.04, hz=.36, hp=34)), (1, dict(z=.28, pitch=3, spine=2, fy=-.12, fz=.26, fp=2, hy=-.02, hz=.32, hp=20)))
 
@@ -225,4 +228,110 @@ PETS = {
     "scrub_hound": dict(fix=belly_four, rounds=9, layout=hound, toe=dict(Hand=.17, Foot=.21), clips=dict(Idle=(90, dog_idle, 1), Run=(13, gallop, 1), Attack1=(14, dog_bite, 0), Hit=(11, dog_hurt, 0), Death=(36, dog_death, 0), Jump=(14, dog_leap, 0), Fall=(30, dog_fall, 1), Walk=(26, pad, 1), Sit=(90, dog_sit, 1))),
     "domehead": dict(fix=belly_two, rounds=9, layout=runner(((0, -.27, .87), (0, -.39, .97), (0, -.48, 1.02)), 1.12, (0, -.60, .955), (0, -.93, .96)), toe=dict(Hand=.1, Foot=.33), clips=two_clips(two_run(.54, .13, 9, .030, 3.0), 13, ram, 20, two_death(.17, .065)) | dict(Attack2=(33, charge, 0))),
     "glass_raptor": dict(fix=belly_two, rounds=9, layout=runner(((0, -.27, .85), (0, -.385, .98), (0, -.455, 1.065)), 1.18, (0, -.575, 1.010), (0, -.93, 1.03)), toe=dict(Hand=.1, Foot=.33), clips=two_clips(two_run(.60, .15, 13, .036, 1.8), 12, snap, 16, two_death(.15, .075))),
+}
+
+
+# ---------------------------------------------------------------- the other four-legged animals
+
+LENGTHS = ("y", "z", "fy", "fz", "hy", "hz", "wide", "edge", "up", "drop", "sy", "sz", "ly", "lz")
+
+
+def four(spine_, neck, nose, hinge, tail, arm, leg_, big=1.0):
+    """Layout of a four-legged animal. spine_ = rump, loin, middle, chest; neck = (root, skull); tail, arm, leg_ = four points down to the tip; big = how much the head was enlarged."""
+    def layout(b):
+        z = neck[1]
+        h, n = grown(hinge, z, big), grown(nose, z, big)
+        r, l, m, c = spine_
+        return both({
+            "Root": (None, (0, .10, 0), (0, .10, .20)), "Hips": ("Root", r, l), "Spine": ("Hips", l, m), "Chest": ("Spine", m, c), "Neck": ("Chest", neck[0], z), "Head": ("Neck", z, n), "Jaw": ("Head", h, (0, n[1], n[2] - .08)),
+            "Tail1": ("Hips", tail[0], tail[1]), "Tail2": ("Tail1", tail[1], tail[2]),
+            "LeftUpperArm": ("Chest", arm[0], arm[1]), "LeftLowerArm": ("LeftUpperArm", arm[1], arm[2]), "LeftHand": ("LeftLowerArm", arm[2], arm[3]),
+            "LeftUpperLeg": ("Hips", leg_[0], leg_[1]), "LeftLowerLeg": ("LeftUpperLeg", leg_[1], leg_[2]), "LeftFoot": ("LeftLowerLeg", leg_[2], leg_[3]),
+        })
+    return layout
+
+
+def middle(width, y0, y1):
+    """The skin between the thighs belongs to the hips."""
+    def fix(p, w):
+        if abs(p[0]) < width and y0 < p[1] < y1:
+            w = give(w, ("LeftUpperLeg", "RightUpperLeg"), "Hips", min(1, (width - abs(p[0])) / (width * .45)))
+        return w
+    return fix
+
+
+def run4(reach, lift, bounce, bend, order=(0, .11, .47, .60), duty=.25, tuck=30, back=(.05, -.03), rock=5, tail=0, nod=6):
+    """order = when left hind, right hind, left fore and right fore foot land."""
+    def fn(t):
+        a = TAU * t
+        q = pose(z=-bounce * .8 + bounce * S(a + 2.3), pitch=-rock * S(a + .4), spine=bend * S(a + 1.2), chest=-.4 * bend * S(a + 1.2), neck=nod * S(a + .9), head=-nod * .8 * S(a + .7), jaw=4, tail=tail + 7 * S(a - .4), sway=4 * S(a))
+        q["paws"] = {n: foot((t - ph) % 1, reach, duty, lift, tuck, back[0] if "Foot" in n else back[1]) for n, ph in zip(("LeftFoot", "RightFoot", "LeftHand", "RightHand"), order)}
+        return q
+    return fn
+
+
+def walk4(reach, lift, k, nod=4):
+    def fn(t):
+        a = TAU * t
+        q = pose(z=(-.012 + .008 * S(2 * a)) * k, roll=1.5 * S(a), chest=1.2 * S(2 * a), neck=nod * S(2 * a), head=-.5 * nod * S(2 * a), yaw=2 * S(a), jaw=3, sway=8 * S(a))
+        q["paws"] = {n: foot((t - ph) % 1, reach, .62, lift, 22, 0) for n, ph in (("LeftFoot", 0), ("LeftHand", .25), ("RightFoot", .5), ("RightHand", .75))}
+        return q
+    return fn
+
+
+def idle4(k, breath=1.0, look=12, nod=0):
+    def fn(t):
+        a = TAU * t
+        return pose(z=(-.008 + .006 * S(2 * a)) * k, chest=breath * S(2 * a), neck=1.5 * S(2 * a - .6) + nod * max(0, S(a)), head=2 * S(a), yaw=look * S(a - .5), jaw=3 + 2 * S(2 * a), sway=12 * S(a * 5) * max(0, S(a)) ** 1.5)
+    return fn
+
+
+def keys4(k, *keys):
+    """Like keyed, with every length times k (the size of the animal)."""
+    return keyed(*[(t, {n: v * k if n in LENGTHS else v for n, v in q.items()}) for t, q in keys])
+
+
+def fall4(k, edge, up, neck=0, aside=0):  # aside: how far the head is turned up from the ground, for antlers
+    return keys4(k, (0, dict(edge=edge / k)), (.15, dict(y=.05, neck=-14, head=-8, jaw=18)), (.32, dict(y=0, z=-.15, pitch=8, neck=8, head=4, jaw=12, fall=10)), (.46, dict(z=-.13, pitch=9, fall=46)), (.55, dict(z=-.08, pitch=6, fall=80, yaw=aside, up=up * .5 / k)),
+                 (.62, dict(z=-.04, pitch=0, fall=88, neck=neck + 4, head=6, yaw=10 + aside, jaw=14, up=up / k, drop=.20, fy=-.09, fz=.03, fp=30, hy=.06, hz=.03, hp=28, sy=.08, ly=-.10)), (.69, dict(fall=83, up=up * 1.1 / k, yaw=aside, fz=.09, hz=.10)),
+                 (.80, dict(fall=87, up=up / k, fz=.03, hz=.03, yaw=12 + aside, jaw=8)), (1, dict(fall=87, yaw=14 + aside, jaw=5, sway=6)))
+
+
+def leap4(k, rise=1.0):
+    return (keys4(k, (0, dict(z=-.13, pitch=-4, neck=6)), (.34, dict(z=.11, pitch=-15, spine=-5, neck=8, fy=-.06, fz=.26, fp=24, hy=.12, hz=.05, hp=40)), (.7, dict(z=.30 * rise, pitch=-4, spine=6, fy=-.10, fz=.36 * rise, fp=12, hy=.04, hz=.36 * rise, hp=34)),
+                  (1, dict(z=.28 * rise, pitch=3, spine=2, fy=-.12, fz=.26 * rise, fp=2, hy=-.02, hz=.32 * rise, hp=20))),
+            lambda t: pose(z=(.28 * rise + .01 * S(TAU * t)) * k, pitch=3, spine=2, neck=2 * S(TAU * t), fy=-.12 * k, fz=(.26 * rise + .015 * S(TAU * t)) * k, fp=2, hy=-.02 * k, hz=(.32 * rise + .015 * S(TAU * t + 1)) * k, hp=20, tail=-8 + 6 * S(TAU * t), sway=6 * S(TAU * t)))
+
+
+def hurt4(k):
+    return keys4(k, (0, {}), (.22, dict(y=.08, z=-.06, pitch=-4, neck=-8, head=16, yaw=18, jaw=14, tail=-20)), (.55, dict(y=.05, neck=-3, head=8, yaw=9, jaw=8)), (1, dict(bones.BASE)))
+
+
+def sit4(k, z, pitch, hy, up=0):
+    return lambda t: pose(y=-.13 * k, z=z, pitch=-pitch, spine=pitch * .25, chest=pitch * .28 + S(TAU * t), neck=pitch * .25, head=pitch * .2 + S(TAU * t), yaw=9 * S(TAU * t - .4), jaw=4, fy=-.02 * k, hy=hy, wide=.03 * k, tail=pitch * .4)
+
+
+def four_clips(k, run, frames, attack, long_, walk, idle, edge, up, sit, rise=1.0, neck=0, aside=0):
+    jump, fall = leap4(k, rise)
+    return dict(Idle=(90, idle, 1), Run=(frames, run, 1), Attack1=(long_, attack, 0), Hit=(11, hurt4(k), 0), Death=(38, fall4(k, edge, up, neck, aside), 0), Jump=(14, jump, 0), Fall=(30, fall, 1), Walk=(30, walk, 1), Sit=(90, sit, 1))
+
+
+# the bear rises on its hind legs and comes down with both paws; the elk sweeps its antlers up; the badger rakes with its left shovel, then bites
+slam = keys4(1.0, (0, {}), (.30, dict(y=.10, z=.05, pitch=-24, chest=-6, neck=14, head=10, jaw=16, fy=-.06, fz=.42, fp=30)), (.42, dict(pitch=-27, z=.06, jaw=30, fz=.48)), (.54, dict(y=-.12, z=-.07, pitch=5, chest=5, neck=8, head=-6, jaw=26, fy=-.16, fz=0, fp=0)), (.66, dict(z=-.09, jaw=6, neck=12)), (1, dict(bones.BASE)))
+gore = keys4(1.0, (0, {}), (.32, dict(y=.12, z=-.08, pitch=4, neck=46, head=26)), (.46, dict(y=-.16, z=-.05, neck=38, head=12, pitch=5)), (.58, dict(y=-.28, z=.02, pitch=-7, neck=-14, head=-22, jaw=10)), (.72, dict(y=-.20, neck=-10, head=-14)), (1, dict(bones.BASE)))
+rake = keys4(1.0, (0, {}), (.26, dict(y=.08, z=-.03, pitch=-10, neck=-6, head=6, jaw=18, sy=-.10, sz=.26)), (.42, dict(y=-.12, z=-.03, pitch=4, neck=6, sy=-.20, sz=.03, yaw=-10, jaw=28)), (.54, dict(y=-.18, sy=-.02, sz=0, neck=10, yaw=8, jaw=30)), (.62, dict(jaw=0, yaw=10)), (1, dict(bones.BASE)))
+
+PETS |= {
+    "mossback": dict(fix=middle(.13, .05, .75), rounds=9, toe=dict(Hand=.16, Foot=.20),
+                     layout=four(((0, .62, .84), (0, .34, .82), (0, .06, .82), (0, -.38, .96)), ((0, -.40, .98), (0, -.72, 1.00)), (0, -1.24, .95), (0, -.87, .92), ((0, .80, .90), (0, .88, .875), (0, .97, .83)),
+                                 ((.19, -.32, .80), (.272, -.222, .405), (.275, -.325, .145), (.278, -.47, .03)), ((.17, .50, .70), (.265, .325, .385), (.272, .500, .165), (.276, .30, .03)), 1.12),
+                     clips=four_clips(1.15, run4(.72, .16, .050, 9, (0, .16, .44, .62), .30, 26, (.04, -.02), 4, 0, 7), 17, slam, 22, walk4(.44, .10, 1.2, 5), idle4(1.2, 1.3, 14), .30, .07, sit4(1.2, -.40, 38, -.20))),
+    "long_elk": dict(fix=middle(.09, .05, .62), rounds=9, toe=dict(Hand=.09, Foot=.16),
+                     layout=four(((0, .56, 1.24), (0, .32, 1.22), (0, .06, 1.20), (0, -.34, 1.32)), ((0, -.36, 1.34), (0, -.66, 1.78)), (0, -1.15, 1.66), (0, -.80, 1.74), ((0, .62, 1.27), (0, .70, 1.23), (0, .77, 1.15)),
+                                 ((.11, -.255, 1.08), (.145, -.300, .57), (.145, -.272, .18), (.145, -.36, .02)), ((.10, .42, 1.12), (.150, .265, .80), (.150, .485, .515), (.150, .37, .02)), 1.08),
+                     clips=four_clips(1.5, run4(1.10, .30, .075, 8, (0, .10, .46, .58), .22, 40, (.08, -.05), 5, -10, 6), 15, gore, 20, walk4(.62, .16, 1.5, 4), idle4(1.5, .8, 16, 6), .19, .05, sit4(1.4, -.10, 8, -.03), 1.15, 10, 62)),
+    "loam_digger": dict(fix=middle(.11, .0, .55), rounds=9, toe=dict(Hand=.24, Foot=.12),
+                        layout=four(((0, .48, .53), (0, .28, .53), (0, .05, .53), (0, -.32, .52)), ((0, -.34, .52), (0, -.58, .525)), (0, -1.12, .45), (0, -.78, .45), ((0, .55, .52), (0, .69, .49), (0, .88, .465)),
+                                    ((.17, -.26, .44), (.278, -.222, .238), (.286, -.305, .105), (.290, -.47, .03)), ((.145, .37, .41), (.230, .285, .223), (.236, .375, .100), (.238, .25, .03))),
+                        clips=four_clips(.72, run4(.50, .10, .035, 12, (0, .12, .45, .58), .28, 26, (.03, -.02), 5, -6, 6), 12, rake, 18, walk4(.28, .06, .8, 5), idle4(.8, 1.2, 14, 12), .26, .11, sit4(.8, -.20, 28, -.12))),
 }
