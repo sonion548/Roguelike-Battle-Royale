@@ -11,7 +11,7 @@ namespace Game.EditorTools
         public override uint GetVersion() => 3;
 
         bool IsOurs => assetPath.StartsWith(Models);
-        public static bool IsAnimated(string path) => path.StartsWith(Models + "characters/") || path.StartsWith(Models + "monsters/");
+        public static bool IsAnimated(string path) => path.StartsWith(Models + "characters/") || path.StartsWith(Models + "monsters/") || path.StartsWith(Models + "beasts/");
 
         void OnPreprocessModel()
         {
@@ -48,7 +48,7 @@ namespace Game.EditorTools
             foreach (var c in clips)
             {
                 c.name = PlainName(string.IsNullOrEmpty(c.takeName) ? c.name : c.takeName);
-                c.loopTime = c.name == "Idle" || c.name == "Run" || c.name == "Fall" || c.name == "Downed" || c.name == "Victory";
+                c.loopTime = c.name == "Idle" || c.name == "Run" || c.name == "Fall" || c.name == "Downed" || c.name == "Victory" || c.name == "Walk" || c.name == "Sit";
                 c.keepOriginalOrientation = c.keepOriginalPositionXZ = c.keepOriginalPositionY = true;
             }
             m.clipAnimations = clips;

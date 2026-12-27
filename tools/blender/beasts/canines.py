@@ -7,17 +7,17 @@ def scrub_hound(true=False):
     """The one idea: a mane like dry scrub, dark at the root and straw at the tips, that stands up over the shoulders."""
     COAT, PALE, DARK, STRAW = "leather", "cloth_cream", "bark_dark", "straw"
     F = Flesh("scrub_hound")
-    F.mass([(0, .44, .72, .105, .115), (0, .26, .70, .092, .105), (0, .06, .67, .132, .165), (0, -.14, .68, .155, .215), (0, -.29, .75, .125, .180)], ["Hips", {"Hips": .4, "Spine": .6}, {"Spine": .5, "Chest": .5}, "Chest", "Chest"], .06, 5)
+    F.mass([(0, .44, .72, .105, .115), (0, .26, .70, .092, .105), (0, .06, .67, .138, .165), (0, -.14, .68, .172, .215), (0, -.29, .75, .138, .180)], ["Hips", {"Hips": .4, "Spine": .6}, {"Spine": .5, "Chest": .5}, "Chest", "Chest"], .06, 5)
     F.mass([(0, -.28, .80, .118, .150), (0, -.40, .92, .100, .120), (0, -.48, 1.00, .092, .100)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .06, 4)
-    F.mass([(0, .50, .755, .042, .046), (0, .64, .83, .050, .054), (0, .80, .955, .056, .060), (0, .92, 1.06, .030, .032)], ["Hips", "Tail1", {"Tail1": .4, "Tail2": .6}, "Tail2"], .04, 4)
+    F.mass([(0, .47, .750, .058, .060), (0, .62, .82, .054, .057), (0, .78, .930, .056, .060), (0, .88, 1.05, .030, .032)], ["Hips", "Tail1", {"Tail1": .4, "Tail2": .6}, "Tail2"], .04, 4)
     leg(F, ("Chest", "LeftUpperArm", "LeftLowerArm", "LeftHand"), ([(.095, -.22, .72, .070, .140), (.140, -.19, .55, .066, .098), (.152, -.095, .435, .050, .064)],
         [(.152, -.090, .430, .049, .060), (.158, -.145, .29, .045, .052), (.158, -.200, .130, .033, .037)], [(.158, -.200, .125, .035, .038), (.160, -.220, .070, .052, .046)]))
-    leg(F, ("Hips", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot"), ([(.085, .40, .68, .078, .135), (.140, .33, .53, .074, .125), (.150, .235, .405, .050, .068)],
+    leg(F, ("Hips", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot"), ([(.085, .40, .68, .078, .135), (.140, .33, .53, .084, .130), (.150, .235, .405, .050, .068)],
         [(.150, .240, .400, .048, .064), (.156, .375, .285, .036, .044), (.158, .435, .205, .030, .037)], [(.158, .435, .205, .032, .038), (.160, .400, .105, .032, .035), (.161, .375, .065, .047, .042)]))
     tips = [(t, d, "LeftHand") for t, d in toes(F, .160, -.220, .052, "LeftHand", .026, .098)] + [(t, d, "LeftFoot") for t, d in toes(F, .161, .375, .050, "LeftFoot", .024, .090)]
     F.skin(1350, cell=.0095, dense=lambda P: np.where(P[:, 2] < .11, .75, 0))
-    F.zone("pale", lambda P: np.where(P[:, 1] < .48, np.interp(P[:, 1], [-.45, -.30, -.10, .10, .30, .48], [.84, .66, .56, .555, .62, .60]) + .012 * np.sin(P[:, 1] * 45) - P[:, 2] - 1.2 * np.maximum(0, np.abs(P[:, 0]) - .075), -1))
-    F.zone("sock", lambda P: np.where((np.abs(P[:, 0]) > .09), .22 - P[:, 2] + .025 * np.sin(P[:, 1] * 70 + P[:, 0] * 50), -1))
+    F.zone("pale", lambda P: np.where(P[:, 1] < .48, np.interp(P[:, 1], [-.45, -.30, -.10, .10, .30, .48], [.84, .66, .56, .555, .62, .60]) + .012 * np.sin(P[:, 1] * 45) - P[:, 2] - 1.2 * np.maximum(0, np.abs(P[:, 0]) - .075), -1) - np.where(P[:, 2] < .52, 9 * np.maximum(0, np.abs(P[:, 0]) - .138), 0))  # legs: pale only on the inside
+    F.zone("sock", lambda P: np.where((np.abs(P[:, 0]) > .09), .25 - P[:, 2] + .045 * np.cos(math.tau * (P[:, 1] + .165) / .105), -1))  # two points in front and behind
     F.put({"": COAT, "pale": PALE, "sock": DARK}, shade={"": .40, "pale": .40, "sock": .42}, angle=14, grad=("z", -.10, .08))
     b = F.b
     for s in (1, -1):  # the Beastcaller's sign: three strokes of paint on the haunch
@@ -25,34 +25,37 @@ def scrub_hound(true=False):
             paint(F, (y + .035, .720 - .02 * abs(i - 1)), (y - .045, .575 + .02 * abs(i - 1)), .034, "cloth_teal", bow=.012, side=s)
     # ---- the mane: three rows round the neck, a crest over the shoulders that runs out on the back
     for y, z, rows, L, W, tl in ((-.42, .95, (0, 34, 68, 104, 140), .150, .100, -.75), (-.32, .86, (17, 52, 88, 126), .190, .120, -.65), (-.22, .80, (0, 34, 70), .215, .130, -.35)):
-        for i, a in enumerate(rows):
-            fur(F, y, z, a, (.10 * S(math.radians(a)), .85, .10 if a < 80 else -.75), L * (1.12 if a < 40 else .92), W, DARK, tilt=tl, T=.030, lift=.52 if a < 40 else .30, tip=STRAW, shade=.40 + .05 * (i % 2))
+        for i, a in enumerate(rows):  # dry scrub: long and short locks beside each other, every third one dark to the end
+            k = (1.28, .84, 1.06, .72, 1.18)[(i * 2 + round(-y * 10)) % 5]
+            fur(F, y, z, a, (.10 * S(math.radians(a)), .85, .10 if a < 80 else -.75), L * k * (1.15 if a < 40 else .95), W, DARK, tilt=tl, T=.020, lift=.62 if a < 40 else .30, tip=None if i % 3 == 2 else STRAW, cut=.30, shade=.40 + .05 * (i % 2))
+            fur(F, y + .025, z - .01, a + 13, (.16 * S(math.radians(a)), .85, .02 if a < 80 else -.85), L * k * .66, W * .62, DARK if i % 2 else COAT, tilt=tl, T=.017, lift=.42, shade=.46)
     for y, L, a in ((-.11, .19, 0), (-.03, .15, 14), (.05, .14, 0), (.13, .115, 12), (.21, .10, 0)):
         fur(F, y, .70, a, (0, 1, 0), L, .095, DARK, lift=.55 if a == 0 else .40, tip=STRAW if L > .13 else None, shade=.42)
     # chest bib, elbows, breeches, tail brush
-    for y, z, a, L in ((-.30, .72, 158, .13), (-.23, .66, 164, .12)):
-        fur(F, y, z, a, (.05, .25, -1), L, .085, PALE, tilt=1.2, lift=.25, shade=.44)
+    for y, z, a, L in ((-.31, .75, 146, .13), (-.29, .71, 160, .14), (-.25, .66, 180, .15)):  # a V down the chest
+        fur(F, y, z, a, (-.18 if a < 170 else 0, .25, -1), L, .080, PALE, tilt=1.2, lift=.28, shade=.44)
     for s in (1, -1):
         L_ = "Left" if s > 0 else "Right"
         for y, z, L, bone, col in ((.43, .56, .12, "UpperLeg", COAT), (.41, .47, .10, "UpperLeg", COAT), (-.075, .46, .085, "LowerArm", COAT)):
-            p, n = F.hit((s * .145, y + .5, z), (0, -1, 0))
+            p, n = F.hit((s * .145, y + (.5 if bone == "UpperLeg" else .13), z), (0, -1, 0))
             tuft(F, p, n, (0, .3, -1), L, .070, .022, col, L_ + bone, lift=.45, shade=.40)
-    for i, (y, z, L) in enumerate(((.60, .80, .15), (.70, .87, .19), (.80, .955, .22), (.88, 1.03, .23))):
+    for i, (y, z, L) in enumerate(((.55, .785, .13), (.65, .84, .19), (.75, .905, .24), (.83, .985, .28))):
         for a in (0, 90, 180, 270):
             q = math.radians(a + 45 * (i % 2))
             o = V((S(q), -.6 * C(q), .8 * C(q)))
             p, n = F.hit(V((0, y, z)) + o * .3, -o)
-            tuft(F, p, n, (0, .75, .66), L, .075, .026, COAT if i < 2 else DARK, F.weight(p), lift=.24, tip=STRAW if i == 3 else None, shade=.38 + .05 * (a % 180 == 0))
+            tuft(F, p, n, (0, .75 if i < 2 else .45, .66 if i < 2 else .90), L, .075, .026, COAT if i < 2 else DARK, F.weight(p), lift=.24, tip=STRAW if i == 3 else None, shade=.38 + .05 * (a % 180 == 0))
     hound_head(b, COAT, PALE, DARK, STRAW)
     grow(b, ("Head", "Jaw"), (0, -.50, 1.0), 1.15)
     for t, d, B in tips:
         claw(b, t + d * .014, d, .034, .0125, "coal", B)
     # rope with three teeth
     band(F, (0, -.375, .885), (0, -.75, .66), -180, 180, .034, .030, "leather_dark", n=12, thick=.016, shade=.45, bone="Neck", name="strap", far=.5)
-    for x, L in ((0, .085), (.055, .062), (-.055, .062)):
+    for x, L in ((0, .110), (.055, .062), (-.055, .062)):
         p, n = F.hit((x, -1.4, .81), (0, 1, 0))
-        q = p + n * .022
+        q = p + n * .017
         b.add(sweep([q + V((0, 0, .025)), q + V((x * .2, -.012, -L * .5)), q + V((x * .3, .004, -L))], [(.014, .012), (.012, .011), (.001, .001)], n=5), "bone", "Neck", shade=.6, angle=16, name="strap")
+    even(b, .07)
     return b
 
 
@@ -74,7 +77,7 @@ def hound_head(b, COAT, PALE, DARK, STRAW):
     # nose, mouth, tongue over the side, teeth
     block(b, [(.026, -.925, 1.012), (.034, -.930, .992), (.018, -.950, .980), (0, -.955, 1.004), (0, -.925, 1.024), (0, -.94, .968), (.028, -.900, 1.006)], "black", "Head", shade=.45)
     block(b, [(.056, -.62, .945), (.044, -.80, .938), (.030, -.89, .940), (0, -.62, .93), (0, -.90, .945)], "black", "Head", shade=.30, under=(0, 0, -1), ao=.3)
-    b.add(kit.patch(lambda u, v: V(((u - .5) * .062 * (1 - .35 * v * v) + .012 * v, -.66 - .235 * v, .925 - .018 * v - .055 * max(0, v - .72) / .28 + .006 * abs(2 * u - 1))), 2, 4, .012, 0, out=(0, -.3, 1)), "petal_pink", "Jaw", shade=.42, angle=20, ao=.3, name="mouth")
+    b.add(kit.patch(lambda u, v: V(((u - .5) * .062 * (1 - .35 * v * v) + .012 * v, -.66 - .235 * v, .925 - .018 * v - .068 * max(0, v - .72) / .28 + .006 * abs(2 * u - 1))), 2, 4, .012, 0, out=(0, -.3, 1)), "petal_pink", "Jaw", shade=.42, angle=20, ao=.3, name="mouth")
     fang(b, .036, -.872, .946, .046, .0115, "Head", out=.004, sink=.010)
     for y, x in ((-.800, .046), (-.750, .050)):
         fang(b, x, y, .944, .022, .010, "Head", sink=.008)

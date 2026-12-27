@@ -358,13 +358,18 @@ def vent(F, y, z, d, u, L, w, hot, dark):
               occlude=c != hot, name="glow")
 
 
-def tuft(F, p, n, d, L, W, T, color, w, lift=.35, shade=.45, tip=None, n_=4):
+def tuft(F, p, n, d, L, W, T, color, w, lift=.35, shade=.45, tip=None, n_=4, cut=0.0):
     """A lock of fur: broad at the root, one bend, a point that stands off by lift * L. tip = colour of the outer half."""
     p, n = V(p), V(n).normalized()
     d = (V(d) - n * V(d).dot(n)).normalized()
     a, m, e = p - d * W * .3 - n * T * .5, p + d * L * .48 + n * L * lift * .35, p + d * L + n * L * lift
     k = dict(angle=14, name="fur")
-    if tip:
+    if tip and cut:  # dark up to the bend and beyond, bright only at the end
+        c = m.lerp(e, cut)
+        t = 1 - cut
+        F.b.add(sweep([a, m, c], [(W * .5, T), (W * .40, T * .72), (W * .40 * t, T * .72 * t)], n=n_, up=tuple(n)), color, w, shade=shade, **k)
+        F.b.add(sweep([c - (c - m) * .02, e], [(W * .40 * t, T * .72 * t), (.001, .001)], n=n_, up=tuple(n)), tip, w, shade=shade, **k)
+    elif tip:
         F.b.add(sweep([a, m], [(W * .5, T), (W * .40, T * .72)], n=n_, up=tuple(n)), color, w, shade=shade, **k)
         F.b.add(sweep([m - (m - a) * .02, e], [(W * .40, T * .72), (.001, .001)], n=n_, up=tuple(n)), tip, w, shade=shade, **k)
     else:
@@ -400,7 +405,7 @@ def toes(F, x, y, z, bone, r, L, angles=(-24, 0, 24), gap=.005):
     return out
 
 
-def paint(F, a, z, w, color, n=4, bow=0.0, side=1, lift=.004, shade=.5):
+def paint(F, a, z, w, color, n=7, bow=0.0, side=1, lift=.006, shade=.5):
     """A stroke of paint on the skin from a to z (points (y, z) beside the animal), pointed at both ends."""
     A, Z = V((0, *a)), V((0, *z))
     d = Z - A
@@ -411,4 +416,4 @@ def paint(F, a, z, w, color, n=4, bow=0.0, side=1, lift=.004, shade=.5):
         p, nn = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
         return p + nn * lift
     m = fn(.5, .5)
-    F.b.add(kit.patch(fn, n, 1, .003, 0, out=(side, 0, 0), back=False), color, F.weight(m), shade=shade, angle=30, name="paint")
+    F.b.add(kit.patch(fn, n, 2, .012, 0, out=(side, 0, 0), back=False), color, F.weight(m), shade=shade, angle=30, name="paint")

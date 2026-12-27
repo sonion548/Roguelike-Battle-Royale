@@ -22,6 +22,7 @@ d = TRIAL[beast]()
 if "pose" in opt:  # e.g. pose=Folded or pose=WalkFolded:4
     import bones
     clip, _, fr = opt["pose"].partition(":")
+    bones.choose(beast)
     m, d, lay = bones.build(d, mat)
     bones.show(d, bones.bake(d, lay)[clip], int(fr or 0))
 else:

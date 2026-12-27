@@ -11,7 +11,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..")]
-CHAR = ["warden", "kestrel", "cinder", "rivet", "nyx", "maren", "blackjack"]
+CHAR = ["warden", "kestrel", "cinder", "rivet", "nyx", "maren", "blackjack", "beastcaller"]
 MON = ["gloop", "stalker", "spitter", "wisp", "golem", "warlord"]
 PROJ = {"card_spade": (0.252, 0.052, 0.35), "card_heart": (0.252, 0.052, 0.35), "card_club": (0.252, 0.052, 0.35), "card_diamond": (0.252, 0.052, 0.35),
         "card_crown": (0.252, 0.052, 0.35), "card_joker": (0.252, 0.056, 0.35), "dice": (0.42, 0.25, 0.30), "coin": (0.21, 0.21, 0.03),

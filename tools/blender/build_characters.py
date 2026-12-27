@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "characters"), os.path.join(HERE, "monsters"), HERE]
-CHARACTERS = ["warden", "kestrel", "cinder", "rivet", "nyx", "maren", "blackjack"]
+CHARACTERS = ["warden", "kestrel", "cinder", "rivet", "nyx", "maren", "blackjack", "beastcaller"]
 MONSTERS = ["gloop", "stalker", "spitter", "wisp", "golem", "warlord"]
 PROJECTILES = ["card_spade", "card_heart", "card_club", "card_diamond", "card_crown", "card_joker", "dice", "coin", "chip", "crown", "dove"]  # characters/cards.py
 DEPLOY = ["bandit"]  # the slot machine, characters/cards.py
@@ -29,6 +29,7 @@ SHOTS = {
     "rivet": ("Idle", 0.0, -20, (0.02, 0, 1.26), 1.30, (1.0, 0.85, 0.5)),
     "nyx": ("Victory", 1.08, 14, (-0.04, 0, 1.47), 1.13, (0.75, 0.45, 1.0)),
     "maren": ("Idle", 0.0, -16, (-0.05, 0, 1.42), 1.56, (0.4, 0.95, 1.0)),
+    "beastcaller": ("Idle", 0.0, 18, (0.0, 0, 1.60), 1.42, (0.70, 1.0, 0.45)),
     "blackjack": ("Idle", 0.16, 12, (0.115, 0, 1.26), 1.26, (1.0, 0.70, 0.45)),
 }
 

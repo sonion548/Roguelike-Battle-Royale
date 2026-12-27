@@ -29,7 +29,7 @@ def domehead(true=False):
     SKIN, PALE, DARK, HORN = "pine", "sand", "pine_dark", "terracotta"
     F, tips = runner("domehead", 1.12, neck=((0, -.27, .87, .135, .165), (0, -.39, .97, .125, .140), (0, -.48, 1.02, .120, .128)), foot=.034, arm=.95, thigh=1.10)
     F.skin(1350, cell=.0105, dense=lambda P: np.where(P[:, 2] < .11, .7, np.where((P[:, 1] < -.33) & (P[:, 2] < .66), .7, 0)))
-    F.zone("pale", lambda P: np.where(P[:, 1] < .62, np.interp(P[:, 1], [-.50, -.36, -.12, .30, .62], [.965, .80, .660, .690, .745]) - P[:, 2] - 1.1 * np.maximum(0, np.abs(P[:, 0]) - .085), -1))
+    F.zone("pale", lambda P: np.where(P[:, 1] < .62, np.interp(P[:, 1], [-.50, -.36, -.12, .30, .62], [.965, .80, .660, .690, .745]) - P[:, 2] - 1.1 * np.maximum(0, np.abs(P[:, 0]) - .085), -1) - np.where((P[:, 2] < .60) & (P[:, 1] > -.25), 9 * np.maximum(0, np.abs(P[:, 0]) - .165), 0))  # the leg is pale only on the inside
     F.zone("sock", lambda P: np.where(np.abs(P[:, 0]) > .10, np.where(P[:, 1] > -.25, .25 - P[:, 2] + .025 * np.sin(P[:, 1] * 60 + P[:, 0] * 50), .585 - P[:, 2] - .4 * (P[:, 1] + .33)), -1))
     F.put({"": SKIN, "pale": PALE, "sock": DARK}, shade={"": .40, "pale": .42, "sock": .42}, angle=14, grad=("z", -.10, .08))
     b = F.b
@@ -59,6 +59,7 @@ def domehead(true=False):
     for s in (1, -1):
         for i, y in enumerate((-.075, .0, .075)):
             paint(F, (y + .03, .675 - .02 * abs(i - 1)), (y - .035, .545 + .02 * abs(i - 1)), .034, "cloth_teal", bow=.010, side=s)
+    even(b, .07)
     return b
 
 
@@ -71,7 +72,7 @@ def harness(F, c, ax, w, teeth=((0, .085), (.060, .062), (-.060, .062)), color="
     dn = -dn if dn.z > 0 else dn
     for x, L in teeth:
         p, n = F.hit(V(c) + V((x, 0, 0)) + dn * .6, -dn)
-        q = p + n * .026
+        q = p + n * .020
         b.add(sweep([q + V((0, 0, .02)), q + V((x * .2, -.010, -L * .5)), q + V((x * .3, .006, -L))], [(.0145, .0125), (.0125, .0115), (.001, .001)], n=5), "bone", F.weight(p), shade=.6, angle=16, name="strap")
 
 
@@ -174,6 +175,7 @@ def glass_raptor(true=False):
     hands(b, 1.05, .066)
     grow(b, ("Head", "Jaw"), (0, -.455, 1.065), 1.18)
     harness(F, (0, -.350, .945), (0, -.70, .72), .034, teeth=((0, .075), (.045, .055), (-.045, .055)))
+    even(b, .045)
     return b
 
 

@@ -1,8 +1,8 @@
-"""bones.py: skeleton, poses and walk of the winged four-legged beasts.
+"""bones.py: skeleton, poses and clips of the beasts (the drake here, the others in pets.py).
    bones.py outdir beast [save=file.blend] [shots=1] builds model + skeleton, bakes the clips and measures how the skin behaves in each.
 
 Every pose is worked out in the space of the animal (x left, -y forward, z up): a bone keeps the turn of its parent, may be turned further, or is aimed
-in a direction. Legs are solved from where the paw stands. Clips: Open (wings spread, mouth shut), Roar (mouth open), Folded, WalkFolded, IdleFolded."""
+in a direction. Legs are solved from where the paw stands. Clips of the game: GAME; the rest of CLIPS are single poses for checks."""
 import math
 import os
 import sys
@@ -17,6 +17,15 @@ FPS = 30
 
 def turn(axis, deg):
     return Q(dict(x=(1, 0, 0), y=(0, 1, 0), z=(0, 0, 1))[axis], math.radians(deg))
+
+
+def both(d):
+    """{name: (parent, start, end)} with the left side given; adds the right side."""
+    out = {n: (p, V(a), V(z)) for n, (p, a, z) in d.items()}
+    for n, (p, a, z) in d.items():
+        if n.startswith("Left"):
+            out["Right" + n[4:]] = ("Right" + p[4:] if p.startswith("Left") else p, V((-a[0], a[1], a[2])), V((-z[0], z[1], z[2])))
+    return out
 
 
 def layout(b):
@@ -47,13 +56,7 @@ def layout(b):
     }
     for c, t in zip("abcd", tips):
         d["LeftWing3" + c] = ("LeftWing2", tuple(wr), tuple(t))
-    out = {}
-    for n, (p, a, z) in d.items():
-        out[n] = (p, V(a), V(z))
-    for n, (p, a, z) in d.items():
-        if n.startswith("Left"):
-            out["Right" + n[4:]] = ("Right" + p[4:] if p.startswith("Left") else p, V((-a[0], a[1], a[2])), V((-z[0], z[1], z[2])))
-    return out
+    return both(d)
 
 
 def soften(b, rounds=5):
@@ -90,7 +93,7 @@ def soften(b, rounds=5):
 def build(b, mat):
     soften(b)
     ob = b.mesh(mat, ao=.45, up=.12)
-    lay = layout(b)
+    lay = KIT["layout"](b)
     arm = bpy.data.objects.new(b.name.capitalize() + "Rig", bpy.data.armatures.new(b.name.capitalize() + "Rig"))
     bpy.context.scene.collection.objects.link(arm)
     bpy.context.view_layer.objects.active = arm
@@ -120,6 +123,17 @@ FOLD = {  # where the left wing's bones point when it lies along the back
     "Wing3a": (.03, .985, -.10), "Wing3b": (.05, .965, -.22), "Wing3c": (.06, .93, -.34), "Wing3d": (.06, .885, -.46)}
 
 
+KIT = {}  # what belongs to the body that is being built: skeleton, clips, how far the toes reach in front of the ankle
+
+
+def choose(name):
+    """Picks skeleton and clips for a beast."""
+    import pets
+    KIT.clear()
+    KIT.update(dict(layout=layout, clips=CLIPS, toe=dict(Hand=.40, Foot=.33)) if name == "ember_drake" else pets.PETS[name])
+    return KIT
+
+
 def solve(lay, move=None, more=None, aim=None, paws=None):
     """World matrix per bone (relative to rest). move = shift of the hips; more = {bone: turn}; aim = {left bone without side: direction in the chest's space, both sides};
     paws = {bone of the foot: (shift from its rest place, pitch)}"""
@@ -142,13 +156,13 @@ def solve(lay, move=None, more=None, aim=None, paws=None):
             d = M["Chest"].to_quaternion() @ d
             q = (q @ (z - a)).rotation_difference(d) @ q
         M[n] = around(q, a, at)
-        if n in paws:  # the leg above it is solved now, from the place of the paw
+        if n in paws and paws[n]:  # the leg above it is solved now, from the place of the paw
             shift, pitch = paws[n]
             low, top = p, lay[p][0]
             A, B, E = lay[top][1], lay[low][1], a
             hip = M[lay[top][0]] @ A
             foot = turn("x", pitch)
-            tip = V((a.x, a.y - (.40 if "Hand" in n else .33), .01))  # it rolls over its toes; they never go below where they stand
+            tip = V((a.x, a.y - KIT["toe"]["Hand" if "Hand" in n else "Foot"], .01))  # it rolls over its toes; they never go below where they stand
             goal = tip + V(shift) + foot @ (a - tip)
             l1, l2 = (B - A).length, (E - B).length
             w = goal - hip
@@ -240,20 +254,89 @@ def sit(t=0):
         "Tail1": turn("x", 46) @ turn("z", 10 + 6 * b), "Tail2": turn("x", -12) @ turn("z", 14 + 9 * b)})
 
 
-CLIPS = dict(LookLeft=(1, lambda t: look(48)), LookRight=(1, lambda t: look(-48)), Sit=(72, sit),
-             Open=(1, lambda t: dict(paws={n: ((0, 0, 0), 0) for n in FEET})), Roar=(1, lambda t: still(jaw=26, head=7)), Folded=(1, lambda t: still(wings=FOLD)),
-             IdleFolded=(72, idle), WalkFolded=(28, walk))
+# ---- clips of the game, built from a few numbers that glide from key to key
+BASE = dict(y=0, z=0, pitch=0, roll=0, spine=0, chest=0, neck=0, head=0, yaw=0, jaw=0, fold=1, flap=0, tips=0, tail=0, end=0, sway=0, fy=0, fz=0, fp=0, hy=0, hz=0, hp=0, wide=0, arm=0, arm2=0, elbow=0)
+REST = {}  # directions of the left wing's bones when it is spread
+
+
+def wings(fold, flap, tips):
+    """fold 0 = spread, 1 = along the back; flap = degrees the arm is lifted, tips = the same for hand and fingers."""
+    out = {}
+    for k, d in FOLD.items():
+        a, z = REST[k], V(d).normalized()
+        v = a.lerp(z, max(0, min(1, fold))) if fold < 1 else z
+        out[k] = turn("y", -(flap if k == "Wing1" else (flap + tips) / 2 if k == "Wing2" else tips)) @ v
+    return out
+
+
+def pose(**q):
+    q = {**BASE, **q}
+    x = lambda n: q["wide"] if n[0] == "L" else -q["wide"]  # noqa: E731
+    return dict(move=(0, q["y"], q["z"]), aim=wings(q["fold"], q["flap"], q["tips"]) if REST else {},
+                paws={n: ((x(n), q["fy"], q["fz"]), q["fp"]) if "Hand" in n else ((x(n), q["hy"], q["hz"]), q["hp"]) for n in FEET},
+                more={"LeftUpperArm": turn("x", q["arm"]), "RightUpperArm": turn("x", q["arm2"]), "LeftLowerArm": turn("x", q["elbow"]), "RightLowerArm": turn("x", q["elbow"]), "Hips": turn("y", q["roll"]) @ turn("x", q["pitch"]), "Spine": turn("x", q["spine"]), "Chest": turn("x", q["chest"]), "Neck": turn("x", q["neck"] / 2) @ turn("z", q["yaw"] / 3),
+                      "Neck2": turn("x", q["neck"] / 2) @ turn("z", q["yaw"] / 3), "Head": turn("x", q["head"]) @ turn("z", q["yaw"] / 3), "Jaw": turn("x", q["jaw"]),
+                      "Tail1": turn("x", q["tail"]) @ turn("z", q["sway"]), "Tail2": turn("x", q["tail"] + q["end"]) @ turn("z", q["sway"] * 1.4)})
+
+
+def keyed(*keys):
+    """keys: (time 0..1, {numbers}); each number keeps its last value until it is named again; soft between the keys."""
+    full, last = [], dict(BASE)
+    for t, q in keys:
+        last = {**last, **q}
+        full.append((t, last))
+
+    def fn(t):
+        for (a, p), (c, q) in zip(full, full[1:]):
+            if t <= c:
+                u = max(0, (t - a) / (c - a))
+                u = u * u * (3 - 2 * u)
+                return pose(**{k: p[k] + (q[k] - p[k]) * u for k in p})
+        return pose(**full[-1][1])
+    return fn
+
+
+def fly(t):
+    """Low flight at full speed: strong down-stroke with spread fingers, quick half-folded up-stroke; the body rises on the down-stroke, legs trail."""
+    a = TAU * t
+    down = C(a)  # 1 = wings high, -1 = wings low
+    up = max(0, S(a + math.pi))  # on the way up
+    return pose(z=.50 - .075 * C(a + .9), pitch=-3 - 3 * S(a), chest=2 * S(a), neck=9 + 3 * S(a + .5), head=-6 - 3 * S(a + .3), fold=.30 * up, flap=-12 + 36 * down, tips=-14 + 46 * C(a - .75),
+                tail=5 + 5 * S(a - .8), fy=.24, fz=.58 - .04 * C(a + .5), fp=66, hy=.38, hz=.62 - .05 * C(a + .2), hp=84)
+
+
+def glide(t):
+    a = TAU * t
+    return pose(z=.30 + .015 * S(a), pitch=-8, neck=10, head=2, fold=.06, flap=-26 + 3 * S(a), tips=-24 + 5 * S(a - .7), tail=8, fy=.02, fz=.26, fp=20, hy=.10, hz=.22, hp=34)
+
+
+ready = dict(z=-.012, fold=1)
+bite = keyed((0, ready), (.24, dict(y=.10, z=-.075, pitch=-5, neck=-16, head=-8, jaw=16, fold=.62, flap=6)), (.42, dict(y=-.17, z=-.035, pitch=5, chest=4, neck=16, head=-6, jaw=31, fold=.40, flap=22, tips=26, tail=10)),
+             (.52, dict(y=-.20, neck=20, head=6, jaw=0, flap=10, tips=0)), (.68, dict(y=-.13, neck=8, head=4, yaw=9)), (1, dict(BASE, **ready)))
+hurt = keyed((0, ready), (.22, dict(y=.075, z=-.055, pitch=-4, neck=-12, head=20, yaw=16, jaw=11, fold=.80, flap=12, tail=9)), (.5, dict(y=.03, neck=-3, head=6, yaw=5, jaw=2, fold=.95, flap=3)), (1, dict(BASE, **ready)))
+fall_down = keyed((0, ready), (.16, dict(y=.05, z=.01, neck=-20, head=-10, jaw=22, fold=.55, flap=20, tips=15)), (.44, dict(y=-.02, z=-.30, pitch=7, neck=10, head=6, jaw=8, fold=.62, flap=-8, tips=-14, fy=-.10, hy=.02, wide=.05, tail=12, end=-24)),
+                  (.62, dict(z=-.375, pitch=0, chest=4, neck=44, head=-14, jaw=3, roll=2, flap=-20, tips=-34, tail=10, end=-46)), (.74, dict(z=-.360, neck=40, head=-12)), (1, dict(z=-.372, chest=5, neck=47, head=-15, jaw=2, flap=-24, tips=-40, fold=.66, tail=9, end=-50, sway=9)))
+leap = keyed((0, dict(z=-.10, pitch=0, neck=6, fold=.75, flap=16)), (.30, dict(z=.12, pitch=-13, neck=2, fold=.12, flap=24, tips=30, fy=-.03, fz=.24, fp=25, hy=.10, hz=.04, hp=30)),
+             (.62, dict(z=.33, pitch=-11, fold=0, flap=-34, tips=-14, fz=.36, fp=35, hz=.24, hp=44)), (1, dict(z=.30, pitch=-8, neck=10, head=2, fold=.06, flap=-26, tips=-28, tail=8, fy=.02, fz=.26, fp=20, hy=.10, hz=.22, hp=34)))
+
+# name: (frames at 30 per second, pose at 0..1, loops)
+CLIPS = dict(Idle=(72, idle, 1), Run=(16, fly, 1), Attack1=(18, bite, 0), Hit=(11, hurt, 0), Death=(38, fall_down, 0), Jump=(15, leap, 0), Fall=(30, glide, 1), Walk=(28, walk, 1), Sit=(72, sit, 1),
+             Open=(1, lambda t: dict(paws={n: ((0, 0, 0), 0) for n in FEET}), 0), Roar=(1, lambda t: still(jaw=26, head=7), 0), Folded=(1, lambda t: still(wings=FOLD), 0),
+             LookLeft=(1, lambda t: look(48), 0), LookRight=(1, lambda t: look(-48), 0))
+GAME = ("Idle", "Run", "Attack1", "Hit", "Death", "Jump", "Fall", "Walk", "Sit")
 
 
 def bake(arm, lay):
+    for k in FOLD if "LeftWing1" in lay else ():
+        REST[k] = (lay["Left" + k][2] - lay["Left" + k][1]).normalized()
     acts = {}
-    for n, (frames, fn) in CLIPS.items():
+    for n, (frames, fn, _) in KIT["clips"].items():
         arm.animation_data_create()
         a = acts[n] = bpy.data.actions.new(n)
         a.use_fake_user = True
         arm.animation_data.action = a
         last = {}
-        step = 1 if n.startswith("Walk") else 6
+        step = 6 if n in ("Idle", "Sit") else 1
         for f in range(0, frames + 1 if frames > 1 else 1, step):
             key(arm, lay, solve(lay, **fn(f / frames)), f, last)
     return acts
@@ -299,8 +382,8 @@ def measure(ob, arm, acts, b):
     for n, act in acts.items():
         worst, low, deep, wide = (0, None), 9, 0, 0
         at, thin = None, (9, None)
-        frames = CLIPS[n][0]
-        for f in range(0, frames, max(1, frames // 7)):
+        frames = KIT["clips"][n][0]
+        for f in range(0, frames + 1 if frames > 1 else 1, max(1, frames // 7)):
             show(arm, act, f)
             v = posed(ob)
             for e in me.edges:
@@ -330,11 +413,19 @@ if __name__ == "__main__":
     out, name = [q for q in sys.argv[1:] if "=" not in q]
     os.makedirs(out, exist_ok=True)
     PAL.reset()
+    choose(name)
     b = TRIAL[name]()
     ob, arm, lay = build(b, PAL.material())
     acts = bake(arm, lay)
     print("BONES", len(lay))
     measure(ob, arm, acts, b)
+    if "export" in o:  # GLB and FBX with the clips of the game, and the far model
+        import bpy as _b
+        for n in [n for n in acts if n not in GAME]:
+            _b.data.actions.remove(acts.pop(n))
+        ob.name = ob.data.name = name.capitalize()
+        print("written", stage.export_far(name, "beasts", ob, arm) if o["export"] == "far" else stage.export(name, "beasts", ob, arm, acts))
+        sys.exit()
     if "save" in o:
         show(arm, acts["Folded"], 0)
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(o["save"]), compress=True)
