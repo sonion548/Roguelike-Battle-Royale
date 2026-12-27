@@ -1,0 +1,33 @@
+{
+ "batch": "loot-monsters-systems",
+ "round": 7,
+ "items": [
+  {
+   "id": "system/movement-validation",
+   "type": "system",
+   "criteria": {
+    "works": 8.1,
+    "robust": 7.8,
+    "pacing": 9,
+    "fairness": 7.7
+   },
+   "benchmark": "server-checked movement of competitive shooters",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/net.mjs: the real browser motor against the real Match with delay, jitter, stalls and 30, 60, 144 fps",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/honest.mjs: h1.txt, h2.txt, about 34000 events in 8 kinds",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/wall.mjs: pushed away from an obstacle, 1200 cases, and 1200 in the open",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/ps.mjs: push with stun, 3700 cases",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/real.mjs: 21 hours against living bots, nothing injected",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/strafe.mjs, t/cp.mjs: pushes while strafing and running",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/cheat.mjs, t/stunch.mjs: speed, blink, hover, ignored pushes, slows, stuns, dashes"
+   ],
+   "good": "Walking, jumping, slows, dashes and single stuns are rarely corrected (0 to 2%, once 4% for slows, mostly 0.1 to 0.5 m, up to 130 ms one way). Speed x1.3 to x5, hover, flying, blinks and ignored slows gain next to nothing. Against bots it is one correction in about 3 minutes of uninterrupted fighting, mostly 0.1 to 0.5 m.",
+   "improve": [
+    "Whoever runs against a pillar, boulder or wall and is pushed away from it by 14 m/s or more is ALWAYS thrown 3 to 4 m (300 of 300 each at 14 and 18, 25 of 300 at 10, none at 8; in the open 0 to 4%). Repro: duel map seed 17, hold W into a pillar for 0.5 s, combat.knock(m, p, p.x+dir, p.z+dir, 14, 0) (t/wall.mjs). Cause: the client keeps its full running speed in s.vx while blocked, the server derives about 0 from the positions and expects a flight of 3 m (players.js, checkPush(), the line k = was > 2 ? top / was : 1). Fix: if the circle at the start, moved 0.15 m against the push, touches something (or the slope there is too steep), start the comparison with -n * top; or drop the blocked part of the speed in stepMove()",
+    "A push and a stun in the same tick (Warden's ultimate, Maren's Floating Prison) is corrected in 24 to 60% of the cases, 0.4 to 0.9 m, at most 2.5 m; a second push at once in 14 to 31%. Repro: t/ps.mjs, knock 12 then applyStatus stun 0.8. Cause: allowance() brakes p.rate with 60 m/s2 because the server still has p.grounded = true, while the client flies and keeps its run-up (6 m/s2). Fix: after impulse() treat the player as in the air until the push is acknowledged and a grounded report follows; add run-up * air time (2 * up / 28) to allowShove()",
+    "A cheater who does not acknowledge the root simply walks on: 7.2 m during a stun of 0.7 s without one rejection (honest 1.3 m), 8 to 10 m with 1.5 s; with acknowledgement 3.7 m. Repro: t/stunch.mjs \"ignore no ack\". Cause: allowance() waits 0.45 s for everybody and then fades p.rate with 5 or 60. Fix: measure the round trip from earlier moveAcks and wait that long plus 0.1 s (0.45 at most), then set p.rate and p.budget to 0",
+    "Connection stalls of 200 to 400 ms cause small corrections (up to 3.5% of events, 0.2 m): let p.room grow with the real gap also for the first report after the stall"
+   ]
+  }
+ ]
+}

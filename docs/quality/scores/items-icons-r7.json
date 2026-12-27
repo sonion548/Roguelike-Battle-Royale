@@ -1,0 +1,180 @@
+{
+ "batch": "items-icons",
+ "round": 7,
+ "items": [
+  {
+   "id": "icon/cinder_phoenix:1:1",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 9,
+    "detail": 8.8,
+    "clarity": 8.4
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/gl.png: drawn from UpgradeGlyphs.cs at 300, 64, 40 and 28 px"
+   ],
+   "good": "A burning wing that sheds pointed flames, strong warm gradient from gold to red.",
+   "improve": [
+    "At 28 px wing and flames merge into a comb: three larger falling flames instead of nine points, the lowest ones loose from the wing with a gap of 2 units",
+    "Add one flame on the ground to tell \"leaves fire below\""
+   ]
+  },
+  {
+   "id": "icon/nyx_smoke:2:2",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.1,
+    "color": 8.2,
+    "detail": 8.5,
+    "clarity": 8.3
+   },
+   "benchmark": "upgrade and item pictures of well-reviewed action roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/gl.png: drawn from UpgradeGlyphs.cs at 300, 64, 40 and 28 px"
+   ],
+   "good": "Clear idea: someone falls flat on their face, with two gold lines for the jolt.",
+   "improve": [
+    "Head and both arms are tangled in the lower right and close up to one lump at 40 px and below: move the head 3 units up and left so that it stands free, one arm stretched ahead",
+    "Nothing says smoke: two purple wisps round the feet, which also breaks up the single cream colour"
+   ]
+  },
+  {
+   "id": "cardart/spades_3",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 8.7,
+    "detail": 8.5,
+    "clarity": 8.8,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/cs.png: 380 px and about 62 px wide, from the GLB"
+   ],
+   "good": "Three slivers fanning out from one point: exactly what the card does, readable at 62 px.",
+   "improve": [
+    "The purple tails are thin and vanish in the field: 1.5 times as wide, or white"
+   ]
+  },
+  {
+   "id": "cardart/spades_10",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.6,
+    "color": 8.9,
+    "detail": 8.8,
+    "clarity": 8.4,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/cs.png: 380 px and about 62 px wide, from the GLB"
+   ],
+   "good": "Pale skull with red eyes and the sword through it, a strong picture for the strongest spade.",
+   "improve": [
+    "The skull is close to an ox: a longer jaw with teeth and horns swept back make it a dragon",
+    "The dark horns are lost on the purple: lighter grey"
+   ]
+  },
+  {
+   "id": "cardart/spades_J",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.2,
+    "color": 8.5,
+    "detail": 8.4,
+    "clarity": 7.8,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/cs.png: 380 px and about 62 px wide, from the GLB"
+   ],
+   "good": "Bold spear across the whole card, clean mesh.",
+   "improve": [
+    "The two rings with dark filling read as a pair of goggles on a stick, not as two enemies run through: replace them with two shields or two simple figures with a hole where the spear enters",
+    "The spear ends in blunt sections: let it be one piece in front of the first target and behind the second"
+   ]
+  },
+  {
+   "id": "cardart/clubs_8",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 9,
+    "color": 8.8,
+    "detail": 8.8,
+    "clarity": 9,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/cs.png: 380 px and about 62 px wide, from the GLB"
+   ],
+   "good": "Crown, trunk and wide roots: a tree and its rooting effect at a glance.",
+   "improve": [
+    "Roots a shade darker at the ends for depth"
+   ]
+  },
+  {
+   "id": "cardart/clubs_10",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.7,
+    "color": 8.8,
+    "detail": 8.6,
+    "clarity": 8.7,
+    "technical": 9
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/cs.png: 380 px and about 62 px wide, from the GLB"
+   ],
+   "good": "Armoured fist in a yellow burst, very loud at small size.",
+   "improve": [
+    "The white knuckles are so long that they look like teeth: 25% shorter, each with a grey joint line"
+   ]
+  },
+  {
+   "id": "cardart/clubs_Q",
+   "type": "icon",
+   "criteria": {
+    "silhouette": 8.8,
+    "color": 8.6,
+    "detail": 8.7,
+    "clarity": 9,
+    "technical": 8.5
+   },
+   "benchmark": "card faces of well-reviewed deck builders",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/cs.png: 380 px and about 62 px wide, from the GLB"
+   ],
+   "good": "A blade broken in two with splinters says \"weakens\" at once.",
+   "improve": [
+    "Small brown corners of the inner frame stick out beyond the green edge at the upper right and lower left (all Queen frames): cut them off or cover them"
+   ]
+  },
+  {
+   "id": "model/river_stone",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.5,
+    "color": 8.7,
+    "detail": 8.3,
+    "technical": 8.8
+   },
+   "benchmark": "pickups of leading stylised games",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/all.png, rs/river_stone.png, rs2/river_stone.png: two angles from the GLB, 300 and 50 px"
+   ],
+   "good": "Smooth pebble in a ring of clear water with foam, reads at 50 px and fits \"standing still\".",
+   "improve": [
+    "The two pale veins are raised threads with jagged edges and look like string tied round the stone: sink them into the surface and vary their width",
+    "A wet darker band at the water line"
+   ]
+  }
+ ]
+}

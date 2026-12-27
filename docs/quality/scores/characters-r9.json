@@ -1,0 +1,28 @@
+{
+ "batch": "characters",
+ "round": 9,
+ "items": [
+  {
+   "id": "clip/warden_Slam",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.4,
+    "timing": 8.9,
+    "polish": 6.8
+   },
+   "benchmark": "leading stylised hero shooters: clear key poses and no weapon through the body",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/warden_Slam.png: 8 frames, two views",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/slam.png, sl2.png: 0, 0.05, 0.10, 0.17, 0.26 s from front, side, rear quarter and back",
+    "t: slam.py, weapon vertices inside the body and height of the hammer for each frame"
+   ],
+   "good": "The blow is on the ground at 0.1 s as the game needs, deep knee, cape and hold sell the weight, the hammer head rests exactly on the ground.",
+   "improve": [
+    "During the whole hold (0.10 to 0.26 s) the haft runs through the breastplate and neck and the pommel comes out behind the helmet, right in front of the player's own camera (365 weapon vertices in the chest at 0.10 s, 123 in head and neck, still 108 and 98 at 0.26 s; none at 0 and 0.05 s). clips.py, Clip \"Slam\", keys 0.10, 0.17 and 0.26: bring the haft past the right side (Wp x about -0.28, Wu x about 0.15) and let the hands slide towards the pommel (Ld 0.15 and Wp about 0.35 m further back along the haft), so that the pommel ends at the right hip",
+    "The hammer lands between his own feet, 1.1 m ahead: with the longer grip it should land 1.4 to 1.6 m ahead, where the blow hits",
+    "On the way back up (0.50 to 0.60 s) the pommel touches the right leg: 0.05 m further out"
+   ]
+  }
+ ]
+}

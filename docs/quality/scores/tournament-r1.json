@@ -1,0 +1,129 @@
+{
+ "batch": "tournament",
+ "round": 1,
+ "items": [
+  {
+   "id": "system/tournament",
+   "type": "system",
+   "criteria": {
+    "works": 8,
+    "robust": 9,
+    "pacing": 8.4,
+    "fairness": 8.2
+   },
+   "benchmark": "knock-out side modes of well-reviewed arena games",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/cup.mjs: 310 whole tournaments (150 cup, 60 cup2, 50 cup3, 50 cup4), 3803 fights: sim_cup*.txt",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/edge.mjs: idle player, leaving in draft and final, both leaving, 16 idle humans, resync",
+    "p2a_*.png, p2b_*.png, real_*.png: three whole tournaments in the browser build",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/pcup_result.png: lost after 26 s, +0 experience",
+    "test/sim-tournament.test.mjs passes"
+   ],
+   "good": "Every bracket finished with the right places, no fight needed more than the 85 s before the storm closes, nobody left a pit, starting side is even (1924 to 1879 wins), waiting winners draft early and wait 4 to 7 s in the middle, leavers and reconnects are handled.",
+   "improve": [
+    "Whoever honestly loses the first fight within 30 s of the match start gets \"+0 experience\" and no explanation: xpFor() uses the duel limit minDuelSeconds = 30 (server/progress.js:8 and :51), and the draft plus a median fight of 10 to 12 s often stay below it. Tie the zero to leaving (r.left, or no damage dealt or taken), not to the clock: a fought and lost first stage always gives the 30 XP",
+    "Half of the field is out after one fight of about 10 s that follows up to 35 s of preparation. Make the first stage last longer: 25 to 35% more maximum health in tournament fights (or in the first two stages), so that the median fight lasts 15 to 20 s",
+    "In the last fight a dead heat under 1 damage difference is decided by a coin (tournament.js judge()): replay the round once in the final instead",
+    "Win rate by character in the solo cup runs from 40% (Blackjack) and 44% (Kestrel) to 58% (Maren) with bots: 300 more fights with items fixed, then trim Maren"
+   ]
+  },
+  {
+   "id": "map/coliseum",
+   "type": "system",
+   "criteria": {
+    "works": 9,
+    "robust": 9,
+    "pacing": 8.2,
+    "fairness": 8.7,
+    "looks": 7.3
+   },
+   "benchmark": "arena maps of leading stylised hero games",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/map.mjs: 20 seeds, 180 pits, sight lines, start places, side balance",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/map.png: plan of the map",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/real_13.png, real_15.png, real_16tab.png, p2b_093.png: the coliseum as a watcher sees it",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/t/cupF.mjs: win rate by character in the final"
+   ],
+   "good": "No start place is blocked, pits have 23 to 26 props each and 16 to 30% of all 20 m lines are covered, in the final neither archers (Kestrel 52 to 54%) nor melee (Warden 45 to 49%) are favoured, fights never reach each other.",
+   "improve": [
+    "The place of the final does not look like a coliseum: it is the same green meadow in the same purple rock bowl as the pits, with loose columns. Give it a sand floor (the comment in worldgen.js:875 says \"open sand\", the terrain draws grass), a paved ring at 26 m and a round stone wall with arches at 52 to 56 m",
+    "Nobody can sit in it: add two or three rings of stands (stepped stone blocks) between 58 and 72 m, with banners and torches, and four gates on the axes behind the start places",
+    "Towers and columns on the rim are single props 17 m apart and read as ruins: join them with arches or beams",
+    "All eight pits are the same dressPit(): use two or three dressings (rocks and pines, broken walls, crates and barrels) with the same amount of cover, so that a stage feels like progress",
+    "Cover in the middle is thin (11 to 17% of lines against 16 to 30% in the pits), long lines of 35 m are open: four low broken walls at 18 m between the columns"
+   ]
+  },
+  {
+   "id": "ui/tournament-bracket",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8,
+    "hierarchy": 8.3,
+    "style": 7.9,
+    "states": 7.9,
+    "accessibility": 8.3
+   },
+   "benchmark": "tournament trees of leading competitive games",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/hcup_14.png, sh2.png: sandbox hud:cup and hud:cup-team at 1280x720",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/real_06tab.png: opened with Tab in a real match",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/sh3.png, sh5.png: watching to the end"
+   ],
+   "good": "Own way stands out in orange, winners bold with a gold edge, losers dimmed, columns named, sizes fit 8 and 16 teams.",
+   "improve": [
+    "The big announcement (\"You are through\", \"Round of 16\") shines through the panel right behind the title \"Tournament\" and makes both hard to read: hide the announcer while the panel is shown, and make the panel 95% opaque",
+    "Pairs are not visible: 16 rows stand at equal distances and nothing joins them to the next column. Put 10 px between pairs and draw the bracket line (2 px, gold for the winner) from each pair to the next cell",
+    "Nothing tells which fights are still running and which are merely unknown: a small pulsing dot or \"fighting\" on the open pairs, \"?\" in empty cells instead of faint empty bars",
+    "The final takes two wins, but the tree shows no score: add 0/1/2 pips to the two final cells. Watchers do not see the score of the final anywhere (the bar on top only says \"Final, first to 2\"): name both finalists and their wins there (Hud.cs, playing == false)",
+    "It never opens while the result card is up, and no hint names the key: add a button \"Bracket\" to the result card and \"Tab: bracket\" to the watching box"
+   ]
+  },
+  {
+   "id": "ui/tournament-draft",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.2,
+    "hierarchy": 8.8,
+    "style": 8.9,
+    "states": 8.4,
+    "accessibility": 8.7
+   },
+   "benchmark": "drafts of well-reviewed roguelikes",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/real_02.png, real_03.png, p2b_008.png, p2b_046.png: full draft in real matches",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/p2b_036.png: early draft of a waiting winner",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/hdraft_8.png: sandbox hud:cup-draft"
+   ],
+   "good": "Large readable cards with rarity, own picture, number keys, mouse and a time bar; the opponent and what they carry is shown below; winners who wait draft at the side without losing sight of the field.",
+   "improve": [
+    "Three choices follow each other and nothing says so: \"Choose a powerup, 1 of 3\" with three pips (powerup, powerup, item)",
+    "The own build is not on the screen while choosing: show the four abilities with the upgrades already taken in the free strip between the cards and the opponent box, and mark the ability a card belongs to",
+    "The level jumps with each stage (3, 5, 7, 9) without a word: a line such as \"Quarter-final: level 5, epic cards from now on\" under the title of the first card",
+    "The time bar has no number: show the last 10 s as a figure and turn the bar red",
+    "In the solo cup \"Nothing drafted yet\" stands in the first stage even while the opponent has already chosen"
+   ]
+  },
+  {
+   "id": "ui/tournament-menu-card",
+   "type": "ui",
+   "criteria": {
+    "clarity": 8.7,
+    "hierarchy": 8.6,
+    "style": 8.8,
+    "states": 8.8,
+    "accessibility": 8.3
+   },
+   "benchmark": "mode lists of leading free-to-play games",
+   "evidence": [
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/real_menu.png, sh2.png: 1280x720, solo, duos and squads chosen",
+    "/tmp/claude-0/s/025020154347/scratchpad/critic-tmp/pcup_menu.png: 800x450"
+   ],
+   "good": "One card instead of four, the pips match the other cards, the text follows the chosen size, active card and size are clearly marked.",
+   "improve": [
+    "The size buttons have no words: add \"Solo, Duos, Trios, Squads\" as a tooltip or a small label, and make them 32 px high instead of 24",
+    "They hang below the card like separate things: put them inside the card under the text",
+    "The text does not say that you draft upgrades between fights, nor how long it lasts: \"2 to 5 minutes, draft before each fight\""
+   ]
+  }
+ ]
+}
