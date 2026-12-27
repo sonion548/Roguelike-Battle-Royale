@@ -52,7 +52,7 @@ def plate(b, p, n, d, L, W, T, color, w, edge=None, shade=.45, lift=.18, off=.0,
         b.add(body(1.0, T, 0), color, w, shade=shade, angle=14, name=name)
 
 
-def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="plate", drop_=False, wrap=None, on=None, sink=.018):
+def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="plate", drop_=False, wrap=None, on=None, sink=.018, flat=1.0):
     """A plate moulded on the body from a to z (points (y, z) beside the animal): every corner lies on the skin, so no light shows behind it.
     wrap = (x, y, r): it bends round an upright axis there, like a sleeve round a shoulder of radius r.
     on = fn(point, side) giving point and normal of another surface to lie on, e.g. only the trunk without the legs."""
@@ -79,14 +79,14 @@ def shell(F, a, z, W, T, color, w, edge=None, side=1, rim=.76, shade=.45, name="
             f = (o.y - wrap[1]) / wrap[2]
             x, c = V((side * C(f), S(f), 0)), V((side * wrap[0], wrap[1], o.z))
         return (*F.hit(c + x * .9, -x), x)
-    r0, r1, r2, r3 = at(1.03, -sink), at(.97, T * .55), at(rim, T), at(rim * .5, T * 1.25)
+    r0, r1, r2, r3 = at(1.03, -sink), at(.97, T * .55), at(rim, T), at(rim * .5, T * (1 + .25 * flat))
     p, n, x = ray(A + d * .45)
     m = len(out)
     fl = (lambda q: q) if side > 0 else (lambda q: q[::-1])
     ring = lambda i: (i, (i + 1) % m, m + (i + 1) % m, m + i)  # noqa: E731
     # the winding follows the outline; turn it if the first face looks inwards
     g = Geo(r0 + r1 + r2, [ring(i) for i in range(m)] + [tuple(m + k for k in ring(i)) for i in range(m)])
-    c = Geo(r2 + r3 + [p + x * T * 1.35], [ring(i) for i in range(m)] + [(m + i, m + (i + 1) % m, 2 * m) for i in range(m)])
+    c = Geo(r2 + r3 + [p + x * T * (1 + .35 * flat)], [ring(i) for i in range(m)] + [(m + i, m + (i + 1) % m, 2 * m) for i in range(m)])
     q = c.f[0]
     if (c.v[q[1]] - c.v[q[0]]).cross(c.v[q[2]] - c.v[q[0]]).x * side < 0:
         g, c = Geo(g.v, [f[::-1] for f in g.f]), Geo(c.v, [f[::-1] for f in c.f])
@@ -195,7 +195,7 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", t
         m = wr.lerp(t, .5) + V((0, -.04, .11)) * k
         return wr * (1 - u) ** 2 + m * 2 * u * (1 - u) + t * u * u
     for t, w in zip(tips, W3):
-        add(sweep([finger(t, u) for u in (0, .30, .62, .88)], [(.034, .034), (.027, .027), (.019, .019), (.012, .012)], n=5), bone, w, shade=.46)
+        add(sweep([finger(t, u) for u in (0, .225, .45, .675, .90)], [(.034, .034), (.029, .029), (.024, .024), (.018, .018), (.012, .012)], n=5), bone, w, shade=.46)
         e, d = finger(t, .86), (finger(t, 1) - finger(t, .85)).normalized()
         add(sweep([e, e + d * .06 * k, e + d * .15 * k + V((0, 0, -.02))], [(.0135, .0135), (.0115, .0115), (.001, .001)], n=5), tip, w, shade=.56)
 
@@ -221,10 +221,13 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", t
             u, col = c / nu, []
             sag = S(math.pi * u)
 
+            def hang(v):  # as far below the bone as the bone is thick, so no light shows between them
+                return min(1, v * 4) * (.75 - .55 * v)
+
             def at(v):
-                A = finger(tips[i], v * .9) + low * min(1, v * 4, (1.0 - v) * 3)
+                A = finger(tips[i], v * .9) + low * hang(v)
                 if i < 3:
-                    B = finger(tips[i + 1], v * .9) + low * min(1, v * 4, (1.0 - v) * 3)
+                    B = finger(tips[i + 1], v * .9) + low * hang(v)
                 else:
                     x = v * R if v <= .8 else 4 + (v - rim) / (1 - rim) if v > rim else 3 + (v - .75) / max(.01, rim - .75)
                     x = max(0, min(R, v / .25 if v <= .75 else x))

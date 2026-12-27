@@ -78,15 +78,14 @@ def ember_drake(true=False):
         ys, zc, rx, rz = zip(*((-.22, .74, .240, .275), (.03, .705, .186, .190), (.24, .690, .168, .165), (.47, .63, .176, .188)))
         c, x, z = (float(np.interp(o.y, ys, q)) for q in (zc, rx, rz))
         h = max(-.92, min(.92, (o.z - c) / z))
-        q, _ = F.hit((side * .9, o.y, o.z), (-side, 0, 0))
         n = V((side * math.sqrt(1 - h * h), 0, h * .9)).normalized()
-        return V((side * min(abs(q.x), x * math.sqrt(1 - h * h) + .012), o.y, o.z)), n
+        return V((side * (x * math.sqrt(1 - h * h) + .010), o.y, o.z)), n
     for s in (1, -1):
         L = "Left" if s > 0 else "Right"
-        # three large scales on the flank, laid like roof tiles: each covers a third of the next; they lie on the trunk and slip under shoulder and thigh
-        for a, z, w, T, sh, B in (((.195, .780), (.265, .545), .200, .012, .36, {"Spine": .4, "Hips": .6}), ((.095, .785), (.165, .540), .205, .022, .44, {"Spine": .75, "Hips": .25}),
-                                  ((-.005, .790), (.065, .545), .205, .033, .52, {"Spine": .6, "Chest": .4})):
-            shell(F, a, z, w, T, RED, B, DARK, side=s, shade=sh, rim=.80, drop_=True, on=trunk)
+        # four large scales on the flank, laid like roof tiles from the shoulder to the hip: they lie on the trunk and slip under shoulder and thigh
+        for a, z, w, T, sh, B in (((.215, .800), (.330, .540), .190, .006, .30, {"Spine": .4, "Hips": .6}), ((.135, .805), (.250, .530), .195, .016, .38, {"Spine": .75, "Hips": .25}),
+                                  ((.055, .810), (.170, .525), .200, .026, .46, {"Spine": .85, "Chest": .15}), ((-.030, .815), (.085, .525), .200, .036, .54, {"Spine": .5, "Chest": .5})):
+            shell(F, a, z, w, T, RED, B, DARK, side=s, shade=sh, rim=.88, drop_=True, on=trunk, flat=.1)
         # pauldron: three plates, each over a third of the next; the joint between chest and arm runs through them
         shell(F, (-.245, .655), (-.140, .445), .180, .028, DARK, L + "UpperArm", None, side=s, shade=.46, drop_=True, wrap=(.13, -.20, .17))
         shell(F, (-.275, .800), (-.205, .555), .250, .036, RED, {"Chest": .45, L + "UpperArm": .55}, DARK, side=s, shade=.50, drop_=True, wrap=(.13, -.20, .17))

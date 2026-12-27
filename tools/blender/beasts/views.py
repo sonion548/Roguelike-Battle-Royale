@@ -1,4 +1,4 @@
-"""views.py outdir beast [px=520] [save=file.blend]: front, side, back, top and 3/4 at one scale, plus height, length, wingspan and the size of each part. Changes nothing."""
+"""views.py outdir beast [px=520] [save=file.blend] [cam=y,z,width] [grey=1] [n=samples]: front, side, back, top and 3/4 at one scale, plus height, length, wingspan and the size of each part. Changes nothing."""
 import math
 import os
 import sys
@@ -46,6 +46,16 @@ stage.setup_render(px, px, int(opt.get("n", 14)))
 c = V((0, (lo[1] + hi[1]) / 2, hi[2] / 2))
 w = max(hi[0] - lo[0], hi[1] - lo[1]) * 1.06
 r = 9
+if "cam" in opt:  # cam=y,z,width: the same camera for two versions
+    y, z, w = (float(q) for q in opt["cam"].split(","))
+    c = V((0, y, z))
+if "grey" in opt:
+    m = bpy.data.materials.new("Grey")
+    m.use_nodes = True
+    m.node_tree.nodes["Principled BSDF"].inputs[0].default_value = (.42, .42, .42, 1)
+    m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .8
+    ob.data.materials.clear()
+    ob.data.materials.append(m)
 for n, d in dict(front=(0, -1, .10), side=(1, 0, .10), back=(0, 1, .10), top=(0, .001, 1), quarter=(.75, -.75, .28)).items():
     stage.camera(tuple(c + V(d).normalized() * r), tuple(c), ortho=w)
     bpy.context.scene.render.filepath = os.path.join(out, n + ".png")

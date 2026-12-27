@@ -18,7 +18,14 @@ C.reset()
 mat = C.material()
 h = importlib.import_module(opt.get("hero", "warden")).build()
 h = (h if hasattr(h, "mesh") else h[0]).mesh(mat, ao=.45, up=.12)
-d = TRIAL[beast]().mesh(mat, ao=.45, up=.12)
+d = TRIAL[beast]()
+if "pose" in opt:  # e.g. pose=Folded or pose=WalkFolded:4
+    import bones
+    clip, _, fr = opt["pose"].partition(":")
+    m, d, lay = bones.build(d, mat)
+    bones.show(d, bones.bake(d, lay)[clip], int(fr or 0))
+else:
+    d = d.mesh(mat, ao=.45, up=.12)
 g = kit.box(30, 30, .02, 0).move(0, 0, -.011)
 me = bpy.data.meshes.new("F")
 me.from_pydata(g.v, [], g.f)
@@ -32,3 +39,8 @@ for name, cam, look, w, k in (("front", (-2.2, -9, 2.6), (.1, 0, .95), 4.6, 1), 
     stage.camera(cam, look, ortho=w)
     bpy.context.scene.render.filepath = out.replace(".png", f"_{name}.png")
     bpy.ops.render.render(write_still=True)
+# exactly what the player sees: CameraRig.cs, 4.6 m behind the hero, 62 degrees high
+stage.setup_render(px, int(px * 9 / 16), 20)
+stage.camera((-.35, 4.5, 2.5), (-.35, -2.0, 1.05), lens=18 / (math.tan(math.radians(31)) * 16 / 9))
+bpy.context.scene.render.filepath = out.replace(".png", "_game.png")
+bpy.ops.render.render(write_still=True)
