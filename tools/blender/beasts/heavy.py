@@ -476,6 +476,7 @@ def sun_manticore(true=False):
             tuft(F, p, n, (0, .3, -1), L, .090, .024, COAT, ("Left" if s > 0 else "Right") + "UpperLeg", lift=.36, shade=.42)
     # the tail of a scorpion: beads of armour that rise over the back, each one tucked under the next
     P = [V(p) for p in ((0, .70, .96), (0, .84, 1.01), (0, .96, 1.13), (0, 1.02, 1.29), (0, 1.02, 1.46), (0, .95, 1.62), (0, .82, 1.72), (0, .67, 1.73))]
+    P = [V((0, .60 + (p.y - .60) * 1.3, .94 + (p.z - .94) * 1.3)) for p in P]
     for i, (p, q) in enumerate(zip(P, P[1:])):
         r = (.066, .070, .072, .072, .070, .066, .060)[i]
         w = {"Tail1": 1} if i < 2 else {"Tail1": .5, "Tail2": .5} if i == 2 else {"Tail2": 1}

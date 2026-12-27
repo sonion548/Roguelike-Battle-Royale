@@ -320,6 +320,28 @@ def halves(verts, tris, tags=None):
     fins = {e.link_faces[0] for e in bm.edges if len(e.link_faces) == 1 and max(v.co.x for v in e.verts) > 0}  # a stray triangle standing on the skin beside the middle line
     bmesh.ops.delete(bm, geom=list(fins), context="FACES")
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    old = set(bm.faces)
+    for fill in ("holes_fill", "triangle_fill"):  # what unfolding tore open is closed again
+        gaps = [e for e in bm.edges if len(e.link_faces) == 1 and max(v.co.x for v in e.verts) > 0]
+        if gaps and fill == "holes_fill":
+            bmesh.ops.triangulate(bm, faces=bmesh.ops.holes_fill(bm, edges=gaps, sides=60)["faces"], ngon_method="EAR_CLIP")
+        elif gaps:
+            bmesh.ops.triangle_fill(bm, edges=gaps, use_beauty=True)
+    todo = [f for f in bm.faces if f not in old]
+    while todo:  # they look the same way as their neighbours and take their colour
+        later = []
+        for f in todo:
+            near = [(q, q.link_loop_radial_next) for q in f.loops if q.link_loop_radial_next.face in old]
+            if not near:
+                later.append(f)
+                continue
+            f.material_index = near[0][1].face.material_index
+            if near[0][0].vert == near[0][1].vert:
+                f.normal_flip()
+            old.add(f)
+        if len(later) == len(todo):
+            break
+        todo = later
     bm.verts.index_update()
     P = [v.co.copy() for v in bm.verts]
     F = [tuple(v.index for v in f.verts) for f in bm.faces]

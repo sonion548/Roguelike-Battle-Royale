@@ -114,7 +114,7 @@ def fox_head(b, COAT, DARK, PALE, FIRE):
 
 def white_unicorn(true=False):
     """The one idea: it carries its light in the horn; mane and tail stream like water, hooves and horn are gold."""
-    return horse("white_unicorn", dict(COAT="fur_white", SOCK="hair_white", BELLY="skin_pale", NOSE="skin_pale", HAIR="crystal_blue", HTIP="hair_white", GOLD="gold", EYE="crystal_blue", LID=None))
+    return horse("white_unicorn", dict(CROUP="crystal_blue", COAT="fur_white", SOCK="hair_white", BELLY="skin_pale", NOSE="skin_pale", HAIR="crystal_blue", HTIP="hair_white", GOLD="gold", EYE="crystal_blue", LID=None))
 
 
 def horse(name, look, horn=True, flame=False, stars=False, wing=None, bare=False):
@@ -137,6 +137,12 @@ def horse(name, look, horn=True, flame=False, stars=False, wing=None, bare=False
     F.put({"": COAT, "sock": look["SOCK"], "belly": look["BELLY"], "low": COAT}, shade={"": .56, "sock": .36, "belly": .36, "low": .34}, angle=17, grad=("z", -.12, .10))
     b = F.b
     sign(F, (((.31, 1.10), (.23, .96)), ((.38, 1.09), (.30, .93)), ((.45, 1.06), (.38, .92))), .034)
+    if look.get("CROUP"):  # a star on the croup, where the player looks at it from behind
+        for m in range(8):
+            q, L = TAU * m / 8, .150 if m % 2 == 0 else .085
+            o, e, side_ = V((0, .40, 0)), V((S(q), C(q), 0)), V((C(q), -S(q), 0)) * .026
+            pts = [F.top(p.y, p.x) for p in (o, o + e * L * .38 + side_, o + e * L * .38 - side_, o + e * L)]
+            b.add(hull([p + n * h for p, n in pts for h in (.007, -.006)]), look["CROUP"] if m % 2 == 0 else GOLD, F.weight(pts[1][0]), shade=.56, angle=30, name="paint")
     for s in (1, -1):  # gold on the shoulder: a small sun, three rays
         for a, z_ in (((-.215, 1.165), (-.155, 1.235)), ((-.195, 1.135), (-.105, 1.150)), ((-.215, 1.105), (-.150, 1.055))):
             paint(F, a, z_, .026, GOLD, n=5, side=s, lift=.006)
@@ -181,10 +187,10 @@ def horse(name, look, horn=True, flame=False, stars=False, wing=None, bare=False
                 q, _ = F.hit((s * .6, yy, zz), (-s, 0, 0))
                 pts.append(V((s * (max(abs(q.x), .075) + .012 + .016 * t * t + .010 * (i % 2)), yy, zz)))
             u = (0, .1, 1)  # carried round the bend it points away from the neck, so the lock lies flat
-            r = [(W * .30, .018), (W * .44, .022), (W * .48, .018), (W * .42, .015), (W * .28, .012), (.002, .002)]
+            r = [(W * .30, .018), (W * .44, .022), (W * .46, .018), (W * .33, .015), (W * .17, .011), (.002, .002)]
             c = pts[4].lerp(pts[5], .12)
-            b.add(sweep([*pts[:5], c], r[:5] + [(W * .24, .011)], n=6, up=u), col, w, shade=sh + .06 * (i % 2), angle=16, name="tail")
-            b.add(sweep([pts[4].lerp(pts[5], .06), pts[5]], [(W * .25, .0115), (.002, .002)], n=6, up=u), HTIP, w, shade=.60, angle=16, name="tail")
+            b.add(sweep([*pts[:5], c], r[:5] + [(W * .145, .010)], n=6, up=u), col, w, shade=sh + .06 * (i % 2), angle=16, name="tail")
+            b.add(sweep([pts[4].lerp(pts[5], .06), pts[5]], [(W * .155, .0105), (.002, .002)], n=6, up=u), HTIP, w, shade=.60, angle=16, name="tail")
         tuft(F, p, n, (0, .70, .55), .15, .120, .045, HAIR, w, lift=.34, shade=.54, name="tail")
     for y, z, a, L in () if flame else ((-.42, 1.18, 180, .16), (-.40, 1.14, 150, .15), (-.36, 1.02, 180, .15)):  # hair on the chest
         fur(F, y + .1, z, a, (0, .1, -1), L, .100, HTIP, tilt=1.6, lift=.18, shade=.50)
@@ -248,7 +254,7 @@ def unicorn_head(b, COAT, HAIR, HTIP, GOLD, look, horn):
         block(b, [(.030, -1.020, 1.580), (.050, -1.000, 1.588), (.054, -1.004, 1.562), (.036, -1.022, 1.556), (.036, -.97, 1.570)], "coal", "Head", side=s, shade=.4)
     p, _ = H.hit((.40, -.95, 1.715), (-.75, .32, 0))
     n = V((.88, -.46, .10)).normalized()
-    eye(b, p - n * .001, n, .086, .072, 6, look["EYE"], "black", lid=look["LID"])
+    eye(b, p - n * .001, n, .086, .072, 6, look["EYE"], "black", lid=look["LID"], open_=True)
     for s in (1, -1):
         block(b, [(.028, -.640, 1.800), (.082, -.610, 1.775), (.055, -.600, 1.790), (.040, -.645, 1.880), (.100, -.612, 1.865), (.068, -.598, 1.880), (.074, -.632, 1.965)], COAT, "Head", side=s, shade=.50, name="ear")
         block(b, [(.050, -.652, 1.820), (.082, -.630, 1.810), (.058, -.650, 1.880), (.092, -.628, 1.870), (.075, -.641, 1.930), (.065, -.63, 1.85)], "petal_pink", "Head", side=s, shade=.40, name="ear")

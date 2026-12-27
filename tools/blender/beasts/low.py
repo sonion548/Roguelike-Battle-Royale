@@ -106,15 +106,15 @@ def river_otter(true=False):
         x, y, _ = moved((.160, y, 0), q, y0)
         block(b, [(x - .034, y - .034, .012), (x, y - .050, .012), (x + .034, y - .034, .012), (x - .020, y + .02, .020), (x + .020, y + .02, .020), (x, y - .01, .026)], "skin_5", B, side=1, shade=.4)
         block(b, [(x - .034, y - .034, .012), (x, y - .050, .012), (x + .034, y - .034, .012), (x - .020, y + .02, .020), (x + .020, y + .02, .020), (x, y - .01, .026)], "skin_5", B.replace("Left", "Right"), side=-1, shade=.4)
-    sign(F, (((.205, .305), (.165, .205)), ((.255, .30), (.215, .195)), ((.305, .285), (.265, .185))), .025)
+    sign(F, (((.205, .305), (.165, .205)), ((.255, .30), (.215, .195)), ((.305, .285), (.265, .185))), .017)
     # wet fur: long flat locks in rows that all run backwards
     for i, y in enumerate((-.38, -.28, -.18, -.08, .02)):
         for a in ((0, 44) if i % 2 else (22, 64)):
-            fur(F, y, .30 if y > -.3 else .36, a, (.06 * S(math.radians(a)), 1, -.05), .165 if y < .1 else .085, .060, DARK if a < 30 else COAT, r=.5, T=.009, lift=.010 if y < .1 else -.06, shade=.50 if a < 30 else .62)
+            fur(F, y, .30 if y > -.3 else .36, a, (.06 * S(math.radians(a)), 1, -.55 if y < -.2 else -.08), .150 if y < .1 else .085, .060, DARK if a < 30 else COAT, r=.5, T=.009, lift=-.03 if y < .1 else -.06, shade=.50 if a < 30 else .62)
     for i, y in enumerate((.42, .51, .60, .69)):  # one stripe down the tail; its end stays smooth
         fur(F, y, .19, 0, (0, 1, 0), .12, .060, DARK, r=.4, T=.008, lift=.0, shade=.50)
     for y, a, L in ((.20, 48, .10), (.27, 40, .11), (.33, 58, .10)):
-        fur(F, y, .27, a, (.02, 1, -.12), L, .058, COAT, r=.5, T=.010, lift=.05, shade=.60)
+        fur(F, y, .27, a, (.02, 1, -.12), L, .058, COAT, r=.5, T=.010, lift=-.03, shade=.60)
     H = Flesh("head", b)
     H.mass([(0, -.44, .430, .090, .084), (0, -.52, .448, .106, .070), (0, -.60, .436, .088, .058), (0, -.635, .420, .068, .050), (0, -.660, .412, .056, .042)], [{"Neck": .5, "Head": .5}, "Head", "Head", "Head", "Head"], .02, 4)
     H.mass([(.040, -.648, .404, .042, .036), (.070, -.56, .415, .038, .038)], "Head", .015)
@@ -132,7 +132,7 @@ def river_otter(true=False):
     fang(b, .026, -.668, .380, .022, .0070, "Head", out=.003, sink=.008)
     p, _ = H.hit((.32, -.76, .468), (-.60, .50, 0))
     n = V((.56, -.81, .18)).normalized()
-    eye(b, p - n * .010, n, .050, .048, 8, "thatch", "black", round_=.38, lid=COAT)
+    eye(b, p - n * .008, n, .046, .046, 0, "e_gold", "black", round_=.34, lid=COAT, open_=True, disc_=True)
     for s in (1, -1):  # small round cups that lean back
         c, u, w, n = V((s * .080, -.480, .500)), V((s * .85, .30, .10)).normalized(), V((s * .25, .34, .90)).normalized(), V((s * .35, -.85, .30)).normalized()
         for r, d, col, sh in ((.024, .0, COAT, .50), (.015, .006, DARK, .40)):

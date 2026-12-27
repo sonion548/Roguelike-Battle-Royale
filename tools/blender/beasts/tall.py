@@ -233,7 +233,7 @@ def frost_head(b, SKIN, BACK, ICE, GLOW):
 
 def crag_wing(true=False):
     """The one idea: a flying cliff: layers of red and yellow rock run through its hide and end in a blade of stone on its head."""
-    ROCK, RED, SAND, STONE = "terracotta", "cloth_crimson", "sand", "stone_warm"
+    ROCK, RED, SAND, STONE, PLATE = "terracotta", "cloth_crimson", "sand", "stone_warm", "slate"
     F, tips = strider("crag_wing", [(0, .34, .770, .085, .090), (0, .18, .790, .122, .140), (0, .00, .800, .140, .170), (0, -.16, .830, .150, .185), (0, -.27, .90, .120, .150)],
                       [(0, .34, .770, .082, .088), (0, .48, .750, .052, .054), (0, .62, .740, .030, .030), (0, .70, .740, .016, .016)],
                       [(0, -.24, .96, .105, .135), (0, -.36, 1.13, .078, .092), (0, -.43, 1.28, .074, .080)], thigh=.98, foot=.028, span=30)
@@ -249,10 +249,14 @@ def crag_wing(true=False):
     for i, (y, h) in enumerate(((-.30, .070), (-.19, .085), (-.07, .090), (.05, .085), (.17, .075), (.28, .062), (.38, .050), (.47, .040))):  # slabs along the back, like steps
         p, n = F.top(y)
         k = 1.0 + .2 * (i % 2)
-        block(b, [p + V((x * h * .75 * k, dy * h, -.03)) for x in (-1, 1) for dy in (-.8, .8)] + [p + V((x * h * .5 * k, dy * h, h * .55 + .1 * h * x)) for x in (-1, 1) for dy in (-.4, 1.1)], (STONE, SAND)[i % 2], F.weight(p), shade=.44, name="plate")
+        block(b, [p + V((x * h * .75 * k, dy * h, -.03)) for x in (-1, 1) for dy in (-.8, .8)] + [p + V((x * h * .5 * k, dy * h, h * .55 + .1 * h * x)) for x in (-1, 1) for dy in (-.4, 1.1)], (PLATE, SAND)[i % 2], F.weight(p), shade=.44, name="plate")
     for a in (25, 65, 105, 145):  # a ruff of chips where the neck begins
-        fur(F, -.27, .97, a, (.2 * S(math.radians(a)), .8, -.35), .13, .095, SAND if a % 2 else STONE, r=.7, T=.030, lift=.26, shade=.46)
-        fur(F, -.33, 1.07, a - 18, (.2 * S(math.radians(a)), .8, -.25), .11, .085, STONE, r=.7, T=.028, lift=.26, shade=.52)
+        fur(F, -.27, .97, a, (.2 * S(math.radians(a)), .8, -.35), .13, .095, PLATE if a in (25, 105) else SAND, r=.7, T=.030, lift=.26, shade=.46)
+        fur(F, -.33, 1.07, a - 18, (.2 * S(math.radians(a)), .8, -.25), .11, .085, PLATE, r=.7, T=.028, lift=.26, shade=.52)
+    e = V((0, .590, .742))  # the tail ends in a vane of rock, like the crest
+    for s in (1, -1):
+        b.add(hull([e + V((0, -.03, .014)), e + V((0, -.03, -.022)), e + V((s * .085, .15, .012)), e + V((s * .055, .28, .010)), e + V((0, .20, .022)), e + V((0, .20, -.012)), e + V((s * .085, .15, -.004))]), RED, "Tail2", shade=.5, angle=16, name="tail")
+    b.add(hull([e + V((x, y, z)) for x, y, z in ((-.030, -.05, .008), (.030, -.05, .008), (0, .0, .045), (0, .18, .125), (0, .22, .02), (-.022, .09, .004), (.022, .09, .004))]), PLATE, "Tail2", shade=.54, angle=16, name="tail")
     bat_wing(F, (.110, -.17, .96), (.095, .20, .82), 1.06, ROCK, "petal_yellow", STONE, "coal", SAND)
     crag_head(b, ROCK, RED, SAND, STONE)
     grow(b, ("Head", "Jaw"), (0, -.43, 1.28), 1.18)

@@ -623,6 +623,17 @@ def sink(k, z, wide, neck=14):
                  (1, dict(z=z, wide=wide, fy=-.10, hy=.08, neck=neck * 1.05, head=8, yaw=8, tilt=8, jaw=6, tail=-3)))
 
 
+def splay(fn, x, ky, kz):
+    """The hind feet step further out, shorter and lower: for legs that would come out through the fur of a broad body."""
+    def out(t):
+        q = fn(t)
+        for n, s in (("LeftFoot", 1), ("RightFoot", -1)):
+            (a, b, c), p = q["paws"][n]
+            q["paws"][n] = (a + s * x, b * ky + .02, c * kz), p
+        return q
+    return out
+
+
 def rolled(fn, deg, edge, up, start=.44, long_=.20):
     """Lets the body that has sunk down tip over to its side and rock back a little: nobody takes that for a rest."""
     def out(t):
@@ -642,8 +653,8 @@ splat = keys4(1.0, (0, {}), (.18, dict(z=-.10, pitch=4, neck=10)), (.36, dict(y=
 clubbing = keys4(1.0, (0, {}), (.20, dict(z=-.05, spin=16, sway=34, yaw=-22, twist=6, tail=4, neck=6)), (.32, dict(z=-.06, spin=19, sway=42, yaw=-28, twist=8, tail=8, neck=8)), (.46, dict(z=-.02, spin=-20, sway=-30, yaw=30, twist=-8, tail=2, jaw=20)), (.54, dict(spin=-28, sway=-46, yaw=38, twist=-10, tail=6, jaw=14)),
                  (.66, dict(spin=-26, sway=-58, yaw=24)), (.80, dict(spin=-8, sway=16, yaw=8, twist=-2)), (.90, dict(spin=1, sway=-6, yaw=0)), (1, dict(bones.BASE)))
 # the manticore crouches, its tail draws back and strikes forward over its head
-sting = keys4(1.0, (0, {}), (.26, dict(y=.08, z=-.10, pitch=-4, neck=8, head=4, jaw=14, tail=-20, end=-14)), (.36, dict(y=.08, z=-.12, pitch=-5, neck=12, jaw=26, tail=-24, end=-18)), (.50, dict(y=-.16, z=-.08, pitch=9, neck=8, head=-8, jaw=34, tail=20, end=16)), (.60, dict(y=-.16, z=-.08, pitch=10, neck=10, jaw=24, tail=24, end=20)),
-              (.80, dict(y=-.04, z=-.02, tail=4, end=2, jaw=8)), (1, dict(bones.BASE)))
+sting = keys4(1.0, (0, {}), (.26, dict(y=.10, z=-.10, pitch=-6, neck=8, head=4, jaw=14, tail=-20, end=-14)), (.36, dict(y=.11, z=-.12, pitch=-7, neck=12, jaw=26, tail=-24, end=-18)), (.44, dict(y=-.10, z=-.04, pitch=8, neck=16, head=0, jaw=30, tail=60, end=-90)), (.50, dict(y=-.34, z=-.06, pitch=21, neck=30, head=-20, jaw=34, tail=98, end=-150, fy=-.18)), (.60, dict(y=-.35, z=-.07, pitch=22, neck=31, jaw=24, tail=100, end=-146, fy=-.18)),
+              (.72, dict(y=-.18, z=-.05, pitch=6, neck=10, tail=14, end=-6, jaw=10)), (.84, dict(y=-.03, pitch=-1, neck=-2, head=0, tail=-6, end=4, jaw=8, fy=0)), (1, dict(bones.BASE)))
 roar4 = keys4(1.0, (0, {}), (.18, dict(y=.09, z=-.06, pitch=2, neck=18, head=14, jaw=4)), (.32, dict(y=-.08, z=.01, pitch=-7, neck=-12, head=-14, jaw=38, chest=-4, tail=8)), (.45, dict(y=-.09, z=.02, pitch=-8, neck=-14, head=-16, jaw=42, yaw=10, chest=-4, tail=12)), (.58, dict(y=-.09, z=.02, pitch=-8, neck=-14, head=-16, jaw=41, yaw=-10, chest=-4, tail=8)), (.80, dict(neck=4, jaw=10)), (1, dict(bones.BASE)))
 # the kelpie rises like a wave and breaks over its enemy
 breaker = keys4(1.3, (0, {}), (.16, dict(y=.06, z=-.08, pitch=3, neck=14, head=8)), (.36, dict(y=.10, z=.09, pitch=-31, neck=18, head=10, jaw=14, fy=-.06, fz=.54, fp=52, tail=-10)), (.45, dict(y=.03, z=.08, pitch=-27, neck=26, jaw=24, fy=-.22, fz=.58, fp=20)), (.58, dict(y=-.20, z=-.08, pitch=8, neck=30, head=4, jaw=30, fy=-.20, fz=0, tail=26)), (.68, dict(y=-.16, z=-.05, pitch=4, neck=20, jaw=8, fy=-.10)), (1, dict(bones.BASE)))
@@ -658,8 +669,8 @@ PETS |= {
     "plateback": dict(fix=middle(.075, .04, .40), rounds=9, toe=dict(Hand=.12, Foot=.12),
                       layout=four(((0, .39, .54), (0, .20, .54), (0, -.05, .52), (0, -.37, .41)), ((0, -.38, .43), (0, -.575, .572)), (0, -.865, .585), (0, -.665, .545), ((0, .47, .51), (0, .75, .49), (0, 1.19, .60)), heavy.STEGO["fore"], heavy.STEGO["hind"], 1.42),
                       clips=four_clips(.70, run4(.34, .085, .028, 6, (0, .15, .48, .63), .33, 22, (.02, -.02), 4, 4, 6), 13, clubbing, 20, walk4(.22, .05, .7, 5), idle4(.7, 1.0, 18, 6), .16, .04, sit4(.66, -.17, 4, -.03)) | dict(Hit=(11, hurt_more(.66, 14, .12, 9), 0), Death=(38, fall4(.70, .20, .06, 0, 10), 0))),
-    "sun_manticore": small("sun_manticore", ((0, .52, .87), (0, .30, .86), (0, .04, .85), (0, -.32, .94)), ((0, -.32, .98), (0, -.54, 1.18)), (0, -.98, 1.15), (0, -.66, 1.13), ((0, .60, .94), (0, .97, 1.15), (0, .82, 1.72)), 1.16, .10,
-                           four_clips(1.2, run4(.94, .22, .065, 16, (0, .09, .46, .57), .24, 32, (.075, -.04), 6, -6, 7), 14, sting, 20, walk4(.48, .10, 1.2, 4), idle4(1.2, 1.1, 18), .22, .08, sit4(1.2, -.48, 40, -.24)) | dict(Attack2=(34, roar4, 0), Hit=(11, hurt_more(1.2, 14, .12, 12), 0))),
+    "sun_manticore": small("sun_manticore", ((0, .52, .87), (0, .30, .86), (0, .04, .85), (0, -.32, .94)), ((0, -.32, .98), (0, -.54, 1.18)), (0, -.98, 1.15), (0, -.66, 1.13), ((0, .60, .94), (0, 1.081, 1.213), (0, .886, 1.954)), 1.16, .10,
+                           four_clips(1.2, run4(.94, .22, .065, 16, (0, .09, .46, .57), .24, 32, (.075, -.04), 6, -6, 7), 14, sting, 20, walk4(.48, .10, 1.2, 4), idle4(1.2, 1.1, 18), .22, .15, sit4(1.2, -.48, 40, -.24)) | dict(Attack2=(34, roar4, 0), Hit=(11, hurt_more(1.2, 14, .12, 12), 0))),
     "mist_kelpie": PETS["white_unicorn"] | dict(clips=PETS["white_unicorn"]["clips"] | dict(Attack1=(22, breaker, 0))),
 }
 
@@ -878,6 +889,8 @@ def skinned(layout):
 _flat = steps((0, 1, 0, 0), (.16, .2, 30, 24), (.46, .12, -10, 10), (.62, .10, -36, -42), (.72, .10, -33, -38), (1, .10, -36, -42))
 
 # the hill lifts both fists and drops them; when it sits it is a hill again
+crumble = keys4(1.0, (0, dict(edge=.95)), (.12, dict(y=.10, z=.02, pitch=-8, neck=-14, head=-10, jaw=22)), (.28, dict(y=-.04, z=-.62, pitch=10, neck=14, head=6, jaw=14, fy=.05)), (.34, dict(z=-.54, pitch=7, neck=8)), (.42, dict(z=-.58, pitch=9, neck=16, fall=8)), (.56, dict(z=-.52, fall=60, neck=4, yaw=-12, fy=-.10)), (.62, dict(z=-.46, fall=90, pitch=4, up=.33, wide=.0, drop=.2)),
+                (.69, dict(fall=83, up=.42, yaw=6, drop=.0)), (.75, dict(fall=88, up=.29, wide=-.10, fy=-.34, hy=-.10, drop=.75)), (.82, dict(drop=.60, yaw=12)), (.88, dict(drop=.75, neck=12)), (1, dict(fall=88, up=.29, yaw=14, jaw=6)))
 avalanche = keys4(1.0, (0, {}), (.16, dict(y=.10, z=-.10, pitch=7, neck=10)), (.36, dict(y=.26, z=.06, pitch=-30, chest=-8, neck=20, head=10, jaw=16, fy=.10, fz=2.75, fp=-60)), (.48, dict(y=.28, z=.08, pitch=-34, jaw=28, fy=.20, fz=3.20, fp=-80)), (.58, dict(y=-.24, z=-.16, pitch=14, chest=6, neck=4, head=-6, jaw=30, fy=-.42, fz=0, fp=0)),
                   (.64, dict(y=-.24, z=-.22, pitch=17, neck=16, head=4)), (.72, dict(y=-.20, z=-.10, pitch=9, neck=2, head=-4, jaw=8)), (.80, dict(y=-.14, z=-.12, pitch=10, neck=8, head=2)), (1, dict(bones.BASE)))
 # the mole opens the trap, snaps three times and is very pleased with itself
@@ -900,9 +913,9 @@ PETS |= {
     "bone_dragon": dict(rounds=0, toe=dict(Hand=.29, Foot=.29), layout=skinned(four(((0, .46, .76), (0, .24, .82), (0, .02, .845), (0, -.26, .91)), ((0, -.34, .935), (0, -.60, 1.20)), (0, -1.10, 1.17), (0, -.68, 1.14), ((0, .55, .72), (0, .98, .54), (0, 1.68, .76)), *great.BONEY.values(), 1.30)),
                         clips=flights(_bon, 1.0) | dict(Attack2=(34, beating(roar4, steps((0, 1, 0, 0), (.32, .1, 30, 28), (.7, .1, 24, 20), (1, 1, 0, 0))), 0), Death=(38, beating(sink(1.1, -.34, .10, 26), _flat), 0))),
     "old_mountain": dict(rounds=0, toe=dict(Hand=.46, Foot=.52), layout=four(((0, .55, 1.10), (0, .32, 1.26), (0, .10, 1.50), (0, -.40, 1.85)), ((0, -.40, 1.90), (0, -.52, 1.95)), (0, -.90, 1.98), (0, -.54, 1.84), ((0, .74, 1.1), (0, .80, 1.0), (0, .86, .9)), *great.OLD_ARMS.values()),
-                         clips=_hill | dict(Sit=(90, lambda t: pose(z=-.50 + .012 * S(TAU * t), pitch=2, neck=16 + S(TAU * t), head=4, yaw=5 * S(TAU * t), fy=-.12, wide=.10), 1), Hit=(11, hurt_more(1.4, 8, .10, 7), 0), Death=(44, fall4(1.7, .95, .40), 0))),
+                         clips=_hill | dict(Sit=(90, lambda t: pose(z=-.50 + .012 * S(TAU * t), pitch=2, neck=16 + S(TAU * t), head=4, yaw=5 * S(TAU * t), fy=-.12, wide=.10), 1), Hit=(11, hurt_more(1.4, 8, .10, 7), 0), Death=(48, crumble, 0))),
     "snap_mole": dict(fix=middle(.05, 0, .30), rounds=9, toe=dict(Hand=.18, Foot=.12), layout=four(((0, .25, .17), (0, .11, .20), (0, -.02, .21), (0, -.18, .22)), ((0, -.20, .22), (0, -.29, .23)), (0, -.56, .23), (0, -.32, .175), ((0, .30, .165), (0, .39, .19), (0, .44, .23)), *great.MOLE.values(), 1.20),
-                      clips=low_(.40, "mole", run4(.22, .055, .026, 8, (0, .50, .52, .02), .40, 26, (.01, -.01), 4, 6, 5), 11, trap, 24, walk4(.13, .03, .35, 6), idle4(.4, 1.4, 20, 9),  .20, .115, sit4(.36, -.04, 20, -.03))),
+                      clips=low_(.40, "mole", splay(run4(.22, .055, .026, 8, (0, .50, .52, .02), .40, 26, (.01, -.01), 4, 6, 5), .05, .70, .55), 11, trap, 24, walk4(.13, .03, .35, 6), idle4(.4, 1.4, 20, 9),  .20, .13, sit4(.36, -.04, 20, -.03))),
 }
 
 
@@ -1187,7 +1200,7 @@ def rain(places, flaps, amp, ground, spread=.8):
     return where
 
 
-def landed(places, ground, peck, spread=1.0, fold=74):
+def landed(places, ground, peck, spread=1.0, fold=74, perch=0):
     m = len(places)
 
     def where(i, t):
@@ -1196,7 +1209,7 @@ def landed(places, ground, peck, spread=1.0, fold=74):
         a = math.atan2(gy, gx)
         h = hump((t + _die(i, 2)) % 1, .5, .07) + hump((t + _die(i, 2)) % 1, .62, .06)
         hop = hump((t + _die(i, 3)) % 1, .3, .04)
-        return dict(p=(gx, gy, ground * k + .05 * hop), d=0, yaw=math.degrees(a) + 90 + 120 * _die(i, 6) + 20 * S(TAU * t + i), pitch=-8 + peck * h, flap=-4 + 14 * hop, fold=fold - 22 * hop, t=24 + 4 * S(TAU * 3 * t + i))
+        return dict(p=(gx, gy, ground * k + .05 * hop), d=0, yaw=(50 * _die(i, 6) - 25 if perch else math.degrees(a) + 90 + 120 * _die(i, 6)) + 20 * S(TAU * t + i), pitch=-perch - 8 + peck * h, flap=-4 - .5 * perch + 14 * hop, fold=fold - 22 * hop, t=24 + 4 * S(TAU * 3 * t + i))
     return where
 
 
@@ -1207,7 +1220,7 @@ def lifted(where, dz):
 _st = lambda where: flock("Bird", special.STARS, where)  # noqa: E731
 PETS["starling_cloud"] = dict(fix=None, rounds=0, dense=True, free=["Bird%d" % i for i in range(11)], toe=dict(Hand=0, Foot=0), layout=flock_bones("Bird", special.STARS, (.040, -.03, .024)), clips=dict(
     Idle=(90, _st(murmur(special.STARS, (0, 0, 1.35), .78, .30, 2, 18, 42, .8)), 1), Run=(20, _st(great_bird(.46, 4, 40)), 1), Walk=(30, _st(great_bird(.34, 5, 36, -.1)), 1), Attack1=(24, _st(spear(special.STARS, 5, 40, 1.0)), 0),
-    Hit=(11, _st(burst(special.STARS, 3, 44)), 0), Death=(38, _st(rain(special.STARS, 6, 40, .075, .95)), 0), Jump=(14, _st(lifted(great_bird(.40, 3, 44), lambda t: .22 * soft(t))), 0), Fall=(30, _st(lifted(great_bird(.10, 1, 6), lambda t: .22)), 1), Sit=(90, _st(landed(special.STARS, .075, 40, .95)), 1)))
+    Hit=(11, _st(burst(special.STARS, 3, 44)), 0), Death=(38, _st(rain(special.STARS, 6, 40, .075, .95)), 0), Jump=(14, _st(lifted(great_bird(.40, 3, 44), lambda t: .22 * soft(t))), 0), Fall=(30, _st(lifted(great_bird(.10, 1, 6), lambda t: .22)), 1), Sit=(90, _st(landed(special.STARS, .245, 58, .95, 86, 30)), 1)))
 
 
 def court(turns, flaps, amp, ahead=0.0, lean=0.0):

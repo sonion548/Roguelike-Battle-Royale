@@ -169,11 +169,13 @@ def spine(F, y, z, d, L, w, thick, dark, tip, lean=.75, cut=.55, sink=.03, front
     b.add(drop(hull([mid + t * w * .42, mid - t * w * .42, mid + V((thick * .5, 0, 0)), mid - V((thick * .5, 0, 0)), o + e * L + V((0, L * .10, 0))]), e, -.9), tip, W, shade=.45, angle=12, name="crest")
 
 
-def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1), round_=0, lid=None):
+def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1), round_=0, lid=None, open_=False, disc_=False):
     """An almond eye that lies in its socket, both sides: rim, iris, slit, a spark. tilt = degrees the outer corner is higher."""
     n = V(n).normalized()
     m = kit.frame(V(p), n, V(up).cross(n)) @ kit.Matrix.Rotation(math.radians(tilt), 4, "Z") if hasattr(kit, "Matrix") else kit.frame(V(p), n, V(up).cross(n))
     out = [(-.5, .04), (-.28, .30), (.02, .42), (.32, .34), (.5, .12), (.26, -.30), (-.08, -.44), (-.36, -.26)]
+    if disc_:  # round like a button: for small heads that bend away behind an almond
+        out = [(.5 * C(TAU * i / 10) * h / w, .5 * S(TAU * i / 10)) for i in range(10)]
 
     def disc(k, z0, dome, pts=out, deep=.010):  # deep: how far its edge goes on into the head, so nothing stands off
         m = len(pts)
@@ -185,7 +187,7 @@ def eye(b, p, n, w, h, tilt, color, rim, bone="Head", slit="black", up=(0, 0, 1)
     pupil = [(round_ * C(q) * h / w, round_ * S(q)) for q in (TAU * i / 8 for i in range(8))] if round_ else [(0, .46), (.075, .10), (.06, -.18), (0, -.42), (-.06, -.18), (-.075, .10)]
     b.add(disc(1.0, .0245, .004, pupil).xf(m), slit, bone, shade=.12, angle=60, **a)
     if lid:  # an upper lid over the top quarter: a calm look
-        b.add(disc(1.12, .016, .016, [(-.5, .10), (-.46, .30), (-.24, .50), (.04, .58), (.34, .50), (.5, .26), (.46, .14), (.02, .19)]).xf(m), lid, bone, shade=.36, angle=40, **a)
+        b.add(disc(1.12, .016, .016, [(-.5, .14), (-.46, .30), (-.24, .50), (.04, .60), (.34, .56), (.5, .42), (.44, .38), (.02, .33)] if open_ else [(-.5, .10), (-.46, .30), (-.24, .50), (.04, .58), (.34, .50), (.5, .26), (.46, .14), (.02, .19)]).xf(m), lid, bone, shade=.36, angle=40, **a)
     b.add(disc(1.0, .031, .002, [(.10, .30), (.17, .20), (.10, .10), (.03, .20)], deep=.022).xf(m), "e_white", bone, angle=60, **a)
 
 
@@ -250,9 +252,9 @@ def bat_wing(F, s0, root, span, inner, outer, bone, tip, joint, chest="Chest", t
         m = wr.lerp(t, .5) + V((0, -.04, .11)) * k
         return wr * (1 - u) ** 2 + m * 2 * u * (1 - u) + t * u * u
     for t, w in zip(tips, W3):
-        add(sweep([finger(t, u) for u in (0, .225, .45, .675, .90)], [(.034, .034), (.029, .029), (.024, .024), (.018, .018), (.012, .012)], n=5), bone, w, shade=.46)
-        e, d = finger(t, .86), (finger(t, 1) - finger(t, .85)).normalized()
-        add(sweep([e, e + d * .06 * k, e + d * .15 * k + V((0, 0, -.02))], [(.0135, .0135), (.0115, .0115), (.001, .001)], n=5), tip, w, shade=.56)
+        add(sweep([finger(t, u) for u in (0, .225, .45, .675, .955)], [(.034, .034), (.029, .029), (.024, .024), (.018, .018), (.011, .011)], n=5), bone, w, shade=.46)
+        e, d = finger(t, .945), (finger(t, 1) - finger(t, .9)).normalized()
+        add(sweep([e, e + d * .07 * k, e + d * .17 * k + V((0, 0, -.02))], [(.0135, .0135), (.0115, .0115), (.001, .001)], n=5), tip, w, shade=.56)
 
     P, W, key, faces, tags = [], [], {}, [], []
 

@@ -1,0 +1,788 @@
+{
+ "batch": "beast-models",
+ "round": 17,
+ "items": [
+  {
+   "id": "model/wild_aurochs",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.2,
+    "color": 8.9,
+    "detail": 8.9,
+    "technical": 8.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: heavy hoofed mounts stand square on wide-set legs; this one gathers its hooves under the belly.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/wild_aurochs_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/A.jpg",
+    "tools/blender/beasts/check.py wild_aurochs"
+   ],
+   "good": "Horn span, shaggy shoulder and gold spine read at once from behind; fierce orange eye.",
+   "improve": [
+    "Form: hooves stand close together under the belly. Move the front hooves about 10 cm forward and the hind hooves 12 cm back.",
+    "Form: hooves are plain trapezoid blocks; add a cleft and a sloped front, and widen the thighs about 15%.",
+    "Technical: check.py reports 16 open edges at the thigh (0.20, 0.35, 0.37); close that seam."
+   ]
+  },
+  {
+   "id": "model/mud_hog",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.7,
+    "color": 8.8,
+    "detail": 9,
+    "technical": 8.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: one clear prop idea on a solid body; this has it.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/mud_hog_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/A.jpg",
+    "tools/blender/beasts/check.py mud_hog"
+   ],
+   "good": "Reeds, lily and dripping mud give an instantly recognisable back; tusks and angry brow work.",
+   "improve": [
+    "Form: hams are one smooth tan ball from behind; add one crease and a tail-base fold.",
+    "Color: mud and legs are the same brown; make the trotters a step darker or greyer.",
+    "Technical: 10 open eye edges and mud plates lying on each other; sink or weld them."
+   ]
+  },
+  {
+   "id": "model/club_tail",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.7,
+    "color": 9,
+    "detail": 9.1,
+    "technical": 8.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: armoured quadrupeds with a clear weapon; this matches.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/club_tail_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/A.jpg",
+    "tools/blender/beasts/check.py club_tail"
+   ],
+   "good": "Studded back, side spikes and black club read perfectly from the game camera; navy against cream is clean.",
+   "improve": [
+    "Form: legs are short tubes from the side; add an elbow and knee break and a 10% wider foot.",
+    "Technical: feet sit 4 cm under the ground; lift the model so the soles touch 0."
+   ]
+  },
+  {
+   "id": "model/sun_manticore",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.2,
+    "form": 8.4,
+    "color": 8.9,
+    "detail": 8.6,
+    "technical": 8.2
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: chimeras carry the head motif into the body; here all richness stays in mane and tail.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/sun_manticore_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/A.jpg",
+    "tools/blender/beasts/check.py sun_manticore"
+   ],
+   "good": "Sunburst mane and arched banded sting make a unique outline; strong face.",
+   "improve": [
+    "Form: trunk and legs are bare and thin behind the big mane; widen chest and thighs 12% and add a haunch muscle edge.",
+    "Detail: repeat 5 to 7 mane-coloured tufts along the red back so the player's view is not one flat patch.",
+    "Technical: loose yellow mane tips float beside the ear, e.g. (0.21, -0.38, 1.44); sink their roots 2 cm."
+   ]
+  },
+  {
+   "id": "model/mist_kelpie",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.4,
+    "color": 8.7,
+    "detail": 8.4,
+    "technical": 7.4
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: horse mounts have closed skins and alert eyes; this has holes and drowsy lids.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/mist_kelpie_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/B.jpg",
+    "tools/blender/beasts/check.py mist_kelpie"
+   ],
+   "good": "Glowing fin mane, fetlock fins and weed tail give a clear water-horse identity from behind.",
+   "improve": [
+    "Technical: a black hole shows inside both hind thighs at (0.11, 0.45, 0.77), visible from behind in Run 3; close the 40 open edges.",
+    "Detail: the dark lids cover half the iris and look sleepy; raise the lid 40% and slant it down to the nose.",
+    "Form: neck to rump is a smooth grey tube; add shoulder blade and croup planes."
+   ]
+  },
+  {
+   "id": "model/tyrant_king",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.2,
+    "form": 8.8,
+    "color": 8.8,
+    "detail": 8.9,
+    "technical": 8.7
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: signature giant predators; this one holds up.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/tyrant_king_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/B.jpg",
+    "tools/blender/beasts/check.py tyrant_king"
+   ],
+   "good": "Crown, feather cape and huge toothy head read as a king at any distance.",
+   "improve": [
+    "Form: tail and flank are large smooth purple planes; add two muscle breaks behind the thigh.",
+    "Color: red, gold, purple, navy and teal compete at the shoulder; tone down half the gold cape chips.",
+    "Detail: teeth are one even row; vary length and leave gaps.",
+    "Technical: 13 feather tips face inwards; flip their normals."
+   ]
+  },
+  {
+   "id": "model/frost_wyvern",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.7,
+    "color": 9,
+    "detail": 8.8,
+    "technical": 8.7
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: small dragons with a graphic wing shape; this matches.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/frost_wyvern_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/B.jpg",
+    "tools/blender/beasts/check.py frost_wyvern"
+   ],
+   "good": "Cyan-edged membranes, ice spine and tail tip separate cleanly from behind.",
+   "improve": [
+    "Form: upper arms are straight square beams; add a biceps bulge and taper at the elbow.",
+    "Detail: white upper arms are bare; add 3 small ice scales on each.",
+    "Technical: 13 crest and 6 wing faces are inside out; recalculate normals."
+   ]
+  },
+  {
+   "id": "model/crag_wing",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.5,
+    "color": 8.5,
+    "detail": 8.6,
+    "technical": 7.7
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: membrane flyers show a clean wing top, as that is what the player sees.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/crag_wing_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/B.jpg",
+    "tools/blender/beasts/check.py crag_wing"
+   ],
+   "good": "Long beak, swept crest and stone back plates make a distinct pterosaur, not a second dragon.",
+   "improve": [
+    "Technical: a black claw patch pokes through the upper membrane near both wing tips, visible from the game camera; move it to the bone tip.",
+    "Color: grey-brown arms, legs and stones blur; make the stones clearly lighter or slate blue.",
+    "Form: tail stub ends abruptly; extend it 20 cm with a small vane so the rear has a finish."
+   ]
+  },
+  {
+   "id": "model/dawn_phoenix",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.4,
+    "form": 8.9,
+    "color": 8.9,
+    "detail": 9,
+    "technical": 8.7
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: legendary birds as top unlocks; this is close to best in class.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/dawn_phoenix_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/C.jpg",
+    "tools/blender/beasts/check.py dawn_phoenix"
+   ],
+   "good": "Three-band wings and long eyed tail are gorgeous from above and behind; crest is crisp.",
+   "improve": [
+    "Form: head is small next to the wings; enlarge head and beak about 10%.",
+    "Color: the magenta fringe is stronger than the dawn gold; shift the tips slightly towards pink-orange.",
+    "Technical: eye and paint faces are inverted and 10 paint edges open; recalculate and seat them."
+   ]
+  },
+  {
+   "id": "model/harpies",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.8,
+    "color": 9,
+    "detail": 8.9,
+    "technical": 8
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: raptors with a strong mask; this matches in design, not in finish.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/harpies_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/C.jpg",
+    "tools/blender/beasts/check.py harpies"
+   ],
+   "good": "White mask, green eyes and barred wings are fierce and readable.",
+   "improve": [
+    "Technical: brow feathers at (0.10, -0.79, 1.63) and two leg plates touch nothing; sink the roots 2 to 3 cm into head and shin.",
+    "Form: thighs are smooth yellow drums; overlap two feather rows further down.",
+    "Detail: thin cream teeth under the cheek look like drips; replace them by 3 broader feathers."
+   ]
+  },
+  {
+   "id": "model/storm_griffin",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.6,
+    "color": 8.8,
+    "detail": 8.3,
+    "technical": 8.7
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: griffins carry storm colour to the hindquarters; this stops at the waist.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/storm_griffin_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/C.jpg",
+    "tools/blender/beasts/check.py storm_griffin"
+   ],
+   "good": "Eagle head, layered wings and lion rear are clear from every side.",
+   "improve": [
+    "Detail: rump and thighs are bare cream from behind; add navy bars or 6 fur tufts along croup and hocks.",
+    "Form: chest is a flat blue shield; add 3 overlapping feather rows as at the shoulder.",
+    "Technical: 17 inverted fur faces; recalculate normals.",
+    "Color: head feathers clip to pure white in light; lower to a warm off-white."
+   ]
+  },
+  {
+   "id": "model/comet_pegasus",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.5,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 7.8
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: winged mounts with closed skin and a story in the coat.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/comet_pegasus_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/C.jpg",
+    "tools/blender/beasts/check.py comet_pegasus"
+   ],
+   "good": "Flame mane against midnight blue with orange-tipped wings is striking and tells comet at once.",
+   "improve": [
+    "Technical: hole inside both hind thighs at (0.11, 0.45, 0.77), as on the kelpie; dark coat hides it, but close the 40 edges.",
+    "Detail: the croup between the wings is bare blue from above; add a comet streak or star freckles at least 3 cm wide.",
+    "Form: chest and neck are one smooth block; add a shoulder plane."
+   ]
+  },
+  {
+   "id": "model/starling_cloud",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.7,
+    "form": 8.6,
+    "color": 9,
+    "detail": 8.6,
+    "technical": 9
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: swarm companions need one shared shape; the wedge gives it.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/starling_cloud_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/D.jpg"
+   ],
+   "good": "Purple, teal and navy birds with star freckles form a readable wedge; closed, clean meshes.",
+   "improve": [
+    "Silhouette: from the side it is thin scattered dashes; enlarge the lead bird 25% and tilt wings 10 to 15 degrees.",
+    "Form: bodies are plain spindles; add a clearer neck and a forked tail.",
+    "Detail: freckles vanish at 10 m; use fewer, twice as large."
+   ]
+  },
+  {
+   "id": "model/white_unicorn",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.2,
+    "color": 8.7,
+    "detail": 8.3,
+    "technical": 7.2
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: hero horses have flowing mane locks and a flawless skin; here slabs and holes.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/white_unicorn_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/D.jpg",
+    "tools/blender/beasts/check.py white_unicorn"
+   ],
+   "good": "Upright horn, sky-blue mane and gold hooves are clean and noble.",
+   "improve": [
+    "Technical: black holes inside both hind thighs at (0.11, 0.45, 0.77) and at the hock glare on the white coat from behind; close them.",
+    "Form: mane is square-ended slabs with dark inner sides; taper each lock to a point and overlap like the tail.",
+    "Detail: the rump is a blank white plane in the player's view; add a pale-blue star or gold croup marking."
+   ]
+  },
+  {
+   "id": "model/river_otter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.6,
+    "form": 8.4,
+    "color": 8.4,
+    "detail": 8,
+    "technical": 8.1
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: small companions live on a perfect face and sleek fur.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/river_otter_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/D.jpg",
+    "tools/blender/beasts/check.py river_otter"
+   ],
+   "good": "Broad muzzle, whiskers and thick rudder tail are charming and clearly an otter.",
+   "improve": [
+    "Detail: a yellow and black eye fragment sticks out behind each eye; rebuild the eye as one seated disc with a bright iris ring.",
+    "Technical: 22 eye and 9 fur faces are inverted and 6 eye edges open; fix after reseating.",
+    "Color: owner marks wrap the haunch as a teal blob from behind; use three separate slim stripes.",
+    "Form: back tufts stick up like thorns; lay them flat for a wet, sleek coat."
+   ]
+  },
+  {
+   "id": "animation/wild_aurochs",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 7.8
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: heavy chargers; the hook and toss is on that level.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/wild_aurochs_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/wild_aurochs.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N1.jpg"
+   ],
+   "good": "Head drops, hooks and throws the whole front up: superb anticipation and weight.",
+   "improve": [
+    "Polish: in Death the horn sinks 40 cm into the ground; roll the head 35 degrees upright so the lower horn rests on it.",
+    "Polish: in Sit the tail tip is 17 cm under the ground; bend Tail2 and Tail3 to lie on it.",
+    "Timing: hold the lowest hook pose one frame longer."
+   ]
+  },
+  {
+   "id": "animation/mud_hog",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.8,
+    "timing": 8.8,
+    "polish": 8.4
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: boars that charge low and hit hard.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/mud_hog_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/mud_hog.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N1.jpg"
+   ],
+   "good": "Rear-up then flat belly drive gives a real ram; run is bouncy.",
+   "improve": [
+    "Polish: Sit is almost Idle; lower the hips 20 cm and splay the hind legs so it wallows.",
+    "Readability: swing the head 15 degrees up at impact to show the tusk rip.",
+    "Weight: add one squash frame on the landing.",
+    "Timing: delay reeds and ears by 2 to 3 frames."
+   ]
+  },
+  {
+   "id": "animation/club_tail",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.8,
+    "timing": 8.8,
+    "polish": 8.4
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: tail-weapon beasts whose body counters the swing.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/club_tail_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/club_tail.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N1.jpg"
+   ],
+   "good": "Clear wind-up to one side and a wide club swing, also from behind.",
+   "improve": [
+    "Polish: Sit hardly differs from Idle; drop belly to the ground and fold the front feet.",
+    "Weight: feet stay planted in the swing; slide the hind feet 8 cm and roll the hips 8 degrees at impact.",
+    "Timing: let the club overshoot and return over 4 frames.",
+    "Readability: lift the club 20 cm in the wind-up."
+   ]
+  },
+  {
+   "id": "animation/sun_manticore",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 7.8,
+    "timing": 8.7,
+    "polish": 8
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: a sting attack passes over the head and hits the enemy.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/sun_manticore_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/sun_manticore.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N1.jpg",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/X.jpg"
+   ],
+   "good": "Elegant bounding run; raised tail always reads; Sit is proud.",
+   "improve": [
+    "Readability: frames 10 to 12 the sting bends down onto its own back. Unroll the tail forward so the tip passes 30 cm beyond the nose at head height.",
+    "Polish: keep the barb at least 15 cm from the spine in every frame.",
+    "Polish: in Death the mane sinks 14 cm; raise the body end height or roll the neck.",
+    "Weight: push hips up and forward 15 cm with the strike."
+   ]
+  },
+  {
+   "id": "animation/mist_kelpie",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.3
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: horse gallops and rears; this is fluid.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/mist_kelpie_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/mist_kelpie.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N1.jpg"
+   ],
+   "good": "Full gathered and extended gallop, proud rear and stamp with streaming tail.",
+   "improve": [
+    "Polish: Attack 13 opens the jaw as a hanging flap; limit it to about 22 degrees.",
+    "Polish: Sit is only a standing horse with one bent leg; lie down with folded forelegs, neck up.",
+    "Weight: dip the chest 8 cm on hoof impact.",
+    "Timing: ripple the fin mane 2 frames late."
+   ]
+  },
+  {
+   "id": "animation/tyrant_king",
+   "type": "animation",
+   "criteria": {
+    "weight": 9.1,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 8.7
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: giant predator bites; this one is convincing.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/tyrant_king_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/tyrant_king.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N1.jpg"
+   ],
+   "good": "Roar up, then a deep floor-level bite with tail counterbalance; heavy strides.",
+   "improve": [
+    "Timing: hold the bite closed two frames before recovery.",
+    "Polish: shin squeezes to 2% length in Run; reduce the knee fold about 10 degrees."
+   ]
+  },
+  {
+   "id": "animation/frost_wyvern",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 8.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: flying dragons with visible effort on every downstroke.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/frost_wyvern_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/frost_wyvern.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N1.jpg"
+   ],
+   "good": "Good flap arc with trailing tail, wide threat pose and snap bite.",
+   "improve": [
+    "Weight: legs hang still in flight; swing them 10 degrees opposite to each downstroke.",
+    "Timing: attack frames 6 to 11 are one frozen pose; keep wings rising 10 degrees.",
+    "Readability: move the bite 25 cm further forward.",
+    "Polish: jaw sinks 9 cm in Death; raise the head."
+   ]
+  },
+  {
+   "id": "animation/crag_wing",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.7,
+    "polish": 8.5
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: flying reptiles that stab with the beak.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/crag_wing_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/crag_wing.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N2.jpg"
+   ],
+   "good": "Crest and beak draw a long stabbing line; wings give a strong down beat.",
+   "improve": [
+    "Weight: legs are rigid in Run; trail them with a 3 frame delay.",
+    "Readability: add a 20 cm step to the peck.",
+    "Timing: snap the wings shut at impact.",
+    "Polish: the jaw goes 6 cm underground in Death; lift the head."
+   ]
+  },
+  {
+   "id": "animation/dawn_phoenix",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 9,
+    "timing": 8.7,
+    "polish": 8.7
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: legendary birds with a clear signature burst.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/dawn_phoenix_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/dawn_phoenix.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N2.jpg"
+   ],
+   "good": "Deep bow, then wings and crest burst open; tail streams beautifully in flight.",
+   "improve": [
+    "Weight: rise 15 cm off the ground on the burst.",
+    "Timing: frames 11 to 17 hold still; let the feather tips overshoot and settle.",
+    "Polish: legs are static in flight; tuck them on the upstroke."
+   ]
+  },
+  {
+   "id": "animation/harpies",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 8.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: raptor attacks with raised talons; this matches.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/harpies_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/harpies.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N2.jpg"
+   ],
+   "good": "Leaps up, talons forward, wings braking: instantly understood, also from behind.",
+   "improve": [
+    "Timing: add one held frame at full talon reach.",
+    "Polish: Sit stays low without life; add a head turn and wing shuffle."
+   ]
+  },
+  {
+   "id": "animation/storm_griffin",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.9,
+    "polish": 8.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: griffins that gallop with working wings.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/storm_griffin_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/storm_griffin.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N2.jpg"
+   ],
+   "good": "Wing beats support the bound; rear, wing spread and pounce are very clear.",
+   "improve": [
+    "Weight: add one squash frame at the pounce landing.",
+    "Timing: tail tuft should lag the body by 3 frames.",
+    "Polish: Walk pushes the hind foot 5.6 cm underground at frame 4; clamp foot height."
+   ]
+  },
+  {
+   "id": "animation/comet_pegasus",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9,
+    "timing": 8.8,
+    "polish": 8.2
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: winged horses with gallop and wing beat linked.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/comet_pegasus_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/comet_pegasus.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N2.jpg"
+   ],
+   "good": "Wings down on the push, streaming mane and tail; powerful rear and strike.",
+   "improve": [
+    "Polish: wing root cuts 10 to 14 cm into the body in Run and Jump; move the fold pose outwards.",
+    "Polish: Sit is a standing horse; use a lying pose with folded forelegs.",
+    "Polish: the wing sinks 14 cm in Death; fold it against the flank.",
+    "Weight: dip chest on impact.",
+    "Timing: delay the mane by 2 frames."
+   ]
+  },
+  {
+   "id": "animation/snap_mole",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 7.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: low diggers whose limbs stay outside the body.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/snap_mole_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/snap_mole.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N2.jpg",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/Y.jpg"
+   ],
+   "good": "Rear-up and snap with the star nose is funny and clear; digging run suits it.",
+   "improve": [
+    "Polish: Run 6 to 8 the hind foot comes out through the flank fur; keep it 6 cm further out and 5 cm lower, forward swing 25% less.",
+    "Polish: Run stretches skin x3.95 at the leg root; spread the weights over a wider ring.",
+    "Weight: raise the chest 4 cm on each front pull so the belly does not just slide.",
+    "Timing: add a 2 frame crouch before the snap.",
+    "Readability: lengthen the lunge 15 cm."
+   ]
+  },
+  {
+   "id": "animation/sky_dragon",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.8,
+    "readability": 8.9,
+    "timing": 8.8,
+    "polish": 8.2
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: serpentine dragons with a travelling wave.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/sky_dragon_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/sky_dragon.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N3.jpg"
+   ],
+   "good": "Body wave runs from head to tail; tall rear and low lunge contrast nicely; coiled rest is lovely.",
+   "improve": [
+    "Polish: antlers sink 26 cm into the ground in Death; roll the head upright about 40 degrees.",
+    "Weight: hind feet do not react to the lunge; push them back 10 cm.",
+    "Timing: tail tuft should arrive 3 frames after the hips.",
+    "Readability: open the claws in the lunge."
+   ]
+  },
+  {
+   "id": "animation/starling_cloud",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.1,
+    "timing": 8.7,
+    "polish": 7.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: flocks that land as separate perched birds.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/starling_cloud_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/starling_cloud.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N3.jpg",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/X.jpg"
+   ],
+   "good": "Flight is alive: beats are out of phase and the attack narrows into a spear.",
+   "improve": [
+    "Readability: Sit looks like Death, a flat pile. Set birds upright (body pitch +30 degrees), wings folded to the body, 12 cm above ground.",
+    "Polish: birds lie through each other in Sit; keep 35 cm between centres and one facing direction with 40 degrees variation.",
+    "Timing: stretch the spear so the lead bird hits 3 frames before the last.",
+    "Weight: let the flock dip 10 cm after the hit."
+   ]
+  },
+  {
+   "id": "animation/old_mountain",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.2,
+    "readability": 8.9,
+    "timing": 8.7,
+    "polish": 7.2
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: stone giants that crash down and settle.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/old_mountain_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/old_mountain.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N3.jpg",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/X.jpg",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/y_old_mountain.log"
+   ],
+   "good": "Two-fist raise to full height and slam is hugely readable; heavy walking rhythm.",
+   "improve": [
+    "Weight: Death rolls over in one stiff C pose at full height; first drop to the knees, then fall, limbs collapsing one after another.",
+    "Polish: Death ends 10 cm above the ground (19 cm at frame 30); lower the end height until shoulder and hip touch.",
+    "Timing: add a bounce of 4 cm and 3 frames when it hits the ground.",
+    "Readability: hold the slam 3 frames with a 10 cm body squash."
+   ]
+  },
+  {
+   "id": "animation/plateback",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.8,
+    "timing": 8.8,
+    "polish": 8.6
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: tail-swing dinosaurs with a body counter-turn.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/plateback_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/plateback.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N3.jpg"
+   ],
+   "good": "Tail winds up wide and whips to the other side; front lifts with it.",
+   "improve": [
+    "Weight: pivot the front feet 10 degrees with the swing.",
+    "Readability: raise the tail spikes to enemy chest height at impact.",
+    "Timing: add 3 frames tail overshoot.",
+    "Polish: Sit should rest the belly on the ground."
+   ]
+  },
+  {
+   "id": "animation/nine_tails",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.9,
+    "readability": 9.1,
+    "timing": 8.9,
+    "polish": 8.5
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: magic foxes where the tails do the acting; this does.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/nine_tails_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/nine_tails.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N3.jpg"
+   ],
+   "good": "Tails gather, fan and whip over the back; light, springy run; attentive sit.",
+   "improve": [
+    "Weight: lower the front 6 cm when the tails strike.",
+    "Timing: spread the tail delay to 1 frame per tail.",
+    "Polish: tails stay stiffly raised in Death; let them sink to the ground one by one."
+   ]
+  },
+  {
+   "id": "animation/thistle_hog",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 8.7,
+    "timing": 8.9,
+    "polish": 8.1
+   },
+   "benchmark": "Companion beasts in well-reviewed stylised hero games: small rollers with one signature move.",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/thistle_hog_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic17/thistle_hog.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/c17mine/N3.jpg"
+   ],
+   "good": "Leap, flip and landing are charming and fierce; clear shadow and height sell the jump.",
+   "improve": [
+    "Readability: frames 9 to 11 are an open C with nose and bare belly out; curl Head and Hips 40 degrees further so only quills show.",
+    "Timing: hold the crouch one frame longer before the leap.",
+    "Polish: belly skin stretches x4.5 in the curl; weight the belly ring more to Spine.",
+    "Polish: Sit equals Idle; sit back on the hips 25 degrees with the nose up."
+   ]
+  }
+ ]
+}
