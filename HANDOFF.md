@@ -216,7 +216,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 10. **Bots**: done, they use all 56 abilities about as often as the cooldowns allow. A different seed per team, better aim, item choice by the new numbers, second press for Bastion, Burnout and the banner, all alternates.
 11. Duel resets: done, with a check in `sim-rules`.
 
-**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`. Not started; needs its own chats, in the order given there.
+**New character: Beastcaller** (owner's idea, 27 December), design in `docs/design/beastcaller.md`; owner agreed Stampede as fourth ability and that most upgrades are beasts. Not started; needs its own chats, in the order given there.
 **Idea of the owner, not decided:** a coliseum at the end of a match (last four, two duels, one final).
 
 **C. Looks and sound**
