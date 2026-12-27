@@ -15,7 +15,7 @@ export function createPlayer(m, id, info, team) {
   Object.assign(p, {
     id, pid: info.id, name: String(info.name || 'Player').slice(0, 24), human: !!info.human, isPlayer: true, left: false,
     charId, defIdx: CHAR_IDS.indexOf(charId), loadout, abilities: loadout.map((a) => ABILITIES[a]), mastery: !!info.mastery, masteryHooks: null, team,
-    radius: PLAYER_RADIUS, height: PLAYER_HEIGHT, mass: 1, life: LIFE.ALIVE, dropping: false, dropT: 0, hp: 1, maxHp: 0, barrier: 0, armor: 0, dmg: 1,
+    radius: PLAYER_RADIUS, height: PLAYER_HEIGHT, mass: 1, life: LIFE.ALIVE, dropping: false, dropT: 0, hp: 1, maxHp: 0, modeHealth: 1, barrier: 0, armor: 0, dmg: 1,
     stats: { charge: [0, 0, 0, 0] }, hooks: newHooks(), items: new Map(), boosts: new Map(), upgrades: [[], [], [], []], specs: [],
     itemCd: {}, empower: [], auras: [], ramp: new Map(), over: [0, 0, 0, 0], ambush: 0, ambushUntil: 0, stealthEnd: -99,
     cds: [0, 0, 0, 0], charges: [1, 1, 1, 1], lock: 0, lockMul: 1, lockMulT: 0, channel: null, dash: null,

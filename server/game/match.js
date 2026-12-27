@@ -420,7 +420,7 @@ export class Match {
     for (const k in p.rec) stats[k] = Math.round(p.rec[k] * 10) / 10;
     this.onPlayerDone(p.pid, {
       place, total: this.totalTeams, won: this.winner === p.team, kills: p.kills, damage: Math.round(p.damage), level: p.level,
-      seconds: Math.round(p.diedAt || this.time), charId: p.charId, mode: this.mode.id, stats,
+      seconds: Math.round(p.diedAt || this.time), left: p.left, charId: p.charId, mode: this.mode.id, stats,
     });
   }
 

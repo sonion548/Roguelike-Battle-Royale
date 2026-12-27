@@ -168,5 +168,37 @@ test('XP grows with every stage', () => {
   const r = (place, won = false) => xpFor({ mode: 'cup', place, total: 16, won, kills: 0, seconds: 100, level: 3 });
   const list = [r(9), r(5), r(3), r(2), r(1, true)];
   for (let i = 1; i < 5; i++) assert.ok(list[i] > list[i - 1], list.join());
-  assert.equal(xpFor({ mode: 'cup', place: 9, total: 16, won: false, kills: 0, seconds: 5, level: 3 }), 0);
+  assert.equal(xpFor({ mode: 'cup', place: 9, total: 16, won: false, kills: 0, seconds: 5, level: 3, left: true }), 0);
+  assert.ok(xpFor({ mode: 'cup', place: 9, total: 16, won: false, kills: 0, seconds: 5, level: 3 }) > 0, 'a quick honest loss counts');
+});
+
+test('a dead heat in the final is played again with the same cards, and watchers hear the score', () => {
+  const { m, of } = cup('cup', [1]);
+  const me = m.players[0];
+  until(m, () => m.phase === 'fight');
+  kill(m, me);
+  until(m, () => m.fights.length === 1 && m.phase === 'fight', 600);
+  const f = m.fights[0];
+  const [a, b] = f.teams.map((t) => m.teams[t].members[0]);
+  const cards = () => [a, b].map((p) => p.items.size + p.boosts.size + p.level);
+  const before = cards();
+  const { round } = m;
+  const dead = () => {
+    a.damage = a.damageBefore;
+    b.damage = b.damageBefore;
+    kill(m, a);
+    kill(m, b);
+    m.tick();
+  };
+  dead();
+  assert.equal(f.draw, true);
+  assert.deepEqual(m.fights[0].teams.map((t) => m.score[t]), [0, 0]);
+  assert.ok(until(m, () => m.phase === 'fight', 20), 'the fight starts again');
+  assert.equal(m.round, round);
+  assert.deepEqual(cards(), before);
+  assert.ok(a.life === LIFE.ALIVE && b.life === LIFE.ALIVE);
+  dead();
+  assert.ok(f.winner >= 0, 'only once: then chance decides');
+  assert.equal(of(1, 'round').at(-1).finalWins.reduce((x, y) => x + y), 1);
+  assert.equal(of(1, 'round')[0].finalWins.length, 0);
 });

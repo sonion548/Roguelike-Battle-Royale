@@ -51,6 +51,7 @@ export const PROTOCOL_VERSION = 1;
 //    Tournaments (MODES[..].cup) add {stage:'Semi-final', toWin, foeTeam, fights, bracket:[team ids]}: foeTeam -1 = you are out;
 //    fights = still going on in this stage; bracket = the teams of the first stage in order, then those of the second and so
 //    on up to the winner, -1 = not known yet. phase 'wait' = your fight is over, others still fight (you may get offers).
+//    finalWins = rounds won by the two teams of the final, in bracket order; [] before it. `last` can be 'draw' there too.
 //    Also sent whenever a fight ends elsewhere.
 // {t:'target', id, name, charId, scope:'team'|'all', count, index, hp, maxHp, barrier, level, gold, kills, and the
 //    kit fields of ME: cd, cdMax, charges, items, itemCount, upgrades}

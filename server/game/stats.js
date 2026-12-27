@@ -40,7 +40,7 @@ export function recompute(p) {
   for (let i = 0; i < 4; i++) s.charge[i] = Math.round(sum[`charge${i}`]);
   p.dmg = ch.damage * (1 + DMG_PER_LEVEL * l) * (1 + sum.damage);
   p.armor = Math.min(0.7, sum.armor);
-  const max = Math.round(ch.hp * (1 + HP_PER_LEVEL * l) * (1 + sum.hp));
+  const max = Math.round(ch.hp * (1 + HP_PER_LEVEL * l) * (1 + sum.hp) * p.modeHealth);
   const frac = p.maxHp > 0 ? p.hp / p.maxHp : 1;
   p.maxHp = max;
   if (p.life === 0) p.hp = Math.min(max, Math.max(1, frac * max));

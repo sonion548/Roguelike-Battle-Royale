@@ -41,6 +41,7 @@ export function cleanResult(r, { mode, charId, total, duel }) {
     damage: whole(r.damage, 0, 100000000),
     level: whole(r.level, 1, 1000),
     seconds: whole(r.seconds, 0, 86400),
+    left: r.left === true,
     stats,
     duel: { you: whole(duel?.you ?? 0, 0, 100), foe: whole(duel?.foe ?? 0, 0, 100), foeId: duel?.foeId || '', foeNet: duel?.foeNet || '' },
   };
@@ -48,7 +49,7 @@ export function cleanResult(r, { mode, charId, total, duel }) {
 
 export function xpFor(r) {
   if (MODES[r.mode].cup) { // per stage survived; leaving at once is worth nothing
-    if (r.seconds < RULES.minDuelSeconds) return 0;
+    if (r.left && r.seconds < RULES.minDuelSeconds) return 0; // a fight that was fought and lost counts, however short
     const stages = Math.round(Math.log2(r.total / Math.max(1, r.place === 1 ? 1 : (r.place - 1) * 2)));
     return Math.min(700, 30 + 45 * stages + (r.won ? 150 : 0) + 10 * r.kills);
   }
