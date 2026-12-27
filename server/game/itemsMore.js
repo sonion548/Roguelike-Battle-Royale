@@ -204,8 +204,8 @@ function harden(m, p, n) {
   me(m, p, 'living_armour', 'armor', 5, 0.03 * p.itemCd.living * n);
 }
 function angel(m, p) {
-  p.hp = p.maxHp * 0.2;
-  st(m, p, p, 'invuln', 2, 0);
+  p.hp = p.maxHp * 0.15;
+  st(m, p, p, 'invuln', 1.5, 0);
   fx(m, p, 'revive', p, 3);
   return true;
 }
@@ -433,7 +433,7 @@ export const MORE_HOOKS = {
     crit: (m, p, e, n) => rdy(m, p, 'vampire_moth', 0.5) && heal(m, p, 0.015 * n),
   },
   gamblers_knot: {
-    mod: (m, p, u, n) => 0.9 + m.rng.next() * 0.55 * (0.7 + 0.3 * n),
+    mod: (m, p, u, n) => 0.9 + m.rng.next() * 0.45 * (0.7 + 0.3 * n),
   },
   stained_glass: {
     hit: (m, p, e, n) => nth(p, 'stained_glass', 7) && glass(m, p, n),
@@ -464,7 +464,7 @@ export const MORE_HOOKS = {
     ...kb((m, p, e, n) => applyStatus(m, p, 'regen', 3, (p.maxHp * 0.023 * n) / p.dmg, p)),
   },
   tide_table: {
-    second: (m, p, e, n) => Math.floor(m.time / 6) % 2 ? me(m, p, 'tide_table', 'armor', 1.3, 0.18 * n) : me(m, p, 'tide_table', 'power', 1.3, 0.2 * n),
+    second: (m, p, e, n) => Math.floor(m.time / 6) % 2 ? me(m, p, 'tide_table', 'armor', 1.3, 0.14 * n) : me(m, p, 'tide_table', 'power', 1.3, 0.15 * n),
   },
   paper_swallow: {
     guard: (m, p, s, a, n) => p.grounded ? a : a * Math.pow(0.85, n),
@@ -508,7 +508,7 @@ export const MORE_HOOKS = {
     second: (m, p, e, n) => m.time - p.lastHurt > 5 && heal(m, p, 0.006 * n),
   },
   bottled_echo: {
-    cast: (m, p, e, n) => e.slot === 1 && nth(p, 'bottled_echo', 4) && repeatCast(m, p, 1, Math.min(1.2, 0.6 * n), 0.3 + e.spec.P.windup),
+    cast: (m, p, e, n) => e.slot === 1 && nth(p, 'bottled_echo', 3) && repeatCast(m, p, 1, Math.min(1.2, 0.75 * n), 0.3 + e.spec.P.windup),
   },
   woven_shield: {
     hit: (m, p, e, n) => e.slot === 3 && shield(m, p, (e.dealt * 0.2 * n) / p.maxHp, 0.15 * n),
@@ -520,7 +520,7 @@ export const MORE_HOOKS = {
     hit: (m, p, e, n) => dist(p, e.tgt) > 15 && rdy(m, p, 'split_arrowhead', 1) && fly(m, p, 'nail', 0.3 * n, m.nearestHostile(p, e.x, e.y, e.z, 14, [e.tgt]) || e.tgt, 2, e),
   },
   leaky_battery: {
-    cast: (m, p, e, n) => e.slot !== 0 && near(m, p, 9, (u) => sting(m, p, u, 0.5 * n, 'chain'), 3),
+    cast: (m, p, e, n) => e.slot !== 0 && near(m, p, 9, (u) => sting(m, p, u, 0.8 * n, 'chain'), 3),
   },
   hot_potato: {
     hit: (m, p, e, n) => rdy(m, p, 'hot_potato', 10) && later(m, 2, () => bang(m, p, e.tgt, 3.5, 2 * n, 'explode')),
@@ -645,7 +645,7 @@ export const MORE_HOOKS = {
     hit: (m, p, e, n) => (hasStatus(e.tgt, 'chill') || hasStatus(e.tgt, 'root') || hasStatus(e.tgt, 'stun')) && (st(m, p, e.tgt, 'weak', 3, 0.25), st(m, p, e.tgt, 'vuln', 3, 0.12 * n)),
   },
   second_shadow_ring: {
-    crit: (m, p, e, n) => later(m, 0.5, () => sting(m, p, e.tgt, 0.6 * n, 'shadow_burst')),
+    crit: (m, p, e, n) => later(m, 0.5, () => sting(m, p, e.tgt, 0.9 * n, 'shadow_burst')),
   },
   sun_dial: {
     second: (m, p, e, n) => m.time % 12 < 4 && me(m, p, 'sun_dial', 'power', 1.3, 0.45 * n),
@@ -664,7 +664,7 @@ export const MORE_HOOKS = {
     hurt: (m, p, e, n) => p.hp < p.maxHp * 0.3 && rdy(m, p, 'ash_phoenix_feather', 45 / n) && (heal(m, p, 0.25), fx(m, p, 'fire_burst', p, 7), near(m, p, 7, (u) => st(m, p, u, 'burn', 3, 0.4), 12)),
   },
   crown_of_thorns: {
-    hurt: (m, p, e, n) => !e.dot && e.tgt && rdy(m, p, 'crown_thorns' + e.tgt.id, 1) && sting(m, p, e.tgt, 0.7 * n, 'tracer'),
+    hurt: (m, p, e, n) => !e.dot && e.tgt && rdy(m, p, 'crown_thorns' + e.tgt.id, 1) && sting(m, p, e.tgt, 0.55 * n, 'tracer'),
   },
   ravenous_purse: {
     ...kb((m, p, e, n) => (p.itemCd.purse = Math.min(20, (p.itemCd.purse || 0) + 1))),
@@ -677,7 +677,7 @@ export const MORE_HOOKS = {
     second: (m, p, e, n) => rdy(m, p, 'lighthouse_lens', 7) && far(m, p, 45, (u) => (sting(m, p, u, 2 * n, 'beam'), st(m, p, u, 'vuln', 4, 0.15))),
   },
   matched_pistols: {
-    hit: (m, p, e, n) => e.slot === 1 && e.tgt.hp < e.tgt.maxHp / 2 && rdy(m, p, 'matched_pistols', 1) && m.rng.chance(Math.min(0.9, 0.5 * n)) && back(m, p, 1, 1),
+    hit: (m, p, e, n) => e.slot === 1 && e.tgt.hp < e.tgt.maxHp * 0.7 && rdy(m, p, 'matched_pistols', 1) && m.rng.chance(Math.min(0.9, 0.5 * n)) && back(m, p, 1, 1),
   },
   titans_knuckle: {
     hit: (m, p, e, n) => nth(p, 'titans_knuckle', 6) && (sting(m, p, e.tgt, 1.5 * n, 'slam'), knock(m, e.tgt, p.x, p.z, 13)),
@@ -736,7 +736,7 @@ export const MORE_HOOKS = {
     second: (m, p, e, n) => near(m, p, 16, (u) => sting(m, p, u, 0.7 * n, 'chain'), 3),
   },
   colossus_heart: {
-    hit: (m, p, e, n) => e.proc > 0.2 && sting(m, p, e.tgt, ((p.maxHp * 0.015) / p.dmg) * n),
+    hit: (m, p, e, n) => e.proc > 0.2 && sting(m, p, e.tgt, ((p.maxHp * 0.01) / p.dmg) * n),
   },
   last_star: {
     second: (m, p, e, n) => rdy(m, p, 'last_star', 15) && big(m, p, 40, (u) => (fx(m, p, 'telegraph', u, 6), later(m, 1, () => bang(m, p, u, 6, 6 * n, 'fire_burst')))) || 0,
@@ -807,7 +807,7 @@ export const MORE_HOOKS = {
     hit: (m, p, e, n) => luck(m, e, 0.3 * n) && prism(m, p, e.tgt),
   },
   hydra_tooth: {
-    ...kb((m, p, e, n) => fly(m, p, 'rocket', 1.1 * n, null, 6, e)),
+    ...kb((m, p, e, n) => fly(m, p, 'rocket', 0.75 * n, null, 6, e)),
   },
   iron_maiden: {
     hurt: (m, p, e, n) => e.dealt > 0 && later(m, 0, () => near(m, p, 7, (u) => sting(m, p, u, Math.min(2, (0.5 * e.dealt) / p.dmg) * n), 8)),
@@ -842,7 +842,7 @@ export const MORE_HOOKS = {
     second: (m, p, e, n) => rdy(m, p, 'mirror_seed', 25) && mirrorSeed(m, p),
   },
   queens_gambit: {
-    mod: (m, p, u, n) => p.hp < p.maxHp / 2 ? 1 + 0.4 * n : 1,
-    guard: (m, p, s, a, n) => p.hp >= p.maxHp / 2 ? a * Math.pow(0.75, n) : a,
+    mod: (m, p, u, n) => p.hp < p.maxHp / 2 ? 1 + 0.35 * n : 1,
+    guard: (m, p, s, a, n) => p.hp >= p.maxHp / 2 ? a * Math.pow(0.8, n) : a,
   },
 };

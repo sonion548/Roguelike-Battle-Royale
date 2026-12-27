@@ -311,7 +311,9 @@ namespace Game
         {
             var look = Vector3.ProjectOnPlane(_eye.forward, Vector3.up);
             if (look.sqrMagnitude < 0.01f) look = _eye.up;
-            _flames.Show(_plate, foot, Quaternion.LookRotation(look), high * 0.7f, high, Color.white, 0.5f);
+            high *= Random.Range(0.75f, 1.25f);
+            if (Random.value < 0.5f) look = -look; // the other side of the plate: mirrored
+            _flames.Show(_plate, foot + Vector3.down * high * 0.1f, Quaternion.LookRotation(look), high * 0.7f, high, Color.white, 0.5f);
         }
 
         // A finishing blow: two cuts crossed over the victim, always facing the player.
@@ -400,7 +402,9 @@ namespace Game
                 }
                 return;
             }
-            Tether(from, to, Mathf.Clamp(Mathf.RoundToInt(line.magnitude / 2.5f), 2, 3), c);
+            Vector3 a = from - _eye.position, b = to - _eye.position;
+            float seen = Vector3.Angle(a, b) * Mathf.Deg2Rad * (a.magnitude + b.magnitude) * 0.5f; // how long the cord looks, in metres
+            Tether(from, to, Mathf.Clamp(Mathf.FloorToInt(seen / 1.6f), 1, 4), c); // never so many that the heads cover each other
             for (int i = 0; i < 3; i++) // puffs of dust where it is torn loose
                 _puffs.Show(_card, Ground(from) + Quaternion.Euler(0f, 60f + i * 120f, 0f) * Vector3.forward * 0.55f + Vector3.up * 0.2f, _eye.rotation, 0.3f, 0.75f, new Color(0.80f, 0.68f, 0.48f), 0.5f);
         }
@@ -411,7 +415,8 @@ namespace Game
             var bright = Color.Lerp(c, Color.white, 0.55f);
             _beams.Show(from, to, Color.Lerp(c, Color.black, 0.3f), 1.2f, 0.5f, 0f, 0.25f, true);
             _beams.Show(from, to, Color.Lerp(c, Color.white, 0.15f), 0.8f, 0.48f, 0f, 0.25f, true);
-            _beams.Show(from, to, bright, 0.24f, 0.36f, 0f, 0.25f, true);
+            _beams.Show(from, to, Color.Lerp(c, Color.white, 0.15f), 0.6f, 0.48f, 0f, 0.25f, true); // (twice, so that it is not see-through)
+            _beams.Show(from, to, bright, 0.24f, 0.42f, 0f, 0.25f, true);
             for (int i = 0; i < heads; i++)
             {
                 float s = (i + 0.3f) / heads, near = Mathf.Max(1f, Vector3.Distance(_eye.position, from)), far = Mathf.Max(1f, Vector3.Distance(_eye.position, to));

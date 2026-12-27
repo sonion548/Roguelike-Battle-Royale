@@ -70,11 +70,11 @@ Shader "Game/Fx"
                     // Ground on fire: clear at both sides and at the front, torn in between.
                     float side = min(i.uv.x, 1.0 - i.uv.x) * i.uv.y * 2.0, front = 1.0 - i.uv.y;
                     half n = GameNoise(i.positionWS.xz * 2.2) * 0.6 + GameNoise(i.positionWS.xz * 5.3) * 0.4;
-                    half rim = max(smoothstep(0.015 + 0.07 * n * n, 0.05 * n * n, side), smoothstep(0.02 + 0.22 * n * n, 0.16 * n * n, front)) * smoothstep(0.05, 0.3, i.uv.y);
+                    half rim = max(smoothstep(0.085 + 0.05 * n, 0.065 + 0.05 * n, side), smoothstep(0.07 + 0.07 * n, 0.05 + 0.07 * n, front)) * smoothstep(0.05, 0.2, i.uv.y);
                     half hot = smoothstep(0.35, 0.65, n + 0.35 * i.uv.y - 0.15);
-                    half3 rgb = lerp(half3(0.62, 0.10, 0.02), half3(1.0, 0.40, 0.04), hot);
-                    rgb = lerp(rgb, lerp(half3(1.0, 0.45, 0.05), half3(1.0, 0.74, 0.16), hot), rim);
-                    return half4(rgb * _Boost, i.color.a * max(rim * 0.95, smoothstep(0.0, 0.3, i.uv.y) * (0.45 + 0.35 * hot)));
+                    half3 rgb = lerp(half3(0.26, 0.04, 0.01), half3(0.85, 0.24, 0.02), hot);
+                    rgb = lerp(rgb, half3(1.0, 0.56, 0.04), rim);
+                    return half4(rgb * _Boost, saturate(i.color.a * 2.0) * max(rim, smoothstep(0.0, 0.3, i.uv.y) * 0.72));
                 }
                 else if (_Shape > 8.5)
                 {

@@ -1,0 +1,134 @@
+{
+  "batch": "beastcaller",
+  "round": 32,
+  "items": [
+    {
+      "id": "icon/beastcaller_burrow",
+      "type": "ui",
+      "criteria": {
+        "clarity": 7.5,
+        "hierarchy": 8.5,
+        "style": 8,
+        "states": 8.5,
+        "accessibility": 8
+      },
+      "benchmark": "Ability glyphs of well-reviewed hero games: the verb is legible at 24-32 px, not only the animal.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic32/abilities.png",
+        "downscaled by the critic to 24, 32, 48 and 90 px"
+      ],
+      "good": "Large digging claws, solid two-tone mass and the same weight as the other glyphs in the row.",
+      "improve": [
+        "Show the digging: add a broken earth line or a mound with two or three clods where the body leaves the ground; now the lower edge just stops and nothing says \"burrow\".",
+        "The smooth dome with two round eyes and an open oval reads as a surprised ghost or seal at 24-32 px: make the eyes about half as large and turn the snout into a solid pointed nose that sticks out.",
+        "Merge the four thin claw slits per paw into three wide ones, they blur below 32 px."
+      ]
+    },
+    {
+      "id": "effect/cone_fire",
+      "type": "effect",
+      "criteria": {
+        "impact": 8,
+        "readability": 7.5,
+        "style": 7.5,
+        "performance": 8.5
+      },
+      "benchmark": "Flame cones of stylised hero games: one continuous mass of fire with a clear outer edge and varied tongues.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic32/fx/cone_fire_18.png",
+        "unity/Assets/Scripts/Fx/FxPlayer.cs Cone",
+        "unity/Assets/Shaders/Fx.shader shapes 8 and 10"
+      ],
+      "good": "Hard-stepped flames fit the low-poly world, stand out against grass, grow with distance and the burning ground uses the true arc and range.",
+      "improve": [
+        "The edge of the danger area cannot be seen: the burning ground is a pale orange haze between the tufts. Make its two sides and front a solid bright rim at least 0.25 m wide and the inside a darker red-orange.",
+        "The tufts are the same three-tongue cut-out repeated in rows with straight, floating feet: vary width and height by about 40%, mirror half of them, and sink or fray the feet into the ground fire.",
+        "Join the caster to the fire: the first third of the cone is almost empty, add a bright narrow root at the hand."
+      ]
+    },
+    {
+      "id": "effect/pull",
+      "type": "effect",
+      "criteria": {
+        "impact": 8,
+        "readability": 8,
+        "style": 8,
+        "performance": 9
+      },
+      "benchmark": "Hook and pull effects of hero games: a clearly visible line with direction marks strung evenly along it.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic32/fx/pull_18.png (debug still, reversed direction)",
+        "unity/Assets/Scripts/Fx/FxPlayer.cs Haul, Tether"
+      ],
+      "good": "Big two-tone arrowheads give the direction at a glance, violet is free in this landscape, dust marks where the target is torn loose.",
+      "improve": [
+        "The arrowheads overlap each other and form one jagged clump: scale them with the spacing on screen so that at least half a head of cord stays free between two.",
+        "The cord is practically invisible behind the heads: keep it opaque with a dark rim for the first 0.3 s, about 0.35 m wide, so that caster and target are visibly tied together."
+      ]
+    },
+    {
+      "id": "effect/heal",
+      "type": "effect",
+      "criteria": {
+        "impact": 8,
+        "readability": 9,
+        "style": 8.5,
+        "performance": 9
+      },
+      "benchmark": "Healing feedback of hero games: recognised in a fight without reading.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic32/fx/heal_18.png",
+        "unity/Assets/Scripts/Fx/FxPlayer.cs Aura"
+      ],
+      "good": "Mint plus signs with a dark rim read instantly on grass and on the red cape; the soft ring anchors them to the body.",
+      "improve": [
+        "Add one short bright flash or a rising column of light on the body in the first 0.15 s, so that a heal has a moment of arrival.",
+        "Vary the sizes more (one large, three small) instead of four nearly equal signs."
+      ]
+    },
+    {
+      "id": "effect/buff",
+      "type": "effect",
+      "criteria": {
+        "impact": 8.5,
+        "readability": 8.5,
+        "style": 8.5,
+        "performance": 9
+      },
+      "benchmark": "Power-up feedback of hero games.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic32/fx/buff_18.png",
+        "unity/Assets/Scripts/Fx/FxPlayer.cs Aura"
+      ],
+      "good": "Double chevrons in gold with a brown rim say \"stronger\" clearly and differ from the heal by shape as well as colour.",
+      "improve": [
+        "The sign in front of the back lies on the gold emblem of the cape and is lost there: move the inner two signs outward beside the shoulders.",
+        "Give it an accent of its own, such as a quick upward streak behind each chevron, so that it is more than the heal with another sign."
+      ]
+    },
+    {
+      "id": "ui/item-charge",
+      "type": "ui",
+      "criteria": {
+        "clarity": 8.5,
+        "hierarchy": 8.5,
+        "style": 8.5,
+        "states": 9,
+        "accessibility": 8.5
+      },
+      "benchmark": "Item cooldown display of leading roguelikes: a glance tells what is ready.",
+      "evidence": [
+        "/tmp/claude-0/s/089238629380/scratchpad/critic32/item_charge.png",
+        "/tmp/claude-0/s/089238629380/scratchpad/critic32/item_charge_full.png",
+        "server/game/itemCharge.js",
+        "ItemStrip in unity/Assets/Scripts/UI/HudParts.cs",
+        "node --test test/sim-items.test.mjs (passes)"
+      ],
+      "good": "Counting (gold, bright icon) and recharging (pale, dimmed icon) differ by two signals; the bar has a dark bed that holds on sand, grass and red; nothing is shown for items without a timer.",
+      "improve": [
+        "An empty count is only a black strip, the same as no information: mark the goal with thin notches when it is 8 or less.",
+        "The bar is about 4 px high at 800 x 450: raise it from 9 to 11 px in the layout."
+      ]
+    }
+  ]
+}
