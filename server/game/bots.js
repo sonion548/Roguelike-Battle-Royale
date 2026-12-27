@@ -276,6 +276,10 @@ export class BotBrain {
         else if (!u.camp || u.camp.id !== camp) continue;
         v += (1 - u.hp / u.maxHp) * 8;
         if (u === this.prey.u) v += 5;
+      } else if (u.isBeast) {
+        // a Beastcaller's animal: worth a shot once it comes for us, but its caller is the better answer
+        if (d > 18 || !u.prey || u.prey.team !== p.team) continue;
+        v += u.prey === p ? 8 : 3;
       } else if (u.isDeploy) {
         if (d > 18 || !(u.P.attack || (u.P.aura && u.P.aura.heal))) continue;
         v -= 4;

@@ -1,0 +1,24 @@
+// The Beastcaller's animals. Design: docs/design/beastcaller.md. What they do on the field: server/game/beasts.js.
+//   role     'attack' (left mouse) | 'guard' (right mouse) | 'mount' (third ability)
+//   hp       share of the caller's maximum health; it grows with his level and items
+//   speed    metres a second while hunting; at his heel they keep up with him
+//   attack   { dmg, every, reach, proc, knock }: dmg = share of HIS base damage, every = seconds between two bites, reach = metres
+//            between the bodies, proc = share of his items' chances. Any other parameter of a hit works too (see COMMON in abilities.js)
+export const BEAST_RULES = {
+  most: { attack: 4, guard: 1, mount: 1 }, // on the field at once; whoever is recruited beyond that takes over when one falls
+  back: 12, // seconds until a fallen beast returns
+  leash: 35, // metres from him
+  guard: 7, // at his heel they go for enemies this near to him
+  hold: 9, // where they were sent they go for enemies this near
+  stay: 5, // seconds they wait where they were sent once nobody is left there
+  heal: 0.04, // of their health per second, after 6 s without a scratch
+  all: 0.35, // seconds of holding the button until all of them are sent
+};
+
+export const BEASTS = {
+  scrub_hound: {
+    id: 'scrub_hound', name: 'Scrub Hound', role: 'attack', desc: 'Lean and quick. Bites twice a second.',
+    hp: 0.45, speed: 10.6, radius: 0.45, height: 1.0, mass: 0.8,
+    attack: { dmg: 0.6, every: 0.5, reach: 0.9, proc: 0.4 },
+  },
+};

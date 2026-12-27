@@ -4,6 +4,9 @@ export const CHAR_IDS = ['warden', 'kestrel', 'cinder', 'rivet', 'nyx', 'maren',
 
 export const MONSTER_IDS = ['gloop', 'stalker', 'spitter', 'wisp', 'golem', 'warlord'];
 
+// The Beastcaller's animals, see beasts.js.
+export const BEAST_IDS = ['scrub_hound'];
+
 // Looks of flying things (`projectile` in ability params).
 export const PROJECTILE_IDS = [
   'arrow', 'heavy_arrow', 'firebolt', 'fireball', 'ember', 'meteor', 'hammer', 'shockwave', 'rock',

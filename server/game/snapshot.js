@@ -12,7 +12,7 @@ import { openProgress } from './interact.js';
 import { canMove, currentSpeed } from './players.js';
 import { CARD_IDS } from '../../shared/data/ids.js';
 
-const VIEW = { player: 190, monster: 130, projectile: 150, zone: 140, deploy: 130, pickup: 90 };
+const VIEW = { player: 190, monster: 130, beast: 130, projectile: 150, zone: 140, deploy: 130, pickup: 90 };
 const NEAR = 75;
 const REFRESH_TICKS = 40;
 const MAX_EVENTS = 72;
@@ -70,6 +70,12 @@ function packMonster(m, u) {
   pack(u, m.tickNo, KIND.MONSTER, u.defIdx, u.x, u.y, u.z, u.yaw, 0, u.dead ? 0 : u.hp, u.maxHp, u.barrier, -1, statusFlags(u) | (u.guarded ? FLAG.GUARD : 0), anim, u.animSeq, u.size);
 }
 
+function packBeast(m, b) {
+  const moving = b.vx * b.vx + b.vz * b.vz > 0.5;
+  const anim = b.dead ? 10 : b.animT > 0 ? b.anim : !b.grounded ? 2 : moving ? 1 : 0;
+  pack(b, m.tickNo, KIND.BEAST, b.defIdx, b.x, b.y, b.z, b.yaw, 0, b.dead ? 0 : b.hp, b.maxHp, b.barrier, b.team, statusFlags(b), anim, b.animSeq, 1);
+}
+
 export function buildSnapshot(m, p) {
   const tick = m.tickNo;
   const v = m.viewOf(p);
@@ -125,6 +131,12 @@ export function buildSnapshot(m, p) {
     if (d2 < 0) continue;
     u.seen = m.time;
     if (u.pkT !== tick) packMonster(m, u);
+    add(u, d2);
+  }
+  for (const u of m.beasts) {
+    const d2 = near(u, VIEW.beast);
+    if (d2 < 0) continue;
+    if (u.pkT !== tick) packBeast(m, u);
     add(u, d2);
   }
   for (const u of m.projectiles) {

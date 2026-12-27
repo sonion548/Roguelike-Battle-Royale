@@ -15,10 +15,12 @@ export const PROTOCOL_VERSION = 1;
 //                                                     (leader only). Two in a party may queue for 'duel': they fight
 //                                                     each other.
 // {t:'input', seq, x,y,z, vx,vy,vz, yaw,pitch, btn, ax,ay,az}   20/s; btn = BTN bitmask, a* = aim point. BTN.RELOAD
-//                                                     (32) shuffles Blackjack's deck early; it counts when pressed
+//                                                     (32) shuffles Blackjack's deck early and calls a Beastcaller's beasts back; it counts when pressed
 // {t:'moveAck', id}                                   client applied forced move `id` (see 'move')
 // {t:'pick', offerId, index, over}                    choose a card from an offer; over = index into its `over`, 0 if empty
 // {t:'ping', c}
+// {t:'light', i, stay}                                Beastcaller: beast i of `pack` is the next one a click commands; stay = the
+//                                                     light does not move on by itself after a click
 // {t:'spectate', dir}                                 -1 | 1, once dead
 // {t:'leave'}
 
@@ -83,6 +85,11 @@ export const PROTOCOL_VERSION = 1;
 //    reels    0 bomb, 1 heart, 2 bolt, 3 crown, 4 star, -1 still spinning; [] before the first spin
 //    rolling  Rolling Jackpot: bonus of the next spin
 //    stand, standCards, limit   Hit or Stand: total and cards of the running hand (0 = none), and 21 (High Roller: more)
+// {t:'pack', beasts:[beast ids], units:[entity ids], hp:[n], maxHp:[n], orders:[n], back:[n], light, stay (bool)}
+//    only to a Beastcaller, whenever something in it changes and after a reconnect: every beast he owns, in the order of the row.
+//    units    0 = not on the field: fallen (back = seconds until it returns) or waiting for a free place (back 0)
+//    orders   0 = at his heel, 1 = sent to a place, 2 = sent at an enemy
+//    light    place in the row of the beast the next click commands, -1 = none can be sent
 // {t:'fallen', by, charId, hp, maxHp, what:[names], dmg:[numbers]}: a player put you out; what = what hurt you most in this
 //    fight, up to 3 of that player's abilities ('items and devices' for the rest); hp = what they had left
 // {t:'result', matchId, place, total, won, kills, damage, level, seconds, xp, unlocked:[names], masteryWins}
@@ -111,6 +118,7 @@ export const CLOSE_FINAL = [CLOSE.REPLACED, CLOSE.AUTH, CLOSE.VERSION];
 // one of a choice: taking it removes the other.
 // Playing cards (projectiles card_*): BARRIER = tier of the card, 0-4, 5 = golden. ANIM = which card: its position in CARD_IDS + 1,
 //    0 = a plain card of that suit.
+// Beasts (KIND.BEAST): DEF indexes BEAST_IDS, TEAM = their caller's team, SIZE = scale. ANIM and FLAGS as for monsters.
 // Players: SIZE = the card that lies face up on Blackjack's deck, position in CARD_IDS + 1, + GOLD_CARD if it is golden; 0 = none
 //    (empty, shuffling, down) and for everybody else. Everyone who sees him sees it; what comes after it is never sent.
 export const SNAP = {

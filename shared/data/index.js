@@ -13,6 +13,7 @@ export * from './ids.js';
 export * from './items.js';
 export * from './boosts.js';
 export * from './monsters.js';
+export * from './beasts.js';
 export * from './achievements.js';
 
 export const CHARACTERS = { warden, kestrel, cinder, rivet, nyx, maren, blackjack };

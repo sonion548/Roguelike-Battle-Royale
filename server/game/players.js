@@ -4,6 +4,7 @@ import { addImpulse, makeMoveState, stepMove } from '../../shared/movement.js';
 import { ABILITIES, CHAR_IDS, MATCH_STATS, sanitizeLoadout } from '../../shared/data/index.js';
 import { rebuildSpecs } from './abilities.js';
 import { initStatuses, speedMul, M_ROOT } from './combat.js';
+import { newPack } from './beasts.js';
 import { newDeck } from './deck.js';
 import { newHooks } from './items.js';
 import { recompute } from './stats.js';
@@ -26,7 +27,7 @@ export function createPlayer(m, id, info, team) {
     // `input` is what drives the character. Humans: written from their messages. Bots: written by their brain.
     //   mx, mz desired direction (bots), jump (bots), btn BTN bitmask, ax/ay/az aim point, yaw, pitch
     input: { seq: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, btn: 0, ax: 0, ay: 0, az: 10, mx: 0, mz: 0, jump: false },
-    btnLatch: 0, fresh: false, rvx: 0, rvz: 0, ack: 0, deck: null, luck: null,
+    btnLatch: 0, fresh: false, rvx: 0, rvz: 0, ack: 0, deck: null, luck: null, pack: null,
     moveSeq: 0, ackedMove: 0, tpId: 0, budget: 0, room: 0, extra: 0, extraT: 0, shoves: [], flung: 0, flungT: -1, flungAt: -99, air: 0, lift: 0, sent: [], trips: [], rate: 0, rateT: 0, stillT: -1, rootId: 0, rootAt: -99, inputT: 0,
     baseY: 1e9, baseV: 0, climb: 0, airT: 0, airJumped: 0, liftY: -1e9, liftT: 0, noAirT: 0, push: null, rejects: 0,
     offer: null, offerQueue: [], viewId: 0, known: new Map(), wasJump: false, stamp: 0,
@@ -37,6 +38,7 @@ export function createPlayer(m, id, info, team) {
   recompute(p);
   p.hp = p.maxHp;
   newDeck(m, p);
+  newPack(p);
   return p;
 }
 

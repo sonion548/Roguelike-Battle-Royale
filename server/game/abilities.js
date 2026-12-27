@@ -267,6 +267,7 @@ import { ANIM } from '../../shared/protocol.js';
 import { MUZZLE_HEIGHT, EYE_HEIGHT, BTN, LIFE, clamp } from '../../shared/constants.js';
 import { PROJECTILE_IDS, ZONE_IDS, DEPLOY_IDS, FX_IDS } from '../../shared/data/ids.js';
 import { STATUS_IDS, applyStatus, countMulti, force, hit, payToll, healUnit, addBarrier, knock, pullTo, cullUnit, isHostile, hadStatus, hasStatus, stacksLeft, clearStatus, cleanse, statusPower, M_STUN, M_ROOT, M_STEALTH } from './combat.js';
+import { recall } from './beasts.js';
 import { expireDeploy, spawnProjectile, spawnZone, spawnDeploy } from './entities.js';
 import { addMarks, auraTick, behindSpot, burningNear, dragTo, endAura, flatHit, isBehind, marksOn, mayTick, pushLength, shove, stripBarrier, takeMarks, updateAttached, wallNear } from './mechanics.js';
 import { revive } from './interact.js';
@@ -606,6 +607,7 @@ export function handleCasting(m, p, btn) {
   }
   if (p.channel && !(btn & BTNS[p.channel.c.slot])) p.channel.left = 0;
   if (fresh & BTN.RELOAD && p.deck && p.life === LIFE.ALIVE && !p.dropping && !(p.sm & M_STUN)) startReload(m, p);
+  if (fresh & BTN.RELOAD && p.pack && p.life === LIFE.ALIVE && !p.dropping && !(p.sm & M_STUN)) recall(m, p);
   if (p.life !== LIFE.ALIVE || p.dropping || p.sm & M_STUN) return;
   // A quick second tap for a follow-up, made while the first use still locked the player: comes as soon as it can.
   const early = p.early && p.early.until >= m.time ? p.early.slot : -1;

@@ -26,6 +26,7 @@ import { generateWorld } from '../../shared/worldgen.js';
 import { addImpulse, startDash } from '../../shared/movement.js';
 import { DEPLOY_IDS, ITEMS, MONSTER_SCALING } from '../../shared/data/index.js';
 import { handleCasting, runEffects, tickCooldowns, updateAuras, updateChannel, updateDash } from './abilities.js';
+import { chooseBeast, clearBeasts, dropPack, sendPack, updateBeasts } from './beasts.js';
 import { BotBrain } from './bots.js';
 import { clearStatus, clearStatuses, isHostile, tickStatuses, M_STEALTH } from './combat.js';
 import { sendDeck, tickDeck } from './deck.js';
@@ -81,6 +82,7 @@ export class Match {
     this.hookDepth = 0;
     this.players = [];
     this.monsters = [];
+    this.beasts = [];
     this.projectiles = [];
     this.projPool = [];
     this.zones = [];
@@ -228,6 +230,7 @@ export class Match {
     } else if (!this.mode.br) sendRound(this, p);
     sendOffer(this, p);
     if (p.deck) p.deck.sent = p.deck.sentDeck = ''; // both messages again
+    if (p.pack) p.pack.sent = '';
     return true;
   }
 
@@ -267,6 +270,7 @@ export class Match {
     this.byPid.set(bot.pid, p);
     this.byId.set(p.id, p);
     for (const u of this.monsters) if (u.target === bot) u.target = p;
+    dropPack(bot);
     for (const d of this.deploys) if (d.owner === bot) d.dead = true;
     for (const z of this.zones) if (z.c.p === bot) z.dead = true;
     for (const q of this.projectiles) if (q.c.p === bot || q.target === bot) q.dead = true;
@@ -286,6 +290,7 @@ export class Match {
     this.rebuildHash();
     for (const p of this.players) this.updatePlayer(p, DT);
     updateMonsters(this, DT);
+    updateBeasts(this, DT);
     updateProjectiles(this, DT);
     updateZones(this, DT);
     updateDeploys(this, DT);
@@ -307,6 +312,7 @@ export class Match {
         if (!p.human || p.left) continue;
         this.sendTo(p, buildSnapshot(this, p));
         if (p.deck) sendDeck(this, p);
+        if (p.pack) sendPack(this, p);
         if (p.life === LIFE.DEAD && this.tickNo % 4 === 0) {
           const t = targetMsg(this, p);
           if (t) this.sendTo(p, t);
@@ -456,6 +462,9 @@ export class Match {
         break;
       case 'pick':
         pick(this, p, msg.offerId, msg.index, msg.over);
+        break;
+      case 'light':
+        chooseBeast(p, msg.i, !!msg.stay);
         break;
       case 'spectate':
         if (p.life === LIFE.DEAD && (msg.dir === 1 || msg.dir === -1)) this.cycleView(p, msg.dir);
@@ -808,6 +817,7 @@ export class Match {
     this.zones.length = 0;
     this.deploys.length = 0;
     this.pickups.length = 0;
+    clearBeasts(this);
   }
 
   // ---- services for the other modules --------------------------------------------------------
@@ -834,6 +844,7 @@ export class Match {
     h.clear();
     for (const p of this.players) if (p.life !== LIFE.DEAD) h.add(p);
     for (const u of this.monsters) if (!u.dead) h.add(u);
+    for (const b of this.beasts) if (!b.dead) h.add(b);
     for (const d of this.deploys) if (!d.dead && !d.trap) h.add(d);
   }
   query(x, z, r, buf) {

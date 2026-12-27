@@ -66,7 +66,7 @@ const isAngry = (m, u) => m.time < (u.camp ? u.camp.angryT : u.angryT);
 // Something hurt this monster: it and its camp fight back.
 function alert(m, src) {
   const who = src.isDeploy ? src.owner : src;
-  if (!who.isPlayer || this.state === RETURN) return;
+  if (!(who.isPlayer || who.isBeast) || this.state === RETURN) return;
   if (Math.hypot(who.x - this.x, who.z - this.z) > CAMP_RULES.angryAt) {
     const until = m.time + CAMP_RULES.angry;
     this.angryT = until;

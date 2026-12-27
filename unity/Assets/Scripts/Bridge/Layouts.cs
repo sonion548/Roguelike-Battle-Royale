@@ -76,7 +76,7 @@ namespace Game
 
     public static class Kind
     {
-        public const int Player = 0, Monster = 1, Projectile = 2, Zone = 3, Deploy = 4, Pickup = 5;
+        public const int Player = 0, Monster = 1, Projectile = 2, Zone = 3, Deploy = 4, Pickup = 5, Beast = 6;
     }
 
     public static class Flag

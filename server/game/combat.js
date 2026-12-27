@@ -3,6 +3,7 @@ import { FLAG } from '../../shared/protocol.js';
 import { LIFE } from '../../shared/constants.js';
 import { addImpulse } from '../../shared/movement.js';
 import { runEffects } from './abilities.js';
+import { beastFell, beastHurt } from './beasts.js';
 import { runCalmHooks, runHooks } from './items.js';
 import { disturb } from './interact.js';
 import { afterHit, auraHurt, auraSave, extraMul, isBehind, shareOath } from './mechanics.js';
@@ -357,7 +358,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
     amount *= 1 + statusPower(u, 'vuln');
     const armor = Math.min(0.7, (u.armor || 0) + statusPower(u, 'armor'));
     amount *= 1 - armor;
-    if (u.isMonster && src) amount *= u.guard(m, src);
+    if (u.isMonster && src) amount *= u.guard(m, deploy && deploy.isBeast ? deploy : src); // a beast is where its bite is
     if (u.oath && src && !dot) amount = shareOath(m, u, src, amount);
     if (u.isPlayer && u.life === LIFE.ALIVE && !dot) {
       const g = u.hooks.guard;
@@ -382,7 +383,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   }
   u.hp -= left;
   const dealt = Math.min(amount, amount - left + before);
-  if (u.human) noteHurt(m, u, src, deploy || slot === undefined ? -1 : slot, dealt);
+  if (u.human) noteHurt(m, u, src, (deploy && !deploy.isBeast) || slot === undefined ? -1 : slot, dealt);
   u.lastHurt = m.time;
   if (u.isPlayer) {
     m.stats(u, 'damageTaken', dealt);
@@ -396,9 +397,9 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
       src.damage += dealt;
       u.hitters.set(src.id, m.time);
       u.lastHitBy = src;
-      u.lastHitSlot = deploy ? 4 : slot;
+      u.lastHitSlot = deploy && !deploy.isBeast ? 4 : slot;
       u.lastHitT = m.time;
-    } else m.stats(src, 'monsterDamage', dealt);
+    } else if (!u.isBeast) m.stats(src, 'monsterDamage', dealt);
     if (u.dmgBy) {
       // big monsters remember who did the work
       let q = u.dmgBy.get(src.id);
@@ -411,10 +412,12 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   }
   if (u.isPlayer) u.lastFight = m.time;
   m.hitEvent(src, u, dealt, crit ? 'crit' : dot ? 'dot' : '', x, y, z);
-  if (u.isMonster && src) u.alert(m, src);
+  if (u.isMonster && src) u.alert(m, deploy && deploy.isBeast && !deploy.dead ? deploy : src);
+  if (u.pack || u.isBeast) beastHurt(m, u, src);
   if (u.hp <= 0) {
     if (u.isMonster) m.killMonster(u, src, slot, depth, deploy);
     else if (u.isDeploy) m.destroyDeploy(u, src);
+    else if (u.isBeast) beastFell(m, u, src);
     else if (u.life === LIFE.ALIVE && (auraSave(m, u) || cheatDeath(m, u))) return dealt; // a buff with `saves` ended instead, or the Ace of Hearts
     else if (m.settling) {
       // Everyone who falls in the same tick falls together, after all of them have acted: see Match.settleFalls
