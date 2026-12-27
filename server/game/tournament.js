@@ -10,6 +10,7 @@ import { recompute } from './stats.js';
 import { newStorm, stepStorm, stormMsg } from './storm.js';
 
 const PICK_TIME = 32; // three choices
+const FIRST_PICK_TIME = 45; // everything is new, and nobody waits longer than the slowest
 const COUNTDOWN = 3;
 const END_TIME = 4;
 const FINAL_WINS = 2;
@@ -82,16 +83,17 @@ function beginRound(m, again = false) {
     }));
   }
   if (!again) for (const p of m.players) p.drafted = 0;
+  const time = m.stage ? PICK_TIME : FIRST_PICK_TIME;
   // Whatever is still open now has to be chosen before the countdown.
   for (const p of m.players) {
-    for (const q of p.offerQueue) q.deadline = m.time + PICK_TIME;
+    for (const q of p.offerQueue) q.deadline = m.time + time;
     if (!p.offer) continue;
-    p.offer.deadline = m.time + PICK_TIME;
+    p.offer.deadline = m.time + time;
     sendOffer(m, p);
   }
   m.aliveCount = m.players.filter((p) => p.life === LIFE.ALIVE).length;
   m.teamsLeft = m.fights.length * 2;
-  setPhase(m, 'pick', PICK_TIME);
+  setPhase(m, 'pick', time);
   sendStorms(m);
 }
 

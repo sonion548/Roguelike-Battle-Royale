@@ -41,7 +41,8 @@ namespace Game
         public void Tick(float dt)
         {
             var you = _run.You;
-            bool downed = _run.Alive && you != null && you.Has(Flag.Downed);
+            bool over = _run.Context.Mode.cup && _run.Round != null && (_run.Round.phase == "wait" || _run.Round.phase == "end");
+            bool downed = !over && _run.Alive && you != null && you.Has(Flag.Downed);
             var chest = _run.NearChest;
             bool any = downed || _run.NearDowned != null || _run.NearPickup != null || chest != null;
             _root.Show(any && (_run.Offer == null || downed));

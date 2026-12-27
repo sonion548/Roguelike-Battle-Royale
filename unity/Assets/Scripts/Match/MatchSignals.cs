@@ -20,6 +20,7 @@ namespace Game
         public Action<RoundMsg> Round;
         public Action<ResultMsg> Result;
         public Action<string> Decided;                    // you were out already, and now this player or team has won
+        public Action<string> Fallen;                     // who put you out, and with what
         public Action<BuildMsg> Build;                    // of the player on screen: you, or the one you watch
         public Action<int> NeedGold;                      // you are this much short for a chest
         public Action<float> Interrupted;                 // your revive or chest stands still for this long

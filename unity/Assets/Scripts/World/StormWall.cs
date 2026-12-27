@@ -23,6 +23,9 @@ namespace Game
         public int Phase { get; private set; }
         public bool Active { get; private set; }
 
+        // In a pit the first circle lies on the wall around it: nothing to see until it moves.
+        public bool Quiet { private get; set; }
+
         public event Action<StormWall> PhaseChanged;
 
         public StormWall(Material material, Transform parent)
@@ -60,10 +63,11 @@ namespace Game
             TimeLeft = Mathf.Max(0f, TimeLeft - dt);
             if (Shrinking && _duration > 0f) Circle = Vector3.Lerp(_to, _from, TimeLeft / _duration);
             float r = Mathf.Max(0.05f, Circle.z);
-            _wall.gameObject.SetActive(true);
+            bool seen = !Quiet || Shrinking || Phase > 1; // the first phase is 1
+            _wall.gameObject.SetActive(seen);
             _wall.localPosition = new Vector3(Circle.x, -12f, Circle.y);
             _wall.localScale = new Vector3(r, 1f, r);
-            Shader.SetGlobalVector(StormCircle, new Vector4(Circle.x, Circle.y, Circle.z, 1f));
+            Shader.SetGlobalVector(StormCircle, new Vector4(Circle.x, Circle.y, Circle.z, seen ? 1f : 0f));
         }
 
         // Metres to the edge: positive inside the safe circle.

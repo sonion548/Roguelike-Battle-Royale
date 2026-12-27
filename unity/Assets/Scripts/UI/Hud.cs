@@ -71,6 +71,7 @@ namespace Game
             sig.HurtFrom = p => { _crosshair.Hurt(p); _hurt = s.Settings.ReduceFlashes ? 0.35f : 0.8f; };
             sig.Feed = _corner.Feed;
             sig.Announce = _announcer.Show;
+            sig.Fallen = _announcer.Below;
             sig.Eliminated = name => _announcer.Eliminated(name);
             sig.LevelUp = level => _announcer.Small($"Level {level}");
             sig.ItemGained = (item, count) => { if (item != null) _announcer.Item(item, count, context.Catalog); };
@@ -112,7 +113,7 @@ namespace Game
             bool cup = _run.Context.Mode.cup;
             bool waiting = !alive && _run.Context.Mode.Watchable;
             _waited = waiting ? _waited + dt : 0f;
-            _spectate.Show(waiting && !tree && !_run.Decided && (_run.Context.Mode.br || _waited > 2.5f)); // "Knocked out" comes first
+            _spectate.Show(waiting && !covered && !tree && !_run.Decided && (_run.Context.Mode.br || _waited > 1f) && !_announcer.Busy); // "Knocked out" comes first
             if (waiting) Spectating();
 
             _overlay.Tick(dt);
@@ -123,7 +124,7 @@ namespace Game
             _corner.Tick(dt);
             _team.Tick();
             _prompt.Tick(dt);
-            _announcer.Hide(tree);
+            _announcer.Hide(tree, _cards.IsDraft, !alive);
             _announcer.Tick(dt);
             _duel.Tick(tree);
             _cards.Tick(dt, _context.Controls, active);
@@ -284,16 +285,19 @@ namespace Game
     // Big lines in the upper middle, small notes under the crosshair, and items you just got.
     public sealed class Announcer
     {
-        readonly Label _big, _small;
+        readonly Label _big, _below, _small;
         readonly VisualElement _item;
         readonly CutPanel _itemCard;
         readonly Label _itemName, _itemDesc;
         readonly Glyph _itemGlyph;
-        float _bigLeft, _smallLeft, _itemLeft;
+        float _bigLeft, _belowLeft, _smallLeft, _itemLeft;
+
+        public bool Busy => _bigLeft > 0f || _belowLeft > 0f;
 
         public Announcer(VisualElement root)
         {
             _big = Ui.Text(root, "", "announce");
+            _below = Ui.Text(root, "", "announce-below");
             _small = Ui.Text(root, "", "announce-small");
             _item = Ui.Box(root, "item-toast");
             _itemCard = Ui.Panel(_item, "item-toast-card");
@@ -311,11 +315,20 @@ namespace Game
             _bigLeft = 3.2f;
         }
 
-        public void Hide(bool hidden)
+        // Under the big text: who put you out. Long enough to read.
+        public void Below(string text)
         {
-            _big.Show(!hidden);
+            _below.text = text;
+            _below.AddToClassList("shown");
+            _belowLeft = 4.5f;
+        }
+
+        public void Hide(bool hidden, bool draft, bool dead)
+        {
+            _big.Show(!hidden && !draft);
+            _below.Show(!hidden && !draft);
             _small.Show(!hidden);
-            _item.Show(!hidden);
+            _item.Show(!hidden && !dead);
         }
 
         public void Eliminated(string name) => Small(name.Length > 0 ? $"Eliminated {name}" : "Eliminated");
@@ -343,6 +356,7 @@ namespace Game
         public void Tick(float dt)
         {
             Fade(_big, ref _bigLeft, dt);
+            Fade(_below, ref _belowLeft, dt);
             Fade(_small, ref _smallLeft, dt);
             Fade(_item, ref _itemLeft, dt);
         }

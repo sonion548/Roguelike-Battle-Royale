@@ -92,6 +92,8 @@
 .prompt.broken { --edge: #E5484D; }
 .prompt.broken .bar-fill { background-color: #E5484D; }
 .announce, .announce-small { position: absolute; left: 0; right: 0; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/ChakraPetch-SemiBold.ttf"); opacity: 0; transition-property: opacity, translate; transition-duration: 0.22s; text-shadow: 0 3px 10px rgba(15, 26, 32, 0.95); }
+.announce-below { position: absolute; left: 0; right: 0; top: 25%; -unity-text-align: upper-center; white-space: normal; font-size: 24px; opacity: 0; transition-property: opacity; transition-duration: 0.22s; text-shadow: 0 3px 10px rgba(15, 26, 32, 0.95); }
+.announce-below.shown { opacity: 1; }
 .announce { top: 17%; font-size: 54px; translate: 0 -14px; }
 .announce-small { top: 58%; font-size: 30px; translate: 0 10px; color: #F6C04D; }
 .announce.shown, .announce-small.shown { opacity: 1; translate: 0 0; }

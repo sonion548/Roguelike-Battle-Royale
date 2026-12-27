@@ -60,6 +60,7 @@ export function resetPlayer(m, p, level) {
   p.itemCd = { purse: p.itemCd.purse }; // Ravenous Purse counts for the whole match
   p.lastHitBy = null;
   p.hitters.clear();
+  p.hurtBy.clear();
   p.deadT = 0;
   p.lastHurt = -99;
   p.lastFight = -99;

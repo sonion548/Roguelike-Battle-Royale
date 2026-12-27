@@ -341,6 +341,14 @@ function outgoing(p) {
 }
 
 // Applies an amount of damage. src may be null (storm). Returns damage dealt, or -1 if it was blocked.
+// What hurt a person in this fight, by attacker and ability, so that they can be told when they fall (see Match.tellFallen).
+function noteHurt(m, u, src, slot, dealt) {
+  if (m.time - u.lastHurt > 12) u.hurtBy.clear();
+  if (!src || !src.isPlayer || src === u) return;
+  const key = src.id * 8 + (slot >= 0 && slot < 4 ? slot : 4);
+  u.hurtBy.set(key, (u.hurtBy.get(key) || 0) + dealt);
+}
+
 export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   if (u.dead || u.life === LIFE.DEAD || u.falling || m.frozen || !(amount > 0)) return 0;
   const { crit, dot, slot, raw, depth, deploy, use } = o; // `o` is reused by nested calls, so copy it first
@@ -374,6 +382,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   }
   u.hp -= left;
   const dealt = Math.min(amount, amount - left + before);
+  if (u.human) noteHurt(m, u, src, deploy || slot === undefined ? -1 : slot, dealt);
   u.lastHurt = m.time;
   if (u.isPlayer) {
     m.stats(u, 'damageTaken', dealt);

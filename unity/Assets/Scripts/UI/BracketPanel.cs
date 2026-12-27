@@ -205,7 +205,6 @@ namespace Game
         }
 
         const float VerdictTime = 1.8f; // "You are through" stands alone first
-        const float ResultTime = 3f;    // after your last fight the result card comes instead
 
         // `covered`: a dialog such as the result card is open.
         public void Tick(float dt, bool asked, bool covered)
@@ -214,8 +213,8 @@ namespace Game
             var r = _run.Round;
             bool between = r != null && (r.phase == "end" || r.phase == "wait") && _run.Offer == null;
             _between = between ? _between + dt : 0f;
-            bool ownLast = r != null && _run.Result != null && r.last.Length > 0;
-            Shown = Pinned || r != null && !covered && (asked || _between > (ownLast ? ResultTime : VerdictTime));
+            bool isOut = _run.Result != null; // they get the result card, with a button for this
+            Shown = Pinned || r != null && !covered && (asked || !isOut && _between > VerdictTime);
             _root.Show(Shown);
             if (Shown) Pulse(dt);
         }

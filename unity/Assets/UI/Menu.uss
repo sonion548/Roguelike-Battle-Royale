@@ -131,3 +131,5 @@
 .unlock-glyph { width: 26px; height: 26px; margin-right: 14px; }
 .results-card .h2 { margin-bottom: 10px; }
 .result-actions { margin-top: 24px; }
+
+.result-fallen { white-space: normal; margin-top: 10px; }

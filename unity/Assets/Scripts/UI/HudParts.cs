@@ -249,8 +249,10 @@ namespace Game
             _place.Show(place.Length > 0);
 
             var s = _run.Storm;
-            _stormRow.Show(s.Active);
-            if (!s.Active) return;
+            // Before a round it stands still, and would be taken for the time to choose.
+            bool waiting = _run.Round != null && (_run.Round.phase == "pick" || _run.Round.phase == "countdown");
+            _stormRow.Show(s.Active && !waiting);
+            if (!s.Active || waiting) return;
             float margin = s.Margin(_run.ViewPosition);
             string text = margin < 0f ? "In the storm" : s.Shrinking ? "Closing" : "Storm in";
             if (_storm.text != text) _storm.text = text;

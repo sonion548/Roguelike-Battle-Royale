@@ -99,7 +99,7 @@ namespace Game
             }
             var world = Context.World = _scene.Data;
             Chests = new ChestField(world, _s.Models, _scene.Root);
-            Storm = new StormWall(assets.storm, _scene.Root);
+            Storm = new StormWall(assets.storm, _scene.Root) { Quiet = !Context.Mode.br };
             Storm.PhaseChanged += OnStormPhase;
             Context.Shake = new CameraShake();
             Context.Fx = new FxPlayer(assets, world, _s.Audio, Context.Shake, _s.Camera.transform, Context.Root);
@@ -205,6 +205,18 @@ namespace Game
         {
             Hand = m;
             ShuffleLeft = m.reload;
+        }
+
+        public string FallenText { get; private set; } = "";
+
+        public void OnFallen(FallenMsg m)
+        {
+            var text = new System.Text.StringBuilder();
+            text.Append(m.by).Append(" (").Append(_s.Catalog.Character(m.charId)?.name ?? "").Append(") had ").Append(m.hp).Append(" of ").Append(m.maxHp).Append(" health left");
+            for (int i = 0; i < m.what.Length && i < m.dmg.Length; i++)
+                text.Append(i == 0 ? "\nHit you with " : ", ").Append(m.what[i]).Append(' ').Append(m.dmg[i]);
+            FallenText = text.ToString();
+            Signals.Fallen?.Invoke(FallenText);
         }
 
         public void OnTarget(TargetMsg m)

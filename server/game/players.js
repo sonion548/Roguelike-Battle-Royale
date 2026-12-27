@@ -20,7 +20,7 @@ export function createPlayer(m, id, info, team) {
     itemCd: {}, empower: [], auras: [], ramp: new Map(), over: [0, 0, 0, 0], ambush: 0, ambushUntil: 0, stealthEnd: -99,
     cds: [0, 0, 0, 0], charges: [1, 1, 1, 1], lock: 0, lockMul: 1, lockMulT: 0, channel: null, dash: null,
     gold: 0, level: 1, xp: 0, kills: 0, damage: 0, rec: {}, travelled: 0, streak: [], killerId: 0, diedAt: 0, fight: null, drafted: 0, damageBefore: 0, place: 0, done: false,
-    lastHurt: -99, lastFight: -99, lastAttack: -99, hitters: new Map(), lastHitBy: null, lastHitSlot: -1, lastHitT: -99, ccTime: -99, ccCount: 0, downedBy: null, bleedT: 0, bleedMax: 35, timesDown: 0, reviveP: 0, helpedAt: -99, helping: null, helpAt: -99, stopT: 0, riseT: 0, opening: null, eHeld: false, interactT: 0,
+    lastHurt: -99, lastFight: -99, lastAttack: -99, hitters: new Map(), hurtBy: new Map(), lastHitBy: null, lastHitSlot: -1, lastHitT: -99, ccTime: -99, ccCount: 0, downedBy: null, bleedT: 0, bleedMax: 35, timesDown: 0, reviveP: 0, helpedAt: -99, helping: null, helpAt: -99, stopT: 0, riseT: 0, opening: null, eHeld: false, interactT: 0,
     falling: null, brokenAt: -99, castAt: [-99, -99, -99, -99], dashCounted: -1, slowed: { at: -1, ids: null }, springRound: -1,
     yaw: 0, pitch: 0, anim: 0, animT: 0, animSeq: 0, deadT: 0,
     // `input` is what drives the character. Humans: written from their messages. Bots: written by their brain.

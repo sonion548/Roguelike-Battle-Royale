@@ -83,6 +83,8 @@ export const PROTOCOL_VERSION = 1;
 //    reels    0 bomb, 1 heart, 2 bolt, 3 crown, 4 star, -1 still spinning; [] before the first spin
 //    rolling  Rolling Jackpot: bonus of the next spin
 //    stand, standCards, limit   Hit or Stand: total and cards of the running hand (0 = none), and 21 (High Roller: more)
+// {t:'fallen', by, charId, hp, maxHp, what:[names], dmg:[numbers]}: a player put you out; what = what hurt you most in this
+//    fight, up to 3 of that player's abilities ('items and devices' for the rest); hp = what they had left
 // {t:'result', matchId, place, total, won, kills, damage, level, seconds, xp, unlocked:[names], masteryWins}
 //    Sent again after a reconnect if it may have been lost, also when the match is over: ignore a matchId
 //    that was already shown.

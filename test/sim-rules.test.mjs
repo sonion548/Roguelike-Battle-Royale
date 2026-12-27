@@ -260,3 +260,19 @@ const toFight = (m) => {
   assert.ok(t.charges.length === 4 && t.cd.length === 4 && t.hp > 0);
 }
 console.log('sim-rules: movement checks, revives, equal trades, duel draws and drafts, spectating ok');
+
+{ // whoever falls is told by whom, with what, and how close it was
+  const sent = [];
+  const m = arena(['warden', 'nyx'], { human: [true, false], send: (pid, msg) => sent.push(msg) });
+  const [me, foe] = m.players;
+  hurt(m, foe, me, 30, { slot: 1 });
+  hurt(m, foe, me, 12, { slot: 0 });
+  me.hp = 1;
+  hurt(m, foe, me, 50, { slot: 0 });
+  m.tick();
+  const f = sent.find((q) => q.t === 'fallen');
+  assert.equal(f.by, foe.name);
+  assert.equal(f.what[0], foe.abilities[1].name);
+  assert.equal(f.what.length, 2);
+  assert.ok(f.dmg[0] >= f.dmg[1] && f.hp > 0);
+}

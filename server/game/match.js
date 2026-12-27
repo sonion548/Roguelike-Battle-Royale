@@ -732,6 +732,23 @@ export class Match {
     this.statMax(k, 'bestStreak', k.streak.length);
   }
 
+  // Why you lost: who it was, with what, and how close it was.
+  tellFallen(u, killer) {
+    if (!killer || killer === u) return;
+    const list = [];
+    for (const [key, dmg] of u.hurtBy) {
+      if (key >> 3 !== killer.id || dmg < 1) continue;
+      const a = killer.abilities[key & 7];
+      list.push({ name: a ? a.name : 'items and devices', dmg: Math.round(dmg) });
+    }
+    list.sort((a, b) => b.dmg - a.dmg);
+    list.length = Math.min(3, list.length);
+    this.sendTo(u, {
+      t: 'fallen', by: killer.name, charId: killer.charId, hp: Math.max(0, Math.ceil(killer.hp)), maxHp: killer.maxHp,
+      what: list.map((q) => q.name), dmg: list.map((q) => q.dmg),
+    });
+  }
+
   die(u, killer, src = null) {
     if (u.life === LIFE.DEAD || this.winner >= 0) return;
     u.life = LIFE.DEAD;
@@ -743,6 +760,7 @@ export class Match {
     const text = killer ? `${killer.name} eliminated ${u.name}` : u.left ? `${u.name} left` : src && src.isMonster ? `${u.name} was slain by a ${src.def.name}` : `${u.name} was lost to the storm`;
     this.push(makeEvent('feed', killer ? killer.id : 0, u.id, 0, 0, 0, 0, 0, 0, 0, text), -1);
     if (killer) killer.kills++;
+    if (u.human && !u.left) this.tellFallen(u, killer);
     for (const [id, t] of u.hitters) {
       const q = this.byId.get(id);
       if (q && q !== killer && this.time - t < 15) this.stats(q, 'assists', 1);

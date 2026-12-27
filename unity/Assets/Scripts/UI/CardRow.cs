@@ -82,8 +82,11 @@ namespace Game
         {
             _draft = IsDraft;
             _root.Toggle("draft", _draft);
-            _note.text = _chosen >= 0 ? "4: back" : _draft ? "Click a card or press 1, 2 or 3" : "Press 1, 2 or 3";
+            _note.text = _chosen >= 0 ? "4: back" : _draft ? "Click a card or press 1, 2 or 3" + Seconds() : "Press 1, 2 or 3";
         }
+
+        int _second = -1;
+        string Seconds() => _left > 0f ? $"   {Mathf.CeilToInt(_left)} s" : "";
 
         void AddCard(CardData c, int index)
         {
@@ -101,7 +104,7 @@ namespace Game
             Ui.Icon(middle, ability == null ? c.icon : UpgradeGlyphs.Icons.ContainsKey(c.id) ? c.id : GlyphData.ForAbility(ability), ability != null ? "card-glyph upgrade" : "card-glyph").Color = color;
             var names = Ui.Box(middle, "card-names");
             Ui.Text(names, c.name, "card-name");
-            if (ability != null) Ui.Text(names, ability.name, "text small muted");
+            if (ability != null) Ui.Text(names, $"{_catalog.SlotKey(c.slot, false)}: {ability.name}", "text small muted");
             Ui.Text(card, c.desc, "card-desc");
         }
 
@@ -113,6 +116,12 @@ namespace Game
             {
                 _left = Mathf.Max(0f, _left - dt);
                 _time.Set(_left / _total);
+                int second = Mathf.CeilToInt(_left);
+                if (_draft && second != _second)
+                {
+                    _second = second;
+                    Arrange();
+                }
             }
             if (!active && !IsDraft) return;
             for (int i = 0; i < 3; i++)

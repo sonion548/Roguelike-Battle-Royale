@@ -107,6 +107,18 @@ namespace Game
         public int[] finalWins = Array.Empty<int>(); // the final only: rounds won by its two teams, in the order of `bracket`
     }
 
+    // A player put you out.
+    [Serializable]
+    public class FallenMsg
+    {
+        public string by = "";
+        public string charId = "";
+        public int hp;                 // what they had left
+        public int maxHp;
+        public string[] what = Array.Empty<string>(); // what hurt you most, and how much
+        public int[] dmg = Array.Empty<int>();
+    }
+
     // The player you watch while you are dead.
     [Serializable]
     public class TargetMsg

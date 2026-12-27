@@ -123,6 +123,7 @@ namespace Game
             e.Build += m => { if (Playing) _run.OnBuild(m); else _pendingBuild = m; };
             e.Move += m => { if (Playing) _run.OnMove(m); };
             e.Target += m => { if (Playing) _run.OnTarget(m); };
+            e.Fallen += m => { if (Playing) _run.OnFallen(m); };
             e.Deck += m => { if (Playing) _run.OnDeck(m); else _pendingDeck = m; };
             e.Hand += m => { if (Playing) _run.OnHand(m); else _pendingHand = m; };
             e.Result += OnResult;
@@ -207,7 +208,7 @@ namespace Game
             if (!m.pending) Session.Refresh();
             if (again)
             {
-                if (Playing) _ui.Get<ResultsScreen>("results").Fill(m, _run.Context);
+                if (Playing) _ui.Get<ResultsScreen>("results").Fill(m, _run.Context, _run.FallenText);
                 else _ui.Toast($"Match saved: +{m.xp:N0} experience", Palette.Gold);
                 if (Playing && _run.Decided) _ui.Get<ResultsScreen>("results").MatchOver("");
                 return;
@@ -219,7 +220,7 @@ namespace Game
                 return;
             }
             _run.OnResult(m);
-            _ui.Get<ResultsScreen>("results").Fill(m, _run.Context);
+            _ui.Get<ResultsScreen>("results").Fill(m, _run.Context, _run.FallenText);
             _resultIn = m.won ? 4f : 2.2f;
         }
 

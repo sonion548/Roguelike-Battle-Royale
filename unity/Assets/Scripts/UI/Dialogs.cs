@@ -218,7 +218,7 @@ namespace Game
     // End of a match.
     public sealed class ResultsScreen : Screen
     {
-        readonly Label _headline, _sub, _xp, _note, _mastery;
+        readonly Label _headline, _sub, _fallen, _xp, _note, _mastery;
         readonly VisualElement _stats, _unlocks, _pips;
         readonly CutPanel _card;
         readonly CutButton _spectate, _tree;
@@ -230,6 +230,7 @@ namespace Game
             _card = Ui.Panel(Root, "results-card");
             _headline = Ui.Text(_card, "", "headline");
             _sub = Ui.Text(_card, "", "h3 muted");
+            _fallen = Ui.Text(_card, "", "text result-fallen");
             _stats = Ui.Box(_card, "row result-stats");
             _xp = Ui.Text(_card, "", "h2 ember");
             _note = Ui.Text(_card, "", "text");
@@ -246,8 +247,10 @@ namespace Game
 
         public override void OnHide() => Bracket?.Pin(null);
 
-        public void Fill(ResultMsg r, MatchContext match)
+        public void Fill(ResultMsg r, MatchContext match, string fallen)
         {
+            _fallen.text = fallen;
+            _fallen.Show(!r.won && fallen.Length > 0);
             bool duel = match.Mode.duel, cup = match.Mode.cup;
             _headline.text = r.won ? "Victory" : duel ? "Defeat" : $"#{r.place}";
             _headline.Toggle("won", r.won);
@@ -273,10 +276,8 @@ namespace Game
             var me = match.Player(match.You);
             string who = Catalog.Character(me?.charId)?.name ?? "";
             int wins = Mathf.Clamp(r.masteryWins, 0, Catalog.masteryWins);
-            _mastery.text = duel || cup ? "Mastery counts battle royale wins only, so it did not change." :
-                wins >= Catalog.masteryWins ? $"{who} mastered" : $"{who} mastery: {wins} of {Catalog.masteryWins} battle royale wins";
-            _mastery.Toggle("muted", duel || cup);
-            _mastery.Show(!(duel || cup) || r.note.Length == 0);
+            _mastery.text = wins >= Catalog.masteryWins ? $"{who} mastered" : $"{who} mastery: {wins} of {Catalog.masteryWins} battle royale wins";
+            _mastery.Show(match.Mode.br);
             _pips.Show(match.Mode.br);
             for (int i = 0; i < _pips.childCount; i++) _pips[i].Toggle("on", i < wins);
             _spectate.Show(!r.won && !duel);
