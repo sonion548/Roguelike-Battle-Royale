@@ -5,8 +5,8 @@ from wild import row, ragged, sign
 from small import LEGS, legs, feet, nose, lips, round_ear, moved
 
 LEGS |= {
-    "dust_hare": dict(fore=(.60, .92, -.040, -.14), hind=(.84, 1.20, -.010, .26)),
-    "river_otter": dict(fore=(.42, 1.10, -.020, -.24), hind=(.46, 1.20, -.012, .26)),
+    "dust_hare": dict(fore=(.60, .92, -.040, -.14), hind=(.80, 1.22, .000, .29)),
+    "river_otter": dict(fore=(.42, .98, -.024, -.24), hind=(.46, 1.02, -.020, .26)),
     "thistle_hog": dict(fore=(.34, 1.05, -.018, -.17), hind=(.36, 1.05, -.012, .17)),
     "moss_toad": dict(fore=(.50, 1.25, .060, -.18), hind=(.52, 1.45, .110, .17)),
 }
@@ -18,16 +18,20 @@ def dust_hare(true=False):
     """The one idea: a spring. Hips higher than the shoulders, very large hind feet and ears that stream behind it like two flags."""
     COAT, DARK, PALE = "sand", "cloth_brown", "cloth_white"
     F = Flesh("dust_hare")
-    F.mass([(0, .36, .52, .120, .130), (0, .22, .57, .160, .175), (0, .04, .53, .140, .155), (0, -.12, .49, .118, .150), (0, -.22, .53, .100, .125)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
-    F.mass([(0, -.22, .56, .088, .105), (0, -.31, .67, .074, .084), (0, -.36, .74, .072, .076)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
+    F.mass([(0, .36, .52, .120, .130), (0, .22, .57, .160, .175), (0, .04, .53, .140, .155), (0, -.12, .50, .124, .155), (0, -.22, .54, .110, .135)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
+    F.mass([(0, -.21, .57, .100, .115), (0, -.28, .65, .088, .094), (0, -.32, .70, .082, .084)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
     F.mass([(0, .39, .58, .050, .050), (0, .46, .65, .056, .060), (0, .47, .72, .034, .036)], ["Hips", "Tail1", "Tail2"], .03)
-    tips = legs(F, "dust_hare")
+    legs(F, "dust_hare", paws=False)
+    F.mass([(.095, .30, .52, .070, .120), (.135, .20, .42, .072, .130), (.135, .13, .35, .052, .080)], [{"Hips": .5, "LeftUpperLeg": .5}, "LeftUpperLeg", "LeftUpperLeg"], .05)  # the spring: big round thighs
     x, y, _ = moved((.160, .375, 0), LEGS["dust_hare"]["hind"], .40)
-    F.mass([(x, y + .03, .050, .044, .044), (x, y - .10, .040, .050, .036)], "LeftFoot", .025)  # the long sole
+    F.mass([(x, y + .05, .055, .040, .046), (x, y - .06, .046, .050, .042), (x, y - .15, .036, .056, .032)], "LeftFoot", .025)  # the long sole
+    tips = [(a, d, "LeftFoot", .024) for a, d in toes(F, x, y - .13, .044, "LeftFoot", .024, .070)]
+    x, y, _ = moved((.160, -.220, 0), LEGS["dust_hare"]["fore"], -.20)
+    tips += [(a, d, "LeftHand", .018) for a, d in toes(F, x, y, .036, "LeftHand", .018, .068)]
     F.skin(1150, cell=.0092, dense=lambda P: np.where(P[:, 2] < .10, .6, 0))
     F.zone("pale", lambda P: np.where(P[:, 1] < .40, row(P, [-.36, -.24, -.10, .10, .30], [.66, .50, .42, .44, .47]) + .010 * np.sin(P[:, 1] * 44) - P[:, 2] - 1.2 * np.maximum(0, np.abs(P[:, 0]) - .055), -1) - np.where(P[:, 2] < .36, 9 * np.maximum(0, np.abs(P[:, 0]) - .09), 0))
     F.zone("boot", lambda P: np.where(np.abs(P[:, 0]) > .05, .15 + .02 * np.cos(P[:, 1] * 50) - P[:, 2], -1))
-    F.zone("tail", lambda P: np.minimum(P[:, 1] - .44, 1))
+    F.zone("tail", lambda P: P[:, 1] - .425 - .05 * np.abs((P[:, 0] * 14 + P[:, 2] * 9) % 1 - .5) * 2)
     F.put({"": COAT, "pale": PALE, "boot": PALE, "tail": "cloth_white"}, shade={"": .34, "pale": .46, "boot": .42, "tail": .5}, angle=15, grad=("z", -.10, .10))
     b = F.b
     feet(b, tips)
@@ -43,7 +47,8 @@ def dust_hare(true=False):
         tuft(F, p, n, (o.x * .3, .3, .9), .10, .070, .020, "cloth_white", "Tail2", lift=.45, shade=.55)
     H = Flesh("head", b)
     H.mass([(0, -.35, .750, .078, .080), (0, -.42, .785, .094, .090), (0, -.49, .770, .080, .078), (0, -.555, .738, .056, .054), (0, -.595, .725, .042, .042)], [{"Neck": .5, "Head": .5}, "Head", "Head", "Head", "Head"], .02, 4)
-    H.mass([(.026, -.585, .712, .030, .028), (.055, -.46, .735, .038, .044)], "Head", .02)
+    H.mass([(.026, -.585, .712, .032, .032), (.060, -.47, .735, .044, .048)], "Head", .02)
+    H.mass([(.044, -.525, .818, .030, .018), (.070, -.48, .826, .030, .020)], "Head", .02)
     H.skin(440, cell=.0072)
     H.zone("mask", lambda P: np.interp(P[:, 1], [-.65, -.55, -.48, -.36], [.722, .716, .730, .71]) - P[:, 2])
     H.put({"": COAT, "mask": PALE}, shade={"": .36, "mask": .46}, angle=15, grad=("z", -.07, .08))
@@ -53,25 +58,26 @@ def dust_hare(true=False):
     J.put(PALE, shade=.42, angle=15, grad=("z", -.05, .05))
     nose(b, -.640, .735, .70, "flesh")
     lips(b, (-.49, .705), (-.595, .694), .046, .022)
+    block(b, [(-.004, -.640, .722), (.004, -.640, .722), (-.004, -.618, .690), (.004, -.618, .690), (0, -.60, .71)], "black", "Head", shade=.3, ao=.3)
     block(b, [(.002, -.606, .702), (.016, -.602, .702), (.002, -.600, .664), (.015, -.597, .666), (.008, -.585, .69)], "bone", "Head", shade=.62, name="tooth")
     p, _ = H.hit((.32, -.66, .790), (-.62, .42, 0))
     n = V((.80, -.58, .14)).normalized()
-    eye(b, p - n * .008, n, .060, .056, 6, "thatch", "black", round_=.36)
+    eye(b, p - n * .011, n, .062, .058, 10, "thatch", "black", round_=.36, lid=COAT)
     for s in (1, -1):
         # ears: longer than the head, laid back, black at the ends
         R = [V((s * x, y, z)) for x, y, z in ((.034, -.415, .850), (.052, -.385, .950), (.088, -.300, 1.075), (.112, -.190, 1.165), (.118, -.120, 1.195))]
         w = [(.030, .018), (.050, .020), (.056, .018), (.040, .014), (.002, .002)]
-        b.add(sweep(R[:4], w[:3] + [(.040, .014)], n=6, up=(s * .5, -.8, .3)), COAT, "Head", shade=.34, angle=20, name="ear")
-        b.add(sweep(R[3:], [(.041, .015), (.002, .002)], n=6, up=(s * .5, -.8, .3)), "cloth_black", "Head", shade=.50, angle=20, name="ear")
+        b.add(sweep(R[:4], w[:3] + [(.040, .014)], n=6, up=(s * .5, -.8, .3)), COAT, "Ears", shade=.34, angle=20, name="ear")
+        b.add(sweep(R[3:], [(.041, .015), (.002, .002)], n=6, up=(s * .5, -.8, .3)), "cloth_black", "Ears", shade=.50, angle=20, name="ear")
         o = V((s * .008, -.013, .008))
-        b.add(sweep([R[0].lerp(R[1], .3) + o, R[1] + o, R[2] + o, R[3] + o * .8], [(.014, .010), (.032, .010), (.036, .010), (.004, .004)], n=5, up=(s * .5, -.8, .3)), "skin_2", "Head", shade=.46, angle=20, name="ear")
+        b.add(sweep([R[0].lerp(R[1], .3) + o, R[1] + o, R[2] + o, R[3] + o * .8], [(.014, .010), (.032, .010), (.036, .010), (.004, .004)], n=5, up=(s * .5, -.8, .3)), "skin_2", "Ears", shade=.46, angle=20, name="ear")
         for y, z, L, d in ((-.42, .755, .10, (.5, .8, -.2)), (-.44, .725, .09, (.4, .6, -.6))):
             p, n = H.hit((s * .4, y, z), (-s, .02, 0))
             tuft(H, p, n, (s * d[0], d[1], d[2]), L, .056, .016, PALE, "Head", lift=.34, shade=.50)
-    for x, y in ((.018, -.44), (-.018, -.44), (0, -.40)):
+    for x, y in ((.022, -.47), (-.022, -.47), (0, -.42), (.050, -.40), (-.050, -.40), (0, -.38)):
         p, n = H.hit((x, y, 2), (0, 0, -1))
         tuft(H, p, n, (x * 8, 1, 0), .08, .040, .012, DARK, "Head", lift=.3, shade=.50)
-    grow(b, ("Head", "Jaw"), (0, -.36, .74), 1.16)
+    grow(b, ("Head", "Jaw", "Ears"), (0, -.36, .74), 1.18, move=(0, .035, -.045))
     even(b, .03)
     return b
 
@@ -80,35 +86,37 @@ def dust_hare(true=False):
 
 def river_otter(true=False):
     """The one idea: a long slide. One smooth line from the flat head to the thick rudder of a tail, wet and shiny dark above, cream below."""
-    COAT, DARK, PALE = "bark", "bark_dark", "cloth_cream"
+    COAT, DARK, PALE = "dirt", "bark_dark", "cloth_cream"
     F = Flesh("river_otter")
-    F.mass([(0, .38, .245, .098, .100), (0, .24, .285, .128, .130), (0, .04, .290, .124, .128), (0, -.18, .285, .118, .122), (0, -.28, .310, .108, .110)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .05, 5)
+    F.mass([(0, .38, .245, .092, .098), (0, .24, .280, .112, .120), (0, .04, .290, .130, .130), (0, -.18, .285, .114, .122), (0, -.28, .310, .108, .110)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .05, 5)
     F.mass([(0, -.28, .320, .102, .106), (0, -.39, .385, .090, .092), (0, -.45, .420, .086, .084)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
     F.mass([(0, .38, .240, .090, .082), (0, .54, .190, .078, .056), (0, .72, .165, .062, .036), (0, .86, .185, .044, .022), (0, .93, .210, .020, .012)], ["Hips", "Tail1", "Tail1", "Tail2", "Tail2"], .04)
     tips = legs(F, "river_otter")
     F.skin(1100, cell=.0080, dense=lambda P: np.where(P[:, 2] < .06, .6, 0))
     F.zone("pale", lambda P: np.where(P[:, 1] < .42, row(P, [-.50, -.36, -.24, .0, .20, .42], [.42, .36, .270, .225, .220, .20]) + .008 * np.sin(P[:, 1] * 40) - P[:, 2], -1) - np.where(P[:, 2] < .19, 9 * np.maximum(0, np.abs(P[:, 0]) - .075), 0))
-    F.put({"": COAT, "pale": PALE}, shade={"": .40, "pale": .46}, angle=17, grad=("z", -.08, .08))
+    F.zone("dark", lambda P: np.maximum(np.where(P[:, 1] < .5, P[:, 2] - row(P, [-.45, -.28, .04, .24, .42], [.49, .385, .375, .36, .30]) + .022 * np.abs((P[:, 1] * 9) % 1 - .5) * 2, -1), P[:, 1] - .70))
+    F.put({"": COAT, "pale": PALE, "dark": DARK}, shade={"": .60, "pale": .46, "dark": .52}, angle=17, grad=("z", -.08, .08))
     b = F.b
     feet(b, tips)
     for q, y0, y, B in ((LEGS["river_otter"]["fore"], -.20, -.255, "LeftHand"), (LEGS["river_otter"]["hind"], .40, .335, "LeftFoot")):  # webs between the toes
         x, y, _ = moved((.160, y, 0), q, y0)
         block(b, [(x - .034, y - .034, .012), (x, y - .050, .012), (x + .034, y - .034, .012), (x - .020, y + .02, .020), (x + .020, y + .02, .020), (x, y - .01, .026)], "skin_5", B, side=1, shade=.4)
         block(b, [(x - .034, y - .034, .012), (x, y - .050, .012), (x + .034, y - .034, .012), (x - .020, y + .02, .020), (x + .020, y + .02, .020), (x, y - .01, .026)], "skin_5", B.replace("Left", "Right"), side=-1, shade=.4)
-    sign(F, (((.17, .315), (.11, .20)), ((.23, .315), (.17, .19)), ((.29, .30), (.23, .185))), .025)
+    sign(F, (((.205, .305), (.165, .205)), ((.255, .30), (.215, .195)), ((.305, .285), (.265, .185))), .025)
     # wet fur: long flat locks in rows that all run backwards
-    for i, y in enumerate((-.38, -.28, -.18, -.08, .02, .12, .22, .32)):
+    for i, y in enumerate((-.38, -.28, -.18, -.08, .02)):
         for a in ((0, 44) if i % 2 else (22, 64)):
-            fur(F, y, .30 if y > -.3 else .36, a, (.06 * S(math.radians(a)), 1, -.05), .165, .060, DARK if a < 30 else COAT, r=.5, T=.009, lift=.035, shade=.50 if a < 30 else .42)
+            fur(F, y, .30 if y > -.3 else .36, a, (.06 * S(math.radians(a)), 1, -.05), .165 if y < .1 else .085, .060, DARK if a < 30 else COAT, r=.5, T=.009, lift=.035 if y < .1 else -.06, shade=.50 if a < 30 else .62)
     for i, y in enumerate((.44, .54, .64, .74, .83)):
         for a in ((0,) if i % 2 else (40,)):
             fur(F, y, .19, a, (.05 * S(math.radians(a)), 1, 0), .13, .055, DARK, r=.4, T=.009, lift=.03, shade=.50)
     H = Flesh("head", b)
-    H.mass([(0, -.44, .430, .090, .084), (0, -.52, .455, .104, .082), (0, -.60, .440, .086, .066), (0, -.655, .420, .064, .050), (0, -.685, .412, .052, .042)], [{"Neck": .5, "Head": .5}, "Head", "Head", "Head", "Head"], .02, 4)
+    H.mass([(0, -.44, .430, .090, .084), (0, -.52, .448, .106, .070), (0, -.60, .436, .088, .058), (0, -.655, .420, .064, .050), (0, -.685, .412, .052, .042)], [{"Neck": .5, "Head": .5}, "Head", "Head", "Head", "Head"], .02, 4)
     H.mass([(.036, -.668, .402, .036, .032), (.070, -.56, .415, .036, .038)], "Head", .02)
     H.skin(440, cell=.0072)
     H.zone("mask", lambda P: np.interp(P[:, 1], [-.75, -.65, -.56, -.42], [.418, .414, .412, .41]) - P[:, 2])
-    H.put({"": COAT, "mask": PALE}, shade={"": .42, "mask": .48}, angle=16, grad=("z", -.07, .07))
+    H.zone("dark", lambda P: np.where(P[:, 1] > -.60, .040 - np.abs(P[:, 0]) + .3 * (P[:, 2] - .50), -1))
+    H.put({"": COAT, "mask": PALE, "dark": DARK}, shade={"": .60, "mask": .48, "dark": .52}, angle=16, grad=("z", -.07, .07))
     J = Flesh("jaw", b)
     J.mass([(0, -.54, .372, .068, .030), (0, -.62, .360, .052, .024), (0, -.665, .358, .038, .018)], "Jaw", .012, 4)
     J.skin(110, cell=.0072)
@@ -117,14 +125,14 @@ def river_otter(true=False):
     lips(b, (-.565, .386), (-.690, .376), .062, .036)
     fang(b, .026, -.690, .380, .022, .0070, "Head", out=.003, sink=.008)
     p, _ = H.hit((.32, -.76, .468), (-.60, .50, 0))
-    n = V((.66, -.72, .20)).normalized()
-    eye(b, p - n * .008, n, .046, .044, 0, "bark", "black", round_=.36)
-    round_ear(b, .082, -.480, .505, .024, COAT, "flesh", .02)
+    n = V((.56, -.81, .18)).normalized()
+    eye(b, p - n * .010, n, .050, .048, 8, "thatch", "black", round_=.38, lid=COAT)
+    round_ear(b, .082, -.480, .505, .024, COAT, DARK, .02)
     for s in (1, -1):  # whiskers: three stiff bristles
         for i, (dy, dz) in enumerate(((.02, .03), (.05, .0), (.08, -.03))):
             b.add(sweep([V((s * .054, -.675, .404 - i * .007)), V((s * .120, -.665 + dy * .5, .404 + dz * .6)), V((s * .180, -.640 + dy, .394 + dz))], [(.0045, .0045), (.0035, .0035), (.001, .001)], n=3), "cloth_white", "Head", shade=.7, name="fur")
         p, n = H.hit((s * .3, -.50, .43), (-s, .02, 0))
-        tuft(H, p, n, (s * .3, 1, -.3), .11, .060, .014, PALE, "Head", lift=.18, shade=.48)
+        tuft(H, p, n, (s * .3, 1, -.3), .085, .085, .014, PALE, "Head", lift=.18, shade=.48)
     grow(b, ("Head", "Jaw"), (0, -.44, .42), 1.16)
     even(b, .03)
     return b
@@ -153,6 +161,9 @@ def thistle_hog(true=False):
             q = math.radians(a)
             L = .150 * (1.12 - .28 * a / 90) * (1.08 if (i + j) % 3 else .90) * float(np.interp(y, [-.23, -.05, .2, .25], [.80, 1.05, 1.0, .85]))
             fur(F, y, .225 - .03 * max(0, y - .15) / .1, a, (.62 * S(q), .55 + .7 * (y + .2), .55 * C(q) - 2.0 * max(0, y - .16)), L, .066, LEAF if (i + j) % 2 else "moss", r=.4, T=.017, lift=.62 if a < 70 else .42, tip="cloth_cream", cut=.52, shade=.44 + .06 * (j % 2))
+    for x, z, L in ((-.105, .265, .11), (-.05, .285, .12), (0, .290, .12), (.05, .285, .12), (.105, .265, .11), (-.085, .205, .09), (-.03, .215, .10), (.03, .215, .10), (.085, .205, .09)):  # rump
+        p, n = F.hit((x, 1, z), (0, -1, 0))
+        tuft(F, p, n, (x * 4, .5, -1), L, .062, .016, LEAF if z > .25 else "moss", F.weight(p), lift=.42, tip="cloth_cream", cut=.52, shade=.46)
     # five blossoms: a green cup with a purple brush
     for x, y, h, k in ((0, -.03, .175, 1.15), (.095, .055, .15, .95), (-.085, -.085, .14, .90), (-.095, .115, .15, .95), (.030, .165, .155, 1.0)):
         p, n = F.hit((x, y, 1), (0, 0, -1))
@@ -179,7 +190,7 @@ def thistle_hog(true=False):
     lips(b, (-.32, .164), (-.415, .162), .036, .014)
     p, _ = H.hit((.24, -.46, .225), (-.62, .46, 0))
     n = V((.66, -.72, .20)).normalized()
-    eye(b, p - n * .008, n, .040, .038, 0, "bark", "black", round_=.36)
+    eye(b, p - n * .010, n, .044, .042, 8, "bark", "black", round_=.36, lid=COAT)
     round_ear(b, .066, -.262, .272, .026, COAT, "flesh", .016)
     for x, L in ((0, .10), (.030, .095), (-.030, .095), (.058, .08), (-.058, .08)):  # a fringe of leaves over the brow
         p, n = H.hit((x, -.285, 1), (0, 0, -1))
@@ -196,8 +207,9 @@ def moss_toad(true=False):
     COAT, DARK, PALE = "moss", "bark_dark", "sand"
     F = Flesh("moss_toad")
     F.mass([(0, .28, .200, .130, .110), (0, .16, .290, .230, .190), (0, -.02, .340, .265, .225), (0, -.17, .355, .250, .205), (0, -.25, .355, .225, .175)], ["Hips", "Hips", "Spine", "Chest", {"Neck": .5, "Head": .5}], .06, 5)
-    F.mass([(.150, .15, .230, .110, .140), (.215, .04, .150, .080, .095)], [{"Hips": .5, "LeftUpperLeg": .5}, "LeftUpperLeg"], .05)  # folded thighs
-    F.mass([(0, .30, .19, .03, .03), (0, .35, .15, .02, .02), (0, .38, .13, .012, .012)], ["Hips", "Tail1", "Tail2"], .03)
+    F.mass([(0, .16, .30, .20, .17), (0, .24, .25, .17, .13)], "Hips", .08)  # fills the crease between the thighs
+    F.mass([(.150, .13, .230, .110, .140), (.215, .04, .150, .080, .095)], [{"Hips": .5, "LeftUpperLeg": .5}, "LeftUpperLeg"], .05)  # folded thighs
+    F.mass([(0, .27, .21, .05, .05), (0, .31, .19, .024, .024), (0, .325, .18, .012, .012)], ["Hips", "Tail1", "Tail2"], .03)
     legs(F, "moss_toad", paws=False)
     tips = []
     for q, y0, y, B in ((LEGS["moss_toad"]["fore"], -.20, -.22, "LeftHand"), (LEGS["moss_toad"]["hind"], .40, .375, "LeftFoot")):
@@ -205,27 +217,38 @@ def moss_toad(true=False):
         tips += [(a, d, B, .019) for a, d in toes(F, x, y, .045, B, .019, .105 if B == "LeftHand" else .135, angles=(-38, 0, 38))]
     F.skin(1250, cell=.0096, dense=lambda P: np.where(P[:, 2] < .06, .6, 0))
     F.zone("belly", lambda P: np.where(P[:, 1] < .30, .235 + .012 * np.sin(P[:, 1] * 36) - P[:, 2], -1) - np.where(P[:, 2] < .20, 9 * np.maximum(0, np.abs(P[:, 0]) - .15), 0))
-    F.zone("warm", lambda P: np.where(np.abs(P[:, 0]) > .12, .17 - P[:, 2], -1))
+    F.zone("warm", lambda P: np.where(np.abs(P[:, 0]) > .12, .15 + .05 * np.abs((P[:, 1] * 11 + P[:, 0] * 6) % 1 - .5) * 2 - P[:, 2], -1))
     F.put({"": COAT, "belly": PALE, "warm": DARK}, shade={"": .30, "belly": .46, "warm": .62}, angle=18, grad=("z", -.10, .10))
     b = F.b
     sign(F, (((.10, .30), (.05, .17)), ((.155, .29), (.105, .16)), ((.21, .27), (.16, .15))), .028)
     # round pads at the ends of the toes
     for t, d, B, r in tips:
         for s in (1, -1):
-            c = V((s * t.x, t.y, r * .7)) + V((s * d.x, d.y, 0)) * r * .5
-            b.add(hull([c + V((r * 1.25 * C(q), r * 1.25 * S(q), z)) for q in (TAU * i / 7 for i in range(7)) for z in (-r * .55, r * .25)] + [c + V((0, 0, r * .7))]), PALE, B if s > 0 else B.replace("Left", "Right"), shade=.46, angle=30, name="paw")
+            c = V((s * t.x, t.y, r * .7)) + V((s * d.x, d.y, 0)) * r * .15
+            b.add(hull([c + V((r * 1.25 * C(q), r * 1.25 * S(q), z)) for q in (TAU * i / 7 for i in range(7)) for z in (-r * .55, r * .45)] + [c + V((0, 0, r * 1.0))]), PALE, B if s > 0 else B.replace("Left", "Right"), shade=.46, angle=30, name="paw")
     # warts and cushions of moss
     rs = np.random.RandomState(4)
-    def lump(y, a, r, col, h=.62, r0=.8):
+    def lump(y, a, r, col, h=.62, r0=.8, vary=.45, sides=7):
+        r *= 1 - vary / 2 + vary * rs.rand()
         for s in ((1,) if a == 0 else (1, -1)):
             q = math.radians(a) * s
             o = V((S(q), 0, C(q)))
             p, n = F.hit(V((0, y, .32)) + o * r0, -o)
             u = n.orthogonal().normalized(); w = n.cross(u)
-            v = [p - n * r * .3 + (u * C(t) + w * S(t)) * r * (1 + .14 * rs.rand()) for t in (TAU * i / 7 for i in range(7))] + [p + n * r * h * .62 + (u * C(t) + w * S(t)) * r * .72 for t in (TAU * (i + .5) / 6 for i in range(6))] + [p + n * r * h]
+            v = [p - n * r * .3 + (u * C(t) + w * S(t)) * r * (1 + .14 * rs.rand()) for t in (TAU * i / sides for i in range(sides))] + [p + n * r * h * .62 + (u * C(t) + w * S(t)) * r * .72 for t in (TAU * (i + .5) / 6 for i in range(6))] + [p + n * r * h]
             b.add(hull(v), col, F.weight(p), shade=.46 + .12 * rs.rand(), angle=26, name="moss")
     for y, a, r, col in ((-.14, 0, .085, "leaf_dark"), (-.13, 26, .080, "leaf"), (-.03, 12, .095, "leaf"), (-.02, 38, .080, "leaf_dark"), (.08, 0, .095, "leaf_dark"), (.08, 27, .090, "leaf"), (.09, 52, .070, "leaf_dark"), (.18, 14, .085, "leaf"), (.19, 40, .075, "leaf_dark"), (.26, 0, .070, "leaf")):
         lump(y, a, r, col)
+    for y, a, r in ((-.17, 14, .040), (-.08, 50, .045), (.02, 58, .040), (.14, 62, .050), (.25, 24, .055), (.27, 46, .045), (-.19, 34, .035)):  # the edge creeps on
+        lump(y, a, r, "leaf" if y > 0 else "leaf_dark", .5)
+    for x, z, r, col in ((0, .36, .085, "leaf_dark"), (-.075, .335, .070, "leaf"), (.08, .34, .062, "leaf"), (.03, .28, .066, "leaf"), (-.04, .265, .055, "leaf_dark"), (.095, .27, .045, "leaf_dark"), (-.01, .215, .042, "leaf")):  # down the rump
+        p, n = F.hit((x, 1, z), (0, -1, 0))
+        u = n.orthogonal().normalized(); w = n.cross(u)
+        b.add(hull([p - n * r * .3 + (u * C(t) + w * S(t)) * r for t in (TAU * i / 7 for i in range(7))] + [p + n * r * .35 + (u * C(t) + w * S(t)) * r * .7 for t in (TAU * i / 6 for i in range(6))] + [p + n * r * .55]), col, F.weight(p), shade=.50, angle=26, name="moss")
+    for y, a, r in ((-.09, 47, .078), (.03, 66, .070), (.17, 53, .085)):  # grey plates of stone look out from under the moss
+        lump(y, a, r, "stone", .42, vary=.1, sides=5)
+    for y, a, L in ((-.15, 8, .08), (-.05, 30, .09), (.05, 44, .08), (.12, 14, .09), (.21, 30, .09), (.24, 8, .10)):
+        fur(F, y, .32, a, (.5 * S(math.radians(a)), .4, .9), L, .040, "leaf_lime", r=.8, T=.012, lift=1.1, shade=.5)
     for y, a, r in ((-.12, 62, .030), (-.04, 70, .036), (-.18, 78, .026), (.03, 80, .028), (.24, 66, .026), (-.10, 88, .022)):
         lump(y, a, r, "bark", .8)
     for x, y, h in ((.03, -.01, .10), (.10, .07, .085), (-.06, .10, .095), (-.13, .01, .08)):  # white flowers

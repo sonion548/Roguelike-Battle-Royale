@@ -1,0 +1,276 @@
+{
+ "batch": "beast-models",
+ "round": 12,
+ "items": [
+  {
+   "id": "model/marsh_lynx",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.4,
+    "color": 8.5,
+    "detail": 8.4,
+    "technical": 8.0
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit8/marsh_lynx_model.png",
+    "critic_out8/heads.png",
+    "critic_out8/backs.png",
+    "critic_out8/check.log"
+   ],
+   "good": "Large tufted ears, ruff and bob tail identify a lynx; seated slit eyes under lids give it character.",
+   "improve": [
+    "Third teal stripe: the haunch fur lock cuts it in two in the side and back views; move that lock 5-6 cm back or lift the stripe above it.",
+    "Face, front view: narrow the flat muzzle about 15%, add a nose-to-mouth line; move the cheek locks 2 cm out so they stop covering the outer eye.",
+    "Orange saddle: replace the straight lower edge by 4-5 jagged points or overlapping locks.",
+    "Rump: the block under the tail still sticks out behind the thigh in the side view; pull it in 4-5 cm."
+   ]
+  },
+  {
+   "id": "model/stripe_skunk",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.0,
+    "form": 8.6,
+    "color": 8.7,
+    "detail": 8.5,
+    "technical": 8.2
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit8/stripe_skunk_model.png",
+    "critic_out8/heads.png",
+    "critic_out8/backs.png",
+    "critic_out8/check.log"
+   ],
+   "good": "Plume tail reads at any distance; seated eyes, cupped ears and white blaze give a finished face.",
+   "improve": [
+    "Third teal stripe: a fur lock chops it into pieces in the side view; move the lock behind it.",
+    "Rump from behind: still a smooth ball between the hind legs; 3 more locks below the tail root.",
+    "Paws from behind: flatten the ball heels."
+   ]
+  },
+  {
+   "id": "model/dust_hare",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.4,
+    "form": 8.0,
+    "color": 8.4,
+    "detail": 8.0,
+    "technical": 8.4
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit8/dust_hare_model.png",
+    "critic_out8/heads.png",
+    "critic_out8/backs.png",
+    "critic_out8/check.log"
+   ],
+   "good": "Very long black-tipped ears are unmistakable; layered back fur and white tail read well from behind.",
+   "improve": [
+    "Hind legs: feet about 40% longer, thigh about 25% bigger, hocks lower; now it stands like a small deer and the spring idea is lost.",
+    "Neck: shorten about 25% and bring the skull back; the long neck causes the deer look.",
+    "Head: bald egg; add a brow plane, a cheek volume, a split upper lip and 4-5 locks behind the ears; sink the bulging eyes about 35%.",
+    "Rump: break the straight vertical white edge with fur points."
+   ]
+  },
+  {
+   "id": "model/river_otter",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.2,
+    "form": 7.8,
+    "color": 8.0,
+    "detail": 7.8,
+    "technical": 8.2
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit8/river_otter_model.png",
+    "critic_out8/heads.png",
+    "critic_out8/backs.png",
+    "critic_out8/check.log"
+   ],
+   "good": "Long low body with a thick tail; whiskers and cream bib give a friendly otter face.",
+   "improve": [
+    "Hips and shoulders: seen from above they are two balls on a tube; narrow the hips about 15% and fill the waist about 20%.",
+    "Rump fur: spikes stand up like a boar's; lay them flat, half as high, for a sleek wet coat.",
+    "Eyes: discs stand out from the skull in front and top views; sink about 45%, turn forward 15 degrees, add an upper lid.",
+    "Colour from behind: one brown; darker back stripe and tail tip, flank about 15% lighter.",
+    "Head: flatten the bald dome, add a brow; blunt the two dagger-like cheek locks."
+   ]
+  },
+  {
+   "id": "model/thistle_hog",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.1,
+    "form": 8.5,
+    "color": 9.0,
+    "detail": 8.3,
+    "technical": 8.4
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit8/thistle_hog_model.png",
+    "critic_out8/heads.png",
+    "critic_out8/backs.png",
+    "critic_out8/check.log"
+   ],
+   "good": "Overlapping leaf quills with pale tips and purple blossoms: one original idea, readable at once.",
+   "improve": [
+    "Rump: a bald brown wall in the back view; 8-10 hanging leaves in two rows down to 6 cm above the feet.",
+    "Eyes: sink the side beads about 40%, add a small lid.",
+    "Shoulders: bare brown patch in front; one row of 3-4 short leaves per side.",
+    "Attach the two floating leaf parts near (-0.14, 0.08, 0.49)."
+   ]
+  },
+  {
+   "id": "model/moss_toad",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.9,
+    "form": 8.3,
+    "color": 8.6,
+    "detail": 8.1,
+    "technical": 8.2
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: cleaner faces and finished rear views",
+   "evidence": [
+    "crit8/moss_toad_model.png",
+    "critic_out8/heads.png",
+    "critic_out8/backs.png",
+    "critic_out8/check.log"
+   ],
+   "good": "Wide grumpy mouth and yellow eyes under heavy lids; squat mass with a flowering moss cap.",
+   "improve": [
+    "Back view: two smooth halves with a crease look like bare buttocks; fill the crease and run 5-6 moss clumps down the rump.",
+    "Side view: the rump ends in a hanging slab behind the thigh; round it and pull it in 5-6 cm.",
+    "Moss: equal hexagonal cobbles; vary size by 40%, add tufts, let the edge creep down the flanks.",
+    "Stone idea: 2-3 grey stone plates under the moss; nothing says stone now.",
+    "Green to brown: break the straight trouser line on the legs; attach the floating toes of both front paws."
+   ]
+  },
+  {
+   "id": "animation/marsh_lynx",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.4,
+    "timing": 8.6,
+    "polish": 8.5
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: fuller extension at the strike and more follow-through",
+   "evidence": [
+    "crit8/marsh_lynx_motion.png",
+    "critic_out8/marsh_lynx_sheet.png",
+    "critic_out8/x.png",
+    "critic_out8/x_marsh_lynx.log"
+   ],
+   "good": "The paw now travels from outside across the midline; clear rear-up, then a forward lunge with open mouth.",
+   "improve": [
+    "Attack1 frames 3-4: raise the paw another 10-12 cm to jaw height, it stays at chest height.",
+    "Attack1 frames 5-6: extend the foreleg 12-15 cm further forward; the elbow stays bent.",
+    "Attack1 frame 7 from behind: 8 degrees more chest yaw so the body shows the swipe the paw cannot."
+   ]
+  },
+  {
+   "id": "animation/dust_hare",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.0,
+    "readability": 7.3,
+    "timing": 8.1,
+    "polish": 7.7
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: fuller extension at the strike and more follow-through",
+   "evidence": [
+    "crit8/dust_hare_motion.png",
+    "critic_out8/dust_hare_sheet.png",
+    "critic_out8/x.png",
+    "critic_out8/x_dust_hare.log"
+   ],
+   "good": "Real hop: hind feet land together, fore feet catch, clear air time; light landing.",
+   "improve": [
+    "Attack1 frames 8-10: the hind legs never extend, the feet hang under the rump; stretch them straight back, soles out, 25-30 cm behind the tail at rump height, held 2 frames.",
+    "Attack1: the kick points away from the faced target; turn the body 150-180 degrees in the wind-up or strike forward.",
+    "Attack1 frames 2-5: looks like Idle; sink the hips 10 cm, ears flat back.",
+    "Ears: rigid in Run and Attack1; lag 2 frames, 20-25 degrees back in the air and forward at landing.",
+    "Run frames 6-7: longer flight stretch, hind feet about 15 cm further back."
+   ]
+  },
+  {
+   "id": "animation/river_otter",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.6,
+    "readability": 8.6,
+    "timing": 8.4,
+    "polish": 7.9
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: fuller extension at the strike and more follow-through",
+   "evidence": [
+    "crit8/river_otter_motion.png",
+    "critic_out8/river_otter_sheet.png",
+    "critic_out8/x.png",
+    "critic_out8/x_river_otter.log"
+   ],
+   "good": "Bite with a visible coil aside and a full-body dart, tail countering; fluid low bound.",
+   "improve": [
+    "Hit frame 3: the tail goes 12.6 cm under the ground and looks cut off; raise the tail root 15 degrees or bend the tip along the ground.",
+    "Run frames 11-0: arch the back 6-8 cm higher when the feet gather; the back stays almost flat.",
+    "Death frame 37: the body lies stiff as a board; curl spine and tail 20-25 degrees."
+   ]
+  },
+  {
+   "id": "animation/thistle_hog",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.0,
+    "readability": 7.5,
+    "timing": 8.1,
+    "polish": 7.6
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: fuller extension at the strike and more follow-through",
+   "evidence": [
+    "crit8/thistle_hog_motion.png",
+    "critic_out8/thistle_hog_sheet.png",
+    "critic_out8/x.png",
+    "critic_out8/x_thistle_hog.log"
+   ],
+   "good": "Busy short-legged trot fits the animal; blossoms and leaves keep the shape in every pose.",
+   "improve": [
+    "Attack1 frames 7-9: the back never leads; pitch the body 50-60 degrees nose under, curl into a ball, crown of quills toward the target.",
+    "Attack1 frame 8: the nose is 10.6 cm under the ground; tuck the head to the chest.",
+    "Attack1 frames 2-5: crouch hardly visible; sink 5 cm and move back 8 cm.",
+    "Attack1 frames 10-12: landing squash of 4 cm, quills flare 10-15 degrees for 3 frames."
+   ]
+  },
+  {
+   "id": "animation/moss_toad",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.7,
+    "readability": 8.7,
+    "timing": 8.6,
+    "polish": 8.3
+   },
+   "benchmark": "pets in well-reviewed stylised hero games: fuller extension at the strike and more follow-through",
+   "evidence": [
+    "crit8/moss_toad_motion.png",
+    "critic_out8/moss_toad_sheet.png",
+    "critic_out8/x.png",
+    "critic_out8/x_moss_toad.log"
+   ],
+   "good": "Croak is unmistakable from side and front: sinks, rears, mouth wide; heavy hop with real air time.",
+   "improve": [
+    "Attack1 frames 7-11: swell the throat about 20%, show a tongue in the black mouth.",
+    "Run frames 10-11: the hind leg folds up through the flank and drags the stripes; lower the knee about 5 cm.",
+    "Death frame 20: left foot 7.2 cm under the ground.",
+    "Flowers: 2 frames of lag after croak and landing."
+   ]
+  }
+ ]
+}

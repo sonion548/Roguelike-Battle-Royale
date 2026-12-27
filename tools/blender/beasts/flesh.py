@@ -374,13 +374,13 @@ def unfold(verts, tris, limit=-.05, rounds=14):
     return out
 
 
-def grow(b, bones, at, k):
+def grow(b, bones, at, k, move=(0, 0, 0)):
     """Makes a finished part of the body bigger (head with eyes, teeth and horns) without a seam: every point moves by its share of these bones."""
     at = V(at)
     for i, (p, w) in enumerate(zip(b.v, b.w)):
         x = sum(w.get(n, 0) for n in bones)
         if x:
-            b.v[i] = p + (p - at) * (k - 1) * x
+            b.v[i] = p + (p - at) * (k - 1) * x + V(move) * x
 
 
 def even(b, near=.03):

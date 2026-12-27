@@ -22,11 +22,16 @@ def moved(p, q, y0):
     return (p[0] + dx, y + (p[1] - y0) * k, p[2] * k) + tuple(r * t for r in p[3:])
 
 
+def flat(p, name):
+    """The thighs of a long low animal may not stand out above its back."""
+    return p[:3] + (p[3] * .9, p[4] * .60) if name == "river_otter" and p[4] > .08 else p
+
+
 def legs(F, name, paws=True, claws="coal"):
     out = []
     for q, pts, bones, y0 in ((LEGS[name]["fore"], FORE, ("Chest", "LeftUpperArm", "LeftLowerArm", "LeftHand"), -.20), (LEGS[name]["hind"], HIND, ("Hips", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot"), .40)):
         k, t = q[:2]
-        leg(F, bones, [[moved(p, q, y0) for p in part] for part in pts], melt=(.05 * k, .025 * k))
+        leg(F, bones, [[flat(moved(p, q, y0), name) for p in part] for part in pts], melt=(.05 * k, .025 * k))
         if paws:
             x, y, _ = moved((.160, -.220 if y0 < 0 else .375, 0), q, y0)
             r = .026 * t * k ** .5
@@ -149,7 +154,7 @@ def marsh_lynx(true=False):
     """The one idea: a cat out of the reeds. Long brushes on the ears, a beard like dry grass, dark wet legs with very large paws."""
     COAT, DARK, PALE = "stone_warm", "bark_dark", "cloth_cream"
     F = Flesh("marsh_lynx")
-    F.mass([(0, .50, .69, .118, .120), (0, .34, .70, .142, .145), (0, .10, .685, .142, .158), (0, -.16, .65, .155, .185), (0, -.31, .69, .135, .165)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
+    F.mass([(0, .47, .70, .112, .108), (0, .34, .70, .142, .145), (0, .10, .685, .142, .158), (0, -.16, .65, .155, .185), (0, -.31, .69, .135, .165)], ["Hips", "Hips", "Spine", "Chest", "Chest"], .06, 5)
     F.mass([(0, -.30, .72, .118, .145), (0, -.42, .82, .102, .115), (0, -.48, .88, .096, .100)], ["Chest", "Neck", {"Neck": .5, "Head": .5}], .05, 4)
     F.mass([(0, .54, .755, .055, .055), (0, .64, .79, .060, .060), (0, .71, .83, .050, .052)], ["Hips", "Tail1", "Tail2"], .03)
     tips = legs(F, "marsh_lynx")
@@ -157,7 +162,7 @@ def marsh_lynx(true=False):
     F.zone("belly", lambda P: np.where(P[:, 1] < .46, np.interp(P[:, 1], [-.42, -.28, -.05, .20, .46], [.76, .62, .555, .58, .62]) + .010 * np.sin(P[:, 1] * 40) - P[:, 2] - 1.2 * np.maximum(0, np.abs(P[:, 0]) - .075), -1) - np.where(P[:, 2] < .50, 9 * np.maximum(0, np.abs(P[:, 0]) - .13), 0))
     F.zone("sock", lambda P: np.where(np.abs(P[:, 0]) > .08, .27 - P[:, 2] + .045 * np.cos(TAU * (P[:, 1] + .165) / .11), -1))
     F.zone("tip", lambda P: P[:, 1] - .625)
-    F.zone("back", lambda P: np.where((P[:, 1] > -.36) & (P[:, 1] < .56), P[:, 2] - row(P, [-.36, -.15, .10, .34, .56], [.80, .735, .755, .765, .735]) + .018 * np.sin(P[:, 1] * 38), -1))
+    F.zone("back", lambda P: np.where((P[:, 1] > -.36) & (P[:, 1] < .56), P[:, 2] - row(P, [-.36, -.15, .10, .34, .56], [.80, .735, .755, .765, .735]) + .055 * np.abs((P[:, 1] * 7.5) % 1 - .5) - .022, -1))
     F.put({"": COAT, "belly": PALE, "sock": DARK, "tip": DARK, "back": "dirt"}, shade={"": .34, "back": .62, "belly": .42, "sock": .46, "tip": .40}, angle=15, grad=("z", -.10, .10))
     b = F.b
     feet(b, tips, "bone")
@@ -181,7 +186,7 @@ def marsh_lynx(true=False):
             o = V((S(TAU * q / 6 + y * 9), -.3 * C(TAU * q / 6 + y * 9), C(TAU * q / 6 + y * 9)))
             p, n = F.hit(V((0, y, z)) + o * .25, -o)
             tuft(F, p, n, (0, .85, .50), .115, .070, .020, COAT if y < .65 else DARK, F.weight(p), lift=.30, tip=DARK if y < .65 else None, cut=.4, shade=.40)
-    for y, z, a, L in ((.40, .70, 50, .13), (.46, .68, 86, .13), (.44, .70, 24, .12)):
+    for y, z, a, L in ((.47, .72, 34, .10), (.52, .66, 88, .09), (.44, .72, 18, .10)):
         fur(F, y, z, a, (.05, .9, -.45), L, .085, COAT, lift=.18, shade=.36)
     lynx_head(b, COAT, DARK, PALE)
     grow(b, ("Head", "Jaw"), (0, -.46, .88), 1.24)
@@ -191,8 +196,8 @@ def marsh_lynx(true=False):
 
 def lynx_head(b, COAT, DARK, PALE):
     H = Flesh("head", b)
-    H.mass([(0, -.46, .89, .100, .100), (0, -.55, .930, .132, .118), (0, -.635, .925, .126, .108), (0, -.705, .895, .080, .075), (0, -.755, .885, .060, .056)], [{"Neck": .5, "Head": .5}, "Head", "Head", "Head", "Head"], .02, 4)
-    H.mass([(.034, -.745, .868, .036, .034), (.075, -.67, .872, .040, .044)], "Head", .02)
+    H.mass([(0, -.46, .89, .100, .100), (0, -.55, .930, .132, .118), (0, -.635, .925, .126, .108), (0, -.705, .895, .070, .075), (0, -.755, .885, .050, .056)], [{"Neck": .5, "Head": .5}, "Head", "Head", "Head", "Head"], .02, 4)
+    H.mass([(.028, -.745, .868, .031, .034), (.075, -.67, .872, .040, .044)], "Head", .02)
     H.mass([(.050, -.690, .985, .032, .022), (.088, -.65, .990, .032, .022)], "Head", .02)
     H.carve([(.082, -.735, .945, .030, .028)], .015)
     H.skin(560, cell=.0085)
@@ -203,8 +208,9 @@ def lynx_head(b, COAT, DARK, PALE):
     J.skin(130, cell=.0085)
     J.put(PALE, shade=.42, angle=15, grad=("z", -.05, .05))
     nose(b, -.820, .893, .92, "flesh")
-    lips(b, (-.62, .845), (-.765, .838), .066, .040)
-    fang(b, .033, -.768, .842, .034, .0095, "Head", out=.003, sink=.010)
+    lips(b, (-.62, .845), (-.765, .838), .060, .034)
+    block(b, [(-.004, -.822, .872), (.004, -.822, .872), (-.004, -.806, .846), (.004, -.806, .846), (0, -.79, .86)], "black", "Head", shade=.3, ao=.3)
+    fang(b, .028, -.768, .842, .034, .0095, "Head", out=.003, sink=.010)
     fang(b, .028, -.745, .822, .026, .0085, "Jaw", up=True, out=.003, sink=.008)
     p, _ = H.hit((.36, -.93, .942), (-.60, .55, 0))
     n = V((.60, -.78, .14)).normalized()
@@ -222,7 +228,7 @@ def lynx_head(b, COAT, DARK, PALE):
         block(b, [(.058, -.568, 1.040), (.122, -.545, 1.000), (.090, -.566, 1.095), (.146, -.542, 1.060), (.134, -.542, 1.130), (.10, -.53, 1.04)], PALE, "Head", side=s, shade=.40, name="ear")
         b.add(sweep([V((s * .132, -.522, 1.125)), V((s * .148, -.514, 1.180)), V((s * .172, -.492, 1.235))], [(.022, .018), (.019, .015), (.001, .001)], n=5), DARK, "Head", shade=.36, angle=16, name="ear")
         # the beard: long locks that hang from the cheeks
-        for y, z, L, d, c in ((-.585, .915, .15, (.50, .62, -.35), COAT), (-.605, .885, .17, (.34, .50, -.80), PALE), (-.640, .862, .14, (.22, .34, -.90), PALE), (-.565, .960, .12, (.55, .80, .10), COAT)):
+        for y, z, L, d, c in ((-.555, .905, .14, (.50, .70, -.35), COAT), (-.605, .885, .17, (.34, .50, -.80), PALE), (-.640, .862, .14, (.22, .34, -.90), PALE), (-.565, .960, .12, (.55, .80, .10), COAT)):
             p, n = H.hit((s * .5, y, z), (-s, .02, 0))
             tuft(H, p, n, (s * d[0], d[1], d[2]), L, .105, .022, c, "Head", lift=.22, tip=DARK if c == PALE else None, cut=.70, shade=.42)
 
@@ -310,9 +316,9 @@ def stripe_skunk(true=False):
     b = F.b
     feet(b, tips, "bone")
     sign(F, (((.17, .33), (.11, .22)), ((.22, .325), (.17, .21)), ((.27, .31), (.22, .21))), .024)
-    for y, z, a, L in ((-.20, .29, 74, .10), (-.12, .29, 100, .11), (-.02, .30, 78, .12), (.06, .30, 104, .12), (.15, .31, 74, .12), (-.22, .29, 122, .09)):
+    for y, z, a, L in ((-.20, .29, 74, .10), (-.12, .29, 100, .11), (-.02, .30, 78, .12), (.06, .30, 104, .12), (.02, .31, 58, .11), (-.22, .29, 122, .09)):
         fur(F, y, z, a, (.1, .85, -.45), L, .080, COAT, r=.5, T=.018, lift=.26, shade=.50)
-    for y, z, a, L in ((.27, .29, 28, .11), (.31, .27, 60, .11), (.30, .27, 100, .10)):  # below the tail
+    for y, z, a, L in ((.29, .30, 24, .11), (.33, .27, 50, .10), (.33, .25, 90, .09), (.34, .24, 125, .08)):  # below the tail
         fur(F, y, z, a, (.05, .6, -.8), L, .075, COAT, r=.5, tilt=1.2, T=.018, lift=.28, shade=.54)
     for i, y in enumerate((-.25, -.18, -.11, -.04, .03, .10, .17, .24)):  # two white stripes from the nape to the tail
         fur(F, y, .30, (12, 20, 27, 32, 34, 32, 26, 16)[i], (.0, 1, .04), .125, .066, WHITE, r=.5, T=.016, lift=.16, shade=.46 + .05 * (i % 2))
