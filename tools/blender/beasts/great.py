@@ -81,7 +81,7 @@ def sky_dragon(true=False):
         L_ = "Left" if s > 0 else "Right"
         for (y, z, x), Bn, K in (((-.52, .50, .20), L_ + "UpperArm", 1.0), ((.80, .50, .19), L_ + "UpperLeg", 1.05)):
             for dz, L, dx in ((.10, .40, .10), (.0, .48, .16), (-.09, .34, .10)):
-                cloud(b, [(s * x, y, z + dz), (s * (x + dx * .7), y + L * .35 * K, z + dz + .05), (s * (x + dx), y + L * .75 * K, z + dz + .02), (s * (x + dx * .8), y + L * K, z + dz + .10), (s * (x + dx * .7), y + L * .90 * K, z + dz + .16)], .070 * K, CLOUD, Bn)
+                cloud(b, [(s * x, y, z + dz), (s * (x + dx * .7), y + L * .35 * K, z + dz + .05), (s * (x + dx), y + L * .75 * K, z + dz + .02), (s * (x + dx * .8), y + L * K, z + dz + .10), (s * (x + dx * .7), y + L * .90 * K, z + dz + .16)], .070 * K, CLOUD, {("Chest" if "Arm" in Bn else "Hips"): .75, Bn: .25})
     o = (0, 2.44, .86)
     for dx, dz, L in ((0, .16, .62), (.16, .06, .55), (-.16, .06, .55), (.10, -.08, .44), (-.10, -.08, .44)):
         cloud(b, [o, (dx * .7, o[1] + L * .35, o[2] + dz * .5), (dx * 1.3, o[1] + L * .75, o[2] + dz * 1.4), (dx * 1.1, o[1] + L * .98, o[2] + dz * 1.6 + .10), (dx * .7, o[1] + L * .86, o[2] + dz * 1.4 + .17)], .085, CLOUD if dx or dz < 0 else "e_white", "Tail3")
@@ -476,7 +476,7 @@ def old_mountain(true=False):
     stone(22, (.88, -.08, 1.40), (.23, .25, .30), "LeftUpperArm", DARK, side=1)
     stone(23, (.97, -.04, 1.08), (.24, .24, .22), "LeftLowerArm", WARM, side=1)
     stone(24, (.95, -.18, .74), (.32, .33, .36), "LeftLowerArm", STONE, side=1, turn_=(-14, 0, 0))
-    stone(25, (.90, -.34, .32), (.32, .30, .27), "LeftHand", DARK, side=1)
+    stone(25, (.90, -.34, .285), (.33, .31, .285), "LeftHand", DARK, side=1)
     for i, x in enumerate((-.21, -.07, .07, .21)):
         stone(30 + i, (.90 + x, -.58, .27), (.075, .13, .11), "LeftHand", STONE, side=1, n=10)
         stone(35 + i, (.90 + x, -.66, .11), (.070, .10, .105), "LeftHand", WARM, side=1, n=10)

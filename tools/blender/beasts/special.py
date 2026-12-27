@@ -400,8 +400,8 @@ def lantern_moth(true=False):
 # ------------------------------------------------------------------------------------------------ flock and swarm
 
 STARS = [  # place in the great bird that the flock draws, size
-    ((0, -.66, 1.50), 1.55), ((0, -.20, 1.34), 1.75), ((0, .22, 1.22), 1.6), ((.20, .60, 1.06), 1.35), ((-.20, .60, 1.06), 1.35),
-    ((.44, -.30, 1.48), 1.5), ((-.44, -.30, 1.48), 1.5), ((.84, -.16, 1.70), 1.45), ((-.84, -.16, 1.70), 1.45), ((1.18, .12, 1.86), 1.3), ((-1.18, .12, 1.86), 1.3)]
+    ((0, -.92, 1.52), 1.55), ((0, -.34, 1.40), 1.75), ((0, .24, 1.20), 1.6), ((.27, .74, 1.02), 1.35), ((-.27, .74, 1.08), 1.35),
+    ((.58, -.40, 1.54), 1.5), ((-.58, -.36, 1.58), 1.5), ((1.02, -.20, 1.74), 1.45), ((-1.02, -.16, 1.78), 1.45), ((1.42, .14, 1.92), 1.3), ((-1.42, .18, 1.96), 1.3)]
 BEES = [((0, .0, 1.28), 1.9), ((.42, -.32, 1.42), .95), ((-.46, -.22, 1.20), 1.0), ((.36, .36, 1.12), .95), ((-.34, .40, 1.46), .9), ((.04, -.58, 1.12), .9), ((.62, .06, 1.24), .85), ((-.10, .20, 1.72), .9), ((-.66, .14, 1.52), .85)]
 
 
@@ -435,15 +435,17 @@ def starling_cloud(true=False):
         b.add(ball(.006, .0105, .0105, 6, 4).move(s * .0345, -.120, .038), "e_white", "B", shade=.6, angle=50, ao=0, occlude=False, name="eye")
         b.add(ball(.004, .0055, .0060, 5, 3).move(s * .0395, -.123, .038), "black", "B", shade=.2, angle=50, ao=0, name="eye")
         W = "L" if s > 0 else "R"
-        # the wing: arm, hand and three layers of feathers
+        # the wing: arm and hand run forward to the wrist, then the long feathers sweep back to a point; two rows of coverts lie over them
         r = V((s * .040, -.030, .024))
-        for x0, x1, y0, y1, col, sh, dz in ((.0, .150, -.050, .072, SHINE, .46, 0), (.120, .235, -.066, .060, SKIN, .58, .008), (.205, .330, -.050, .046, SKIN, .50, .012)):
-            q = [r + V((s * x, y, z + dz)) for x, y in ((x0, y0), (x1, y0 - .010 if x1 < .3 else y0 + .055), (x1, y1 if x1 < .3 else y0 + .085), (x0, y1)) for z in (-.004, .005)]
-            b.add(hull(q), col, W, shade=sh, angle=16, name="wing")
-        for i, (x, L) in enumerate(((.03, .060), (.085, .062), (.14, .070), (.195, .076), (.245, .076), (.290, .068))):
-            o = r + V((s * x, .040 - .012 * (i > 3), .004))
-            d = V((s * (.10 + .15 * i), 1, 0)).normalized()
-            b.add(hull([o + V((s * .022, 0, .004)), o - V((s * .022, 0, -.004)), o + V((s * .022, 0, -.003)), o - V((s * .022, 0, .003)), o + d * L * .75 + V((s * .016, 0, 0)), o + d * L * .8 - V((s * .014, 0, 0)), o + d * L]), SKIN if i % 2 else "cloth_teal", W, shade=.42 if i % 2 else .30, angle=16, name="wing")
+        E = lambda *q: r + V((s * q[0], q[1], q[2]))  # noqa: E731,B023
+        for q, col, sh in ((((0, -.034), (.090, -.060), (.150, -.066), (.150, .010), (.090, .032), (0, .046)), SHINE, .50), (((.140, -.066), (.200, -.052), (.255, -.016), (.235, .012), (.140, .012)), SKIN, .60)):
+            b.add(hull([E(x, y, z) for x, y in q for z in (-.005, .007)]), col, W, shade=sh, angle=16, name="wing")
+        feather = lambda o, d, L, w, col, sh, dz: b.add(hull([E(o[0] + e * w * k, o[1] + d[1] * L * u, dz + z) + V((s * d[0] * L * u, 0, 0)) for u, k in ((0, .8), (.55, 1.0), (.85, .6)) for e in (-1, 1) for z in (-.002, .002)] + [E(o[0], o[1] + d[1] * L, dz) + V((s * d[0] * L, 0, 0))]), col, W, shade=sh, angle=16, name="wing")  # noqa: E731,B023
+        for i, (x, y, a, L) in enumerate(((.012, .020, 4, .085), (.045, .016, 8, .092), (.078, .012, 13, .098), (.110, .004, 20, .106), (.142, -.004, 29, .118), (.172, -.012, 40, .134), (.200, -.020, 51, .146), (.226, -.026, 61, .150))):
+            d = (S(math.radians(a)), C(math.radians(a)))
+            feather((x, y), d, L, .019, SKIN if i % 2 else "slate", .40 if i % 2 else .34, -.002)
+        for i, (x, y, a, L) in enumerate(((.020, .004, 4, .052), (.055, .000, 8, .056), (.090, -.006, 14, .060), (.124, -.014, 24, .062), (.158, -.022, 36, .064), (.190, -.026, 48, .060))):
+            feather((x, y), (S(math.radians(a)), C(math.radians(a))), L, .019, "cloth_teal" if i % 2 else SHINE, .34 if i % 2 else .42, .009)
         for x, y, z in ((.032, -.045, .034), (.044, -.010, .030), (.036, .030, .030), (.020, .055, .034)):  # the stars that give them their name
             p, n = F.hit((s * x * 4, y, z + x * 2), (-s * 2, 0, -1))
             b.add(ball(.0062, .0072, .0034, 5, 3).move(*(p + n * .001)), STAR, "B", shade=.6, angle=50, name="mark")
@@ -587,21 +589,23 @@ def stone_worm(true=False):
                 c = p - t * (back * L * (1 + e) - L * .35)
                 q += [c + d * r * (lift * h - (.10 if back else .12)), c + d * r * (.80 if back else .74)]
             col = (STONE, DARK, STONE, WARM)[(j + (a != 0) + (abs(a) > 100)) % 4] if abs(a) < 130 else WARM
-            b.add(hull(q), col, w, shade=.46 + rnd.uniform(-.04, .05), angle=14, grad=("z", -.10, .12), name="rock")
+            b.add(hull(q), col, dict(w(p - t * L * .3)), shade=.46 + rnd.uniform(-.04, .05), angle=14, grad=("z", -.10, .12), name="rock")
+        one = w(p)  # crystals and grass sit on one piece, or they swell when the worm bends
+        one = {max(one, key=one.get): 1}
         if j % 2 == 0 and r > .16:  # crystals and grass along the back
             o = p + top * r * 1.02 - t * .05
             for n_, (x, z, q) in enumerate(((0, .30, .062), (.10, .20, .046), (-.09, .22, .048), (.03, .16, .040))):
                 d = (top + side * x * 4 - t * (.35 + .1 * n_)).normalized()
                 c = o + side * x * r - t * .05 * (n_ % 2)
                 y = r / WORM["r"]
-                b.add(sweep([c - d * .06, c + d * z * .70 * y, c + d * z * y], [(q * y, q * y), (q * .88 * y, q * .88 * y), (.002, .002)], n=5), GEM if n_ < 3 else "e_white", w, shade=.40 + .05 * n_, angle=14, ao=.2, occlude=False, name="glow")
+                b.add(sweep([c - d * .06, c + d * z * .70 * y, c + d * z * y], [(q * y, q * y), (q * .88 * y, q * .88 * y), (.002, .002)], n=5), GEM if n_ < 3 else "e_white", one, shade=.40 + .05 * n_, angle=14, ao=.2, occlude=False, name="glow")
         elif r > .16:
             g = p + top * r * 1.10 - t * .04
             for n_ in range(5):
                 x = rnd.uniform(-.5, .5)
                 d = (top + side * x - t * rnd.uniform(.2, .8)).normalized()
                 c = g + side * x * r * .7
-                b.add(sweep([c - d * .05, c + d * .09, c + d * .17 - t * .03], [(.030, .010), (.022, .009), (.001, .001)], n=4, up=tuple(t)), "moss" if n_ % 2 else "grass", w, shade=.48, angle=20, name="tree")
+                b.add(sweep([c - d * .05, c + d * .09, c + d * .17 - t * .03], [(.030, .010), (.022, .009), (.001, .001)], n=4, up=tuple(t)), "moss" if n_ % 2 else "grass", one, shade=.48, angle=20, name="tree")
         s_ += step
         j += 1
     # the bond on both flanks of the middle

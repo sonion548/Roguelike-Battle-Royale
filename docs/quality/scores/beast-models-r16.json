@@ -1,0 +1,536 @@
+{
+ "batch": "beast-models",
+ "round": 16,
+ "items": [
+  {
+   "id": "model/twin_adders",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.5,
+    "form": 8,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 8.5
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/twin_adders_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/twin_adders/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/twin_adders.txt"
+   ],
+   "good": "Two mirrored colour schemes and a crossing tail; zigzags read clearly from above.",
+   "improve": [
+    "silhouette: raise the necks about 15% and lean them apart, so two animals show from behind, not a U.",
+    "form: replace the 90 degree corner at the neck base with a 3-ring curve of about 15 cm radius.",
+    "detail: fan 3-4 raised scales at the back of each skull; the nape is a flat patch from behind.",
+    "technical: fade the white and black zigzag into the skull; the bars bunch up at the nape in the top view."
+   ]
+  },
+  {
+   "id": "model/shell_crab",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.5,
+    "form": 9,
+    "color": 9,
+    "detail": 9,
+    "technical": 8.5
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/shell_crab_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/shell_crab/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/shell_crab.txt"
+   ],
+   "good": "Leaning spiral shell, uneven claws and stalk eyes: recognisable at any distance.",
+   "improve": [
+    "technical: close the gap between shell lip and red back that shows daylight in the back view."
+   ]
+  },
+  {
+   "id": "model/lantern_moth",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.5,
+    "form": 9,
+    "color": 9,
+    "detail": 9,
+    "technical": 9
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/lantern_moth_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/lantern_moth/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/lantern_moth.txt"
+   ],
+   "good": "Four patterned wings and a caged lantern abdomen; the best view is the player's own.",
+   "improve": []
+  },
+  {
+   "id": "model/starling_cloud",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8,
+    "form": 7.5,
+    "color": 9,
+    "detail": 8,
+    "technical": 8
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/starling_cloud_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/starling_cloud/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/starling_cloud.txt"
+   ],
+   "good": "Purple, teal and navy birds with speckles read as a flock from behind in flight.",
+   "improve": [
+    "silhouette: separate the centre column by 25 cm in height and length; six wings stack into one slab from above.",
+    "form: taper the outer wing from the wrist to a point and sweep it back 20 degrees; now a square board with a step.",
+    "detail: add a second row of coverts over the wing root; the upper wing is two bare rectangles.",
+    "technical: move the two teal birds 15 cm apart; their wingtips share one plane and render a black patch at rest."
+   ]
+  },
+  {
+   "id": "model/nettle_bees",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.5,
+    "color": 9,
+    "detail": 9,
+    "technical": 8.5
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/nettle_bees_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/nettle_bees/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/nettle_bees.txt"
+   ],
+   "good": "Nettle-leaf wings and lime stings make an original swarm with a clear queen.",
+   "improve": [
+    "form: curve the leaf wings about 8 cm along the midrib; from behind they are flat edge-on lines.",
+    "technical: move the small bee above the queen's abdomen 20 cm aside; it covers her stripes from above."
+   ]
+  },
+  {
+   "id": "model/stone_worm",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.5,
+    "form": 9,
+    "color": 8.5,
+    "detail": 9,
+    "technical": 8.5
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/stone_worm_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/stone_worm/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/stone_worm.txt"
+   ],
+   "good": "Overlapping rock rings, crystal ridge and a ring of teeth around a glowing throat.",
+   "improve": [
+    "silhouette: widen three back rings by 15% with side spikes; from above the body is one smooth cone.",
+    "color: darken the back plates and warm the flank plates; grey and brown alternate too evenly at 10 m.",
+    "technical: bed the clusters 2-3 cm deeper; white undersides show between the crystals from behind."
+   ]
+  },
+  {
+   "id": "model/sky_dragon",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.5,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 8.5
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/sky_dragon_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/sky_dragon/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/sky_dragon.txt"
+   ],
+   "good": "Long arched body, gold antlers and white mane stand out from every side.",
+   "improve": [
+    "form: add a knee break and a 15% thicker thigh; the legs read as short posts under the tufts.",
+    "detail: break the dark back band with two rows of scale edges; it is plain beside the gold spines.",
+    "technical: sink the beard root 2 cm into the chin and widen it; it hangs from a single thin point."
+   ]
+  },
+  {
+   "id": "model/hydra",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.5,
+    "form": 8.5,
+    "color": 8.5,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/hydra_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/hydra/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/hydra.txt"
+   ],
+   "good": "Three fanned heads on spread necks are obvious from behind; frills separate them.",
+   "improve": [
+    "form: thicken the side necks 15% where they leave the chest; they fork off like pipes.",
+    "color: put a lighter green band along the necks; body, necks and legs are one dark green.",
+    "detail: carry the dark plate and studs up the backs of the necks; these are bare in the player's view."
+   ]
+  },
+  {
+   "id": "model/bone_dragon",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9.5,
+    "form": 9,
+    "color": 9,
+    "detail": 9,
+    "technical": 8.5
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/bone_dragon_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/bone_dragon/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/bone_dragon.txt"
+   ],
+   "good": "Clean ribs around a cyan core, torn purple wings and fierce eye flames.",
+   "improve": [
+    "technical: shorten or splay the horns about 5 cm; the tips meet the wing thumbs in the side view."
+   ]
+  },
+  {
+   "id": "model/old_mountain",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 9,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/old_mountain_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/old_mountain/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/old_mountain.txt"
+   ],
+   "good": "A walking hill with trees, turf and burning eyes: huge and friendly-fierce.",
+   "improve": [
+    "detail: add a path, two boulders or flowers to the main turf dome; its rear half is bare green from behind."
+   ]
+  },
+  {
+   "id": "model/snap_mole",
+   "type": "model",
+   "criteria": {
+    "silhouette": 8.5,
+    "form": 8,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 8.5
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/snap_mole_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/snap_mole/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/snap_mole.txt"
+   ],
+   "good": "Star nose, big claws and a turf cap with a toadstool give it a personality.",
+   "improve": [
+    "silhouette: lower the turf cap 25% and stretch it back over the neck; it looks like a cake on the head.",
+    "form: shorten the lower jaw 10% and curve it up to the muzzle; it hangs like a loose shovel.",
+    "detail: put 6-8 fur tufts on the rump; the area around the tail is a bare ball from behind.",
+    "technical: blend the foreleg into the shoulder with one more ring; the pink cuff ends in a hard ragged edge."
+   ]
+  },
+  {
+   "id": "model/plateback",
+   "type": "model",
+   "criteria": {
+    "silhouette": 9,
+    "form": 8.5,
+    "color": 9,
+    "detail": 8.5,
+    "technical": 9
+   },
+   "benchmark": "stylised low-poly pets in leading browser and mobile hero games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/plateback_model.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/plateback/all.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/plateback.txt"
+   ],
+   "good": "Orange plates with red rims and a spiked tail; bold and instantly readable.",
+   "improve": [
+    "form: widen the ribcage 12% so the body is broader than the hips from behind.",
+    "detail: add studs or scale edges to the back of the thighs; they are plain green columns from behind."
+   ]
+  },
+  {
+   "id": "animation/twin_adders",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/twin_adders_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/twin_adders.log"
+   ],
+   "good": "The heads strike one after the other with coil and wide jaw; the death differs per snake.",
+   "improve": [
+    "weight: lower the neck base 4 cm and slide it 6 cm forward on each strike.",
+    "timing: hold the coil 2 frames longer and strike in 2 frames.",
+    "polish: spread the neck-base bend over 3 bones; the skin there stretches x3.15 in Run and x3.02 in Walk."
+   ]
+  },
+  {
+   "id": "animation/shell_crab",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 9,
+    "polish": 8.5
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/shell_crab_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/shell_crab.log"
+   ],
+   "good": "The big claw is lifted, driven out and recovered while the body braces.",
+   "improve": [
+    "weight: let the shell lag 2-3 frames and rock 6 degrees after the punch and landing.",
+    "polish: raise the claws 9 cm in Death and 5 cm in Sit; they go through the ground."
+   ]
+  },
+  {
+   "id": "animation/lantern_moth",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/lantern_moth_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/lantern_moth.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/low_lantern_moth.txt"
+   ],
+   "good": "Broad wingbeats and body tilt separate hover, flight and flash well.",
+   "improve": [
+    "weight: drop the body 6 cm on every upstroke and lift it on the downstroke in Idle.",
+    "timing: hold the wings fully open for 3 frames at the flash before recovery.",
+    "polish: raise the body 6 cm at the end of Death; the legs are under the ground from frame 24."
+   ]
+  },
+  {
+   "id": "animation/starling_cloud",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8.5,
+    "timing": 8.5,
+    "polish": 7.5
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/starling_cloud_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/starling_cloud.log"
+   ],
+   "good": "The flock banks as one and scatters on a hit; individual flaps are offset.",
+   "improve": [
+    "weight: let the outer birds overshoot 20 cm after the swoop before they return.",
+    "readability: keep a wedge at the point of the attack; at frame 11 it becomes a tangled ball.",
+    "timing: start the birds 1 frame apart in the dive, leader first.",
+    "polish: place every bird on its own ground spot in Sit and Death, 35 cm apart; bodies are stacked through each other."
+   ]
+  },
+  {
+   "id": "animation/nettle_bees",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/nettle_bees_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/nettle_bees.log"
+   ],
+   "good": "Small bees dive around the queen and settle in a neat ring when resting.",
+   "improve": [
+    "weight: swing each abdomen 10 degrees behind the turn.",
+    "timing: let the queen pull back 3 frames before the swarm strikes.",
+    "polish: keep the small bees 15 cm clear of the queen in Run; they overlap her body in the side view."
+   ]
+  },
+  {
+   "id": "animation/stone_worm",
+   "type": "animation",
+   "criteria": {
+    "weight": 9,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/stone_worm_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/stone_worm.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/low_stone_worm.txt"
+   ],
+   "good": "A tall rear-up with four open jaws, then a heavy lunge; the crawl wave is convincing.",
+   "improve": [
+    "timing: add a 2-frame shudder through the rings after the jaws close.",
+    "polish: weight every crystal to a single bone; at the neck they stretch up to x7 and visibly swell in Run."
+   ]
+  },
+  {
+   "id": "animation/sky_dragon",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 8,
+    "timing": 8.5,
+    "polish": 7
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/sky_dragon_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/sky_dragon.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/low_sky_dragon.txt"
+   ],
+   "good": "The swimming run with streaming mane and the high rear-up have real grace.",
+   "improve": [
+    "weight: flatten the chest 5 cm on landing and let the tail follow 3 frames later.",
+    "readability: end Death rolled 40 degrees on its side with mane and tail flat; now it matches Sit.",
+    "timing: hold the reared pose 2 frames before the bite.",
+    "polish: lift the head 17 cm in Death, the arm 9 cm in Sit, and turn the elbow tufts out; they sink into the body."
+   ]
+  },
+  {
+   "id": "animation/hydra",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/hydra_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/hydra.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/low_hydra.txt"
+   ],
+   "good": "Heads bite in turn, watch separately and collapse one by one.",
+   "improve": [
+    "weight: shift the chest 8 cm towards the side that bites.",
+    "timing: overlap the second bite with the recovery of the first by 3 frames.",
+    "polish: raise the right head 9 cm at the end of Death; it goes into the ground."
+   ]
+  },
+  {
+   "id": "animation/bone_dragon",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 9,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/bone_dragon_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/bone_dragon.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/low_bone_dragon.txt"
+   ],
+   "good": "Rearing with open wings before a diving bite reads at once; the limbs stay rigid.",
+   "improve": [
+    "weight: sink the hips 5 cm on contact in Run and let the ribs follow 1 frame later.",
+    "timing: let the tail bones follow 2 frames apart after the bite.",
+    "polish: lift the toes at take-off in Run and Walk; claws dig 5-7 cm into the ground."
+   ]
+  },
+  {
+   "id": "animation/old_mountain",
+   "type": "animation",
+   "criteria": {
+    "weight": 8.5,
+    "readability": 7.5,
+    "timing": 8.5,
+    "polish": 8
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/old_mountain_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/old_mountain.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/low_old_mountain.txt"
+   ],
+   "good": "The two-arm rise and slam with a held impact has mass.",
+   "improve": [
+    "weight: raise the fists above the head before the slam; they stop at chest height.",
+    "readability: topple it forward or sideways with arms slack and trees tilted; Death ends in the same squat as Sit.",
+    "timing: let head and trees rebound 2-3 frames after the slam.",
+    "polish: lay the palms flat on contact; the hands stand on fingertips with a gap below in Idle, Walk and slam."
+   ]
+  },
+  {
+   "id": "animation/snap_mole",
+   "type": "animation",
+   "criteria": {
+    "weight": 7.5,
+    "readability": 8.5,
+    "timing": 8.5,
+    "polish": 7
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/snap_mole_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/snap_mole.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/low_snap_mole.txt"
+   ],
+   "good": "The low scuttle and digging forelegs suit it; the roll in Death is a clear idea.",
+   "improve": [
+    "weight: finish the roll with the flank on the ground and a 3 cm bounce; now it balances on one hand.",
+    "readability: open the jaw 15 degrees more and lunge 10 cm further in the bite; from above it barely shows.",
+    "timing: hold the open jaw 2 frames before the snap.",
+    "polish: lower the corpse at least 4-5 cm from frame 24 on, as it floats; keep the claws above ground in Run (-6 cm)."
+   ]
+  },
+  {
+   "id": "animation/plateback",
+   "type": "animation",
+   "criteria": {
+    "weight": 8,
+    "readability": 8,
+    "timing": 8.5,
+    "polish": 8.5
+   },
+   "benchmark": "creature companion clips in leading stylised action games",
+   "evidence": [
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/plateback_motion.png",
+    "/tmp/claude-0/s/089238629380/scratchpad/critic/plateback.log",
+    "/tmp/claude-0/s/089238629380/scratchpad/crit16/low_plateback.txt"
+   ],
+   "good": "The tail coils, then whips round to the flank while the head opens: a clear attack.",
+   "improve": [
+    "weight: drop the hips to the ground at the end of Death; the hind legs still carry the rump.",
+    "readability: tip the body 30 degrees sideways with tail and spikes flat; Death differs from Sit only by the head.",
+    "timing: let the spikes overshoot 15 degrees and settle in 3 frames after the whip.",
+    "polish: raise the feet 3 cm; they stay just under the ground in every grounded clip."
+   ]
+  }
+ ]
+}
