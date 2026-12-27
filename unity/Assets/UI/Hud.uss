@@ -54,7 +54,7 @@
 .item-glyph { transition-property: scale, opacity; transition-duration: 0.18s; }
 .ready .item-glyph { scale: 1.35 1.35; }
 .resting .item-glyph { opacity: 0.4; }
-.item-count { position: absolute; right: 4px; bottom: 0; font-size: 16px; -unity-font-definition: url("Fonts/Barlow-Bold.ttf"); }
+.item-count { position: absolute; right: 5px; top: -2px; font-size: 16px; -unity-font-definition: url("Fonts/Barlow-Bold.ttf"); }
 
 /* ---- top right */
 .corner { position: absolute; right: 40px; top: 30px; width: 214px; }
