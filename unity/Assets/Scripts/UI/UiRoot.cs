@@ -58,6 +58,8 @@ namespace Game
         readonly VisualElement _root;
         readonly PanelSettings _panel;
         readonly PadNav _nav;
+        readonly Label _speed;
+        float _shownFps = -1f;
         Screen _page, _dialog;
 
         public string Page { get; private set; } = "";
@@ -79,6 +81,9 @@ namespace Game
             _dialogs = Ui.Box(_root, "layer");
             _toasts = Ui.Box(_root, "layer toasts");
             _nav = new PadNav(_root);
+            _speed = Ui.Text(_root, "", "speed");
+            _speed.pickingMode = PickingMode.Ignore;
+            _speed.Show(false);
         }
 
         public void Register(string name, Screen screen) => _screens[name] = screen;
@@ -134,6 +139,14 @@ namespace Game
             _panel.scaleMode = Controls.Touch ? PanelScaleMode.ConstantPixelSize : PanelScaleMode.ScaleWithScreenSize;
             float want = !Controls.Touch ? 1f : Mathf.Min(UnityEngine.Screen.height / (match ? 680f : 760f), UnityEngine.Screen.width / (match ? 1240f : 1330f));
             if (Mathf.Abs(_panel.scale - want) > 0.001f) _panel.scale = want;
+        }
+
+        public void ShowSpeed(bool on, FrameKeeper k)
+        {
+            _speed.Show(on);
+            if (!on || _shownFps == k.Fps) return;
+            _shownFps = k.Fps;
+            _speed.text = $"{k.Fps:0} fps, picture {k.Scale * 100f:0}%";
         }
 
         // Before Tick. `draft`: cards that wait for a choice while no window is open.

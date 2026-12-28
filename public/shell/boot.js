@@ -125,7 +125,7 @@ async function start() {
     productName: 'Galebreak',
     productVersion: build.version,
     matchWebGLToCanvasSize: true,
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, TOUCH ? 2 : 1.5), // a phone draws the world at 0.6 of this, only the text gets all of it
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5), // GraphicsQuality.cs draws the world at less than this, only the text gets all of it
     showBanner: (msg, type) => { if (type === 'error') fail(new Problem('The game stopped.', msg)); else console.warn(msg); },
   }, (p) => progress(p * 0.95, p < 0.9 ? 'Downloading the game' : 'Preparing the island', size));
   controllers.ready();

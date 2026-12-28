@@ -57,7 +57,15 @@ namespace Game
             bridge.PageReady();
         }
 
-        void ApplyGraphics() => GraphicsQuality.Apply(_s.Settings.Quality, gameCamera, sun);
+        readonly FrameKeeper _keeper = new FrameKeeper();
+        int _quality = -1;
+
+        void ApplyGraphics()
+        {
+            if (_quality != _s.Settings.Quality) _keeper.Reset();
+            _quality = _s.Settings.Quality;
+            GraphicsQuality.Apply(_quality, gameCamera, sun, _keeper);
+        }
 
         void BuildUi(GameBridge bridge)
         {
@@ -372,6 +380,8 @@ namespace Game
         void Update()
         {
             float dt = Mathf.Min(Time.unscaledDeltaTime, MaxStep);
+            if (_keeper.Tick(Time.unscaledDeltaTime)) ApplyGraphics();
+            _ui.ShowSpeed(_s.Settings.ShowSpeed, _keeper);
             _context.Controls.Tick(_ui.Panel);
             _s.Events.Pump();
             if (Playing) TickMatch(dt);

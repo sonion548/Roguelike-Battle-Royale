@@ -8,8 +8,9 @@ namespace Game
         Revive, Block, LevelUp, Kill, Hurt, HitMark, CritMark, MonsterDie, ChestOpen, Gold, Item, Jump, Land, Step,
         StepSand, StepSnow, StepStone, Growl, WindLoop, StormLoop,
         UiMove, UiClick, UiBack, UiDeny, CardOffer, CardPick, StormWarning, Countdown, Fight, Victory, Defeat,
-        CardThrow, Shuffle, Dice, Coin, Reel, Jackpot, Bust, Count,
-        Whistle, HawkCry, Bark, Snarl, Hooves, TrueForm
+        CardThrow, Shuffle, Dice, Coin, Reel, Jackpot, Bust,
+        Whistle, HawkCry, Bark, Snarl, Hooves, TrueForm,
+        Count // always the last one: the arrays of AudioDirector are this long
     }
 
     // Computed stand-ins, used for every effect that has no rendered takes in Assets/Audio (see tools/audio).

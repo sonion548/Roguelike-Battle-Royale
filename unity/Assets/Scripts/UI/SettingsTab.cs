@@ -41,7 +41,8 @@ namespace Game
                 int q = i;
                 _quality[i] = Ui.Button(row, Qualities[i], () => { _s.SetQuality(q); ShowQuality(); }, "tab");
             }
-            Ui.Text(media, "Low turns off shadows and glow. Choose it if the game does not feel smooth.", "text small muted");
+            Ui.Text(media, "Low turns off shadows and glow. The picture also gets coarser by itself when the game is not smooth.", "text small muted");
+            Switch(media, "Show frame rate", s.ShowSpeed, s.SetShowSpeed);
             ShowQuality();
 
             _keys = Ui.Box(this, "column settings-column");

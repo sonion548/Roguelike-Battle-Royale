@@ -14,7 +14,7 @@
 //   summon     calls `count` monsters of `type` (they give reduced rewards)
 //   snipedOnly an attack kept for targets that hurt it from far away
 // `split` {after, hp, size, dmg}: falls apart into two small ones once the match is `after` seconds old.
-export const MONSTER_SCALING = { hpPerMin: 0.11, dmgPerMin: 0.05, respawn: 100 };
+export const MONSTER_SCALING = { hpPerMin: 0.11, dmgPerMin: 0.05, respawn: 25 };
 
 // Camps cannot be picked off from safety.
 //   far     hits from further than `angryAt` metres lose strength, down to `farHit` of their damage at `far` metres

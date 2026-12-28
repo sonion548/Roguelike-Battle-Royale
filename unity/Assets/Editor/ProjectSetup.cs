@@ -20,7 +20,7 @@ namespace Game.EditorTools
             PlayerSettings.stripUnusedMeshComponents = true;
             PlayerSettings.SetScriptingBackend(web, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetManagedStrippingLevel(web, ManagedStrippingLevel.High);
-            PlayerSettings.SetIl2CppCodeGeneration(web, Il2CppCodeGeneration.OptimizeSize);
+            PlayerSettings.SetIl2CppCodeGeneration(web, Il2CppCodeGeneration.OptimizeSpeed);
             PlayerSettings.SetIl2CppCompilerConfiguration(web, Il2CppCompilerConfiguration.Master);
 
             PlayerSettings.WebGL.template = "APPLICATION:Minimal"; // public/index.html is the real page
@@ -28,7 +28,8 @@ namespace Game.EditorTools
             PlayerSettings.WebGL.decompressionFallback = false; // server/http.js sends Content-Encoding: br
             PlayerSettings.WebGL.nameFilesAsHashes = true;
             PlayerSettings.WebGL.dataCaching = true;
-            PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
+            // One slip in a button must not stop the whole game. With wasm2023 this costs next to nothing.
+            PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.FullWithoutStacktrace;
             PlayerSettings.WebGL.debugSymbolMode = WebGLDebugSymbolMode.Off;
             PlayerSettings.WebGL.wasm2023 = true;
             PlayerSettings.WebGL.powerPreference = WebGLPowerPreference.HighPerformance;

@@ -656,7 +656,7 @@ export function updateCamps(m) {
     }
     if (c.alive > 0 || !c.respawnAt || m.time < c.respawnAt) continue;
     let near = false;
-    for (const p of m.players) if (p.life === LIFE.ALIVE && Math.hypot(p.x - c.x, p.z - c.z) < 45) near = true;
+    for (const p of m.players) if (p.life === LIFE.ALIVE && Math.hypot(p.x - c.x, p.z - c.z) < 32) near = true;
     if (near) continue;
     c.respawnAt = 0;
     spawnCamp(m, c);

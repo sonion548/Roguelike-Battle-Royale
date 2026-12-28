@@ -30,7 +30,7 @@ namespace Game.EditorTools
             Setup();
             // `fast` is for trying things out: bigger files, much shorter build.
             UnityEditor.WebGL.UserBuildSettings.codeOptimization =
-                fast ? UnityEditor.WebGL.WasmCodeOptimization.BuildTimes : UnityEditor.WebGL.WasmCodeOptimization.DiskSizeLTO;
+                fast ? UnityEditor.WebGL.WasmCodeOptimization.BuildTimes : UnityEditor.WebGL.WasmCodeOptimization.RuntimeSpeed;
             // A test build says what went wrong and where; the real one is small and quick instead.
             PlayerSettings.WebGL.debugSymbolMode = fast ? WebGLDebugSymbolMode.Embedded : WebGLDebugSymbolMode.Off;
             if (fast) PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.FullWithStacktrace;

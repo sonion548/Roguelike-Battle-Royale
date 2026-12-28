@@ -13,7 +13,7 @@ export default {
       {
         id: 'beastcaller_point', name: 'Point', slot: 0, cd: 0.55, charges: 1, kind: 'point', pack: 'scrub_hound',
         desc: 'Click to send the next beast at the enemy or place you point at; hold to send them all. Your Scrub Hound bites twice a second for 60% damage and hangs on to its prey: 30% slower for 0.8s. You throw a bone yourself for 25% damage.',
-        params: { projectile: 'beast_bone', dmg: 0.25, speed: 48, range: 36, r: 0.25, lock: 0.12 },
+        params: { projectile: 'beast_bone', dmg: 0.25, speed: 70, range: 36, r: 0.5, lock: 0.12 },
         upgrades: {
           1: [
             up('boar', 'Bristle Boar', 'A boar joins your pack for good. Every 6s it charges up to 11m: 110% damage, and it throws the enemy back about 2m. In between it bites for 50%.', { beast: 'bristle_boar' }),
@@ -41,7 +41,7 @@ export default {
         id: 'beastcaller_hawk', name: 'Hawk Whistle', slot: 0, cd: 0.9, charges: 1, kind: 'point', unlock: 'beastcaller_ach0',
         desc: 'A hawk dives at the enemy you point at, over everybody in between, for 80% damage and beats its wings in their face: 40% slower for 1.2s. On its way back it does the same to all it meets, for half the damage. It cannot be killed, and in a Stampede it flies ahead down the middle for 120%. You have no hound; beasts you recruit are sent as with Point.',
         onHit: [{ do: 'status', id: 'chill', dur: 1.2, power: 0.4 }],
-        params: { projectile: 'hawk', dmg: 0.8, speed: 36, range: 34, r: 0.45, homing: 5, seek: 'aim', returns: true, returnMul: 0.5, dives: true, lock: 0.2 },
+        params: { projectile: 'hawk', dmg: 0.8, speed: 44, range: 34, r: 0.6, homing: 7, seek: 'aim', returns: true, returnMul: 0.5, dives: true, lock: 0.2 },
         upgrades: {
           1: [
             up('boar', 'Bristle Boar', 'A boar joins your pack for good. Every 6s it charges up to 11m: 110% damage, and it throws the enemy back about 2m. In between it bites for 50%.', { beast: 'bristle_boar' }),

@@ -98,8 +98,8 @@ export function pointedAt(m, p, c) {
     const ez = u.z - c.oz;
     const t = ex * c.dx + ey * c.dy + ez * c.dz;
     if (t <= 0) continue;
-    const off = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - t * t)) / (u.radius + 0.6 + t * 0.03); // a little help far away
-    const foot = Math.hypot(u.x - c.ax, u.z - c.az) / (u.radius + 1.5);
+    const off = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - t * t)) / (u.radius + 1 + t * 0.06); // a little help far away
+    const foot = Math.hypot(u.x - c.ax, u.z - c.az) / (u.radius + 2.5);
     const s = Math.min(off, Math.abs(u.y - c.ay) < 3 ? foot : 9);
     if (s >= bs || !m.world.los(c.ox, c.oy, c.oz, u.x, u.y + u.height * 0.6, u.z)) continue;
     bs = s;

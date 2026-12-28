@@ -135,3 +135,5 @@
 
 .result-fallen { white-space: normal; margin-top: 10px; }
 .setting-key { padding: 3px 0; }
+
+.speed { position: absolute; left: 50%; top: 2px; font-size: 18px; color: #F1E7D2; background-color: rgba(15, 26, 32, 0.6); padding: 1px 8px; }

@@ -260,7 +260,7 @@ function stepProjectile(m, pr, dt) {
 
   const buf = m.grab();
   m.query(pr.x + dx * len * 0.5, pr.z + dz * len * 0.5, len * 0.5 + pr.r + 1.6, buf);
-  const extra = owner.human ? 0.15 : 0;
+  const extra = owner.human ? 0.3 : 0;
   // Hit candidates nearest first; usually there are none or one.
   for (let guard = 0; guard < 6 && buf.length && pr.arm <= 0; guard++) {
     let best = null;
