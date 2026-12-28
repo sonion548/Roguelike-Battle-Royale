@@ -750,7 +750,7 @@ export class BotBrain {
       pay += u.def.xp + u.def.gold * 1.3;
     }
     if (!hp) return 0;
-    const secs = 3 + hp / Math.max(5, kit.dps * p.dmg * 0.55 * helpers);
+    const secs = 3 + hp / Math.max(5, kit.dps * p.dmg * p.hunt * 0.55 * helpers);
     const loss = (hurt * (1 + MONSTER_SCALING.dmgPerMin * min) * secs * 0.42) / helpers / (p.hp + p.maxHp * 0.04 * kit.heal * secs * 0.2);
     this.campSecs = secs;
     if (loss > 0.42 + 0.25 * this.aggression) return 0;

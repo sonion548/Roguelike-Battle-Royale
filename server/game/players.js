@@ -1,7 +1,7 @@
 // Player state, validation of what clients claim about their own movement, and per-tick movement.
 import { GRAVITY, JUMP_SPEED, LIFE, PLAYER_HEIGHT, PLAYER_RADIUS, SPRINT_DELAY, SPRINT_MUL, SWIM_DEPTH, WATER_LEVEL, clamp } from '../../shared/constants.js';
 import { addImpulse, makeMoveState, stepMove } from '../../shared/movement.js';
-import { ABILITIES, CHAR_IDS, COMING_IDS, MATCH_STATS, sanitizeLoadout } from '../../shared/data/index.js';
+import { CHARACTERS, ABILITIES, CHAR_IDS, COMING_IDS, MATCH_STATS, sanitizeLoadout } from '../../shared/data/index.js';
 import { rebuildSpecs } from './abilities.js';
 import { initStatuses, speedMul, M_ROOT } from './combat.js';
 import { newPack } from './beasts.js';
@@ -17,7 +17,7 @@ export function createPlayer(m, id, info, team) {
   const p = makeMoveState(0, 0, 0);
   Object.assign(p, {
     id, pid: info.id, name: String(info.name || 'Player').slice(0, 24), human: !!info.human, isPlayer: true, left: false,
-    charId, defIdx: ALL.indexOf(charId), loadout, abilities: loadout.map((a) => ABILITIES[a]), mastery: !!info.mastery, masteryHooks: null, team,
+    charId, defIdx: ALL.indexOf(charId), hunt: CHARACTERS[charId].hunt ?? 1, modeDamage: (m.mode.br && CHARACTERS[charId].royale) || 1, loadout, abilities: loadout.map((a) => ABILITIES[a]), mastery: !!info.mastery, masteryHooks: null, team,
     radius: PLAYER_RADIUS, height: PLAYER_HEIGHT, mass: 1, life: LIFE.ALIVE, dropping: false, dropT: 0, hp: 1, maxHp: 0, modeHealth: 1, barrier: 0, armor: 0, dmg: 1,
     stats: { charge: [0, 0, 0, 0] }, hooks: newHooks(), items: new Map(), boosts: new Map(), upgrades: [[], [], [], []], specs: [],
     itemCd: {}, itemPause: {}, itemGoal: {}, chargeSent: '', empower: [], auras: [], ramp: new Map(), over: [0, 0, 0, 0], ambush: 0, ambushUntil: 0, stealthEnd: -99,

@@ -389,7 +389,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
     amount *= 1 + statusPower(u, 'vuln');
     const armor = Math.min(0.7, (u.armor || 0) + statusPower(u, 'armor'));
     amount *= 1 - armor;
-    if (u.isMonster && src) amount *= u.guard(m, deploy && deploy.isBeast ? deploy : src); // a beast is where its bite is
+    if (u.isMonster && src) amount *= u.guard(m, deploy && deploy.isBeast ? deploy : src) * (src.isPlayer ? src.hunt : 1); // a beast is where its bite is
     if (u.oath && src && !dot) amount = shareOath(m, u, src, amount);
     if (u.shelter && src) amount = sheltered(m, u, src, amount, slot, dot);
     if (u.aids && src && !dot) struckNear(m, u, src);

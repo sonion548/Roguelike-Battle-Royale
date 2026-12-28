@@ -6,7 +6,7 @@ const KINDLES = [{ do: 'status', id: 'burn', dur: 1.5, power: 0.2 }];
 
 export default {
   id: 'cinder', name: 'Cinder', title: 'The Last Spark', desc: 'Burns bright, burns quick, and leaves nothing standing.',
-  hp: 150, speed: 7, damage: 13,
+  hp: 150, speed: 7, damage: 13, hunt: 1.35,
   abilities: [
     [
       {
