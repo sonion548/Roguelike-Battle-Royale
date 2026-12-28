@@ -7,7 +7,7 @@ const smoke = (more) => ({ do: 'zone', zone: 'smoke', r: 4, dur: 4, onAlly: [LUR
 
 export default {
   id: 'nyx', name: 'Nyx', title: 'The Quiet Knife', desc: 'You will hear about her afterwards.',
-  hp: 195, speed: 7.7, damage: 15.4, hunt: 0.7, royale: 0.88,
+  hp: 195, speed: 7.7, damage: 15.4, hunt: 0.8,
   abilities: [
     [
       {

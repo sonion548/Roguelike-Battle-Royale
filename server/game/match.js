@@ -91,7 +91,7 @@ export class Match {
     this.pickups = [];
     // Players deal less to each other in a full battle royale, so that fights last long enough to react (measured with
     // tools/dev/fights.mjs). Not in duels, and not in the small matches of the tests. Monsters are not touched.
-    this.playerDamage = this.mode.br && players.length > 12 ? 0.58 : 1;
+    this.fullRoyale = !!this.mode.br && players.length > 12; // shared/data/royale.js
     this.camps = [];
     this.opened = new Uint8Array(this.world.chests.length);
     this.chestsDirty = false;

@@ -57,6 +57,7 @@ export class BotBrain {
     this.caution = r.next();
     this.greed = r.next(); // saves up for better chests
     this.nerve = r.next(); // jumpy, changes direction often
+    this.wobble = 1; // how unsteady the hand is (tools/dev/characters.mjs makes some as unsteady as a person)
     this.reaction = 0.62 - 0.36 * this.skill + r.next() * 0.12;
 
     this.specs = null;
@@ -1218,7 +1219,7 @@ export class BotBrain {
       this.errT = 0.25 + rng.next() * 0.45;
       const fresh = Math.max(0, 1 - (m.time - c.first) / 1.6);
       const base = (0.09 - 0.055 * this.skill) * (u.isMonster ? 0.7 : 1);
-      const sigma = base * (1 + lateral / 7) * (1 + fresh);
+      const sigma = base * (1 + lateral / 7) * (1 + fresh) * this.wobble;
       this.errA = (rng.next() + rng.next() + rng.next() - 1.5) * 1.4 * sigma;
       this.errB = (rng.next() + rng.next() - 1) * sigma * 0.5;
     }

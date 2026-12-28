@@ -1,4 +1,5 @@
 // Damage, healing, barrier, status effects and forced movement. Every source of damage goes through hit() or hurt().
+import { ROYALE } from '../../shared/data/royale.js';
 import { FLAG } from '../../shared/protocol.js';
 import { LIFE } from '../../shared/constants.js';
 import { addImpulse } from '../../shared/movement.js';
@@ -384,7 +385,7 @@ export function hurt(m, src, u, amount, o, x = u.x, y = u.y + 1, z = u.z) {
   if (u.dead || u.life === LIFE.DEAD || u.falling || m.frozen || (u.fight && u.fight.winner >= 0) || !(amount > 0)) return 0; // (a decided pit is safe from burns as well)
   if (src && apart(src, u)) return 0;
   const { crit, dot, slot, raw, depth, deploy, use } = o; // `o` is reused by nested calls, so copy it first
-  if (m.playerDamage !== 1 && src && src.isPlayer && u.isPlayer) amount *= m.playerDamage;
+  if (m.fullRoyale && src && src.isPlayer && u.isPlayer && src !== u) amount *= ROYALE.all * (ROYALE.characters[src.charId] ?? 1) * (ROYALE.abilities[src.loadout[slot]] ?? 1);
   if (!raw) {
     if (u.sm & M_INVULN || u.dropping) return 0;
     amount *= 1 + statusPower(u, 'vuln');
