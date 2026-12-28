@@ -94,3 +94,7 @@
 .touch .score-row { height: 21px; font-size: 17px; }
 .touch .bracket-columns.teams-16 { height: 600px; }
 .touch .offer .card-name { font-size: 20px; }
+
+/* controller: the frame round what is chosen (PadNav), and key names on a phone too */
+.pad-frame { position: absolute; border-width: 5px; border-color: #F6C04D; border-radius: 6px; background-color: rgba(246, 192, 77, 0.10); }
+.touch.pad .key-cap { display: flex; }

@@ -23,6 +23,7 @@ namespace Game
             Switch(play, "Invert vertical look", s.InvertY, s.SetInvertY);
             Row(play, "Screen shake", 0f, 1f, s.Shake, s.SetShake, Ui.Percent);
             Switch(play, Controls.Touch ? "Keep the chosen beast" : "Beastcaller: keep the chosen beast", s.KeepBeast, s.SetKeepBeast);
+            Switch(play, "Aim assist", s.AimAssist, s.SetAimAssist);
             Switch(play, "Reduce flashes", s.ReduceFlashes, s.SetReduceFlashes);
 
             var media = Ui.Box(this, "column settings-column");
@@ -40,15 +41,34 @@ namespace Game
             Ui.Text(media, "Low turns off shadows and glow. Choose it if the game does not feel smooth.", "text small muted");
             ShowQuality();
 
-            var keys = Ui.Box(this, "column settings-column");
+            _keys = Ui.Box(this, "column settings-column");
+            ShowKeys();
+            schedule.Execute(() => { if (_scheme != Controls.Scheme) ShowKeys(); }).Every(400);
+        }
+
+        readonly VisualElement _keys;
+        int _scheme;
+
+        void ShowKeys()
+        {
+            _scheme = Controls.Scheme;
+            var keys = _keys;
+            keys.Clear();
             Ui.Text(keys, "Controls", "h3");
-            foreach (var (key, what) in Controls.Touch ? Fingers : Keys)
+            foreach (var (key, what) in Controls.Pad ? Pad : Controls.Touch ? Fingers : Keys)
             {
                 var line = Ui.Box(keys, "row between setting-key");
                 Ui.Text(line, what, "text");
                 Ui.Text(line, key, "text strong");
             }
         }
+
+        // Names as on an Xbox controller; on others the same places.
+        static readonly (string, string)[] Pad =
+        {
+            ("Left stick", "Move"), ("Right stick", "Look"), ("RT", "Main attack"), ("LT", "Second ability"), ("RB", "Movement ability"), ("LB", "Special ability"),
+            ("A", "Jump"), ("X", "Open, take, revive"), ("Y", "Reload, call back"), ("D-pad", "Cards and beasts"), ("Select", "Players or bracket"), ("Start", "Menu"),
+        };
 
         static readonly (string, string)[] Fingers =
         {

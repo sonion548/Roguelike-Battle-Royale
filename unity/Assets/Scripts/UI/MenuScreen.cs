@@ -68,6 +68,8 @@ namespace Game
 
         public override void OnShow() => Open(Mathf.Max(0, _open));
 
+        public void Turn(int by) => Open((Mathf.Max(0, _open) + by + _tabs.Count) % _tabs.Count);
+
         public void Open(int index)
         {
             _open = index;

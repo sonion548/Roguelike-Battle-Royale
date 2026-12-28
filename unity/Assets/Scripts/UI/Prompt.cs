@@ -8,8 +8,8 @@ namespace Game
     {
         readonly MatchRunner _run;
         readonly Catalog _catalog;
-        readonly VisualElement _root, _price, _key;
-        readonly Label _text, _note;
+        readonly VisualElement _root, _price;
+        readonly Label _text, _note, _key;
         readonly NumberLabel _cost;
         readonly Bar _progress;
         int _shown = -1;
@@ -64,6 +64,7 @@ namespace Game
             if (now == _shown) return;
             _shown = now;
             _key.Show(!downed);
+            _key.text = Controls.Pad ? "X" : "E";
             if (downed) Set("Hang on. A teammate can revive you", "");
             else if (_run.NearDowned != null) Set($"Hold to revive {_run.Context.NameOf(_run.NearDowned.Id)}", "");
             else if (_run.NearPickup != null) SetLoot(_run.NearPickup);

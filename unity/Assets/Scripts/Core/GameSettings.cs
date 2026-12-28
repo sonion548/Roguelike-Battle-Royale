@@ -19,6 +19,7 @@ namespace Game
         public int Quality { get; private set; }
         public float Shake { get; private set; }
         public bool ReduceFlashes { get; private set; }
+        public bool AimAssist { get; private set; } // for touch and controllers only
 
         public GameSettings()
         {
@@ -30,6 +31,7 @@ namespace Game
             Music = PlayerPrefs.GetFloat("volMusic", 0.5f);
             Quality = PlayerPrefs.GetInt("quality", Native.GB_Touch() != 0 ? QualityLow : QualityMedium);
             Shake = PlayerPrefs.GetFloat("shake", 0.7f);
+            AimAssist = PlayerPrefs.GetInt("aimAssist", 1) == 1;
             ReduceFlashes = PlayerPrefs.GetInt("reduceFlashes", 0) == 1;
         }
 
@@ -40,6 +42,7 @@ namespace Game
         public void SetEffects(float v) { Effects = v; Save("volEffects", v); }
         public void SetMusic(float v) { Music = v; Save("volMusic", v); }
         public void SetShake(float v) { Shake = v; Save("shake", v); }
+        public void SetAimAssist(bool v) { AimAssist = v; Save("aimAssist", v); }
         public void SetReduceFlashes(bool v) { ReduceFlashes = v; Save("reduceFlashes", v); }
 
         public void SetQuality(int v)

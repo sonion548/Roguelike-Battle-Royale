@@ -93,7 +93,7 @@ export class Sandbox {
   }
 
   view(v) {
-    this.send({ t: '_view', page: '', dialog: '', tab: -1, sound: '', yaw: 999, pitch: 0, distance: 0, hud: true, held: '', speed: 1, hold: 0, ...v });
+    this.send({ t: '_view', page: '', dialog: '', tab: -1, sound: '', yaw: 999, pitch: 0, distance: 0, hud: true, held: '', speed: 1, hold: 0, assist: true, ...v });
   }
 
   open() {
@@ -311,6 +311,13 @@ export class Sandbox {
         d.BEAST_IDS.slice(+this.id * 9, +this.id * 9 + 9).sort((a, b) => d.BEASTS[a].height - d.BEASTS[b].height)
           .forEach((b, i) => this.pose(this.add(KIND.BEAST, d.BEAST_IDS.indexOf(b), (i % 3 - 1) * (2.2 + 1.5 * Math.floor(i / 3)), 4 + 4 * Math.floor(i / 3), { yaw: Math.PI + 0.6 })));
         break;
+      case 'aim': { // one enemy in the open, to measure the aim assist (tools/dev/aim.cjs); aim:off = without it
+        const foe = this.add(KIND.PLAYER, 1, 0, 14, { yaw: Math.PI, team: 2 });
+        this.aim = { foe, log: [] };
+        globalThis.aimTest = this.aim;
+        show({ yaw: 0, pitch: 0, assist: this.id !== 'off' });
+        break;
+      }
       case 'hunt': { // the Beastcaller's things: true forms beside the plain beasts, his shots, the den, his row in the HUD
         show({ hud: true });
         const list = d.BEAST_IDS.filter((b) => d.BEASTS[b].role === 'attack').slice(+this.id * 3, +this.id * 3 + 3);
@@ -596,7 +603,8 @@ export class Sandbox {
       this.setup();
     }
     if (m.t === 'input' && this.you) Object.assign(this.you, { x: m.x, y: m.y, z: m.z, yaw: m.yaw, pitch: m.pitch });
-    else if (m.t === 'queue') this.send({ t: 'queued', mode: m.mode, humans: 1, need: MODES[m.mode].players, eta: 12 });
+    if (m.t === 'input' && this.aim) this.aim.log.push([performance.now(), m.x, m.y, m.z, m.yaw, m.pitch]);
+    if (m.t === 'queue') this.send({ t: 'queued', mode: m.mode, humans: 1, need: MODES[m.mode].players, eta: 12 });
     else if (m.t === 'unqueue') this.send({ t: 'queued', mode: '', humans: 0, need: 0, eta: -1 });
     return true;
   }

@@ -57,6 +57,7 @@ namespace Game
         readonly Dictionary<string, Screen> _screens = new Dictionary<string, Screen>();
         readonly VisualElement _root;
         readonly PanelSettings _panel;
+        readonly PadNav _nav;
         Screen _page, _dialog;
 
         public string Page { get; private set; } = "";
@@ -77,6 +78,7 @@ namespace Game
             _hud = Ui.Box(_root, "layer");
             _dialogs = Ui.Box(_root, "layer");
             _toasts = Ui.Box(_root, "layer toasts");
+            _nav = new PadNav(_root);
         }
 
         public void Register(string name, Screen screen) => _screens[name] = screen;
@@ -128,9 +130,21 @@ namespace Game
         public void Fit(bool match)
         {
             _root.Toggle("touch", Controls.Touch);
+            _root.Toggle("pad", Controls.Pad);
             _panel.scaleMode = Controls.Touch ? PanelScaleMode.ConstantPixelSize : PanelScaleMode.ScaleWithScreenSize;
             float want = !Controls.Touch ? 1f : Mathf.Min(UnityEngine.Screen.height / (match ? 680f : 760f), UnityEngine.Screen.width / (match ? 1240f : 1330f));
             if (Mathf.Abs(_panel.scale - want) > 0.001f) _panel.scale = want;
+        }
+
+        // Before Tick. `draft`: cards that wait for a choice while no window is open.
+        public void Navigate(Controls controls, bool draft)
+        {
+            if (Dialog == "" && Page == "menu" && controls.NavTab != 0)
+            {
+                Get<MenuScreen>("menu").Turn(controls.NavTab);
+                _nav.Reset();
+            }
+            _nav.Tick(controls, _dialog?.Root ?? _page?.Root ?? (draft ? _hud : null));
         }
 
         bool _typing;

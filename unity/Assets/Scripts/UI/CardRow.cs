@@ -82,7 +82,7 @@ namespace Game
         {
             _draft = IsDraft;
             _root.Toggle("draft", _draft);
-            _note.text = Controls.Touch ? "Tap a card" + (_draft ? Seconds() : "") : _chosen >= 0 ? "4: back" : _draft ? "Click a card or press 1, 2 or 3" + Seconds() : "Press 1, 2 or 3";
+            _note.text = Controls.Pad ? (_chosen >= 0 ? "Down: back" : _draft ? "Choose with the stick, take it with A" + Seconds() : "Left, up or right on the D-pad") : Controls.Touch ? "Tap a card" + (_draft ? Seconds() : "") : _chosen >= 0 ? "4: back" : _draft ? "Click a card or press 1, 2 or 3" + Seconds() : "Press 1, 2 or 3";
         }
 
         int _second = -1;
@@ -98,7 +98,7 @@ namespace Game
             var badge = Ui.Text(top, item ? _catalog.RarityName(c.rarity) : c.slot >= 0 ? _catalog.TierName(c.tier) : "Boost", "card-badge");
             badge.style.color = color;
             if (c.over.Length > 0) Ui.Text(top, c.over.Length > 1 ? "Full: swaps one" : "Replaces " + (_catalog.Upgrade(c.over[0])?.name ?? "one"), "card-swap");
-            Ui.Text(top, IntText.Get(index + 1), "key-cap inline");
+            Ui.Text(top, Controls.Pad ? Controls.PadCards[Mathf.Min(index, 2)] : IntText.Get(index + 1), "key-cap inline");
             var middle = Ui.Box(card, "row card-middle");
             var ability = c.slot >= 0 ? _run.Loadout(c.slot) : null;
             Ui.Icon(middle, ability == null ? c.icon : UpgradeGlyphs.Icons.ContainsKey(c.id) ? c.id : GlyphData.ForAbility(ability), ability != null ? "card-glyph upgrade" : "card-glyph").Color = color;

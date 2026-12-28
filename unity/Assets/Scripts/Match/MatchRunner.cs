@@ -23,6 +23,7 @@ namespace Game
         public readonly MatchSignals Signals = new MatchSignals();
         public CameraRig Camera { get; private set; }
         public Aim Aim { get; private set; }
+        AimAssist _assist;
         public ChestField Chests { get; private set; }
         public StormWall Storm { get; private set; }
         public CampMarkers Camps { get; private set; }
@@ -107,6 +108,7 @@ namespace Game
             Camps = new CampMarkers(world, Context);
             Camera = new CameraRig(_s.Camera, _s.Bridge, Context.Shake, new CameraBlockers(world, _s.Models));
             Aim = new Aim(Context);
+            _assist = new AimAssist(Context);
             _player = new LocalPlayer(Context, _controls);
             _events = new EventPlayer(Context, Signals, Chests);
             ApplySettings();
@@ -328,12 +330,12 @@ namespace Game
             _clock.Advance(dt);
             RoundLeft = Mathf.Max(0f, RoundLeft - dt);
 
-            _controls.OnTarget = Aim.Target != null;
-            if (active) Camera.Turn(_controls.Look);
+            if (active) Camera.Turn(Alive ? _assist.Bend(_controls.Look, _controls.Buttons != 0 || _controls.Move.sqrMagnitude > 0.02f, Camera, dt) : _controls.Look);
             if (active && !Alive && !Context.Mode.Watchable) active = false;
             _controls.Magazine = Hand != null || Pack != null;
             if (active && Alive && Pack != null && Pack.light >= 0)
             {
+                _controls.PadBeasts = Offer == null;
                 int step = _controls.Wheel;
                 if (step != 0) ChooseBeast(step);
             }

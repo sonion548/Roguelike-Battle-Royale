@@ -88,6 +88,7 @@ namespace Game
         static readonly int[] Slots = { Btn.Primary, Btn.Secondary, Btn.Utility, Btn.Special };
         readonly Tile[] _tiles = new Tile[4];
         BuildMsg _build;
+        int _scheme = -1;
         bool _magazine;
 
         public AbilityBar(VisualElement parent, MatchRunner run, Catalog catalog, TouchPads pads)
@@ -119,7 +120,12 @@ namespace Game
             var me = _run.Shown;
             if (_build != _run.ShownBuild) ApplyBuild();
             bool magazine = _run.Watching ? Catalog.UsesR(_catalog.Character(_run.Target.charId)) : _run.Hand != null || _run.Pack != null;
-            if (magazine != _magazine) _tiles[3].Key.text = _catalog.SlotKey(3, _magazine = magazine);
+            if (magazine != _magazine || Controls.Scheme != _scheme)
+            {
+                _magazine = magazine;
+                _scheme = Controls.Scheme;
+                for (int i = 0; i < 4; i++) _tiles[i].Key.text = _catalog.SlotKey(i, magazine);
+            }
             for (int i = 0; i < 4; i++)
             {
                 var t = _tiles[i];

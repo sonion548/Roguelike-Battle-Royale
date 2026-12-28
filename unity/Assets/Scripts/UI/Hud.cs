@@ -61,7 +61,7 @@ namespace Game
             _spectateNote = Ui.Text(_spectate, "", "text muted");
             _spectateName = Ui.Text(_spectate, "", "h2");
             _spectateHint = Ui.Text(_spectate, "", "text small muted");
-            if (run.Context.Mode.cup) Ui.Text(_spectate, Controls.Touch ? "Bracket: the button at the top" : $"Hold {ScoresKey()}: bracket", "text small spectate-key");
+            if (run.Context.Mode.cup) Ui.Text(_spectate, Controls.Pad ? "Hold Select: bracket" : Controls.Touch ? "Bracket: the button at the top" : $"Hold {ScoresKey()}: bracket", "text small spectate-key");
 
             _click = Ui.Text(_root, "Click to take control", "click-hint");
             _announcer = new Announcer(_root);
@@ -196,7 +196,7 @@ namespace Game
             Set(_spectateName, known ? t.name : _run.Context.NameOf(_run.Context.ViewId));
             bool team = _run.Result != null ? false : known ? t.scope == "team" : _run.Context.Mode.teamSize > 1 && _team.AnyoneStanding;
             Set(_spectateNote, team ? "You are out. The result comes when your team is done" : "You are out. Watching");
-            Set(_spectateHint, !known ? "" : t.count > 1 ? (Controls.Touch ? "Tap right or left" : "Mouse buttons") + $": next or previous player ({t.index + 1} of {t.count})" :
+            Set(_spectateHint, !known ? "" : t.count > 1 ? (Controls.Pad ? "RT and LT" : Controls.Touch ? "Tap right or left" : "Mouse buttons") + $": next or previous player ({t.index + 1} of {t.count})" :
                 team ? "The last of your team still standing" : "The last one to watch");
         }
 

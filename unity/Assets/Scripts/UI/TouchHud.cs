@@ -40,8 +40,9 @@ namespace Game
 
         public void Tick(bool covered)
         {
-            _root.Show(Controls.Touch && !covered);
-            if (!Controls.Touch) return;
+            bool fingers = Controls.Touch && !Controls.Pad;
+            _root.Show(fingers && !covered);
+            if (!fingers) return;
             bool play = _run.Alive;
             _stick.Show(play);
             _jump.Show(play);

@@ -377,6 +377,7 @@ namespace Game
             if (Playing) TickMatch(dt);
             else _context.Stage.Tick(dt);
             _ui.Fit(Playing && !_ui.HasDialog);
+            _ui.Navigate(_context.Controls, _hud != null && _hud.WantsPointer);
             _ui.Tick(dt);
             _s.Audio.Tick(gameCamera.transform.position, dt);
         }
@@ -389,9 +390,9 @@ namespace Game
             // After the draft the game takes the pointer back by itself; where the browser refuses, a click does it.
             bool drafted = _drafting && !draft;
             _drafting = draft;
-            if (!_ui.HasDialog && !draft && !controls.Captured && (drafted || Controls.Touch || controls.PrimaryPressed)) controls.Capture();
+            if (!_ui.HasDialog && !draft && !controls.Captured && (drafted || Controls.Touch || Controls.Pad || controls.PrimaryPressed)) controls.Capture();
             // With a captured pointer the browser keeps Escape for itself; all we see is the pointer being freed.
-            if (controls.TakeLostCapture() || controls.MenuPressed && !draft) ToggleMenu();
+            if (controls.TakeLostCapture() || controls.MenuPressed && !draft || controls.NavBack && _ui.Dialog == "pause") ToggleMenu();
             bool active = controls.Captured && !_ui.HasDialog;
             _run.Tick(dt, active);
             if (_debug.Distance > 0f) _run.Camera.DistanceGoal = _debug.Distance;

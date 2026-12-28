@@ -89,6 +89,8 @@ namespace Game
                 _hand = h;
                 Face(h.next, h.gold, h.reload > 0f);
                 _hint.Show(true);
+                string key = Controls.Pad ? "Y  Reload" : "R  Reload";
+                if (_hint.text != key) _hint.text = key;
                 Luck(h);
                 for (int i = 0; i < _counts.Count && i < h.remain.Length; i++)
                 {

@@ -97,8 +97,9 @@
 .leader-cell { width: 130px; -unity-text-align: middle-right; }
 .settings-grid { flex-direction: row; }
 .settings-column { flex-grow: 1; flex-basis: 0; margin-right: 44px; }
-.setting { margin-top: 14px; }
-.switch { padding: 6px 0; width: 90px; }
+.setting { margin-top: 14px; flex-wrap: nowrap; }
+.setting > .text { flex-shrink: 1; white-space: normal; }
+.switch { flex-shrink: 0; padding: 6px 0; width: 90px; }
 .switch.active { --fill: #FF7A3D; color: #0F1A20; }
 .password-row { align-items: flex-end; margin-right: 44px; }
 .password-row .column { margin-right: 14px; }
