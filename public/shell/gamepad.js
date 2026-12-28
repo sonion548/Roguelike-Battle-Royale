@@ -47,11 +47,15 @@ export function valueOf(src, raw, both) {
   return Math.max(both ? -1 : 0, Math.min(1, v));
 }
 
-// A controller as the browser would describe a known one.
+// A known controller needs no questions.
+const AS_IS = { buttons: Object.fromEntries(Array.from({ length: 17 }, (_, b) => [b, { b }])), axes: [0, 1, 2, 3].map((x) => ({ x, s: 1, r: 0 })) };
+
+// A controller as the browser would describe a known one. Always with our own clock: Unity throws away what is older than
+// what it has seen, and some controllers say 0 or a time long ago, so that nothing they do arrives.
 export function standard(pad, map) {
   const raw = map && read(pad);
   return {
-    id: pad.id, index: pad.index, connected: pad.connected, mapping: 'standard', timestamp: map ? pad.timestamp : performance.now(), vibrationActuator: null,
+    id: pad.id, index: pad.index, connected: pad.connected, mapping: 'standard', timestamp: performance.now(), vibrationActuator: null,
     axes: [0, 1, 2, 3].map((i) => (map ? valueOf(map.axes[i], raw, true) : 0)),
     buttons: Array.from({ length: 17 }, (_, i) => { const value = map ? valueOf(map.buttons[i], raw) : 0; return { value, pressed: value > 0.5, touched: value > 0 }; }),
   };
@@ -110,7 +114,7 @@ export class Controllers {
 
   shown(p) {
     if (this.setup) return standard(p, null); // nothing happens in the game meanwhile
-    return this.maps[p.id] ? standard(p, this.maps[p.id]) : p;
+    return standard(p, this.maps[p.id] || AS_IS);
   }
 
   list() {
