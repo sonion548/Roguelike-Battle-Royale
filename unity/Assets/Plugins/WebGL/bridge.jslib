@@ -19,6 +19,8 @@ var BridgeLib = {
   // 1 when the fingers are the main way to point: phones and tablets.
   GB_Touch: function () { return window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 1 : 0; },
 
+  GB_SetUpPad: function () { if (window.GameControllers) window.GameControllers.again(); },
+
   // Unity leaves its typing bar on a phone open when the field loses the focus.
   GB_EndTyping: function () {
     var field = document.querySelector('body > div input:not([type=button]), body > div textarea');

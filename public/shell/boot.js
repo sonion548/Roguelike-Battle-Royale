@@ -2,6 +2,7 @@
 // /unity/build.json (written by unity/Assets/Editor/BuildClient.cs).
 import * as data from '/shared/data/index.js';
 import { Bridge } from './bridge.js';
+import { Controllers } from './gamepad.js';
 
 const $ = (id) => document.getElementById(id);
 const cover = $('cover');
@@ -109,6 +110,8 @@ async function start() {
   bridge.sandbox = await makeSandbox(bridge);
   window.GameBridge = bridge; // looked up by unity/Assets/Plugins/WebGL/bridge.jslib
 
+  const controllers = window.GameControllers = new Controllers(); // before Unity, which then sees them through it
+
   const build = await readManifest();
   await loadScript(build.loader);
   const size = build.bytes ? `${(build.bytes / MB).toFixed(0)} MB, kept by your browser for next time` : '';
@@ -125,6 +128,7 @@ async function start() {
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, TOUCH ? 2 : 1.5), // a phone draws the world at 0.6 of this, only the text gets all of it
     showBanner: (msg, type) => { if (type === 'error') fail(new Problem('The game stopped.', msg)); else console.warn(msg); },
   }, (p) => progress(p * 0.95, p < 0.9 ? 'Downloading the game' : 'Preparing the island', size));
+  controllers.ready();
   canvas.addEventListener('webglcontextlost', () => fail(new Problem('The graphics driver stopped the game.', 'Reload the page to continue. A running match keeps your place for a short while.')));
 }
 

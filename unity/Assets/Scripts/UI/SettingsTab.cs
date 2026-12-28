@@ -24,6 +24,9 @@ namespace Game
             Row(play, "Screen shake", 0f, 1f, s.Shake, s.SetShake, Ui.Percent);
             Switch(play, Controls.Touch ? "Keep the chosen beast" : "Beastcaller: keep the chosen beast", s.KeepBeast, s.SetKeepBeast);
             Switch(play, "Aim assist", s.AimAssist, s.SetAimAssist);
+            var pad = Ui.Box(play, "row between setting");
+            Ui.Text(pad, "Controller", "text");
+            Ui.Button(pad, "Set up", Native.GB_SetUpPad, "switch");
             Switch(play, "Reduce flashes", s.ReduceFlashes, s.SetReduceFlashes);
 
             var media = Ui.Box(this, "column settings-column");
