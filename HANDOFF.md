@@ -203,7 +203,7 @@ Each line is about one chat. The order gets the owner a game to play with friend
 **A. A game friends can play**
 1. **Deploy guide: done 26 December.** `docs/Hosting guide.docx` (Northflank, Oracle Cloud, Render + Neon), `README.md`, and `deploy/oracle` (compose file and
    `setup.sh`: install, update, backup), tested in containers with HTTPS, a solo match, a backup and a restore; not on an ARM machine.
-   `render.yaml` now uses Singapore and one battle royale at a time. Not known: whether Northflank's free plan offers Sydney (the owner sees it when creating
+   `render.yaml` now uses Singapore and one battle royale at a time. **Answered by the owner on 28 December: the free plan offers only the UK and the US, so Sydney means Oracle Cloud.** Earlier question: whether Northflank's free plan offers Sydney (the owner sees it when creating
    the project; a card is required). The guide names the branch to deploy: if work moves to another branch, tell the owner to change it on the host.
 2. **Client, solid six-character build: done 26 December.** Built and looked at in the browser: run speeds in `Gait.cs` (measure with `node tools/dev/gait.mjs`), Nyx's
    shadow (was a white box, now her own model in dark violet), the 1v1 draft panel (ran off the screen), camera outside tent and hut, effects, faces. A 1v1 played to its
