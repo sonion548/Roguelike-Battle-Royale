@@ -165,6 +165,7 @@ KIT = {}  # what belongs to the body that is being built: skeleton, clips, how f
 def choose(name):
     """Picks skeleton and clips for a beast."""
     import pets
+    name = name.removesuffix("_true")  # a true form moves like the pet
     KIT.clear()
     KIT.update(dict(layout=layout, clips=CLIPS, toe=dict(Hand=.40, Foot=.33)) if name == "ember_drake" else pets.PETS[name])
     return KIT

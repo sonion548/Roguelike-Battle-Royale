@@ -21,3 +21,7 @@ TRIAL = dict(ember_drake=ember_drake, scrub_hound=scrub_hound, domehead=domehead
              tyrant_king=tyrant_king, frost_wyvern=frost_wyvern, crag_wing=crag_wing, dawn_phoenix=dawn_phoenix, harpies=harpies,
              sky_dragon=sky_dragon, hydra=hydra, bone_dragon=bone_dragon, old_mountain=old_mountain, snap_mole=snap_mole,
              twin_adders=twin_adders, shell_crab=shell_crab, lantern_moth=lantern_moth, starling_cloud=starling_cloud, nettle_bees=nettle_bees, stone_worm=stone_worm)
+
+from truth import TRUE  # noqa: E402  the true forms: <id>_true, on the skeleton of <id>
+
+TRIAL.update(TRUE)
