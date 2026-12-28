@@ -56,6 +56,7 @@ namespace Game
         readonly VisualElement _pages, _hud, _dialogs, _toasts;
         readonly Dictionary<string, Screen> _screens = new Dictionary<string, Screen>();
         readonly VisualElement _root;
+        readonly PanelSettings _panel;
         Screen _page, _dialog;
 
         public string Page { get; private set; } = "";
@@ -67,6 +68,7 @@ namespace Game
         public UiRoot(UIDocument document, GameAssets assets, AudioDirector audio)
         {
             Ui.Audio = audio;
+            _panel = document.panelSettings;
             _root = document.rootVisualElement;
             foreach (var sheet in assets.styles) _root.styleSheets.Add(sheet);
             _root.AddToClassList("root");
@@ -122,8 +124,22 @@ namespace Game
             while (_toasts.childCount > 3) _toasts.RemoveAt(0);
         }
 
+        // A phone gets its own sizes: everything larger, and in a match larger still. Desktop keeps what SceneFactory set.
+        public void Fit(bool match)
+        {
+            _root.Toggle("touch", Controls.Touch);
+            _panel.scaleMode = Controls.Touch ? PanelScaleMode.ConstantPixelSize : PanelScaleMode.ScaleWithScreenSize;
+            float want = !Controls.Touch ? 1f : Mathf.Min(UnityEngine.Screen.height / (match ? 680f : 760f), UnityEngine.Screen.width / (match ? 1240f : 1330f));
+            if (Mathf.Abs(_panel.scale - want) > 0.001f) _panel.scale = want;
+        }
+
+        bool _typing;
+
         public void Tick(float dt)
         {
+            bool typing = Controls.Touch && _root.focusController?.focusedElement is TextField;
+            if (_typing && !typing) Native.GB_EndTyping();
+            _typing = typing;
             _page?.Tick(dt);
             _dialog?.Tick(dt);
         }

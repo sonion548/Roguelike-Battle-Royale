@@ -24,12 +24,14 @@ namespace Game
         readonly Catalog _catalog;
         readonly VisualElement _root, _attack, _rest;
         readonly List<Tile> _tiles = new List<Tile>();
+        readonly TouchPads _pads;
         PackMsg _pack;
         string _key = "";
 
-        public BeastRow(VisualElement parent, MatchRunner run, Catalog catalog)
+        public BeastRow(VisualElement parent, MatchRunner run, Catalog catalog, TouchPads pads)
         {
             _run = run;
+            _pads = pads;
             _catalog = catalog;
             _root = Ui.Box(parent, "beast-row");
             _attack = Ui.Box(_root, "row");
@@ -62,6 +64,7 @@ namespace Game
         void Build(string key)
         {
             _key = key;
+            _pads.Remove(p => _tiles.Exists(t => t.Root == p.Element));
             _tiles.Clear();
             _attack.Clear();
             _rest.Clear();
@@ -76,6 +79,8 @@ namespace Game
                 t.Time.Show(false);
                 t.Health = Ui.Bar(t.Root, "beast-health");
                 if (fights && _pack.rage.Length > 0) t.Rage = Ui.Bar(t.Root, "beast-rage");
+                int index = _tiles.Count;
+                if (fights) _pads.Add(t.Root, tap: () => _run.ChooseBeastAt(index));
                 _tiles.Add(t);
             }
         }

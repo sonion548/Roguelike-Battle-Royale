@@ -235,10 +235,16 @@ namespace Game
             {
                 int i = ((Pack.light + step * k) % n + n) % n;
                 if (Pack.units[i] == 0 || !_s.Catalog.Attacks(Pack.beasts[i])) continue;
-                Pack.light = i; // shown at once, the server answers with the same
-                _s.Bridge.Send(new LightOut { i = i, stay = _s.Settings.KeepBeast });
+                ChooseBeastAt(i);
                 return;
             }
+        }
+
+        public void ChooseBeastAt(int i)
+        {
+            if (Pack == null || i >= Pack.units.Length || Pack.units[i] == 0) return;
+            Pack.light = i; // shown at once, the server answers with the same
+            _s.Bridge.Send(new LightOut { i = i, stay = _s.Settings.KeepBeast });
         }
 
         public string FallenText { get; private set; } = "";
@@ -322,6 +328,7 @@ namespace Game
             _clock.Advance(dt);
             RoundLeft = Mathf.Max(0f, RoundLeft - dt);
 
+            _controls.OnTarget = Aim.Target != null;
             if (active) Camera.Turn(_controls.Look);
             if (active && !Alive && !Context.Mode.Watchable) active = false;
             _controls.Magazine = Hand != null || Pack != null;

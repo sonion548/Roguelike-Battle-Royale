@@ -19,10 +19,10 @@ namespace Game
             AddToClassList("settings-grid");
             var play = Ui.Box(this, "column settings-column");
             Ui.Text(play, "Camera", "h3");
-            Row(play, "Mouse sensitivity", 0.1f, 3f, s.Sensitivity, s.SetSensitivity, v => v.ToString("0.00"));
+            Row(play, Controls.Touch ? "Look sensitivity" : "Mouse sensitivity", 0.1f, 3f, s.Sensitivity, s.SetSensitivity, v => v.ToString("0.00"));
             Switch(play, "Invert vertical look", s.InvertY, s.SetInvertY);
             Row(play, "Screen shake", 0f, 1f, s.Shake, s.SetShake, Ui.Percent);
-            Switch(play, "Beastcaller: keep the chosen beast", s.KeepBeast, s.SetKeepBeast);
+            Switch(play, Controls.Touch ? "Keep the chosen beast" : "Beastcaller: keep the chosen beast", s.KeepBeast, s.SetKeepBeast);
             Switch(play, "Reduce flashes", s.ReduceFlashes, s.SetReduceFlashes);
 
             var media = Ui.Box(this, "column settings-column");
@@ -42,13 +42,19 @@ namespace Game
 
             var keys = Ui.Box(this, "column settings-column");
             Ui.Text(keys, "Controls", "h3");
-            foreach (var (key, what) in Keys)
+            foreach (var (key, what) in Controls.Touch ? Fingers : Keys)
             {
                 var line = Ui.Box(keys, "row between setting-key");
                 Ui.Text(line, what, "text");
                 Ui.Text(line, key, "text strong");
             }
         }
+
+        static readonly (string, string)[] Fingers =
+        {
+            ("Left thumb", "Move"), ("Right side, drag", "Look around"), ("Large button", "Attack and aim"), ("Tap a sign", "Open, take, revive"),
+            ("Tap a beast", "Send it next"), ("Tap a card", "Upgrade"),
+        };
 
         static readonly (string, string)[] Keys =
         {

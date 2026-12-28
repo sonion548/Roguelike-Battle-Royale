@@ -8,6 +8,7 @@ const cover = $('cover');
 
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const MB = 1024 * 1024;
+const TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 // A problem the player can understand, with an optional second line.
 class Problem extends Error {
@@ -38,7 +39,7 @@ function checkBrowser() {
   const gl = document.createElement('canvas').getContext('webgl2');
   if (!gl) {
     throw new Problem('This browser has no WebGL 2.',
-      'Galebreak runs in current desktop versions of Chrome, Edge, Firefox and Safari. If yours is one of them, switch on hardware acceleration in its settings.');
+      'Galebreak runs in current versions of Chrome, Edge, Firefox and Safari. If yours is one of them, switch on hardware acceleration in its settings.');
   }
   gl.getExtension('WEBGL_lose_context')?.loseContext();
 }
@@ -121,11 +122,21 @@ async function start() {
     productName: 'Galebreak',
     productVersion: build.version,
     matchWebGLToCanvasSize: true,
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, TOUCH ? 2 : 1.5), // a phone draws the world at 0.6 of this, only the text gets all of it
     showBanner: (msg, type) => { if (type === 'error') fail(new Problem('The game stopped.', msg)); else console.warn(msg); },
   }, (p) => progress(p * 0.95, p < 0.9 ? 'Downloading the game' : 'Preparing the island', size));
   canvas.addEventListener('webglcontextlost', () => fail(new Problem('The graphics driver stopped the game.', 'Reload the page to continue. A running match keeps your place for a short while.')));
 }
+
+// A phone's address bar takes a sixth of the height. The first tap hides it where the browser allows that (Android);
+// on an iPhone "Add to Home Screen" does the same.
+function fillScreen() {
+  const page = document.documentElement;
+  if (document.fullscreenElement || !page.requestFullscreen) return;
+  page.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+}
+// (a moment later, and not when the tap opened the keyboard: the change would close it again)
+if (TOUCH) $('game').addEventListener('touchend', () => setTimeout(() => /INPUT|TEXTAREA/.test(document.activeElement?.tagName) || fillScreen(), 300), { passive: true });
 
 $('retry').addEventListener('click', () => location.reload());
 document.addEventListener('contextmenu', (e) => { if (e.target === $('game')) e.preventDefault(); });

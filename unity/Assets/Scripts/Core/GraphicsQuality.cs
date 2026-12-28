@@ -11,7 +11,7 @@ namespace Game
         {
             if (!(GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset urp)) return;
             bool low = quality == GameSettings.QualityLow, high = quality == GameSettings.QualityHigh;
-            urp.renderScale = low ? 0.75f : 1f;
+            urp.renderScale = low ? Controls.Touch ? 0.6f : 0.75f : 1f; // a phone has twice the pixels, the page asks for them so that text is sharp
             urp.msaaSampleCount = low ? 1 : high ? 4 : 2;
             urp.shadowDistance = high ? 110f : 65f;
             urp.shadowCascadeCount = high ? 3 : 2;

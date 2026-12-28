@@ -286,6 +286,7 @@ namespace Game
             await run.Load(screen.Set);
             if (_run != run) return; // left or replaced while loading
             _loading = false;
+            _context.Controls.Pads.Clear();
             _hud = new Hud(_context, run);
             _ui.Get<ResultsScreen>("results").Bracket = _hud.Bracket;
             _ui.ShowPage("");
@@ -371,9 +372,11 @@ namespace Game
         void Update()
         {
             float dt = Mathf.Min(Time.unscaledDeltaTime, MaxStep);
+            _context.Controls.Tick(_ui.Panel);
             _s.Events.Pump();
             if (Playing) TickMatch(dt);
             else _context.Stage.Tick(dt);
+            _ui.Fit(Playing && !_ui.HasDialog);
             _ui.Tick(dt);
             _s.Audio.Tick(gameCamera.transform.position, dt);
         }
@@ -386,7 +389,7 @@ namespace Game
             // After the draft the game takes the pointer back by itself; where the browser refuses, a click does it.
             bool drafted = _drafting && !draft;
             _drafting = draft;
-            if (!_ui.HasDialog && !draft && !controls.Captured && (drafted || controls.PrimaryPressed)) controls.Capture();
+            if (!_ui.HasDialog && !draft && !controls.Captured && (drafted || Controls.Touch || controls.PrimaryPressed)) controls.Capture();
             // With a captured pointer the browser keeps Escape for itself; all we see is the pointer being freed.
             if (controls.TakeLostCapture() || controls.MenuPressed && !draft) ToggleMenu();
             bool active = controls.Captured && !_ui.HasDialog;

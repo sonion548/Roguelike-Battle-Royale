@@ -24,6 +24,7 @@ namespace Game
         readonly WorldOverlay _overlay;
         readonly Crosshair _crosshair;
         readonly Prompt _prompt;
+        readonly TouchHud _touch;
         readonly Announcer _announcer;
         readonly CardRow _cards;
         readonly DuelHeader _duel;
@@ -47,11 +48,11 @@ namespace Game
             _live = Ui.Box(_root, "layer");
             _crosshair = new Crosshair(_live, run);
             _vitals = new Vitals(_live, run);
-            _abilities = new AbilityBar(_live, run, context.Catalog);
+            _abilities = new AbilityBar(_live, run, context.Catalog, context.Controls.Pads);
             _deck = new DeckPanel(_live, _root, run, context.Catalog);
-            _beasts = new BeastRow(_live, run, context.Catalog);
+            _beasts = new BeastRow(_live, run, context.Catalog, context.Controls.Pads);
             _items = new ItemStrip(_live, context.Catalog);
-            _prompt = new Prompt(_live, run, context.Catalog);
+            _prompt = new Prompt(_live, run, context.Catalog, context.Controls.Pads);
             _corner = new TopRight(_root, run, context.Catalog);
             _team = new TeamPanel(_root, run, context.Catalog);
             _duel = new DuelHeader(_root, run);
@@ -60,11 +61,12 @@ namespace Game
             _spectateNote = Ui.Text(_spectate, "", "text muted");
             _spectateName = Ui.Text(_spectate, "", "h2");
             _spectateHint = Ui.Text(_spectate, "", "text small muted");
-            if (run.Context.Mode.cup) Ui.Text(_spectate, $"Hold {ScoresKey()}: bracket", "text small spectate-key");
+            if (run.Context.Mode.cup) Ui.Text(_spectate, Controls.Touch ? "Bracket: the button at the top" : $"Hold {ScoresKey()}: bracket", "text small spectate-key");
 
             _click = Ui.Text(_root, "Click to take control", "click-hint");
             _announcer = new Announcer(_root);
             _cards = new CardRow(_root, run, context.Catalog);
+            _touch = new TouchHud(_root, run, context.Controls);
             _foe = new FoePanel(_root, run, context.Catalog);
             _scores = new Scoreboard(_root, run, context.Catalog);
             _bracket = new BracketPanel(_root, run, s.Settings);
@@ -132,6 +134,7 @@ namespace Game
             _corner.Tick(dt);
             _team.Tick();
             _prompt.Tick(dt);
+            _touch.Tick(_cards.IsDraft || covered || tree || scores);
             _announcer.Hide(tree, _cards.IsDraft, !alive);
             _announcer.Tick(dt);
             _duel.Tick(tree);
@@ -193,7 +196,7 @@ namespace Game
             Set(_spectateName, known ? t.name : _run.Context.NameOf(_run.Context.ViewId));
             bool team = _run.Result != null ? false : known ? t.scope == "team" : _run.Context.Mode.teamSize > 1 && _team.AnyoneStanding;
             Set(_spectateNote, team ? "You are out. The result comes when your team is done" : "You are out. Watching");
-            Set(_spectateHint, !known ? "" : t.count > 1 ? $"Mouse buttons: next or previous player ({t.index + 1} of {t.count})" :
+            Set(_spectateHint, !known ? "" : t.count > 1 ? (Controls.Touch ? "Tap right or left" : "Mouse buttons") + $": next or previous player ({t.index + 1} of {t.count})" :
                 team ? "The last of your team still standing" : "The last one to watch");
         }
 

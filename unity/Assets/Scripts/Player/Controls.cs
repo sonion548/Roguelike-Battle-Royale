@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace Game
 {
-    // Keyboard and mouse. All bindings are in this one file.
+    // Keyboard and mouse, and the fingers of a phone (TouchPads). All bindings are in this one file.
     public sealed class Controls
     {
         const float DegreesPerCount = 0.085f;
@@ -15,6 +15,37 @@ namespace Game
         readonly InputAction[] _cards = new InputAction[4]; // three cards, and 4 for back
         readonly GameSettings _settings;
         bool _held;
+
+        // True while the game is played with fingers. Starts with what the device mainly has and follows what is really used.
+        public static bool Touch { get; private set; } = Native.GB_Touch() != 0;
+        const float DegreesPerUnit = 0.2f; // a finger moves in panel units, about 1400 of them across a phone
+        static readonly bool _touchFirst = Touch;
+        public readonly TouchPads Pads = new TouchPads();
+        public bool OnTarget { get; set; } // the view turns slower while an enemy is under the crosshair: a thumb is no mouse
+        bool _playing, _menuTapped, _scoresOpen;
+        float _lastTouch = -9f;
+
+        // First thing in a frame.
+        public void Tick(UnityEngine.UIElements.IPanel panel)
+        {
+            _menuTapped = false;
+            bool wasOpen = _scoresOpen;
+            Pads.Tick(panel, Touch && _playing);
+            if (Pads.AnyBegan)
+            {
+                _lastTouch = Time.unscaledTime;
+                if (wasOpen) _scoresOpen = false; // any tap closes the list again
+                if (!Touch)
+                {
+                    _playing = Captured;
+                    Touch = true;
+                }
+            }
+            else if (Touch && !_touchFirst && Time.unscaledTime - _lastTouch > 1f && _primary.WasPressedThisFrame()) Touch = false;
+        }
+
+        public void TapMenu() => _menuTapped = true;
+        public void TapScores() => _scoresOpen = true;
         int _capturedFrames;
 
         public Controls(GameSettings settings)
@@ -47,7 +78,7 @@ namespace Game
         InputAction Button(string name, string binding) => _map.AddAction(name, InputActionType.Button, binding);
 
         // True while the pointer is captured. The browser frees it on Escape or when the tab loses focus.
-        public bool Captured => Cursor.lockState == CursorLockMode.Locked;
+        public bool Captured => Touch ? _playing : Cursor.lockState == CursorLockMode.Locked;
 
         // True once when the browser took the pointer away without the game asking for it.
         public bool TakeLostCapture()
@@ -62,20 +93,22 @@ namespace Game
         public void Capture()
         {
             _held = false;
+            _playing = true;
+            if (Touch) return;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
 
         public void Release()
         {
-            _held = false;
+            _held = _playing = _scoresOpen = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        public Vector2 Move => Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f);
-        public bool Jump => _jump.IsPressed();
-        public bool JumpPressed => _jump.WasPressedThisFrame();
+        public Vector2 Move => Vector2.ClampMagnitude(_move.ReadValue<Vector2>() + Pads.Move, 1f);
+        public bool Jump => _jump.IsPressed() || Pads.Jump;
+        public bool JumpPressed => _jump.WasPressedThisFrame() || Pads.JumpPressed;
         // -1, 0 or 1 per notch: a trackpad sends many small steps, so it rests a moment after each.
         public int Wheel
         {
@@ -87,11 +120,11 @@ namespace Game
                 return v > 0f ? -1 : 1;
             }
         }
-        public bool Interact => _interact.IsPressed();
-        public bool Scores => _scores.IsPressed();
-        public bool MenuPressed => _menu.WasPressedThisFrame();
-        public bool PrimaryPressed => _primary.WasPressedThisFrame();
-        public bool SecondaryPressed => _secondary.WasPressedThisFrame();
+        public bool Interact => _interact.IsPressed() || (Pads.Buttons & Btn.Interact) != 0;
+        public bool Scores => _scores.IsPressed() || _scoresOpen;
+        public bool MenuPressed => _menu.WasPressedThisFrame() || _menuTapped;
+        public bool PrimaryPressed => Touch ? Pads.Side > 0 : _primary.WasPressedThisFrame();
+        public bool SecondaryPressed => Touch ? Pads.Side < 0 : _secondary.WasPressedThisFrame();
         public bool CardPressed(int i) => _cards[i].WasPressedThisFrame();
         public bool CardBack => _cards[3].WasPressedThisFrame();
 
@@ -100,6 +133,11 @@ namespace Game
         {
             get
             {
+                if (Touch)
+                {
+                    var t = Pads.Look * (DegreesPerUnit * _settings.Sensitivity * (OnTarget ? 0.55f : 1f));
+                    return new Vector2(t.x, _settings.InvertY ? -t.y : t.y);
+                }
                 if (_capturedFrames < 3) return Vector2.zero; // how the mouse got to the click must not turn the view
                 var d = Vector2.ClampMagnitude(_look.ReadValue<Vector2>(), MaxCounts) * (DegreesPerCount * _settings.Sensitivity);
                 return new Vector2(d.x, _settings.InvertY ? -d.y : d.y);
@@ -113,6 +151,7 @@ namespace Game
         {
             get
             {
+                if (Touch) return Pads.Buttons;
                 int b = 0;
                 if (_primary.IsPressed()) b |= Btn.Primary;
                 if (_secondary.IsPressed()) b |= Btn.Secondary;

@@ -285,10 +285,11 @@ storm clock hidden while drafting, way out of the storm in words, list of contro
 camera; key labels under the abilities too small, announcements unreadable against clouds; Blackjack's level-up cards too long; result card covers the fight of whoever does not click "Keep watching"; both
 characters and health bars on top while watching a final; an easier first tournament for newcomers; "Really leave?" when already out; red warning areas that climb over bushes; item texts readable later.
 Seen in the finished build: coliseum, knock-out message and result card with the reason, no Blackjack cards after changing character, way out of the storm, list of controls, an explosion some metres away.
-Not looked at yet: a big explosion right next to the camera, the red bar while downed, a match on a phone-sized window. In the source but **not in the build**: Blackjack's special says F instead of R on the
+Not looked at yet: a big explosion right next to the camera, the red bar while downed.
+**Phones and tablets, 28 December:** fingers work everywhere (`Player/TouchPads.cs`, `UI/TouchHud.cs`, `UI/Touch.uss`, switched on by `Controls.Touch`): stick left, drag to look right, the ability tiles are the buttons, tap signs, beasts and cards. `tools/dev/phone.cjs` plays on an emulated Android phone. **Never tried on a real phone**: speed, memory on iPhones and the feel of the thumbs are unknown. In the source but **not in the build**: Blackjack's special says F instead of R on the
 upgrade cards (`CardRow.cs`); the next build takes it along. `play.cjs` with CHAR shows wrong ability names on the cards, because it swaps the character behind the menu's back: not a bug of the game.
 (4) After that the Beastcaller, in a chat of his own. Small leftovers: Cinder's skin at the shoulder blades, spitter's hind feet, a ready sign for Stone Heart, squads end with much gold,
-in solo tournaments of bots Maren and Rivet win most (about 60%), Blackjack and Kestrel least (about 40%); `docs/Hosting guide.docx` names the old branch.
+in solo tournaments of bots Maren and Rivet win most (about 60%), Blackjack and Kestrel least (about 40%).
 
 **C. Looks and sound**
 12. Round 7 (`characters-r7`): 34 of 38 passed. Redone since, not graded again: Warlord's Run, Warden's overhead blow (new clip `Slam`, the last entry of

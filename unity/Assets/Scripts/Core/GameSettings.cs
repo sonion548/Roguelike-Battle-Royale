@@ -28,7 +28,7 @@ namespace Game
             Master = PlayerPrefs.GetFloat("volMaster", 0.8f);
             Effects = PlayerPrefs.GetFloat("volEffects", 0.9f);
             Music = PlayerPrefs.GetFloat("volMusic", 0.5f);
-            Quality = PlayerPrefs.GetInt("quality", QualityMedium);
+            Quality = PlayerPrefs.GetInt("quality", Native.GB_Touch() != 0 ? QualityLow : QualityMedium);
             Shake = PlayerPrefs.GetFloat("shake", 0.7f);
             ReduceFlashes = PlayerPrefs.GetInt("reduceFlashes", 0) == 1;
         }

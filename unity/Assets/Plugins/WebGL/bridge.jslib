@@ -16,6 +16,15 @@ var BridgeLib = {
   GB_PageReady: function () { if (window.GameBridge.page.ready) window.GameBridge.page.ready(); },
   GB_PageStatus: function (text) { if (window.GameBridge.page.status) window.GameBridge.page.status(UTF8ToString(text)); },
 
+  // 1 when the fingers are the main way to point: phones and tablets.
+  GB_Touch: function () { return window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 1 : 0; },
+
+  // Unity leaves its typing bar on a phone open when the field loses the focus.
+  GB_EndTyping: function () {
+    var field = document.querySelector('body > div input:not([type=button]), body > div textarea');
+    if (field) { field.focus(); field.blur(); }
+  },
+
   GB_Copy: function (text) { window.GameBridge.copy(UTF8ToString(text)); },
 
   GB_Reload: function () { if (window.GameBridge.page.reload) window.GameBridge.page.reload(); },

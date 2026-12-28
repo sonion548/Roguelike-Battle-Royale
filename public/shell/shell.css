@@ -34,6 +34,21 @@ kbd { padding: 2px 9px; margin-right: 6px; background: var(--line); color: var(-
 
 @media (prefers-reduced-motion: reduce) { .storm i { animation: none; } #cover { transition: none; } }
 
+/* Phones and tablets */
+.touch-keys { display: none; }
+#turn { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  html, body { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #game { touch-action: none; }
+  .keys { display: none; }
+  .touch-keys { display: flex; margin-top: 16px; }
+}
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  #turn { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: var(--ink); font: 600 24px 'Chakra Petch', system-ui, sans-serif; }
+  #turn i { width: 120px; height: 66px; border: 5px solid var(--ember); border-radius: 12px; animation: turn 2.4s ease-in-out infinite; }
+}
+@keyframes turn { 0%, 25% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0); } }
+
 /* Development: the list of everything ?debug= can open. */
 html:has(.sandbox-index), .sandbox-index { height: auto; overflow: auto; }
 .sandbox-index { padding: 24px 40px; }

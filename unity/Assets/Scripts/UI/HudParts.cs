@@ -85,11 +85,12 @@ namespace Game
 
         readonly MatchRunner _run;
         readonly Catalog _catalog;
+        static readonly int[] Slots = { Btn.Primary, Btn.Secondary, Btn.Utility, Btn.Special };
         readonly Tile[] _tiles = new Tile[4];
         BuildMsg _build;
         bool _magazine;
 
-        public AbilityBar(VisualElement parent, MatchRunner run, Catalog catalog)
+        public AbilityBar(VisualElement parent, MatchRunner run, Catalog catalog, TouchPads pads)
         {
             _run = run;
             _catalog = catalog;
@@ -97,8 +98,9 @@ namespace Game
             for (int i = 0; i < 4; i++)
             {
                 var t = new Tile();
-                var column = Ui.Box(row, "ability-column");
+                var column = Ui.Box(row, "ability-column slot-" + i);
                 t.Root = Ui.Panel(column, "hud-ability");
+                pads.Add(t.Root, Slots[i]);
                 t.Glyph = Ui.Icon(t.Root, "", "hud-ability-glyph");
                 var clip = Ui.Box(t.Root, "radial-clip");
                 t.Radial = Ui.Add(clip, new Radial());

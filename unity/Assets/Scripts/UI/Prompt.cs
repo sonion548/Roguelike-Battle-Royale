@@ -15,11 +15,12 @@ namespace Game
         int _shown = -1;
         float _broken; // seconds the action stands still after a hit
 
-        public Prompt(VisualElement parent, MatchRunner run, Catalog catalog)
+        public Prompt(VisualElement parent, MatchRunner run, Catalog catalog, TouchPads pads)
         {
             _run = run;
             _catalog = catalog;
             _root = Ui.Panel(parent, "prompt");
+            pads.Add(_root, Btn.Interact); // on a phone the sign itself is the button
             var row = Ui.Box(_root, "row");
             _key = Ui.Text(row, "E", "key-cap inline");
             _text = Ui.Text(row, "", "text strong");

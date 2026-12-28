@@ -36,6 +36,7 @@ const TYPES = {
   '.glb': 'model/gltf-binary',
   '.gltf': 'model/gltf+json',
   '.webp': 'image/webp',
+  '.webmanifest': 'application/manifest+json',
 };
 const ENCODINGS = { '.br': 'br', '.gz': 'gzip' };
 

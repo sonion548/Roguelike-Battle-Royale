@@ -1,0 +1,96 @@
+/* Phones and tablets: everything here applies only while .touch is on the root (UiRoot.Tick). */
+.stick { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0.55; }
+.stick.held { opacity: 0.9; }
+.stick { border-width: 0; }
+.stick-knob { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 44px; background-color: rgba(241, 231, 210, 0.75); border-width: 3px; border-color: rgba(15, 26, 32, 0.7); }
+.stick-ring { position: absolute; left: -95px; top: -95px; width: 190px; height: 190px; border-radius: 95px; background-color: rgba(15, 26, 32, 0.38); border-width: 4px; border-color: rgba(241, 231, 210, 0.55); }
+.touch-button { position: absolute; width: 104px; height: 104px; align-items: center; justify-content: center; transition-property: scale; transition-duration: 0.08s; }
+.touch-glyph { width: 46px; height: 46px; }
+.touch-text { font-size: 18px; margin: 2px 0 0 0; padding: 0; }
+.pressed { scale: 0.9; --edge: #F6C04D; --fill: rgba(92, 88, 52, 0.95); }
+.touch-jump { right: 16px; bottom: 24px; }
+.touch-reload { right: 24px; bottom: 246px; width: 92px; height: 92px; }
+.touch-reload .touch-glyph { width: 36px; height: 36px; }
+.touch-menu { right: 204px; top: 14px; width: 68px; height: 68px; }
+.touch-scores { right: 282px; top: 14px; width: 68px; height: 68px; }
+.touch-menu .touch-glyph, .touch-scores .touch-glyph { width: 34px; height: 34px; }
+
+.touch .key-cap { display: none; }
+.touch .drag-hint { display: none; }
+
+/* the abilities round the right thumb */
+.touch .abilities { left: auto; right: 0; bottom: 0; width: 0; height: 0; }
+.touch .ability-column { position: absolute; margin: 0; width: 104px; }
+.touch .hud-ability { width: 104px; height: 104px; }
+.touch .ability-foot { position: absolute; left: 0; right: 0; bottom: -13px; margin: 0; }
+.touch .slot-0 { right: 120px; bottom: 95px; width: 150px; }
+.touch .slot-0 .hud-ability { width: 150px; height: 150px; }
+.touch .slot-0 .hud-ability-glyph { width: 86px; height: 86px; }
+.touch .slot-1 { right: 293px; bottom: 48px; }
+.touch .slot-2 { right: 268px; bottom: 182px; }
+.touch .slot-3 { right: 146px; bottom: 278px; }
+
+.touch .vitals { left: 16px; top: 14px; bottom: auto; width: 400px; padding: 8px 20px 10px 8px; }
+.touch .level { width: 78px; }
+.touch .level-number { font-size: 40px; }
+.touch .hp-number { font-size: 32px; }
+.touch .team { left: 16px; top: 132px; }
+.touch .corner { right: 16px; top: 14px; transform-origin: 100% 0; scale: 0.8; }
+.touch .feed { left: 16px; bottom: 300px; width: 380px; }
+.touch .items { left: 50%; right: auto; bottom: 12px; width: 460px; translate: -50% 0; justify-content: center; }
+.touch .item { width: 48px; height: 48px; margin: 4px 0 0 5px; }
+.touch .item-glyph { width: 28px; height: 28px; }
+.touch .beast-row { bottom: 74px; }
+.touch .deck { left: 50%; margin-left: 0; translate: -50% 0; bottom: 74px; }
+.touch .prompt { top: 56%; padding: 16px 30px; }
+.touch .click-hint { display: none; }
+
+/* cards in a running match: a row above the crosshair, free of both thumbs */
+.touch .offer { left: auto; right: 385px; top: 122px; bottom: auto; width: 780px; translate: 0 -30px; }
+.touch .offer.shown { translate: 0 0; }
+.touch .offer .offer-row { flex-direction: row; }
+.touch .offer .card { flex-grow: 1; flex-basis: 0; margin: 6px 3px 0 3px; }
+.touch .offer.draft { left: 0; right: 0; top: 0; bottom: 0; width: 100%; translate: 0 0; padding-top: 70px; padding-bottom: 20px; }
+.touch .offer.draft .card { flex-grow: 0; flex-basis: auto; width: 400px; min-height: 300px; margin: 0 8px; }
+.touch .offer.draft .offer-head { margin-bottom: 10px; }
+.touch .offer.draft .offer-title { font-size: 40px; }
+.touch .offer.draft .card-glyph { width: 72px; height: 72px; margin-bottom: 8px; }
+.touch .offer.draft .card-middle { margin: 6px 0; }
+
+/* menus: less air, larger things to hit */
+.touch .topbar { height: 74px; padding: 0 28px; }
+.touch .nav { margin-left: 24px; }
+.touch .tab-page { padding: 18px 28px 18px 28px; }
+.touch .button { min-height: 54px; }
+.touch .auth { padding: 0 0 0 40px; }
+.touch .auth-card { padding: 22px 36px; }
+.touch .auth-heading { margin-top: 6px; }
+.touch .auth-after { margin-top: 10px; }
+.touch .field-label { margin-top: 8px; }
+.touch .brand-large { font-size: 52px; margin-bottom: 0; }
+.touch .pause-card { padding: 20px 30px; }
+.touch .pause-scroll { max-height: 440px; margin: 10px 0 14px 0; }
+.touch .queue { padding: 28px; }
+.touch .loading { padding: 40px 56px; }
+.touch .switch { flex-shrink: 0; }
+.touch .setting-key { padding: 7px 0; }
+
+/* the modes in two columns, only what is chosen explains itself */
+.touch .play-left { width: 640px; flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+.touch .play-left > .h2 { width: 100%; margin-bottom: 6px; }
+.touch .mode { width: 305px; height: 76px; flex-shrink: 0; margin: 0 12px 8px 0; padding: 10px 20px; justify-content: center; }
+.touch .mode-blurb { display: none; }
+.touch .cup-sizes { width: 100%; margin: 0 0 6px 0; }
+.touch .cup-size { min-height: 52px; padding: 6px 20px; }
+.touch .party { width: 622px; margin-top: 4px; padding: 12px 20px; }
+.touch .play-button { margin: 12px 0 6px 0; padding: 16px; }
+.touch .hero { padding: 12px 24px 16px 24px; }
+.touch .setting { flex-wrap: nowrap; }
+.touch .setting > .text { flex-shrink: 1; }
+
+/* lists as high as the screen */
+.touch .scoreboard { padding: 14px 32px; --fill: rgba(21, 34, 41, 0.97); }
+.touch .score-columns { height: 560px; margin-top: 6px; }
+.touch .score-row { height: 21px; font-size: 17px; }
+.touch .bracket-columns.teams-16 { height: 600px; }
+.touch .offer .card-name { font-size: 20px; }

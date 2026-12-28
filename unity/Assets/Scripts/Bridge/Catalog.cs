@@ -87,8 +87,10 @@ namespace Game
         // Blackjack reloads with R, the Beastcaller calls his beasts back: their special is on F.
         public static bool UsesR(CharacterInfo c) => c != null && (c.cards.Length > 0 || c.id == "beastcaller");
 
+        static readonly string[] TouchSlots = { "Attack", "Second", "Move", "Special" }; // a phone has no keys
+
         // With a magazine R reloads and the special moves to F (Controls.Magazine).
-        public string SlotKey(int slot, bool magazine) => magazine && slot == 3 ? "F" : slot < slotKeys.Length ? slotKeys[slot] : "";
+        public string SlotKey(int slot, bool magazine) => Controls.Touch && slot < TouchSlots.Length ? TouchSlots[slot] : magazine && slot == 3 ? "F" : slot < slotKeys.Length ? slotKeys[slot] : "";
         public string[] tierNumerals = Array.Empty<string>();
         public string[] tierLabels = Array.Empty<string>();
         public string[] tierColors = Array.Empty<string>();

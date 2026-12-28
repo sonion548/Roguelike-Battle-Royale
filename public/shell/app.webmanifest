@@ -1,0 +1,13 @@
+{
+  "name": "Galebreak",
+  "short_name": "Galebreak",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0f1a20",
+  "theme_color": "#0f1a20",
+  "icons": [
+    { "src": "/shell/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/shell/icon-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

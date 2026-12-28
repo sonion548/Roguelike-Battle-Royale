@@ -82,7 +82,7 @@ namespace Game
         {
             _draft = IsDraft;
             _root.Toggle("draft", _draft);
-            _note.text = _chosen >= 0 ? "4: back" : _draft ? "Click a card or press 1, 2 or 3" + Seconds() : "Press 1, 2 or 3";
+            _note.text = Controls.Touch ? "Tap a card" + (_draft ? Seconds() : "") : _chosen >= 0 ? "4: back" : _draft ? "Click a card or press 1, 2 or 3" + Seconds() : "Press 1, 2 or 3";
         }
 
         int _second = -1;

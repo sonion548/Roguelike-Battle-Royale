@@ -13,7 +13,7 @@ namespace Game.EditorTools
     public static class SceneFactory
     {
         public const string ScenePath = Generated.Root + "/Main.unity";
-        static readonly string[] Styles = { "Base", "Menu", "Hud" };
+        static readonly string[] Styles = { "Base", "Menu", "Hud", "Touch" };
 
         public static GameAssets Assets(ModelEntry[] models)
         {

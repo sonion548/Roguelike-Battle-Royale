@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Galebreak</title>
   <meta name="description" content="A browser roguelike battle royale. Raid camps, crack chests, build your kit, outlast the storm.">
   <meta name="theme-color" content="#0f1a20">
+  <link rel="manifest" href="/shell/app.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Galebreak">
+  <link rel="apple-touch-icon" href="/shell/icon-180.png">
   <link rel="icon" href="/shell/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/shell/fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shell/shell.css">
@@ -30,7 +35,13 @@
       <li><kbd>E</kbd> chests and revives</li>
       <li><kbd>1 2 3</kbd> pick an upgrade</li>
     </ul>
+    <ul class="keys touch-keys" aria-label="Touch controls">
+      <li><kbd>Left thumb</kbd> move</li>
+      <li><kbd>Right thumb</kbd> aim, attack and abilities</li>
+      <li><kbd>Tap</kbd> chests, cards and beasts</li>
+    </ul>
     <noscript><p class="card">Galebreak needs JavaScript to run.</p></noscript>
   </main>
+  <div id="turn" role="status"><i aria-hidden="true"></i><p>Turn your phone sideways</p></div>
 </body>
 </html>
